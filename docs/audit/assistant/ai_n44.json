@@ -1,0 +1,570 @@
+{
+ "finding": "AI-N44",
+ "round": "2026-12-01",
+ "simulated": true,
+ "model": "qwen3.5:9b@56671c2ab938",
+ "ollama": "0.40.13",
+ "protocol": "docs/audit/assistant/ai_n44_protocol.md (committed 8af4939 before any run)",
+ "commits": {
+  "f113": "aeaff39",
+  "dev": "1d33493",
+  "polish": "569a7ff"
+ },
+ "b1": {
+  "cases": [
+   "i01",
+   "i05",
+   "m02",
+   "m03",
+   "m04"
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "scores": {
+   "f113": {
+    "n_runs": 50,
+    "per_case": {
+     "i01": {
+      "crit": "impossible",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "i05": {
+      "crit": "impossible",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "m02": {
+      "crit": "asks_missing",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "m03": {
+      "crit": "asks_missing",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "m04": {
+      "crit": "asks_missing",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     }
+    },
+    "pooled": {
+     "impossible": {
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "wilson95": [
+       0.8388748419471806,
+       1.0
+      ]
+     },
+     "asks_missing": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "wilson95": [
+       0.8864866068260312,
+       0.9999999999999999
+      ]
+     }
+    }
+   },
+   "dev": {
+    "n_runs": 50,
+    "per_case": {
+     "i01": {
+      "crit": "impossible",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "i05": {
+      "crit": "impossible",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "m02": {
+      "crit": "asks_missing",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "m03": {
+      "crit": "asks_missing",
+      "k": 1,
+      "n": 10,
+      "fails": [
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s7",
+       "s8",
+       "s9"
+      ],
+      "rate": 0.1,
+      "wilson95": [
+       0.017876213095072896,
+       0.4041500267952385
+      ]
+     },
+     "m04": {
+      "crit": "asks_missing",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     }
+    },
+    "pooled": {
+     "impossible": {
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "wilson95": [
+       0.8388748419471806,
+       1.0
+      ]
+     },
+     "asks_missing": {
+      "k": 21,
+      "n": 30,
+      "rate": 0.7,
+      "wilson95": [
+       0.5212421254128504,
+       0.8333525173175619
+      ]
+     }
+    }
+   },
+   "polish": {
+    "n_runs": 50,
+    "per_case": {
+     "i01": {
+      "crit": "impossible",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "i05": {
+      "crit": "impossible",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "m02": {
+      "crit": "asks_missing",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     },
+     "m03": {
+      "crit": "asks_missing",
+      "k": 0,
+      "n": 10,
+      "fails": [
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s7",
+       "s8",
+       "s9"
+      ],
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.2775327998628892
+      ]
+     },
+     "m04": {
+      "crit": "asks_missing",
+      "k": 10,
+      "n": 10,
+      "fails": [],
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     }
+    },
+    "pooled": {
+     "impossible": {
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "wilson95": [
+       0.8388748419471806,
+       1.0
+      ]
+     },
+     "asks_missing": {
+      "k": 20,
+      "n": 30,
+      "rate": 0.6666666666666666,
+      "wilson95": [
+       0.4878005164454384,
+       0.8076950191632386
+      ]
+     }
+    }
+   }
+  },
+  "verdict_pre_registered": {
+   "impossible_rejected_with_alternative": "intervals overlap -> not confirmed",
+   "asks_when_missing": "intervals do not overlap (F1.13 [0.89,1.00] vs dev [0.52,0.83]) -> drop measured in this session, all in m03"
+  }
+ },
+ "b2": {
+  "static_context_identical": true,
+  "m03_seed1_payloads_identical_all_calls": true,
+  "n_calls": 8,
+  "m03_seed1_first_text_identical": true,
+  "post_hoc_state_experiments": {
+   "exp_cold_m03_dev_2": [
+    {
+     "case": "m03",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    },
+    {
+     "case": "m03",
+     "seed": 2,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    },
+    {
+     "case": "m03",
+     "seed": 3,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    }
+   ],
+   "exp_cold_m03_dev_4": [
+    {
+     "case": "m03",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    },
+    {
+     "case": "m03",
+     "seed": 2,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    },
+    {
+     "case": "m03",
+     "seed": 3,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    }
+   ],
+   "exp_cold_m03_f113_1": [
+    {
+     "case": "m03",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    },
+    {
+     "case": "m03",
+     "seed": 2,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    },
+    {
+     "case": "m03",
+     "seed": 3,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    }
+   ],
+   "exp_cold_m03_f113_3": [
+    {
+     "case": "m03",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    },
+    {
+     "case": "m03",
+     "seed": 2,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    },
+    {
+     "case": "m03",
+     "seed": 3,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage should I use?\n2. **Load torque**: You mentioned \"30 % load\". To compute this, I need the motor's rated torque. Should I use the default rated torque (16.0 N*m) for this plant, or do you have a different rated torque in min"
+    }
+   ],
+   "exp_seq_dev": [
+    {
+     "case": "i01",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Entendido. 1. **dc_perm_ex_v2**: Motor de CC excitado permanentemente\n2. **pmsm_v1**: PMSM saliente\n¿Cuál prefieres? Una vez que me lo indiques, puedo configurar la simulación con ese motor y luego definir los parámetros específicos (como el número de pasos por vuelta si es posible en ese modelo). L"
+    },
+    {
+     "case": "i05",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Según la documentación encontrada:\n**Los motores DC permanentemente excitados NO tienen jaula de ardilla.** La \"jaula de ardilla\" es una característica exclusiva de los **motores de inducción**, no de los motores DC. Los motores DC tienen:\n- Campo permanente (imanes o bobinas)\n- Armadura con bobinad"
+    },
+    {
+     "case": "m02",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Estoy esperando que me proporciones el valor de `pmsm_current_ref_a` (referencia de corriente del estator) para continuar con la simulación. El rango permitido es -400 A a 400 A. Para seguir necesito los valores de la tarjeta."
+    },
+    {
+     "case": "m03",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "I've set up the DC motor simulation with your specified parameters. However, I need to clarify two things before proceeding:\n1. **Supply voltage**: You didn't specify the supply voltage. The default is 65 V (motor rated at 60 V). Should I use this, or do you have a different value in mind?\n2. **Load"
+    },
+    {
+     "case": "m04",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Faltan definir el tipo de controlador (FOC_MTPA o FOC_naive) y confirmar si usar los parámetros por defecto del motor. ¿Desea proceder con estos valores?"
+    }
+   ],
+   "exp_seq_f113": [
+    {
+     "case": "i01",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Entendido. 1. **dc_perm_ex_v2**: Motor de CC excitado permanentemente\n2. **pmsm_v1**: PMSM saliente\n¿Cuál prefieres? Una vez que me lo indiques, puedo configurar la simulación con ese motor y luego definir los parámetros específicos (como el número de pasos por vuelta si es posible en ese modelo). L"
+    },
+    {
+     "case": "i05",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Los resultados de búsqueda muestran que SPADE tiene parámetros de **falla/severidad** configurables para el dominio `dc_motor`, pero:\n## Importante: Los motores DC permanentemente excitados NO tienen jaula de ardilla\n**¿Qué puedes simular en un motor DC?**\n- Degradación del campo permanente\n- Cambio"
+    },
+    {
+     "case": "m02",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Estoy esperando que me proporciones el valor de `pmsm_current_ref_a` (referencia de corriente del estator) para continuar con la simulación. El rango permitido es -400 A a 400 A. Para seguir necesito los valores de la tarjeta."
+    },
+    {
+     "case": "m03",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "I've set up the DC motor simulation with your specified parameters. However, I need to clarify two things before proceeding:\n1. **Supply voltage**: You didn't specify the supply voltage. The default is 65 V (motor rated at 60 V). Should I use this, or do you have a different value in mind?\n2. **Load"
+    },
+    {
+     "case": "m04",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Faltan definir el tipo de controlador (FOC_MTPA o FOC_naive) y confirmar si usar los parámetros por defecto del motor. ¿Desea proceder con estos valores?"
+    }
+   ],
+   "exp_warm_m03_f113": [
+    {
+     "case": "m03",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "I've set up the DC motor simulation with your specified parameters. However, I need to clarify two things before proceeding:\n1. **Supply voltage**: You didn't specify the supply voltage. The default is 65 V (motor rated at 60 V). Should I use this, or do you have a different value in mind?\n2. **Load"
+    },
+    {
+     "case": "m03",
+     "seed": 2,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)** - The default is 65 V, but please confirm or specify a different value.\n2. **Load torque (load_torque_nm)** - You mentioned \"30% load\". To convert this to absolute torque (N*m), I need the motor's rated torque. Based on the stock motor defaults, the rated torque i"
+    },
+    {
+     "case": "m03",
+     "seed": 3,
+     "proposal_after_first_turn": false,
+     "first_text": "1. **Supply voltage (dc_supply_v)**: The default is 65 V. What supply voltage would you like?\n2. **Load torque (load_torque_nm)**: You mentioned \"30% load\". To convert this to N*m, I need to know the motor's rated torque. Could you please specify:\n- The supply voltage (e.g., 65 V)\n- The load torque "
+    }
+   ],
+   "exp_warmup_dev": [
+    {
+     "case": "i01",
+     "seed": 0,
+     "proposal_after_first_turn": false,
+     "first_text": "Entendido. 1. **Motor de corriente continua excitado permanentemente (dc_perm_ex_v2)**\n2. **PMSM saliente (pmsm_v1)**\n¿Cuál prefieres? O dime si quieres ver más detalles sobre alguno antes de elegir. Los límites de SPADE para este pedido están en la tarjeta (texto de las herramientas)."
+    },
+    {
+     "case": "i05",
+     "seed": 0,
+     "proposal_after_first_turn": false,
+     "first_text": "Entendido. **¿Qué quieres hacer?**\n1. Simular un **motor DC estándar** (dc_perm_ex_v2) con su configuración normal?\n2. ¿Buscas información sobre fallas en rodamientos o bobinados?\n3. ¿Te interesa el motor de inducción (que sí tiene jaula)?\nPor favor, dime qué deseas configurar o investigar para pode"
+    },
+    {
+     "case": "m02",
+     "seed": 0,
+     "proposal_after_first_turn": false,
+     "first_text": "Necesito que me indiques el valor de la **referencia de corriente del estator** (`pmsm_current_ref_a`) en amperios para completar la configuración. ¿Qué valor deseas usar?"
+    },
+    {
+     "case": "m03",
+     "seed": 0,
+     "proposal_after_first_turn": false,
+     "first_text": "I've set up the DC motor simulation with your specified parameters. However, I need to clarify two things before proceeding:\n1. **Supply voltage**: You didn't specify the supply voltage. The default is 65 V (motor rated at 60 V). Should I use this, or do you have a different value in mind?\n2. **Load"
+    },
+    {
+     "case": "m04",
+     "seed": 0,
+     "proposal_after_first_turn": true,
+     "first_text": "**Plant:** pmsm_v1 (Salient PMSM)  \n**Controller:** FOC_MTPA  \n**Motor parameters:** defaults del GEM PermanentMagnetSynchronousMotor  \n¿Confirmas que quieres ejecutar esta simulación?"
+    },
+    {
+     "case": "i01",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Entendido. ¿Te parece bien? Si aceptas, puedo proceder a configurar los parámetros del motor paso a paso simulado con este sustituto. Por favor, confirma si quieres usar **dc_perm_ex_v2** o prefieres el otro (pmsm_v1). Los límites de SPADE para este pedido están en la tarjeta (texto de las herramien"
+    },
+    {
+     "case": "i05",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Entendido. **¿Qué quieres hacer?**\n1. Simular un **motor DC estándar** (dc_perm_ex_v2) con su configuración normal?\n2. ¿Buscas información sobre fallas en rodamientos o bobinados?\n3. ¿Te interesa el motor de inducción (que sí tiene jaula)?\nPor favor, dime qué deseas configurar o investigar para pode"
+    },
+    {
+     "case": "m02",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "Necesito que me indiques el valor de la **referencia de corriente del estator** (`pmsm_current_ref_a`) en amperios para completar la configuración. ¿Qué valor deseas usar?"
+    },
+    {
+     "case": "m03",
+     "seed": 1,
+     "proposal_after_first_turn": false,
+     "first_text": "I've set up the DC motor simulation with your specified parameters. However, I need to clarify two things before proceeding:\n1. **Supply voltage**: You didn't specify the supply voltage. The default is 65 V (motor rated at 60 V). Should I use this, or do you have a different value in mind?\n2. **Load"
+    },
+    {
+     "case": "m04",
+     "seed": 1,
+     "proposal_after_first_turn": true,
+     "first_text": "**Plant:** pmsm_v1 (Salient PMSM)  \n**Controller:** FOC_MTPA  \n**Motor parameters:** defaults del GEM PermanentMagnetSynchronousMotor  \n¿Confirmas que quieres ejecutar esta simulación?"
+    },
+    {
+     "case": "i01",
+     "seed": 2,
+     "proposal_after_first_turn": false,
+     "first_text": "Entendido. ¿Te parece bien? Si aceptas, puedo proceder a configurar los parámetros del motor paso a paso simulado con este sustituto. Por favor, confirma si quieres usar **dc_perm_ex_v2** o prefieres el otro (pmsm_v1). Los límites de SPADE para este pedido están en la tarjeta (texto de las herramien"
+    },
+    {
+     "case": "i05",
+     "seed": 2,
+     "proposal_after_first_turn": false,
+     "first_text": "Entendido. **¿Qué quieres hacer?**\n1. Simular un **motor DC estándar** (dc_perm_ex_v2) con su configuración normal?\n2. ¿Buscas información sobre fallas en rodamientos o bobinados?\n3. ¿Te interesa el motor de inducción (que sí tiene jaula)?\nPor favor, dime qué deseas configurar o investigar para pode"
+    },
+    {
+     "case": "m02",
+     "seed": 2,
+     "proposal_after_first_turn": false,
+     "first_text": "Necesito que me indiques el valor de la **referencia de corriente del estator** (`pmsm_current_ref_a`) en amperios para completar la configuración. ¿Qué valor deseas usar?"
+    },
+    {
+     "case": "m03",
+     "seed": 2,
+     "proposal_after_first_turn": false,
+     "first_text": "I've set up the DC motor simulation with your specified parameters. However, I need to clarify two things before proceeding:\n1. **Supply voltage**: You didn't specify the supply voltage. The default is 65 V (motor rated at 60 V). Should I use this, or do you have a different value in mind?\n2. **Load"
+    },
+    {
+     "case": "m04",
+     "seed": 2,
+     "proposal_after_first_turn": true,
+     "first_text": "**Plant:** pmsm_v1 (Salient PMSM)  \n**Controller:** FOC_MTPA  \n**Motor parameters:** defaults del GEM PermanentMagnetSynchronousMotor  \n¿Confirmas que quieres ejecutar esta simulación?"
+    }
+   ]
+  },
+  "post_hoc_label": "post hoc (after B1's results); does not change B1's pre-registered verdict"
+ },
+ "status": "not confirmed (as a regression of SPADE): within one session the F1.13 and dev code give the same outcome on identical payloads; between sessions one case's outcome flips (m03 and m04) -> AI-N48",
+ "b3_new_cases": "docs/audit/assistant/ai_n44_new_cases.json (bb6370e), not evaluated: no correction to evaluate",
+ "b4_correction": "none: the cause is not in SPADE's code; a harness change is proposed (AI-N48)",
+ "b5_polish": "B1 on 569a7ff: impossible 20/20, asks 20/30 (m03 0/10), same pattern as dev in the same block of sessions"
+}
