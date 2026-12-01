@@ -248,13 +248,14 @@ from driveflow.ai import envelope
 from driveflow.ai.custom_training import list_classifier_runs
 from driveflow.ai.registry import resolve
 speeds = [float(x) for x in sys.argv[2].split(",")]
+app = sys.argv[3]  # absolute (AI-N46): AppTest resolves a relative path against THIS file, which lives in the work directory
 promoted = resolve("dc_motor", "pc", "classifier").resolve()
 runs = [None] + [str(r["run_dir"]) for r in list_classifier_runs("dc_motor") if Path(r["run_dir"]).resolve() != promoted]
 out = []
 for run in runs:
     rdir = promoted if run is None else Path(run)
     for w in speeds:
-        at = AppTest.from_file("src/driveflow/viz/app.py", default_timeout=300); at.run(); at.switch_page("pages/ai_diagnostics.py").run()
+        at = AppTest.from_file(app, default_timeout=300); at.run(); at.switch_page("pages/ai_diagnostics.py").run()
         if run is not None:
             [s for s in at.selectbox if s.label == "Classifier"][0].set_value(run).run()
         at.slider(key="ia_omega_ref_slider").set_value(w).run()
@@ -284,7 +285,7 @@ def g6(args) -> dict:
     script = args.work / "g6_apptest.py"
     script.write_text(G6_APPTEST, encoding="utf-8")
     rows_file = args.work / "g6_sweep.json"
-    cmd = [sys.executable, str(script), str(rows_file), ",".join(str(s) for s in G6_SPEEDS)]
+    cmd = [sys.executable, str(script), str(rows_file), ",".join(str(s) for s in G6_SPEEDS), str(ROOT / "src" / "driveflow" / "viz" / "app.py")]
     code, out = sh(cmd, env=py_env(), timeout=4 * 3600)
     if code != 0 or not rows_file.exists():
         return gate("G6", "fail", "AppTest sweep", f"sweep failed: {last_line(out)}")
