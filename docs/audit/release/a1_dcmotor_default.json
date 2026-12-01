@@ -1,0 +1,48 @@
+{
+ "task": "A1 round 2026-12-01",
+ "decision": "D2",
+ "simulated": true,
+ "plant": "dc_perm_ex_v2",
+ "default_rad_s": {
+  "before": 300.0,
+  "after": 150.0
+ },
+ "before_commit": "af02eed",
+ "after_branch": "feat/A1-dcmotor-default-150",
+ "browser_default_values": {
+  "before": {
+   "dc_motor": {
+    "outside_box": true,
+    "no_diagnosis": true
+   },
+   "ai_diagnostics": {
+    "outside_box": false
+   },
+   "monitoring": {
+    "outside_box": false
+   }
+  },
+  "after": {
+   "dc_motor": {
+    "outside_box": false,
+    "no_diagnosis": false
+   },
+   "ai_diagnostics": {
+    "outside_box": false
+   },
+   "monitoring": {
+    "outside_box": false
+   }
+  }
+ },
+ "tests_changed": [
+  "tests/test_ai_n40_speed_grid_notice.py::test_dc_motor_ai_card_shows_the_notice_at_the_default_speed (sets 300.0 explicitly; no assertion changed)"
+ ],
+ "tests_new": "tests/test_a1_default_pages_diagnose.py",
+ "dc_page_tests_before_fix": {
+  "passed": 514,
+  "failed": 1,
+  "xfailed": 2,
+  "log": "/mnt/datos/spade/r1201/a1/dc_tests.txt"
+ }
+}

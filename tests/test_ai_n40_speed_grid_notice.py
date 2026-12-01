@@ -45,6 +45,7 @@ def test_ai_diagnostics_inside_the_grid_has_no_notice():
 
 def test_dc_motor_ai_card_shows_the_notice_at_the_default_speed():
     at = _page("dc_motor")
+    at.slider(key="dc_omega_ref_slider").set_value(300.0).run()  # 2026-12-01 (D2): the DC Motor default moved from 300 to 150 rad/s; this test keeps 300
     at.slider(key="dc_duration_slider").set_value(1.0).run()
     at.button(key="dc_run_button").click().run()
     assert not at.exception

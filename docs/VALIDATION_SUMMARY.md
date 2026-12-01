@@ -718,3 +718,9 @@ Local LLM `qwen3.5:9b` through Ollama. Each benchmark had its thresholds committ
 | **Open** | S-21 (v1 plants); AI-N13, AI-N14, AI-N15, AI-N16, AI-N17, AI-N20, AI-N21, AI-N24, AI-N25; AI-N27 (ESP32); AI-N28, AI-N29 (ESP32), AI-N30; AI-N36; **AI-N44** (assistant regression) |
 
 **Next free IDs: S-25 and AI-N45.**
+
+### 14.10 Round of 2026-12-01 (v0.2.3, AI-N44, road to the beta)
+
+| Task | Result | Evidence |
+|---|---|---|
+| A1, DC Motor default | **Done (D2).** The DC Motor page defaults to 150 rad/s (was 300, above the trained envelope: its AI card opened on "no diagnosis"). Page only; `Scenario` and the data scripts unchanged. Every page with a prediction shows one with its defaults | [`audit/release/a1_dcmotor_default.md`](audit/release/a1_dcmotor_default.md); `tests/test_a1_default_pages_diagnose.py` |
