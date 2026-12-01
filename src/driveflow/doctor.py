@@ -1,7 +1,8 @@
 """``spade doctor``: checks this computer for SPADE and says, in plain words, what to do about each problem.
 
     spade doctor            # one line per check: OK / WARN / FAIL, the detail and the suggested action
-    spade doctor --json     # the same, machine-readable (used by the beta tester kit, scripts/beta/collect_report.py)
+    spade doctor --json     # the same, machine-readable
+    spade doctor --report   # the beta tester report (driveflow.beta_report; also scripts/beta/collect_report.py)
     python -m driveflow.doctor [--json]
 
 Round 2026-12-01, task C1. Standard library only: no new dependency. Nothing is written except a temporary file in
@@ -275,8 +276,14 @@ def format_text(checks: list[Check]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if "--report" in argv:  # C7: the beta tester report (driveflow.beta_report)
+        from driveflow import beta_report
+
+        return beta_report.main([a for a in argv if a != "--report"])
     ap = argparse.ArgumentParser(prog="spade doctor", description="Check this computer for SPADE: OK / WARN / FAIL with a suggested action per line.")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
+    ap.add_argument("--report", action="store_true", help="write the beta tester report (a zip; see docs/BETA_TESTING.md)")
     ap.add_argument("--port", type=int, default=DEFAULT_GUI_PORT, help=f"the GUI port to check (default {DEFAULT_GUI_PORT})")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # a Windows console or pipe in cp1252 must not crash on a non-ASCII model name or path
