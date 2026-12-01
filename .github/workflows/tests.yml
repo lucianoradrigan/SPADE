@@ -85,6 +85,17 @@ jobs:
           TF_CPP_MIN_LOG_LEVEL: "2"
         run: python scripts/ci_check_doctor.py
 
+      # C2 (round 2026-12-01, D9): the `spade` command itself (entry point installed by pip install -e .).
+      # scripts/smoke_test.py --launch above already starts the server with `spade gui`; the compat tests
+      # below run spade gui/doctor/mcp from a folder with spaces and non-ASCII characters (cmd and PowerShell
+      # on Windows) and the MCP server on a cp1252 pipe (AI-N45).
+      - name: spade command (version and doctor)
+        env:
+          TF_CPP_MIN_LOG_LEVEL: "2"
+        run: |
+          spade --version
+          python scripts/ci_check_doctor.py spade doctor
+
       - name: Compatibility tests
         env:
           TF_CPP_MIN_LOG_LEVEL: "2"

@@ -20,6 +20,10 @@ dependencies = [
     "ai-edge-litert; sys_platform != 'darwin' or platform_machine != 'x86_64'",
 ]
 
+[project.scripts]
+# Decision D9 (2026-12-01): `spade gui`, `spade doctor`, `spade mcp`. The existing commands keep working.
+spade = "driveflow.spade_cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest"]
 viz = ["streamlit", "plotly"]

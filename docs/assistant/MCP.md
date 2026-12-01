@@ -101,6 +101,22 @@ The paths below are those of the reference machine: change them to your checkout
 }
 ```
 
+Since 2026-12-01 (decision D9) the same server is also `spade mcp`. With the `spade` command installed (`uv pip install -e .`), the entry can be:
+
+```json
+{
+  "mcpServers": {
+    "spade": {
+      "command": "/path/to/SPADE/.venv/bin/spade",
+      "args": ["mcp"],
+      "env": { "TF_CPP_MIN_LOG_LEVEL": "3" }
+    }
+  }
+}
+```
+
+On Windows the command is `C:\path\to\SPADE\.venv\Scripts\spade.exe` (in the JSON file, every `\` is written `\\`). Before 2026-12-01 the server died on Windows on the first answer with a character outside cp1252 (AI-N45, corrected: the server now reads and writes UTF-8 whatever the pipe's default).
+
 Restart Claude Desktop. The tools icon should list **spade** with 10 tools.
 
 **Three 5-minute checks**

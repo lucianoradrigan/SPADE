@@ -213,6 +213,11 @@ class Server:
 
 
 def main() -> int:
+    # AI-N45 (2026-12-01): MCP stdio is UTF-8 JSON-RPC. Python opens a pipe with the locale encoding (cp1252 on
+    # Windows), and the first tool answer with a character outside it ('→', 'Ω', '≈') killed the server.
+    for stream in (sys.stdin, sys.stdout):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     Server().serve()
     return 0
 
