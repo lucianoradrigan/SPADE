@@ -20,11 +20,11 @@ One guide for the three systems: install, check your computer, open the interfac
 
 ## Linux (Ubuntu and similar)
 
-**1. Tools.** Git and curl:
+**1. Tools.** Git, curl and zstd (the Ollama installer needs zstd):
 
 ```bash
 sudo apt update
-sudo apt install -y git curl
+sudo apt install -y git curl zstd
 ```
 
 **2. `uv`**, which installs the right Python by itself:
