@@ -1,0 +1,22 @@
+{
+ "what": "connection (plumbing) check, NOT a quality measurement; quality is measured only with qwen3.5:9b",
+ "model": "qwen3:0.6b",
+ "base_url": "http://127.0.0.1:11500",
+ "base_url_source": "OLLAMA_HOST",
+ "request": "Simulate the stock DC motor with a PI controller at 100 rad/s for 0.1 s.",
+ "ollama_version": "0.40.13",
+ "latency_s": 8.7,
+ "model_calls": 6,
+ "tool_calls": 5,
+ "stopped": "errors",
+ "reply_chars": 98,
+ "reply_excerpt": "{\"name\": \"set_mode\", \"arguments\": {\"mode\":\"objective\"}} To continue I need the values in the card.",
+ "tools_called": [
+  "set_mode",
+  "describe_plant",
+  "describe_plant",
+  "describe_plant",
+  "describe_plant"
+ ],
+ "ok": true
+}

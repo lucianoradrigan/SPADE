@@ -70,3 +70,9 @@ attached unedited (`f1_13_false_statement_review.json`). The verdict goes into `
 - `experiments/report_f1_2_llm_client.py`, `report_f1_3_loop_policy.py`, `report_f1_10_demo.py`:
   checks from the phase-1 tasks. See the header of each script for its command and output.
 - `pytest --run-llm -m llm`: the tests that call the real model.
+
+## Connection check in CI (C4, 2026-12-01): connection, not quality
+
+`validation-scheduled.yml`, job `ollama-plumbing` (weekly; Ubuntu, and macOS with `continue-on-error`): installs Ollama, downloads a **small** model (`qwen3:0.6b`) and runs one real assistant turn through `OLLAMA_HOST` with `scripts/ci_ollama_plumbing.py`. It passes when at least one model call goes to the server and comes back. **It checks the connection, not the quality:** the small model's answers are recorded and not judged, and they say nothing about SPADE's assistant. The assistant's quality is measured only with the pinned `qwen3.5:9b`, by hand, on a GPU (the benchmarks above). Run by hand with `gh workflow run validation-scheduled.yml -f only_ollama=true`.
+
+Local run (2026-12-01, a user-level `ollama serve` on port 11500 with `CUDA_VISIBLE_DEVICES=""` and its own model folder, not the system service): connection OK, 6 model calls, 36 s; the small model's turn stopped on tool errors (quality, not judged).
