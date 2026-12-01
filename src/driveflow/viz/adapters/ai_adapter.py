@@ -128,7 +128,7 @@ def classify_last_window(domain: str, df, speed_rad_s: float | None = None) -> d
 
 
 def run_metrics(run_dir) -> dict:
-    with (run_dir / "metrics.json").open() as f:
+    with (run_dir / "metrics.json").open(encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -197,7 +197,7 @@ def ood_validation_report(run_dir: Path, metrics: dict, report_dir: Path = OOD_R
         run_rel = str(run_dir)
     for path in sorted(report_dir.glob("ood_detector*.json")):
         try:
-            data = json.loads(path.read_text())
+            data = json.loads(path.read_text(encoding="utf-8"))
             res = data["eval"]["methods"][method]
         except (OSError, ValueError, KeyError):
             continue

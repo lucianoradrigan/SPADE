@@ -151,7 +151,7 @@ def artifact_text(run: Run, name: str) -> str | None:
     if art is None:
         return None
     path = RunStore().artifact_path(art)
-    return path.read_text() if path.exists() else None
+    return path.read_text(encoding="utf-8") if path.exists() else None
 
 
 def dataset_zip(run: Run) -> bytes:

@@ -27,7 +27,7 @@ NATIVE_PLANTS = ("dc_perm_ex_v1", "dc_pmg132_v1", "dc_perm_ex_v2", "dc_pmg132_v2
 
 @lru_cache(maxsize=1)
 def load_catalog() -> dict:
-    with CATALOG_PATH.open() as f:
+    with CATALOG_PATH.open(encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 

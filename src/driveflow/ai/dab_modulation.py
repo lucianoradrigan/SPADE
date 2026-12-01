@@ -24,7 +24,7 @@ def load_run(run_dir) -> tuple:
 
     run_dir = Path(run_dir)
     config = load_dab_config(run_dir / "config.yaml")
-    metrics = json.loads((run_dir / "metrics.json").read_text())
+    metrics = json.loads((run_dir / "metrics.json").read_text(encoding="utf-8"))
     model = build_dab_model(config)
     model.load_weights(run_dir / "model.weights.h5")
     return model, config, metrics

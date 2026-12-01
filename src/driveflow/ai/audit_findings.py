@@ -19,7 +19,7 @@ def load_audit_findings(run_dir) -> list:
     if not path.exists():
         return []
     try:
-        findings = json.loads(path.read_text()).get("findings", [])
+        findings = json.loads(path.read_text(encoding="utf-8")).get("findings", [])
     except (json.JSONDecodeError, AttributeError):
         return [{"id": "unreadable", "severity": "high", "summary": f"{FINDINGS_FILE} is unreadable -- treat the recorded metrics as unverified.", "evidence": str(path), "date": None}]
     return [f for f in findings if isinstance(f, dict)]
@@ -49,11 +49,11 @@ def ensure_synthetic_class_finding(run_dir, classes, date: str | None = None) ->
     if not any(is_synthetic_class(c) for c in (classes or [])):
         return False
     path = Path(run_dir) / FINDINGS_FILE
-    data = json.loads(path.read_text()) if path.exists() else {"findings": []}
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"findings": []}
     if any(SYNTHETIC_LABEL in str(f.get("summary", "")) for f in data.get("findings", [])):
         return False
     import datetime as dt
 
     data.setdefault("findings", []).append({**SYNTHETIC_FINDING, "date": date or dt.date.today().isoformat()})
-    path.write_text(json.dumps(data, indent=2) + "\n")
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     return True

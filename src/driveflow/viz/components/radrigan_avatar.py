@@ -34,9 +34,9 @@ class UnknownAvatarState(ValueError):
 def _component():
     return st.components.v2.component(
         "radrigan_avatar",
-        html=(_DIR / "avatar.html").read_text(),
-        css=(_DIR / "avatar.css").read_text(),
-        js=(_DIR / "avatar.js").read_text(),
+        html=(_DIR / "avatar.html").read_text(encoding="utf-8"),
+        css=(_DIR / "avatar.css").read_text(encoding="utf-8"),
+        js=(_DIR / "avatar.js").read_text(encoding="utf-8"),
         isolate_styles=True,
     )
 

@@ -259,19 +259,19 @@ def save_candidate(result: TLResult, base: dict, decision: GateDecision, run_dir
     metadata. Status is always "candidate": nothing here touches the registry."""
     run_dir = Path(run_dir) if run_dir is not None else candidate_run_dir(base["run_dir"])
     run_dir.mkdir(parents=True, exist_ok=False)
-    base_cfg = yaml.safe_load((Path(base["run_dir"]) / "config.yaml").read_text()) or {}
+    base_cfg = yaml.safe_load((Path(base["run_dir"]) / "config.yaml").read_text(encoding="utf-8")) or {}
     classes = result.lineage.get("classes")
     if base_cfg.get("model_format") == KERAS_FORMAT:
         # Not rebuildable from a builder config: the full model travels with the run.
         base_cfg["num_classes"] = len(classes) if classes else base_cfg.get("num_classes")
         base_cfg["source"] = f"fine-tuned from {base['run_dir']}"
-        (run_dir / "config.yaml").write_text("# Transfer-learning candidate of a model.keras run. Architecture: model.keras.\n" + yaml.safe_dump(base_cfg, sort_keys=False))
+        (run_dir / "config.yaml").write_text("# Transfer-learning candidate of a model.keras run. Architecture: model.keras.\n" + yaml.safe_dump(base_cfg, sort_keys=False), encoding="utf-8")
         result.pipeline.model.save(run_dir / FULL_MODEL_FILE)
     elif classes and base_cfg.get("num_classes") != len(classes):
         # New output head on a SPADE builder model: same architecture with num_classes = K, so
         # the run stays rebuildable by build_classifier() (with_new_head keeps the layer names).
         base_cfg["num_classes"] = len(classes)
-        (run_dir / "config.yaml").write_text("# Base config with a new output head (feature transfer, new class vocabulary).\n" + yaml.safe_dump(base_cfg, sort_keys=False))
+        (run_dir / "config.yaml").write_text("# Base config with a new output head (feature transfer, new class vocabulary).\n" + yaml.safe_dump(base_cfg, sort_keys=False), encoding="utf-8")
     else:
         shutil.copyfile(Path(base["run_dir"]) / "config.yaml", run_dir / "config.yaml")
     result.pipeline.save_checkpoint(str(run_dir / "model.weights.h5"))
@@ -286,7 +286,7 @@ def save_candidate(result: TLResult, base: dict, decision: GateDecision, run_dir
     else:
         metrics.update({"test_rmse": m.get("rmse"), "test_mae": m.get("mae")})
     metrics.update({"n_test": result.test_evaluation["n_test_windows"], "fine_tuned_from": str(base["run_dir"]), "validation_passed": bool(result.report["passed"])})
-    (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, default=str))
+    (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2, default=str), encoding="utf-8")
     ensure_synthetic_class_finding(run_dir, metrics.get("classes"))
     lineage = {**result.lineage, "model_card": model_card or {}}
     _persist_candidate(
@@ -300,7 +300,7 @@ def update_gate_report(run_dir: Path, decision: GateDecision) -> None:
     """Re-persists the gate decision (e.g. after the reviewer approves a saved candidate)."""
     from driveflow.ai.promotion import GATE_REPORT_FILE
 
-    (Path(run_dir) / GATE_REPORT_FILE).write_text(json.dumps(decision.to_dict(), indent=2, default=str))
+    (Path(run_dir) / GATE_REPORT_FILE).write_text(json.dumps(decision.to_dict(), indent=2, default=str), encoding="utf-8")
 
 
 def promote_candidate(run_dir: Path, approved_by: str, registry_path=None):

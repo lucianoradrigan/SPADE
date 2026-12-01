@@ -140,7 +140,7 @@ def load_ruleset(path) -> RuleSet:
     violation -- malformed structure, unknown severity, invalid condition syntax, duplicate rule
     names -- so a bad rule fails here, not once an agent tries to act on it."""
     path = Path(path)
-    with path.open() as f:
+    with path.open(encoding="utf-8") as f:
         raw = yaml.safe_load(f)
     if not isinstance(raw, dict) or "domain" not in raw or "rules" not in raw:
         raise RuleValidationError(f"{path}: expected a mapping with 'domain' and 'rules' keys, got {raw!r}")

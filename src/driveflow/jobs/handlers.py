@@ -208,8 +208,8 @@ def plecs_sweep(ctx: JobContext) -> HandlerResult:
         rows = [{"condition_index": c["index"], "status": c["status"], **c["condition"], "seconds": c.get("seconds"), "error": c.get("error"), "file": c.get("file")} for c in conditions]
         table = pd.DataFrame(rows).to_csv(index=False)
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "conditions.csv").write_text(table)
-        (out_dir / "manifest.json").write_text(json.dumps({**manifest_doc, "n_conditions": n, "n_ok": metrics.get("n_ok", 0)}, indent=2))
+        (out_dir / "conditions.csv").write_text(table, encoding="utf-8")
+        (out_dir / "manifest.json").write_text(json.dumps({**manifest_doc, "n_conditions": n, "n_ok": metrics.get("n_ok", 0)}, indent=2), encoding="utf-8")
         ctx.write_artifact("conditions.csv", table.encode())
         ctx.write_artifact("manifest.json", json.dumps(manifest_doc, indent=2).encode())
         metrics["dataset_dir"] = str(out_dir.relative_to(batch.data_root().parent)) if out_dir.is_relative_to(batch.data_root().parent) else out_dir.name
@@ -671,7 +671,7 @@ def classifier_training(ctx: JobContext) -> HandlerResult:
     except Exception as exc:
         ctx.log(f"training failed: {type(exc).__name__}: {exc}")
         return HandlerResult(conditions=outcomes + [{**train_cond, "status": "failed", "error": f"{type(exc).__name__}: {exc}"}], metrics={"n_runs": n, "n_ok": n_ok})
-    m = json.loads((run_dir / "metrics.json").read_text())
+    m = json.loads((run_dir / "metrics.json").read_text(encoding="utf-8"))
     ctx.write_artifact("metrics.json", (run_dir / "metrics.json").read_bytes())
     ctx.write_artifact("training_request.json", (run_dir / "training_request.json").read_bytes())
     rel = run_dir.relative_to(REPO_ROOT).as_posix() if run_dir.is_relative_to(REPO_ROOT) else str(run_dir)

@@ -417,9 +417,9 @@ def export_c2000(model, metrics: dict, raw_windows: np.ndarray, out_dir, source_
     out_dir.mkdir(parents=True)
     for name in KIT_FILES:
         shutil.copy2(KIT_DIR / name, out_dir / name)
-    (out_dir / "spade_model.h").write_text(_model_h(plan, weights_digest[:12], len(classes)))
-    (out_dir / "spade_model.c").write_text(_model_c(plan, _levels(channels, metrics.get("level_scaling")), calibration, channels))
-    (out_dir / "test_vectors.h").write_text(_vectors_h(raw, expected))
+    (out_dir / "spade_model.h").write_text(_model_h(plan, weights_digest[:12], len(classes)), encoding="utf-8")
+    (out_dir / "spade_model.c").write_text(_model_c(plan, _levels(channels, metrics.get("level_scaling")), calibration, channels), encoding="utf-8")
+    (out_dir / "test_vectors.h").write_text(_vectors_h(raw, expected), encoding="utf-8")
 
     manifest = {
         "target": TARGET, "format": "float32 C (no quantization)", "source_run": source_run, "model_id": weights_digest[:12], "weights_sha256": weights_digest,
@@ -430,7 +430,7 @@ def export_c2000(model, metrics: dict, raw_windows: np.ndarray, out_dir, source_
         "reference_windows": len(raw), "memory": check_fits(plan, per_window * len(raw)),
         "macs_per_inference": _macs(plan), "kernels": sorted({fn for fn, _ in plan.calls}),
     }
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 

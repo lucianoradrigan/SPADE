@@ -593,7 +593,7 @@ class Draft:
 
 @lru_cache(maxsize=1)
 def _sim_cost() -> dict:
-    with SIM_COST_PATH.open() as f:
+    with SIM_COST_PATH.open(encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 

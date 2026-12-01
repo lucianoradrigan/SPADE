@@ -69,8 +69,8 @@ def list_runs(registry_path: Path = DEFAULT_REGISTRY_PATH) -> list:
         for metrics_path in sorted(paths):
             run_dir = metrics_path.parent
             try:
-                metrics = json.loads(metrics_path.read_text())
-                raw_cfg = yaml.safe_load((run_dir / "config.yaml").read_text())
+                metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+                raw_cfg = yaml.safe_load((run_dir / "config.yaml").read_text(encoding="utf-8"))
                 block = _detect_block(raw_cfg)
             except Exception as exc:  # malformed run directory: listed, flagged, never hidden
                 rows.append({"run_dir": run_dir, "error": str(exc), "domain": "?", "tier": "?", "block": "?", "status": "Unreadable"})
@@ -78,7 +78,7 @@ def list_runs(registry_path: Path = DEFAULT_REGISTRY_PATH) -> list:
             key = current.get(str(run_dir.resolve()))
             tl = is_transfer_learning_run(run_dir)
             gate = load_gate_report(run_dir) if tl else None
-            lineage = json.loads((run_dir / "lineage.json").read_text()) if (run_dir / "lineage.json").exists() else None
+            lineage = json.loads((run_dir / "lineage.json").read_text(encoding="utf-8")) if (run_dir / "lineage.json").exists() else None
             dep = deployment_status(run_dir)
             if key:
                 status = "Promoted (override)" if (lineage or {}).get("status") == "promoted_override" else "Promoted"

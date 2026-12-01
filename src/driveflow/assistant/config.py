@@ -68,7 +68,7 @@ def base_url_from_ollama_host(value: str) -> str:
 def load_config(path: Path | str | None = None, overrides: dict | None = None) -> dict:
     """configs/assistant.yaml, then OLLAMA_HOST (Ollama's standard variable, AI-N32), then explicit overrides.
     The loopback rule applies to whatever base_url results: a remote host still needs allow_remote_runtime."""
-    with Path(path or CONFIG_PATH).open() as f:
+    with Path(path or CONFIG_PATH).open(encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     cfg["base_url_source"] = "configs/assistant.yaml"
     if os.environ.get("OLLAMA_HOST", "").strip():

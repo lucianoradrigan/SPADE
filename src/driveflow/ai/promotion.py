@@ -165,10 +165,10 @@ def save_candidate(run_dir, lineage: dict, decision: GateDecision, extra_files: 
     run_dir = Path(run_dir)
     lineage = dict(lineage)
     lineage["status"] = "candidate"
-    (run_dir / LINEAGE_FILE).write_text(json.dumps(lineage, indent=2, default=str))
-    (run_dir / GATE_REPORT_FILE).write_text(json.dumps(decision.to_dict(), indent=2, default=str))
+    (run_dir / LINEAGE_FILE).write_text(json.dumps(lineage, indent=2, default=str), encoding="utf-8")
+    (run_dir / GATE_REPORT_FILE).write_text(json.dumps(decision.to_dict(), indent=2, default=str), encoding="utf-8")
     for name, payload in (extra_files or {}).items():
-        (run_dir / name).write_text(json.dumps(payload, indent=2, default=str))
+        (run_dir / name).write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
     return run_dir
 
 
@@ -176,7 +176,7 @@ def load_gate_report(run_dir) -> dict | None:
     path = Path(run_dir) / GATE_REPORT_FILE
     if not path.exists():
         return None
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def is_transfer_learning_run(run_dir) -> bool:
@@ -188,7 +188,7 @@ def is_transfer_learning_run(run_dir) -> bool:
     metrics = run_dir / "metrics.json"
     if metrics.exists():
         try:
-            return bool(json.loads(metrics.read_text()).get("fine_tuned_from"))
+            return bool(json.loads(metrics.read_text(encoding="utf-8")).get("fine_tuned_from"))
         except json.JSONDecodeError:
             return True  # unreadable metrics -> treat as untrusted, gate applies
     return False
@@ -203,13 +203,13 @@ def reevaluate_persisted(run_dir, require_human_approval: bool = True) -> GateDe
     gate = load_gate_report(run_dir)
     if not (lineage_path.exists() and report_path.exists() and gate):
         return None
-    lineage = json.loads(lineage_path.read_text())
+    lineage = json.loads(lineage_path.read_text(encoding="utf-8"))
     approver = gate.get("approved_by")
     return PromotionGate(require_human_approval=require_human_approval).evaluate(
         dataset_summary=lineage.get("dataset_summary"),
         split_manifest=lineage.get("split"),
         test_evaluation=lineage.get("test_protocol"),
-        validation_report=json.loads(report_path.read_text()),
+        validation_report=json.loads(report_path.read_text(encoding="utf-8")),
         base_unchanged=lineage.get("base_unchanged"),
         lineage=lineage,
         human_approval={"approved": bool(approver), "approved_by": approver},

@@ -25,7 +25,7 @@ HELP = "Commands: /run (confirm the last proposal), /draft (show the draft), /wo
 
 
 def system_prompt() -> str:
-    return PROMPT_PATH.read_text()
+    return PROMPT_PATH.read_text(encoding="utf-8")
 
 
 def build_agent(client=None, config: dict | None = None, on_event=None):

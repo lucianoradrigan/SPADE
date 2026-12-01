@@ -65,7 +65,7 @@ def validate(guide: dict, pages: dict) -> list[str]:
 
 @lru_cache(maxsize=1)
 def load_guide(path: Path = GUIDE_PATH) -> dict:
-    guide = yaml.safe_load(Path(path).read_text())
+    guide = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     problems = validate(guide, registered_pages())
     if problems:
         raise ValueError("configs/algorithm_guide.yaml is invalid: " + "; ".join(problems))

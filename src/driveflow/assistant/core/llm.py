@@ -217,7 +217,7 @@ class ReplayClient:
 
     def __init__(self, cassette: dict | str | Path, *, strict: bool = True):
         if not isinstance(cassette, dict):
-            cassette = json.loads(Path(cassette).read_text())
+            cassette = json.loads(Path(cassette).read_text(encoding="utf-8"))
         if cassette.get("format") != CASSETTE_FORMAT:
             raise CassetteMismatch(f"cassette format {cassette.get('format')!r}, expected {CASSETTE_FORMAT}")
         self.cassette = cassette

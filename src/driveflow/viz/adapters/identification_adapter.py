@@ -54,7 +54,7 @@ def validation_summary(estimator: str, noise_pct: float, path: Path = REPORT_PAT
     """The validation report's rows for this estimator at the closest evaluated noise level, or None
     if the report does not exist."""
     try:
-        rep = json.loads(path.read_text())
+        rep = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
     rows = [r for r in rep.get("summary", []) if r["estimator"] == estimator]

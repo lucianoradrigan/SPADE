@@ -71,7 +71,7 @@ def engine_report() -> dict:
 def b3_verdicts(path: Path = B3_REPORT) -> dict:
     """{model: {"verdict", "failed_criteria", "sha256"}} from the B3 report; {} when it is missing."""
     try:
-        d = json.loads(Path(path).read_text())
+        d = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
     fmus = (d.get("fmu_manifest") or {}).get("fmus", {})
@@ -618,7 +618,7 @@ def _index_path() -> Path:
 def published() -> dict:
     idx = _index_path()
     try:
-        return json.loads(idx.read_text()) if idx.exists() else {}
+        return json.loads(idx.read_text(encoding="utf-8")) if idx.exists() else {}
     except (OSError, json.JSONDecodeError):
         return {}
 
@@ -635,7 +635,7 @@ def publish(p, root=None) -> str:
     data = published()
     data[env_id] = {"profile_id": p.profile_id, "version": p.version, "spec": env_spec(p), "fmu_sha256": p.file_hash, "config_hash": config_hash(p)}
     idx.parent.mkdir(parents=True, exist_ok=True)
-    idx.write_text(json.dumps(data, indent=2))
+    idx.write_text(json.dumps(data, indent=2), encoding="utf-8")
     registry.register_fmu_profile(env_id, data[env_id])
     _replace(p, root, published_env_id=env_id, _status="published")
     return env_id

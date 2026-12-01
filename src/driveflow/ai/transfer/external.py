@@ -169,11 +169,11 @@ def import_model(file_bytes: bytes, filename: str, domain: str, channels: list, 
             model.save_weights(run_dir / "model.weights.h5")
             (run_dir / "config.yaml").write_text("# Imported third-party model (driveflow.ai.transfer.external). Architecture: model.keras.\n" + yaml.safe_dump({
                 "model_format": KERAS_FORMAT, "block": "classifier", "domain": domain, "tier": "pc", "input_window": info["input_window"],
-                "num_classes": info["n_classes"], "source": f"upload:{filename}"}, sort_keys=False))
+                "num_classes": info["n_classes"], "source": f"upload:{filename}"}, sort_keys=False), encoding="utf-8")
             (run_dir / "metrics.json").write_text(json.dumps({
                 "kind": "classifier", "domain": domain, "tier": "pc", "channels": list(channels), "classes": classes, "origin": "EXTERNAL",
                 "status": "imported (not evaluated in SPADE, not promoted)", "source_file": filename, "source_sha256": sha, "source_format": info["format"],
-                "preprocessing": "SPADE per-window z-score per channel (the model's original preprocessing is unknown)"}, indent=2))
+                "preprocessing": "SPADE per-window z-score per channel (the model's original preprocessing is unknown)"}, indent=2), encoding="utf-8")
             ensure_synthetic_class_finding(run_dir, classes)
         except Exception:
             shutil.rmtree(run_dir, ignore_errors=True)

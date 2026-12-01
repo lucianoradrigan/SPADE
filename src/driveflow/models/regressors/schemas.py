@@ -88,7 +88,7 @@ def load_forecaster_config(path) -> ForecasterConfig:
     """Loads and validates one forecaster config YAML file. Raises ForecasterConfigError on any
     schema violation -- including a tier/recurrent_type combination the design doc forbids."""
     path = Path(path)
-    with path.open() as f:
+    with path.open(encoding="utf-8") as f:
         raw = yaml.safe_load(f)
     if not isinstance(raw, dict):
         raise ForecasterConfigError(f"{path}: expected a mapping, got {raw!r}")

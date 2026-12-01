@@ -46,7 +46,7 @@ def _words(s: str) -> set:
 
 def _read(rel: str) -> str:
     p = REPO / rel
-    return p.read_text(errors="replace") if p.exists() else ""
+    return p.read_text(errors="replace", encoding="utf-8") if p.exists() else ""
 
 
 @lru_cache(maxsize=1)
@@ -109,7 +109,7 @@ def lookup(text: str, limit: int = 3) -> list:
 def known_ids() -> frozenset:
     ids = set()
     for f in (REPO / "docs").glob("*.md"):
-        ids |= set(ID_RE.findall(f.read_text(errors="replace")))
+        ids |= set(ID_RE.findall(f.read_text(errors="replace", encoding="utf-8")))
     return frozenset(ids)
 
 

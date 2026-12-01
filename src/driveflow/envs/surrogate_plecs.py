@@ -64,7 +64,7 @@ def load_dataset(dataset_dir) -> tuple[dict, list[dict]]:
     {condition_index, v_in_v, load_resistance_ohm, model_vars, duty (n,), x (n+1, 2) [i_L, v_out],
     consistency}. Raises SurrogateSourceError with what to change."""
     d = Path(dataset_dir)
-    meta = json.loads((d / "manifest.json").read_text())
+    meta = json.loads((d / "manifest.json").read_text(encoding="utf-8"))
     man = mf.from_dict(meta["interface"])
     if man.excitation is None or man.surrogate is None:
         raise SurrogateSourceError("this sweep's manifest has no 'excitation' and 'surrogate' blocks: it cannot feed a surrogate "
@@ -157,7 +157,7 @@ def fit(dataset_dir, seed: int = 0, epochs: int = 30, out_root: Path | None = No
         n += 1
     out = base / f"{dt.date.today().isoformat()}_run{n:02d}"
     out.mkdir(parents=True)
-    (out / "surrogate.json").write_text(json.dumps(surrogate, indent=1, default=float))
+    (out / "surrogate.json").write_text(json.dumps(surrogate, indent=1, default=float), encoding="utf-8")
     return out, surrogate
 
 
@@ -173,10 +173,10 @@ def publish(profile_id: str, surrogate_dir, root: Path | None = None) -> str:
 
     env_id = env_id_for(profile_id)
     idx = _index_path(root)
-    data = json.loads(idx.read_text()) if idx.exists() else {}
+    data = json.loads(idx.read_text(encoding="utf-8")) if idx.exists() else {}
     data[env_id] = {"profile_id": profile_id, "surrogate_dir": str(Path(surrogate_dir).resolve())}
     idx.parent.mkdir(parents=True, exist_ok=True)
-    idx.write_text(json.dumps(data, indent=2))
+    idx.write_text(json.dumps(data, indent=2), encoding="utf-8")
     registry.register_dynamic(env_id, profile_id, str(Path(surrogate_dir).resolve()))
     return env_id
 
@@ -186,6 +186,6 @@ def published(root: Path | None = None) -> dict:
     if not idx.exists():
         return {}
     try:
-        return {k: v for k, v in json.loads(idx.read_text()).items() if (Path(v["surrogate_dir"]) / "surrogate.json").exists()}
+        return {k: v for k, v in json.loads(idx.read_text(encoding="utf-8")).items() if (Path(v["surrogate_dir"]) / "surrogate.json").exists()}
     except (OSError, json.JSONDecodeError, KeyError):
         return {}

@@ -45,7 +45,7 @@ class DabPerformanceConfig:
 
 
 def load_dab_config(path) -> DabPerformanceConfig:
-    raw = yaml.safe_load(Path(path).read_text())
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise DabConfigError(f"{path}: expected a mapping")
     raw = dict(raw)

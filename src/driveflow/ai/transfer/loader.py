@@ -53,9 +53,9 @@ class ModelLoader:
         run_dir = resolve(self.domain, self.tier, self.block, registry_path=self.registry_path) if run_dir is None else Path(run_dir)
         if not run_dir.is_absolute():
             run_dir = REPO_ROOT / run_dir
-        with (run_dir / "metrics.json").open() as f:
+        with (run_dir / "metrics.json").open(encoding="utf-8") as f:
             metrics = json.load(f)
-        with (run_dir / "config.yaml").open() as f:
+        with (run_dir / "config.yaml").open(encoding="utf-8") as f:
             config = yaml.safe_load(f)
         return {"run_dir": run_dir, "config": config, "metrics": metrics}
 
