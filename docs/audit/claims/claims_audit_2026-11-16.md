@@ -38,5 +38,6 @@ Classes: reproduced = re-run here (< 10 min) and matched; evidence_only = an evi
 - **AI-N43 (C13):** the ESP32 low-speed notice in the GUI quoted the never-shipped B4 candidate's int8 numbers as the shipped model's. Registered and corrected on `dev` (`54a7606`, `tests/test_ai_n43_esp32_notice.py`) before the v0.2.2 gates.
 - **C08 caveat (AI-N42):** the v0.2.1 G6 is reproduced, but it covered only the promoted PC model.
 - **C16 (stale):** `VALIDATION_SUMMARY.md` §2 still opens the PMSM row with the 3-substep default; left for Luciano (B2 does not edit documents).
+  - **Corrected 2026-12-01 (task A2, decision D3):** §2 now states `EULER_NSTEPS = 10` (since 2026-10-20, S-13), ≈ 841 rad/s, 5.3 % at 314 rad/s. Command: `PYTHONPATH=src:. python -c "from driveflow.control.classical import pmsm_foc as p; print(p.EULER_NSTEPS, p.default_ode_solver().nsteps)"` → `10 10`; `pytest tests/simulation/test_pmsm_numerics.py tests/simulation/test_gem_equivalence.py` → 18 passed. The classification above (stale on 2026-11-16) is kept as measured.
 
 Machine: Linux, Python 3.12, while the v0.2.2 gates ran (timings not comparable).

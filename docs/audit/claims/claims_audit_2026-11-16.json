@@ -173,7 +173,17 @@
       "evidence": "src/driveflow/control/classical/pmsm_foc.py EULER_NSTEPS",
       "command": "read the code",
       "result": "EULER_NSTEPS = 10, the default since 2026-10-20 (S-13), as the same row's last column says",
-      "note": "The first column describes the 2026-10-19 state; not corrected here (B2 does not edit documents)"
+      "note": "The first column describes the 2026-10-19 state; not corrected here (B2 does not edit documents)",
+      "correction": {
+        "date": "2026-12-01",
+        "task": "A2",
+        "decision": "D3",
+        "status": "corrected",
+        "command": "PYTHONPATH=src:. python -c \"from driveflow.control.classical import pmsm_foc as p; print(p.EULER_NSTEPS, p.default_ode_solver().nsteps)\"",
+        "output": "10 10",
+        "tests": "tests/simulation/test_pmsm_numerics.py tests/simulation/test_gem_equivalence.py: 18 passed",
+        "file": "docs/VALIDATION_SUMMARY.md section 2, PMSM / FOC row"
+      }
     },
     {
       "id": "C17",
