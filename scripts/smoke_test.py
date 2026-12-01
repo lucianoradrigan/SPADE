@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import os
 import platform
+import shutil
 import socket
 import subprocess
 import sys
@@ -167,7 +168,9 @@ def _free_port() -> int:
 @check("2b. Streamlit server answers its health endpoint")
 def check_server(timeout_s: float = 120.0):
     port = _free_port()
-    cmd = [sys.executable, "-m", "streamlit", "run", str(APP), "--server.headless", "true", "--server.port", str(port), "--browser.gatherUsageStats", "false"]
+    # C2 (2026-12-01): through the `spade` command when it is installed (pip install -e .), as a user would start it
+    spade = shutil.which("spade")
+    cmd = [spade, "gui", "--port", str(port)] if spade else [sys.executable, "-m", "streamlit", "run", str(APP), "--server.headless", "true", "--server.port", str(port), "--browser.gatherUsageStats", "false"]
     proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=ROOT)
     try:
         deadline = time.time() + timeout_s
@@ -178,7 +181,7 @@ def check_server(timeout_s: float = 120.0):
                 with urllib.request.urlopen(f"http://127.0.0.1:{port}/_stcore/health", timeout=2) as r:
                     body = r.read().decode().strip()
                     if r.status == 200 and body == "ok":
-                        return f"http://127.0.0.1:{port} -> ok"
+                        return f"http://127.0.0.1:{port} -> ok ({'spade gui' if spade else 'streamlit run'})"
             except OSError:
                 time.sleep(1.0)
         raise AssertionError(f"no health answer within {timeout_s:.0f} s")

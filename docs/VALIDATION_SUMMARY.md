@@ -717,7 +717,7 @@ Local LLM `qwen3.5:9b` through Ollama. Each benchmark had its thresholds committ
 | **Closed (negative)** | AI-N22, AI-N23 |
 | **Open** | S-21 (v1 plants); AI-N13, AI-N14, AI-N15, AI-N16, AI-N17, AI-N20, AI-N21, AI-N24, AI-N25; AI-N27 (ESP32); AI-N28, AI-N29 (ESP32), AI-N30; AI-N36; **AI-N44** (assistant regression) |
 
-**Next free IDs: S-25 and AI-N45.**
+**Next free IDs: S-25 and AI-N46** (AI-N45 assigned 2026-12-01, §14.10).
 
 ### 14.10 Round of 2026-12-01 (v0.2.3, AI-N44, road to the beta)
 
@@ -725,3 +725,5 @@ Local LLM `qwen3.5:9b` through Ollama. Each benchmark had its thresholds committ
 |---|---|---|
 | A1, DC Motor default | **Done (D2).** The DC Motor page defaults to 150 rad/s (was 300, above the trained envelope: its AI card opened on "no diagnosis"). Page only; `Scenario` and the data scripts unchanged. Every page with a prediction shows one with its defaults | [`audit/release/a1_dcmotor_default.md`](audit/release/a1_dcmotor_default.md); `tests/test_a1_default_pages_diagnose.py` |
 | A2, VS §2 PMSM text | **Done (D3).** The PMSM row of §2 said "Euler with 3 substeps, ≈460 rad/s" (2026-10-19 state); it now gives the current default (10 substeps since 2026-10-20, S-13). Claim C16 of B2 marked corrected | [`audit/claims/claims_audit_2026-11-16.md`](audit/claims/claims_audit_2026-11-16.md) C16 |
+| C1, `spade doctor` | **Done.** OS, Python, installed vs source version (stale `.venv`), dependencies, workspace, GUI port, Ollama/model/digest, RAM, GPU; OK/WARN/FAIL with an action per line; `--json`. CI: on the 3 OS without Ollama the assistant is WARN and the installation checks OK | `src/driveflow/doctor.py`; `tests/test_doctor.py`; `scripts/ci_check_doctor.py` |
+| C2, `spade` command | **Done (D9).** `spade gui`, `spade doctor`, `spade mcp`; tested from a folder with spaces and non-ASCII characters, through cmd and PowerShell on Windows (CI). Found and corrected **AI-N45**: the MCP server died on Windows on the first non-cp1252 character | `src/driveflow/spade_cli.py`; `tests/compat/test_spade_cli.py`; `tests/assistant/test_ai_n45_mcp_utf8.py`; `AI_TECHNICAL_AUDIT.md` §13.18 |
