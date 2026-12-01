@@ -717,7 +717,7 @@ Local LLM `qwen3.5:9b` through Ollama. Each benchmark had its thresholds committ
 | **Closed (negative)** | AI-N22, AI-N23 |
 | **Open** | S-21 (v1 plants); AI-N13, AI-N14, AI-N15, AI-N16, AI-N17, AI-N20, AI-N21, AI-N24, AI-N25; AI-N27 (ESP32); AI-N28, AI-N29 (ESP32), AI-N30; AI-N36; **AI-N44** (assistant regression) |
 
-**Next free IDs: S-25 and AI-N49** (AI-N45 to AI-N48 assigned 2026-12-01, §14.10).
+**Next free IDs: S-25 and AI-N50** (AI-N45 to AI-N49 assigned 2026-12-01, §14.10).
 
 ### 14.10 Round of 2026-12-01 (v0.2.3, AI-N44, road to the beta)
 
@@ -734,3 +734,4 @@ Local LLM `qwen3.5:9b` through Ollama. Each benchmark had its thresholds committ
 | C3, interface in a browser on 3 OS | **Done.** CI job `gui-browser` (Ubuntu, Windows, macOS; push to `dev`/`main` and by hand): `spade gui`, the 18 pages, one simulation per page that has one, SIMULATED / AI SUGGESTION labels, the no-diagnosis box at 350 rad/s, a whole assistant turn with the avatar on a cassette. `playwright` in `[dev]` only (D8). Local: 21 passed | `tests/browser/test_gui_cross_os.py`; `.github/workflows/tests.yml` |
 | C4, Ollama connection in CI | **Done.** Weekly job `ollama-plumbing` (Ubuntu; macOS with continue-on-error): small model, one real turn through `OLLAMA_HOST`; **connection, not quality** | `scripts/ci_ollama_plumbing.py`; `docs/assistant/BENCHMARKS.md` |
 | C7, tester kit | **Done.** `spade doctor --report`: a zip with an explicit list of what it includes and never includes, anonymized; `docs/BETA_TESTING.md` (five tasks in 20 minutes) | `src/driveflow/beta_report.py`; `tests/test_beta_report.py` |
+| C6, INSTALL.md | **Done.** One guide for Linux, Windows and macOS; the Linux section followed word for word in a clean isolated Ubuntu 24.04 container as a new user (steps 1–8): one improvisation found and fixed (the Ollama installer needs `zstd`); first assistant turn in Chrome, 464.6 s CPU only. Found **AI-N49** (avatar keeps a recovered tool error). Windows and macOS not run on real machines | [`audit/install/install_guide_2026-12-01.md`](audit/install/install_guide_2026-12-01.md) |

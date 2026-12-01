@@ -16,6 +16,8 @@ Write down, for each task: did it work, how long it took, and anything surprisin
 | 4 | **The assistant, configuration mode.** Open **Assistant** and type, in your own words, a simulation you want, for example: *"Run the standard DC motor with a PI controller at 120 rad/s for 0.3 s"*. Check the draft panel, then press **Run** | The assistant fills a draft (each value shows where it came from), asks if something is missing, and launches nothing until you press Run. Note how long the answer took |
 | 5 | **The assistant, objective mode.** Type a goal instead of values, for example: *"I want the DC motor's speed overshoot below 4 %; tune the PI"* | It proposes a tuning run (algorithm, budget) and waits for Run. It must not invent numbers you did not give: if one is missing it asks or shows a suggested value with its source |
 
+If the assistant asks you a question instead of filling the proposal (the **Run** button stays disabled), answer it in the chat (for example *"yes, propose it"* or the value it asks for); note it in your report. Without a GPU a turn can take several minutes (measured: 7.8 min on a CPU, docs/HARDWARE.md).
+
 If the assistant is unavailable (no Ollama, or a slow computer), do tasks 1–3 and say so in the report.
 
 ## Writing the report

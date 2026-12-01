@@ -294,6 +294,8 @@ fires it (AI-N02/AI-N08).
 
 ## Installation, step by step
 
+> **Beta v0.3.0b1 (in preparation, not released).** One guide for Linux, Windows and macOS, with the `spade` command (`spade gui`, `spade doctor`, `spade mcp`) and the assistant on your own Ollama: **[docs/INSTALL.md](docs/INSTALL.md)**. Measured hardware needs: [docs/HARDWARE.md](docs/HARDWARE.md). Testing the beta: [docs/BETA_TESTING.md](docs/BETA_TESTING.md); its criteria: [docs/BETA_CHECKLIST.md](docs/BETA_CHECKLIST.md). The Linux guide was followed from scratch in a clean container; Windows and macOS await tests on real computers.
+
 You need **Python 3.11 or 3.12** (64-bit) and Git. No GPU or CUDA is needed: everything runs on the
 CPU. Pick your operating system below and run the commands **in order**, one block at a time. Each
 step says what you should see. If a step fails, look for the message in that system's
