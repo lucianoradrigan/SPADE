@@ -29,7 +29,7 @@ from driveflow.assistant.cli import FIRST_MESSAGE, build_agent, unavailable_mess
 from driveflow.assistant.core import llm
 from driveflow.assistant.core.policy import is_affirmative
 from driveflow.viz.adapters.assistant_adapter import avatar_state
-from driveflow.viz.components.radrigan_avatar import radrigan_avatar
+from driveflow.viz.components.radrigan_avatar import chat_head_image, radrigan_avatar
 
 FOOTER = "All results are SIMULATED."
 #: AI-N38 (2026-11-15): a fixed card when the draft tool refused a frozen v1 DC plant in this turn. The model's reply did
@@ -46,6 +46,14 @@ V1_REFUSED_CARD = {
 }
 WORDS_PER_BEAT = 4
 STREAM_DELAY_S = 0.02
+#: FE polish (2026-11-12, ESPEC §1.3): "thinking" stays on screen at least this long, so a fast reply does not flicker.
+MIN_THINKING_S = 0.4
+#: FE polish (2026-11-12): the draft panel's origin chips get a colour; the text stays, so colour is never the only signal.
+#: Light background + dark text (contrast > 7:1 in both themes, the chip carries its own background).
+ORIGIN_STYLE = {"USER": ("#dbeafe", "#1e3a8a"), "DERIVED": ("#ede9fe", "#4c1d95"), "SUGGESTED": ("#fef3c7", "#78350f"),
+                "DEFAULT": ("#e5e7eb", "#111827"), "ASSUMED": ("#fee2e2", "#7f1d1d"), "DATASHEET": ("#dcfce7", "#14532d")}
+ORIGIN_LEGEND = ("Origin: USER = you gave it · DERIVED = computed from your values · SUGGESTED = proposed by the assistant · "
+                 "DEFAULT = SPADE's default · ASSUMED = an assumption to verify · DATASHEET = read from a document")
 #: Tests replace this with a factory returning a ReplayClient; None = the configured OllamaClient.
 CLIENT_FACTORY = None
 NARROW_CSS = """
@@ -104,12 +112,29 @@ def _render_cards(cards: list) -> None:
                     st.text(ln)  # verbatim: never interpreted as markdown
 
 
+def _answered_in(wall_s: float) -> str:
+    """FE polish (2026-11-12): the visible response time of a turn (model and tools, not the visual streaming)."""
+    return f"Answered in {wall_s:.1f} s · local model"
+
+
+def _head():
+    """R3 (A3): the avatar's head for the assistant's chat bubbles, computed once per session (None: default icon)."""
+    if "_assistant_head" not in st.session_state:
+        try:
+            st.session_state["_assistant_head"] = chat_head_image()
+        except Exception:  # noqa: BLE001 -- a missing or unreadable layer must never break the page
+            st.session_state["_assistant_head"] = None
+    return st.session_state["_assistant_head"]
+
+
 def _render_message(m: dict) -> None:
-    with st.chat_message(m["role"]):
+    with st.chat_message(m["role"], avatar=_head() if m["role"] == "assistant" else None):
         if m["text"]:
             st.markdown(m["text"])
         if m.get("cards"):
             _render_cards(m["cards"])
+        if m.get("wall_s") is not None:
+            st.caption(_answered_in(m["wall_s"]))
 
 
 def v1_refused_in(events: list) -> bool:
@@ -124,36 +149,48 @@ def v1_refused_in(events: list) -> bool:
     return False
 
 
+def _paint_all(slots, **kw) -> None:
+    """R3 (2026-11-15): repaint every avatar of the page (the side one and the compact header one used on narrow
+    screens). Before, only the side avatar followed a turn; on a phone the visible header avatar stayed 'idle'."""
+    for slot, base in slots:
+        _avatar(slot, **{**base, **kw})
+
+
 def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
     ss = st.session_state
     n_trace = len(agent.trace.events)
     ss.assistant_history.append({"role": "user", "text": text, "cards": []})
     _render_message(ss.assistant_history[-1])
-    agent.on_event = lambda e: (ss.assistant_events.append(e), _avatar(avatar_slot))
+    agent.on_event = lambda e: (ss.assistant_events.append(e), _paint_all(avatar_slot))
+    t0 = time.monotonic()
     try:
         res = agent.user_turn(text, confirmed_how=how)
+        wall_s = time.monotonic() - t0
+        if wall_s < MIN_THINKING_S:  # keep "thinking" visible at least MIN_THINKING_S (no flicker on fast replies)
+            time.sleep(MIN_THINKING_S - wall_s)
     except (llm.RuntimeUnavailable, llm.ModelNotAvailable) as exc:
         ss.assistant_unavailable = unavailable_message(exc, _config())
         ss.assistant_history.append({"role": "assistant", "text": ss.assistant_unavailable, "cards": []})
-        _avatar(avatar_slot)
+        _paint_all(avatar_slot)
         return
     finally:
         agent.on_event = ss.assistant_events.append
     ss.assistant_unavailable = None
     cards = list(res.cards) + ([V1_REFUSED_CARD] if v1_refused_in(agent.trace.events[n_trace:]) else [])
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=_head()):
         box = st.empty()
         words, shown = res.text.split(), []
         for i, w in enumerate(words):
             shown.append(w)
             box.markdown(" ".join(shown))
             if i % WORDS_PER_BEAT == 0:
-                _avatar(avatar_slot, beat=i // WORDS_PER_BEAT + 1, speaking=True)
+                _paint_all(avatar_slot, beat=i // WORDS_PER_BEAT + 1, speaking=True)
             time.sleep(STREAM_DELAY_S)
         if cards:
             _render_cards(cards)
-    ss.assistant_history.append({"role": "assistant", "text": res.text, "cards": cards})
-    _avatar(avatar_slot)
+        st.caption(_answered_in(wall_s))
+    ss.assistant_history.append({"role": "assistant", "text": res.text, "cards": cards, "wall_s": wall_s})
+    _paint_all(avatar_slot)
 
 
 def _apply_job_updates(agent) -> bool:
@@ -184,14 +221,27 @@ def _jobs_panel() -> None:
             continue
         total = job.progress_total or 1
         st.progress(min(1.0, (job.progress_done or 0) / total), text=f"{j['job_id']} · {job.state.value} · {job.progress_done or 0}/{job.progress_total or '?'}")
+    try:  # a link only exists inside the app's navigation; the view rendered alone (tests, demo) gets a caption
+        st.page_link("pages/experiment_runs.py", label="Open Experiment Runs", icon=":material/open_in_new:")
+    except Exception:  # noqa: BLE001 -- StreamlitAPIException / KeyError when the page is not registered
+        st.caption("The runs are listed on the Experiment Runs page.")
+
+
+def _origin_css(origin: str) -> str:
+    """CSS for one origin cell; several origins ("DEFAULT/USER") take the first one's colour."""
+    bg, fg = ORIGIN_STYLE.get(str(origin).split("/")[0], ("", ""))
+    return f"background-color: {bg}; color: {fg}; font-weight: 600" if bg else ""
 
 
 def _draft_panel(agent) -> None:
     st.markdown("**Draft**")
     rows = answer.draft_panel(agent.state.draft)
     if rows:
-        st.dataframe([{"Field": r["field"], "Value": str(r["value"]) + (f" {r['unit']}" if r.get("unit") else ""), "Origin": r["origin"]} for r in rows],
-                     hide_index=True, use_container_width=True)
+        import pandas as pd
+
+        df = pd.DataFrame([{"Field": r["field"], "Value": str(r["value"]) + (f" {r['unit']}" if r.get("unit") else ""), "Origin": r["origin"]} for r in rows])
+        st.dataframe(df.style.map(_origin_css, subset=["Origin"]), hide_index=True, use_container_width=True)
+        st.caption(ORIGIN_LEGEND)
     else:
         st.caption("Empty: describe what you want to simulate.")
     p = agent.state.proposal
@@ -217,27 +267,36 @@ def render() -> None:
     cfg = _config()
     status = (cfg.get("model") or {}).get("status")
     st.title("Assistant")
-    st.caption(f"Local model `{(cfg.get('model') or {}).get('tag')}` via Ollama" + (f" · status: {status}" if status else ""))
+    model = cfg.get("model") or {}
+    st.caption(f"Local model `{model.get('tag')}` via Ollama" + (f" · status: {status}" if status else ""),
+               help=f"Model {model.get('tag')} · digest {model.get('digest') or 'not pinned'} · runs on this machine; no data leave it.")
     with st.container(key="assistant_header_avatar"):
-        _avatar(st.empty(), compact=True, key="assistant_avatar_compact")
+        header_slot = st.empty()
+        _avatar(header_slot, compact=True, key="assistant_avatar_compact")
     col_avatar, col_chat, col_draft = st.columns([1.1, 2.6, 1.5])
     with col_avatar:
         with st.container(key="assistant_side_avatar"):
             avatar_slot = st.empty()
             _avatar(avatar_slot)
+    slots = [(avatar_slot, {}), (header_slot, {"compact": True, "key": "assistant_avatar_compact"})]
     with col_chat:
         _render_message({"role": "assistant", "text": FIRST_MESSAGE, "cards": []})
         if ss.get("assistant_unavailable"):
             st.warning(ss.assistant_unavailable)
         for m in ss.assistant_history:
             _render_message(m)
+        # R3 (2026-11-15): the turn is drawn in a container placed BEFORE the input, so the new messages appear above
+        # the input box in the same run (before, they appeared below it until the next run).
+        turn_slot = st.container()
         prompt = st.chat_input("Describe what you want to simulate, tune or know about SPADE")
         pending = ss.pop("assistant_pending", None)
         if pending:
-            _turn(agent, pending[0], pending[1], avatar_slot)
+            with turn_slot:
+                _turn(agent, pending[0], pending[1], slots)
         elif prompt:
             how = f"typed: {prompt}" if agent.state.proposal is not None and is_affirmative(prompt) else None
-            _turn(agent, prompt, how, avatar_slot)
+            with turn_slot:
+                _turn(agent, prompt, how, slots)
     with col_draft:  # filled after the turn so it shows the draft as the turn left it
         _draft_panel(agent)
     st.divider()
