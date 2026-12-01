@@ -25,7 +25,9 @@ dependencies = [
 spade = "driveflow.spade_cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest"]
+# playwright: the interface tests in a real browser (task C3, decision D8, 2026-12-01: dev extra only;
+# browsers: python -m playwright install chromium). Not a runtime dependency.
+dev = ["pytest", "playwright"]
 viz = ["streamlit", "plotly"]
 # FMU co-simulation plants (round PLECS/OM, decision D3): fmpy loads FMI 2.0 FMUs, e.g. the
 # OpenModelica plants of modelica/SPADE (built with scripts/fmu/build_fmus.sh, or downloaded with
@@ -50,4 +52,5 @@ markers = [
     "slow: > ~20 s each; excluded from the per-commit CI job, run by the scheduled/manual workflow",
     "fmu: needs fmpy and a built FMU under data/fmu/; skipped (not failed) when either is missing",
     "llm: talks to a real local model runtime (Ollama); skipped unless pytest --run-llm (decision B4: the suite needs no network or GPU)",
+    "browser: drives the interface in a real Chromium through Playwright; skipped unless pytest --run-browser (task C3, CI job gui-browser)",
 ]
