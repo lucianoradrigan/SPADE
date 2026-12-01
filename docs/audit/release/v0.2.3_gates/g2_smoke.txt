@@ -1,0 +1,15 @@
+SPADE smoke test -- Python 3.12.13 on Linux 7.0.0-44-generic (x86_64)
+[PASS] 1. dependencies import (2.1 s) numpy 2.5.4; scipy 1.18.1; pandas 3.0.6; pyarrow 26.0.0; sklearn 1.9.1; yaml 6.0.3; gymnasium 1.4.0; threadpoolctl 3.7.0; tensorflow 2.21.0; keras 3.15.1; streamlit 1.66.0; plotly 7.1.0
+[PASS] 2. application starts (Overview page renders) (0.7 s) AppTest: no exceptions
+[PASS] 2c. Assistant page renders, also with the local model runtime down (0.2 s) AppTest: no exceptions; 'Assistant unavailable' shown
+[PASS] 2b. Streamlit server answers its health endpoint (1.4 s) http://127.0.0.1:42143 -> ok
+[PASS] 3. platform modules load (0.0 s) rule sets: ['vsc_dpc']
+[PASS] 4. short simulations (DC+PI, DC+MPC, VSC+DPC, PMSM FOC) (0.5 s) final speed 470.3 rpm, VSC |vc| 50.2 V
+[PASS] 5. inference with a registered model (0.8 s) pc_server_5class_w2048/2026-11-10_run01 -> uncertain (0.64, calibrated)
+6. no exceptions: PASS -- 7/7 checks passed
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796161812.716645   77223 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796161813.622087   77223 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-01 18:50:14.000 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 18:50:14.677 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.

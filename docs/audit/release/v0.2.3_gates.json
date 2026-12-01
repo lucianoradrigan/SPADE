@@ -1,0 +1,103 @@
+{
+  "label": "v0.2.3",
+  "commit": "a9e36700f2e71d405b5e8d432b44901752cfd004",
+  "branch": "dev",
+  "previous_tag": "v0.2.2",
+  "started": "2026-12-01T18:23:13-03:00",
+  "finished": "2026-12-01T18:57:08-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.2.3 --browser-python /mnt/datos/spade/fresh_dev/.venv/bin/python --work /mnt/datos/spade/r1201/a3/work",
+  "gates": [
+    {
+      "gate": "G1",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider -rx",
+      "summary": "2172 passed, 1 skipped, 11 xfailed, 521 warnings in 1613.35s (0:26:53)",
+      "time": "2026-12-01T18:50:11-03:00",
+      "exit_code": 0,
+      "xfail_without_finding": []
+    },
+    {
+      "gate": "G2",
+      "status": "pass",
+      "command": "scripts/smoke_test.py --launch",
+      "summary": "smoke --launch: 7/7 checks passed (the last line of its output was a Streamlit warning; full output g2_smoke.txt)",
+      "time": "2026-12-01T18:50:18-03:00",
+      "exit_code": 0
+    },
+    {
+      "gate": "G3",
+      "status": "pass",
+      "command": "gh run list --workflow tests.yml --commit a9e36700f2e71d405b5e8d432b44901752cfd004 --limit 5 --json databaseId,status,conclusion",
+      "summary": "run 46748241911: 5/5 jobs success",
+      "time": "2026-12-01T18:57:35-03:00",
+      "run": 46748241911,
+      "jobs": {
+        "pytest (3.12)": "success",
+        "smoke (windows-latest, 3.12)": "success",
+        "pytest (3.11)": "success",
+        "smoke (ubuntu-latest, 3.12)": "success",
+        "smoke (macos-latest, 3.12)": "success"
+      }
+    },
+    {
+      "gate": "G4",
+      "status": "pass",
+      "command": "fresh clone; smoke --launch; every page in Chrome (Playwright)",
+      "summary": "commit a9e3670: smoke ok; 18/18 pages without exception",
+      "time": "2026-12-01T18:51:54-03:00",
+      "fresh": {
+        "commit": "a9e3670",
+        "data_absent": true,
+        "workspace_absent": true,
+        "smoke": "external/xla/xla/stream_executor/cuda/cuda_status.cc:50"
+      },
+      "failing_pages": []
+    },
+    {
+      "gate": "G5",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider --run-llm -m llm tests/ + one real turn in Chrome (Playwright)",
+      "summary": "LLM tests: 1 passed, 2183 deselected in 3.15s; browser turn: messages=3 after 40 s",
+      "time": "2026-12-01T18:52:50-03:00"
+    },
+    {
+      "gate": "G6",
+      "status": "pass",
+      "command": "AppTest: every selectable classifier x (80.0, 150.0, 220.0, 300.0, 350.0) rad/s (healthy, defaults) + default sample in Chrome",
+      "summary": "60/60 cases as expected; browser: default prediction=True box=False; 350 rad/s box=True prediction=False",
+      "time": "2026-12-01T18:57:08-03:00",
+      "failing": []
+    },
+    {
+      "gate": "G7",
+      "status": "pass",
+      "command": "git diff --stat v0.2.2 a9e36700f2e71d405b5e8d432b44901752cfd004 -- tests/test_datagen.py tests/test_scml_system_regression.py tests/test_patch3_regression.py tests/test_r2_sensitivity_regression.py tests/data",
+      "summary": "unchanged since v0.2.2",
+      "time": "2026-12-01T18:57:08-03:00"
+    },
+    {
+      "gate": "G8",
+      "status": "pass",
+      "command": "git grep -l /home/ a9e36700f2e71d405b5e8d432b44901752cfd004 -- *.py *.yaml *.toml *.sh",
+      "summary": "none outside the documented files",
+      "time": "2026-12-01T18:57:08-03:00",
+      "allowed": {
+        "scripts/fmu/om.sh": "documents where OpenModelica is found on the author's machine (comment)",
+        "scripts/release_gates.py": "this list and the G8 pattern",
+        "tests/compat/test_smoke.py": "asserts that no home path leaks into the output",
+        "tests/runs/test_store.py": "asserts that a home path is rejected"
+      },
+      "offending": []
+    }
+  ],
+  "all_pass": true,
+  "notes": [
+    "G1, G2, G4-G8: one run of `scripts/release_gates.py --label v0.2.3` on a9e3670 (18:23-18:57, 2026-12-01); in that run G3 was 'manual' because the CI of a9e3670 had not finished.",
+    "G3: `scripts/release_gates.py --label v0.2.3_G3 --only G3` on the same commit after the CI finished (run 46748241911, 5/5).",
+    "First attempt on 1d33493 (G6 failed on AI-N46, a defect of the gate script): v0.2.3_gates/attempt1_1d33493.*",
+    "In parallel during G1-G6: the AI-N44 B1 measurements (GPU; they paused during G5) and the C3 browser tests (CPU). Timings are not comparable with v0.2.2; pass/fail is unaffected.",
+    "G6 sweeps AI Diagnostics (every selectable classifier x 80/150/220/300/350 rad/s) and checks it in Chrome; the DC Motor and Monitoring pages are covered by G1 tests at their default (150 rad/s: a prediction, tests/test_a1_default_pages_diagnose.py) and at 300 rad/s (the box, tests/test_ai_n40_speed_grid_notice.py)."
+  ]
+}

@@ -717,7 +717,7 @@ Local LLM `qwen3.5:9b` through Ollama. Each benchmark had its thresholds committ
 | **Closed (negative)** | AI-N22, AI-N23 |
 | **Open** | S-21 (v1 plants); AI-N13, AI-N14, AI-N15, AI-N16, AI-N17, AI-N20, AI-N21, AI-N24, AI-N25; AI-N27 (ESP32); AI-N28, AI-N29 (ESP32), AI-N30; AI-N36; **AI-N44** (assistant regression) |
 
-**Next free IDs: S-25 and AI-N47** (AI-N45 and AI-N46 assigned 2026-12-01, §14.10).
+**Next free IDs: S-25 and AI-N48** (AI-N45, AI-N46 and AI-N47 assigned 2026-12-01, §14.10).
 
 ### 14.10 Round of 2026-12-01 (v0.2.3, AI-N44, road to the beta)
 
