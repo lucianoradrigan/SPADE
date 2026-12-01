@@ -1,0 +1,293 @@
+"""``spade doctor``: checks this computer for SPADE and says, in plain words, what to do about each problem.
+
+    spade doctor            # one line per check: OK / WARN / FAIL, the detail and the suggested action
+    spade doctor --json     # the same, machine-readable (used by the beta tester kit, scripts/beta/collect_report.py)
+    python -m driveflow.doctor [--json]
+
+Round 2026-12-01, task C1. Standard library only: no new dependency. Nothing is written except a temporary file in
+the workspace (to test that it is writable), removed at once. Exit code 1 if any check FAILs, else 0 (WARN is not a
+failure: SPADE runs without the assistant).
+
+What is checked: operating system; Python 3.11–3.12; the installed package and its version against the source tree
+(the stale ``.venv`` case: an old editable install still reports 0.1.0); the required distributions; the workspace is
+writable; the GUI port is free; Ollama answers at OLLAMA_HOST / configs/assistant.yaml, the pinned model is
+downloaded and its digest matches; RAM and GPU/VRAM ("unknown" when they cannot be detected without extra
+dependencies, never an error); a warning when the machine is below the measured requirements (docs/HARDWARE.md).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SUPPORTED_PYTHON = ((3, 11), (3, 12))
+DEFAULT_GUI_PORT = 8501  # Streamlit's default; `spade gui --port N` changes it
+REQUIRED_DISTRIBUTIONS = ("numpy", "scipy", "pandas", "tensorflow", "pyyaml", "streamlit", "plotly")
+
+#: Hardware requirements of the assistant's model (docs/HARDWARE.md, measured in task C5 on 2026-12-01). The GUI and
+#: the simulations alone need far less. A test keeps this table and docs/HARDWARE.md in agreement.
+REQUIREMENTS = {
+    "ram_gb_min": 16.0,          # CPU-only assistant: the model and SPADE in RAM
+    "ram_gb_recommended": 32.0,
+    "vram_gb_recommended": 8.0,  # the pinned model fits on the GPU; below it Ollama offloads to the CPU (slower turns)
+}
+
+STATUSES = ("OK", "WARN", "FAIL")
+
+
+@dataclass
+class Check:
+    name: str
+    status: str            # OK / WARN / FAIL
+    detail: str
+    action: str = ""       # what the user should do (empty when nothing)
+    data: dict = field(default_factory=dict)
+
+
+# ------------------------------------------------------------------------------------------------- helpers
+def _source_version() -> str | None:
+    """The version in pyproject.toml of the source tree this package was imported from (None for a wheel install)."""
+    p = REPO_ROOT / "pyproject.toml"
+    if not p.is_file():
+        return None
+    m = re.search(r'^version\s*=\s*"([^"]+)"', p.read_text(encoding="utf-8"), re.MULTILINE)
+    return m.group(1) if m else None
+
+
+def _installed_version(dist: str) -> str | None:
+    from importlib import metadata
+
+    try:
+        return metadata.version(dist)
+    except metadata.PackageNotFoundError:
+        return None
+
+
+def _ram_gb() -> float | None:
+    try:
+        if sys.platform.startswith("linux"):
+            for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
+                if line.startswith("MemTotal:"):
+                    return int(line.split()[1]) / 1024 ** 2
+        elif sys.platform == "darwin":
+            out = subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True, timeout=5).stdout
+            return int(out.strip()) / 1024 ** 3
+        elif sys.platform == "win32":
+            import ctypes
+
+            class MEMORYSTATUSEX(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong), ("ullTotalPhys", ctypes.c_ulonglong),
+                            ("ullAvailPhys", ctypes.c_ulonglong), ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                            ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong), ("sullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+            st = MEMORYSTATUSEX()
+            st.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(st)):
+                return st.ullTotalPhys / 1024 ** 3
+    except Exception:  # noqa: BLE001 -- unknown, never an error
+        return None
+    return None
+
+
+def _gpus() -> list[dict] | None:
+    """NVIDIA GPUs through nvidia-smi when it is on PATH; None when nothing can be detected without new dependencies."""
+    exe = shutil.which("nvidia-smi")
+    if not exe:
+        return None
+    try:
+        out = subprocess.run([exe, "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=10)
+    except Exception:  # noqa: BLE001
+        return None
+    gpus = []
+    for line in out.stdout.strip().splitlines():
+        parts = [p.strip() for p in line.split(",")]
+        if len(parts) == 2:
+            try:
+                gpus.append({"name": parts[0], "vram_gb": float(parts[1]) / 1024})
+            except ValueError:
+                continue
+    return gpus or None
+
+
+def _get_json(url: str, timeout: float) -> dict:
+    with urllib.request.urlopen(url, timeout=timeout) as r:  # noqa: S310 -- a loopback (or explicitly allowed) Ollama URL
+        return json.loads(r.read().decode("utf-8"))
+
+
+def _port_free(port: int) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        try:
+            s.bind(("127.0.0.1", port))
+            return True
+        except OSError:
+            return False
+
+
+# -------------------------------------------------------------------------------------------------- checks
+def check_os() -> Check:
+    return Check("operating system", "OK", f"{platform.system()} {platform.release()} ({platform.machine()})",
+                 data={"system": platform.system(), "release": platform.release(), "machine": platform.machine()})
+
+
+def check_python() -> Check:
+    v = sys.version_info[:2]
+    detail = f"Python {platform.python_version()} at {sys.executable}"
+    if v in SUPPORTED_PYTHON:
+        return Check("python", "OK", detail, data={"version": platform.python_version()})
+    return Check("python", "FAIL", detail + " (SPADE supports 3.11 and 3.12 only)",
+                 "Create the environment with Python 3.12: uv venv --python 3.12 .venv, then reinstall (docs/INSTALL.md)",
+                 data={"version": platform.python_version()})
+
+
+def check_package() -> Check:
+    installed, source = _installed_version("driveflow"), _source_version()
+    data = {"installed": installed, "source": source}
+    if installed is None:
+        return Check("spade package", "FAIL", "the driveflow package is not installed in this Python", "Install it: uv pip install -e \".[dev,viz]\" (docs/INSTALL.md)", data)
+    if source is not None and installed != source:
+        return Check("spade package", "WARN", f"installed metadata says {installed}, the source tree is {source}: an old install in this environment",
+                     "Reinstall in this environment: uv pip install -e \".[dev,viz]\" (the code runs from the source tree, but the version shown in the GUI and in run records is the stale one)", data)
+    return Check("spade package", "OK", f"driveflow {installed}" + (" (source tree)" if source else ""), data=data)
+
+
+def check_distributions() -> Check:
+    missing = [d for d in REQUIRED_DISTRIBUTIONS if _installed_version(d) is None]
+    versions = {d: _installed_version(d) for d in REQUIRED_DISTRIBUTIONS}
+    if missing:
+        return Check("dependencies", "FAIL", "missing: " + ", ".join(missing), "Reinstall: uv pip install -e \".[dev,viz]\"", versions)
+    return Check("dependencies", "OK", ", ".join(f"{d} {v}" for d, v in versions.items()), data=versions)
+
+
+def check_workspace() -> Check:
+    ws = Path(os.environ.get("SPADE_WORKSPACE") or REPO_ROOT / "workspace")
+    try:
+        ws.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=ws, prefix=".doctor_", delete=True, mode="w", encoding="utf-8") as f:
+            f.write("ok")
+        return Check("workspace", "OK", f"writable: {ws}", data={"path": str(ws)})
+    except OSError as exc:
+        return Check("workspace", "FAIL", f"cannot write to {ws}: {exc.strerror or exc}",
+                     "Point SPADE_WORKSPACE to a folder you can write to, or fix the folder's permissions", {"path": str(ws)})
+
+
+def check_port(port: int = DEFAULT_GUI_PORT) -> Check:
+    if _port_free(port):
+        return Check("gui port", "OK", f"port {port} is free", data={"port": port})
+    return Check("gui port", "WARN", f"port {port} is in use (another app, or SPADE already running)",
+                 f"Close the other app, or start SPADE on another port: spade gui --port {port + 1}", {"port": port})
+
+
+def check_ollama(timeout: float = 3.0) -> list[Check]:
+    """The assistant's runtime. Every problem here is a WARN: SPADE works without the assistant."""
+    from driveflow.assistant.config import ConfigError, load_config
+
+    try:
+        cfg = load_config()
+    except ConfigError as exc:
+        return [Check("assistant", "WARN", f"assistant unavailable: {exc}", "Fix OLLAMA_HOST or configs/assistant.yaml (docs/INSTALL.md)")]
+    base, tag, pinned = cfg["base_url"].rstrip("/"), (cfg.get("model") or {}).get("tag"), (cfg.get("model") or {}).get("digest")
+    data = {"base_url": base, "base_url_source": cfg.get("base_url_source"), "model": tag, "pinned_digest": pinned}
+    try:
+        version = _get_json(base + "/api/version", timeout).get("version")
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        return [Check("assistant", "WARN", f"assistant unavailable: Ollama does not answer at {base} ({getattr(exc, 'reason', exc)})",
+                      "Install Ollama (https://ollama.com/download) and start it, or set OLLAMA_HOST to where it runs. The rest of SPADE works without it.", data)]
+    data["ollama_version"] = version
+    out = [Check("ollama", "OK", f"Ollama {version} at {base} ({cfg.get('base_url_source')})", data=dict(data))]
+    try:
+        models = _get_json(base + "/api/tags", timeout).get("models", [])
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        return out + [Check("assistant model", "WARN", f"assistant unavailable: cannot list Ollama's models ({exc})", "Restart Ollama", data)]
+    found = next((m for m in models if tag in (m.get("name"), m.get("model"))), None)
+    if found is None:
+        return out + [Check("assistant model", "WARN", f"assistant unavailable: model {tag} is not downloaded", f"Download it: ollama pull {tag}", data)]
+    data["installed_digest"] = found.get("digest")
+    if pinned and found.get("digest") != pinned:
+        return out + [Check("assistant model", "WARN", f"{tag} is downloaded but its digest {str(found.get('digest'))[:12]}… differs from the pinned {pinned[:12]}…: answers may differ from the tested ones",
+                            f"Re-download the pinned model: ollama rm {tag} && ollama pull {tag}, then run spade doctor again", data)]
+    return out + [Check("assistant model", "OK", f"{tag} downloaded, digest matches the pinned {pinned[:12]}…", data=data)]
+
+
+def check_hardware(ram_gb: float | None = None, gpus: list[dict] | None = None, detect: bool = True) -> list[Check]:
+    ram = _ram_gb() if detect and ram_gb is None else ram_gb
+    gpu = _gpus() if detect and gpus is None else gpus
+    out = []
+    if ram is None:
+        out.append(Check("ram", "OK", "unknown (cannot be detected here without extra dependencies)", data={"ram_gb": None}))
+    elif ram < REQUIREMENTS["ram_gb_min"]:
+        out.append(Check("ram", "WARN", f"{ram:.1f} GB, below the {REQUIREMENTS['ram_gb_min']:.0f} GB the assistant needs (docs/HARDWARE.md)",
+                         "Simulations and the GUI work; the assistant may not load or may be very slow", {"ram_gb": round(ram, 1)}))
+    else:
+        out.append(Check("ram", "OK", f"{ram:.1f} GB", data={"ram_gb": round(ram, 1)}))
+    if gpu is None:
+        detail = "Apple Silicon: unified memory, see RAM" if sys.platform == "darwin" and platform.machine() == "arm64" else "unknown (no NVIDIA GPU found with nvidia-smi; other GPUs are not detected)"
+        out.append(Check("gpu", "OK", detail, "Without a supported GPU the assistant runs on the CPU: turns are slower (docs/HARDWARE.md)" if "unknown" in detail else "", {"gpus": None}))
+    else:
+        best = max(g["vram_gb"] for g in gpu)
+        desc = "; ".join(f"{g['name']} {g['vram_gb']:.1f} GB" for g in gpu)
+        if best < REQUIREMENTS["vram_gb_recommended"]:
+            out.append(Check("gpu", "WARN", f"{desc}: below the {REQUIREMENTS['vram_gb_recommended']:.0f} GB of VRAM recommended for the assistant",
+                             "The assistant still runs, partly on the CPU and slower (docs/HARDWARE.md)", {"gpus": gpu}))
+        else:
+            out.append(Check("gpu", "OK", desc, data={"gpus": gpu}))
+    return out
+
+
+def run_checks(port: int = DEFAULT_GUI_PORT, ollama_timeout: float = 3.0) -> list[Check]:
+    return [check_os(), check_python(), check_package(), check_distributions(), check_workspace(), check_port(port),
+            *check_ollama(ollama_timeout), *check_hardware()]
+
+
+def summarize(checks: list[Check]) -> dict:
+    counts = {s: sum(1 for c in checks if c.status == s) for s in STATUSES}
+    overall = "FAIL" if counts["FAIL"] else ("WARN" if counts["WARN"] else "OK")
+    return {"overall": overall, "counts": counts}
+
+
+def report(checks: list[Check]) -> dict:
+    return {"tool": "spade doctor", "spade_version": _installed_version("driveflow"), "source_version": _source_version(),
+            "summary": summarize(checks), "checks": [asdict(c) for c in checks]}
+
+
+def format_text(checks: list[Check]) -> str:
+    width = max(len(c.name) for c in checks)
+    lines = ["SPADE doctor: checks of this computer (everything SPADE simulates is simulated; this checks the installation)", ""]
+    for c in checks:
+        lines.append(f"[{c.status:<4}] {c.name:<{width}}  {c.detail}")
+        if c.action:
+            lines.append(f"       {'':<{width}}  -> {c.action}")
+    s = summarize(checks)
+    lines += ["", f"Summary: {s['counts']['OK']} OK, {s['counts']['WARN']} WARN, {s['counts']['FAIL']} FAIL -> {s['overall']}"]
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="spade doctor", description="Check this computer for SPADE: OK / WARN / FAIL with a suggested action per line.")
+    ap.add_argument("--json", action="store_true", help="machine-readable output")
+    ap.add_argument("--port", type=int, default=DEFAULT_GUI_PORT, help=f"the GUI port to check (default {DEFAULT_GUI_PORT})")
+    args = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):  # a Windows console or pipe in cp1252 must not crash on a non-ASCII model name or path
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    checks = run_checks(port=args.port)
+    if args.json:
+        print(json.dumps(report(checks), indent=1, ensure_ascii=False))
+    else:
+        print(format_text(checks))
+    return 1 if summarize(checks)["overall"] == "FAIL" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

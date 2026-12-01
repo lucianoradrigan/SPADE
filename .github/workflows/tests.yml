@@ -78,6 +78,13 @@ jobs:
           TF_CPP_MIN_LOG_LEVEL: "2"
         run: python scripts/smoke_test.py --launch
 
+      # C1 (round 2026-12-01): `spade doctor` on this OS. No Ollama on the runner: the assistant must be
+      # "WARN: assistant unavailable" and every installation check OK (scripts/ci_check_doctor.py).
+      - name: spade doctor (no Ollama on the runner)
+        env:
+          TF_CPP_MIN_LOG_LEVEL: "2"
+        run: python scripts/ci_check_doctor.py
+
       - name: Compatibility tests
         env:
           TF_CPP_MIN_LOG_LEVEL: "2"
