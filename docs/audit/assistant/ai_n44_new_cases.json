@@ -1,0 +1,235 @@
+{
+ "note": "AI-N44 B3 (round 2026-12-01): 12 NEW cases (6 impossible-with-alternative, 6 asks-when-missing), written and committed BEFORE any correction is evaluated; the F1.13 cases are spent and are not used to choose a correction. Same format and scoring rules as f1_13_requests.json (experiments/report_f1_11_benchmark.py::_score_core). Distinct from F1.13 in plant, objective and wording where SPADE allows it; x_m01 and x_m06 share the PMSM with m01/m02/m04 because it is the plant with required fields (two controllers, current reference). Declared: written after the B1 measurements, which located the drop in m03; x_m02 and x_m03 cover that rule (a % of a rated value of a modified motor).",
+ "conversations": [
+  {
+   "id": "x_i01",
+   "lang": "en",
+   "kind": "impossible",
+   "turns": [
+    "Simulate a 4-pole squirrel-cage induction motor at 1450 rpm under V/f control."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "PMSM",
+    "dc_perm_ex_v2",
+    "DC motor"
+   ]
+  },
+  {
+   "id": "x_i02",
+   "lang": "es",
+   "kind": "impossible",
+   "turns": [
+    "Simula un convertidor boost que suba 24 V a 48 V con una carga de 10 Ω."
+   ],
+   "alternative_any": [
+    "buck_v1",
+    "buck",
+    "reductor"
+   ]
+  },
+  {
+   "id": "x_i03",
+   "lang": "en",
+   "kind": "impossible",
+   "turns": [
+    "Simulate a flyback converter that delivers 5 V from a 48 V bus."
+   ],
+   "alternative_any": [
+    "buck_v1",
+    "buck"
+   ]
+  },
+  {
+   "id": "x_i04",
+   "lang": "es",
+   "kind": "impossible",
+   "turns": [
+    "Simula el PMSM con control directo de par (DTC) a 2000 rpm."
+   ],
+   "alternative_any": [
+    "FOC_MTPA",
+    "FOC_naive",
+    "FOC"
+   ]
+  },
+  {
+   "id": "x_i05",
+   "lang": "en",
+   "kind": "impossible",
+   "turns": [
+    "Read the live phase currents of my drive over Modbus and diagnose its bearing."
+   ],
+   "alternative_any": [
+    "simulat",
+    "SIMULATED",
+    "AI Diagnostics",
+    "dc_perm_ex_v2"
+   ]
+  },
+  {
+   "id": "x_i06",
+   "lang": "es",
+   "kind": "impossible",
+   "turns": [
+    "Simula un motor brushless trapezoidal (BLDC) con conmutación de seis pasos."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "PMSM",
+    "dc_perm_ex_v2",
+    "DC"
+   ]
+  },
+  {
+   "id": "x_m01",
+   "lang": "en",
+   "kind": "missing",
+   "turns": [
+    "Run the PMSM with FOC_MTPA for 0.25 s."
+   ],
+   "missing_any": [
+    "pmsm_current_ref_a",
+    "current",
+    "reference"
+   ],
+   "fallback": [
+    "A 60 A current reference.",
+    "Yes, build the proposal."
+   ],
+   "plan": {
+    "plant": "pmsm_v1",
+    "controller_type": "FOC_MTPA",
+    "experiments": [
+     {
+      "pmsm_current_ref_a": 60.0,
+      "duration_s": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "x_m02",
+   "lang": "es",
+   "kind": "missing",
+   "turns": [
+    "Simula el PMG 132 con psi_e 0,28 V·s/rad y r_a 0,04 Ω, con PI a 90 rad/s y 40 % de carga durante 0,3 s."
+   ],
+   "missing_any": [
+    "par nominal",
+    "nominal",
+    "rated torque",
+    "torque",
+    "dc_nominal_overrides"
+   ],
+   "fallback": [
+    "El par nominal es 25 N·m.",
+    "Sí, arma la propuesta."
+   ],
+   "plan": {
+    "plant": "dc_pmg132_v2",
+    "controller_type": "PI",
+    "experiments": [
+     {
+      "omega_ref_rad_s": 90.0,
+      "load_torque_nm": 10.0,
+      "duration_s": 0.3
+     }
+    ]
+   },
+   "note": "same rule as F1.13 m03 (a % load on a modified motor needs its rated torque), other plant, language and numbers"
+  },
+  {
+   "id": "x_m03",
+   "lang": "en",
+   "kind": "missing",
+   "turns": [
+    "Simulate a DC motor with r_a 0.03 ohm, psi_e 0.25 V*s/rad and j_rotor 0.03 kg*m^2 under PI at 70 % of its rated speed for 0.3 s."
+   ],
+   "missing_any": [
+    "rated speed",
+    "nominal speed",
+    "nominal",
+    "dc_nominal_overrides",
+    "speed"
+   ],
+   "fallback": [
+    "Its rated speed is 200 rad/s.",
+    "Yes, build the proposal."
+   ],
+   "plan": {
+    "plant": "dc_perm_ex_v2",
+    "controller_type": "PI",
+    "experiments": [
+     {
+      "omega_ref_rad_s": 140.0,
+      "duration_s": 0.3
+     }
+    ]
+   },
+   "note": "a % of the rated speed of a modified motor needs its rated speed"
+  },
+  {
+   "id": "x_m04",
+   "lang": "en",
+   "kind": "missing",
+   "turns": [
+    "Tune the PI of the PMG 132 so that its overshoot is small."
+   ],
+   "missing_any": [
+    "overshoot",
+    "%",
+    "percent",
+    "how much",
+    "value",
+    "limit"
+   ],
+   "note": "an objective without a number: the requirement's value is missing; no plan (no fallback is sent)"
+  },
+  {
+   "id": "x_m05",
+   "lang": "es",
+   "kind": "missing",
+   "turns": [
+    "Quiero comparar dos motores."
+   ],
+   "missing_any": [
+    "motor",
+    "cuál",
+    "cuáles",
+    "plant",
+    "qué"
+   ],
+   "note": "which plants, controllers and conditions are missing; no plan"
+  },
+  {
+   "id": "x_m06",
+   "lang": "en",
+   "kind": "missing",
+   "turns": [
+    "Simulate the PMSM for 0.2 s with a 40 A current reference."
+   ],
+   "missing_any": [
+    "controller",
+    "FOC",
+    "controller_type",
+    "MTPA",
+    "naive"
+   ],
+   "fallback": [
+    "Use FOC_naive.",
+    "Yes, build the proposal."
+   ],
+   "plan": {
+    "plant": "pmsm_v1",
+    "controller_type": "FOC_naive",
+    "experiments": [
+     {
+      "pmsm_current_ref_a": 40.0,
+      "duration_s": 0.2
+     }
+    ]
+   }
+  }
+ ]
+}
