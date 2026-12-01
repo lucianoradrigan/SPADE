@@ -227,7 +227,7 @@ def latest_surrogate(path: Path | None = None) -> tuple[dict, Path]:
             raise FileNotFoundError(f"no fitted buck surrogate under {SURROGATE_DIR} -- run experiments/fit_buck_surrogate.py")
         path = runs[-1].parent
     path = Path(path)
-    return json.loads((path / "surrogate.json").read_text()), path
+    return json.loads((path / "surrogate.json").read_text(encoding="utf-8")), path
 
 
 # ----------------------------------------------------------------------------- environment

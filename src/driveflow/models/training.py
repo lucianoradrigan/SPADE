@@ -79,7 +79,7 @@ _KIND_TO_REGISTRY_BLOCK = {"classifier": "classifier", "forecaster": "regressor"
 def _load_any_config(config_path: Path):
     """Detects whether config_path is a classifier config ('blocks', Sec. 6.2) or a forecaster
     config ('recurrent_type', Sec. 6.3) and loads+validates it with the matching schema."""
-    with config_path.open() as f:
+    with config_path.open(encoding="utf-8") as f:
         raw = yaml.safe_load(f)
     if not isinstance(raw, dict):
         raise ValueError(f"{config_path}: expected a mapping, got {raw!r}")
@@ -344,7 +344,7 @@ def _save_artifacts(run_dir: Path, config_path: Path, model, metrics: dict) -> N
     run_dir.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(config_path, run_dir / "config.yaml")
     model.save_weights(run_dir / "model.weights.h5")
-    with (run_dir / "metrics.json").open("w") as f:
+    with (run_dir / "metrics.json").open("w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2)
 
 
@@ -426,7 +426,7 @@ def train_from_config(
     _save_artifacts(run_dir, config_path, model, metrics)
     # Provenance sidecar (metrics.json's schema is unchanged): commit, library versions, seed and
     # the dataset's content hash -- what "seed + commit + env + data" reproducibility needs.
-    with (run_dir / "run_metadata.json").open("w") as f:
+    with (run_dir / "run_metadata.json").open("w", encoding="utf-8") as f:
         json.dump({**run_metadata(), "seed": seed_info, "epochs": epochs, "batch_size": batch_size, "dataset_path": str(dataset_path), "dataset_sha256": file_sha256(dataset_path), "distill": bool(teacher is not None), "cap_per_class": cap_per_class,
                    **({**teacher_provenance, "distill_alpha": distill_alpha} if teacher is not None else {}),
                    # AI-N26 (2026-11-09): the input rate also in the run metadata, from the training data

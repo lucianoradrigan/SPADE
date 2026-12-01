@@ -113,7 +113,7 @@ _AXIS_PROFILE = {
 
 def _load_module_b_calibration():
     if _CALIBRATION_PATH.exists():
-        with open(_CALIBRATION_PATH) as f:
+        with open(_CALIBRATION_PATH, encoding="utf-8") as f:
             data = yaml.safe_load(f)
         modes = [Mode(**m) for m in data["modes"]]
         background_gain = data.get("background_noise_gain", _FALLBACK_BACKGROUND_GAIN)

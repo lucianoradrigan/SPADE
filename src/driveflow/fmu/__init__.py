@@ -113,7 +113,7 @@ def fetch(release: str | None = None, model: str | None = None, allow_mismatch: 
         man_path = Path(tmp) / "fmu_manifest.json"
         _download(f"{base}/fmu_manifest.json", man_path)
         try:
-            manifest = json.loads(man_path.read_text())
+            manifest = json.loads(man_path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             raise FetchError(f"fmu_manifest.json of {tag} is not valid JSON: {exc}") from None
         plat = fmi_platform()
@@ -153,8 +153,8 @@ def fetch(release: str | None = None, model: str | None = None, allow_mismatch: 
 def _append_log(dest: Path, entry: dict) -> None:
     p = dest / "fetch_log.json"
     try:
-        log = json.loads(p.read_text()) if p.exists() else []
+        log = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
     except json.JSONDecodeError:
         log = []
     log.append(entry)
-    p.write_text(json.dumps(log, indent=2) + "\n")
+    p.write_text(json.dumps(log, indent=2) + "\n", encoding="utf-8")

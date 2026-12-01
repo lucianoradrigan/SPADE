@@ -74,7 +74,7 @@ def _json(run: Run, suffix: str):
     if a is None:
         return None
     p = RunStore().artifact_path(a)
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def history(run: Run) -> pd.DataFrame | None:

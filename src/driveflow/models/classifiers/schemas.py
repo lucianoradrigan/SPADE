@@ -87,7 +87,7 @@ def load_classifier_config(path) -> ClassifierConfig:
     """Loads and validates one classifier config YAML file. Raises ClassifierConfigError on any
     schema violation -- malformed structure, unknown block type, invalid field values."""
     path = Path(path)
-    with path.open() as f:
+    with path.open(encoding="utf-8") as f:
         raw = yaml.safe_load(f)
     if not isinstance(raw, dict):
         raise ClassifierConfigError(f"{path}: expected a mapping, got {raw!r}")

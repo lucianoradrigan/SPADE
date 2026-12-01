@@ -295,7 +295,7 @@ def check_requirements(state: SessionState, job_id: str | None = None) -> dict:
     art = next((a for a in run.artifacts if a.get("name") == "tuning_report.json" or str(a.get("path", "")).endswith("tuning_report.json")), None)
     if art is None:
         raise ToolFailure(f"the run has no tuning report (status {run.status}: {run.failure_reason})")
-    report = json.loads(svc.store.artifact_path(art).read_text())
+    report = json.loads(svc.store.artifact_path(art).read_text(encoding="utf-8"))
     reqs = entry["requirements"]
     rows = [{"label": "baseline", "params": report["baseline"]["params"], "checks": evaluate_requirements(reqs, report["baseline"]["evaluation_rows"])}]
     for c in report["candidates"]:

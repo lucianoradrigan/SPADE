@@ -75,15 +75,15 @@ def c2000_status(run_dir) -> dict | None:
         return None
     from driveflow.models.common.windowing import run_sample_rate_hz
 
-    manifest = json.loads((kit / "manifest.json").read_text())
+    manifest = json.loads((kit / "manifest.json").read_text(encoding="utf-8"))
     metrics_path = Path(run_dir) / "metrics.json"
-    metrics = json.loads(metrics_path.read_text()) if metrics_path.exists() else {}
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else {}
     # AI-N26: the run's real input rate, so a kit measured against a 5 kHz budget can be read correctly.
     fs_hz = manifest.get("fs_hz") or run_sample_rate_hz(metrics)
     status = {"kit_dir": kit, "manifest": manifest, "evidence": None, "run": None, "fs_hz": fs_hz, "window_ms": manifest["input_shape"][0] / fs_hz * 1e3}
     for key, name in (("evidence", EVIDENCE_FILE), ("run", "hardware_run.json")):
         if (kit / name).exists():
-            status[key] = json.loads((kit / name).read_text())
+            status[key] = json.loads((kit / name).read_text(encoding="utf-8"))
     return status
 
 
@@ -100,7 +100,7 @@ def deployment_status(run_dir) -> dict:
     evidence_path = run_dir / EVIDENCE_FILE
     if evidence_path.exists():
         try:
-            evidence = json.loads(evidence_path.read_text())
+            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             evidence = {}
             info["evidence_error"] = "deployment_evidence.json unreadable"

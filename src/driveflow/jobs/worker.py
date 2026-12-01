@@ -157,14 +157,14 @@ def request_stop(root=None) -> Path:
     exit cleanly (unregistering itself). Works the same on Windows, where there is no SIGTERM: the
     request is a timestamp file the serve loop checks between jobs."""
     path = RunStore(root).root / STOP_FILE
-    path.write_text(f"{time.time():.6f}\n")
+    path.write_text(f"{time.time():.6f}\n", encoding="utf-8")
     return path
 
 
 def stop_requested_since(root, t0: float) -> bool:
     path = Path(root) / STOP_FILE
     try:
-        return float(path.read_text().strip()) >= t0
+        return float(path.read_text(encoding="utf-8").strip()) >= t0
     except (OSError, ValueError):
         return False
 
@@ -175,7 +175,7 @@ def run_spec(spec_path: str | os.PathLike, root=None) -> Run:
     path = Path(spec_path)
     if not path.is_absolute():
         path = store.root / path
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     data["experiment_id"], data["created_utc"] = new_id("exp"), utc_now()
     spec = ExperimentSpec.from_dict(data)
     from driveflow.jobs.service import JobService

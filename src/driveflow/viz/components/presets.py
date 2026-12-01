@@ -18,7 +18,7 @@ _PROFILES_PATH = Path(__file__).resolve().parents[4] / "configs" / "motor_profil
 def _load_profiles() -> dict:
     if _PROFILES_PATH.exists():
         try:
-            return json.loads(_PROFILES_PATH.read_text())
+            return json.loads(_PROFILES_PATH.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             return {}
     return {}
@@ -26,7 +26,7 @@ def _load_profiles() -> dict:
 
 def _save_profiles(profiles: dict):
     _PROFILES_PATH.parent.mkdir(parents=True, exist_ok=True)
-    _PROFILES_PATH.write_text(json.dumps(profiles, indent=2, sort_keys=True))
+    _PROFILES_PATH.write_text(json.dumps(profiles, indent=2, sort_keys=True), encoding="utf-8")
 
 
 #: Built-in fault types (Fault type selectbox always offers these -- "Custom fault types" below
@@ -42,7 +42,7 @@ _CUSTOM_FAULTS_PATH = Path(__file__).resolve().parents[4] / "configs" / "custom_
 def load_custom_faults() -> dict:
     if _CUSTOM_FAULTS_PATH.exists():
         try:
-            return json.loads(_CUSTOM_FAULTS_PATH.read_text())
+            return json.loads(_CUSTOM_FAULTS_PATH.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             return {}
     return {}
@@ -50,7 +50,7 @@ def load_custom_faults() -> dict:
 
 def _save_custom_faults(custom_faults: dict):
     _CUSTOM_FAULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    _CUSTOM_FAULTS_PATH.write_text(json.dumps(custom_faults, indent=2, sort_keys=True))
+    _CUSTOM_FAULTS_PATH.write_text(json.dumps(custom_faults, indent=2, sort_keys=True), encoding="utf-8")
 
 
 def _resolve_builtin_order(fault_type: str) -> float:

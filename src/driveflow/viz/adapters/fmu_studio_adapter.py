@@ -151,7 +151,7 @@ def verification_report(p) -> dict | None:
     if art is None:
         return None
     path = store.artifact_path(art)
-    return json.loads(path.read_text()) if path.exists() else None
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 def checks_table(report: dict) -> pd.DataFrame:

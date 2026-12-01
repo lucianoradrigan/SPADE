@@ -95,7 +95,7 @@ def _key(domain: str, tier: str, block: str) -> str:
 def _load_index(registry_path: Path) -> dict:
     if not registry_path.exists():
         return {}
-    with registry_path.open() as f:
+    with registry_path.open(encoding="utf-8") as f:
         raw = yaml.safe_load(f) or {}
     return dict(raw.get("entries", {}))
 
@@ -126,7 +126,7 @@ def registry_history(registry_path: Path = DEFAULT_REGISTRY_PATH) -> list:
     path = history_path(registry_path)
     if not path.exists():
         return []
-    with path.open() as f:
+    with path.open(encoding="utf-8") as f:
         return list((yaml.safe_load(f) or {}).get("events", []))
 
 
@@ -160,7 +160,7 @@ def promote(run_dir, registry_path: Path = DEFAULT_REGISTRY_PATH, promoted_by: s
     if not (run_dir / "metrics.json").exists():
         raise RegistryError(f"{run_dir}: missing metrics.json -- not a valid train_model.py run directory")
 
-    with config_path.open() as f:
+    with config_path.open(encoding="utf-8") as f:
         raw = yaml.safe_load(f)
     domain, tier = raw.get("domain"), raw.get("tier")
     if not domain or not tier:
@@ -199,9 +199,9 @@ def promote(run_dir, registry_path: Path = DEFAULT_REGISTRY_PATH, promoted_by: s
     })
     lineage_path = run_dir / LINEAGE_FILE
     if lineage_path.exists():
-        lineage = json.loads(lineage_path.read_text())
+        lineage = json.loads(lineage_path.read_text(encoding="utf-8"))
         lineage["status"] = "promoted" if action == "promote" else "promoted_override"
-        lineage_path.write_text(json.dumps(lineage, indent=2, default=str))
+        lineage_path.write_text(json.dumps(lineage, indent=2, default=str), encoding="utf-8")
     return RegistryEntry(domain=domain, tier=tier, block=block, run_dir=run_dir)
 
 
@@ -269,11 +269,11 @@ def load_run_model(run_dir, block: str) -> tuple:
     """Same as load_promoted_model, for any run directory (promoted or a candidate).
     Returns (model, config, metrics: dict)."""
     run_dir = Path(run_dir)
-    with (run_dir / "metrics.json").open() as f:
+    with (run_dir / "metrics.json").open(encoding="utf-8") as f:
         metrics = json.load(f)
     n_channels = len(metrics["channels"])
 
-    raw = yaml.safe_load((run_dir / "config.yaml").read_text()) or {}
+    raw = yaml.safe_load((run_dir / "config.yaml").read_text(encoding="utf-8")) or {}
     if raw.get("model_format") == KERAS_FORMAT:
         import keras
 

@@ -41,7 +41,7 @@ class PolicyController:
 
     @classmethod
     def load(cls, path) -> "PolicyController":
-        return cls(json.loads(Path(path).read_text()))
+        return cls(json.loads(Path(path).read_text(encoding="utf-8")))
 
     def reset(self) -> None:
         """Stateless policy; kept for the controller interface."""

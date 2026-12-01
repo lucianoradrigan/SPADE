@@ -82,7 +82,7 @@ def _artifact(run: Run, name: str) -> dict | None:
     if art is None:
         return None
     path = RunStore().artifact_path(art)
-    return json.loads(path.read_text()) if path.exists() else None
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 def report(run: Run) -> dict | None:

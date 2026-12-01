@@ -71,7 +71,7 @@ def safe_eval(expr: str, names: dict) -> float:
 
 def load_template(path) -> tuple[mf.InterfaceManifest, dict, str]:
     """(manifest, kit block, raw text). Raises KitError / ManifestError with what to fix."""
-    text = Path(path).read_text()
+    text = Path(path).read_text(encoding="utf-8")
     data = yaml.safe_load(text) or {}
     if "manifest" not in data or "kit" not in data:
         raise KitError("the template needs a 'manifest' block and a 'kit' block (see configs/plecs/manifest_templates/)")
@@ -202,7 +202,7 @@ def run_kit(circuit, template, out_dir, rpc_url: str = "http://localhost:1080", 
                 raise KitError(f"surrogate fit {fit.status}: {[c.get('error') for c in fit.conditions if c['status'] != 'ok'][:3]}")
             sur_dir = Path(fit.metrics["surrogate_dir"])
             shutil.copyfile(sur_dir / "surrogate.json", stage / "surrogate.json")
-            rows = json.loads((sur_dir / "surrogate.json").read_text())["rows"]
+            rows = json.loads((sur_dir / "surrogate.json").read_text(encoding="utf-8"))["rows"]
             held = [r for r in rows if r["split"] in ("validation", "test")]
             ev["steps"]["surrogate"] = {"run_id": fit.run_id, "env_id": fit.metrics["env_id"], "check_env_passed": fit.metrics["check_env_passed"],
                                         "default_family": fit.metrics["default_family"], "validation": fit.metrics["validation"], "test": fit.metrics["test"]}
@@ -216,12 +216,12 @@ def run_kit(circuit, template, out_dir, rpc_url: str = "http://localhost:1080", 
         ev["failure"] = {"type": type(exc).__name__, "message": str(exc), "traceback": traceback.format_exc(limit=4)}
         log(f"FAILED: {type(exc).__name__}: {exc}")
     finally:
-        (stage / "log.txt").write_text("\n".join(log_lines) + "\n")
-        (stage / "evidence.json").write_text(json.dumps(ev, indent=2, default=str))
+        (stage / "log.txt").write_text("\n".join(log_lines) + "\n", encoding="utf-8")
+        (stage / "evidence.json").write_text(json.dumps(ev, indent=2, default=str), encoding="utf-8")
         shutil.rmtree(work, ignore_errors=True)
         files = sorted(p for p in stage.rglob("*") if p.is_file())
         hashes = {p.relative_to(stage).as_posix(): _sha256(p) for p in files}
-        (stage / "hashes.json").write_text(json.dumps(hashes, indent=2))
+        (stage / "hashes.json").write_text(json.dumps(hashes, indent=2), encoding="utf-8")
         zpath = out / f"{stage.name}.zip"
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
             for p in sorted(stage.rglob("*")):

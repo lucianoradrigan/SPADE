@@ -35,12 +35,12 @@ EXCLUDED_DOCS = re.compile(r"docs/audit/assistant/(f1_1|ai_n30_)|docs/archive/")
 
 @lru_cache(maxsize=1)
 def load_catalog() -> dict:
-    return yaml.safe_load(CATALOG_PATH.read_text())
+    return yaml.safe_load(CATALOG_PATH.read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)
 def load_guide() -> dict:
-    return {t["id"]: t for t in yaml.safe_load(GUIDE_PATH.read_text())["tasks"]}
+    return {t["id"]: t for t in yaml.safe_load(GUIDE_PATH.read_text(encoding="utf-8"))["tasks"]}
 
 
 def _norm(s: str) -> str:
@@ -91,7 +91,7 @@ def _doc_paragraphs() -> list:
         files = [p] if p.is_file() else sorted(f for f in p.rglob("*.md") if not EXCLUDED_DOCS.match(str(f.relative_to(REPO))))
         for f in files:
             section = ""
-            for para in re.split(r"\n\s*\n", f.read_text(errors="replace")):
+            for para in re.split(r"\n\s*\n", f.read_text(errors="replace", encoding="utf-8")):
                 head = next((ln for ln in para.splitlines() if ln.startswith("#")), None)
                 if head:
                     section = head.lstrip("# ").strip()

@@ -73,4 +73,4 @@ def run_dir_of(run: Run) -> Path | None:
 
 
 def model_metrics(run_dir: Path) -> dict:
-    return json.loads((Path(run_dir) / "metrics.json").read_text())
+    return json.loads((Path(run_dir) / "metrics.json").read_text(encoding="utf-8"))
