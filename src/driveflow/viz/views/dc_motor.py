@@ -48,6 +48,8 @@ _VIB_ROWS = [("acc_x", "acc_x (synthetic)"), ("acc_y", "acc_y (synthetic)"), ("a
 _SPECTRUM_CHANNELS = {"current_r": ("Armature current i_a", "A", "electrical"), "acc_x": ("Vibration acc_x (calibrated axis)", "synthetic unit", "vibration"), "acc_y": ("Vibration acc_y (assumed axis)", "synthetic unit", "vibration"), "acc_z": ("Vibration acc_z (assumed axis)", "synthetic unit", "vibration"), "torque_nm": ("Shaft torque", "N·m", "mechanical")}
 
 
+DC_DEFAULT_OMEGA_REF = 150.0  # decision D2 (2026-12-01): inside the classifiers' trained envelope (was 300, GEM's nominal speed: AI-N40)
+
 def _envelope_figure(df: pd.DataFrame, p: dict) -> go.Figure:
     omega = df["rpm"] * 2 * np.pi / 60.0
     om = np.linspace(0, p["omega_lim"], 200)
@@ -71,7 +73,7 @@ def _controls(col, custom_faults: dict, motor: dict) -> dict:
             fault_label = st.selectbox("Fault condition", BUILTIN_FAULT_TYPES + sorted(custom_faults), key="dc_fault_type", help="Bearing fault injected on the electrical (MCSA torque ripple) and synthetic-vibration paths. Entries after 'cage' are your saved custom fault types (Parameters tab).")
             mode = st.radio("Control mode", ["Speed (ω_ref)", "Torque (τ_ref)"], horizontal=True, key="dc_control_mode")
             if mode.startswith("Speed"):
-                setpoint = slider_with_custom(st, "Speed setpoint ω_ref (rad/s)", 10.0, 350.0, 300.0, key="dc_omega_ref", help="300 rad/s = the motor's nominal speed (GEM spec).")
+                setpoint = slider_with_custom(st, "Speed setpoint ω_ref (rad/s)", 10.0, 350.0, DC_DEFAULT_OMEGA_REF, key="dc_omega_ref", help="Default 150 rad/s: inside the promoted classifiers' trained range (AI-N40). 300 rad/s = the motor's nominal speed (GEM spec); above the trained range the AI tab shows no diagnosis.")
             else:
                 setpoint = slider_with_custom(st, "Torque setpoint τ_ref (N·m)", 0.0, 38.0, 16.0, key="dc_torque_ref", help="16 N·m nominal, 38 N·m limit (GEM spec). Speed is free-running in this mode.")
         with st.container(border=True):
