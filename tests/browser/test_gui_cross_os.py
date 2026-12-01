@@ -1,0 +1,261 @@
+"""C3 (round 2026-12-01): the whole interface in a real browser (Chromium, Playwright) on Linux, Windows and macOS.
+
+- `spade gui` is started; every one of the 18 pages opens without an exception, and every page with a simulation
+  action runs one simulation; the result is labelled SIMULATED, and the pages with a prediction show
+  "AI SUGGESTION — REQUIRES VERIFICATION";
+- AI Diagnostics at 350 rad/s shows the "Outside the trained range … no diagnosis" box and no prediction (AI-N40);
+- the Assistant completes a whole turn in the browser, avatar component included, on a recorded cassette (no Ollama
+  on the runners): the lesson of AI-N39 (a turn that never finished in a real browser) on the three systems.
+
+Marker `browser`; runs only with `pytest --run-browser` (CI job `gui-browser` in tests.yml) because it needs a
+browser: `python -m playwright install chromium`. Uses the system Chrome when /usr/bin/google-chrome exists."""
+
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+pytestmark = pytest.mark.browser
+ROOT = Path(__file__).resolve().parents[2]
+CHROME = "/usr/bin/google-chrome"
+SUGGESTION = "AI SUGGESTION — REQUIRES VERIFICATION"
+OUTSIDE = "Outside the trained range"
+
+#: page file stem -> the button that runs one simulation on that page, or (tab, button) when it sits in a tab
+#: (None: the page has no simulation of its own, and why)
+ACTIONS = {
+    "overview": None,  # landing page: status and links
+    "experiment_runs": None,  # queues a job for the worker; nothing is simulated in the page
+    "dc_motor": "Run simulation",
+    "pmsm": "Generate PMSM cloud",
+    "vsc_dpc": "Generate DPC scenario",
+    "dcdc_converters": "Generate Buck scenario",
+    "plecs_plant_studio": None,  # needs a PLECS export or an FMU (not on the runners)
+    "tuning_studio": None,  # queues a tuning job for the worker
+    "rl_lab": ("Reward", "Preview on baseline episode"),  # one baseline episode with the reward terms
+    "ai_diagnostics": "Generate",
+    "edge_deployment": None,  # export and code generation, no simulation
+    "transfer_learning": None,  # needs a dataset folder
+    "model_registry": None,
+    "assistant": None,  # its own test below (a whole turn)
+    "monitoring": "Run monitoring",
+    "alert_history": None,
+    "documentation": None,
+    "algorithm_guide": None,
+}
+WITH_PREDICTION = {"dc_motor", "ai_diagnostics", "monitoring"}
+
+
+def _free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def _start(cmd, env) -> tuple[subprocess.Popen, str]:
+    port = cmd[-1] if cmd[-1].isdigit() else None
+    log = open(Path(env["SPADE_WORKSPACE"]) / f"server_{port}.log", "w", encoding="utf-8")
+    proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+    base = f"http://127.0.0.1:{port}"
+    deadline = time.time() + 240
+    while time.time() < deadline:
+        assert proc.poll() is None, f"server exited with {proc.returncode}: {cmd}"
+        try:
+            with urllib.request.urlopen(base + "/_stcore/health", timeout=2) as r:
+                if r.status == 200:
+                    return proc, base
+        except OSError:
+            time.sleep(1)
+    proc.kill()
+    raise AssertionError(f"no health answer from {cmd}")
+
+
+def _stop(proc):
+    proc.terminate()
+    try:
+        proc.wait(timeout=20)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+
+
+@pytest.fixture(scope="module")
+def env(tmp_path_factory):
+    ws = tmp_path_factory.mktemp("browser_ws")
+    return {**os.environ, "SPADE_WORKSPACE": str(ws), "TF_CPP_MIN_LOG_LEVEL": "3", "OLLAMA_HOST": f"127.0.0.1:{_free_port()}"}
+
+
+@pytest.fixture(scope="module")
+def gui(env):
+    """`spade gui`, as a user starts it."""
+    exe = shutil.which("spade")
+    if exe is None and os.environ.get("CI"):
+        pytest.fail("the spade command is not installed (pip install -e .)")
+    port = str(_free_port())
+    cmd = [exe, "gui", "--port", port] if exe else [sys.executable, "-m", "driveflow.spade_cli", "gui", "--port", port]
+    proc, base = _start(cmd, env)
+    yield base
+    _stop(proc)
+
+
+@pytest.fixture(scope="module")
+def browser():
+    from playwright.sync_api import sync_playwright
+
+    pw = sync_playwright().start()
+    kw = {"executable_path": CHROME} if Path(CHROME).exists() else {}
+    b = pw.chromium.launch(args=["--no-sandbox"], **kw)
+    yield b
+    b.close()
+    pw.stop()
+
+
+def _settle(page, timeout=300):
+    page.wait_for_selector("[data-testid='stApp']", timeout=90000)
+    page.wait_for_timeout(1000)
+    t0, quiet = time.time(), 0.0
+    while time.time() - t0 < timeout:
+        busy = page.locator("[data-testid='stStatusWidget']").count() > 0 or page.locator("[data-testid='stSpinner']").count() > 0
+        quiet = 0.0 if busy else quiet + 0.5
+        if quiet >= 2.0:
+            return
+        page.wait_for_timeout(500)
+    raise AssertionError("the page did not settle")
+
+
+def _open(browser, base, name):
+    page = browser.new_context(viewport={"width": 1440, "height": 1500}).new_page()
+    page.set_default_timeout(120000)
+    page.goto(base + "/", wait_until="domcontentloaded")  # the root first (direct deep links can miss the session)
+    _settle(page)
+    if name != "overview":
+        page.goto(f"{base}/{name}", wait_until="domcontentloaded")
+        _settle(page)
+    return page
+
+
+def _button(page, label):
+    """A button by its visible label; a Material icon, when the button has one, is part of the accessible name."""
+    return page.get_by_role("button", name=re.compile(rf"(^|\s){re.escape(label)}$")).first
+
+
+def _main_text(page) -> str:
+    return page.locator("[data-testid='stMain']").first.inner_text()
+
+
+def _exceptions(page) -> list[str]:
+    return [e.inner_text()[:400] for e in page.locator("[data-testid='stException']").all()]
+
+
+def test_the_table_covers_every_page():
+    sys.path.insert(0, str(ROOT / "src"))
+    from driveflow.viz.app import PAGES
+
+    stems = [Path(f).stem for items in PAGES.values() for f, _, _ in items]
+    assert len(stems) == 18 and set(stems) == set(ACTIONS)
+
+
+@pytest.mark.parametrize("name", list(ACTIONS))
+def test_every_page_opens_and_simulates(browser, gui, name):
+    page = _open(browser, gui, name)
+    try:
+        assert page.get_by_text("does not seem to exist").count() == 0, f"{name}: page not found"
+        assert not _exceptions(page), f"{name} on open: {_exceptions(page)}"
+        assert "simulated" in _main_text(page).lower(), f"{name}: no SIMULATED label on the page"
+        button = ACTIONS[name]
+        if button is None:
+            return
+        tab, button = button if isinstance(button, tuple) else (None, button)
+        if tab:
+            page.get_by_role("tab", name=tab).click()
+            _settle(page)
+        _button(page, button).click()
+        _settle(page)
+        assert not _exceptions(page), f"{name} after '{button}': {_exceptions(page)}"
+        if name == "dc_motor":
+            page.get_by_role("tab", name="AI diagnosis").click()
+            _settle(page)
+        text = _main_text(page)
+        assert "simulated" in text.lower(), f"{name}: the result is not labelled SIMULATED"
+        if name in WITH_PREDICTION:
+            assert SUGGESTION in text, f"{name}: the prediction is not labelled '{SUGGESTION}'"
+            assert OUTSIDE not in text, f"{name}: the default values must be inside the trained envelope (A1)"
+    finally:
+        page.context.close()
+
+
+def test_outside_the_envelope_there_is_no_diagnosis(browser, gui):
+    page = _open(browser, gui, "ai_diagnostics")
+    try:
+        page.get_by_text("Custom value").first.click()
+        _settle(page)
+        num = page.locator("[data-testid='stNumberInput'] input").first
+        num.fill("350")
+        num.press("Enter")
+        _settle(page)
+        _button(page, "Generate").click()
+        _settle(page)
+        text = _main_text(page)
+        assert OUTSIDE in text and "no diagnosis" in text, "no 'Outside the trained range … no diagnosis' box at 350 rad/s"
+        assert "Classifier output" not in text, "a prediction is shown outside the envelope"
+        assert not _exceptions(page)
+    finally:
+        page.context.close()
+
+
+def _call(name, **a):
+    return {"function": {"name": name, "arguments": a}}
+
+
+def _reply(content="", *calls):
+    msg = {"role": "assistant", "content": content, **({"tool_calls": list(calls)} if calls else {})}
+    return {"request": {"messages": [], "tools": [], "seed": 0}, "reply": {"message": msg, "prompt_eval_count": 3, "eval_count": 2}}
+
+
+OPS = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set_controller", "controller_type": "PI"},
+       {"op": "set", "field": "omega_ref_rad_s", "value": 100, "unit": "rad/s"}, {"op": "set", "field": "duration_s", "value": 0.1, "unit": "s"}]
+
+
+@pytest.fixture(scope="module")
+def replay_gui(env, tmp_path_factory):
+    cas = tmp_path_factory.mktemp("cassette") / "turn.json"
+    exchanges = [_reply("", _call("set_mode", mode="configuration"), _call("update_draft", ops=OPS)), _reply("", _call("propose_experiments")),
+                 _reply("Please check the draft and press Run."), _reply("", _call("run_experiments")), _reply("Launched; I will tell you when it finishes.")]
+    cas.write_text(json.dumps({"format": 1, "exchanges": exchanges}), encoding="utf-8")
+    proc, base = _start([sys.executable, str(ROOT / "tests" / "browser" / "replay_server.py"), str(cas), str(_free_port())], env)
+    yield base
+    _stop(proc)
+
+
+def test_a_whole_assistant_turn_in_the_browser(browser, replay_gui):
+    page = _open(browser, replay_gui, "assistant")
+    try:
+        assert page.locator(".rad-root").count() > 0, "the avatar component did not render"
+        box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
+        box.fill("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.1 s.")
+        box.press("Enter")
+        t0 = time.time()
+        while time.time() - t0 < 180 and "Proposal: 1 experiment(s)" not in _main_text(page):
+            page.wait_for_timeout(1000)
+        _settle(page)
+        text = _main_text(page)
+        assert "Proposal: 1 experiment(s) on dc_perm_ex_v2 (PI)" in text, "the turn did not finish in the browser (AI-N39)"
+        assert page.locator("[data-testid='stChatMessage']").count() >= 2
+        run = _button(page, "Run")
+        assert run.is_enabled(), "the Run button stays disabled after the proposal"
+        run.click()  # the confirmation comes from the interface only
+        t0 = time.time()
+        while time.time() - t0 < 180 and "Launched" not in _main_text(page):
+            page.wait_for_timeout(1000)
+        _settle(page)
+        assert "Launched" in _main_text(page), "the turn after Run did not finish"
+        assert page.locator(".rad-root").count() > 0 and not _exceptions(page)
+    finally:
+        page.context.close()
