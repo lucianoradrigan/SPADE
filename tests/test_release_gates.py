@@ -76,3 +76,31 @@ def test_report_says_manual_is_not_a_pass(tmp_path):
 def test_unknown_gate_is_rejected():
     with pytest.raises(SystemExit):
         rg.main(["--label", "x", "--only", "G9"])
+
+
+def test_ai_n46_g6_gives_the_sweep_an_absolute_app_path(tmp_path, monkeypatch):
+    """AI-N46 (2026-12-01): the G6 sweep script is written into the work directory, and AppTest resolves a relative path
+    against the calling file, so 'src/driveflow/viz/app.py' was looked for in the work directory and G6 always failed
+    (found on the first full run of the script, v0.2.3 gates). The app path is now absolute."""
+    assert 'AppTest.from_file("src/' not in rg.G6_APPTEST and "AppTest.from_file(app," in rg.G6_APPTEST
+    seen = {}
+
+    def fake_sh(cmd, **kw):
+        seen["cmd"] = cmd
+        return 1, "stopped by the test"
+
+    monkeypatch.setattr(rg, "sh", fake_sh)
+    rg.g6(_args(tmp_path))
+    app = Path(seen["cmd"][-1])
+    assert app.is_absolute() and app.is_file() and app.name == "app.py"
+
+
+@pytest.mark.slow
+def test_ai_n46_g6_sweep_runs_from_a_work_directory_outside_the_repo(tmp_path):
+    """The real sweep script, from a directory outside the repository, at one speed (every selectable classifier)."""
+    script = tmp_path / "g6_apptest.py"
+    script.write_text(rg.G6_APPTEST, encoding="utf-8")
+    rows = tmp_path / "rows.json"
+    code, out = rg.sh([__import__("sys").executable, str(script), str(rows), "150", str(ROOT / "src" / "driveflow" / "viz" / "app.py")], env=rg.py_env(), timeout=3600)
+    assert code == 0 and rows.exists(), out[-2000:]
+    assert all(rg.g6_ok(r) for r in json.loads(rows.read_text(encoding="utf-8")))
