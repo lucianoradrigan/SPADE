@@ -137,7 +137,11 @@ def _open(browser, base, name):
     _settle(page)
     if name != "overview":
         page.goto(f"{base}/{name}", wait_until="domcontentloaded")
-        _settle(page)
+    # wait until the page has rendered something: on the slower Windows runner the status widget may not have appeared
+    # yet when _settle starts, and the main area was read empty (first CI run of this job, 2026-12-01)
+    page.wait_for_function("() => { const m = document.querySelector(\"[data-testid='stMain']\"); return m && m.innerText.trim().length > 40; }",
+                           timeout=120000)
+    _settle(page)
     return page
 
 
@@ -237,7 +241,7 @@ def replay_gui(env, tmp_path_factory):
 def test_a_whole_assistant_turn_in_the_browser(browser, replay_gui):
     page = _open(browser, replay_gui, "assistant")
     try:
-        assert page.locator(".rad-root").count() > 0, "the avatar component did not render"
+        page.wait_for_selector(".rad-root", state="attached", timeout=120000)  # the avatar component (raises if it never renders)
         box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
         box.fill("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.1 s.")
         box.press("Enter")
