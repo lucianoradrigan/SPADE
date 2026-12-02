@@ -12,6 +12,9 @@ tool is refused or fails while the job runs; here, a turn that STOPPED (a limit,
 while a job is running leaves the avatar ``running`` (the stop message is in the chat). An error of
 another tool (e.g. update_draft) still shows ``error``, with the priority above.
 
+AI-N49 / D3 (2026-12-02): a tool error shows while the turn runs; when the turn ends normally (``turn_ended`` with
+``stopped`` None) the error is cleared. A turn stopped by a limit or by repeated errors keeps it.
+
 FE-D6: only ``user_confirmed`` (the user's confirmation recorded by the interface) leads to
 ``confirmed``; ``results_ready`` never does, and it carries no approval gesture.
 """
@@ -98,7 +101,13 @@ def avatar_state(events: list) -> tuple[str, str | None, float | None]:
             # "confirmed" is a one-shot (900 ms in the UI); after the turn the job shows as running.
             active["thinking"] = active["confirmed"] = False
             tool_stack.clear()
-            if e.get("stopped") not in (None, "runtime_unavailable") and not active["running"]:
+            if e.get("stopped") is None:
+                # AI-N49 / D3 (Luciano 2026-12-02): a turn that ended normally clears a tool error from earlier in the
+                # turn (the model recovered, or explained the refusal in its answer); before, the avatar kept the
+                # error's first line as its label after a normal turn.
+                active["error"] = False
+                error_msg = None
+            elif e.get("stopped") != "runtime_unavailable" and not active["running"]:
                 active["error"] = True
                 error_msg = error_msg or f"stopped: {e.get('stopped')}"
     active["using_tool"] = bool(tool_stack)

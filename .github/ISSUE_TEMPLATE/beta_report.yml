@@ -1,0 +1,109 @@
+# Beta report (round 2026-12-02, task A2; decision D4 of Luciano). docs/BETA_TESTING.md tells testers how to fill it.
+name: Beta report
+description: Report how the SPADE beta worked on your computer (the five tasks of docs/BETA_TESTING.md, with the zip of spade doctor --report).
+title: "[Beta report] <operating system> · <GPU or CPU only>"
+labels: ["beta-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Everyone can read what you write and download the zip you attach. Do not paste API keys, passwords, your name, e-mail, paths with your user name or anything private.
+        Before attaching the zip, open it and read `MANIFEST.md` and the files inside: `spade doctor --report` removes personal paths, the user and computer names, environment variables and API keys, but you decide what you publish.
+        Everything SPADE shows is simulated.
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      placeholder: "Windows 11 23H2 / macOS 15.2 (Apple M2) / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU
+      placeholder: "AMD Ryzen 5 5600X (6 cores)"
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: RAM (GB)
+      placeholder: "16"
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and VRAM (or "none")
+      placeholder: "NVIDIA RTX 3060 12 GB / Apple M2 (unified memory) / none"
+    validations:
+      required: true
+  - type: input
+    id: spade_version
+    attributes:
+      label: SPADE version
+      description: The first lines of `spade doctor` ("spade package"), or the tag or commit you installed.
+      placeholder: "0.3.0b1"
+    validations:
+      required: true
+  - type: dropdown
+    id: assistant_engine
+    attributes:
+      label: How did you run the assistant?
+      options:
+        - Local model (Ollama) on a GPU
+        - Local model (Ollama) on the CPU only
+        - A cloud model with my own API key
+        - Through MCP from my own client (Claude Code, Claude Desktop, Codex CLI, Gemini CLI)
+        - I did not use the assistant
+    validations:
+      required: true
+  - type: textarea
+    id: task1
+    attributes:
+      label: "Task 1 — spade doctor"
+      description: Done or not, how long, and anything surprising. Note any FAIL.
+      value: "Done: yes / no\nComments:\n"
+    validations:
+      required: true
+  - type: textarea
+    id: task2
+    attributes:
+      label: "Task 2 — a DC Motor simulation"
+      value: "Done: yes / no\nComments:\n"
+    validations:
+      required: true
+  - type: textarea
+    id: task3
+    attributes:
+      label: "Task 3 — a diagnosis (and 350 rad/s outside the trained range)"
+      value: "Done: yes / no\nComments:\n"
+    validations:
+      required: true
+  - type: textarea
+    id: task4
+    attributes:
+      label: "Task 4 — the assistant, configuration mode"
+      description: How long did the answer take? Did Run stay disabled until you confirmed?
+      value: "Done: yes / no\nTime of the answer:\nComments:\n"
+    validations:
+      required: true
+  - type: textarea
+    id: task5
+    attributes:
+      label: "Task 5 — the assistant, objective mode"
+      value: "Done: yes / no\nComments:\n"
+    validations:
+      required: true
+  - type: textarea
+    id: report_zip
+    attributes:
+      label: The report zip (spade doctor --report)
+      description: Drag `spade_beta_report.zip` into this box after reading its MANIFEST.md. If you prefer not to publish it, say so here and the maintainer will tell you another way to send it.
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else
+      description: Screenshots help (check they show nothing private).

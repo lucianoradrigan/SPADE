@@ -16,8 +16,10 @@
 **What it never contains:** any file of the user (documents, datasheets, uploads, FMUs), SPADE's database
 (``spade.db``, which holds the user's own assistant conversations and runs), the runs folder, environment variables,
 the user name, the computer name or personal paths. Every text is anonymized before it is written: the home folder
-becomes ``~``, the SPADE folder ``<SPADE>``, the workspace ``<workspace>``, the user and computer names ``<user>`` and
-``<host>``. Nothing is sent anywhere: the tester decides where the zip goes (docs/BETA_TESTING.md).
+becomes ``~``, the SPADE folder ``<SPADE>``, the workspace ``<workspace>``, the Python environment ``<python>``, the user
+and computer names ``<user>`` and ``<host>``; the values of environment variables named like secrets (``*KEY*``, ``*TOKEN*``…)
+and anything shaped like an API key are removed (round 2026-12-02, A2). Nothing is sent anywhere: the tester attaches the
+zip to a GitHub issue ("Beta report" template, which is public) or sends it another way (docs/BETA_TESTING.md).
 """
 
 from __future__ import annotations
@@ -40,7 +42,15 @@ ASSISTANT_REQUEST = "Simulate the stock DC motor with a PI controller at 100 rad
 INCLUDED = ("doctor.json", "version.json", "smoke.txt", "assistant_turn.json", "logs/worker.log (last 200 lines, if present)", "collector.log", "MANIFEST.md")
 EXCLUDED = ("files of the user (documents, datasheets, uploads, FMUs)", "spade.db (the user's assistant conversations and runs)",
             "the runs folder and any dataset", "environment variables", "the user name and the computer name (replaced by <user>, <host>)",
-            "personal paths (replaced by ~, <SPADE>, <workspace>)")
+            "personal paths (replaced by ~, <SPADE>, <workspace>, <python>)", "API keys and tokens (removed if they appear anywhere)")
+
+
+#: Environment variable names whose values are secrets (A2/C6, round 2026-12-02).
+SECRET_NAME = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|AUTH)", re.IGNORECASE)
+#: Shapes of API keys of the cloud providers (Anthropic sk-ant-…, OpenAI sk-…/sk-proj-…, Google AIza…, OpenRouter sk-or-…,
+#: Hugging Face hf_…, GitHub ghp_/github_pat_…), so a key that reached a text by accident is still removed.
+KEY_PATTERNS = (re.compile(r"sk-[A-Za-z0-9_\-]{16,}"), re.compile(r"AIza[0-9A-Za-z_\-]{30,}"), re.compile(r"hf_[A-Za-z0-9]{20,}"),
+                re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"), re.compile(r"github_pat_[A-Za-z0-9_]{20,}"))
 
 
 def _workspace() -> Path:
@@ -64,6 +74,17 @@ class Anonymizer:
         for name, label in sorted(names, key=lambda nl: -len(nl[0])):  # the longer first: a host name often contains the user name
             if name and len(name) >= 3:
                 self.rules.append((re.compile(r"(?<![\w])" + re.escape(name) + r"(?![\w])", flags), label))
+
+        # A2 (round 2026-12-02, D4): the Python environment may live outside the home folder (a venv on another disk)
+        # (only a virtual environment: a system Python such as /usr is not personal and stays readable)
+        if sys.prefix != sys.base_prefix:
+            for k in {str(Path(sys.prefix)), str(Path(sys.prefix)).replace("\\", "/")}:
+                self.rules.insert(0, (re.compile(re.escape(k), flags), "<python>"))
+        # A2 / C6: never an API key or token: the values of variables that look like secrets, then the known key shapes
+        for name, value in os.environ.items():
+            if SECRET_NAME.search(name) and len(value) >= 8:
+                self.rules.insert(0, (re.compile(re.escape(value)), "<redacted>"))
+        self.rules.extend((rx, "<redacted key>") for rx in KEY_PATTERNS)
 
     def __call__(self, text: str) -> str:
         for rx, v in self.rules:
@@ -129,7 +150,7 @@ def _manifest(version: dict) -> str:
     lines = ["# SPADE beta tester report", "", f"SPADE {version.get('source') or version.get('installed')} · generated {version['generated_utc']}", "",
              "Everything SPADE produces is simulated. This zip describes the installation and one short trial, nothing else.", "",
              "## Included", *[f"- {x}" for x in INCLUDED], "", "## Never included", *[f"- {x}" for x in EXCLUDED], "",
-             "Anonymized: the home folder is `~`, the SPADE folder `<SPADE>`, the workspace `<workspace>`, the user and computer names `<user>` and `<host>`.",
+             "Anonymized: the home folder is `~`, the SPADE folder `<SPADE>`, the workspace `<workspace>`, the Python environment `<python>`, the user and computer names `<user>` and `<host>`; API keys and tokens are removed.",
              "Nothing was sent: this file stays on this computer until you send it yourself (docs/BETA_TESTING.md)."]
     return "\n".join(lines) + "\n"
 

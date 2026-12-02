@@ -16,7 +16,7 @@ Write down, for each task: did it work, how long it took, and anything surprisin
 | 4 | **The assistant, configuration mode.** Open **Assistant** and type, in your own words, a simulation you want, for example: *"Run the standard DC motor with a PI controller at 120 rad/s for 0.3 s"*. Check the draft panel, then press **Run** | The assistant fills a draft (each value shows where it came from), asks if something is missing, and launches nothing until you press Run. Note how long the answer took |
 | 5 | **The assistant, objective mode.** Type a goal instead of values, for example: *"I want the DC motor's speed overshoot below 4 %; tune the PI"* | It proposes a tuning run (algorithm, budget) and waits for Run. It must not invent numbers you did not give: if one is missing it asks or shows a suggested value with its source |
 
-If the assistant asks you a question instead of filling the proposal (the **Run** button stays disabled), answer it in the chat (for example *"yes, propose it"* or the value it asks for); note it in your report. Without a GPU a turn can take several minutes (measured: 7.8 min on a CPU, docs/HARDWARE.md).
+If the assistant asks you a question instead of filling the proposal (the **Run** button stays disabled), answer it in the chat (for example *"yes, propose it"* or the value it asks for); note it in your report. Without a GPU a turn takes about 8–10 minutes (measured on a 6-core CPU: median 8.3 min, p90 10.6 min; docs/HARDWARE.md); `spade doctor` and the Assistant page then say "CPU only: ~8–10 min per turn, assistant not recommended".
 
 If the assistant is unavailable (no Ollama, or a slow computer), do tasks 1–3 and say so in the report.
 
@@ -38,10 +38,12 @@ It takes about one minute, plus a few minutes if it runs the assistant turn with
 - the last 200 lines of SPADE's job worker log, if there is one;
 - a log of what the collector did.
 
-**What it never contains:** your files (documents, datasheets, uploads), SPADE's database (`spade.db`, which holds your own assistant conversations and runs), the runs folder, environment variables, your user name or computer name, or personal paths. Paths are rewritten as `~`, `<SPADE>` and `<workspace>`; your user and computer names as `<user>` and `<host>`. Open the zip and read it before sending it.
+**What it never contains:** your files (documents, datasheets, uploads), SPADE's database (`spade.db`, which holds your own assistant conversations and runs), the runs folder, environment variables, your user name or computer name, or personal paths. Paths are rewritten as `~`, `<SPADE>`, `<workspace>` and `<python>` (a virtual environment); your user and computer names as `<user>` and `<host>`; API keys and tokens are removed if they appear anywhere. Open the zip and read it before sending it.
 
 ## Where to send it
 
-Send the zip and your notes for the five tasks to: **<por definir por Luciano>**.
+Open a **GitHub issue with the "Beta report" template**: <https://github.com/lucianoradrigan/SPADE/issues/new?template=beta_report.yml> (decision D4, 2026-12-02; the template is `.github/ISSUE_TEMPLATE/beta_report.yml`). It asks for your operating system and hardware (CPU, RAM, GPU/VRAM), the SPADE version, the five tasks (done or not, with comments) and the zip, which you drag into the last box. You need a free GitHub account.
+
+**The issue is public.** Anyone can read it and download the zip. Read `MANIFEST.md` and the files in the zip before attaching it, and do not write API keys, passwords or anything private in the issue. If you prefer not to publish the zip, say so in the issue and you will be told another way to send it.
 
 The report is not sent automatically: nothing leaves your computer until you send it yourself.
