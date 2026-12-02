@@ -33,13 +33,19 @@ def build_agent(client=None, config: dict | None = None, on_event=None):
     from driveflow.assistant.config import load_config
     from driveflow.assistant.core.loop import Agent
 
+    from driveflow.assistant.providers import OllamaProvider
+
     cfg = config or load_config()
-    client = client or llm.OllamaClient(cfg)
+    client = client or OllamaProvider(cfg)  # C4: the default provider is the local model (D7); any LLMProvider goes the same path
     return Agent(client, tools.CONFIG_TOOLS + objective.OBJECTIVE_TOOLS + catalog.CATALOG_TOOLS, system_prompt=system_prompt(),
                  limits=cfg.get("limits"), seed=int(cfg.get("seed", 0)), guards=cfg.get("guards"), on_event=on_event)
 
 
 def unavailable_message(exc: Exception, cfg: dict) -> str:
+    from driveflow.assistant.providers import ProviderError
+
+    if isinstance(exc, ProviderError):  # C5: a cloud provider's error, already in plain words and without the key
+        return f"Assistant unavailable: {exc}."
     tag = (cfg.get("model") or {}).get("tag")
     if isinstance(exc, llm.ModelNotAvailable):
         return f"Assistant unavailable: {exc}. Download the model with: ollama pull {tag}"
