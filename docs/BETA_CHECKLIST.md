@@ -1,0 +1,28 @@
+# SPADE beta v0.3.0b1: criteria and their state
+
+Round 2026-12-01, task C8 (decision D7: everything is prepared; **the beta tag is not created** until Luciano's own tests on a real Windows and a real macOS computer). Each criterion says how it is checked and where its evidence is. **Everything SPADE produces is simulated.**
+
+State on 2026-12-01 (the candidate commit on `dev`, see β1):
+
+| # | Criterion | How it is checked | State | Evidence |
+|---|---|---|---|---|
+| β1 | G1–G8 green on the candidate commit | `scripts/release_gates.py --label v0.3.0b1-candidate` | pending: gates running on the candidate | `audit/release/v0.3.0b1-candidate_gates.md` |
+| β2 | The whole interface on the 3 OS (CI, with cassettes) | CI job `gui-browser` (C3) on `dev` | **met** (Ubuntu, Windows, macOS) | CI run 46768810395 on `integration/2026-12-01`, jobs `gui-browser` 3/3 |
+| β3 | `spade doctor` and `spade gui` on the 3 OS (CI) | CI `smoke` job: doctor without Ollama, `spade` command, compat tests from a folder with spaces and non-ASCII characters, cmd and PowerShell (C1, C2) | **met** (Ubuntu, Windows, macOS) | CI run 46768810395, jobs `smoke` 3/3 (doctor without Ollama, `spade --version`, `spade doctor`, `tests/compat/test_spade_cli.py`, `tests/assistant/test_ai_n45_mcp_utf8.py`) |
+| β4 | A real turn with `qwen3.5:9b` on **Linux** | G5 (one real turn in Chrome) | pending: G5 of β1 | `audit/release/v0.3.0b1-candidate_gates.md` |
+| β5 | A real turn with `qwen3.5:9b` on **Windows** | **Manual, Luciano**, with the tester kit (`spade doctor --report`, BETA_TESTING.md) | **pending (manual)** | — |
+| β6 | A real turn with `qwen3.5:9b` on **macOS** | **Manual, Luciano or a tester**, with the tester kit | **pending (manual)** | — |
+| β7 | AI-N44 corrected or "not confirmed" with evidence | Block B | **met: not confirmed** (the drop follows the model server's session, not SPADE's code; AI-N48 opened) | `audit/assistant/ai_n44.md` |
+| β8 | INSTALL followed from scratch on Linux without improvising | C6, a clean Ubuntu 24.04 container, new user | **met** after one fix to the guide (the Ollama installer needs `zstd`, now in step 1) | `audit/install/install_guide_2026-12-01.md` |
+| β9 | Hardware requirements measured and published | C5 | **met** (one machine; GPU and CPU only; what was not measured is listed) | `HARDWARE.md`, `audit/install/c5_hardware.json` |
+| β10 | Known issues listed (AI-N28, AI-N30, AI-N36, ESP32, envelopes, all simulated) | Draft notes | **met** | `RELEASE_NOTES_v0.3.0b1.md` (DRAFT) |
+
+**Verdict:** pending β1.
+
+## What Luciano does for β5 and β6
+
+1. On the Windows computer: follow [INSTALL.md](INSTALL.md), section Windows, from the start (Git, `uv`, clone, `uv pip install -e ".[viz]"`, `spade doctor`, Ollama, `ollama pull qwen3.5:9b`, `spade doctor` again: the `assistant model` line must say the digest matches).
+2. `spade gui`, then the five tasks of [BETA_TESTING.md](BETA_TESTING.md); task 4 is the real turn with `qwen3.5:9b` (β5).
+3. `spade doctor --report` and keep the zip (it lists what it contains in `MANIFEST.md`).
+4. The same on the Mac (β6), section macOS.
+5. If both pass, the beta can be tagged: run the gates on the candidate, then the publication steps of [RELEASING.md](RELEASING.md) with the tag `v0.3.0b1` (a prerelease).
