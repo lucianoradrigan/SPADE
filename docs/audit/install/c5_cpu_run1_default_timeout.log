@@ -1,0 +1,23 @@
+cpu start 2026-12-01T21:51:11-03:00
+c01 633.7 s 6 calls
+c02 499.4 s 6 calls
+Traceback (most recent call last):
+  File "/mnt/datos/spade/r1201/wt_c5/experiments/measure_assistant_hardware.py", line 151, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/mnt/datos/spade/r1201/wt_c5/experiments/measure_assistant_hardware.py", line 120, in main
+    res = agent.user_turn(c["turns"][0])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/datos/spade/r1201/wt_c5/src/driveflow/assistant/core/loop.py", line 221, in user_turn
+    res = self._run()
+          ^^^^^^^^^^^
+  File "/mnt/datos/spade/r1201/wt_c5/src/driveflow/assistant/core/loop.py", line 268, in _run
+    reply = self.client.chat(self.messages, schemas, seed=self.seed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/datos/spade/r1201/wt_c5/src/driveflow/assistant/core/llm.py", line 205, in chat
+    data = self._request("/api/chat", payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/datos/spade/r1201/wt_c5/src/driveflow/assistant/core/llm.py", line 155, in _request
+    raise RuntimeUnavailable(f"the local model runtime does not answer at {self.base_url} ({exc}). "
+driveflow.assistant.core.llm.RuntimeUnavailable: the local model runtime does not answer at http://127.0.0.1:11500 (timed out). Is Ollama installed and running? (systemctl status ollama)
+CPUDONE 2026-12-01T22:14:58-03:00
