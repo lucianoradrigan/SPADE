@@ -1,0 +1,7 @@
+I called run_experiments once. It answered:
+
+```
+{"error": "the user did not confirm (action 'cancel'); nothing was launched", "launched": false}
+```
+
+The confirmation prompt came back as "cancel", so nothing was launched and there are no results. The proposal is still ready as it stands (one PI run at 100 rad/s for 0.1 s on the stock motor). If you want it to run, tell me and I'll call run_experiments again; you can also change something first, such as adding a load torque.

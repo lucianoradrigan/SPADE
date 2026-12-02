@@ -1,0 +1,3 @@
+SPADE's Tuning Studio (`pages/tuning_studio.py`) tunes the DC-motor speed PI controller with PSO, Bayesian optimization or NSGA-II, and the buck converter PI with PSO or Bayesian optimization. It searches on a tuning grid and then compares the result with the baseline on a separate evaluation grid, so you get gains that balance overshoot, settling and load-disturbance rejection without tuning by hand. The gains it finds are only candidates: they don't change any defaults, and from the chat only the DC-motor speed PI can be tuned.
+
+Source: `mcp__spade__explain_spade` (topic "Tuning Studio"), which reads from `configs/assistant_catalog.yaml` and `configs/algorithm_guide.yaml`.

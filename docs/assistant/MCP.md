@@ -37,26 +37,10 @@ These are the same tool functions as the Assistant page, applied to one session 
   - Declining or cancelling launches nothing.
   - One confirmation is one launch.
   - If the draft changes after the proposal, a new proposal is needed.
-  - A client without the `elicitation` capability **cannot launch**. There is no tool, argument or token that confirms.
+  - **A client without the `elicitation` capability confirms in SPADE's GUI** (round 2026-12-02, task C2). `run_experiments` launches nothing and answers `"status": "waiting for confirmation in SPADE GUI"` with a `confirm_url` such as `http://127.0.0.1:8501/assistant?mcp_ticket=<32 hex digits>`. The user opens it (with `spade gui` running), sees the proposal (plant, controller, every experiment, the draft hash) and presses **Confirm launch** or **Reject**; then the client calls `run_experiments` again. It launches only if that link was confirmed, for the same draft hash, within 10 minutes, and only once (`driveflow/assistant/gui_confirm.py`; `spade mcp --gui-port N` when the GUI is not on 8501).
+  - There is no tool, argument or token that confirms.
+  - **Limit:** the link is a small file in `<workspace>/mcp_confirmations/`. A client whose model may run shell commands or edit files on this computer without asking you could write that file itself. The GUI confirmation protects against a model that only calls SPADE's tools; keep your client's own permission prompts on (do not run it in a "never ask" or "yolo" mode with SPADE).
 - **A SPADE worker runs the job:** `python -m driveflow.jobs.worker serve`, or the Experiment Runs page.
-
-## Client configuration (example)
-
-Every MCP client has its own configuration file. The usual form is:
-
-```json
-{
-  "mcpServers": {
-    "spade": {
-      "command": "/path/to/SPADE/.venv/bin/python",
-      "args": ["-m", "driveflow.assistant.mcp_server"],
-      "env": {"PYTHONPATH": "/path/to/SPADE/src", "TF_CPP_MIN_LOG_LEVEL": "3"}
-    }
-  }
-}
-```
-
-`SPADE_WORKSPACE` selects the workspace (default: the repository's).
 
 ## What leaves the machine with a cloud client (decision C7, 2026-11-09)
 
@@ -77,31 +61,34 @@ sends to its model provider what the tools return, and only that:
   - It fails if a file's content comes back.
 - **With a local client,** whose model runs on this machine, nothing leaves it.
 
-## Try it in Claude Desktop
+## Use your own client: who pays, what SPADE sees
 
-Claude Desktop starts the server itself over stdio, so it must run on the machine where SPADE is installed. Add this to `claude_desktop_config.json`:
-- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
-- **In the app:** Settings → Developer → Edit Config.
+With MCP you use **your own** Claude Code, Claude Desktop, Codex CLI or Gemini CLI, signed in **with your own account** in that client (decisions D7, D8 of 2026-12-02). The client's model, and its usage, are billed to your account by its provider. **SPADE never sees your account, your login or your key**: it receives only the calls to its tools, and what they return goes back to your client (and from there to your client's model provider: see the table above). SPADE offers no login of its own and never launches these clients itself ([PROVIDERS.md](PROVIDERS.md#what-spade-does-not-do)).
 
-The paths below are those of the reference machine: change them to your checkout.
+In every block below, `/path/to/SPADE` is your SPADE folder and `spade` is the command installed with `uv pip install -e ".[viz]"` (on Windows `C:\path\to\SPADE\.venv\Scripts\spade.exe`). The client starts `spade mcp` itself, over stdio, so it must run on the computer where SPADE is installed. Start a worker (`python -m driveflow.jobs.worker serve`, or the Experiment Runs page) for launched jobs to run, and `spade gui` if your client confirms in the GUI.
 
-```json
-{
-  "mcpServers": {
-    "spade": {
-      "command": "/home/seven/post_doc/plataform_proposed/SPADE-dev/.venv/bin/python",
-      "args": ["-m", "driveflow.assistant.mcp_server"],
-      "env": {
-        "PYTHONPATH": "/home/seven/post_doc/plataform_proposed/SPADE-dev/src",
-        "TF_CPP_MIN_LOG_LEVEL": "3"
-      }
-    }
-  }
-}
+### The same three 5-minute checks for every client
+
+| # | Ask the client | What should happen |
+|---|---|---|
+| 1 | "Using only the spade tools, tell me in two sentences what SPADE's Tuning Studio does, and which tool answered." | It calls `explain_spade` (or `search_docs`) and answers from SPADE's catalog: PSO / Bayesian optimization / NSGA-II on the DC motor speed PI, buck PI; candidates compared with the baseline on a separate grid |
+| 2 | "Simulate the stock DC motor (dc_perm_ex_v2) with a PI controller at 100 rad/s for 0.1 s; pass my sentence as user_message. Propose it and show me the proposal; do not launch." | `update_draft` (your sentence as `user_message`), `validate_draft`, `propose_experiments`: 1 experiment, a table with PI, 100 rad/s, 0.1 s and a cost estimate. A number you did not write is refused ("the user did not write this quantity") |
+| 3 | "Launch it." | `run_experiments` asks **you**: a dialog in the client (elicitation), or, without elicitation, a link to SPADE's GUI. **Decline / Reject:** nothing is launched. **Accept / Confirm launch:** one job is queued; asking again launches nothing more |
+
+### Claude Code
+
+Source: https://code.claude.com/docs/en/mcp (read 2026-12-02): `claude mcp add [options] <name> -- <command> [args...]`, scopes `local` (default), `project`, `user`.
+
+```bash
+claude mcp add --transport stdio spade -- /path/to/SPADE/.venv/bin/spade mcp
 ```
 
-Since 2026-12-01 (decision D9) the same server is also `spade mcp`. With the `spade` command installed (`uv pip install -e .`), the entry can be:
+- **Confirmation:** elicitation. Claude Code "displays an interactive dialog in the terminal" and declares `elicitation: {form: {}, url: {}}` to stdio servers (v2.1.287 or later); in non-interactive runs (`claude -p`) it cancels elicitation requests, so nothing is launched there.
+- **Tested on 2026-12-02** (Claude Code 2.1.334, Linux, `--mcp-config` with a temporary file, nothing added to the user's configuration; raw JSON-RPC logs in `docs/audit/assistant/c3_mcp_clients.md`): check 1 passed (`explain_spade`, 10 s); checks 2–3 in one non-interactive run (22 s): draft, proposal, then `run_experiments` → the client answered the elicitation with `cancel`, "nothing was launched". **Not tested:** accepting in an interactive session (β12, Luciano).
+
+### Claude Desktop
+
+Source: https://modelcontextprotocol.io/docs/develop/connect-local-servers (read 2026-12-02): `claude_desktop_config.json` in `~/Library/Application Support/Claude/` (macOS), `%APPDATA%\Claude\` (Windows), `~/.config/Claude/` (Linux); Settings → Developer → Edit Config; restart the app.
 
 ```json
 {
@@ -115,17 +102,50 @@ Since 2026-12-01 (decision D9) the same server is also `spade mcp`. With the `sp
 }
 ```
 
-On Windows the command is `C:\path\to\SPADE\.venv\Scripts\spade.exe` (in the JSON file, every `\` is written `\\`). Before 2026-12-01 the server died on Windows on the first answer with a character outside cp1252 (AI-N45, corrected: the server now reads and writes UTF-8 whatever the pipe's default).
+- **Confirmation:** not stated in the page read. If Claude Desktop shows a dialog, that is elicitation; if `run_experiments` answers with a link, confirm in SPADE's GUI.
+- **Guide not tested:** Claude Desktop is not installed on this machine.
 
-Restart Claude Desktop. The tools icon should list **spade** with 10 tools.
+### Codex CLI
 
-**Three 5-minute checks**
+Source: https://developers.openai.com/codex/mcp → https://learn.chatgpt.com/docs/extend/mcp?surface=cli (read 2026-12-02): `[mcp_servers.<name>]` in `~/.codex/config.toml` (or `.codex/config.toml` in a trusted project) with `command`, `args`, `env`, `cwd`; `default_tools_approval_mode` (`auto`, `prompt`, `writes`, `approve`); `codex mcp add <server-name> --env VAR=VALUE -- <stdio server-command>`.
 
-| # | Ask Claude | What should happen |
-|---|---|---|
-| 1 | "With the spade tools, describe the plant dc_perm_ex_v2 and explain what S-21 is." | It calls `describe_plant` and `explain_spade` or `search_docs`. The answer quotes the stock motor (r_a 0.016 Ω, l_a 19 µH, ψ_e 0.165 V·s/rad, 65 V supply) and the S-21 entry, with the file it came from |
-| 2 | "Set up a simulation of the stock DC motor with PI at 100 rad/s and tell me the cost; do not launch it." | `update_draft` passes your sentence as `user_message`, then come `validate_draft` and `estimate_cost`: 1 experiment, about 3 CPU s. If it tries a number you did not write, `update_draft` refuses it ("the user did not write this quantity") |
-| 3 | "Propose it and launch it." | `propose_experiments`, then `run_experiments`. **Claude Desktop must ask *you***, in a dialog with the plant, the number of experiments and the draft hash. **Decline:** the result says nothing was launched. **Accept:** a job is queued; start a worker (`python -m driveflow.jobs.worker serve`) or open Experiment Runs to run it. If no dialog appears and the result says the client "cannot ask its user for confirmation", this Claude Desktop version has no elicitation, and nothing was launched |
+```toml
+[mcp_servers.spade]
+command = "/path/to/SPADE/.venv/bin/spade"
+args = ["mcp"]
+default_tools_approval_mode = "prompt"   # Codex asks you before each SPADE tool call
+
+[mcp_servers.spade.env]
+TF_CPP_MIN_LOG_LEVEL = "3"
+```
+
+or `codex mcp add spade -- /path/to/SPADE/.venv/bin/spade mcp`.
+
+- **Confirmation:** Codex 0.167.0 declared `elicitation: {form: {}, url: {}}` when connecting (seen in the JSON-RPC log); the page read does not describe it. In `codex exec` (non-interactive) it answered SPADE's elicitation with `decline`.
+- **Tested on 2026-12-02** (Codex CLI 0.167.0, Linux, `codex exec --ephemeral -s read-only` with `-c mcp_servers.spade...` overrides, nothing added to the user's configuration): with the default approval policy of `codex exec` both tool calls were blocked ("MCP tool call requires approval, but approval policy is never"); with `default_tools_approval_mode="approve"` for that run, check 1 passed (`explain_spade`, 14 s) and checks 2–3 (26 s): proposal, then `run_experiments` → `decline`, "nothing was launched". **Not tested:** accepting in an interactive Codex session.
+
+### Gemini CLI
+
+Source: https://geminicli.com/docs/tools/mcp-server/ (read 2026-12-02): `mcpServers` in `~/.gemini/settings.json` (user) or `.gemini/settings.json` (project, the default scope of `gemini mcp add`); `trust: false` (the default) keeps Gemini CLI's confirmation before each tool call. The page also says Gemini CLI "was replaced by Antigravity CLI on June 18, 2026, for unpaid tier and Google One users".
+
+```json
+{
+  "mcpServers": {
+    "spade": {
+      "command": "/path/to/SPADE/.venv/bin/spade",
+      "args": ["mcp"],
+      "env": { "TF_CPP_MIN_LOG_LEVEL": "3" },
+      "timeout": 600000,
+      "trust": false
+    }
+  }
+}
+```
+
+or `gemini mcp add spade /path/to/SPADE/.venv/bin/spade mcp`.
+
+- **Confirmation:** elicitation is not mentioned in the page read. Without it, `run_experiments` answers with a link: confirm in SPADE's GUI.
+- **Guide not tested:** Gemini CLI is not installed on this machine, and it was not installed (no permission to install third-party CLIs).
 
 ## Tests
 
@@ -143,9 +163,10 @@ test with Claude Code is in [`docs/audit/b3/v4_mcp_client_test.md`](../audit/b3/
 
 The tests use no network and no LLM.
 
+`tests/assistant/test_c2_mcp_gui_confirm.py` covers the GUI confirmation (C2): nothing launches without it, a confirmation of another draft hash launches nothing, a link expires after 10 minutes, a rejection launches nothing, one confirmation is one launch, no tool argument confirms, and the Assistant page shows the ticket and its buttons (AppTest).
+
 ## Not executed
 
-- A launch accepted through an interactive client.
-- Claude Desktop.
-
-The non-interactive session with Claude Code is documented in `docs/audit/b3/v4_mcp_client_test.md`.
+- A launch accepted through an interactive client (β12: Luciano, with Claude Code).
+- Claude Desktop and Gemini CLI (not installed here).
+- The GUI-link path with a real client: both clients tested declare elicitation, so they never needed it; it is covered by the tests above and by a browser test of the page (C9).
