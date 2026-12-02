@@ -86,6 +86,10 @@ def _jobs_table(jobs) -> None:
 def _run_details(run) -> None:
     badge = source_badge_html(source_badge_view(run.origin, run_id=run.run_id, run_failed=run.status == "failed"))
     st.html(f'<div class="spade-root spade-badges">{badge}{status_badge_html(run.status)}</div>')
+    if (run.params or {}).get("planner"):  # C7: planned by a cloud model
+        from driveflow.assistant.tools import origin_label
+
+        st.caption(f"Origin: {origin_label(run.origin, run.params)}")
     tabs = st.tabs(["Config", "Metrics", "Artifacts", "Logs", "Provenance"])
     with tabs[0]:
         st.json({"kind": run.kind, "experiment_id": run.experiment_id, "seed": run.seed, "params": run.params,

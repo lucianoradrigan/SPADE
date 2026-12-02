@@ -201,6 +201,7 @@ class _CloudProvider:
         self.timeout_s = float(timeout_s or self.provider_cfg.get("timeout_s") or 180)
         self.env = " or ".join(self.provider_cfg.get("key_env") or []) or "the key variable"
         self.last_usage: dict = {}
+        self.usage_total: dict = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}  # C7: tokens of the session
 
     def __repr__(self) -> str:  # never the key
         return f"{type(self).__name__}(model={self.model!r}, key={K.mask(self.__key())})"
@@ -244,6 +245,9 @@ class _CloudProvider:
         except llm.LLMError as exc:
             raise ProviderError("bad_response", self.name, secret=self.__key(), detail=str(exc)) from None
         self.last_usage = {"prompt_tokens": reply.prompt_tokens, "completion_tokens": reply.completion_tokens}
+        self.usage_total["calls"] += 1
+        for k in ("prompt_tokens", "completion_tokens"):
+            self.usage_total[k] += int(self.last_usage[k] or 0)
         return reply
 
 

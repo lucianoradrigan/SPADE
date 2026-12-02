@@ -56,6 +56,24 @@ ORIGIN_LEGEND = ("Origin: USER = you gave it · DERIVED = computed from your val
                  "DEFAULT = SPADE's default · ASSUMED = an assumption to verify · DATASHEET = read from a document")
 #: Tests replace this with a factory returning a ReplayClient; None = the configured OllamaClient.
 CLIENT_FACTORY = None
+#: C7 (2026-12-02): tests replace this with ``(provider, model, session_key, base_url) -> LLMProvider`` (a scripted cloud
+#: provider); None = driveflow.assistant.providers.cloud.make (the real SDKs, with the user's key).
+CLOUD_FACTORY = None
+#: D10 / C7: the notice the user confirms once per session before any message goes to a cloud provider (exact text).
+CLOUD_NOTICE = ("CLOUD MODE — your chat messages, SPADE configurations and simulated results are sent to {provider} ({model}). "
+                "No files from your computer are sent. Usage is billed to your API key.")
+LOCAL_LABEL = "Local model (Ollama) — default, nothing leaves this computer"
+
+
+def cloud_active() -> dict | None:
+    """The confirmed cloud choice of this session ({provider, label, model, base_url}), or None (the local model)."""
+    return st.session_state.get("assistant_cloud")
+
+
+def user_files_allowed() -> bool:
+    """D10 / C7: features that read the user's files (datasheets, photos, attachments; phase 2) are disabled in cloud
+    mode. No such feature exists in the page yet; any that is added must check this first."""
+    return cloud_active() is None
 NARROW_CSS = """
 <style>
 .st-key-assistant_header_avatar {display: none;}
@@ -80,7 +98,13 @@ def _session():
         ss.assistant_history = []  # [{"role", "text", "cards"}]
         ss.assistant_unavailable = None
         client = CLIENT_FACTORY() if CLIENT_FACTORY else None
+        cloud = ss.get("assistant_cloud")
+        if cloud and client is None:  # C7: confirmed cloud mode of this session
+            make = CLOUD_FACTORY or __import__("driveflow.assistant.providers.cloud", fromlist=["make"]).make
+            client = make(cloud["provider"], cloud["model"], session_key=ss.get("assistant_cloud_key"), base_url=cloud.get("base_url"))
         ss.assistant_agent = build_agent(client=client, config=_config(), on_event=ss.assistant_events.append)
+        if cloud:
+            ss.assistant_agent.state.planner = f"cloud: {cloud['provider']}/{cloud['model']}"
         if isinstance(ss.assistant_agent.client, llm.OllamaClient):
             try:
                 ss.assistant_agent.client.check()
@@ -112,7 +136,9 @@ def _avatar(placeholder, compact=False, beat=0, speaking=False, key="assistant_a
     n = ss.get("_assistant_avatar_paints", 0) + 1
     ss["_assistant_avatar_paints"] = n
     with placeholder.container():
-        radrigan_avatar(state, label=label, progress=progress, compact=compact, beat=beat, speaking=speaking, key=f"{key}_{n}")
+        cloud = ss.get("assistant_cloud")  # C7: the avatar must not say "local model" in cloud mode
+        radrigan_avatar(state, label=label, progress=progress, compact=compact, beat=beat, speaking=speaking, key=f"{key}_{n}",
+                        tagline=f"AI assistant · cloud: {cloud['provider']}/{cloud['model']}" if cloud else None)
 
 
 def _render_cards(cards: list) -> None:
@@ -125,9 +151,21 @@ def _render_cards(cards: list) -> None:
                     st.text(ln)  # verbatim: never interpreted as markdown
 
 
-def _answered_in(wall_s: float) -> str:
-    """FE polish (2026-11-12): the visible response time of a turn (model and tools, not the visual streaming)."""
-    return f"Answered in {wall_s:.1f} s · local model"
+def _answered_in(wall_s: float, usage: dict | None = None) -> str:
+    """FE polish (2026-11-12): the visible response time of a turn (model and tools, not the visual streaming).
+    C7 (2026-12-02): in cloud mode also the provider/model, the tokens of the turn and an ESTIMATED cost from
+    configs/assistant_providers.yaml, with the date of the price."""
+    cloud = st.session_state.get("assistant_cloud") if usage is not None else None
+    if not cloud:
+        return f"Answered in {wall_s:.1f} s · local model"
+    from driveflow.assistant.providers import cloud as C, keys as K
+
+    tok = (usage.get("prompt_tokens") or 0) + (usage.get("completion_tokens") or 0)
+    pcfg = K.load_providers()["providers"][cloud["provider"]]
+    cost = C.estimate_cost(pcfg, cloud["model"], usage.get("prompt_tokens"), usage.get("completion_tokens"))
+    money = (f"≈ ${cost['usd']:.4f} (estimate, prices of {cost['price_checked']})" if cost else "cost unknown (no price for this model)")
+    return (f"Answered in {wall_s:.1f} s · cloud: {cloud['provider']}/{cloud['model']} · {tok:,} tokens "
+            f"({usage.get('prompt_tokens') or 0:,} in, {usage.get('completion_tokens') or 0:,} out) · {money}")
 
 
 def _head():
@@ -147,7 +185,7 @@ def _render_message(m: dict) -> None:
         if m.get("cards"):
             _render_cards(m["cards"])
         if m.get("wall_s") is not None:
-            st.caption(_answered_in(m["wall_s"]))
+            st.caption(_answered_in(m["wall_s"], m.get("usage")))
 
 
 def v1_refused_in(events: list) -> bool:
@@ -175,6 +213,7 @@ def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
     ss.assistant_history.append({"role": "user", "text": text, "cards": []})
     _render_message(ss.assistant_history[-1])
     agent.on_event = lambda e: (ss.assistant_events.append(e), _paint_all(avatar_slot))
+    u0 = dict(getattr(agent.client, "usage_total", {}) or {})
     t0 = time.monotonic()
     try:
         res = agent.user_turn(text, confirmed_how=how)
@@ -189,6 +228,8 @@ def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
     finally:
         agent.on_event = ss.assistant_events.append
     ss.assistant_unavailable = None
+    u1 = getattr(agent.client, "usage_total", None)
+    usage = {k: (u1.get(k) or 0) - (u0.get(k) or 0) for k in ("prompt_tokens", "completion_tokens")} if u1 is not None else None
     cards = list(res.cards) + ([V1_REFUSED_CARD] if v1_refused_in(agent.trace.events[n_trace:]) else [])
     with st.chat_message("assistant", avatar=_head()):
         box = st.empty()
@@ -201,8 +242,8 @@ def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
             time.sleep(STREAM_DELAY_S)
         if cards:
             _render_cards(cards)
-        st.caption(_answered_in(wall_s))
-    ss.assistant_history.append({"role": "assistant", "text": res.text, "cards": cards, "wall_s": wall_s})
+        st.caption(_answered_in(wall_s, usage))
+    ss.assistant_history.append({"role": "assistant", "text": res.text, "cards": cards, "wall_s": wall_s, "usage": usage})
     _paint_all(avatar_slot)
 
 
@@ -311,6 +352,65 @@ def mcp_ticket_panel(ticket_id: str) -> None:
             st.success(st.session_state.pop("mcp_ticket_msg"))
 
 
+def model_chooser() -> None:
+    """C7 (2026-12-02, D7, D10, D11): choose the language model. The local model is the default; a cloud provider needs
+    the user's own key and an explicit confirmation of CLOUD_NOTICE once per session. Changing the model starts a new
+    conversation (the draft and history of the old one are not sent to the new provider)."""
+    from driveflow.assistant.providers import cloud as C, keys as K
+
+    ss = st.session_state
+    cloud = cloud_active()
+    pcfg = K.load_providers()["providers"]
+    names = ["ollama"] + list(pcfg)
+    labels = {"ollama": LOCAL_LABEL, **{n: f"{p['label']} — your own API key ({p.get('benchmark', 'not benchmarked')})" for n, p in pcfg.items()}}
+    with st.expander(f"Language model: {'cloud · ' + cloud['label'] + ' · ' + cloud['model'] if cloud else 'local (Ollama)'}", expanded=False):
+        choice = st.selectbox("Provider", names, index=names.index(cloud["provider"]) if cloud else 0, format_func=lambda n: labels[n],
+                              key="assistant_provider_choice")
+        if choice == "ollama":
+            if cloud and st.button("Back to the local model (starts a new conversation)", key="assistant_back_local"):
+                _reset_session(cloud=None)
+            st.caption("The default. Everything stays on this computer.")
+            return
+        p = pcfg[choice]
+        if p.get("models"):
+            model = st.selectbox("Model", list(p["models"]), index=list(p["models"]).index(p["default_model"]) if p.get("default_model") in p["models"] else 0,
+                                 format_func=lambda m: f"{m} — ${p['models'][m]['input_per_mtok']:g} / ${p['models'][m]['output_per_mtok']:g} per 1M tokens in / out "
+                                                       f"(prices of {p['price_checked']})", key=f"assistant_model_{choice}")
+        else:
+            model = st.text_input("Model name (as the endpoint names it)", key=f"assistant_model_{choice}").strip()
+        base_url = st.text_input("Base URL of the endpoint", placeholder="https://openrouter.ai/api/v1 or http://127.0.0.1:1234/v1",
+                                 key="assistant_base_url").strip() if choice == "openai_compatible" else None
+        env_key, var = K.env_key(p)
+        if env_key:
+            st.caption(f"API key: from the environment ({var}): {K.mask(env_key)}")
+        else:
+            typed = st.text_input("API key (kept in memory for this session only; never written anywhere)", type="password", key=f"assistant_key_{choice}")
+            if typed:
+                st.caption(f"API key: typed, {K.mask(typed)}")
+        if p.get("warning"):
+            st.warning(p["warning"])
+        st.caption(f"Quality with SPADE: {p.get('benchmark', 'not benchmarked')} (D11). Cloud answers are not reproducible (no fixed seed). "
+                   "Sources and data policies: docs/assistant/PROVIDERS.md")
+        notice = CLOUD_NOTICE.format(provider=p["label"], model=model or "?")
+        st.info(notice)
+        ok = bool(model) and (choice != "openai_compatible" or bool(base_url))
+        if st.button("I understand: use cloud mode for this session", type="primary", disabled=not ok, key="assistant_cloud_confirm"):
+            ss["assistant_cloud_key"] = None if env_key else (ss.get(f"assistant_key_{choice}") or None)
+            _reset_session(cloud={"provider": choice, "label": p["label"], "model": model, "base_url": base_url, "notice": notice})
+
+
+def _reset_session(cloud: dict | None) -> None:
+    ss = st.session_state
+    for k in ("assistant_agent", "assistant_events", "assistant_history", "assistant_unavailable"):
+        ss.pop(k, None)
+    if cloud is None:
+        ss.pop("assistant_cloud", None)
+        ss.pop("assistant_cloud_key", None)
+    else:
+        ss["assistant_cloud"] = cloud
+    st.rerun()
+
+
 def render() -> None:
     st.markdown(NARROW_CSS, unsafe_allow_html=True)
     ticket = st.query_params.get("mcp_ticket")
@@ -322,8 +422,19 @@ def render() -> None:
     status = (cfg.get("model") or {}).get("status")
     st.title("Assistant")
     model = cfg.get("model") or {}
-    st.caption(f"Local model `{model.get('tag')}` via Ollama" + (f" · status: {status}" if status else ""),
-               help=f"Model {model.get('tag')} · digest {model.get('digest') or 'not pinned'} · runs on this machine; no data leave it.")
+    cloud = cloud_active()
+    if cloud:  # C7: never "runs on this machine" in cloud mode
+        st.caption(f"Cloud model `{cloud['model']}` from {cloud['label']}, with your API key · not benchmarked with SPADE",
+                   help="Your chat messages, SPADE configurations and simulated results are sent to the provider; no files from your computer.")
+    else:
+        st.caption(f"Local model `{model.get('tag')}` via Ollama" + (f" · status: {status}" if status else ""),
+                   help=f"Model {model.get('tag')} · digest {model.get('digest') or 'not pinned'} · runs on this machine; no data leave it.")
+    model_chooser()
+    cloud = cloud_active()
+    if cloud:  # C7: a permanent badge while cloud mode lasts
+        st.markdown(f'<div class="st-key-cloud-badge" style="border:2px solid #b45309;background:#fef3c7;color:#78350f;padding:6px 10px;'
+                    f'border-radius:6px;font-weight:600">☁ CLOUD MODE · {cloud["label"]} · {cloud["model"]} — messages leave this computer; '
+                    f'no files are sent; billed to your API key</div>', unsafe_allow_html=True)
     with st.container(key="assistant_header_avatar"):
         header_slot = st.empty()
         _avatar(header_slot, compact=True, key="assistant_avatar_compact")
