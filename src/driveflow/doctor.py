@@ -282,7 +282,41 @@ def check_hardware(ram_gb: float | None = None, gpus: list[dict] | None = None, 
     return out
 
 
-def run_checks(port: int = DEFAULT_GUI_PORT, ollama_timeout: float = 3.0, load_model: bool = True) -> list[Check]:
+def check_cloud(check: bool = False) -> list[Check]:
+    """Round 2026-12-02, C6: for each cloud provider, "key present / absent" (the variable's name only; the key is never
+    printed), whether the [cloud] extra is installed, and, only with ``--check-cloud``, a cheap connectivity check
+    (listing the models, which uses no tokens). Never a FAIL and never a WARN: the default assistant is local."""
+    import importlib.util
+
+    from driveflow.assistant.providers import ProviderError, keys
+    from driveflow.assistant.providers import cloud as C
+
+    try:
+        pcfg = keys.load_providers()["providers"]
+    except Exception as exc:  # noqa: BLE001
+        return [Check("cloud providers", "OK", f"not configured ({type(exc).__name__})")]
+    sdks = {name: importlib.util.find_spec(name) is not None for name in ("anthropic", "openai")}
+    out = []
+    for name, cfg in pcfg.items():
+        key, var = keys.env_key(cfg)
+        sdk = "anthropic" if name == "anthropic" else "openai"
+        data = {"key": "present" if key else "absent", "key_variable": var, "sdk_installed": sdks[sdk]}
+        detail = (f"key present ({var})" if key else f"key absent ({' / '.join(cfg.get('key_env') or [])} not set)") + \
+                 ("" if sdks[sdk] else '; the [cloud] extra is not installed (uv pip install -e ".[cloud]")') + "; not benchmarked"
+        if check and key and sdks[sdk] and (name != "openai_compatible"):
+            p = C.make(name, None)
+            try:
+                p.list_models()
+                detail += "; connectivity OK (models listed, no tokens used)"
+                data["connectivity"] = "ok"
+            except ProviderError as exc:
+                detail += f"; connectivity failed: {exc}"
+                data["connectivity"] = exc.kind
+        out.append(Check(f"cloud: {name}", "OK", detail, data=data))
+    return out
+
+
+def run_checks(port: int = DEFAULT_GUI_PORT, ollama_timeout: float = 3.0, load_model: bool = True, check_cloud_conn: bool = False) -> list[Check]:
     assistant = check_ollama(ollama_timeout)
     model = next((c for c in assistant if c.name == "assistant model"), None)
     if model is not None and model.status == "OK":  # A1: only when the pinned model is there to be placed
@@ -291,7 +325,7 @@ def run_checks(port: int = DEFAULT_GUI_PORT, ollama_timeout: float = 3.0, load_m
         cfg = load_config()
         assistant.append(check_placement(cfg["base_url"].rstrip("/"), (cfg.get("model") or {}).get("tag"), cfg, load=load_model))
     return [check_os(), check_python(), check_package(), check_distributions(), check_workspace(), check_port(port),
-            *assistant, *check_hardware()]
+            *assistant, *check_hardware(), *check_cloud(check_cloud_conn)]
 
 
 def summarize(checks: list[Check]) -> dict:
@@ -326,12 +360,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="spade doctor", description="Check this computer for SPADE: OK / WARN / FAIL with a suggested action per line.")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--report", action="store_true", help="write the beta tester report (a zip; see docs/BETA_TESTING.md)")
+    ap.add_argument("--check-cloud", action="store_true", help="for each cloud provider with a key, a connectivity check (lists models; uses no tokens)")
     ap.add_argument("--no-load", action="store_true", help="do not ask Ollama to load the assistant's model to see whether it runs on the GPU or the CPU")
     ap.add_argument("--port", type=int, default=DEFAULT_GUI_PORT, help=f"the GUI port to check (default {DEFAULT_GUI_PORT})")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # a Windows console or pipe in cp1252 must not crash on a non-ASCII model name or path
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    checks = run_checks(port=args.port, load_model=not args.no_load)
+    checks = run_checks(port=args.port, load_model=not args.no_load, check_cloud_conn=args.check_cloud)
     if args.json:
         print(json.dumps(report(checks), indent=1, ensure_ascii=False))
     else:

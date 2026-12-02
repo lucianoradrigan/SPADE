@@ -15,7 +15,7 @@ providers:
   anthropic:
     label: Anthropic (Claude API)
     sdk: anthropic                     # extra [cloud]
-    auth: "API key from the Claude Console (header x-api-key); no Claude.ai login (D8)"
+    auth: "API key from the Claude Console (Authorization: Bearer; legacy x-api-key); no Claude.ai login (D8)"
     key_env: [ANTHROPIC_API_KEY]
     timeout_s: 180
     benchmark: not benchmarked
@@ -54,7 +54,7 @@ providers:
     sdk: openai                        # Google's OpenAI-compatible endpoint (documented, "still in beta"); no extra SDK
     base_url: https://generativelanguage.googleapis.com/v1beta/openai/
     auth: "Gemini API key (Authorization: Bearer on the OpenAI-compatible endpoint); no Google login (D8)"
-    key_env: [GEMINI_API_KEY, GOOGLE_API_KEY]   # Google's SDKs prefer GOOGLE_API_KEY when both are set; SPADE does the same
+    key_env: [GOOGLE_API_KEY, GEMINI_API_KEY]   # the first one set wins: Google's SDKs prefer GOOGLE_API_KEY when both are set
     timeout_s: 180
     benchmark: not benchmarked
     warning: >-

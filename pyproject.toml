@@ -33,6 +33,10 @@ viz = ["streamlit", "plotly"]
 # OpenModelica plants of modelica/SPADE (built with scripts/fmu/build_fmus.sh, or downloaded with
 # `python -m driveflow.fmu fetch`). Not needed for anything else.
 fmu = ["fmpy"]
+# Cloud language models for the assistant with the user's own API key (round 2026-12-02, decision D9): the official SDKs.
+# Optional; without it SPADE works the same and the Assistant page says how to install it. Gemini goes through Google's
+# OpenAI-compatible endpoint with the openai SDK. The default assistant stays the local model (Ollama).
+cloud = ["anthropic", "openai"]
 
 [build-system]
 requires = ["hatchling"]
