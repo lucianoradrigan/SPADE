@@ -12,7 +12,8 @@ failure: SPADE runs without the assistant).
 What is checked: operating system; Python 3.11–3.12; the installed package and its version against the source tree
 (the stale ``.venv`` case: an old editable install still reports 0.1.0); the required distributions; the workspace is
 writable; the GUI port is free; Ollama answers at OLLAMA_HOST / configs/assistant.yaml, the pinned model is
-downloaded and its digest matches; RAM and GPU/VRAM ("unknown" when they cannot be detected without extra
+downloaded and its digest matches; where Ollama runs the model (GPU / CPU, GET /api/ps, loading it first without
+generating text unless --no-load) and the timeout that follows (round 2026-12-02, A1); RAM and GPU/VRAM ("unknown" when they cannot be detected without extra
 dependencies, never an error); a warning when the machine is below the measured requirements (docs/HARDWARE.md).
 """
 
@@ -222,6 +223,40 @@ def check_ollama(timeout: float = 3.0) -> list[Check]:
     return out + [Check("assistant model", "OK", f"{tag} downloaded, digest matches the pinned {pinned[:12]}…", data=data)]
 
 
+def _load_model(base: str, tag: str, timeout: float) -> None:
+    """Ask Ollama to load the model without generating anything (POST /api/generate with only the model name; it is
+    unloaded again after 1 minute). Errors are ignored: the placement then stays unknown."""
+    body = json.dumps({"model": tag, "keep_alive": "1m"}).encode("utf-8")
+    req = urllib.request.Request(base + "/api/generate", data=body, headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 -- the configured Ollama URL
+            r.read()
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def check_placement(base: str, tag: str, cfg: dict, load: bool = True, load_timeout: float = 120.0) -> Check:
+    """Round 2026-12-02, A1 (D1, D2): where Ollama reports the model (GET /api/ps) and the timeout that follows. When
+    the model is not loaded and ``load`` is set, it is loaded first (no text is generated). Never a FAIL."""
+    from driveflow.assistant import hardware
+
+    info = hardware.query_placement(base, tag)
+    if info["placement"] == "unknown" and load and "not loaded" in info["reason"]:
+        _load_model(base, tag, load_timeout)
+        info = hardware.query_placement(base, tag)
+    timeout = hardware.timeout_for(info["placement"], cfg)
+    data = {**info, "timeout_s": timeout}
+    detail = f"{hardware.placement_label(info)}: {info['reason']}; timeout per model call {timeout:.0f} s"
+    warning = hardware.warning_for(info)
+    if info["placement"] == "cpu":
+        return Check("assistant hardware", "WARN", f"{warning}. Ollama reports the model on the CPU; timeout per model call {timeout:.0f} s",
+                     "The rest of SPADE is not affected. For the assistant use an NVIDIA GPU with at least 8 GB of VRAM (docs/HARDWARE.md)", data)
+    if info["placement"] == "partial":
+        return Check("assistant hardware", "WARN", f"{warning}; timeout per model call {timeout:.0f} s",
+                     "Close other programs that use the GPU, then run spade doctor again (docs/HARDWARE.md)", data)
+    return Check("assistant hardware", "OK", detail, data=data)
+
+
 def check_hardware(ram_gb: float | None = None, gpus: list[dict] | None = None, detect: bool = True) -> list[Check]:
     ram = _ram_gb() if detect and ram_gb is None else ram_gb
     gpu = _gpus() if detect and gpus is None else gpus
@@ -247,9 +282,16 @@ def check_hardware(ram_gb: float | None = None, gpus: list[dict] | None = None, 
     return out
 
 
-def run_checks(port: int = DEFAULT_GUI_PORT, ollama_timeout: float = 3.0) -> list[Check]:
+def run_checks(port: int = DEFAULT_GUI_PORT, ollama_timeout: float = 3.0, load_model: bool = True) -> list[Check]:
+    assistant = check_ollama(ollama_timeout)
+    model = next((c for c in assistant if c.name == "assistant model"), None)
+    if model is not None and model.status == "OK":  # A1: only when the pinned model is there to be placed
+        from driveflow.assistant.config import load_config
+
+        cfg = load_config()
+        assistant.append(check_placement(cfg["base_url"].rstrip("/"), (cfg.get("model") or {}).get("tag"), cfg, load=load_model))
     return [check_os(), check_python(), check_package(), check_distributions(), check_workspace(), check_port(port),
-            *check_ollama(ollama_timeout), *check_hardware()]
+            *assistant, *check_hardware()]
 
 
 def summarize(checks: list[Check]) -> dict:
@@ -284,11 +326,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="spade doctor", description="Check this computer for SPADE: OK / WARN / FAIL with a suggested action per line.")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--report", action="store_true", help="write the beta tester report (a zip; see docs/BETA_TESTING.md)")
+    ap.add_argument("--no-load", action="store_true", help="do not ask Ollama to load the assistant's model to see whether it runs on the GPU or the CPU")
     ap.add_argument("--port", type=int, default=DEFAULT_GUI_PORT, help=f"the GUI port to check (default {DEFAULT_GUI_PORT})")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # a Windows console or pipe in cp1252 must not crash on a non-ASCII model name or path
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    checks = run_checks(port=args.port)
+    checks = run_checks(port=args.port, load_model=not args.no_load)
     if args.json:
         print(json.dumps(report(checks), indent=1, ensure_ascii=False))
     else:

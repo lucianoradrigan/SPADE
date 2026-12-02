@@ -1,0 +1,29 @@
+{
+ "models": [
+  {
+   "name": "qwen3.5:9b",
+   "model": "qwen3.5:9b",
+   "size": 6737341970,
+   "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+   "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen35",
+    "families": [
+     "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization_level": "Q4_K_M"
+   },
+   "expires_at": "2026-12-02T09:32:39.757169235-03:00",
+   "size_vram": 0,
+   "context_length": 16384,
+   "runner": "llamacpp"
+  }
+ ],
+ "_recorded": {
+  "date": "2026-12-02",
+  "ollama": "0.40.13",
+  "how": "POST /api/generate (num_ctx 16384, 1 token) then GET /api/ps; user ollama serve with CUDA_VISIBLE_DEVICES='' OLLAMA_VULKAN=0 GGML_VK_VISIBLE_DEVICES=''"
+ }
+}

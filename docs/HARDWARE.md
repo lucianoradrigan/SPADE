@@ -9,7 +9,7 @@ Everything SPADE produces is simulated; these numbers describe how fast the assi
 | | Minimum (works, slowly) | Recommended |
 |---|---|---|
 | RAM | 16 GB (on the CPU the model server took 11.8 GB, SPADE 0.65 GB, plus the system) | 32 GB |
-| GPU | none: the assistant then runs on the CPU, **about 8 minutes per turn** on a 6-core desktop CPU, and with the default client timeout (180 s per model call) **some turns fail** (see below) | an NVIDIA GPU with **at least 8 GB of VRAM**: the model takes about 7.1 GB; a turn takes about 17 s (median) |
+| GPU | none: the assistant then runs on the CPU, **about 8 minutes per turn** on a 6-core desktop CPU (not recommended); since v0.2.4 the client timeout on the CPU is 900 s per model call (with the earlier 180 s **some turns failed**, see below) | an NVIDIA GPU with **at least 8 GB of VRAM**: the model takes about 7.1 GB; a turn takes about 17 s (median) |
 | Disk | about 3 GB for SPADE + 6.6 GB for the model | same |
 | CPU | 64-bit, 4 cores | 6 cores or more |
 
@@ -32,7 +32,7 @@ Everything SPADE produces is simulated; these numbers describe how fast the assi
 | Peak RSS, Ollama server + runner | 5.0 GB (the runner, measured with `ps` right after the turns, model loaded) | **11.8 GB** |
 | Peak RSS, SPADE | 0.65 GB | 0.66 GB |
 
-**CPU only, with SPADE's default settings the assistant can fail.** `configs/assistant.yaml` sets `timeout_s: 180` per model call. On this CPU, c01 (633.7 s) and c02 (499.4 s) finished, and in c03 one model call took longer than 180 s: the turn ended with "the local model runtime does not answer … (timed out)". To measure the latency anyway, c03–c10 were run with the timeout raised to 1800 s **in memory only** (`--timeout 1800`; the default was not changed): no errors. Whether to raise the default, or to make it depend on the hardware, is Luciano's decision. From about 23:14 another session ran CPU-heavy jobs on the machine, overlapping the end of c10; without c10 the median is 499.4 s.
+**CPU only, with SPADE's default settings the assistant can fail.** `configs/assistant.yaml` sets `timeout_s: 180` per model call. On this CPU, c01 (633.7 s) and c02 (499.4 s) finished, and in c03 one model call took longer than 180 s: the turn ended with "the local model runtime does not answer … (timed out)". To measure the latency anyway, c03–c10 were run with the timeout raised to 1800 s **in memory only** (`--timeout 1800`; the default was not changed): no errors. **Since 2026-12-02 (decision D1 of Luciano, task A1, for v0.2.4)** the timeout depends on where Ollama reports the model (`GET /api/ps`): `timeout_s: 180` when the whole model is on the GPU, `timeout_s_cpu: 900` on the CPU, partly on the CPU, or unknown (`driveflow/assistant/hardware.py`). Without a GPU, `spade doctor` (check "assistant hardware") and the Assistant page warn "CPU only: ~8–10 min per turn, assistant not recommended" with the times of this table (D2). The 900 s were not re-measured on the CPU; per-call times were not recorded, but no single call can have exceeded the longest whole turn, 698.4 s, which is below 900 s. From about 23:14 another session ran CPU-heavy jobs on the machine, overlapping the end of c10; without c10 the median is 499.4 s.
 
 Three pitfalls found while measuring (both written into the method above):
 - `CUDA_VISIBLE_DEVICES=""` alone does **not** make Ollama run on the CPU: it then uses the GPU through its Vulkan backend (`library=Vulkan`, all 33 layers offloaded). A first "CPU-only" measurement was discarded for this reason.

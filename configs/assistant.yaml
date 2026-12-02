@@ -10,7 +10,11 @@
 runtime: ollama
 base_url: http://127.0.0.1:11434
 allow_remote_runtime: false
+# Client timeout per model call (D1, Luciano 2026-12-02): timeout_s when Ollama reports the whole model on the GPU
+# (GET /api/ps), timeout_s_cpu when it runs on the CPU, partly on the CPU, or the placement is unknown
+# (driveflow.assistant.hardware). On a CPU a turn takes 8-10 min and single calls exceeded 180 s (docs/HARDWARE.md).
 timeout_s: 180
+timeout_s_cpu: 900
 
 model:
   # Decision of Luciano, 2026-11-04 (docs/audit/assistant/f1_1_decision.md), NOT a result of the bench:
