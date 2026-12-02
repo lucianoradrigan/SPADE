@@ -1,8 +1,10 @@
 # Testing the SPADE beta (v0.3.0b1) in 20 minutes
 
+> β5 (Windows) and β6 (macOS) are tested on the beta **v0.3.0b1** (decision D12, 2026-12-02), which adds the cloud models; until its tag exists, use the `dev` branch.
+
 Thank you for trying SPADE. This page tells you what to try, how to write the report, and where to send it. Install SPADE first with [INSTALL.md](INSTALL.md).
 
-**What SPADE is.** A workbench that simulates electric drives (DC motor, PMSM, VSC, DC-DC converters), tunes their controllers and diagnoses simulated faults with small neural networks. **Everything it shows is simulated**: no result is a measurement of a real machine. The assistant ("PhD. Radrigan") is **experimental**: it runs a local model through Ollama on your computer, and it can state wrong things in its free text. Nothing you type leaves your computer.
+**What SPADE is.** A workbench that simulates electric drives (DC motor, PMSM, VSC, DC-DC converters), tunes their controllers and diagnoses simulated faults with small neural networks. **Everything it shows is simulated**: no result is a measurement of a real machine. The assistant ("PhD. Radrigan") is **experimental**: by default it runs a local model through Ollama on your computer, and it can state wrong things in its free text. With the local model nothing you type leaves your computer.
 
 ## The five tasks (about 20 minutes)
 
@@ -18,7 +20,9 @@ Write down, for each task: did it work, how long it took, and anything surprisin
 
 If the assistant asks you a question instead of filling the proposal (the **Run** button stays disabled), answer it in the chat (for example *"yes, propose it"* or the value it asks for); note it in your report. Without a GPU a turn takes about 8–10 minutes (measured on a 6-core CPU: median 8.3 min, p90 10.6 min; docs/HARDWARE.md); `spade doctor` and the Assistant page then say "CPU only: ~8–10 min per turn, assistant not recommended".
 
-If the assistant is unavailable (no Ollama, or a slow computer), do tasks 1–3 and say so in the report.
+**No GPU?** The local model takes 8–10 minutes per turn on a CPU. For tasks 4 and 5 you can instead use a cloud model **with your own account** (since the beta v0.3.0b1): your own API key in the Assistant page (**Language model**), or your own MCP client such as Claude Code ([INSTALL.md, "Use a cloud model instead of a local one"](INSTALL.md#use-a-cloud-model-instead-of-a-local-one)). Say which one you used in the report (the issue form asks). In cloud mode your chat, configurations and simulated results go to that provider, billed to your key; no file of yours is sent.
+
+If the assistant is unavailable (no Ollama and no cloud model), do tasks 1–3 and say so in the report.
 
 ## Writing the report
 
