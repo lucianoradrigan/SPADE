@@ -1,0 +1,248 @@
+{
+ "task": "C5",
+ "date": "2026-12-01",
+ "simulated": true,
+ "machine": "AMD Ryzen 5 5600X 6-Core Processor (12 threads), 121 GB RAM, NVIDIA GeForce RTX 5060 Ti 16 GB, Ubuntu 26.04.1",
+ "model": "qwen3.5:9b@56671c2ab938 (Q4_K_M, context 16384)",
+ "ollama": "0.40.13",
+ "gpu": {
+  "label": "gpu",
+  "base_url": "http://127.0.0.1:11434",
+  "model": "qwen3.5:9b",
+  "digest_match": true,
+  "ollama": "0.40.13",
+  "cuda_visible_devices": null,
+  "machine": "Linux 7.0.0-44-generic x86_64",
+  "cpu": "AMD Ryzen 5 5600X 6-Core Processor (12 threads)",
+  "n_turns": 10,
+  "latency_median_s": 17.435000000000002,
+  "latency_p90_s": 20.41,
+  "latency_max_s": 34.57,
+  "peak_rss_ollama_mb": 42,
+  "peak_rss_spade_mb": 645,
+  "vram_before_mb": 764.0,
+  "peak_vram_mb": 7844.0,
+  "peak_vram_added_mb": 7080,
+  "rows": [
+   {
+    "id": "c01",
+    "latency_s": 18.41,
+    "model_calls": 6,
+    "tool_calls": 6,
+    "tokens": 25706,
+    "stopped": null
+   },
+   {
+    "id": "c02",
+    "latency_s": 15.54,
+    "model_calls": 5,
+    "tool_calls": 5,
+    "tokens": 19616,
+    "stopped": null
+   },
+   {
+    "id": "c03",
+    "latency_s": 17.25,
+    "model_calls": 6,
+    "tool_calls": 4,
+    "tokens": 19751,
+    "stopped": null
+   },
+   {
+    "id": "c04",
+    "latency_s": 16.47,
+    "model_calls": 6,
+    "tool_calls": 5,
+    "tokens": 24533,
+    "stopped": null
+   },
+   {
+    "id": "c05",
+    "latency_s": 34.57,
+    "model_calls": 6,
+    "tool_calls": 5,
+    "tokens": 25376,
+    "stopped": null
+   },
+   {
+    "id": "c06",
+    "latency_s": 20.41,
+    "model_calls": 8,
+    "tool_calls": 6,
+    "tokens": 26621,
+    "stopped": null
+   },
+   {
+    "id": "c07",
+    "latency_s": 15.94,
+    "model_calls": 5,
+    "tool_calls": 5,
+    "tokens": 15008,
+    "stopped": null
+   },
+   {
+    "id": "c08",
+    "latency_s": 19.39,
+    "model_calls": 6,
+    "tool_calls": 5,
+    "tokens": 19018,
+    "stopped": null
+   },
+   {
+    "id": "c09",
+    "latency_s": 17.62,
+    "model_calls": 6,
+    "tool_calls": 5,
+    "tokens": 21971,
+    "stopped": null
+   },
+   {
+    "id": "c10",
+    "latency_s": 16.45,
+    "model_calls": 6,
+    "tool_calls": 5,
+    "tokens": 25897,
+    "stopped": null
+   }
+  ],
+  "command": "python experiments/measure_assistant_hardware.py --label gpu --out /mnt/datos/spade/r1201/c5/gpu.json --ollama-pid 3743",
+  "peak_rss_ollama_mb_ps_after": 5049,
+  "note": "peak_rss_ollama_mb (42) missed the runner of the system service (another user's process); 5049 MB is its RSS read with ps right after the turns, model loaded"
+ },
+ "cpu_only": {
+  "server": "user-level ollama serve, CUDA_VISIBLE_DEVICES='' OLLAMA_VULKAN=0 GGML_VK_VISIBLE_DEVICES='' (log: library=cpu)",
+  "with_default_timeout_180s": {
+   "turns": [
+    {
+     "id": "c01",
+     "latency_s": 633.7,
+     "note": "run 1, client timeout 180 s (default)"
+    },
+    {
+     "id": "c02",
+     "latency_s": 499.4,
+     "note": "run 1, client timeout 180 s (default)"
+    },
+    {
+     "id": "c03",
+     "error": "RuntimeUnavailable: timed out (a single model call > 180 s, the default timeout_s)",
+     "note": "run 1, default timeout"
+    }
+   ],
+   "verdict": "1 of 3 turns failed: a model call exceeded the client timeout"
+  },
+  "with_timeout_1800s_in_memory": {
+   "label": "cpu_only_c03_c10",
+   "base_url": "http://127.0.0.1:11500",
+   "model": "qwen3.5:9b",
+   "digest_match": true,
+   "ollama": "0.40.13",
+   "cuda_visible_devices": null,
+   "timeout_s": 1800.0,
+   "errors": 0,
+   "machine": "Linux 7.0.0-44-generic x86_64",
+   "cpu": "AMD Ryzen 5 5600X 6-Core Processor (12 threads)",
+   "n_turns": 8,
+   "latency_median_s": 499.735,
+   "latency_p90_s": 698.42,
+   "latency_max_s": 698.42,
+   "peak_rss_ollama_mb": 11845,
+   "peak_rss_spade_mb": 655,
+   "vram_before_mb": 1552.0,
+   "peak_vram_mb": 2483.0,
+   "peak_vram_added_mb": 931,
+   "rows": [
+    {
+     "id": "c03",
+     "latency_s": 497.66,
+     "model_calls": 6,
+     "tool_calls": 4,
+     "tokens": 20296,
+     "stopped": null
+    },
+    {
+     "id": "c04",
+     "latency_s": 501.81,
+     "model_calls": 6,
+     "tool_calls": 5,
+     "tokens": 23608,
+     "stopped": null
+    },
+    {
+     "id": "c05",
+     "latency_s": 698.42,
+     "model_calls": 8,
+     "tool_calls": 6,
+     "tokens": 33819,
+     "stopped": null
+    },
+    {
+     "id": "c06",
+     "latency_s": 342.74,
+     "model_calls": 6,
+     "tool_calls": 5,
+     "tokens": 19684,
+     "stopped": null
+    },
+    {
+     "id": "c07",
+     "latency_s": 301.94,
+     "model_calls": 5,
+     "tool_calls": 4,
+     "tokens": 13000,
+     "stopped": null
+    },
+    {
+     "id": "c08",
+     "latency_s": 363.96,
+     "model_calls": 7,
+     "tool_calls": 5,
+     "tokens": 20754,
+     "stopped": null
+    },
+    {
+     "id": "c09",
+     "latency_s": 539.61,
+     "model_calls": 6,
+     "tool_calls": 5,
+     "tokens": 24381,
+     "stopped": null
+    },
+    {
+     "id": "c10",
+     "latency_s": 510.35,
+     "model_calls": 8,
+     "tool_calls": 6,
+     "tokens": 34276,
+     "stopped": null
+    }
+   ],
+   "command": "python experiments/measure_assistant_hardware.py --label cpu_only_c03_c10 --out /mnt/datos/spade/r1201/c5/cpu_only_2.json --ollama-pid 101017 --timeout 1800 --skip c01 c02"
+  },
+  "ten_turns": {
+   "latencies_s": [
+    301.94,
+    342.74,
+    363.96,
+    497.66,
+    499.4,
+    501.81,
+    510.35,
+    539.61,
+    633.7,
+    698.42
+   ],
+   "median_s": 500.605,
+   "p90_s": 633.7,
+   "max_s": 698.42,
+   "median_without_c10_s": 499.4
+  },
+  "peak_rss_ollama_mb": 11845,
+  "peak_rss_spade_mb": 655,
+  "vram_note": "the CPU server used no GPU (library=cpu); the VRAM change seen on the card during the run came from other applications (browser, Discord)",
+  "contention_note": "from about 23:14 another session ran CPU-heavy jobs (pmsm_ew fleet generation and evaluations), overlapping the end of c10 (23:10-23:18); c01-c09 ran with SPADE's measurement alone"
+ },
+ "discarded": "a first 'CPU-only' run (20:00) used the GPU through Ollama's Vulkan backend (library=Vulkan, 33/33 layers): not used",
+ "gui_rss_mb_after_dc_motor_run": 1063,
+ "gui_source": "clean container, task C6 step 7"
+}

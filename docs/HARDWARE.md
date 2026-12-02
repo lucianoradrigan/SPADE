@@ -1,0 +1,48 @@
+# Hardware requirements of SPADE (measured)
+
+Round 2026-12-01, task C5. **SPADE without the assistant** (simulations, the interface, AI diagnosis with the small classifiers) runs on a 64-bit computer with Python 3.11–3.12 and about 3 GB of disk (measured: 2.9 GB in a clean container); no GPU is needed. Memory of the interface process: 1.06 GB after one DC Motor simulation (measured in the clean container of task C6). **The assistant** runs a 9-billion-parameter language model locally (Ollama, `qwen3.5:9b`, pinned digest), and that is what sets the requirements below.
+
+Everything SPADE produces is simulated; these numbers describe how fast the assistant answers, not the quality of its answers (that is measured by the benchmarks, `docs/assistant/BENCHMARKS.md`).
+
+## Requirements
+
+| | Minimum (works, slowly) | Recommended |
+|---|---|---|
+| RAM | 16 GB (on the CPU the model server took 11.8 GB, SPADE 0.65 GB, plus the system) | 32 GB |
+| GPU | none: the assistant then runs on the CPU, **about 8 minutes per turn** on a 6-core desktop CPU, and with the default client timeout (180 s per model call) **some turns fail** (see below) | an NVIDIA GPU with **at least 8 GB of VRAM**: the model takes about 7.1 GB; a turn takes about 17 s (median) |
+| Disk | about 3 GB for SPADE + 6.6 GB for the model | same |
+| CPU | 64-bit, 4 cores | 6 cores or more |
+
+`spade doctor` warns when the RAM or the GPU memory is below these values (`driveflow/doctor.py`, `REQUIREMENTS`; a test keeps the two in agreement).
+
+## What was measured, and where
+
+**One machine:** AMD Ryzen 5 5600X (6 cores, 12 threads), 121 GB RAM, NVIDIA GeForce RTX 5060 Ti 16 GB (driver 595.99.02), Ubuntu 26.04.1, Ollama 0.40.13, `qwen3.5:9b` (digest `56671c2a…`, Q4_K_M, context 16384 tokens as configured), SPADE `dev` (2026-12-01).
+
+**Method:** `experiments/measure_assistant_hardware.py`: the first user turn of the ten F1.13 configuration requests (c01–c10, `docs/audit/assistant/f1_13_requests.json`), seed 0, each in a fresh agent built exactly as the Assistant page builds it; the latency of a turn is the wall time of `Agent.user_turn` (one turn is 3–8 model calls with tool use). Memory is sampled every 0.5 s: RSS of the Ollama server and its runner, RSS of SPADE's process, and VRAM with `nvidia-smi`. The machine ran nothing else heavy during each measurement. Raw: `docs/audit/install/c5_hardware.json`.
+
+| | GPU (NVIDIA, CUDA) | CPU only |
+|---|---|---|
+| Server | the system Ollama service | a user-level `ollama serve` on another port with `CUDA_VISIBLE_DEVICES=""`, `OLLAMA_VULKAN=0`, `GGML_VK_VISIBLE_DEVICES=""` (log: `library=cpu`) |
+| Turns | 10 | 10 (c01–c02 with SPADE's default 180 s timeout; c03–c10 with 1800 s, see below) |
+| Latency, median | **17.4 s** | **500.6 s** (8.3 min) |
+| Latency, p90 | **20.4 s** | **633.7 s** (10.6 min) |
+| Latency, max | 34.6 s | 698.4 s |
+| Peak VRAM added by the model | **7.1 GB** (764 → 7844 MiB) | 0 (log `library=cpu`; other applications changed the card's VRAM meanwhile) |
+| Peak RSS, Ollama server + runner | 5.0 GB (the runner, measured with `ps` right after the turns, model loaded) | **11.8 GB** |
+| Peak RSS, SPADE | 0.65 GB | 0.66 GB |
+
+**CPU only, with SPADE's default settings the assistant can fail.** `configs/assistant.yaml` sets `timeout_s: 180` per model call. On this CPU, c01 (633.7 s) and c02 (499.4 s) finished, and in c03 one model call took longer than 180 s: the turn ended with "the local model runtime does not answer … (timed out)". To measure the latency anyway, c03–c10 were run with the timeout raised to 1800 s **in memory only** (`--timeout 1800`; the default was not changed): no errors. Whether to raise the default, or to make it depend on the hardware, is Luciano's decision. From about 23:14 another session ran CPU-heavy jobs on the machine, overlapping the end of c10; without c10 the median is 499.4 s.
+
+Three pitfalls found while measuring (both written into the method above):
+- `CUDA_VISIBLE_DEVICES=""` alone does **not** make Ollama run on the CPU: it then uses the GPU through its Vulkan backend (`library=Vulkan`, all 33 layers offloaded). A first "CPU-only" measurement was discarded for this reason.
+- The runner of a system service belongs to another user; its RSS is read through `/proc/*/stat`.
+- The single-model-call timeout of 180 s is too short for the CPU (above).
+
+## Not measured
+
+- **Apple Silicon** (Metal, unified memory), **AMD GPUs** (ROCm or Vulkan), **Intel GPUs**: not measured; no such machine here.
+- **Windows** (any GPU): not measured; the Windows installer and CI runners have no GPU and no Ollama.
+- GPUs with less than 16 GB, and the effect of partial offload when the model does not fit: not measured (Ollama splits the model between GPU and CPU; expect latencies between the two columns).
+- Laptops, thermal throttling, battery power: not measured.
+- The quality of the answers on other hardware: the model and its digest are the same, but answers can differ between sessions even on this machine (AI-N48).
