@@ -1,0 +1,88 @@
+# Cloud providers of SPADE's assistant (round 2026-12-02, task C1; decisions D7-D11 of Luciano).
+# Read by driveflow.assistant.providers. The DEFAULT stays the local Ollama model (configs/assistant.yaml): a provider
+# below is used only when the user chooses it, per session, after the cloud-mode notice (C7).
+#
+# Every model name and price was copied from the provider's official page on `checked` (sources below); nothing here
+# was invented or measured. Prices are USD per 1,000,000 tokens, standard tier; SPADE's cost per turn is an ESTIMATE
+# from these numbers and the token counts the provider returns. Keys are NEVER written here or anywhere else: only the
+# names of the environment variables that hold them (C6).
+#
+# Every provider is "not benchmarked" until experiments/benchmark_assistant_providers.py runs with a key (D11, C8).
+
+checked: "2026-12-02"
+
+providers:
+  anthropic:
+    label: Anthropic (Claude API)
+    sdk: anthropic                     # extra [cloud]
+    auth: "API key from the Claude Console (header x-api-key); no Claude.ai login (D8)"
+    key_env: [ANTHROPIC_API_KEY]
+    timeout_s: 180
+    benchmark: not benchmarked
+    sources:
+      pricing: https://platform.claude.com/docs/en/about-claude/pricing
+      retention: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+      third_party_auth: https://code.claude.com/docs/en/legal-and-compliance
+    models:
+      claude-haiku-5-5: {input_per_mtok: 0.10, output_per_mtok: 0.50, note: "prompts up to 100,000 tokens; 0.50 / 2.50 above"}
+      claude-sonnet-5-5: {input_per_mtok: 2.00, output_per_mtok: 10.00}
+      claude-opus-5-5: {input_per_mtok: 4.00, output_per_mtok: 20.00}
+    default_model: claude-sonnet-5-5
+    price_checked: "2026-12-02"
+
+  openai:
+    label: OpenAI
+    sdk: openai                        # extra [cloud]
+    auth: "API key, Authorization: Bearer; no ChatGPT login (D8)"
+    key_env: [OPENAI_API_KEY]
+    timeout_s: 180
+    benchmark: not benchmarked
+    sources:
+      pricing: https://developers.openai.com/api/docs/pricing
+      auth: https://developers.openai.com/api/reference/overview
+      data: https://developers.openai.com/api/docs/guides/your-data
+    models:
+      gpt-6-luna: {input_per_mtok: 0.10, output_per_mtok: 0.50}
+      gpt-6.1-terra: {input_per_mtok: 1.00, output_per_mtok: 5.00}
+      gpt-6.2-sol: {input_per_mtok: 2.00, output_per_mtok: 10.00}
+    note: "short-context prices (<= 272K input tokens); long context costs more"
+    default_model: gpt-6.1-terra
+    price_checked: "2026-12-02"
+
+  gemini:
+    label: Google Gemini API
+    sdk: openai                        # Google's OpenAI-compatible endpoint (documented, "still in beta"); no extra SDK
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    auth: "Gemini API key (Authorization: Bearer on the OpenAI-compatible endpoint); no Google login (D8)"
+    key_env: [GEMINI_API_KEY, GOOGLE_API_KEY]   # Google's SDKs prefer GOOGLE_API_KEY when both are set; SPADE does the same
+    timeout_s: 180
+    benchmark: not benchmarked
+    warning: >-
+      With a free-tier key Google uses your prompts and answers to improve its products and human reviewers may read
+      them (Gemini API terms). Use a paid-tier key for SPADE.
+    sources:
+      pricing: https://aistudio.google.com/docs/pricing
+      auth: https://aistudio.google.com/docs/api-key
+      openai_compatibility: https://aistudio.google.com/docs/openai
+      terms: https://aistudio.google.com/docs/terms
+    models:
+      gemini-3.1-flash-lite: {input_per_mtok: 0.25, output_per_mtok: 1.50}
+      gemini-3.8-flash: {input_per_mtok: 0.75, output_per_mtok: 3.75, note: "through 2026; 1.50 / 7.50 from 2027"}
+      gemini-4-neon: {input_per_mtok: 3.00, output_per_mtok: 15.00}
+    default_model: gemini-3.8-flash
+    price_checked: "2026-12-02"
+
+  openai_compatible:
+    label: OpenAI-compatible endpoint (OpenRouter, LM Studio, vLLM)
+    sdk: openai                        # extra [cloud]
+    base_url: null                     # required: set by the user (page or configs/assistant.yaml cloud.base_url)
+    auth: "Bearer key if the endpoint needs one (OpenRouter: Authorization: Bearer)"
+    key_env: [OPENAI_COMPATIBLE_API_KEY, OPENROUTER_API_KEY]
+    timeout_s: 300
+    benchmark: not benchmarked
+    sources:
+      openrouter_auth: https://openrouter.ai/docs/api/reference/authentication
+      openrouter_logging: https://openrouter.ai/docs/guides/privacy/logging
+    models: {}                         # any name the endpoint serves; no price known, so no cost estimate ("cost unknown")
+    default_model: null
+    price_checked: null
