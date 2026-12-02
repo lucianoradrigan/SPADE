@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Protocol
 
+from driveflow.assistant import hardware
 from driveflow.assistant.config import check_runtime_url, load_config
 
 CASSETTE_FORMAT = 1
@@ -131,7 +132,10 @@ class OllamaClient:
         self.warnings: list[str] = list(check_runtime_url(self.base_url, bool(self.config.get("allow_remote_runtime", False))))
         model = self.config.get("model") or {}
         self.tag, self.digest = model.get("tag"), model.get("digest")
-        self.timeout_s = float(self.config.get("timeout_s", 180))
+        self.timeout_s = float(self.config.get("timeout_s", hardware.DEFAULT_TIMEOUT_GPU_S))  # D1: model entirely on the GPU
+        self.timeout_cpu_s = float(self.config.get("timeout_s_cpu", hardware.DEFAULT_TIMEOUT_CPU_S))  # D1: CPU, partial or unknown
+        #: Where Ollama reports the model (round 2026-12-02, A1): asked before every chat call and after it.
+        self.placement: dict = {"placement": "unknown", "reason": "not asked yet"}
         self.checked = False
 
     # --- HTTP ------------------------------------------------------------------------------
@@ -182,9 +186,19 @@ class OllamaClient:
         return {"runtime_version": version, "model": self.tag, "pinned_digest": self.digest, "installed_digest": installed, "digest_match": match,
                 "warnings": list(self.warnings)}
 
+    def refresh_placement(self) -> dict:
+        """Ask Ollama (GET /api/ps) where the pinned model is loaded: gpu / partial / cpu / unknown (A1). Never raises."""
+        self.placement = hardware.query_placement(self.base_url, self.tag)
+        return self.placement
+
+    def call_timeout(self) -> float:
+        """D1: ``timeout_s`` when the whole model is on the GPU, ``timeout_s_cpu`` otherwise (CPU, partial, unknown)."""
+        return hardware.timeout_for(self.placement.get("placement", "unknown"), {"timeout_s": self.timeout_s, "timeout_s_cpu": self.timeout_cpu_s})
+
     def chat(self, messages: list, tools: list, *, seed: int | None = None, think: bool | None = None) -> Reply:
         """``think`` overrides configs/assistant.yaml ``think`` for this call (F1.9: no thinking on the
-        final answer without tools)."""
+        final answer without tools). The call's timeout follows where Ollama reports the model (D1): before the
+        first call the model is usually not loaded yet, so that call gets the CPU / unknown timeout."""
         if not self.tag:
             raise ModelNotAvailable("no model is pinned in configs/assistant.yaml (model.tag); it is chosen in task F1.1")
         if not self.checked:
@@ -201,9 +215,12 @@ class OllamaClient:
             payload["think"] = bool(think)
         elif self.config.get("think") is not None:
             payload["think"] = bool(self.config["think"])
+        self.refresh_placement()
         t0 = time.perf_counter()
-        data = self._request("/api/chat", payload)
-        return parse_reply(data, time.perf_counter() - t0)
+        data = self._request("/api/chat", payload, timeout=self.call_timeout())
+        latency = time.perf_counter() - t0
+        self.refresh_placement()  # the model is loaded now: what the page and the next call see
+        return parse_reply(data, latency)
 
     def model_id(self) -> str:
         return f"{self.tag}@{self.digest}"

@@ -1,0 +1,45 @@
+{
+ "task": "A1 (round 2026-12-02)",
+ "decisions": [
+  "D1",
+  "D2"
+ ],
+ "date": "2026-12-02",
+ "simulated": true,
+ "commands": [
+  "python -m driveflow.doctor --json   (system Ollama 0.40.13, RTX 5060 Ti)",
+  "OLLAMA_HOST=127.0.0.1:11535 python -m driveflow.doctor --json   (user 'ollama serve' with CUDA_VISIBLE_DEVICES='' OLLAMA_VULKAN=0 GGML_VK_VISIBLE_DEVICES='', models in /mnt/datos)",
+  "python -m pytest -q tests/assistant/test_a1_hw_timeout.py"
+ ],
+ "doctor_assistant_hardware": {
+  "gpu": {
+   "name": "assistant hardware",
+   "status": "OK",
+   "detail": "GPU: the whole model is on the GPU; timeout per model call 180 s",
+   "action": "",
+   "data": {
+    "placement": "gpu",
+    "size": 5606337412,
+    "size_vram": 5606337412,
+    "gpu_fraction": 1.0,
+    "reason": "the whole model is on the GPU",
+    "timeout_s": 180.0
+   }
+  },
+  "cpu": {
+   "name": "assistant hardware",
+   "status": "WARN",
+   "detail": "CPU only: ~8–10 min per turn, assistant not recommended (measured on a 6-core desktop CPU: median 8.3 min, p90 10.6 min per turn; docs/HARDWARE.md). Ollama reports the model on the CPU; timeout per model call 900 s",
+   "action": "The rest of SPADE is not affected. For the assistant use an NVIDIA GPU with at least 8 GB of VRAM (docs/HARDWARE.md)",
+   "data": {
+    "placement": "cpu",
+    "size": 6187856689,
+    "size_vram": 0,
+    "gpu_fraction": 0.0,
+    "reason": "the model runs on the CPU (no GPU memory used)",
+    "timeout_s": 900.0
+   }
+  }
+ },
+ "api_ps_cassettes": "tests/assistant/cassettes/ollama_ps/{gpu,cpu}.json"
+}

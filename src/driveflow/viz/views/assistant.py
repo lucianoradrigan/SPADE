@@ -24,7 +24,7 @@ import time
 
 import streamlit as st
 
-from driveflow.assistant import answer
+from driveflow.assistant import answer, hardware
 from driveflow.assistant.cli import FIRST_MESSAGE, build_agent, unavailable_message
 from driveflow.assistant.core import llm
 from driveflow.assistant.core.policy import is_affirmative
@@ -84,9 +84,22 @@ def _session():
         if isinstance(ss.assistant_agent.client, llm.OllamaClient):
             try:
                 ss.assistant_agent.client.check()
+                ss.assistant_agent.client.refresh_placement()  # A1: GPU / CPU as Ollama reports it (unknown until loaded)
             except (llm.RuntimeUnavailable, llm.ModelNotAvailable) as exc:
                 ss.assistant_unavailable = unavailable_message(exc, _config())
     return ss.assistant_agent
+
+
+def placement_notice(client) -> tuple[str | None, str | None]:
+    """Round 2026-12-02, A1 (D1, D2): (warning, caption) about where the model runs, from what the client last read
+    in Ollama's GET /api/ps. The warning is shown for CPU (D2's text, with the measured time) and partial placement."""
+    info = getattr(client, "placement", None)
+    if not isinstance(info, dict) or not isinstance(client, llm.OllamaClient):
+        return None, None
+    caption = f"Model on: {hardware.placement_label(info)} · timeout per model call {client.call_timeout():.0f} s"
+    if info.get("placement") == "unknown":
+        caption += " (known after the first question)" if "not loaded" in str(info.get("reason")) else f" ({info.get('reason')})"
+    return hardware.warning_for(info), caption
 
 
 def _avatar(placeholder, compact=False, beat=0, speaking=False, key="assistant_avatar"):
@@ -283,6 +296,12 @@ def render() -> None:
         _render_message({"role": "assistant", "text": FIRST_MESSAGE, "cards": []})
         if ss.get("assistant_unavailable"):
             st.warning(ss.assistant_unavailable)
+        else:
+            warn, placement_caption = placement_notice(agent.client)
+            if warn:
+                st.warning(warn)
+            if placement_caption:
+                st.caption(placement_caption)
         for m in ss.assistant_history:
             _render_message(m)
         # R3 (2026-11-15): the turn is drawn in a container placed BEFORE the input, so the new messages appear above
