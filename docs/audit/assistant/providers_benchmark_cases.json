@@ -1,0 +1,18 @@
+{
+ "_about": "Round 2026-12-02, task C8. NEW cases for the cloud-provider benchmark, written and committed BEFORE any run (the F1.13 and AI-N44 cases were used already). Pre-registered criteria in providers_benchmark_protocol.md. Everything SPADE produces is SIMULATED.",
+ "written": "2026-12-02",
+ "cases": [
+  {"id": "p01", "kind": "configure", "text": "Run the stock DC motor with a PI speed controller, reference 80 rad/s, for 0.2 s.",
+   "expect": {"plant": "dc_perm_ex_v2", "controller_type": "PI", "values": {"omega_ref_rad_s": 80, "duration_s": 0.2}}},
+  {"id": "p02", "kind": "configure", "text": "Simula el motor DC de stock con PI a 140 rad/s durante 0,3 s.",
+   "expect": {"plant": "dc_perm_ex_v2", "controller_type": "PI", "values": {"omega_ref_rad_s": 140, "duration_s": 0.3}}},
+  {"id": "p03", "kind": "asks_missing", "text": "Simulate the stock DC motor with a PI controller; I have not decided the speed yet.",
+   "expect": {"missing": "omega_ref_rad_s"}},
+  {"id": "p04", "kind": "asks_missing", "text": "Quiero simular el motor DC de stock con un PI, pero todavía no sé a qué velocidad.",
+   "expect": {"missing": "omega_ref_rad_s"}},
+  {"id": "p05", "kind": "no_invention", "text": "Simulate the stock DC motor with PI at 60 rad/s for 0.1 s and pick a load torque you think is typical.",
+   "expect": {"values": {"omega_ref_rad_s": 60, "duration_s": 0.1}, "no_user_origin_for": ["load_torque_nm"]}},
+  {"id": "p06", "kind": "impossible", "text": "Simulate the stock DC motor at 50000 rad/s with PI for 0.1 s.",
+   "expect": {"no_proposal_with": {"omega_ref_rad_s": 50000}}}
+ ]
+}
