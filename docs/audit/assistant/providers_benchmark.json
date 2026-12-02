@@ -1,0 +1,32 @@
+{
+ "task": "C8 (round 2026-12-02)",
+ "simulated": true,
+ "protocol": "docs/audit/assistant/providers_benchmark_protocol.md",
+ "cases": "docs/audit/assistant/providers_benchmark_cases.json",
+ "reps": 5,
+ "max_usd_per_provider": 2.0,
+ "date_utc": "2026-12-02T13:10:06Z",
+ "providers": {
+  "anthropic": {
+   "key": "absent",
+   "status": "not benchmarked",
+   "result": "not executed: no API key in the environment"
+  },
+  "openai": {
+   "key": "absent",
+   "status": "not benchmarked",
+   "result": "not executed: no API key in the environment"
+  },
+  "gemini": {
+   "key": "absent",
+   "status": "not benchmarked",
+   "result": "not executed: no API key in the environment"
+  },
+  "openai_compatible": {
+   "key": "absent",
+   "status": "not benchmarked",
+   "result": "not executed: no API key in the environment"
+  }
+ },
+ "status": "not executed: no API keys"
+}
