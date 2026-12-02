@@ -14,8 +14,11 @@ Local only: the server reads stdin and writes stdout, opens no socket and calls 
 - **nothing is launched without the user's explicit confirmation**: ``run_experiments`` asks the client's
   USER through MCP elicitation (``elicitation/create``) for that proposal and its draft hash. Only an
   ``accept`` with the confirmation ticked sets the confirmation mark (``SessionState.confirm``), exactly
-  as the Run button does in the GUI. A client without the elicitation capability cannot launch; there
-  is no tool, argument or token that confirms.
+  as the Run button does in the GUI. There is no tool, argument or token that confirms.
+- a client WITHOUT the elicitation capability (round 2026-12-02, task C2): ``run_experiments`` launches nothing and
+  answers "waiting for confirmation in SPADE GUI" with a link to SPADE's Assistant page on this computer, where the
+  user sees the proposal and confirms it (``driveflow.assistant.gui_confirm``). A later ``run_experiments`` launches
+  only if that ticket was confirmed in the GUI, for the same draft hash, within its time limit, and only once.
 
 Runs launched here are labelled ``SIMULATED · AI-PLANNED`` like the assistant's; a SPADE worker executes them.
 """
@@ -24,9 +27,10 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from typing import IO
 
-from driveflow.assistant import catalog, tools
+from driveflow.assistant import catalog, gui_confirm, tools
 from driveflow.assistant.core.loop import Tool, ToolFailure
 from driveflow.assistant.core.policy import SessionState, check_call
 from driveflow.assistant.draft import PatchError
@@ -39,7 +43,9 @@ EXPOSED = ("describe_plant", "update_draft", "validate_draft", "estimate_cost", 
            "get_job_status", "summarize_results", "explain_spade", "search_docs")
 INSTRUCTIONS = ("SPADE assistant tools. Build a draft with update_draft (pass the user's own message as user_message so that their "
                 "numbers have a source), check it with validate_draft, call propose_experiments and show the table to the user. "
-                "run_experiments asks the user for confirmation through the client; it launches nothing without it. All results are SIMULATED.")
+                "run_experiments asks the user for confirmation through the client; it launches nothing without it. If the client cannot "
+                "ask (no elicitation), run_experiments returns a link to SPADE's GUI: give it to the user, and call run_experiments again "
+                "after they confirm there. All results are SIMULATED.")
 
 
 def _tools() -> dict[str, Tool]:
@@ -61,7 +67,11 @@ class JsonRpcError(Exception):
 class Server:
     """One MCP session over a pair of text streams (stdin/stdout by default)."""
 
-    def __init__(self, inp: IO[str] = None, out: IO[str] = None, state: SessionState | None = None):
+    def __init__(self, inp: IO[str] = None, out: IO[str] = None, state: SessionState | None = None, gui_port: int | None = None,
+                 confirm_ttl_s: float = gui_confirm.DEFAULT_TTL_S):
+        self.gui_port = gui_port
+        self.confirm_ttl_s = confirm_ttl_s
+        self.gui_ticket: str | None = None  # C2: the GUI confirmation ticket of the current proposal
         self.inp = inp if inp is not None else sys.stdin
         self.out = out if out is not None else sys.stdout
         self.state = state or SessionState(mode="configuration")
@@ -168,6 +178,8 @@ class Server:
             tools.refresh_jobs(self.state)  # as the assistant's loop does before every model call
         if name == "run_experiments":
             refusal = self._confirm_with_user()
+            if isinstance(refusal, dict):  # C2: waiting for the GUI
+                return self._result({"launched": False, **refusal}, error=True)
             if refusal:
                 return self._result({"error": refusal, "launched": False}, error=True)
         refusal = check_call(self.state, name)
@@ -195,8 +207,7 @@ class Server:
         if p is None or p.draft_hash != self.state.draft.hash():
             return check_call(self.state, "run_experiments") or "nothing to confirm: call propose_experiments on the current draft"
         if "elicitation" not in self.client_capabilities:
-            return ("this MCP client cannot ask its user for confirmation (no 'elicitation' capability), so nothing is launched. "
-                    "Launch from SPADE's Assistant page or CLI instead.")
+            return self._confirm_in_gui(p.draft_hash)
         n = len(self.state.draft.conditions())
         answer = self._request_client("elicitation/create", {
             "message": (f"SPADE: launch {n} SIMULATED experiment(s) of plant {self.state.draft.plant} as one job? "
@@ -211,6 +222,41 @@ class Server:
             return "the confirmation could not be recorded; propose again"
         return None
 
+    def _confirm_in_gui(self, draft_hash: str) -> dict | str | None:
+        """C2: no elicitation. None = confirmed in SPADE's GUI for this draft hash (the ticket is used up); otherwise the
+        waiting answer, with the link, for the client to show its user."""
+        reason = None
+        if self.gui_ticket is not None:
+            ok, reason = gui_confirm.consume(self.gui_ticket, draft_hash)
+            if ok:
+                ticket, self.gui_ticket = self.gui_ticket, None
+                seq = self._user_message(f"[confirmation in SPADE GUI, ticket {ticket}]")
+                if not self.state.confirm(seq, f"spade gui ticket {ticket}: {draft_hash}"):
+                    return "the confirmation could not be recorded; propose again"
+                return None
+            if reason == "pending":
+                t = gui_confirm.load(self.gui_ticket) or {}
+                return self._waiting(self.gui_ticket, t.get("expires"), "the user has not confirmed in SPADE's GUI yet")
+        summary = {"plant": self.state.draft.plant, "controller_type": self.state.draft.controller_type or "default",
+                   "experiments": self.state.draft.conditions(), "origin": "results will be SIMULATED"}
+        t = gui_confirm.create(draft_hash, summary, ttl_s=self.confirm_ttl_s)
+        self.gui_ticket = t["id"]
+        why = {None: None, "expired": "the previous link expired", "rejected": "the user rejected the previous link",
+               "hash mismatch": "the draft changed since the previous link", "used": None, "unknown": "the previous link was not found"}.get(reason, reason)
+        return self._waiting(t["id"], t["expires"], why)
+
+    def _waiting(self, ticket: str, expires: float | None, why: str | None) -> dict:
+        url = gui_confirm.confirm_url(ticket, self.gui_port)
+        msg = ("this MCP client has no 'elicitation' capability, so the user confirms in SPADE's GUI: open " + url +
+               " (start it with `spade gui` if it is not running), check the proposal and press Confirm launch; then call "
+               "run_experiments again. Nothing is launched until then.")
+        out = {"status": gui_confirm.WAITING, "confirm_url": url, "error": msg, "draft_hash": self.state.proposal.draft_hash}
+        if expires:
+            out["expires_in_s"] = max(0, round(float(expires) - time.time()))
+        if why:
+            out["note"] = why
+        return out
+
 
 def main() -> int:
     # AI-N45 (2026-12-01): MCP stdio is UTF-8 JSON-RPC. Python opens a pipe with the locale encoding (cp1252 on
@@ -218,7 +264,7 @@ def main() -> int:
     for stream in (sys.stdin, sys.stdout):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
-    Server().serve()
+    Server().serve()  # the GUI port of the confirmation links: SPADE_GUI_PORT (spade mcp --gui-port), default 8501
     return 0
 
 

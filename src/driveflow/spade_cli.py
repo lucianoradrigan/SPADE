@@ -47,8 +47,13 @@ def _doctor(rest: list[str]) -> int:
     return doctor.main(rest)
 
 
-def _mcp(_args) -> int:
+def _mcp(args) -> int:
+    import os
+
     from driveflow.assistant import mcp_server
+
+    if getattr(args, "gui_port", None):  # C2: the port in the GUI confirmation links (clients without elicitation)
+        os.environ["SPADE_GUI_PORT"] = str(args.gui_port)
 
     return mcp_server.main()  # it sets UTF-8 on stdin/stdout itself (AI-N45)
 
@@ -65,7 +70,8 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--host", default="127.0.0.1", help="address to listen on (default: this computer only)")
     g.add_argument("--browser", action="store_true", help="also open a browser tab")
     sub.add_parser("doctor", help="check this computer (add --json for machine-readable output)", add_help=False)
-    sub.add_parser("mcp", help="MCP server over stdio, for Claude Desktop / Claude Code and other MCP clients")
+    m = sub.add_parser("mcp", help="MCP server over stdio, for Claude Desktop / Claude Code and other MCP clients")
+    m.add_argument("--gui-port", type=int, default=None, help="port of `spade gui` for confirmation links when the client has no elicitation (default 8501)")
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["doctor"]:
         return _doctor(argv[1:])

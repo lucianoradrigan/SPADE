@@ -24,7 +24,7 @@ import time
 
 import streamlit as st
 
-from driveflow.assistant import answer, hardware
+from driveflow.assistant import answer, gui_confirm, hardware
 from driveflow.assistant.cli import FIRST_MESSAGE, build_agent, unavailable_message
 from driveflow.assistant.core import llm
 from driveflow.assistant.core.policy import is_affirmative
@@ -273,8 +273,49 @@ def _draft_panel(agent) -> None:
         st.rerun()
 
 
+def mcp_ticket_panel(ticket_id: str) -> None:
+    """C2 (round 2026-12-02): the confirmation, in this interface, of a launch asked by an MCP client without elicitation.
+    The user sees exactly what the ticket was made for; only these buttons confirm (driveflow.assistant.gui_confirm)."""
+    t = gui_confirm.load(ticket_id)
+    state = gui_confirm.state_of(t)
+    with st.container(border=True, key="mcp_ticket_panel"):
+        st.subheader("Launch requested by an MCP client")
+        if t is None:
+            st.error("This confirmation link is not valid on this computer (unknown or malformed). Nothing will be launched.")
+            return
+        s = t.get("summary") or {}
+        st.markdown(f"**{len(s.get('experiments') or [])} SIMULATED experiment(s)** of plant `{s.get('plant')}` "
+                    f"(controller {s.get('controller_type')}). Draft hash `{t['draft_hash']}`.")
+        for i, c in enumerate(s.get("experiments") or [], 1):
+            st.text(f"{i}. " + ", ".join(f"{k} = {v}" for k, v in c.items()))  # verbatim, never markdown
+        st.caption("Your MCP client asked SPADE to run these simulations. Nothing runs unless you confirm here; the client then "
+                   "launches them as one job. All results are SIMULATED.")
+        if state == "pending":
+            left = max(0, round(float(t["expires"]) - time.time()))
+            st.caption(f"This link expires in {left // 60} min {left % 60} s.")
+            c1, c2 = st.columns(2)
+            if c1.button("Confirm launch", type="primary", key="mcp_ticket_confirm"):
+                ok, msg = gui_confirm.decide(ticket_id, t["draft_hash"], accept=True)
+                st.session_state["mcp_ticket_msg"] = ("Confirmed. Go back to your MCP client and ask it to run the experiments "
+                                                      "(it calls run_experiments again).") if ok else msg
+                st.rerun()
+            if c2.button("Reject", key="mcp_ticket_reject"):
+                ok, msg = gui_confirm.decide(ticket_id, t["draft_hash"], accept=False)
+                st.session_state["mcp_ticket_msg"] = "Rejected: nothing will be launched." if ok else msg
+                st.rerun()
+        else:
+            st.info({"confirmed": "Confirmed. Go back to your MCP client and ask it to run the experiments.",
+                     "rejected": "Rejected: nothing will be launched.", "used": "Launched (this link has been used).",
+                     "expired": "This link expired: nothing will be launched. Ask your MCP client to propose again."}.get(state, state))
+        if st.session_state.get("mcp_ticket_msg"):
+            st.success(st.session_state.pop("mcp_ticket_msg"))
+
+
 def render() -> None:
     st.markdown(NARROW_CSS, unsafe_allow_html=True)
+    ticket = st.query_params.get("mcp_ticket")
+    if ticket:
+        mcp_ticket_panel(str(ticket))
     agent = _session()
     ss = st.session_state
     cfg = _config()
