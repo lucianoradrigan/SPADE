@@ -257,7 +257,10 @@ def test_another_tool_error_while_a_job_runs_still_shows_error():
     from driveflow.assistant import events as ev
 
     events = [ev.JobEvent("j", "running", 0, 1), ev.TurnStarted(2), ev.ErrorEvent("tool:update_draft", "bad op"), ev.TurnEnded()]
-    assert avatar_state(events)[:2] == ("error", "bad op")
+    # AI-N49 / D3 (Luciano 2026-12-02): the error shows while the turn runs; a turn that ended normally clears it, and the
+    # running job shows again. Before D3 this asserted ("error", "bad op") after the normal end (the AI-N49 behaviour).
+    assert avatar_state(events[:-1])[:2] == ("error", "bad op")
+    assert avatar_state(events)[0] == "running"
     assert avatar_state([ev.JobEvent("j", "running", 0, 1), ev.TurnStarted(2), ev.TurnEnded(stopped="max_tool_calls_per_turn")])[0] == "running"
     assert avatar_state([ev.TurnStarted(2), ev.TurnEnded(stopped="max_tool_calls_per_turn")])[0] == "error"  # no job: unchanged
 
