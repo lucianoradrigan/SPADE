@@ -94,7 +94,11 @@ def test_tool_error_shows_until_the_next_turn():
     seen = []
     a = agent(reply("", call("update_draft", ops=[{"op": "set_plant", "plant": "nope"}])), reply("No existe."), reply("hola"), seen=seen)
     a.user_turn("algo")
-    assert avatar_state(seen)[0] == "error" and "not available now" in avatar_state(seen)[1]  # update_draft is hidden in undetermined mode
+    # AI-N49 / D3 (Luciano 2026-12-02): the error shows during the turn, and the turn ended normally ("No existe."), so
+    # it is cleared at its end. Before D3 this test asserted that the error stayed after the turn (the AI-N49 behaviour).
+    during = [avatar_state(seen[: i + 1]) for i in range(len(seen))]
+    assert any(s == "error" and "not available now" in (lbl or "") for s, lbl, _ in during)  # update_draft is hidden in undetermined mode
+    assert avatar_state(seen)[0] == "idle"
     a.user_turn("otra cosa")
     assert avatar_state(seen)[0] == "idle"
 
@@ -126,3 +130,14 @@ def test_priority_when_several_states_are_active():
     assert avatar_state(events + [ev.ErrorEvent("tool:x", "bad\nsecond line")])[:2] == ("error", "bad")
     assert avatar_state(events + [ev.RuntimeUnavailableEvent("down")])[0] == "unavailable"
     assert avatar_state([ev.JobEvent("j", "running", 1, 4)]) == ("running", "Simulation running: 1/4", 0.25)
+
+
+def test_ai_n49_a_normal_turn_clears_the_error_a_stopped_one_keeps_it():
+    """AI-N49 / D3 (2026-12-02): the exact case of the finding (a tool error, the model recovers, the turn ends normally)
+    and the counter-case (a turn stopped by a limit keeps the error)."""
+    err = ev.ErrorEvent("tool:update_draft", "controller_type is set by the draft itself (use set_plant / set_controller)")
+    base = [ev.TurnStarted(1), ev.LlmCall("start"), ev.LlmCall("end"), ev.ToolCallEvent("start", "update_draft"), err,
+            ev.ToolCallEvent("end", "update_draft", ok=False)]
+    assert avatar_state(base)[0] == "error"
+    assert avatar_state(base + [ev.ToolCallEvent("start", "update_draft"), ev.ToolCallEvent("end", "update_draft"), ev.TurnEnded(None)]) == ("idle", None, None)
+    assert avatar_state(base + [ev.TurnEnded("errors")])[:2] == ("error", "controller_type is set by the draft itself (use set_plant / set_controller)")

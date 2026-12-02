@@ -263,3 +263,39 @@ def test_a_whole_assistant_turn_in_the_browser(browser, replay_gui):
         assert page.locator(".rad-root").count() > 0 and not _exceptions(page)
     finally:
         page.context.close()
+
+
+@pytest.fixture(scope="module")
+def recovered_error_gui(env, tmp_path_factory):
+    """AI-N49 (round 2026-12-02, D3): a turn where one update_draft call fails and the model recovers."""
+    cas = tmp_path_factory.mktemp("cassette_n49") / "turn.json"
+    bad = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set", "field": "controller_type", "value": "PI"}]
+    exchanges = [_reply("", _call("set_mode", mode="configuration"), _call("update_draft", ops=bad)), _reply("", _call("update_draft", ops=OPS)),
+                 _reply("The draft is ready; check it on the right.")]
+    cas.write_text(json.dumps({"format": 1, "exchanges": exchanges}), encoding="utf-8")
+    proc, base = _start([sys.executable, str(ROOT / "tests" / "browser" / "replay_server.py"), str(cas), str(_free_port())], env)
+    yield base
+    _stop(proc)
+
+
+def test_ai_n49_the_avatar_drops_a_recovered_tool_error_in_the_browser(browser, recovered_error_gui):
+    """AI-N49 / D3: after the turn ends normally, no avatar on the page (side and compact header) is in the error state
+    or shows the tool error's text."""
+    page = _open(browser, recovered_error_gui, "assistant")
+    try:
+        page.wait_for_selector(".rad-root", state="attached", timeout=120000)
+        box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
+        box.fill("Set up the stock DC motor with a PI controller at 100 rad/s for 0.1 s.")
+        box.press("Enter")
+        t0 = time.time()
+        while time.time() - t0 < 180 and "The draft is ready" not in _main_text(page):
+            page.wait_for_timeout(1000)
+        _settle(page)
+        assert "The draft is ready" in _main_text(page), "the turn did not finish in the browser"
+        page.wait_for_timeout(1500)  # the component applies its last props
+        states = page.eval_on_selector_all(".rad-root", "els => els.map(e => [e.dataset.state, e.querySelector('.rad-status-text').textContent])")
+        assert states, "no avatar on the page"
+        assert all(s != "error" and "controller_type" not in t for s, t in states), states
+        assert not _exceptions(page)
+    finally:
+        page.context.close()
