@@ -1,0 +1,106 @@
+{
+  "label": "v0.3.0b1-candidate",
+  "commit": "f6c788539e9e8ef43bfb018c7e822b9f19b96ad2",
+  "branch": "dev",
+  "previous_tag": "v0.2.3",
+  "started": "2026-12-01T23:21:53-03:00",
+  "finished": "2026-12-02T00:09:59-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.3.0b1-candidate --browser-python /mnt/datos/spade/fresh_dev/.venv/bin/python --work /mnt/datos/spade/r1201/beta/work",
+  "gates": [
+    {
+      "gate": "G1",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider -rx",
+      "summary": "2209 passed, 28 skipped, 11 xfailed, 521 warnings in 2074.24s (0:34:34)",
+      "time": "2026-12-01T23:56:33-03:00",
+      "exit_code": 0,
+      "xfail_without_finding": []
+    },
+    {
+      "gate": "G2",
+      "status": "pass",
+      "command": "scripts/smoke_test.py --launch",
+      "summary": "smoke --launch: 7/7 checks passed (full output g2_smoke.txt)",
+      "time": "2026-12-01T23:56:41-03:00",
+      "exit_code": 0
+    },
+    {
+      "gate": "G3",
+      "status": "pass",
+      "command": "gh run list --workflow tests.yml --commit f6c788539e9e8ef43bfb018c7e822b9f19b96ad2 --limit 5 --json databaseId,status,conclusion",
+      "summary": "run 46794455290: 8/8 jobs success",
+      "time": "2026-12-01T23:56:43-03:00",
+      "run": 46794455290,
+      "jobs": {
+        "gui-browser (windows-latest, 3.12)": "success",
+        "gui-browser (ubuntu-latest, 3.12)": "success",
+        "smoke (ubuntu-latest, 3.12)": "success",
+        "pytest (3.12)": "success",
+        "smoke (windows-latest, 3.12)": "success",
+        "smoke (macos-latest, 3.12)": "success",
+        "gui-browser (macos-latest, 3.12)": "success",
+        "pytest (3.11)": "success"
+      }
+    },
+    {
+      "gate": "G4",
+      "status": "pass",
+      "command": "fresh clone; smoke --launch; every page in Chrome (Playwright)",
+      "summary": "commit f6c7885: smoke ok; 18/18 pages without exception",
+      "time": "2026-12-01T23:58:53-03:00",
+      "fresh": {
+        "commit": "f6c7885",
+        "data_absent": true,
+        "workspace_absent": true,
+        "smoke": "external/xla/xla/stream_executor/cuda/cuda_status.cc:50"
+      },
+      "failing_pages": []
+    },
+    {
+      "gate": "G5",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider --run-llm -m llm tests/ + one real turn in Chrome (Playwright)",
+      "summary": "LLM tests: 1 passed, 1 skipped, 2246 deselected in 7.19s; browser turn: messages=3 after 115 s",
+      "time": "2026-12-02T00:15:34-03:00"
+    },
+    {
+      "gate": "G6",
+      "status": "pass",
+      "command": "AppTest: every selectable classifier x (80.0, 150.0, 220.0, 300.0, 350.0) rad/s (healthy, defaults) + default sample in Chrome",
+      "summary": "60/60 cases as expected; browser: default prediction=True box=False; 350 rad/s box=True prediction=False",
+      "time": "2026-12-02T00:09:58-03:00",
+      "failing": []
+    },
+    {
+      "gate": "G7",
+      "status": "pass",
+      "command": "git diff --stat v0.2.3 f6c788539e9e8ef43bfb018c7e822b9f19b96ad2 -- tests/test_datagen.py tests/test_scml_system_regression.py tests/test_patch3_regression.py tests/test_r2_sensitivity_regression.py tests/data",
+      "summary": "unchanged since v0.2.3",
+      "time": "2026-12-02T00:09:58-03:00"
+    },
+    {
+      "gate": "G8",
+      "status": "pass",
+      "command": "git grep -l /home/ f6c788539e9e8ef43bfb018c7e822b9f19b96ad2 -- *.py *.yaml *.toml *.sh",
+      "summary": "none outside the documented files",
+      "time": "2026-12-02T00:09:59-03:00",
+      "allowed": {
+        "scripts/fmu/om.sh": "documents where OpenModelica is found on the author's machine (comment)",
+        "scripts/release_gates.py": "this list and the G8 pattern",
+        "tests/compat/test_smoke.py": "asserts that no home path leaks into the output",
+        "tests/runs/test_store.py": "asserts that a home path is rejected"
+      },
+      "offending": []
+    }
+  ],
+  "all_pass": true,
+  "notes": [
+    "G1-G4, G6-G8: one run of `scripts/release_gates.py --label v0.3.0b1-candidate` on f6c7885 (2026-12-01 23:21 - 2026-12-02 00:10).",
+    "G5 first run: FAIL (LLM tests: 1 passed, 1 skipped, 2246 deselected in 4.62s; browser turn: messages=2 after 184 s). Cause: another Claude Code session (project pmsm-ew) was training forecasters on the GPU (5 processes, about 11.7 GB of VRAM, 93 % use); the pinned model had only 413 MB left in VRAM and ran mostly on a loaded CPU, so the turn took longer than the gate's 180 s window. The page itself was not stuck: a diagnostic run with a 900 s window finished the turn in 137 s.",
+    "G5 re-run alone on the same commit (`--only G5`, label v0.3.0b1-candidate_G5), the GPU still shared: pass, real turn in Chrome in 115 s.",
+    "The LLM test of the polish branch (tests/assistant/test_assistant_browser_llm.py) skips in this environment (playwright is not installed in the dev .venv); the gate's own browser turn covers it.",
+    "Timings are not comparable with earlier gates: the other session loaded the CPU and the GPU during the whole run."
+  ]
+}

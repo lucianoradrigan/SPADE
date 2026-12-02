@@ -1,0 +1,92 @@
+[
+ {
+  "page": "Overview",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Experiment Runs",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "DC Motor",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "PMSM / FOC",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "VSC / DPC",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "DC-DC Converters",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "PLECS Plant Studio",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Tuning Studio",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "RL Lab",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "AI Diagnostics",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Edge Deployment",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Transfer Learning",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Model Registry",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Assistant",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Monitoring",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Alert History",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Documentation",
+  "missing": false,
+  "exceptions": []
+ },
+ {
+  "page": "Algorithm Guide",
+  "missing": false,
+  "exceptions": []
+ }
+]

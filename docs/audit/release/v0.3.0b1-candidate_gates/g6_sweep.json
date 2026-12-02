@@ -1,0 +1,666 @@
+[
+ {
+  "run": "pc_server_5class_w2048/2026-11-10_run01",
+  "promoted": true,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-11-10_run01",
+  "promoted": true,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-11-10_run01",
+  "promoted": true,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-11-10_run01",
+  "promoted": true,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-11-10_run01",
+  "promoted": true,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-10_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-10_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-10_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-10_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-10_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-11-04_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-11-04_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-11-04_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-11-04_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-11-04_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-04_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-04_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-04_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-04_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-11-04_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-25_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-25_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-25_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-25_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-25_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-25_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-25_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-25_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-25_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-25_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-20_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-20_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-20_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-20_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class_w2048/2026-10-20_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class/2026-10-20_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class/2026-10-20_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class/2026-10-20_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class/2026-10-20_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server_5class/2026-10-20_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run02",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run02",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run02",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run02",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run02",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-18_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-13_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-13_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-13_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-13_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-10-13_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-09-01_run01",
+  "promoted": false,
+  "speed": 80.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-09-01_run01",
+  "promoted": false,
+  "speed": 150.0,
+  "expected": "inside",
+  "evaluated_is_selected": true,
+  "outside_box": false,
+  "shown": [
+   "normal"
+  ],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-09-01_run01",
+  "promoted": false,
+  "speed": 220.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-09-01_run01",
+  "promoted": false,
+  "speed": 300.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ },
+ {
+  "run": "pc_server/2026-09-01_run01",
+  "promoted": false,
+  "speed": 350.0,
+  "expected": "outside",
+  "evaluated_is_selected": true,
+  "outside_box": true,
+  "shown": [],
+  "exception": false
+ }
+]
