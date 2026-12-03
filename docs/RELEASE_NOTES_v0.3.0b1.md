@@ -1,6 +1,6 @@
 # SPADE v0.3.0b1 — release notes (DRAFT, not released)
 
-> **DRAFT (2026-12-01, updated 2026-12-03 after v0.2.4).** No tag exists. The beta is published only after Luciano's own tests on a real Windows and a real macOS computer (criteria β5 and β6 of [BETA_CHECKLIST.md](BETA_CHECKLIST.md)). Numbers below are from `dev`; the release gates are run again on the candidate commit.
+> **DRAFT of the beta (2026-12-01, updated 2026-12-03).** The beta tag `v0.3.0b1` does not exist yet: it comes after Luciano's own tests on real Windows and macOS computers and with a cloud key and an MCP client (criteria β5, β6, β11, β12 of [BETA_CHECKLIST.md](BETA_CHECKLIST.md)). Its release candidate **v0.3.0b1-rc1** is published as a GitHub pre-release (decision of 2026-12-03, item 4), with the notes in [RELEASE_NOTES_v0.3.0b1-rc1.md](RELEASE_NOTES_v0.3.0b1-rc1.md).
 
 **All results are simulated.** SPADE ingests no measured drive data. No `.tflite` file has run on a Raspberry Pi 5 or an ESP32; the only board measurements are on a TI C2000 replaying simulated windows. **The assistant is experimental**: it does not meet its benchmarks and can state false things in its free text. By default it runs locally (Ollama) and nothing leaves your computer; **new in this beta, a cloud model is an option** with your own account (below).
 
@@ -35,8 +35,7 @@ This is the first beta for people outside the lab: install on Linux, Windows or 
 | ID | Severity | Status | What it means for you |
 |---|---|---|---|
 | **AI-N30** | High | Open | The assistant does not meet its benchmarks: it is experimental |
-| **AI-N48** | Medium | Open (diagnosed) | The assistant's answer can change when part of the model runs on the CPU (another program using the GPU): in a test, half of the model on the CPU flipped a decision in 10/10 runs. `spade doctor` and the page warn when the model is not entirely on the GPU |
-| **AI-N50** | Low | Open (visible notice) | In cloud mode the assistant's prompt still says it runs on a local model; the page's badge and captions say the conversation goes to the provider |
+| **AI-N48** | Medium | Mitigated (2026-12-03) | The assistant's answer can change when part of the model runs on the CPU (another program using the GPU): in a test, half of the model on the CPU flipped a decision in 10/10 runs. `spade doctor` and the page say "Model partially on CPU: assistant quality degrades significantly (AI-N48)"; benchmarks and the release gate refuse runs without the whole model on the GPU |
 | **AI-N28, AI-N36** | High | Open | The ESP32 int8 classifier is fragile, mostly at low speed |
 | **AI-N29 (ESP32)** | High | Open for the ESP32 tier | Corrected for PC and RPi5 in v0.2.3 |
 | **Envelopes** | — | By design | Outside its trained speed range (40–220 rad/s for the promoted PC and RPi5 classifiers) the interface gives no diagnosis |

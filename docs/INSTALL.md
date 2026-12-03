@@ -1,4 +1,4 @@
-# Installing SPADE (beta v0.3.0b1): Linux, Windows, macOS
+# Installing SPADE (beta release candidate v0.3.0b1-rc1): Linux, Windows, macOS
 
 One guide for the three systems: install, check your computer, open the interface, and use the assistant with your own Ollama. Run the commands in order, one block at a time. Each step says what you should see.
 
@@ -42,10 +42,10 @@ You should see `uv 0.x.y`.
 ```bash
 git clone https://github.com/lucianoradrigan/SPADE.git
 cd SPADE
-git checkout v0.3.0b1
+git checkout v0.3.0b1-rc1
 ```
 
-(Until the beta tag exists, use `git checkout dev`.) Or download the release's source zip from the [Releases page](https://github.com/lucianoradrigan/SPADE/releases), unzip it and `cd` into it.
+`v0.3.0b1-rc1` is the beta's release candidate, a **pre-release** (2026-12-03); the beta tag `v0.3.0b1` comes after the tests on real Windows and macOS computers. Or download the pre-release's source zip from <https://github.com/lucianoradrigan/SPADE/releases/tag/v0.3.0b1-rc1>, unzip it and `cd` into it. The package itself still reports version 0.2.4 (`spade doctor`); the tag is what identifies the release candidate.
 
 **4. Install** (a few minutes; most of it is TensorFlow):
 
@@ -120,10 +120,10 @@ uv --version
 ```powershell
 git clone https://github.com/lucianoradrigan/SPADE.git
 cd SPADE
-git checkout v0.3.0b1
+git checkout v0.3.0b1-rc1
 ```
 
-(Until the beta tag exists, use `git checkout dev`.)
+(`v0.3.0b1-rc1` is the beta's release candidate, a pre-release; the package itself still reports version 0.2.4.)
 
 **4. Install:**
 
@@ -169,10 +169,10 @@ brew install git uv
 ```bash
 git clone https://github.com/lucianoradrigan/SPADE.git
 cd SPADE
-git checkout v0.3.0b1
+git checkout v0.3.0b1-rc1
 ```
 
-(Until the beta tag exists, use `git checkout dev`.)
+(`v0.3.0b1-rc1` is the beta's release candidate, a pre-release; the package itself still reports version 0.2.4.)
 
 **3. Install:**
 
