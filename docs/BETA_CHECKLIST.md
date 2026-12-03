@@ -16,6 +16,8 @@ State on 2026-12-02 (candidate commit `f6c7885` on `dev`):
 | β8 | INSTALL followed from scratch on Linux without improvising | C6, a clean Ubuntu 24.04 container, new user | **met** after one fix to the guide (the Ollama installer needs `zstd`, now in step 1) | `audit/install/install_guide_2026-12-01.md` |
 | β9 | Hardware requirements measured and published | C5 | **met** (one machine; GPU and CPU only; what was not measured is listed) | `HARDWARE.md`, `audit/install/c5_hardware.json` |
 | β10 | Known issues listed (AI-N28, AI-N30, AI-N36, ESP32, envelopes, all simulated) | Draft notes | **met** | `RELEASE_NOTES_v0.3.0b1.md` (DRAFT) |
+| β11 | Cloud mode with a **real** provider and a real key (round 2026-12-02, D11) | **Manual, Luciano, with his own key**: `export ANTHROPIC_API_KEY=...` (or another provider's), `spade doctor --check-cloud`, the Assistant page in cloud mode for tasks 4–5 of BETA_TESTING.md; then `python experiments/benchmark_assistant_providers.py --max-usd 2` | **pending (manual)** | — (`audit/assistant/providers_benchmark.md`: "not executed: no API keys") |
+| β12 | MCP with a real client, a launch **accepted** interactively | **Manual, Luciano, with Claude Code**: `claude mcp add --transport stdio spade -- <SPADE>/.venv/bin/spade mcp`, the three checks of `assistant/MCP.md`, accepting the confirmation dialog in check 3 | **pending (manual)**; non-interactive runs of Claude Code and Codex CLI done (confirmation cancelled/declined, nothing launched) | `audit/assistant/c3_mcp_clients.md` |
 
 **Verdict: β1–β4 and β7–β10 are met. Ready for β5 and β6** (listo para β5 y β6).
 
