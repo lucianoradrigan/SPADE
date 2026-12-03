@@ -1,0 +1,61 @@
+time=2026-12-02T13:28:50.399-03:00 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=12.0 name=CUDA0 description="NVIDIA GeForce RTX 5060 Ti" libdirs=ollama,cuda_v13 driver=13.2 pci_id=0000:2b:00.0 type=discrete total="15.5 GiB" available="7.1 GiB"
+time=2026-12-02T13:45:04.336-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="6.7 GiB" free="7.1 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 31/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:18:17.149-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="6.7 GiB" free="7.1 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 31/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:19:56.969-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="6.7 GiB" free="7.1 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 30/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:22:16.644-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="6.7 GiB" free="7.1 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 30/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:24:36.005-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="13.4 GiB" free="13.9 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 33/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:26:26.370-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="13.4 GiB" free="13.9 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 33/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:28:16.727-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="13.4 GiB" free="13.9 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 33/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:30:07.127-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="13.4 GiB" free="13.9 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 33/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:31:57.587-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="13.4 GiB" free="13.9 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 33/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:33:45.492-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="13.4 GiB" free="13.9 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 33/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:35:35.914-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="13.4 GiB" free="13.9 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 33/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+time=2026-12-02T14:37:31.740-03:00 level=INFO source=sched.go:665 msg="gpu memory" id=0 library=CUDA available="13.4 GiB" free="13.9 GiB" minimum="457.0 MiB" overhead="0 B"
+cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 | 
+load_tensors: offloaded 16/33 layers to GPU
+cmn          init: llama threadpool init, n_threads = 6
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
