@@ -2,11 +2,11 @@
 
 Round 2026-12-01, task C8 (decision D7: everything is prepared; **the beta tag is not created** until Luciano's own tests on a real Windows and a real macOS computer). Each criterion says how it is checked and where its evidence is. **Everything SPADE produces is simulated.**
 
-State on 2026-12-03 (candidate commit `7ed14db` on `dev`: v0.2.4 + AI-N48 diagnosis + cloud providers C1–C9; round of 2026-12-02):
+State on 2026-12-03 (pre-release `v0.3.0b1-rc1` = `d0efb79` on `dev`: v0.2.4 + cloud providers C1–C9 + AI-N48 mitigated, AI-N50 corrected, GUI-ticket record; G1–G8 pass, `audit/release/v0.3.0b1-rc1_gates.md`):
 
 | # | Criterion | How it is checked | State | Evidence |
 |---|---|---|---|---|
-| β1 | G1–G8 green on the candidate commit | `scripts/release_gates.py --label v0.3.0b1-candidate-2026-12-02` | **met**: G1, G2, G4–G8 pass; G3 failed on the first run only because GitHub cancelled the two macOS jobs for runner capacity without running a step, re-run of those jobs 8/8 and G3 re-run **pass** | `audit/release/v0.3.0b1-candidate-2026-12-02_gates_attempt1.md`, `…-G3rerun_gates.md` |
+| β1 | G1–G8 green on the candidate commit | `scripts/release_gates.py --label v0.3.0b1-rc1` | **met**: G1–G8 pass on `d0efb79` (2026-12-03; G5 with the whole model on the GPU, 9/9 readings), published as the pre-release `v0.3.0b1-rc1`. Earlier candidate `7ed14db`: also met (G3 after a re-run of cancelled macOS jobs) | `audit/release/v0.3.0b1-rc1_gates.md`; earlier `audit/release/v0.3.0b1-candidate-2026-12-02_gates_attempt1.md`, `…-G3rerun_gates.md` |
 | β2 | The whole interface on the 3 OS (CI, with cassettes) | CI job `gui-browser` (C3) on `dev` | **met** (Ubuntu, Windows, macOS) | CI run 46768810395 on `integration/2026-12-01`, jobs `gui-browser` 3/3 |
 | β3 | `spade doctor` and `spade gui` on the 3 OS (CI) | CI `smoke` job: doctor without Ollama, `spade` command, compat tests from a folder with spaces and non-ASCII characters, cmd and PowerShell (C1, C2) | **met** (Ubuntu, Windows, macOS) | CI run 46768810395, jobs `smoke` 3/3 (doctor without Ollama, `spade --version`, `spade doctor`, `tests/compat/test_spade_cli.py`, `tests/assistant/test_ai_n45_mcp_utf8.py`) |
 | β4 | A real turn with `qwen3.5:9b` on **Linux** | G5 (one real turn in Chrome) | **met**: one real turn in Chrome, 26 s (2026-12-03; another session held about 11.5 GB of the GPU) | `audit/release/v0.3.0b1-candidate-2026-12-02_gates_attempt1.md` (G5) |
