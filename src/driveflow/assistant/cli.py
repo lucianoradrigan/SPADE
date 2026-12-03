@@ -24,8 +24,24 @@ FIRST_MESSAGE = "I'm SPADE's AI assistant. I set up and run simulations; my sugg
 HELP = "Commands: /run (confirm the last proposal), /draft (show the draft), /worker (run queued jobs once), /help, /quit."
 
 
-def system_prompt() -> str:
-    return PROMPT_PATH.read_text(encoding="utf-8")
+#: AI-N50 (decision of Luciano, 2026-12-03): the only phrase of the prompt that depends on the mode.
+LOCAL_PHRASE = "running on a local model"
+
+
+def cloud_phrase(model_id: str) -> str:
+    """The AI-N50 cloud variant of :data:`LOCAL_PHRASE` (``model_id``: ``provider/model``)."""
+    return (f"running on a cloud model ({model_id}): the messages of this conversation are sent to that provider over "
+            "the internet, they do not stay on the user's computer")
+
+
+def system_prompt(client=None) -> str:
+    """The system prompt. For the local model (and cassettes) it is ``prompts/system_v1.md`` byte for byte; for a cloud
+    provider (``client.is_cloud``) only :data:`LOCAL_PHRASE` is replaced by :func:`cloud_phrase` (AI-N50)."""
+    text = PROMPT_PATH.read_text(encoding="utf-8")
+    if getattr(client, "is_cloud", False):
+        assert text.count(LOCAL_PHRASE) == 1, "AI-N50: the prompt must contain the local phrase exactly once"
+        text = text.replace(LOCAL_PHRASE, cloud_phrase(client.model_id()))
+    return text
 
 
 def build_agent(client=None, config: dict | None = None, on_event=None):
@@ -37,7 +53,7 @@ def build_agent(client=None, config: dict | None = None, on_event=None):
 
     cfg = config or load_config()
     client = client or OllamaProvider(cfg)  # C4: the default provider is the local model (D7); any LLMProvider goes the same path
-    return Agent(client, tools.CONFIG_TOOLS + objective.OBJECTIVE_TOOLS + catalog.CATALOG_TOOLS, system_prompt=system_prompt(),
+    return Agent(client, tools.CONFIG_TOOLS + objective.OBJECTIVE_TOOLS + catalog.CATALOG_TOOLS, system_prompt=system_prompt(client),
                  limits=cfg.get("limits"), seed=int(cfg.get("seed", 0)), guards=cfg.get("guards"), on_event=on_event)
 
 
