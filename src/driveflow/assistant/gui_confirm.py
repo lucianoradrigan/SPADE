@@ -39,6 +39,10 @@ WAITING = "waiting for confirmation in SPADE GUI"
 _ID = re.compile(r"^[0-9a-f]{32}$")
 
 
+#: What a run launched with a GUI ticket records (decision of Luciano, 2026-12-03).
+CONFIRMED_VIA = "confirmed via GUI ticket"
+
+
 def ticket_dir() -> Path:
     ws = Path(os.environ.get("SPADE_WORKSPACE") or REPO_ROOT / "workspace")
     return ws / "mcp_confirmations"

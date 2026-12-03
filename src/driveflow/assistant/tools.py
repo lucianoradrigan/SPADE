@@ -35,8 +35,13 @@ def ai_params(state: SessionState) -> dict:
     """The provenance params of a job the assistant launches. C7 (2026-12-02): with a cloud model the job also records
     ``planner: "cloud: <provider>/<model>"``; the run's origin stays SIMULATED · AI-PLANNED (a fixed label of the run
     schema) and the interface shows it as ``SIMULATED · AI-PLANNED (cloud: <provider>/<model>)`` (:func:`origin_label`).
-    With the local model nothing changes."""
-    return {"origin": AI_ORIGIN, **({"planner": state.planner} if getattr(state, "planner", None) else {})}
+    With the local model nothing changes.
+
+    C2 (decision of 2026-12-03): a launch confirmed through a GUI ticket (an MCP client without elicitation) also records
+    ``confirmation: {"via": "confirmed via GUI ticket", "confirmed_at_utc", "draft_hash"}``. Other launches: unchanged."""
+    conf = getattr(getattr(state, "confirmation", None), "record", None)
+    return {"origin": AI_ORIGIN, **({"planner": state.planner} if getattr(state, "planner", None) else {}),
+            **({"confirmation": dict(conf)} if conf else {})}
 
 
 def origin_label(origin: str, params: dict | None) -> str:
@@ -241,7 +246,8 @@ def run_experiments(state: SessionState) -> dict:
     state.jobs.append({"job_id": job.job_id, "kind": "scenario_sweep", "experiment_id": spec.experiment_id, "status": job.state.value,
                        "draft_hash": state.draft.hash(), "n_conditions": len(spec.conditions),
                        # F1.8: what was launched, exactly, and the user message that confirmed it
-                       "draft_snapshot": state.draft.to_dict(), "confirmed_by_message_seq": state.confirmation.message_seq if state.confirmation else None})
+                       "draft_snapshot": state.draft.to_dict(), "confirmed_by_message_seq": state.confirmation.message_seq if state.confirmation else None,
+                       **({"confirmation": spec.params["confirmation"]} if "confirmation" in (spec.params or {}) else {})})
     state.proposal, state.confirmation = None, None  # one confirmation = one launch
     return {"job_id": job.job_id, "experiment_id": spec.experiment_id, "n_conditions": len(spec.conditions),
             "note": "queued; a SPADE worker runs it (Experiment Runs page or `python -m driveflow.jobs.worker`)"}

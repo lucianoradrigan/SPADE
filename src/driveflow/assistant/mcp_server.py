@@ -231,7 +231,10 @@ class Server:
             if ok:
                 ticket, self.gui_ticket = self.gui_ticket, None
                 seq = self._user_message(f"[confirmation in SPADE GUI, ticket {ticket}]")
-                if not self.state.confirm(seq, f"spade gui ticket {ticket}: {draft_hash}"):
+                decided = (gui_confirm.load(ticket) or {}).get("decided")
+                record = {"via": gui_confirm.CONFIRMED_VIA, "draft_hash": draft_hash,  # decision of 2026-12-03
+                          "confirmed_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(decided)) if decided else None}
+                if not self.state.confirm(seq, f"spade gui ticket {ticket}: {draft_hash}", record=record):
                     return "the confirmation could not be recorded; propose again"
                 return None
             if reason == "pending":
