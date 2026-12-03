@@ -1,0 +1,40 @@
+{
+  "label": "ai_n48_G5_rerun_2026-12-03",
+  "commit": "00cf2b14b86a071d9080fe8be3c81e093bddcf2d",
+  "branch": "feat/AI-N48-gpu-residency",
+  "previous_tag": "v0.2.4",
+  "started": "2026-12-03T19:41:17-03:00",
+  "finished": "2026-12-03T19:41:57-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label ai_n48_G5_rerun_2026-12-03 --only G5 --browser-python /mnt/datos/spade/r1201/venv_c2/bin/python --work /mnt/datos/spade/r1203/g5 --out docs/audit/assistant",
+  "gates": [
+    {
+      "gate": "G5",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider --run-llm -m llm tests/ + one real turn in Chrome (Playwright)",
+      "summary": "LLM tests: 1 passed, 1 skipped, 2345 deselected in 3.18s; browser turn: messages=3 after 21 s; model on the GPU in all 8 readings with it loaded (/api/ps every 5 s)",
+      "time": "2026-12-03T19:41:57-03:00",
+      "residency": {
+        "before": {
+          "waited_s": 2.2,
+          "attempts": [
+            {
+              "t_s": 2.2,
+              "placement": "gpu",
+              "gpu_fraction": 1.0
+            }
+          ]
+        },
+        "n_readings": 8,
+        "placements": {
+          "gpu": 8
+        },
+        "min_gpu_fraction": 1.0,
+        "status": "valid",
+        "valid": true
+      }
+    }
+  ],
+  "all_pass": false
+}

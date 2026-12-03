@@ -1,0 +1,87 @@
+{
+ "before": {
+  "ok": true,
+  "waited_s": 2.2,
+  "attempts": [
+   {
+    "t_s": 2.2,
+    "placement": "gpu",
+    "gpu_fraction": 1.0
+   }
+  ],
+  "placement": {
+   "placement": "gpu",
+   "size": 5606337412,
+   "size_vram": 5606337412,
+   "gpu_fraction": 1.0,
+   "reason": "the whole model is on the GPU"
+  }
+ },
+ "verdict": {
+  "n_readings": 8,
+  "placements": {
+   "gpu": 8
+  },
+  "min_gpu_fraction": 1.0,
+  "status": "valid",
+  "valid": true
+ },
+ "readings": [
+  {
+   "t_utc": "2026-12-03T22:41:19Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 5606337412,
+   "size_vram": 5606337412
+  },
+  {
+   "t_utc": "2026-12-03T22:41:24Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 5606337412,
+   "size_vram": 5606337412
+  },
+  {
+   "t_utc": "2026-12-03T22:41:29Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 5606337412,
+   "size_vram": 5606337412
+  },
+  {
+   "t_utc": "2026-12-03T22:41:34Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 5606337412,
+   "size_vram": 5606337412
+  },
+  {
+   "t_utc": "2026-12-03T22:41:39Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 6147423600,
+   "size_vram": 6147423600
+  },
+  {
+   "t_utc": "2026-12-03T22:41:44Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 6147423600,
+   "size_vram": 6147423600
+  },
+  {
+   "t_utc": "2026-12-03T22:41:49Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 6147423600,
+   "size_vram": 6147423600
+  },
+  {
+   "t_utc": "2026-12-03T22:41:54Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 6147423600,
+   "size_vram": 6147423600
+  }
+ ]
+}
