@@ -226,13 +226,9 @@ def check_ollama(timeout: float = 3.0) -> list[Check]:
 def _load_model(base: str, tag: str, timeout: float) -> None:
     """Ask Ollama to load the model without generating anything (POST /api/generate with only the model name; it is
     unloaded again after 1 minute). Errors are ignored: the placement then stays unknown."""
-    body = json.dumps({"model": tag, "keep_alive": "1m"}).encode("utf-8")
-    req = urllib.request.Request(base + "/api/generate", data=body, headers={"Content-Type": "application/json"}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 -- the configured Ollama URL
-            r.read()
-    except Exception:  # noqa: BLE001
-        pass
+    from driveflow.assistant import hardware
+
+    hardware.load_model(base, tag, keep_alive="1m", timeout=timeout)
 
 
 def check_placement(base: str, tag: str, cfg: dict, load: bool = True, load_timeout: float = 120.0) -> Check:
@@ -253,7 +249,8 @@ def check_placement(base: str, tag: str, cfg: dict, load: bool = True, load_time
                      "The rest of SPADE is not affected. For the assistant use an NVIDIA GPU with at least 8 GB of VRAM (docs/HARDWARE.md)", data)
     if info["placement"] == "partial":
         return Check("assistant hardware", "WARN", f"{warning}; timeout per model call {timeout:.0f} s",
-                     "Close other programs that use the GPU, then run spade doctor again (docs/HARDWARE.md)", data)
+                     "Close other programs that use the GPU (SPADE never stops them), then run spade doctor again. "
+                     "Until the whole model is on the GPU, do not rely on the assistant's answers (docs/HARDWARE.md)", data)
     return Check("assistant hardware", "OK", detail, data=data)
 
 

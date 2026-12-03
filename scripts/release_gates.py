@@ -14,7 +14,8 @@ Gates:
   G3  CI (tests.yml) on the commit: every job "success" (gh CLI)
   G4  fresh clone of the pushed branch (no data/, no workspace/, Ollama unreachable): smoke --launch, then every page in
       a real browser (Playwright) without an exception
-  G5  assistant with the real model: pytest --run-llm -m llm, then one real turn in a browser (Playwright, Ollama)
+  G5  assistant with the real model: pytest --run-llm -m llm, then one real turn in a browser (Playwright, Ollama),
+      with the whole model on the GPU (AI-N48: /api/ps read every 5 s; a partial offload makes G5 fail)
   G6  AI Diagnostics: every selectable classifier at speeds inside and outside its trained envelope (AppTest; the
       evaluated run must be the selected one), plus the default sample in a real browser (Playwright)
   G7  byte-for-byte regression tests unchanged since the previous tag
@@ -216,7 +217,35 @@ def g4(args) -> dict:
 
 
 def g5(args) -> dict:
+    """G5 with the whole model on the GPU (AI-N48, decision of 2026-12-03): before the run the model is loaded and, if
+    Ollama puts part of it on the CPU, G5 waits for the GPU memory (it never stops another program). During the run
+    ``/api/ps`` is read every 5 s; a run with any reading not entirely on the GPU is "invalid: partial GPU offload"
+    and G5 fails."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from driveflow.assistant import hardware
+    from driveflow.assistant.config import load_config
+
+    cfg = load_config()
+    base, tag = cfg["base_url"].rstrip("/"), (cfg.get("model") or {}).get("tag")
     cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--run-llm", "-m", "llm", "tests/"]
+    pre = hardware.ensure_whole_model_on_gpu(base, tag, max_wait_s=args.g5_gpu_wait_s,
+                                             log=lambda m: print(f"G5: {m}", file=sys.stderr, flush=True))
+    if not pre["ok"]:
+        return gate("G5", "fail", "load the model; GET /api/ps", f"{hardware.INVALID_PARTIAL_OFFLOAD}: {pre['reason']} (G5 not run)", residency_before=pre)
+    with hardware.ResidencyMonitor(base, tag, poll_s=5.0) as mon:
+        res = _g5_run(args, cmd)
+    verdict = mon.verdict()
+    (args.work / "g5_residency.json").write_text(json.dumps({"before": pre, "verdict": verdict, "readings": mon.samples}, indent=1), encoding="utf-8")
+    where = (f"model on the GPU in all {verdict['placements'].get('gpu', 0)} readings with it loaded (/api/ps every 5 s)" if verdict["valid"]
+             else f"{verdict['status']} (readings {verdict['placements']}, lowest GPU fraction {verdict['min_gpu_fraction']})")
+    res["summary"] = f"{res['summary']}; {where}"
+    res["residency"] = {"before": {k: pre[k] for k in ("waited_s", "attempts")}, **verdict}
+    if res["status"] == "pass" and not verdict["valid"]:
+        res["status"] = "fail"
+    return res
+
+
+def _g5_run(args, cmd) -> dict:
     code, out = sh(cmd, env=py_env(), timeout=1800)
     (args.work / "g5_llm.txt").write_text(out, encoding="utf-8")
     llm = last_line(out)
@@ -478,6 +507,8 @@ def main(argv=None) -> int:
     ap.add_argument("--browser-python", default=sys.executable, help="an interpreter that can import playwright")
     ap.add_argument("--out", default=str(ROOT / "docs" / "audit" / "release"))
     ap.add_argument("--work", default=None, help="raw logs (default: a temporary directory)")
+    ap.add_argument("--g5-gpu-wait-s", type=float, default=4 * 3600.0,
+                    help="G5 (AI-N48): how long to wait for the whole model to fit on the GPU (other programs are never stopped)")
     args = ap.parse_args(argv)
     args.argv = argv
     only = [g.strip().upper() for g in args.only.split(",") if g.strip()]

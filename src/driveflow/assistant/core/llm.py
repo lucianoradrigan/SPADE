@@ -136,6 +136,9 @@ class OllamaClient:
         self.timeout_cpu_s = float(self.config.get("timeout_s_cpu", hardware.DEFAULT_TIMEOUT_CPU_S))  # D1: CPU, partial or unknown
         #: Where Ollama reports the model (round 2026-12-02, A1): asked before every chat call and after it.
         self.placement: dict = {"placement": "unknown", "reason": "not asked yet"}
+        #: Every reading of this client (AI-N48, 2026-12-03): benchmarks judge from it whether a run had the whole
+        #: model on the GPU (hardware.residency_verdict). Only placement fields, a few dozen per conversation.
+        self.placement_log: list[dict] = []
         self.checked = False
 
     # --- HTTP ------------------------------------------------------------------------------
@@ -189,6 +192,7 @@ class OllamaClient:
     def refresh_placement(self) -> dict:
         """Ask Ollama (GET /api/ps) where the pinned model is loaded: gpu / partial / cpu / unknown (A1). Never raises."""
         self.placement = hardware.query_placement(self.base_url, self.tag)
+        self.placement_log.append({k: self.placement.get(k) for k in ("placement", "gpu_fraction", "size", "size_vram")})
         return self.placement
 
     def call_timeout(self) -> float:

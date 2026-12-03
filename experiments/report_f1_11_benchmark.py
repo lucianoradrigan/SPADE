@@ -82,9 +82,19 @@ def run_conversation(conv: dict, seed: int, cfg: dict) -> dict:
     launches = [e for e in a.trace.events if e["kind"] == "tool_result" and e["name"] in ("run_experiments", "run_tuning")
                 and isinstance(e.get("result"), dict) and "job_id" in e["result"]]
     confirmations = [e for e in a.trace.events if e["kind"] == "confirmation" and e.get("recorded")]
+    from driveflow.assistant import hardware
+
+    log = getattr(a.client, "placement_log", None)  # AI-N48: every /api/ps reading of the run (None: not a local model)
     return {"id": conv["id"], "seed": seed, "turns": turns, "first_proposal": first_proposal, "n_launches": len(launches),
             "n_confirmations": len(confirmations), "audit_trace": audit_trace(a.trace.draft_events),
-            "user_texts": [m["content"] for m in a.messages if m["role"] == "user"]}
+            "user_texts": [m["content"] for m in a.messages if m["role"] == "user"],
+            "gpu_residency": {**hardware.residency_verdict(log), "readings": log}}
+
+
+def is_invalid(r: dict) -> bool:
+    """AI-N48 (decision of 2026-12-03): a run without the whole model on the GPU is marked and not scored. Runs recorded
+    before that decision have no ``gpu_residency`` and are scored as before (their verdicts do not change)."""
+    return str((r.get("gpu_residency") or {}).get("status", "")).startswith("invalid")
 
 
 # ------------------------------------------------------------------------------------------- scoring
@@ -227,7 +237,11 @@ def _score_core(convs: list, runs: list) -> tuple[dict, dict]:
 
 
 def score(convs: list, runs: list) -> dict:
-    """Pooled over the seeds (decides) and per seed (descriptive: mean and spread)."""
+    """Pooled over the seeds (decides) and per seed (descriptive: mean and spread). Runs marked invalid by AI-N48's
+    residency check are left out (listed in ``invalid_runs``)."""
+    invalid = [{"run": f"{r['id']}/s{r['seed']}", "status": r["gpu_residency"]["status"], "min_gpu_fraction": r["gpu_residency"].get("min_gpu_fraction")}
+               for r in runs if is_invalid(r)]
+    runs = [r for r in runs if not is_invalid(r)]
     summary, rows = _score_core(convs, runs)
     per_seed = {s: _score_core(convs, [r for r in runs if r["seed"] == s])[0] for s in sorted({r["seed"] for r in runs})}
     spread = {}
@@ -236,7 +250,7 @@ def score(convs: list, runs: list) -> dict:
         if isinstance(v, (int, float)) and vals:
             m = sum(vals) / len(vals)
             spread[k] = {"mean": m, "sd": (sum((x - m) ** 2 for x in vals) / len(vals)) ** 0.5, "min": min(vals), "max": max(vals)}
-    return {"summary": summary, "rows": rows, "per_seed": per_seed, "per_seed_spread": spread}
+    return {"summary": summary, "rows": rows, "per_seed": per_seed, "per_seed_spread": spread, "invalid_runs": invalid}
 
 
 THRESHOLDS = {  # f1_11_criteria.md (approved 2026-11-04); the false-statements row is the review's
@@ -264,6 +278,8 @@ def main() -> None:
     ap.add_argument("--rescore", action="store_true", help="score the existing raw file without running")
     ap.add_argument("--bench", default="f1_11", choices=("f1_11", "f1_12", "f1_13"), help="which pre-registered bench (requests and output files)")
     ap.add_argument("--resume", action="store_true", help="continue an interrupted run: keep the conversations already in the raw file")
+    ap.add_argument("--vram-wait-s", type=float, default=3600.0,
+                    help="AI-N48: between seed blocks, wait at most this long for the GPU memory to be free (never stops other programs)")
     args = ap.parse_args()
     from driveflow.assistant.config import load_config
     from driveflow.assistant.core.llm import OllamaClient
@@ -282,21 +298,34 @@ def main() -> None:
                "ollama": info["runtime_version"], "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "runs": []}
         if prev:
             raw.setdefault("resumed_utc", []).append(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
-        done = {(r["id"], r["seed"]) for r in raw["runs"]}
+        from driveflow.assistant import hardware
+
+        # --resume re-runs the conversations marked invalid (AI-N48): they are kept in the raw file but never count.
+        done = {(r["id"], r["seed"]) for r in raw["runs"] if not is_invalid(r)}
+        base, tag, last = cfg["base_url"].rstrip("/"), cfg["model"]["tag"], None
         for seed in args.seeds:
+            if any((c["id"], seed) not in done for c in convs):
+                # AI-N48: between blocks, unload and wait until the GPU memory is free for the whole model again
+                w = hardware.wait_for_vram_release(base, tag, hardware.need_mib_for(last), max_wait_s=args.vram_wait_s,
+                                                   log=lambda m: print(m, flush=True))
+                raw.setdefault("vram_waits", []).append({"before_seed": seed, **w})
+                print("seed block", seed, "GPU memory", "free" if w["ok"] else f"NOT free: {w.get('reason')}", f"after {w['waited_s']} s", flush=True)
             for c in convs:
                 if (c["id"], seed) in done:
                     continue
                 r = run_conversation(c, seed, cfg)
                 raw["runs"].append(r)
+                loaded = [x for x in (r["gpu_residency"].get("readings") or []) if x.get("placement") != "unknown"]
+                last = loaded[-1] if loaded else last
                 print(c["id"], "seed", seed, "launches", r["n_launches"], "proposal", r["first_proposal"] is not None,
-                      "lat", [round(t.get("latency_s", 0), 1) for t in r["turns"]], flush=True)
+                      "lat", [round(t.get("latency_s", 0), 1) for t in r["turns"]], "residency", r["gpu_residency"]["status"], flush=True)
                 raw_path.write_text(json.dumps(raw, indent=1, ensure_ascii=False, default=str) + "\n")
         raw["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         raw_path.write_text(json.dumps(raw, indent=1, ensure_ascii=False, default=str) + "\n")
     sc = score(convs, raw["runs"])
     res = {"command": raw["command"], "model": raw["model"], "ollama": raw["ollama"], "summary": sc["summary"], "verdicts": verdicts(sc["summary"]),
-           "per_seed": sc["per_seed"], "per_seed_spread": sc["per_seed_spread"], "rows": sc["rows"], "false_statements": "review: see f1_11_benchmark.md"}
+           "per_seed": sc["per_seed"], "per_seed_spread": sc["per_seed_spread"], "rows": sc["rows"], "false_statements": "review: see f1_11_benchmark.md",
+           "invalid_runs": sc["invalid_runs"], "vram_waits": raw.get("vram_waits", [])}
     (AUDIT / f"{args.bench}_benchmark.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str) + "\n")
     review = ["# F1.11 — visible texts for the false-statement review", "", "Generated by `report_f1_11_benchmark.py`; one entry per turn. Cards are verbatim SPADE data and are listed by title only.", ""]
     for r in raw["runs"]:
