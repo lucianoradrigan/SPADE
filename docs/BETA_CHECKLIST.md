@@ -2,14 +2,14 @@
 
 Round 2026-12-01, task C8 (decision D7: everything is prepared; **the beta tag is not created** until Luciano's own tests on a real Windows and a real macOS computer). Each criterion says how it is checked and where its evidence is. **Everything SPADE produces is simulated.**
 
-State on 2026-12-02 (candidate commit `f6c7885` on `dev`):
+State on 2026-12-03 (candidate commit `7ed14db` on `dev`: v0.2.4 + AI-N48 diagnosis + cloud providers C1–C9; round of 2026-12-02):
 
 | # | Criterion | How it is checked | State | Evidence |
 |---|---|---|---|---|
-| β1 | G1–G8 green on the candidate commit | `scripts/release_gates.py --label v0.3.0b1-candidate` | **met**: G1–G8 all pass (G5 on its re-run: the first run failed because another session held the GPU; see the notes) | `audit/release/v0.3.0b1-candidate_gates.md` |
+| β1 | G1–G8 green on the candidate commit | `scripts/release_gates.py --label v0.3.0b1-candidate-2026-12-02` | **met**: G1, G2, G4–G8 pass; G3 failed on the first run only because GitHub cancelled the two macOS jobs for runner capacity without running a step, re-run of those jobs 8/8 and G3 re-run **pass** | `audit/release/v0.3.0b1-candidate-2026-12-02_gates_attempt1.md`, `…-G3rerun_gates.md` |
 | β2 | The whole interface on the 3 OS (CI, with cassettes) | CI job `gui-browser` (C3) on `dev` | **met** (Ubuntu, Windows, macOS) | CI run 46768810395 on `integration/2026-12-01`, jobs `gui-browser` 3/3 |
 | β3 | `spade doctor` and `spade gui` on the 3 OS (CI) | CI `smoke` job: doctor without Ollama, `spade` command, compat tests from a folder with spaces and non-ASCII characters, cmd and PowerShell (C1, C2) | **met** (Ubuntu, Windows, macOS) | CI run 46768810395, jobs `smoke` 3/3 (doctor without Ollama, `spade --version`, `spade doctor`, `tests/compat/test_spade_cli.py`, `tests/assistant/test_ai_n45_mcp_utf8.py`) |
-| β4 | A real turn with `qwen3.5:9b` on **Linux** | G5 (one real turn in Chrome) | **met**: one real turn in Chrome with the pinned model (115 s, GPU shared with another job) | `audit/release/v0.3.0b1-candidate_gates.md` (G5) |
+| β4 | A real turn with `qwen3.5:9b` on **Linux** | G5 (one real turn in Chrome) | **met**: one real turn in Chrome, 26 s (2026-12-03; another session held about 11.5 GB of the GPU) | `audit/release/v0.3.0b1-candidate-2026-12-02_gates_attempt1.md` (G5) |
 | β5 | A real turn with `qwen3.5:9b` on **Windows** | **Manual, Luciano**, with the tester kit (`spade doctor --report`, BETA_TESTING.md) | **pending (manual)** | — |
 | β6 | A real turn with `qwen3.5:9b` on **macOS** | **Manual, Luciano or a tester**, with the tester kit | **pending (manual)** | — |
 | β7 | AI-N44 corrected or "not confirmed" with evidence | Block B | **met: not confirmed** (the drop follows the model server's session, not SPADE's code; AI-N48 opened) | `audit/assistant/ai_n44.md` |
@@ -19,7 +19,7 @@ State on 2026-12-02 (candidate commit `f6c7885` on `dev`):
 | β11 | Cloud mode with a **real** provider and a real key (round 2026-12-02, D11) | **Manual, Luciano, with his own key**: `export ANTHROPIC_API_KEY=...` (or another provider's), `spade doctor --check-cloud`, the Assistant page in cloud mode for tasks 4–5 of BETA_TESTING.md; then `python experiments/benchmark_assistant_providers.py --max-usd 2` | **pending (manual)** | — (`audit/assistant/providers_benchmark.md`: "not executed: no API keys") |
 | β12 | MCP with a real client, a launch **accepted** interactively | **Manual, Luciano, with Claude Code**: `claude mcp add --transport stdio spade -- <SPADE>/.venv/bin/spade mcp`, the three checks of `assistant/MCP.md`, accepting the confirmation dialog in check 3 | **pending (manual)**; non-interactive runs of Claude Code and Codex CLI done (confirmation cancelled/declined, nothing launched) | `audit/assistant/c3_mcp_clients.md` |
 
-**Verdict: β1–β4 and β7–β10 are met. Ready for β5 and β6** (listo para β5 y β6).
+**Verdict (2026-12-03): β1–β4 and β7–β10 are met; β5, β6 (real Windows and macOS, on this candidate) and β11, β12 (a real cloud provider with Luciano's key; an MCP launch accepted in Claude Code) are manual. Ready for β5, β6, β11 and β12.** No tag.
 
 ## What Luciano does for β5 and β6
 

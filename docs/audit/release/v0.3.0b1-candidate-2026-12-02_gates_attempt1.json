@@ -1,0 +1,99 @@
+{
+  "label": "v0.3.0b1-candidate-2026-12-02",
+  "commit": "7ed14dba1b6b42a8ce4b0c245ef2ab5b40acfb22",
+  "branch": "dev",
+  "previous_tag": "v0.2.4",
+  "started": "2026-12-03T10:16:22-03:00",
+  "finished": "2026-12-03T11:05:22-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.3.0b1-candidate-2026-12-02 --browser-python /mnt/datos/spade/r1201/venv_c2/bin/python --work /mnt/datos/spade/r1202/c9/work",
+  "gates": [
+    {
+      "gate": "G1",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider -rx",
+      "summary": "2276 passed, 38 skipped, 11 xfailed, 521 warnings in 2499.47s (0:41:39)",
+      "time": "2026-12-03T10:58:08-03:00",
+      "exit_code": 0,
+      "xfail_without_finding": []
+    },
+    {
+      "gate": "G2",
+      "status": "pass",
+      "command": "scripts/smoke_test.py --launch",
+      "summary": "2026-12-03 10:58:12.332 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.",
+      "time": "2026-12-03T10:58:16-03:00",
+      "exit_code": 0
+    },
+    {
+      "gate": "G3",
+      "status": "fail",
+      "command": "gh run list --workflow tests.yml --commit 7ed14dba1b6b42a8ce4b0c245ef2ab5b40acfb22 --limit 5 --json databaseId,status,conclusion",
+      "summary": "run 47113966230: 6/8 jobs success",
+      "time": "2026-12-03T10:58:19-03:00",
+      "run": 47113966230,
+      "jobs": {
+        "pytest (3.12)": "success",
+        "gui-browser (ubuntu-latest, 3.12)": "success",
+        "gui-browser (windows-latest, 3.12)": "success",
+        "smoke (ubuntu-latest, 3.12)": "success",
+        "pytest (3.11)": "success",
+        "gui-browser (macos-latest, 3.12)": "cancelled",
+        "smoke (windows-latest, 3.12)": "success",
+        "smoke (macos-latest, 3.12)": "cancelled"
+      }
+    },
+    {
+      "gate": "G4",
+      "status": "pass",
+      "command": "fresh clone; smoke --launch; every page in Chrome (Playwright)",
+      "summary": "commit 7ed14db: smoke ok; 18/18 pages without exception",
+      "time": "2026-12-03T10:59:53-03:00",
+      "fresh": {
+        "commit": "7ed14db",
+        "data_absent": true,
+        "workspace_absent": true,
+        "smoke": "external/xla/xla/stream_executor/cuda/cuda_status.cc:50"
+      },
+      "failing_pages": []
+    },
+    {
+      "gate": "G5",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider --run-llm -m llm tests/ + one real turn in Chrome (Playwright)",
+      "summary": "LLM tests: 1 passed, 1 skipped, 2323 deselected in 4.15s; browser turn: messages=3 after 26 s",
+      "time": "2026-12-03T11:00:38-03:00"
+    },
+    {
+      "gate": "G6",
+      "status": "pass",
+      "command": "AppTest: every selectable classifier x (80.0, 150.0, 220.0, 300.0, 350.0) rad/s (healthy, defaults) + default sample in Chrome",
+      "summary": "60/60 cases as expected; browser: default prediction=True box=False; 350 rad/s box=True prediction=False",
+      "time": "2026-12-03T11:05:22-03:00",
+      "failing": []
+    },
+    {
+      "gate": "G7",
+      "status": "pass",
+      "command": "git diff --stat v0.2.4 7ed14dba1b6b42a8ce4b0c245ef2ab5b40acfb22 -- tests/test_datagen.py tests/test_scml_system_regression.py tests/test_patch3_regression.py tests/test_r2_sensitivity_regression.py tests/data",
+      "summary": "unchanged since v0.2.4",
+      "time": "2026-12-03T11:05:22-03:00"
+    },
+    {
+      "gate": "G8",
+      "status": "pass",
+      "command": "git grep -l /home/ 7ed14dba1b6b42a8ce4b0c245ef2ab5b40acfb22 -- *.py *.yaml *.toml *.sh",
+      "summary": "none outside the documented files",
+      "time": "2026-12-03T11:05:22-03:00",
+      "allowed": {
+        "scripts/fmu/om.sh": "documents where OpenModelica is found on the author's machine (comment)",
+        "scripts/release_gates.py": "this list and the G8 pattern",
+        "tests/compat/test_smoke.py": "asserts that no home path leaks into the output",
+        "tests/runs/test_store.py": "asserts that a home path is rejected"
+      },
+      "offending": []
+    }
+  ],
+  "all_pass": false
+}
