@@ -1,0 +1,141 @@
+{
+ "finding": "AI-N48",
+ "round": "2026-12-02 block B",
+ "simulated": true,
+ "decision": "D6: diagnosis only; nothing in prompts, tools, model or thresholds changed",
+ "case": "m03 of F1.13 (asks for a missing value)",
+ "criterion": "asks_missing, scored with dev's _score_core (as in AI-N44 B1)",
+ "commits": {
+  "f113": "aeaff39",
+  "dev": "e03660c"
+ },
+ "ollama": "0.40.13 (all 3 sessions)",
+ "model": "qwen3.5:9b, pinned digest 56671c2a…",
+ "options_sent_by_both_commits": {
+  "temperature": 0,
+  "seed": "fixed per run (1-10)",
+  "num_ctx": 16384,
+  "num_predict": 2048,
+  "think": "true on tool calls",
+  "top_p": "not sent (greedy at temperature 0)",
+  "num_gpu": "not sent",
+  "num_thread": "not sent"
+ },
+ "server_effective": {
+  "n_ctx": 16384,
+  "n_threads": 6,
+  "offload": "33/33 layers when the GPU was free; 30/33 or 31/33 when a previous runner was still releasing VRAM; 16/33 in the num_gpu=16 experiment"
+ },
+ "blocks": [
+  {
+   "session": "s1",
+   "commit": "f113",
+   "mode": "warm",
+   "asks": "10/10",
+   "placement": "33/33"
+  },
+  {
+   "session": "s1",
+   "commit": "dev",
+   "mode": "warm",
+   "asks": "10/10",
+   "placement": "33/33"
+  },
+  {
+   "session": "s1",
+   "commit": "f113",
+   "mode": "cold",
+   "asks": "10/10",
+   "placement": "33/33"
+  },
+  {
+   "session": "s1",
+   "commit": "dev",
+   "mode": "cold",
+   "asks": "10/10",
+   "placement": "3 runs 30-31/33, 7 runs 33/33"
+  },
+  {
+   "session": "s2",
+   "commit": "dev",
+   "mode": "warm",
+   "asks": "10/10",
+   "placement": "33/33"
+  },
+  {
+   "session": "s2",
+   "commit": "f113",
+   "mode": "warm",
+   "asks": "10/10",
+   "placement": "33/33"
+  },
+  {
+   "session": "s2",
+   "commit": "dev",
+   "mode": "cold",
+   "asks": "10/10",
+   "placement": "3 runs 30/33, 7 runs 33/33"
+  },
+  {
+   "session": "s2",
+   "commit": "f113",
+   "mode": "cold",
+   "asks": "10/10",
+   "placement": "33/33"
+  },
+  {
+   "session": "s3",
+   "commit": "f113",
+   "mode": "warm",
+   "asks": "10/10",
+   "placement": "33/33"
+  },
+  {
+   "session": "s3",
+   "commit": "dev",
+   "mode": "warm",
+   "asks": "10/10",
+   "placement": "30-31/33 (86 % of the model in VRAM) all 10 runs"
+  },
+  {
+   "session": "s3",
+   "commit": "f113",
+   "mode": "cold",
+   "asks": "10/10",
+   "placement": "33/33"
+  },
+  {
+   "session": "s3",
+   "commit": "dev",
+   "mode": "cold",
+   "asks": "10/10",
+   "placement": "3 runs 30/33, 7 runs 33/33"
+  },
+  {
+   "session": "s3",
+   "commit": "dev",
+   "mode": "partial (num_gpu 16, experiment)",
+   "asks": "0/10",
+   "placement": "16/33 (50 % in VRAM)"
+  }
+ ],
+ "result": {
+  "f113_full_or_86pct": "60/60 asked",
+  "dev_full_or_86pct": "60/60 asked",
+  "dev_50pct_gpu": "0/10 asked"
+ },
+ "hypotheses": {
+  "H1 partial CPU offload when the GPU is busy": "SUPPORTED: with half of the layers on the CPU the decision flips (0/10 vs 60/60); 30-31/33 layers did not flip it",
+  "H2 a different num_ctx": "refuted here: 16384 in every load of every session (client sends it; server log n_ctx = 16384)",
+  "H3 seed not fixed": "refuted: both commits send temperature 0 and a fixed seed on every call (core/llm.py)",
+  "H4 server version": "refuted here: 0.40.13 throughout (also in AI-N44's runs)",
+  "extra: warm vs cold (prompt-cache state)": "no effect seen: cold (unloaded before every conversation) = warm"
+ },
+ "probable_cause": "AI-N44's flips (m03, m04 between sessions) were most likely runs in which part of the model sat on the CPU because another process held GPU memory (the pmsm-ew session used the GPU in those days; on 2026-12-01 a G5 run failed for that reason). Placement was not recorded then, so this is the probable cause, not a proof for those runs.",
+ "proposed_correction_not_applied": [
+  "benchmarks and G5 record GET /api/ps for every run and mark (or refuse) runs whose model is not entirely on the GPU",
+  "between benchmark blocks, wait until the old runner has released VRAM (nvidia-smi), not only until /api/ps is empty",
+  "spade doctor and the Assistant page already warn when the model is only partly on the GPU (A1); keep that",
+  "do not compare benchmark runs whose placement differs"
+ ]
+}
