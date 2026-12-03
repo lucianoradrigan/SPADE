@@ -29,6 +29,19 @@ from driveflow.assistant.core.policy import SessionState
 from driveflow.assistant.draft import ASSISTANT_PLANTS, FROZEN_V1, NATIVE_PLANTS, PatchError, _catalog, field_meta
 
 AI_ORIGIN = "SIMULATED · AI-PLANNED"  # = jobs.handlers.AI_PLANNED
+
+
+def ai_params(state: SessionState) -> dict:
+    """The provenance params of a job the assistant launches. C7 (2026-12-02): with a cloud model the job also records
+    ``planner: "cloud: <provider>/<model>"``; the run's origin stays SIMULATED · AI-PLANNED (a fixed label of the run
+    schema) and the interface shows it as ``SIMULATED · AI-PLANNED (cloud: <provider>/<model>)`` (:func:`origin_label`).
+    With the local model nothing changes."""
+    return {"origin": AI_ORIGIN, **({"planner": state.planner} if getattr(state, "planner", None) else {})}
+
+
+def origin_label(origin: str, params: dict | None) -> str:
+    planner = (params or {}).get("planner")
+    return f"{origin} ({planner})" if planner and origin == AI_ORIGIN else origin
 RPM_TO_RAD_S = 2 * math.pi / 60
 OBJ_EMPTY = {"type": "object", "properties": {}, "additionalProperties": False}
 
@@ -220,7 +233,7 @@ def run_experiments(state: SessionState) -> dict:
         raise ToolFailure("the draft is not ready; see validate_draft")
     profile = native_profile_for(state.draft.plant)
     spec = ExperimentSpec.create("scenario_sweep", plant_profile_id=profile.profile_id if profile else None, conditions=state.draft.conditions(),
-                                 params={"origin": AI_ORIGIN})
+                                 params=ai_params(state))
     try:
         job = JobService().submit(spec)
     except SpadeError as exc:

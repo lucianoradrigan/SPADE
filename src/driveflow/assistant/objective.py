@@ -22,7 +22,7 @@ import math
 from driveflow.assistant import numbers as nb
 from driveflow.assistant.core.loop import Tool, ToolFailure
 from driveflow.assistant.core.policy import SessionState
-from driveflow.assistant.tools import AI_ORIGIN, _job_entry, _schema
+from driveflow.assistant.tools import AI_ORIGIN, _job_entry, _schema, ai_params  # noqa: F401 (AI_ORIGIN kept for importers)
 
 #: decision E3: the assistant tunes on the v2 DC plants (converter dcm_exact); v1 is not offered
 DC_PLANTS = ("dc_perm_ex_v2", "dc_pmg132_v2")
@@ -230,7 +230,7 @@ def run_tuning(state: SessionState) -> dict:
     obj = state.draft.objective or {}
     if not obj.get("complete"):
         raise ToolFailure("the objective specification is not complete")
-    params = {"bounds": [list(b) for b in ob.BOUNDS], "objective": obj["objective"], "origin": AI_ORIGIN}
+    params = {"bounds": [list(b) for b in ob.BOUNDS], "objective": obj["objective"], **ai_params(state)}
     block = motor_block(state)
     if block:
         params["motor"] = block

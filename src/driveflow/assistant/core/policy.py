@@ -69,6 +69,8 @@ class SessionState:
     last_user_seq: int = 0
     seq: int = 0  # every message of the conversation gets the next number
     objective_needs_plant: bool = False  # set by the Agent from its guards (F1.1 round 2)
+    #: C7 (2026-12-02): "cloud: <provider>/<model>" when a cloud model plans the session; None for the local model.
+    planner: str | None = None
 
     def next_seq(self) -> int:
         self.seq += 1

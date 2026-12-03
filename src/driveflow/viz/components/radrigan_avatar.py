@@ -57,7 +57,7 @@ def _images(avatar_dir: str) -> dict | None:
 
 
 def avatar_props(state: str, label: str | None = None, progress: float | None = None, compact: bool = False, beat: int = 0, wave: int = 0,
-                 speaking: bool = False, avatar_dir: str = "", report_env: bool = False) -> dict:
+                 speaking: bool = False, avatar_dir: str = "", report_env: bool = False, tagline: str | None = None) -> dict:
     """The data sent to the component (pure; tested without a browser).
 
     report_env (AI-N39, 2026-11-12): the component reports {reduced_motion, state, has_assets} back to Python only when
@@ -72,15 +72,16 @@ def avatar_props(state: str, label: str | None = None, progress: float | None = 
 
     persona = load_config().get("persona") or {}
     return {"state": state, "label": label, "progress": progress, "compact": bool(compact), "beat": int(beat), "wave": int(wave), "speaking": bool(speaking),
-            "name": persona.get("name", "SPADE assistant"), "tagline": persona.get("tagline", "AI assistant · local model"), "images": _images(avatar_dir),
+            "name": persona.get("name", "SPADE assistant"), "tagline": tagline or persona.get("tagline", "AI assistant · local model"),  # C7: tagline set in cloud mode
+            "images": _images(avatar_dir),
             "report_env": bool(report_env)}
 
 
 def radrigan_avatar(state: str, label: str | None = None, progress: float | None = None, compact: bool = False, beat: int = 0, wave: int = 0,
-                    speaking: bool = False, key: str = "radrigan_avatar", avatar_dir: str = "", report_env: bool = False):
+                    speaking: bool = False, key: str = "radrigan_avatar", avatar_dir: str = "", report_env: bool = False, tagline: str | None = None):
     """Mount the avatar. Raises UnknownAvatarState for a state outside the 11 of ESPEC_FRONTEND §1.3.
     report_env: see avatar_props (AI-N39); False on the Assistant page."""
-    return _component()(key=key, data=avatar_props(state, label, progress, compact, beat, wave, speaking, avatar_dir, report_env), on_env_change=lambda: None)
+    return _component()(key=key, data=avatar_props(state, label, progress, compact, beat, wave, speaking, avatar_dir, report_env, tagline), on_env_change=lambda: None)
 
 
 #: R3 (2026-11-15, ESPEC §1.1 A3): the head of the provisional base layer, as fractions of its size (x0, y0, x1, y1),

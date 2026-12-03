@@ -299,3 +299,46 @@ def test_ai_n49_the_avatar_drops_a_recovered_tool_error_in_the_browser(browser, 
         assert not _exceptions(page)
     finally:
         page.context.close()
+
+
+@pytest.fixture(scope="module")
+def cloud_gui(env):
+    """C9 (2026-12-02): a simulated cloud provider; a fake key in the environment (never a real one, never sent)."""
+    e = {**env, "ANTHROPIC_API_KEY": "sk-ant-browser-test-" + "0" * 24}
+    proc, base = _start([sys.executable, str(ROOT / "tests" / "browser" / "cloud_replay_server.py"), str(_free_port())], e)
+    yield base
+    _stop(proc)
+
+
+def test_cloud_mode_in_the_browser(browser, cloud_gui):
+    """C7/C9: the local model is the default; cloud mode only after the notice is confirmed; then a permanent badge, a
+    cloud caption, a whole turn, and tokens with an estimated cost. The fake key never appears on the page."""
+    page = _open(browser, cloud_gui, "assistant")
+    try:
+        page.wait_for_selector(".rad-root", state="attached", timeout=120000)
+        assert "CLOUD MODE ·" not in _main_text(page) and "Local model" in _main_text(page)
+        page.get_by_text("Language model: local (Ollama)").first.click()
+        page.wait_for_timeout(1500)
+        page.locator("[data-testid='stSelectbox']").first.click()
+        page.wait_for_timeout(1000)
+        page.get_by_role("option").filter(has_text="Anthropic (Claude API)").first.click()
+        _settle(page)
+        text = _main_text(page)
+        assert "CLOUD MODE — your chat messages, SPADE configurations and simulated results are sent to Anthropic (Claude API) (claude-sonnet-5-5)" in text
+        assert "CLOUD MODE ·" not in text  # not active before the confirmation
+        _button(page, "I understand: use cloud mode for this session").click()
+        _settle(page)
+        assert "☁ CLOUD MODE · Anthropic (Claude API) · claude-sonnet-5-5" in _main_text(page)
+        box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
+        box.fill("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.1 s.")
+        box.press("Enter")
+        t0 = time.time()
+        while time.time() - t0 < 180 and "Proposal: 1 experiment(s)" not in _main_text(page):
+            page.wait_for_timeout(1000)
+        _settle(page)
+        text = _main_text(page)
+        assert "Proposal: 1 experiment(s) on dc_perm_ex_v2 (PI)" in text and "cloud: anthropic/claude-sonnet-5-5" in text and "estimate, prices of 2026-12-02" in text
+        assert "☁ CLOUD MODE" in text and "runs on this machine" not in text
+        assert "sk-ant-browser-test" not in page.content() and not _exceptions(page)
+    finally:
+        page.context.close()

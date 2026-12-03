@@ -8,6 +8,15 @@
 # the comparison of task F1.1; until then the OllamaClient refuses to chat.
 
 runtime: ollama
+# Which language model answers (round 2026-12-02, decisions D7-D10). DEFAULT: ollama (the local model below; nothing
+# leaves the computer). A cloud provider (anthropic, openai, gemini, openai_compatible; configs/assistant_providers.yaml)
+# is an option with the user's own API key and needs the [cloud] extra; the Assistant page still asks to confirm cloud
+# mode once per session, with the notice of what is sent where. Keys are never written here: only in the environment
+# or typed in the page (in memory).
+provider:
+  name: ollama
+  model: null       # cloud only; null = the provider's default_model
+  base_url: null    # openai_compatible only (OpenRouter, LM Studio, vLLM)
 base_url: http://127.0.0.1:11434
 allow_remote_runtime: false
 # Client timeout per model call (D1, Luciano 2026-12-02): timeout_s when Ollama reports the whole model on the GPU

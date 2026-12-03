@@ -199,6 +199,29 @@ spade doctor
 
 ---
 
+## Use a cloud model instead of a local one
+
+The assistant's default is the local model (Ollama, `qwen3.5:9b`): nothing leaves your computer. Without a GPU it takes 8–10 minutes per turn ([HARDWARE.md](HARDWARE.md)), so you may prefer a commercial model **with your own account**. Two ways (decisions D7–D10 of 2026-12-02; details, sources and data policies in [assistant/PROVIDERS.md](assistant/PROVIDERS.md)):
+
+**1. Your own MCP client (no key in SPADE).** Use Claude Code, Claude Desktop, Codex CLI or Gemini CLI, signed in with your account, and connect it to SPADE: `spade mcp` gives it SPADE's tools. Your client's model and its usage are billed to your account in that client; SPADE never sees your login. Configuration per client and three 5-minute checks: [assistant/MCP.md](assistant/MCP.md). Launches are confirmed by you, in your client or in SPADE's GUI.
+
+**2. Your own API key in SPADE's Assistant page** (Anthropic, OpenAI, Google Gemini, or an endpoint compatible with OpenAI's API such as OpenRouter, LM Studio or vLLM):
+
+```bash
+uv pip install -e ".[viz,cloud]"        # the optional extra: the official anthropic and openai SDKs
+export ANTHROPIC_API_KEY=...            # or OPENAI_API_KEY, GEMINI_API_KEY / GOOGLE_API_KEY, OPENAI_COMPATIBLE_API_KEY
+spade doctor                            # "cloud: anthropic  key present (ANTHROPIC_API_KEY)"; --check-cloud also tests the connection
+spade gui
+```
+
+On Windows (PowerShell): `$env:ANTHROPIC_API_KEY = "..."`. You can also type the key in the page instead: it is kept in memory for that session only and never written anywhere. In the page open **Language model**, choose the provider and the model (the price per million tokens is shown, with its date), read the notice and press **I understand: use cloud mode for this session**. While cloud mode lasts a badge says so; each answer shows its tokens and an estimated cost.
+
+- What is sent: your chat messages, SPADE configurations, simulated results and SPADE's documentation. **No file from your computer is sent.**
+- SPADE has **no** login of Claude.ai, ChatGPT or Google and never uses a subscription as the assistant's engine: for your subscription, use way 1.
+- Every provider is **"not benchmarked"** with SPADE yet; cloud answers are not reproducible (no fixed seed). With a free-tier Gemini key Google may use your conversations to improve its products; use a paid-tier key.
+
+---
+
 ## If something goes wrong
 
 - Run `spade doctor`: each problem comes with the action to take.

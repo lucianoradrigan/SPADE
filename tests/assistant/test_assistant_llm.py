@@ -83,7 +83,9 @@ def test_config_file_is_local_pinned_for_the_demo_and_matches_the_draft_limits()
     assert c["model"]["status"] == "internal-demo; F1.1 round-3 rule not met"
     assert c["temperature"] == 0 and isinstance(c["seed"], int)
     assert {k: c["limits"][k] for k in DEFAULT_LIMITS} == DEFAULT_LIMITS
-    assert "provider" not in c and "privacy" not in c  # no cloud provider (B1)
+    # B1 (local only) was widened by D7 (Luciano 2026-12-02): cloud providers are an option, never the default. Before D7
+    # this asserted that the file had no "provider" section at all.
+    assert c["provider"]["name"] == "ollama" and "privacy" not in c
 
 
 @pytest.mark.parametrize("url", ["http://127.0.0.1:11434", "http://localhost:11434", "http://[::1]:11434", "http://127.0.0.5:1"])

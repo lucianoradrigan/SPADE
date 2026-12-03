@@ -13,6 +13,8 @@ Everything SPADE produces is simulated; these numbers describe how fast the assi
 | Disk | about 3 GB for SPADE + 6.6 GB for the model | same |
 | CPU | 64-bit, 4 cores | 6 cores or more |
 
+**Without a GPU, use a cloud model** (round 2026-12-02): your own API key in the Assistant page, or your own MCP client ([INSTALL.md, "Use a cloud model instead of a local one"](INSTALL.md#use-a-cloud-model-instead-of-a-local-one)). Its speed depends on the provider, not on this computer; it was not measured, and no provider is benchmarked with SPADE yet.
+
 `spade doctor` warns when the RAM or the GPU memory is below these values (`driveflow/doctor.py`, `REQUIREMENTS`; a test keeps the two in agreement).
 
 ## What was measured, and where

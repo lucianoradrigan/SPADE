@@ -62,8 +62,13 @@ def test_no_personal_path_user_or_host(blob):
 def test_no_environment_variables(blob):
     assert "SPADE_A2_MARKER_VARIABLE" not in blob and "marker-value-a2-7f3e" not in blob
     assert os.environ.get("PATH", "") not in blob
+    # the values of the key variables never appear (test_no_api_key_in_the_zip); since C6 (2026-12-02) doctor reports
+    # "key present (ANTHROPIC_API_KEY)" for SPADE's own documented key variables, so only those names may appear
+    from driveflow.assistant.providers import keys as K
+
+    documented = {v for p in K.load_providers()["providers"].values() for v in p["key_env"]}
     for k in KEYS:
-        assert k not in blob
+        assert k in documented or k not in blob, k
 
 
 def test_the_anonymizer_removes_key_shapes_anywhere():
