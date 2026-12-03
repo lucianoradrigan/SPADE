@@ -56,6 +56,9 @@ class Confirmation:
     message_seq: int
     draft_hash: str
     how: str  # "button" or "typed: <text>"
+    #: C2 (decision of 2026-12-03): what the launched run records about this confirmation, when it came from the GUI
+    #: ticket of an MCP client without elicitation ({"via": "confirmed via GUI ticket", "confirmed_at_utc", "draft_hash"}).
+    record: dict | None = None
 
 
 @dataclass
@@ -77,12 +80,12 @@ class SessionState:
         return self.seq
 
     # --- interface layer only ----------------------------------------------------------------
-    def confirm(self, message_seq: int, how: str) -> bool:
+    def confirm(self, message_seq: int, how: str, record: dict | None = None) -> bool:
         """Set by the CLI / page when the user pressed Run or answered yes right after a proposal.
         Returns False (and sets nothing) when there is no proposal to confirm."""
         if self.proposal is None or message_seq <= self.proposal.after_message_seq or message_seq != self.last_user_seq:
             return False
-        self.confirmation = Confirmation(message_seq=message_seq, draft_hash=self.proposal.draft_hash, how=how)
+        self.confirmation = Confirmation(message_seq=message_seq, draft_hash=self.proposal.draft_hash, how=how, record=record)
         return True
 
     def propose(self, mode: str) -> Proposal:

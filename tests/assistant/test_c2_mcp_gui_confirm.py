@@ -123,3 +123,44 @@ page.render()
     next(b for b in at.button if b.label == "Confirm launch").click().run()
     assert gui_confirm.load(ticket)["status"] == "confirmed"
     assert not at.exception
+
+
+def test_a_gui_confirmed_run_records_how_when_and_which_draft():
+    """Decision of 2026-12-03: every run confirmed through the GUI records "confirmed via GUI ticket", the time and the
+    draft hash, in the experiment that is stored (RunStore) and in the session's job list."""
+    import re
+
+    from driveflow.assistant.tools import AI_ORIGIN
+    from driveflow.runs.store import RunStore
+
+    c = _proposed()
+    r = c.call("run_experiments")["structuredContent"]
+    ticket = r["confirm_url"].split("mcp_ticket=")[1]
+    assert gui_confirm.decide(ticket, r["draft_hash"], accept=True) == (True, "confirmed")
+    assert not c.call("run_experiments")["isError"]
+    job = c.server.state.jobs[-1]
+    spec = RunStore().get_experiment(job["experiment_id"])
+    conf = spec.params["confirmation"]
+    assert spec.params["origin"] == AI_ORIGIN and conf["via"] == "confirmed via GUI ticket" == gui_confirm.CONFIRMED_VIA
+    assert conf["draft_hash"] == r["draft_hash"] and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", conf["confirmed_at_utc"])
+    assert job["confirmation"] == conf and ticket not in str(conf)  # the ticket id (a capability) is not stored
+
+
+def test_runs_confirmed_otherwise_record_nothing_new():
+    from driveflow.assistant.tools import AI_ORIGIN
+    from driveflow.runs.store import RunStore
+
+    c = Client(elicitation=True)
+    _ready(c)
+    assert not c.call("propose_experiments")["isError"]
+    assert not c.call("run_experiments")["isError"]
+    spec = RunStore().get_experiment(c.server.state.jobs[-1]["experiment_id"])
+    assert spec.params == {"origin": AI_ORIGIN} and "confirmation" not in c.server.state.jobs[-1]
+
+
+def test_mcp_md_documents_the_limit_of_the_gui_confirmation():
+    from pathlib import Path
+
+    doc = (Path(__file__).resolve().parents[2] / "docs/assistant/MCP.md").read_text(encoding="utf-8")
+    for needle in ("Limit of the GUI confirmation", "never ask", "confirmed via GUI ticket", "HMAC", "not implemented"):
+        assert needle in doc, needle

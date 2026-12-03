@@ -39,7 +39,15 @@ These are the same tool functions as the Assistant page, applied to one session 
   - If the draft changes after the proposal, a new proposal is needed.
   - **A client without the `elicitation` capability confirms in SPADE's GUI** (round 2026-12-02, task C2). `run_experiments` launches nothing and answers `"status": "waiting for confirmation in SPADE GUI"` with a `confirm_url` such as `http://127.0.0.1:8501/assistant?mcp_ticket=<32 hex digits>`. The user opens it (with `spade gui` running), sees the proposal (plant, controller, every experiment, the draft hash) and presses **Confirm launch** or **Reject**; then the client calls `run_experiments` again. It launches only if that link was confirmed, for the same draft hash, within 10 minutes, and only once (`driveflow/assistant/gui_confirm.py`; `spade mcp --gui-port N` when the GUI is not on 8501).
   - There is no tool, argument or token that confirms.
-  - **Limit:** the link is a small file in `<workspace>/mcp_confirmations/`. A client whose model may run shell commands or edit files on this computer without asking you could write that file itself. The GUI confirmation protects against a model that only calls SPADE's tools; keep your client's own permission prompts on (do not run it in a "never ask" or "yolo" mode with SPADE).
+  - **What the run records (decision of 2026-12-03):** a run launched this way stores, in its experiment parameters, `confirmation: {"via": "confirmed via GUI ticket", "confirmed_at_utc": <when you pressed Confirm launch>, "draft_hash": <the hash you confirmed>}`. Runs confirmed in the client's own dialog or in SPADE's chat record nothing new.
+
+### Limit of the GUI confirmation (read before using a client without elicitation)
+
+- **How it works and why that matters.** The link is a small file in `<workspace>/mcp_confirmations/`, written by SPADE's MCP server and changed to "confirmed" when you press **Confirm launch**. SPADE checks the file's draft hash, its 10-minute limit and that it is used once. It **cannot tell who wrote "confirmed"** into it.
+- **What it protects against.** A model that can only call SPADE's tools cannot confirm: no tool, argument or token confirms.
+- **What it does not protect against.** A client whose model may also run shell commands or edit files on this computer *without asking you* could write that file itself and launch without you.
+- **What to do.** **Do not use SPADE with a client in a "never ask" mode**: auto-approve, `--dangerously-skip-permissions`, "yolo", full-auto, or anything else that lets the model edit files or run commands without your OK. Keep the client's own permission prompts on. If you want to be sure, use a client with elicitation (Claude Code and Codex CLI were tested with it) or confirm in SPADE's own Assistant page.
+- **Proposal, not implemented (Luciano decided on 2026-12-03 to leave it as a proposal).** Sign each ticket with an HMAC whose secret only the GUI process knows, so that a file written by someone else is refused. It would still not stop a model that can read the GUI's memory or its secret file, so the protection would remain partial.
 - **A SPADE worker runs the job:** `python -m driveflow.jobs.worker serve`, or the Experiment Runs page.
 
 ## What leaves the machine with a cloud client (decision C7, 2026-11-09)
@@ -163,7 +171,7 @@ test with Claude Code is in [`docs/audit/b3/v4_mcp_client_test.md`](../audit/b3/
 
 The tests use no network and no LLM.
 
-`tests/assistant/test_c2_mcp_gui_confirm.py` covers the GUI confirmation (C2): nothing launches without it, a confirmation of another draft hash launches nothing, a link expires after 10 minutes, a rejection launches nothing, one confirmation is one launch, no tool argument confirms, and the Assistant page shows the ticket and its buttons (AppTest).
+`tests/assistant/test_c2_mcp_gui_confirm.py` covers the GUI confirmation (C2): nothing launches without it, a confirmation of another draft hash launches nothing, a link expires after 10 minutes, a rejection launches nothing, one confirmation is one launch, no tool argument confirms, the Assistant page shows the ticket and its buttons (AppTest), and a GUI-confirmed run records "confirmed via GUI ticket", the time and the draft hash (2026-12-03).
 
 ## Not executed
 
