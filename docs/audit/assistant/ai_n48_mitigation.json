@@ -1,0 +1,42 @@
+{
+ "finding": "AI-N48",
+ "status": "mitigated",
+ "date": "2026-12-03",
+ "decision": "Luciano, 2026-12-03, item 1",
+ "simulated": true,
+ "commit_code": "00cf2b1",
+ "branch": "feat/AI-N48-gpu-residency",
+ "g5_rerun": {
+  "command": "python scripts/release_gates.py --label ai_n48_G5_rerun_2026-12-03 --only G5 --browser-python /mnt/datos/spade/r1201/venv_c2/bin/python --work /mnt/datos/spade/r1203/g5 --out docs/audit/assistant",
+  "status": "pass",
+  "summary": "LLM tests: 1 passed, 1 skipped, 2345 deselected in 3.18s; browser turn: messages=3 after 21 s; model on the GPU in all 8 readings with it loaded (/api/ps every 5 s)",
+  "before": {
+   "ok": true,
+   "waited_s": 2.2,
+   "attempts": [
+    {
+     "t_s": 2.2,
+     "placement": "gpu",
+     "gpu_fraction": 1.0
+    }
+   ],
+   "placement": {
+    "placement": "gpu",
+    "size": 5606337412,
+    "size_vram": 5606337412,
+    "gpu_fraction": 1.0,
+    "reason": "the whole model is on the GPU"
+   }
+  },
+  "verdict": {
+   "n_readings": 8,
+   "placements": {
+    "gpu": 8
+   },
+   "min_gpu_fraction": 1.0,
+   "status": "valid",
+   "valid": true
+  }
+ },
+ "tests": "tests/assistant/test_ai_n48_gpu_residency.py (22 passed)"
+}

@@ -450,7 +450,9 @@ def render() -> None:
             st.warning(ss.assistant_unavailable)
         else:
             warn, placement_caption = placement_notice(agent.client)
-            if warn:
+            if warn and (getattr(agent.client, "placement", None) or {}).get("placement") == "partial":
+                st.error(warn)  # AI-N48 (2026-12-03): the answers change, not only the speed
+            elif warn:
                 st.warning(warn)
             if placement_caption:
                 st.caption(placement_caption)

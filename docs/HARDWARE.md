@@ -47,4 +47,4 @@ Three pitfalls found while measuring (both written into the method above):
 - **Windows** (any GPU): not measured; the Windows installer and CI runners have no GPU and no Ollama.
 - GPUs with less than 16 GB, and the effect of partial offload when the model does not fit: not measured (Ollama splits the model between GPU and CPU; expect latencies between the two columns).
 - Laptops, thermal throttling, battery power: not measured.
-- The quality of the answers on other hardware: the model and its digest are the same, but answers can differ between sessions even on this machine (AI-N48).
+- The quality of the answers on other hardware: the model and its digest are the same, but answers can differ between sessions even on this machine (AI-N48). **With part of the model on the CPU the answers change** (2026-12-02: one decision flipped 10/10 with half of the layers on the CPU). Since 2026-12-03 `spade doctor` and the Assistant page say "Model partially on CPU: assistant quality degrades significantly (AI-N48)", and benchmarks and release gate G5 refuse runs that do not have the whole model on the GPU (AI-N48 mitigated).

@@ -131,7 +131,7 @@ def test_the_client_asks_ollama_before_each_call_and_uses_the_matching_timeout(m
 @pytest.mark.parametrize("ps,status,needle", [
     (PS["gpu"], "OK", "GPU: the whole model is on the GPU; timeout per model call 180 s"),
     (PS["cpu"], "WARN", "CPU only: ~8–10 min per turn, assistant not recommended"),
-    (_partial(), "WARN", "only partly on the GPU (50%)"),
+    (_partial(), "WARN", "Model partially on CPU: assistant quality degrades significantly (AI-N48). Only 50% of the model"),
     (None, "OK", "unknown"),
 ])
 def test_doctor_reports_the_placement_and_warns_without_a_gpu(ps, status, needle):
