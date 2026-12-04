@@ -1,0 +1,3 @@
+{"mcpServers": {"spade": {"type": "stdio", "command": "<SPADE venv python>",
+  "args": ["-m", "driveflow.assistant.mcp_server"],
+  "env": {"PYTHONPATH": "<checkout of v0.3.0b1-rc1>/src", "SPADE_WORKSPACE": "<temporary workspace>"}}}}

@@ -1,0 +1,4 @@
+{"criterion": "b12", "date": "2026-12-04", "simulated": true, "client": "Claude Code 2.1.335 (real TUI, default permission mode)",
+ "spade": "v0.3.0b1-rc1 (d0efb79)", "operator": "Claude Code agent at Luciano's request; keys sent through a pseudo-terminal (b12/driver.py), not by a human",
+ "checks": {"1": "pass", "2": "pass", "3_accept": "pass: 1 job queued", "3_again": "pass: no new job", "3_second_copy": "pass: refused, no new job (AI-N51 text)", "3_decline": "pass: nothing launched"},
+ "jobs_in_workspace_at_end": 1, "verdict": "met (agent-operated)", "finding": "AI-N51"}
