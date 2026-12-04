@@ -541,6 +541,11 @@ class Draft:
                 continue
             is_set = name in set_paths or any(p.startswith(name + ".") for p in set_paths)
             if is_set:
+                # AI-N52 (decision of Luciano, 2026-12-04): a default accepted with use_defaults is still a default the
+                # user should see in the proposal (it is not passed to Scenario, so it is in no experiment row).
+                for path, v in {**self.preset, **self.base}.items():
+                    if (path == name or path.startswith(name + ".")) and v.origin == "default" and not v.passthrough:
+                        st["defaults_used"].append({"field": path, "value": v.value, "unit": v.unit, "source": v.source, "accepted_with": "use_defaults"})
                 continue
             if e["importance"] == "required" and e["default"] is None and "keys" not in e:
                 st["missing_required"].append({"field": name, "unit": e["unit"], "why": e["description"]})
