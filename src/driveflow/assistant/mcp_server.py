@@ -26,6 +26,7 @@ Runs launched here are labelled ``SIMULATED · AI-PLANNED`` like the assistant's
 from __future__ import annotations
 
 import json
+import re
 import sys
 import time
 from typing import IO
@@ -57,6 +58,10 @@ def _tools() -> dict[str, Tool]:
     out["update_draft"] = Tool(upd.name, upd.description + " Pass the user's message as user_message.", params, upd.fn)
     return out
 
+
+#: AI-N51 (decision of Luciano, 2026-12-04): run_experiments without a current proposal.
+NOTHING_TO_CONFIRM = ("nothing to confirm: there is no current proposal. Call propose_experiments on the current draft, show the "
+                      "proposal to the user, then call run_experiments again")
 
 class JsonRpcError(Exception):
     def __init__(self, code: int, message: str):
@@ -184,7 +189,7 @@ class Server:
                 return self._result({"error": refusal, "launched": False}, error=True)
         refusal = check_call(self.state, name)
         if refusal:
-            return self._result({"error": refusal}, error=True)
+            return self._result({"error": self._for_mcp(refusal)}, error=True)
         try:
             result = self.tools[name].fn(self.state, **arguments)
         except (ToolFailure, PatchError) as exc:
@@ -195,6 +200,14 @@ class Server:
         payload = result if isinstance(result, dict) else {"result": result}
         return self._result(payload, error=payload.get("ok") is False)  # update_draft refuses all-or-none with ok: false
 
+    def _for_mcp(self, refusal: str) -> str:
+        """AI-N51 (2026-12-04): the assistant's policy lists the tools of its own loop (set_mode, recommend_plant, …);
+        over MCP only this server's tools exist, so the list is cut to them."""
+        def keep(m):
+            names = [n for n in re.findall(r"'([a-z_]+)'", m.group(1)) if n in self.tools]
+            return f"available: {names}"
+        return re.sub(r"available: \[([^\]]*)\]", keep, refusal)
+
     def _user_message(self, text: str) -> int:
         seq = self.state.next_seq()
         self.state.last_user_seq = seq
@@ -204,8 +217,11 @@ class Server:
     def _confirm_with_user(self) -> str | None:
         """Ask the client's user to confirm the current proposal (MCP elicitation). None = confirmed."""
         p = self.state.proposal
-        if p is None or p.draft_hash != self.state.draft.hash():
-            return check_call(self.state, "run_experiments") or "nothing to confirm: call propose_experiments on the current draft"
+        if p is None:  # AI-N51 (2026-12-04): say what to do, not the assistant's mode and its tool list
+            return (NOTHING_TO_CONFIRM + (" (the previous proposal was launched already: one confirmation launches once)"
+                                          if self.state.jobs else ""))
+        if p.draft_hash != self.state.draft.hash():
+            return "the draft changed after the proposal: call propose_experiments again, show it to the user, then call run_experiments"
         if "elicitation" not in self.client_capabilities:
             return self._confirm_in_gui(p.draft_hash)
         n = len(self.state.draft.conditions())
