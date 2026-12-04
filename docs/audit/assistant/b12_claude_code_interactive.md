@@ -39,7 +39,9 @@ Rendered screens: `b12/claude_code_screens.md`.
 - **What was actually needed:** the refusal should have said "propose again first".
 - **Impact:** nothing was launched; the problem is only the explanation the user received.
 
-See `AI_TECHNICAL_AUDIT.md` §13.24.
+See `AI_TECHNICAL_AUDIT.md` §13.24. Corrected on 2026-12-04 (`tests/assistant/test_ai_n51_mcp_refusal.py`).
+
+**AI-N52 (Low, open).** In check 2 the client's model said that the proposal's "defaults used" list was empty. Reproduced: defaults accepted with `use_defaults` do not appear in the proposal. See §13.25.
 
 ## Not done
 
