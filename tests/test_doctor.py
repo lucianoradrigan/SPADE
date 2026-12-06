@@ -113,3 +113,12 @@ def test_text_output_has_one_action_per_problem():
     checks = [doctor.Check("a", "OK", "fine"), doctor.Check("b", "WARN", "meh", "do this"), doctor.Check("c", "FAIL", "bad", "do that")]
     text = doctor.format_text(checks)
     assert "[WARN] b" in text and "-> do this" in text and "-> do that" in text and "1 OK, 1 WARN, 1 FAIL -> FAIL" in text
+
+
+@pytest.mark.parametrize("ram,shown", [(15.96, "15.96 GB"), (15.999, "15.99 GB"), (12.0, "12.0 GB"), (15.94, "15.9 GB")])
+def test_ai_n53_ram_just_below_the_limit_is_not_printed_as_the_limit(ram, shown):
+    """AI-N53 (found by the β5/β6-CI-proxy on windows-latest, 2026-12-06): "16.0 GB, below the 16 GB" contradicted itself."""
+    from driveflow import doctor
+
+    c = next(c for c in doctor.check_hardware(ram_gb=ram, gpus=None, detect=False) if c.name == "ram")
+    assert c.status == "WARN" and c.detail.startswith(f"{shown}, below the 16 GB") and "16.0 GB, below" not in c.detail
