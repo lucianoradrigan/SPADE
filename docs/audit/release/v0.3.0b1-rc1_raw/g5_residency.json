@@ -1,0 +1,102 @@
+{
+ "before": {
+  "ok": true,
+  "waited_s": 3.1,
+  "attempts": [
+   {
+    "t_s": 3.1,
+    "placement": "gpu",
+    "gpu_fraction": 1.0
+   }
+  ],
+  "placement": {
+   "placement": "gpu",
+   "size": 5606337412,
+   "size_vram": 5606337412,
+   "gpu_fraction": 1.0,
+   "reason": "the whole model is on the GPU"
+  }
+ },
+ "verdict": {
+  "n_readings": 10,
+  "placements": {
+   "gpu": 9,
+   "unknown": 1
+  },
+  "min_gpu_fraction": 1.0,
+  "status": "valid",
+  "valid": true
+ },
+ "readings": [
+  {
+   "t_utc": "2026-12-03T23:44:30Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 5606337412,
+   "size_vram": 5606337412
+  },
+  {
+   "t_utc": "2026-12-03T23:44:35Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 5606337412,
+   "size_vram": 5606337412
+  },
+  {
+   "t_utc": "2026-12-03T23:44:40Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 5606337412,
+   "size_vram": 5606337412
+  },
+  {
+   "t_utc": "2026-12-03T23:44:45Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 5606337412,
+   "size_vram": 5606337412
+  },
+  {
+   "t_utc": "2026-12-03T23:44:50Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 5606337412,
+   "size_vram": 5606337412
+  },
+  {
+   "t_utc": "2026-12-03T23:44:55Z",
+   "placement": "unknown",
+   "gpu_fraction": null,
+   "size": null,
+   "size_vram": null
+  },
+  {
+   "t_utc": "2026-12-03T23:45:00Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 6147423600,
+   "size_vram": 6147423600
+  },
+  {
+   "t_utc": "2026-12-03T23:45:05Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 6147423600,
+   "size_vram": 6147423600
+  },
+  {
+   "t_utc": "2026-12-03T23:45:10Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 6147423600,
+   "size_vram": 6147423600
+  },
+  {
+   "t_utc": "2026-12-03T23:45:15Z",
+   "placement": "gpu",
+   "gpu_fraction": 1.0,
+   "size": 6147423600,
+   "size_vram": 6147423600
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+........................................................................ [  3%]
+........................................................................ [  6%]
+........s.............................................................s. [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+....................s................................................... [ 18%]
+........................................................................ [ 21%]
+.....................................................ssssssss........... [ 24%]
+........................................................................ [ 27%]
+...........sssssssssssssssssssssss........ssss.......................... [ 30%]
+........................................................................ [ 33%]
+..............................................xx........................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+.....................x.......x.......................................... [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+.................................x.x......x.x..x.x...................... [ 82%]
+........................................................................ [ 85%]
+.............................................x.......................... [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+.....................................................                    [100%]
+=============================== warnings summary ===============================
+tests/ai/test_custom_training.py::TestSimulateAndTrain::test_end_to_end_writes_a_loadable_candidate
+tests/ai/test_custom_training.py::TestJob::test_classifier_training_job_runs_in_the_worker
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/keras/src/models/functional.py:259: UserWarning: The structure of `inputs` doesn't match the expected structure.
+  Expected: ['input']
+  Received: inputs=Tensor(shape=(9, 256, 2))
+    warnings.warn(msg)
+
+tests/ai/test_custom_training.py: 36 warnings
+tests/ai/test_residual.py: 8 warnings
+tests/dab/test_dab_model.py: 6 warnings
+tests/test_ai_audit_regressions.py: 32 warnings
+tests/test_ai_n37_teacher_provenance.py: 50 warnings
+tests/test_ai_training_gui.py: 18 warnings
+tests/test_ball_cage_labelling.py: 24 warnings
+tests/test_registry.py: 70 warnings
+tests/test_train_model.py: 88 warnings
+tests/test_transfer_learning/test_loader.py: 40 warnings
+tests/test_transfer_learning/test_pipeline.py: 10 warnings
+tests/test_transfer_learning/test_transfer_modes.py: 118 warnings
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/keras/src/backend/tensorflow/core.py:172: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+    return np.array(x)
+
+tests/ai/test_ood.py::test_head_logits_reproduce_the_softmax
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/keras/src/models/functional.py:259: UserWarning: The structure of `inputs` doesn't match the expected structure.
+  Expected: ['input']
+  Received: inputs=Tensor(shape=(5, 32, 2))
+    warnings.warn(msg)
+
+tests/ai/test_ood.py::test_fit_ood_thresholds_keep_the_target_share_of_validation_windows
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/keras/src/models/functional.py:259: UserWarning: The structure of `inputs` doesn't match the expected structure.
+  Expected: ['input']
+  Received: inputs=Tensor(shape=(120, 32, 2))
+    warnings.warn(msg)
+
+tests/ai/test_ood.py::test_fit_ood_thresholds_keep_the_target_share_of_validation_windows
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/keras/src/models/functional.py:259: UserWarning: The structure of `inputs` doesn't match the expected structure.
+  Expected: ['input']
+  Received: inputs=Tensor(shape=(200, 32, 2))
+    warnings.warn(msg)
+
+tests/ai/test_ood.py::test_fit_ood_thresholds_keep_the_target_share_of_validation_windows
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/keras/src/models/functional.py:259: UserWarning: The structure of `inputs` doesn't match the expected structure.
+  Expected: ['input']
+  Received: inputs=Tensor(shape=(1, 32, 2))
+    warnings.warn(msg)
+
+tests/envs/test_fmu_env.py::test_check_env
+tests/envs/test_native_envs.py::test_check_env_passes[SPADE/DcMotor-v0]
+tests/envs/test_native_envs.py::test_check_env_passes[SPADE/Vsc-v0]
+tests/envs/test_native_envs.py::test_check_env_passes[SPADE/Buck-v0]
+tests/envs/test_native_envs.py::test_check_env_passes[SPADE/Pmsm-v0]
+tests/envs/test_surrogate_env.py::test_registered_and_contract
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/gymnasium/utils/env_checker.py:372: UserWarning: [33mWARN: A Box observation space minimum value is -infinity. This is probably too low.[0m
+    logger.warn(
+
+tests/envs/test_fmu_env.py::test_check_env
+tests/envs/test_native_envs.py::test_check_env_passes[SPADE/DcMotor-v0]
+tests/envs/test_native_envs.py::test_check_env_passes[SPADE/Vsc-v0]
+tests/envs/test_native_envs.py::test_check_env_passes[SPADE/Buck-v0]
+tests/envs/test_native_envs.py::test_check_env_passes[SPADE/Pmsm-v0]
+tests/envs/test_surrogate_env.py::test_registered_and_contract
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/gymnasium/utils/env_checker.py:376: UserWarning: [33mWARN: A Box observation space maximum value is infinity. This is probably too high.[0m
+    logger.warn(
+
+tests/envs/test_native_envs.py::test_check_env_passes[SPADE/Vsc-v0]
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/gymnasium/utils/env_checker.py:394: UserWarning: [33mWARN: For Box action spaces, we recommend using a symmetric and normalized space (range=[-1, 1] or [0, 1]). See https://stable-baselines3.readthedocs.io/en/master/guide/rl_tips.html for more information.[0m
+    logger.warn(
+
+tests/test_ai_training_gui.py::TestTrainTab::test_train_then_evaluate_the_candidate
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/keras/src/models/functional.py:259: UserWarning: The structure of `inputs` doesn't match the expected structure.
+  Expected: ['input']
+  Received: inputs=Tensor(shape=(12, 512, 6))
+    warnings.warn(msg)
+
+tests/test_ai_training_gui.py::TestTrainTab::test_train_then_evaluate_the_candidate
+  <home>/post_doc/plataform_proposed/SPADE-dev/.venv/lib/python3.12/site-packages/keras/src/models/functional.py:259: UserWarning: The structure of `inputs` doesn't match the expected structure.
+  Expected: ['input']
+  Received: inputs=Tensor(shape=(1, 512, 6))
+    warnings.warn(msg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+XFAIL tests/fmu/test_om_fmus.py::test_switching_fmus_simulate_10_ms_at_the_pwm_period[BuckSwitching] - S-15 (open): OpenModelica 1.27.1 switching FMUs fail with CVODE (CV_TOO_CLOSE) at the PWM period; outcome depends on the build
+XFAIL tests/fmu/test_om_fmus.py::test_switching_fmus_simulate_10_ms_at_the_pwm_period[DcMotorSwitching] - S-15 (open): OpenModelica 1.27.1 switching FMUs fail with CVODE (CV_TOO_CLOSE) at the PWM period; outcome depends on the build
+XFAIL tests/simulation/test_physics_invariants.py::test_i1_energy_balance_at_start_up[dc_pmg132_v1] - S-21: GEM's one-quadrant converter (frozen v1 plant) applies the full supply when the current is negative and injects energy at light load
+XFAIL tests/simulation/test_physics_invariants.py::test_i3_no_energy_created_when_braking_at_light_load[dc_pmg132_v1] - S-21: GEM's one-quadrant converter (frozen v1 plant) applies the full supply when the current is negative and injects energy at light load
+XFAIL tests/test_findings_e10.py::test_ai_n15_pinn_capacitance_unbiased_with_noise - AI-N15 (open): the PINN estimates C systematically low; mean error -9 % at 5 % noise
+XFAIL tests/test_findings_e10.py::test_ai_n16_pinn_interval_has_nominal_coverage - AI-N16 (open): the PINN 5-95 % bootstrap interval covers the truth in 52-78 % of noisy runs, not 90 %
+XFAIL tests/test_findings_e14.py::test_ai_n18_gui_detector_flags_most_faulted_windows - AI-N18 (run01, cause addressed in run02 but not adopted: AI-N21): start-up windows inflate the residual threshold; ~50 % of faulted windows flagged at AUROC 1.0
+XFAIL tests/test_findings_e14.py::test_ai_n20_edge_detectors_usable - AI-N20 (open): distilled edge residual detectors flag almost no faulted window
+XFAIL tests/test_findings_e14.py::test_ai_n21_gated_detector_meets_the_false_alarm_criterion - AI-N21 (open): with the steady-state threshold, 58-71 % false alarms on healthy windows at 100 % noise
+XFAIL tests/test_findings_e14.py::test_ai_n22_noise_aware_detector_meets_the_false_alarm_criterion - AI-N22 (closed negative): the pre-registered noise-aware threshold fails criterion 3 at 100 % noise
+XFAIL tests/test_r2_dc_plant_integration.py::test_s17_euler_substeps_evaluate_inside_the_step - S-17: EulerSolver with nsteps > 1 evaluates the right-hand side at t_end + k*h/n instead of inside [t_start, t_end] (inherited from GEM)
+2308 passed, 38 skipped, 11 xfailed, 521 warnings in 3279.65s (0:54:39)
