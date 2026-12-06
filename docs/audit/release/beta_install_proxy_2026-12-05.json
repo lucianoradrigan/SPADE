@@ -1,0 +1,10 @@
+{"task": "T6 (round 2026-12-05)", "label": "b5/b6-CI-proxy", "simulated": true, "b5": "pending (real machines)", "b6": "pending (real machines)",
+ "workflow": ".github/workflows/beta-install-proxy.yml (workflow_dispatch only)",
+ "runs": [{"id": 47623125301, "event": "workflow_dispatch", "ref_installed": "v0.3.0b1", "windows": "success", "macos": "success",
+           "url": "https://github.com/lucianoradrigan/SPADE/actions/runs/47623125301",
+           "artifacts": {"beta-install-proxy-windows": 15976907607, "beta-install-proxy-macos": 15976328840}},
+          {"id": 47623066014, "event": "push (one-time registration trigger, removed in 2337c7e)", "ref_installed": "v0.3.0b1", "windows": "success", "macos": "success"}],
+ "browser_tests": {"windows": {"tests": 24, "failures": 0, "skipped": 0}, "macos": {"tests": 24, "failures": 0, "skipped": 0}},
+ "doctor_fail": {"windows": false, "macos": false},
+ "ollama_connection": {"model": "qwen3:0.6b (connection only)", "windows_ok": true, "macos_ok": true},
+ "install_md_steps_corrected": [], "findings": ["AI-N53"]}

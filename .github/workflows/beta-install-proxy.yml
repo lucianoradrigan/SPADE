@@ -1,0 +1,213 @@
+# β5/β6-CI-proxy (round 2026-12-05, task T6, decision D7 of Luciano): docs/INSTALL.md followed word for word on
+# GitHub's Windows and macOS (Apple Silicon) runners. This is a PROXY: a fresh CI runner is not a person's computer,
+# so β5 (real Windows) and β6 (real Mac) stay pending (docs/BETA_CHECKLIST.md). Manual only (workflow_dispatch); it
+# never runs on a push.
+#
+# Each "guide N" step runs the commands of that INSTALL.md step, as written. Where a person would act (close and
+# reopen the terminal, answer winget's agreement prompt, keep `ollama serve` open in another terminal), the step says
+# how that is done here. The "check" steps are not part of the guide: they verify what the guide says you should see.
+#
+# The assistant's model qwen3.5:9b (6.6 GB, about 7.1 GB in memory) does not fit in these runners' memory with SPADE
+# running, so a SMALL model (qwen3:0.6b) is pulled ONLY TO TEST THE CONNECTION to Ollama. Its answers say nothing about
+# the assistant's quality. The browser turn of the assistant uses a recorded conversation (as in tests.yml gui-browser),
+# and one real turn through Ollama runs with the small model (scripts/ci_ollama_plumbing.py).
+name: beta-install-proxy
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "tag or branch to install, as `git checkout <ref>` in INSTALL.md"
+        default: v0.3.0b1
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+    env:
+      TF_CPP_MIN_LOG_LEVEL: "2"
+      PLUMBING_MODEL: qwen3:0.6b
+    steps:
+      - name: "guide 1: Git (skip if git --version already works)"
+        run: git --version
+
+      - name: "guide 2: uv (then close and reopen PowerShell)"
+        run: |
+          powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+          # "close and reopen PowerShell": a new step is a new PowerShell; the installer's PATH entry is passed on here
+          "$env:USERPROFILE\.local\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: "guide 2 (check): uv --version"
+        run: uv --version
+
+      - name: "guide 3: SPADE"
+        run: |
+          git clone https://github.com/lucianoradrigan/SPADE.git
+          cd SPADE
+          git checkout ${{ inputs.ref || 'v0.3.0b1' }}
+
+      - name: "guide 4: Install"
+        working-directory: ${{ github.workspace }}/SPADE
+        run: |
+          uv venv --python 3.12 .venv
+          .venv\Scripts\activate
+          uv pip install -e ".[viz]"
+
+      - name: "guide 5: Check (assistant WARN expected before step 6; no FAIL)"
+        working-directory: ${{ github.workspace }}/SPADE
+        run: |
+          .venv\Scripts\activate
+          spade doctor --json | Out-File -Encoding utf8 ../doctor_step5.json
+          spade doctor
+          if ($LASTEXITCODE -ne 0) { throw "spade doctor reported a FAIL" }
+
+      - name: "guide 6: Ollama (winget install Ollama.Ollama), then in a new PowerShell"
+        run: |
+          # a person answers winget's agreement prompts with Y; here the two flags do the same
+          winget install Ollama.Ollama --accept-source-agreements --accept-package-agreements --disable-interactivity
+          "$env:LOCALAPPDATA\Programs\Ollama" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: "guide 6: ollama pull (a small model, connection only), spade doctor"
+        working-directory: ${{ github.workspace }}/SPADE
+        run: |
+          # On a desktop the Ollama app starts the server by itself; on a runner it is started here
+          Start-Process -FilePath ollama -ArgumentList serve -RedirectStandardOutput ../ollama_serve.log -RedirectStandardError ../ollama_serve.err -WindowStyle Hidden
+          for ($i = 0; $i -lt 60; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/version | Out-Null; break } catch { Start-Sleep 2 } }
+          ollama --version
+          ollama pull $env:PLUMBING_MODEL
+          .venv\Scripts\activate
+          spade doctor --json | Out-File -Encoding utf8 ../doctor_step6.json
+          spade doctor   # expected here: the pinned qwen3.5:9b is not downloaded (WARN), only the small model is
+
+      - name: "check: verification tools (not a guide step: pytest and Playwright, to drive a browser)"
+        working-directory: ${{ github.workspace }}/SPADE
+        run: |
+          .venv\Scripts\activate
+          uv pip install pytest playwright
+          python -m playwright install chromium
+
+      - name: "guide 7 + check: spade gui, the 18 pages in a real browser, one simulation per page, a recorded assistant turn"
+        working-directory: ${{ github.workspace }}/SPADE
+        run: |
+          .venv\Scripts\activate
+          python -m pytest tests/browser --run-browser -v --durations=10 -p no:cacheprovider --junitxml=../browser_junit.xml
+
+      - name: "check: one real assistant turn through Ollama (small model: connection, not quality)"
+        working-directory: ${{ github.workspace }}/SPADE
+        run: |
+          .venv\Scripts\activate
+          python scripts/ci_ollama_plumbing.py --model $env:PLUMBING_MODEL --out ../ollama_plumbing.json
+
+      - name: "BETA_TESTING: spade doctor --report"
+        if: always()
+        working-directory: ${{ github.workspace }}/SPADE
+        run: |
+          .venv\Scripts\activate
+          spade doctor --report --out ../spade_beta_report_windows.zip
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beta-install-proxy-windows
+          path: |
+            doctor_step5.json
+            doctor_step6.json
+            browser_junit.xml
+            ollama_plumbing.json
+            ollama_serve.log
+            ollama_serve.err
+            spade_beta_report_windows.zip
+
+  macos:
+    runs-on: macos-latest  # Apple Silicon (arm64)
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      TF_CPP_MIN_LOG_LEVEL: "2"
+      PLUMBING_MODEL: qwen3:0.6b
+    steps:
+      - name: "check: this runner is Apple Silicon"
+        run: uname -m && test "$(uname -m)" = arm64
+
+      - name: "guide 1: Tools with Homebrew"
+        run: brew install git uv
+
+      - name: "guide 2: SPADE"
+        run: |
+          git clone https://github.com/lucianoradrigan/SPADE.git
+          cd SPADE
+          git checkout ${{ inputs.ref || 'v0.3.0b1' }}
+
+      - name: "guide 3: Install"
+        working-directory: SPADE
+        run: |
+          uv venv --python 3.12 .venv
+          source .venv/bin/activate
+          uv pip install -e ".[viz]"
+
+      - name: "guide 4: Check (assistant WARN expected before step 5; no FAIL)"
+        working-directory: SPADE
+        run: |
+          source .venv/bin/activate
+          spade doctor --json > ../doctor_step4.json || true
+          spade doctor   # exit code 1 only on a FAIL
+
+      - name: "guide 5: Ollama (brew install ollama and then ollama serve in another terminal), ollama pull, spade doctor"
+        working-directory: SPADE
+        run: |
+          brew install ollama
+          (ollama serve > ../ollama_serve.log 2>&1 &)   # "in another terminal"
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/api/version && break; sleep 2; done
+          ollama --version
+          ollama pull "$PLUMBING_MODEL"   # small model: connection only (qwen3.5:9b does not fit this runner)
+          source .venv/bin/activate
+          spade doctor --json > ../doctor_step5.json || true
+          spade doctor   # expected here: the pinned qwen3.5:9b is not downloaded (WARN), only the small model is
+
+      - name: "check: verification tools (not a guide step: pytest and Playwright, to drive a browser)"
+        working-directory: SPADE
+        run: |
+          source .venv/bin/activate
+          uv pip install pytest playwright
+          python -m playwright install chromium
+
+      - name: "guide 6 + check: spade gui, the 18 pages in a real browser, one simulation per page, a recorded assistant turn"
+        working-directory: SPADE
+        run: |
+          source .venv/bin/activate
+          python -m pytest tests/browser --run-browser -v --durations=10 -p no:cacheprovider --junitxml=../browser_junit.xml
+
+      - name: "check: one real assistant turn through Ollama (small model: connection, not quality)"
+        working-directory: SPADE
+        run: |
+          source .venv/bin/activate
+          python scripts/ci_ollama_plumbing.py --model "$PLUMBING_MODEL" --out ../ollama_plumbing.json
+
+      - name: "BETA_TESTING: spade doctor --report"
+        if: always()
+        working-directory: SPADE
+        run: |
+          source .venv/bin/activate
+          spade doctor --report --out ../spade_beta_report_macos.zip
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beta-install-proxy-macos
+          path: |
+            doctor_step4.json
+            doctor_step5.json
+            browser_junit.xml
+            ollama_plumbing.json
+            ollama_serve.log
+            spade_beta_report_macos.zip
