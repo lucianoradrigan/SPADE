@@ -160,7 +160,9 @@ def to_openai(messages: list, tools: list) -> dict:
         elif role == "tool":
             conv.append({"role": "tool", "tool_call_id": m["_id"], "content": content})
         elif role == "assistant":
-            out = {"role": "assistant", "content": content or None}
+            # AI-N54 (2026-12-06): content may be null only next to tool_calls; an empty reply without calls goes as ""
+            # (Chat Completions and Ollama's /v1 refuse it with 400 "invalid message content type: <nil>")
+            out = {"role": "assistant", "content": content or (None if m.get("_calls") else "")}
             if m.get("_calls"):
                 out["tool_calls"] = [{"id": c["id"], "type": "function", "function": {"name": c["name"], "arguments": json.dumps(_args_obj(c["arguments"]))}}
                                      for c in m["_calls"]]
