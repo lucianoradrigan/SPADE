@@ -1,0 +1,392 @@
+{
+ "variant": "think_off",
+ "placement_before": {
+  "placement": "gpu",
+  "size": 6147423600,
+  "size_vram": 6147423600,
+  "gpu_fraction": 1.0,
+  "reason": "the whole model is on the GPU"
+ },
+ "turns": [
+  {
+   "script": "config",
+   "user": "Run the standard DC motor with a PI controller at 120 rad/s for 0.3 s",
+   "wall_s": 12.31,
+   "llm_wall_s": 12.23,
+   "other_s": 0.08,
+   "n_calls": 5,
+   "proposal": false,
+   "text": "The draft is ready! I've configured:\n- Plant: dc_perm_ex_v2 (standard DC motor)\n- Controller: PI\nThe system will use default values for the remaining fields (mo",
+   "calls": [
+    {
+     "wall_s": 1.1191720130154863,
+     "think": false,
+     "tools": 5,
+     "n_messages": 2,
+     "keep_alive": null,
+     "load_s": 0.000697127,
+     "prompt_tokens": 1259,
+     "prompt_s": 0.413164,
+     "out_tokens": 26,
+     "out_s": 0.444676,
+     "thinking_chars": 0,
+     "content_chars": 0,
+     "tool_calls": [
+      "set_mode"
+     ]
+    },
+    {
+     "wall_s": 1.5353708960465156,
+     "think": false,
+     "tools": 9,
+     "n_messages": 4,
+     "keep_alive": null,
+     "load_s": 0.000853747,
+     "prompt_tokens": 2007,
+     "prompt_s": 0.365938,
+     "out_tokens": 57,
+     "out_s": 0.982049,
+     "thinking_chars": 0,
+     "content_chars": 129,
+     "tool_calls": [
+      "recommend_plant"
+     ]
+    },
+    {
+     "wall_s": 1.3038796950131655,
+     "think": false,
+     "tools": 9,
+     "n_messages": 6,
+     "keep_alive": null,
+     "load_s": 0.001639194,
+     "prompt_tokens": 2180,
+     "prompt_s": 0.142351,
+     "out_tokens": 65,
+     "out_s": 1.147468,
+     "thinking_chars": 0,
+     "content_chars": 146,
+     "tool_calls": [
+      "describe_plant"
+     ]
+    },
+    {
+     "wall_s": 4.309070627961773,
+     "think": false,
+     "tools": 9,
+     "n_messages": 8,
+     "keep_alive": null,
+     "load_s": 0.000844927,
+     "prompt_tokens": 4432,
+     "prompt_s": 0.79948,
+     "out_tokens": 199,
+     "out_s": 3.490321,
+     "thinking_chars": 0,
+     "content_chars": 246,
+     "tool_calls": [
+      "update_draft"
+     ]
+    },
+    {
+     "wall_s": 3.9671342310030013,
+     "think": false,
+     "tools": 10,
+     "n_messages": 10,
+     "keep_alive": null,
+     "load_s": 0.001524994,
+     "prompt_tokens": 5341,
+     "prompt_s": 1.479486,
+     "out_tokens": 118,
+     "out_s": 2.090503,
+     "thinking_chars": 0,
+     "content_chars": 457,
+     "tool_calls": []
+    }
+   ]
+  },
+  {
+   "script": "config",
+   "user": "yes, propose it",
+   "wall_s": 4.26,
+   "llm_wall_s": 4.25,
+   "other_s": 0.0,
+   "n_calls": 2,
+   "proposal": true,
+   "text": "Perfect! **Experiment:**\n- Plant: dc_perm_ex_v2 (standard DC motor)\n- Controller: PI\nThe system will use default values for motor parameters, supply voltage (65",
+   "calls": [
+    {
+     "wall_s": 0.4515760369831696,
+     "think": false,
+     "tools": 10,
+     "n_messages": 12,
+     "keep_alive": null,
+     "load_s": 0.001138026,
+     "prompt_tokens": 5472,
+     "prompt_s": 0.129835,
+     "out_tokens": 17,
+     "out_s": 0.293158,
+     "thinking_chars": 0,
+     "content_chars": 0,
+     "tool_calls": [
+      "propose_experiments"
+     ]
+    },
+    {
+     "wall_s": 3.8016926260315813,
+     "think": false,
+     "tools": 11,
+     "n_messages": 14,
+     "keep_alive": null,
+     "load_s": 0.002058332,
+     "prompt_tokens": 6224,
+     "prompt_s": 1.747378,
+     "out_tokens": 97,
+     "out_s": 1.706656,
+     "thinking_chars": 0,
+     "content_chars": 348,
+     "tool_calls": []
+    }
+   ]
+  },
+  {
+   "script": "objective",
+   "user": "I want the DC motor's speed overshoot below 4 %; tune the PI",
+   "wall_s": 24.07,
+   "llm_wall_s": 24.05,
+   "other_s": 0.02,
+   "n_calls": 8,
+   "proposal": true,
+   "text": "Perfect! **Tuning Proposal:**\n- **Plant:** DC motor (dc_perm_ex_v2) with PI controller\n- **Algorithm:** PSO (Particle Swarm Optimization)\n- **What will be tuned",
+   "calls": [
+    {
+     "wall_s": 1.1087301640072837,
+     "think": false,
+     "tools": 5,
+     "n_messages": 2,
+     "keep_alive": null,
+     "load_s": 0.000624008,
+     "prompt_tokens": 1254,
+     "prompt_s": 0.395114,
+     "out_tokens": 26,
+     "out_s": 0.428091,
+     "thinking_chars": 0,
+     "content_chars": 0,
+     "tool_calls": [
+      "set_mode"
+     ]
+    },
+    {
+     "wall_s": 2.1186610069707967,
+     "think": false,
+     "tools": 9,
+     "n_messages": 4,
+     "keep_alive": null,
+     "load_s": 0.000790097,
+     "prompt_tokens": 2039,
+     "prompt_s": 0.631521,
+     "out_tokens": 79,
+     "out_s": 1.342439,
+     "thinking_chars": 0,
+     "content_chars": 207,
+     "tool_calls": [
+      "recommend_plant"
+     ]
+    },
+    {
+     "wall_s": 1.3032903569983318,
+     "think": false,
+     "tools": 9,
+     "n_messages": 6,
+     "keep_alive": null,
+     "load_s": 0.000815797,
+     "prompt_tokens": 2234,
+     "prompt_s": 0.144097,
+     "out_tokens": 68,
+     "out_s": 1.145811,
+     "thinking_chars": 0,
+     "content_chars": 154,
+     "tool_calls": [
+      "describe_tunable"
+     ]
+    },
+    {
+     "wall_s": 3.245257671980653,
+     "think": false,
+     "tools": 9,
+     "n_messages": 8,
+     "keep_alive": null,
+     "load_s": 0.000818127,
+     "prompt_tokens": 2999,
+     "prompt_s": 0.314328,
+     "out_tokens": 168,
+     "out_s": 2.913108,
+     "thinking_chars": 0,
+     "content_chars": 445,
+     "tool_calls": [
+      "describe_plant"
+     ]
+    },
+    {
+     "wall_s": 2.6369518280262128,
+     "think": false,
+     "tools": 9,
+     "n_messages": 10,
+     "keep_alive": null,
+     "load_s": 0.000860317,
+     "prompt_tokens": 5354,
+     "prompt_s": 0.832712,
+     "out_tokens": 101,
+     "out_s": 1.7684,
+     "thinking_chars": 0,
+     "content_chars": 197,
+     "tool_calls": [
+      "update_draft"
+     ]
+    },
+    {
+     "wall_s": 4.981727595964912,
+     "think": false,
+     "tools": 10,
+     "n_messages": 12,
+     "keep_alive": null,
+     "load_s": 0.000909077,
+     "prompt_tokens": 6467,
+     "prompt_s": 1.849635,
+     "out_tokens": 149,
+     "out_s": 2.636341,
+     "thinking_chars": 0,
+     "content_chars": 139,
+     "tool_calls": [
+      "update_objective"
+     ]
+    },
+    {
+     "wall_s": 3.116429337009322,
+     "think": false,
+     "tools": 11,
+     "n_messages": 14,
+     "keep_alive": null,
+     "load_s": 0.001197106,
+     "prompt_tokens": 6856,
+     "prompt_s": 2.237479,
+     "out_tokens": 31,
+     "out_s": 0.538579,
+     "thinking_chars": 0,
+     "content_chars": 72,
+     "tool_calls": [
+      "propose_tuning"
+     ]
+    },
+    {
+     "wall_s": 5.542564302973915,
+     "think": false,
+     "tools": 12,
+     "n_messages": 16,
+     "keep_alive": null,
+     "load_s": 0.001300085,
+     "prompt_tokens": 7255,
+     "prompt_s": 2.433248,
+     "out_tokens": 157,
+     "out_s": 2.785585,
+     "thinking_chars": 0,
+     "content_chars": 648,
+     "tool_calls": []
+    }
+   ]
+  },
+  {
+   "script": "objective",
+   "user": "yes, propose it",
+   "wall_s": 2.26,
+   "llm_wall_s": 2.26,
+   "other_s": 0.0,
+   "n_calls": 2,
+   "proposal": true,
+   "text": "I see the system is waiting for your confirmation. You said \"yes, propose it\" - but I need you to explicitly confirm the tuning proposal by saying **\"yes\"** to ",
+   "calls": [
+    {
+     "wall_s": 0.43852680700365454,
+     "think": false,
+     "tools": 12,
+     "n_messages": 18,
+     "keep_alive": null,
+     "load_s": 0.001408184,
+     "prompt_tokens": 7425,
+     "prompt_s": 0.136965,
+     "out_tokens": 16,
+     "out_s": 0.264741,
+     "thinking_chars": 0,
+     "content_chars": 0,
+     "tool_calls": [
+      "run_tuning"
+     ]
+    },
+    {
+     "wall_s": 1.8188783479854465,
+     "think": false,
+     "tools": 12,
+     "n_messages": 20,
+     "keep_alive": null,
+     "load_s": 0.001177776,
+     "prompt_tokens": 7477,
+     "prompt_s": 0.089406,
+     "out_tokens": 97,
+     "out_s": 1.691433,
+     "thinking_chars": 0,
+     "content_chars": 402,
+     "tool_calls": []
+    }
+   ]
+  },
+  {
+   "script": "docs",
+   "user": "What is S-21 and which plants does it affect?",
+   "wall_s": 6.16,
+   "llm_wall_s": 5.79,
+   "other_s": 0.37,
+   "n_calls": 2,
+   "proposal": false,
+   "text": "S-21 is a **major** finding in SPADE's simulation stability report (docs/SIMULATION_STABILITY_REPORT.md, section 6).",
+   "calls": [
+    {
+     "wall_s": 1.2322703289682977,
+     "think": false,
+     "tools": 5,
+     "n_messages": 2,
+     "keep_alive": null,
+     "load_s": 0.000606498,
+     "prompt_tokens": 1250,
+     "prompt_s": 0.393952,
+     "out_tokens": 30,
+     "out_s": 0.500753,
+     "thinking_chars": 0,
+     "content_chars": 0,
+     "tool_calls": [
+      "search_docs"
+     ]
+    },
+    {
+     "wall_s": 4.553126812039409,
+     "think": false,
+     "tools": 5,
+     "n_messages": 4,
+     "keep_alive": null,
+     "load_s": 0.000789758,
+     "prompt_tokens": 2683,
+     "prompt_s": 0.517413,
+     "out_tokens": 239,
+     "out_s": 4.022676,
+     "thinking_chars": 0,
+     "content_chars": 867,
+     "tool_calls": []
+    }
+   ]
+  }
+ ],
+ "placement_after": {
+  "placement": "gpu",
+  "size": 6147423600,
+  "size_vram": 6147423600,
+  "gpu_fraction": 1.0,
+  "reason": "the whole model is on the GPU"
+ }
+}
