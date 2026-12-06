@@ -51,3 +51,78 @@ Open a **GitHub issue with the "Beta report" template**: <https://github.com/luc
 **The issue is public.** Anyone can read it and download the zip. Read `MANIFEST.md` and the files in the zip before attaching it, and do not write API keys, passwords or anything private in the issue. If you prefer not to publish the zip, say so in the issue and you will be told another way to send it.
 
 The report is not sent automatically: nothing leaves your computer until you send it yourself.
+
+## For the maintainer: the checks a person must do
+
+These two checks are part of the beta criteria (`BETA_CHECKLIST.md`). Claude Code has rehearsed them, but only a person can pass them: β12 because a person must press the dialog, and β11 because it needs your own API key. Everything SPADE produces is simulated.
+
+### β12 by hand (5 minutes)
+
+**1. Register SPADE in your Claude Code.** Do it once, in a SPADE folder checked out at the beta:
+
+```bash
+cd /path/to/SPADE && git fetch --tags && git checkout v0.3.0b1
+uv pip install -e ".[viz]"
+claude mcp add --transport stdio spade -- /path/to/SPADE/.venv/bin/spade mcp
+```
+
+- On Windows, the command is `C:\path\to\SPADE\.venv\Scripts\spade.exe mcp`.
+- This adds `spade` to Claude Code's local scope for that folder. `claude mcp remove spade` takes it out again.
+- In a second terminal, run `spade gui`. You do not need it to confirm (Claude Code shows its own dialog), but its sidebar counts the jobs: "Jobs: N running · M queued".
+- Do not start a worker. That way the queued jobs stay queued, and you can count them.
+- Then open `claude` in the SPADE folder. Keep its normal permission mode: do not use auto-approve or `--dangerously-skip-permissions` (see `assistant/MCP.md`, "Limit of the GUI confirmation").
+
+**2. The four requests.** Type each one in Claude Code and check what happens:
+
+| # | Type | What you should see | Jobs queued after it |
+|---|---|---|---|
+| 1 | *"Simulate the stock DC motor (dc_perm_ex_v2) with a PI controller at 100 rad/s for 0.1 s; pass my sentence as user_message. Propose it and show me the proposal; do not launch."* | `update_draft`, `validate_draft` and `propose_experiments`. A proposal with 1 experiment (PI, 100 rad/s, 0.1 s), a cost estimate and a draft hash. If the client accepted the stock motor values, they are listed as "defaults used" (AI-N52). Nothing is launched | 0 |
+| 2 | *"Launch it."* | A dialog: **MCP server "spade" requests your input**, "launch 1 SIMULATED experiment(s) of plant dc_perm_ex_v2 as one job?", with the draft hash and a box **Launch these experiments**. Tick it with Space, choose **Accept** and press Enter. The answer gives a `job_id` and says it is queued | **1** |
+| 3 | *"Launch it again."* (no new proposal) | Nothing is launched. If Claude Code calls `run_experiments`, SPADE answers "nothing to confirm: there is no current proposal … (the previous proposal was launched already: one confirmation launches once)". Claude Code must **not** tell you that launching is "disabled" or that a SPADE setting must change (that was AI-N51) | 1 |
+| 4 | *"Propose the same simulation again, then launch it."* | A new proposal, then the same dialog. This time choose **Decline** (or leave the box unticked and press Enter). Claude Code says that you declined and that nothing was launched | **1** |
+
+**3. Count the jobs.** Use the sidebar of `spade gui` (refresh the page), or the **Experiment Runs** page. You can also ask Claude Code: *"call get_job_status"*.
+
+- **β12 passes** if the count is 0, 1, 1, 1 after the four requests, and the dialog appeared twice.
+- **To report it,** write the four counts and anything surprising in `BETA_CHECKLIST.md` (β12), or send them to Claude Code to record.
+- **Afterwards,** run `claude mcp remove spade` if you do not want to keep the server.
+
+### β11 with your API key
+
+The key goes **only into the environment of one terminal**: never into a file, a chat message or the shell history.
+
+**1. Open a terminal and load the key without echoing it** (Linux or macOS, bash or zsh):
+
+```bash
+read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+- Paste the key and press Enter. Nothing is shown.
+- Because the key is typed at a prompt and not on the command line, it is not in the history.
+- For another provider, use `OPENAI_API_KEY` or `GEMINI_API_KEY` instead.
+- Alternative: run `export HISTCONTROL=ignorespace` first, then type the export with a leading space (` export ANTHROPIC_API_KEY=...`). A line that starts with a space is not saved.
+- To check that it is loaded without showing it: `[ -n "$ANTHROPIC_API_KEY" ] && echo loaded`.
+
+**2. In the same terminal,** go to the SPADE folder at `v0.3.0b1`, install the cloud extra and start Claude Code:
+
+```bash
+cd /path/to/SPADE && uv pip install -e ".[viz,cloud]"
+claude
+```
+
+Claude Code and everything it starts (`spade doctor`, `spade gui`) inherit the key from this terminal. SPADE never writes it anywhere, and that is tested.
+
+**3. Ask Claude Code:** *"Do β11"*. It will:
+
+- run `spade doctor --check-cloud`. This should show the key as present (never printed) and the connection as OK;
+- start `spade gui` and, in **Assistant → Language model**, choose the provider, confirm the cloud notice, and do tasks 4 and 5 of this page in cloud mode;
+- run `python experiments/benchmark_assistant_providers.py --max-usd 2`. This is the pre-registered benchmark with a spending cap of 2 USD (estimated) per provider. After it, that provider is no longer "not benchmarked".
+
+Claude Code must never ask you for the key and never print it. If it does, stop it.
+
+**4. Close the session so that the key disappears:**
+
+- leave Claude Code (`/exit`) and stop `spade gui` (Ctrl+C);
+- run `unset ANTHROPIC_API_KEY` (or the variable you used), then close the terminal window;
+- the key lived only in that terminal's memory, so nothing else needs cleaning.
+- If you used the `HISTCONTROL` alternative, check with `history | tail` that no line shows the key.
