@@ -1,0 +1,272 @@
+{
+ "fake_key_shape": "sk-test-FAKE-<24 hex>",
+ "steps": [
+  {
+   "step": "default is the local model",
+   "ok": true
+  },
+  {
+   "step": "key from the environment is shown masked only",
+   "ok": true
+  },
+  {
+   "step": "cloud notice shown before confirming, mode not active yet",
+   "ok": true,
+   "notice": "CLOUD MODE — your chat messages, SPADE configurations and simulated results are sent to OpenAI-compatible endpoint (OpenRouter, LM Studio, vLLM) (qwen3.5:9b). No files from your computer are sent. Usage is billed to your API key."
+  },
+  {
+   "step": "permanent badge after confirming",
+   "ok": true,
+   "badge": "☁ CLOUD MODE · OpenAI-compatible endpoint (OpenRouter, LM Studio, vLLM) · qwen3.5:9b — messages leave this computer; no files are sent; billed to your API key"
+  },
+  {
+   "step": "task 4: a proposal in cloud mode",
+   "ok": true,
+   "seconds": 64.1,
+   "ollama_ps": [
+    {
+     "name": "qwen3.5:9b",
+     "size": 5606337412,
+     "size_vram": 5606337412,
+     "context_length": 4096
+    }
+   ]
+  },
+  {
+   "step": "tokens and cost caption without an invented price",
+   "ok": true,
+   "caption": "Answered in 18.1 s · cloud: openai_compatible/qwen3.5:9b · 14,384 tokens (13,389 in, 995 out) · cost unknown (no price for this model)"
+  },
+  {
+   "step": "still the badge, no 'local' claim",
+   "ok": true
+  },
+  {
+   "step": "Run enabled after the proposal",
+   "ok": true
+  },
+  {
+   "step": "task 5: a tuning proposal in cloud mode (records whether it came)",
+   "ok": false,
+   "seconds": 35.1
+  },
+  {
+   "step": "origin label of the confirmed run",
+   "ok": true
+  },
+  {
+   "step": "the fake key is in no file SPADE wrote (workspace, checkout, GUI log) nor in the page",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "step": "AI-N50: the model received the cloud phrase, never the local one",
+   "ok": true,
+   "n_calls": 23,
+   "first_200": "You are SPADE's AI assistant, running on a cloud model (openai_compatible/qwen3.5:9b): the messages of this conversation are sent to that provider over the internet, they do not stay on the user's com"
+  }
+ ],
+ "endpoint": {
+  "spade_base_url": "http://127.0.0.1:40691/v1",
+  "forwards_to": "http://127.0.0.1:11434/v1 (the local Ollama, unchanged)"
+ },
+ "page_has_fake_key": false,
+ "worker": "[worker-b00f6017] job-20261206T080829-c058b669 (scenario_sweep) started\n[worker-b00f6017] job-20261206T080829-c058b669 -> completed\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1796544558.571406 1534258 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1796544559.490620 1534258 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n",
+ "experiment_runs_has_fake_key": false,
+ "proxy_summary": {
+  "requests": 23,
+  "chat_calls": 23,
+  "statuses": [
+   200
+  ],
+  "authorization_sent": [
+   "Bearer <redacted, 37 chars>"
+  ],
+  "tokens": [
+   {
+    "prompt_tokens": 1294,
+    "prompt_tokens_details": {
+     "cached_tokens": 1290
+    },
+    "completion_tokens": 185,
+    "total_tokens": 1479
+   },
+   {
+    "prompt_tokens": 2046,
+    "prompt_tokens_details": {
+     "cached_tokens": 1806
+    },
+    "completion_tokens": 105,
+    "total_tokens": 2151
+   },
+   {
+    "prompt_tokens": 2206,
+    "prompt_tokens_details": {
+     "cached_tokens": 2042
+    },
+    "completion_tokens": 101,
+    "total_tokens": 2307
+   },
+   {
+    "prompt_tokens": 2050,
+    "prompt_tokens_details": {
+     "cached_tokens": 2046
+    },
+    "completion_tokens": 362,
+    "total_tokens": 2412
+   },
+   {
+    "prompt_tokens": 2093,
+    "prompt_tokens_details": {
+     "cached_tokens": 1806
+    },
+    "completion_tokens": 259,
+    "total_tokens": 2352
+   },
+   {
+    "prompt_tokens": 2156,
+    "prompt_tokens_details": {
+     "cached_tokens": 2089
+    },
+    "completion_tokens": 454,
+    "total_tokens": 2610
+   },
+   {
+    "prompt_tokens": 2219,
+    "prompt_tokens_details": {
+     "cached_tokens": 2152
+    },
+    "completion_tokens": 471,
+    "total_tokens": 2690
+   },
+   {
+    "prompt_tokens": 3481,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 179,
+    "total_tokens": 3660
+   },
+   {
+    "prompt_tokens": 2512,
+    "prompt_tokens_details": {
+     "cached_tokens": 2215
+    },
+    "completion_tokens": 333,
+    "total_tokens": 2845
+   },
+   {
+    "prompt_tokens": 2986,
+    "prompt_tokens_details": {
+     "cached_tokens": 2508
+    },
+    "completion_tokens": 545,
+    "total_tokens": 3531
+   },
+   {
+    "prompt_tokens": 3882,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 30,
+    "total_tokens": 3912
+   },
+   {
+    "prompt_tokens": 4009,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 87,
+    "total_tokens": 4096
+   },
+   {
+    "prompt_tokens": 4038,
+    "prompt_tokens_details": {
+     "cached_tokens": 4005
+    },
+    "completion_tokens": 56,
+    "total_tokens": 4094
+   },
+   {
+    "prompt_tokens": 3899,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 15,
+    "total_tokens": 3914
+   },
+   {
+    "prompt_tokens": 4031,
+    "prompt_tokens_details": {
+     "cached_tokens": 3895
+    },
+    "completion_tokens": 65,
+    "total_tokens": 4096
+   },
+   {
+    "prompt_tokens": 3557,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 133,
+    "total_tokens": 3690
+   },
+   {
+    "prompt_tokens": 4049,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 47,
+    "total_tokens": 4096
+   },
+   {
+    "prompt_tokens": 3697,
+    "prompt_tokens_details": {
+     "cached_tokens": 3045
+    },
+    "completion_tokens": 223,
+    "total_tokens": 3920
+   },
+   {
+    "prompt_tokens": 3533,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 84,
+    "total_tokens": 3617
+   },
+   {
+    "prompt_tokens": 3906,
+    "prompt_tokens_details": {
+     "cached_tokens": 3529
+    },
+    "completion_tokens": 127,
+    "total_tokens": 4033
+   },
+   {
+    "prompt_tokens": 4065,
+    "prompt_tokens_details": {
+     "cached_tokens": 3529
+    },
+    "completion_tokens": 31,
+    "total_tokens": 4096
+   },
+   {
+    "prompt_tokens": 2050,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 352,
+    "total_tokens": 2402
+   },
+   {
+    "prompt_tokens": 3995,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 57,
+    "total_tokens": 4052
+   }
+  ]
+ }
+}

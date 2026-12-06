@@ -51,6 +51,7 @@ Everything below was read in each provider's official documentation on **2026-12
 - OpenRouter authentication: https://openrouter.ai/docs/api/reference/authentication — `Authorization: Bearer <credential>`, base URL `https://openrouter.ai/api/v1`.
 - OpenRouter logging and retention: https://openrouter.ai/docs/guides/privacy/logging — providers "have their own data retention policies"; a "Zero retention" tier. What OpenRouter itself stores by default is not stated on that page.
 - LM Studio, vLLM: local servers with an OpenAI-compatible API; not verified in this round (no documentation was read for them, and none is installed here). A local server keeps the data on the machine; SPADE still treats any non-Ollama endpoint as "cloud mode" (the warning and the badge are shown), because it cannot verify where the endpoint runs.
+- **Ollama's own OpenAI-compatible endpoint (`http://127.0.0.1:11434/v1`), measured 2026-12-06 (T5, `audit/assistant/b11_local_proxy.md`):** Ollama loads the model with a **4096-token context** there (`/api/ps` `context_length` 4096), because the Chat Completions API cannot set `num_ctx`. SPADE's conversations go past it, and the model then loses the start of the conversation: with qwen3.5:9b, tasks 4 and 5 of BETA_TESTING.md mostly did not reach a proposal. For a local model, use the default local mode (Ollama's native API, 16384 tokens), not this endpoint.
 
 ## What SPADE does not do
 

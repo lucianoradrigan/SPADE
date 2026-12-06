@@ -1,0 +1,6 @@
+{"task": "T5 (round 2026-12-05)", "label": "b11-local-proxy", "date": "2026-12-06", "simulated": true, "b11": "pending (real provider, Luciano's key)",
+ "provider": "openai_compatible", "model": "qwen3.5:9b (whole model on the GPU)", "endpoint": "local Ollama /v1 through a logging pass-through proxy", "key": "fake (sk-test-FAKE-<24 hex>) in OPENAI_COMPATIBLE_API_KEY",
+ "pass1": {"code": "v0.3.0b1", "notice": true, "badge": true, "ai_n50_cloud_phrase_all_calls": "15/15", "cost": "cost unknown (no price for this model)", "task4_proposal": false, "http_400": 2, "task5_proposal": false, "fake_key_hits": 0},
+ "pass2": {"code": "dev 9447c97 (AI-N54 corrected)", "notice": true, "badge": true, "ai_n50_cloud_phrase_all_calls": "23/23", "task4_proposal": true, "task4_seconds": 64.1, "run_confirmed_and_completed": true,
+           "origin_label": "SIMULATED · AI-PLANNED (cloud: openai_compatible/qwen3.5:9b)", "task5_proposal": false, "http_400": 0, "fake_key_hits": 0},
+ "observations": {"ollama_v1_context_length": 4096, "native_context": 16384}, "findings": ["AI-N54"]}
