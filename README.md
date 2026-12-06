@@ -294,7 +294,7 @@ fires it (AI-N02/AI-N08).
 
 ## Installation, step by step
 
-> **Beta v0.3.0b1 (a GitHub pre-release; `main` stays on v0.2.4).** One guide for Linux, Windows and macOS, with the `spade` command (`spade gui`, `spade doctor`, `spade mcp`) and the assistant on your own Ollama: **[docs/INSTALL.md](docs/INSTALL.md)**. Measured hardware needs: [docs/HARDWARE.md](docs/HARDWARE.md). Testing the beta: [docs/BETA_TESTING.md](docs/BETA_TESTING.md); its criteria: [docs/BETA_CHECKLIST.md](docs/BETA_CHECKLIST.md). The Linux guide was followed from scratch in a clean container; Windows and macOS await tests on real computers.
+> **v0.3.0 — stage 1 complete.** What was validated, how, and what was not: **[docs/STAGE1_CLOSURE.md](docs/STAGE1_CLOSURE.md)**. Everything is simulated; the assistant is experimental; cloud models are optional and not benchmarked; Windows and macOS are validated on CI runners following the guide, not yet on users' machines. One guide for Linux, Windows and macOS, with the `spade` command (`spade gui`, `spade doctor`, `spade mcp`): **[docs/INSTALL.md](docs/INSTALL.md)**. Measured hardware needs: [docs/HARDWARE.md](docs/HARDWARE.md). Testing SPADE and sending a report: [docs/BETA_TESTING.md](docs/BETA_TESTING.md).
 
 You need **Python 3.11 or 3.12** (64-bit) and Git. No GPU or CUDA is needed: everything runs on the
 CPU. Pick your operating system below and run the commands **in order**, one block at a time. Each
