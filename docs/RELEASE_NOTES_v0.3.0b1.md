@@ -1,5 +1,7 @@
 # SPADE v0.3.0b1: beta (pre-release)
 
+> **Superseded by v0.3.0b2** (2026-12-06): AI-N53 and AI-N54 corrected; see [RELEASE_NOTES_v0.3.0b2.md](RELEASE_NOTES_v0.3.0b2.md).
+
 **All results are simulated.**
 - SPADE ingests no measured drive data.
 - No `.tflite` file has run on a Raspberry Pi 5 or an ESP32.
