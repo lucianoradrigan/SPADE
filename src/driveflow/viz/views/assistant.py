@@ -5,8 +5,9 @@ Layout (ESPEC_FRONTEND, ADENDA FE-4): the avatar column, the chat column and the
 
 - The loop is called with ``on_event``; every event repaints the avatar in an ``st.empty()``:
   ``thinking`` is painted before the model call.
-- The answer is shown word by word and the avatar's ``beat`` advances every few words (the model's
-  reply arrives whole from Ollama; the streaming is visual only).
+- The answer is shown whole as soon as the turn ends, with its cards (2026-12-06, request of Luciano: the
+  word-by-word animation added 2-5 s after the model had finished, docs/audit/assistant/latency_2026-12-06.md §5);
+  the avatar gets one "speaking" beat.
 - Job progress refreshes in an ``st.fragment(run_every="2s")``. When a job changes state (the
   worker button, or a worker elsewhere), ``Agent.job_updates`` updates the avatar and, for a job that
   ended, adds the assistant's fixed message with the results card to the chat (demo fixes, 2026-11-08).
@@ -44,8 +45,8 @@ V1_REFUSED_CARD = {
               "It uses the v2 plant of the same motor (dc_perm_ex_v2 / dc_pmg132_v2), whose converter models discontinuous conduction.",
               "To run a v1 plant, use the DC Motor page: Parameters → Advanced: plant, load, supply, limits → Plant mode."],
 }
-WORDS_PER_BEAT = 4
-STREAM_DELAY_S = 0.02
+WORDS_PER_BEAT = 4  # no longer used since 2026-12-06 (one speaking beat per answer)
+STREAM_DELAY_S = 0.02  # no longer used since 2026-12-06 (the answer is shown whole); kept because test harnesses set it
 #: FE polish (2026-11-12, ESPEC §1.3): "thinking" stays on screen at least this long, so a fast reply does not flicker.
 MIN_THINKING_S = 0.4
 #: FE polish (2026-11-12): the draft panel's origin chips get a colour; the text stays, so colour is never the only signal.
@@ -237,14 +238,8 @@ def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
     usage = {k: (u1.get(k) or 0) - (u0.get(k) or 0) for k in ("prompt_tokens", "completion_tokens")} if u1 is not None else None
     cards = list(res.cards) + ([V1_REFUSED_CARD] if v1_refused_in(agent.trace.events[n_trace:]) else [])
     with st.chat_message("assistant", avatar=_head()):
-        box = st.empty()
-        words, shown = res.text.split(), []
-        for i, w in enumerate(words):
-            shown.append(w)
-            box.markdown(" ".join(shown))
-            if i % WORDS_PER_BEAT == 0:
-                _paint_all(avatar_slot, beat=i // WORDS_PER_BEAT + 1, speaking=True)
-            time.sleep(STREAM_DELAY_S)
+        st.markdown(res.text)
+        _paint_all(avatar_slot, beat=1, speaking=True)
         if cards:
             _render_cards(cards)
         st.caption(_answered_in(wall_s, usage))

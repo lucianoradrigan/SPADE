@@ -71,6 +71,18 @@ AI-N30 harness fixes (Luciano, 2026-11-08, item 3(b); designed by reading F1.11,
 - loop notes are sent with the ``system`` role, so the model does not answer them as the user's words
   (F1.11 c06, c08, c10, m01).
 
+Speed guards (request of Luciano, 2026-12-06; docs/audit/assistant/latency_2026-12-06.md §6). All three are
+OFF in ``DEFAULT_GUARDS`` and ``GUARDS_OFF``: they change what the user reads or how the model reasons, so they
+are switched on only after the paired F1.13 check (docs/audit/assistant/speed_2026-12-06_criteria.md) and
+Luciano's OK:
+
+- ``proposal_fixed_text``: a turn whose tool calls produced a proposal (propose_*) or a launch (run_*) ends with a
+  fixed sentence (``FIXED_TEXT``) instead of one more model call; the proposal / job card carries the values;
+- ``empty_fixed_text``: a model reply that is empty after the turn changed the draft or produced cards ends with a
+  fixed sentence instead of the extra final call (an empty reply in any other case keeps the final call);
+- ``think_policy``: ``"selective"`` sends ``think: false`` on the tool-choosing calls while the session is in
+  ``undetermined`` or ``question`` mode (routing and documentation look-ups); ``None`` keeps ``think`` as configured.
+
 Notes go to the model as a user-role message marked as coming from SPADE, never from the user; they
 carry no numbers and are not evidence for the draft (the ledger only records real user messages).
 """
@@ -92,10 +104,12 @@ MAX_CONSECUTIVE_ERRORS = 3
 DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "explain_spade": 2}, "final_answer": True,
                   "objective_needs_plant": True, "nudge_draft": True, "nudge_docs": True,
                   "cards": True, "verified_cite": True, "nodoc_rule": True, "glossary_trigger": True,
-                  "spade_answer_cards": True, "strip_draft_numbers": True, "update_draft_retries": 2, "final_think": False, "harness_v2": True}
+                  "spade_answer_cards": True, "strip_draft_numbers": True, "update_draft_retries": 2, "final_think": False, "harness_v2": True,
+                  "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
-              "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False}
+              "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
+              "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None}
 _NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
@@ -109,6 +123,17 @@ NOTES = {
     "nodoc": "You said it is not documented, but search_docs returned results (or you ran fewer than two different queries). Answer from those results and cite them, "
              "or run one more, different search_docs query first.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
+}
+#: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
+FIXED_TEXT = {
+    "proposal": {"en": "Proposal ready: the card and the draft panel show every value and where it comes from. "
+                       "To confirm it, press Run or answer yes; if something should change, tell me.",
+                 "es": "Propuesta lista: la tarjeta y el panel del borrador muestran cada valor y su origen. "
+                       "Para confirmarla, pulsa Run o responde «sí»; si algo debe cambiar, dímelo."},
+    "launch": {"en": "Confirmed. The progress and the results will appear in the card for this request.",
+               "es": "Confirmado. El avance y los resultados aparecerán en la tarjeta de este pedido."},
+    "empty": {"en": "I updated what you see in the cards and the draft panel. Tell me what to change, or ask me to propose it.",
+              "es": "Actualicé lo que ves en las tarjetas y en el panel del borrador. Dime qué cambiar, o pídeme que lo proponga."},
 }
 EMPTY_FALLBACK = "The assistant could not produce an answer; please rephrase. / El asistente no pudo generar una respuesta; reformula el pedido."
 #: fixed assistant messages of Agent.job_updates (no numbers: the results are in the card)
@@ -265,7 +290,10 @@ class Agent:
             names = visible_tools(self.state)
             schemas = [self.tools[n].schema() for n in names if n in self.tools]
             self._emit(ev.LlmCall(phase="start"))
-            reply = self.client.chat(self.messages, schemas, seed=self.seed)
+            if self.guards.get("think_policy") == "selective" and self.state.mode in ("undetermined", "question"):
+                reply = self.client.chat(self.messages, schemas, seed=self.seed, think=False)
+            else:
+                reply = self.client.chat(self.messages, schemas, seed=self.seed)
             res.model_calls += 1
             res.tokens += (reply.prompt_tokens or 0) + (reply.completion_tokens or 0)
             self._emit(ev.LlmCall(phase="end", tokens=(reply.prompt_tokens or 0) + (reply.completion_tokens or 0)))
@@ -303,10 +331,13 @@ class Agent:
                         self._note("cite", res)
                         continue
                 if not reply.text.strip() and self.guards["final_answer"]:
+                    if self.guards.get("empty_fixed_text") and (changed or res.cards):
+                        return self._fixed_answer(res, "empty", asks_spade, user_text)
                     return self._final_answer(res, "empty", stopped=None)
                 res.text = reply.text if reply.text.strip() or not self.guards["final_answer"] else EMPTY_FALLBACK
                 self._postprocess(res, asks_spade, user_text)
                 return res
+            done_kind = None
             for i, call in enumerate(reply.tool_calls):
                 if res.tool_calls >= self.limits["max_tool_calls_per_turn"]:
                     for skipped in reply.tool_calls[i:]:
@@ -324,6 +355,11 @@ class Agent:
                             self._tool_message(skipped, {"error": "not executed: update_draft failed too many times; ask the user"})
                         return self._final_answer(res, "ask", stopped="update_draft_retries")
                 self._emit(ev.ToolCallEvent(phase="end", tool=call.name, ok=not failed))
+                if not failed and isinstance(result, dict) and "error" not in result:
+                    if call.name in ev.PROPOSAL_TOOLS:
+                        done_kind = done_kind or "proposal"
+                    elif call.name in ev.LAUNCH_TOOLS and result.get("job_id"):
+                        done_kind = "launch"
                 self._emit_outcome(call.name, result, failed)
                 self._tool_message(call, result)
                 errors_in_row = errors_in_row + 1 if failed else 0
@@ -331,6 +367,8 @@ class Agent:
                     for skipped in reply.tool_calls[i + 1:]:
                         self._tool_message(skipped, {"error": "not executed: the turn stopped after repeated errors"})
                     return self._stop(res, "errors")
+            if done_kind and self.guards.get("proposal_fixed_text"):
+                return self._fixed_answer(res, done_kind, asks_spade, user_text)
 
     def _execute(self, call: ToolCall) -> tuple[dict, bool]:
         if call.error:
@@ -493,6 +531,16 @@ class Agent:
             if c and c["title"] not in have:
                 res.cards.append(c)
                 have.add(c["title"])
+
+    def _fixed_answer(self, res: TurnResult, kind: str, asks_spade: bool, user_text: str) -> TurnResult:
+        """Speed guards: end the turn with FIXED_TEXT[kind] (no model call), then the usual post-processing."""
+        from driveflow.assistant import answer
+
+        res.text = FIXED_TEXT[kind][answer.language(user_text)]
+        self.trace.add("fixed_answer", what=kind, text=res.text)
+        self.messages.append({"role": "assistant", "content": res.text})
+        self._postprocess(res, asks_spade, user_text)
+        return res
 
     def _final_answer(self, res: TurnResult, note: str, stopped: str | None) -> TurnResult:
         """One model call WITHOUT tools so the user gets an answer with what the turn has (guard
