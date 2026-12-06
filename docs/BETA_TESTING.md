@@ -1,6 +1,6 @@
-# Testing the SPADE beta (v0.3.0b2) in 20 minutes
+# Testing SPADE (v0.3.0) in 20 minutes
 
-> Install the beta **v0.3.0b2** (a GitHub pre-release: <https://github.com/lucianoradrigan/SPADE/releases/tag/v0.3.0b2>; `git checkout v0.3.0b2`, see [INSTALL.md](INSTALL.md)). β5 (Windows) and β6 (macOS) are tested on it. `spade doctor` shows the version (0.3.0b2); write it in the report.
+> Install **v0.3.0**, the stable release that closes stage 1 (<https://github.com/lucianoradrigan/SPADE/releases/tag/v0.3.0>; `git checkout v0.3.0`, see [INSTALL.md](INSTALL.md)). The beta reports of stage 2, including β5 (Windows) and β6 (macOS) on real machines, are made on it. `spade doctor` shows the version (0.3.0); write it in the report.
 
 Thank you for trying SPADE. This page tells you what to try, how to write the report, and where to send it. Install SPADE first with [INSTALL.md](INSTALL.md).
 
@@ -58,10 +58,10 @@ These two checks are part of the beta criteria (`BETA_CHECKLIST.md`). Claude Cod
 
 ### β12 by hand (5 minutes)
 
-**1. Register SPADE in your Claude Code.** Do it once, in a SPADE folder checked out at the beta:
+**1. Register SPADE in your Claude Code.** Do it once, in a SPADE folder checked out at `v0.3.0`:
 
 ```bash
-cd /path/to/SPADE && git fetch --tags && git checkout v0.3.0b2
+cd /path/to/SPADE && git fetch --tags && git checkout v0.3.0
 uv pip install -e ".[viz]"
 claude mcp add --transport stdio spade -- /path/to/SPADE/.venv/bin/spade mcp
 ```
@@ -103,7 +103,7 @@ read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
 - Alternative: run `export HISTCONTROL=ignorespace` first, then type the export with a leading space (` export ANTHROPIC_API_KEY=...`). A line that starts with a space is not saved.
 - To check that it is loaded without showing it: `[ -n "$ANTHROPIC_API_KEY" ] && echo loaded`.
 
-**2. In the same terminal,** go to the SPADE folder at `v0.3.0b2`, install the cloud extra and start Claude Code:
+**2. In the same terminal,** go to the SPADE folder at `v0.3.0`, install the cloud extra and start Claude Code:
 
 ```bash
 cd /path/to/SPADE && uv pip install -e ".[viz,cloud]"

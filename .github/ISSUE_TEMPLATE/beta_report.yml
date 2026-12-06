@@ -43,7 +43,7 @@ body:
     attributes:
       label: SPADE version
       description: The first lines of `spade doctor` ("spade package"), or the tag or commit you installed.
-      placeholder: "0.3.0b2"
+      placeholder: "0.3.0"
     validations:
       required: true
   - type: dropdown
