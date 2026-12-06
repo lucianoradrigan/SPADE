@@ -149,6 +149,11 @@ def _render_cards(cards: list) -> None:
             for ln in c.get("lines", []):
                 if ln:
                     st.text(ln)  # verbatim: never interpreted as markdown
+            for sec in c.get("sections", []):  # AI-N52 (D1 of 2026-12-05): e.g. "Defaults used (N)", collapsed
+                with st.expander(sec["title"], expanded=False):
+                    for ln in sec.get("lines", []):
+                        if ln:
+                            st.text(ln)
 
 
 def _answered_in(wall_s: float, usage: dict | None = None) -> str:

@@ -265,6 +265,51 @@ def test_a_whole_assistant_turn_in_the_browser(browser, replay_gui):
         page.context.close()
 
 
+STOCK = ["motor_parameter_overrides", "load_torque_nm", "dc_supply_v", "dc_limit_overrides"]
+
+
+@pytest.fixture(scope="module")
+def defaults_gui(env, tmp_path_factory):
+    """AI-N52 in the GUI (D1 of 2026-12-05): a turn that accepts the stock motor with use_defaults, then proposes."""
+    cas = tmp_path_factory.mktemp("cassette_n52") / "turn.json"
+    exchanges = [_reply("", _call("set_mode", mode="configuration"), _call("update_draft", ops=OPS + [{"op": "use_defaults", "fields": STOCK}])),
+                 _reply("", _call("propose_experiments")), _reply("Please check the proposal and press Run.")]
+    cas.write_text(json.dumps({"format": 1, "exchanges": exchanges}), encoding="utf-8")
+    proc, base = _start([sys.executable, str(ROOT / "tests" / "browser" / "replay_server.py"), str(cas), str(_free_port())], env)
+    yield base
+    _stop(proc)
+
+
+def test_ai_n52_defaults_used_in_the_browser(browser, defaults_gui):
+    """The proposal card's "Defaults used (N)" section is collapsed; opened, it shows each default with its value and
+    origin, including those accepted with use_defaults."""
+    page = _open(browser, defaults_gui, "assistant")
+    try:
+        page.wait_for_selector(".rad-root", state="attached", timeout=120000)
+        box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
+        box.fill("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.1 s.")
+        box.press("Enter")
+        t0 = time.time()
+        while time.time() - t0 < 180 and "Please check the proposal" not in _main_text(page):
+            page.wait_for_timeout(1000)
+        _settle(page)
+        assert "Proposal: 1 experiment(s) on dc_perm_ex_v2 (PI)" in _main_text(page)
+        exp = page.locator("[data-testid='stExpander']").filter(has_text="Defaults used (")
+        assert exp.count() == 1, "no 'Defaults used (N)' section on the proposal card"
+        assert "accepted with use_defaults" not in _main_text(page), "the section must start collapsed"
+        exp.locator("summary").first.click()
+        page.wait_for_timeout(1500)
+        inner = exp.first.inner_text()
+        for f in STOCK:
+            assert f + ":" in inner, f
+        assert "r_a 0.016" in inner and inner.count("origin DEFAULT (accepted with use_defaults)") == len(STOCK)
+        if os.environ.get("SPADE_BROWSER_SHOTS"):  # evidence screenshot, only when asked for
+            page.screenshot(path=str(Path(os.environ["SPADE_BROWSER_SHOTS"]) / "ai_n52_defaults_used.png"), full_page=True)
+        assert not _exceptions(page)
+    finally:
+        page.context.close()
+
+
 @pytest.fixture(scope="module")
 def recovered_error_gui(env, tmp_path_factory):
     """AI-N49 (round 2026-12-02, D3): a turn where one update_draft call fails and the model recovers."""
