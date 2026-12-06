@@ -104,8 +104,12 @@ def card_from_tool(name: str, arguments: dict, result: dict) -> list:
             lines.append(f"estimated CPU: {cost.get('est_cpu_s')} s ({cost.get('basis', '')})")
         lines += [f"assumption: {a}" for a in result.get("assumptions", [])]
         lines += warning_lines(result)
-        return [{"tool": name, "title": f"Proposal: {len(result.get('experiments', []))} experiment(s) on {result.get('plant')} ({result.get('controller_type')})",
-                 "source": "propose_experiments (draft)", "lines": lines}]
+        card = {"tool": name, "title": f"Proposal: {len(result.get('experiments', []))} experiment(s) on {result.get('plant')} ({result.get('controller_type')})",
+                "source": "propose_experiments (draft)", "lines": lines}
+        used = result.get("defaults_used") or []
+        if used:  # AI-N52 in the GUI (decision D1 of 2026-12-05): a collapsed section, one line per default
+            card["sections"] = [{"title": f"Defaults used ({len(used)})", "lines": [default_line(d) for d in used]}]
+        return [card]
     if name == "propose_tuning":
         # Demo fixes (2026-11-08): the requirements and their values are shown HERE, one line each,
         # not by the model's text (answer.strip_draft_numbers removes them from it).
@@ -159,10 +163,27 @@ def plants_named(text: str) -> list:
     return [p for p in NATIVE_PLANTS if re.search(rf"\b{re.escape(p)}\b", text or "")]
 
 
+def default_line(d: dict) -> str:
+    """One entry of a proposal's ``defaults_used``: field, value, unit and origin (AI-N52, D1 of 2026-12-05)."""
+    v = d.get("value")
+    if v is None:  # e.g. dc_supply_v: the plant builder sets it (its source says how)
+        value = "set by the plant"
+    elif isinstance(v, dict):
+        value = ", ".join(f"{k} {x}" for k, x in v.items()) or "—"
+    else:
+        value = _fmt(v) if isinstance(v, list) else str(v)
+    unit = f" {d['unit']}" if d.get("unit") and v is not None and not isinstance(v, dict) else ""
+    how = "accepted with use_defaults" if d.get("accepted_with") == "use_defaults" else "not set, SPADE default"
+    return f"{d.get('field')}: {value}{unit} · origin DEFAULT ({how}) · source {d.get('source') or '—'}"
+
+
 def render_text(cards: list) -> str:
     out = []
     for c in cards:
         out.append(f"┌ {c['title']}  [source: {c['source']}]")
         out += [f"│ {ln}" for ln in c["lines"] if ln]
+        for sec in c.get("sections", []):
+            out.append(f"│ {sec['title']}:")
+            out += [f"│   {ln}" for ln in sec["lines"] if ln]
         out.append("└")
     return "\n".join(out)
