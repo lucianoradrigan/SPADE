@@ -1,4 +1,4 @@
-# SPADE beta v0.3.0b1: criteria and their state
+# SPADE beta (v0.3.0b1, v0.3.0b2) and stage 1 closure (v0.3.0): criteria and their state
 
 Round 2026-12-01, task C8 (decision D7: everything is prepared; **the beta tag is not created** until Luciano's own tests on a real Windows and a real macOS computer). Each criterion says how it is checked and where its evidence is. **Everything SPADE produces is simulated.**
 
@@ -18,6 +18,13 @@ State on 2026-12-03 (pre-release `v0.3.0b1-rc1` = `d0efb79` on `dev`: v0.2.4 + c
 | β10 | Known issues listed (AI-N28, AI-N30, AI-N36, ESP32, envelopes, all simulated) | Draft notes | **met** | `RELEASE_NOTES_v0.3.0b1.md` (DRAFT) |
 | β11 | Cloud mode with a **real** provider and a real key (round 2026-12-02, D11) | **Manual, Luciano, with his own key**: `export ANTHROPIC_API_KEY=...` (or another provider's), `spade doctor --check-cloud`, the Assistant page in cloud mode for tasks 4–5 of BETA_TESTING.md; then `python experiments/benchmark_assistant_providers.py --max-usd 2` | **pending (real provider, Luciano's key)**. β11-local-proxy (2026-12-06, a proxy, not this criterion): cloud mode against the local Ollama's /v1 with a fake key: notice, badge, AI-N50 phrase, cost without an invented price, origin label of a confirmed run and no key in any written file all checked; found AI-N54 (corrected after the tag) | `audit/assistant/b11_local_proxy.md`; `audit/assistant/providers_benchmark.md` (not executed: no API keys) |
 | β12 | MCP with a real client, a launch **accepted** interactively | The real Claude Code TUI: on `v0.3.0b1-rc1` (2026-12-04) and on `v0.3.0b1` (2026-12-06, T4). Accept queued 1 job; a repeated launch (answer `NOTHING_TO_CONFIRM`, AI-N51 resolved) and a Decline launched nothing | **met (agent-operated); human pass pending**: the keys in the real dialog were pressed by Claude Code (the agent), not by a person. Luciano's own pass: `BETA_TESTING.md`, "β12 by hand (5 minutes)" | `audit/assistant/b12_claude_code_interactive.md`, `audit/assistant/b12_recheck_2026-12-05.md` |
+
+**Closure of stage 1 (2026-12-06, decisions D3 and D4 of Luciano):** β5, β6, β11 and the human pass of β12 **do not block** `v0.3.0`. They move to stage 2, as beta reports. Their evidence stays what it is:
+- **β5, β6: proxy.** GitHub's Windows and macOS (Apple Silicon) runners, following INSTALL.md word for word; the notes say "Windows and macOS validated on CI runners following INSTALL.md; not yet on users' machines."
+- **β11: not executed: no API key.** The cloud is "not benchmarked". Only the local proxy without a key was run.
+- **β12: met (agent-operated); human pass pending.**
+
+None of them is marked met by a proxy or by the agent. Summary with every evidence type: [STAGE1_CLOSURE.md](STAGE1_CLOSURE.md) §2. Betas: `v0.3.0b1` and `v0.3.0b2` (pre-releases; gates `audit/release/v0.3.0b2_gates.md`); stable: `v0.3.0` (gates `audit/release/v0.3.0_gates.md`).
 
 **Verdict (2026-12-04): β1–β4, β7–β10 and β12 (agent-operated) are met. Still pending, and they cannot be done on this Linux machine: β5 and β6 (real Windows and macOS) and β11 (a real cloud provider: no API key in the environment). Pre-release `v0.3.0b1-rc1` published; final tag `v0.3.0b1` not created.**
 
