@@ -29,10 +29,14 @@ SCRIPTS = {
     "objective": ["I want the DC motor's speed overshoot below 4 %; tune the PI", "yes, propose it"],
     "docs": ["What is S-21 and which plants does it affect?"],
 }
+if os.environ.get("LAT_SCRIPTS"):
+    SCRIPTS = json.loads(os.environ["LAT_SCRIPTS"])
 out_path = sys.argv[1]; variant = sys.argv[2] if len(sys.argv) > 2 else "baseline"
 cfg = load_config()
 VARIANTS = {"baseline": {}, "keep_alive": {"_keep_alive": "30m"}, "think_off": {"think": False}}
 cfg.update(VARIANTS.get(variant, {}))
+if os.environ.get("LAT_BASE_URL"):
+    cfg["base_url"] = os.environ["LAT_BASE_URL"]  # a private Ollama instance (server-settings experiments)
 if variant == "constant_tools":  # EXPERIMENT ONLY: the model sees every tool, in a fixed order; check_call stays strict
     from driveflow.assistant.core import loop as _loop
     from driveflow.assistant import catalog as _c, objective as _o, tools as _t

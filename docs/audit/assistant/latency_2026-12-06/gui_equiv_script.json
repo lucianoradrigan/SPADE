@@ -1,0 +1,192 @@
+{
+ "variant": "baseline",
+ "placement_before": {
+  "placement": "gpu",
+  "size": 6147423600,
+  "size_vram": 6147423600,
+  "gpu_fraction": 1.0,
+  "reason": "the whole model is on the GPU"
+ },
+ "turns": [
+  {
+   "script": "gui_equiv",
+   "user": "Simulate the stock DC motor with a PI controller at 100 rad/s for 0.5 s.",
+   "wall_s": 15.53,
+   "llm_wall_s": 15.41,
+   "other_s": 0.12,
+   "n_calls": 6,
+   "proposal": true,
+   "text": "Here is the simulation proposal for your confirmation:\n- **Plant**: dc_perm_ex_v2 (Permanently excited DC motor, stock parameters)\n- **Controller**: PI\n- **Defa",
+   "calls": [
+    {
+     "wall_s": 3.6616835669847205,
+     "think": true,
+     "tools": 5,
+     "n_messages": 2,
+     "keep_alive": null,
+     "load_s": 0.001271455,
+     "prompt_tokens": 1259,
+     "prompt_s": 0.080387,
+     "out_tokens": 168,
+     "out_s": 2.918122,
+     "thinking_chars": 588,
+     "content_chars": 0,
+     "tool_calls": [
+      "set_mode"
+     ]
+    },
+    {
+     "wall_s": 0.9248307690140791,
+     "think": true,
+     "tools": 9,
+     "n_messages": 4,
+     "keep_alive": null,
+     "load_s": 0.00271722,
+     "prompt_tokens": 2011,
+     "prompt_s": 0.107986,
+     "out_tokens": 32,
+     "out_s": 0.552878,
+     "thinking_chars": 0,
+     "content_chars": 0,
+     "tool_calls": [
+      "recommend_plant"
+     ]
+    },
+    {
+     "wall_s": 1.2079511299962178,
+     "think": true,
+     "tools": 9,
+     "n_messages": 6,
+     "keep_alive": null,
+     "load_s": 0.002263022,
+     "prompt_tokens": 2161,
+     "prompt_s": 0.176909,
+     "out_tokens": 58,
+     "out_s": 1.009653,
+     "thinking_chars": 105,
+     "content_chars": 0,
+     "tool_calls": [
+      "describe_plant"
+     ]
+    },
+    {
+     "wall_s": 4.145345312019344,
+     "think": true,
+     "tools": 9,
+     "n_messages": 8,
+     "keep_alive": null,
+     "load_s": 0.004647523,
+     "prompt_tokens": 4384,
+     "prompt_s": 0.749537,
+     "out_tokens": 189,
+     "out_s": 3.353358,
+     "thinking_chars": 203,
+     "content_chars": 0,
+     "tool_calls": [
+      "update_draft"
+     ]
+    },
+    {
+     "wall_s": 1.3048534039990045,
+     "think": true,
+     "tools": 10,
+     "n_messages": 10,
+     "keep_alive": null,
+     "load_s": 0.002168582,
+     "prompt_tokens": 5216,
+     "prompt_s": 0.079515,
+     "out_tokens": 38,
+     "out_s": 0.651065,
+     "thinking_chars": 94,
+     "content_chars": 0,
+     "tool_calls": [
+      "propose_experiments"
+     ]
+    },
+    {
+     "wall_s": 4.1621614480391145,
+     "think": true,
+     "tools": 11,
+     "n_messages": 12,
+     "keep_alive": null,
+     "load_s": 0.001937502,
+     "prompt_tokens": 5961,
+     "prompt_s": 0.084566,
+     "out_tokens": 199,
+     "out_s": 3.543893,
+     "thinking_chars": 88,
+     "content_chars": 526,
+     "tool_calls": []
+    }
+   ]
+  },
+  {
+   "script": "gui_equiv",
+   "user": "What is S-21 and which plants does it affect?",
+   "wall_s": 15.05,
+   "llm_wall_s": 14.23,
+   "other_s": 0.82,
+   "n_calls": 3,
+   "proposal": true,
+   "text": "Based on the documentation, **S-21** refers to a suspected model limitation in the one-quadrant converter (ContOneQuadrantConverter):\n- **What it is**: When the",
+   "calls": [
+    {
+     "wall_s": 2.4642635679920204,
+     "think": true,
+     "tools": 11,
+     "n_messages": 14,
+     "keep_alive": null,
+     "load_s": 0.003283178,
+     "prompt_tokens": 6141,
+     "prompt_s": 0.10949,
+     "out_tokens": 103,
+     "out_s": 1.815424,
+     "thinking_chars": 299,
+     "content_chars": 0,
+     "tool_calls": [
+      "search_docs"
+     ]
+    },
+    {
+     "wall_s": 3.483675479015801,
+     "think": true,
+     "tools": 11,
+     "n_messages": 16,
+     "keep_alive": null,
+     "load_s": 0.004932682,
+     "prompt_tokens": 7439,
+     "prompt_s": 0.472399,
+     "out_tokens": 163,
+     "out_s": 2.921075,
+     "thinking_chars": 498,
+     "content_chars": 0,
+     "tool_calls": [
+      "search_docs"
+     ]
+    },
+    {
+     "wall_s": 8.28350598999532,
+     "think": true,
+     "tools": 11,
+     "n_messages": 18,
+     "keep_alive": null,
+     "load_s": 0.002243852,
+     "prompt_tokens": 8167,
+     "prompt_s": 0.35238,
+     "out_tokens": 424,
+     "out_s": 7.850763,
+     "thinking_chars": 788,
+     "content_chars": 887,
+     "tool_calls": []
+    }
+   ]
+  }
+ ],
+ "placement_after": {
+  "placement": "gpu",
+  "size": 6147423600,
+  "size_vram": 6147423600,
+  "gpu_fraction": 1.0,
+  "reason": "the whole model is on the GPU"
+ }
+}
