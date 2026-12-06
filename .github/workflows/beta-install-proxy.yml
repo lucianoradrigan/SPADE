@@ -14,12 +14,6 @@
 name: beta-install-proxy
 
 on:
-  # TEMPORARY (removed in the next commit): GitHub dispatches a workflow by hand only once it is known, and a workflow is
-  # known only from the default branch (main, which this round may not push to) or after one run. This push trigger,
-  # limited to this one branch, gives it that one run; it never fires on dev, main or any other branch.
-  push:
-    branches: [feat/T6-install-ci-proxy]
-    paths: [.github/workflows/beta-install-proxy.yml]
   workflow_dispatch:
     inputs:
       ref:
