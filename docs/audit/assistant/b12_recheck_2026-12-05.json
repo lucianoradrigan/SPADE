@@ -1,0 +1,7 @@
+{"task": "T4 (round 2026-12-05)", "date": "2026-12-06", "simulated": true, "operator": "agent-operated (Claude Code agent through a pseudo-terminal; no person)",
+ "client": "Claude Code 2.1.337, real TUI, default permission mode, --strict-mcp-config", "spade": "v0.3.0b1 (3b562ea)",
+ "steps": [{"step": 1, "what": "propose with use_defaults, no launch", "defaults_used_shown": true, "jobs": 0},
+           {"step": 2, "what": "launch, Accept", "dialog": true, "jobs": 1},
+           {"step": 3, "what": "run_experiments again without a new proposal", "spade_answer": "NOTHING_TO_CONFIRM (+ one confirmation launches once)", "client_said_disabled": false, "jobs": 1},
+           {"step": 4, "what": "new proposal, Decline", "dialog": true, "jobs": 1}],
+ "ai_n51_resolved_with_real_client": true, "ai_n52_defaults_reach_client": true, "b12": "met (agent-operated); human pass pending"}
