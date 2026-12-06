@@ -294,7 +294,7 @@ fires it (AI-N02/AI-N08).
 
 ## Installation, step by step
 
-> **Beta v0.3.0b1 (in preparation, not released).** One guide for Linux, Windows and macOS, with the `spade` command (`spade gui`, `spade doctor`, `spade mcp`) and the assistant on your own Ollama: **[docs/INSTALL.md](docs/INSTALL.md)**. Measured hardware needs: [docs/HARDWARE.md](docs/HARDWARE.md). Testing the beta: [docs/BETA_TESTING.md](docs/BETA_TESTING.md); its criteria: [docs/BETA_CHECKLIST.md](docs/BETA_CHECKLIST.md). The Linux guide was followed from scratch in a clean container; Windows and macOS await tests on real computers.
+> **Beta v0.3.0b1 (a GitHub pre-release; `main` stays on v0.2.4).** One guide for Linux, Windows and macOS, with the `spade` command (`spade gui`, `spade doctor`, `spade mcp`) and the assistant on your own Ollama: **[docs/INSTALL.md](docs/INSTALL.md)**. Measured hardware needs: [docs/HARDWARE.md](docs/HARDWARE.md). Testing the beta: [docs/BETA_TESTING.md](docs/BETA_TESTING.md); its criteria: [docs/BETA_CHECKLIST.md](docs/BETA_CHECKLIST.md). The Linux guide was followed from scratch in a clean container; Windows and macOS await tests on real computers.
 
 You need **Python 3.11 or 3.12** (64-bit) and Git. No GPU or CUDA is needed: everything runs on the
 CPU. Pick your operating system below and run the commands **in order**, one block at a time. Each
@@ -678,7 +678,7 @@ SPADE was created by the authors below. **If you use SPADE in your work, please 
 | **Hugues Renaudineau, PhD** | Energy Transition Center, Faculty of Engineering, Universidad San Sebastian, Valdivia, Chile | <hugues.renaudineau@uss.cl> |
 
 ```text
-L. Radrigan, A. S. Morales, F. Ruiz, J. Rodriguez, and H. Renaudineau, "SPADE: Simulation Platform for Analysis, Diagnosis & Electric drives," version 0.2.4, 2026. [Online]. Available: https://github.com/lucianoradrigan/SPADE
+L. Radrigan, A. S. Morales, F. Ruiz, J. Rodriguez, and H. Renaudineau, "SPADE: Simulation Platform for Analysis, Diagnosis & Electric drives," version 0.3.0b1, 2026. [Online]. Available: https://github.com/lucianoradrigan/SPADE
 ```
 
 ```bibtex
@@ -686,7 +686,7 @@ L. Radrigan, A. S. Morales, F. Ruiz, J. Rodriguez, and H. Renaudineau, "SPADE: S
   author = {Radrigan, Luciano and Morales, Anibal S. and Ruiz, Felipe and Rodriguez, Jose and Renaudineau, Hugues},
   title  = {{SPADE}: Simulation Platform for Analysis, Diagnosis \& Electric drives},
   year   = {2026},
-  note   = {Version 0.2.4},
+  note   = {Version 0.3.0b1},
   url    = {https://github.com/lucianoradrigan/SPADE}
 }
 ```

@@ -1,3 +1,5 @@
+> **Superseded by v0.3.0b1** (2026-12-05): [RELEASE_NOTES_v0.3.0b1.md](RELEASE_NOTES_v0.3.0b1.md).
+
 # SPADE v0.3.0b1-rc1: release candidate of the beta (pre-release)
 
 **All results are simulated.**

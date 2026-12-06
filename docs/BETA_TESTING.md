@@ -1,6 +1,6 @@
-# Testing the SPADE beta (v0.3.0b1-rc1) in 20 minutes
+# Testing the SPADE beta (v0.3.0b1) in 20 minutes
 
-> Install the release candidate **v0.3.0b1-rc1** (a GitHub pre-release of 2026-12-03: <https://github.com/lucianoradrigan/SPADE/releases/tag/v0.3.0b1-rc1>; `git checkout v0.3.0b1-rc1`, see [INSTALL.md](INSTALL.md)). β5 (Windows) and β6 (macOS) are tested on it (decision D12, 2026-12-02). In the report, write **v0.3.0b1-rc1** as the SPADE version: the package itself still says 0.2.4.
+> Install the beta **v0.3.0b1** (a GitHub pre-release: <https://github.com/lucianoradrigan/SPADE/releases/tag/v0.3.0b1>; `git checkout v0.3.0b1`, see [INSTALL.md](INSTALL.md)). β5 (Windows) and β6 (macOS) are tested on it. `spade doctor` shows the version (0.3.0b1); write it in the report.
 
 Thank you for trying SPADE. This page tells you what to try, how to write the report, and where to send it. Install SPADE first with [INSTALL.md](INSTALL.md).
 
