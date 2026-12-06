@@ -261,7 +261,9 @@ def check_hardware(ram_gb: float | None = None, gpus: list[dict] | None = None, 
     if ram is None:
         out.append(Check("ram", "OK", "unknown (cannot be detected here without extra dependencies)", data={"ram_gb": None}))
     elif ram < REQUIREMENTS["ram_gb_min"]:
-        out.append(Check("ram", "WARN", f"{ram:.1f} GB, below the {REQUIREMENTS['ram_gb_min']:.0f} GB the assistant needs (docs/HARDWARE.md)",
+        # AI-N53 (2026-12-06): 15.96 GB printed as "16.0 GB, below the 16 GB" read as a contradiction; never round up to the limit
+        shown = f"{ram:.1f}" if round(ram, 1) < REQUIREMENTS["ram_gb_min"] else f"{int(ram * 100) / 100:.2f}"
+        out.append(Check("ram", "WARN", f"{shown} GB, below the {REQUIREMENTS['ram_gb_min']:.0f} GB the assistant needs (docs/HARDWARE.md)",
                          "Simulations and the GUI work; the assistant may not load or may be very slow", {"ram_gb": round(ram, 1)}))
     else:
         out.append(Check("ram", "OK", f"{ram:.1f} GB", data={"ram_gb": round(ram, 1)}))
