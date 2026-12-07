@@ -1,0 +1,18 @@
+[
+ {
+  "user": "Simulate the stock DC motor with a PI controller at 100 rad/s for 0.5 s.",
+  "agent_wall_s": 22.1,
+  "bubble_s": 22.35083246231079,
+  "caption_s": 22.361426830291748,
+  "gui_overhead_s": 0.26,
+  "words_in_last_message": 145
+ },
+ {
+  "user": "What is S-21 and which plants does it affect?",
+  "agent_wall_s": 12.1,
+  "bubble_s": 12.435461044311523,
+  "caption_s": 12.487070083618164,
+  "gui_overhead_s": 0.39,
+  "words_in_last_message": 553
+ }
+]
