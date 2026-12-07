@@ -271,6 +271,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N52 | Low | Incomplete proposal (assistant and MCP) | **Corrected (2026-12-04, authorized by Luciano)** (§13.25): fields accepted with `use_defaults` (the stock DC motor's parameters, load torque, supply, limits) disappeared from the proposal the user confirms. They are now listed in `defaults_used` with value, unit, source and `accepted_with: use_defaults`; the run and the experiment rows are unchanged. `tests/assistant/test_ai_n52_use_defaults_in_proposal.py` |
 | AI-N53 | Low | Contradictory hardware message (`spade doctor`) | **Corrected after v0.3.0b1 (2026-12-06; in v0.3.0b2)** (§13.26): on GitHub's windows-latest runner (β5/β6-CI-proxy) doctor said "16.0 GB, below the 16 GB the assistant needs": the RAM was just under 16 GB and was printed rounded up. Now a value that would round to the limit is printed with two decimals, truncated ("15.99 GB"). The threshold is unchanged. `tests/test_doctor.py::test_ai_n53_*` |
 | AI-N54 | Medium | Cloud mode stops with OpenAI-compatible providers | **Corrected after v0.3.0b1 (2026-12-06; in v0.3.0b2)** (§13.27): after an empty model reply (no text, no tool calls), the next Chat Completions request carried an assistant message with `content: null` and no `tool_calls`. Ollama's /v1 refused it (HTTP 400 "invalid message content type: <nil>"), and the turn ended in an error. OpenAI's API requires content in that case too. Now such a message goes as `""`. `tests/assistant/test_ai_n54_openai_empty_assistant.py` |
+| AI-N55 | Medium | The assistant could not say how SPADE works, refused general theory, and asked for made-up values on a request it cannot simulate | **Fix under check (2026-12-07, branch `feat/assistant-robustness`)** (§13.28): no catalog entry for SPADE as a whole (the cards showed the model's own note, an audit table and a planning document quoting the system prompt); general theory answered "not documented"; for an induction motor the model asked for nominal values instead of naming the substitutes. Pre-registered check: `docs/audit/assistant/ai_n55_robustness_criteria.md`. `tests/assistant/test_ai_n55_robustness.py` |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1195,3 +1196,23 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
 - **Correction (branch `feat/AI-N54-openai-empty-assistant`, after the tag):** an empty assistant message without tool calls is sent with content `""`. Re-running the same four turns gave no 400. No prompt, tool or threshold changed.
 - **Release:** not in `v0.3.0b1`; included in `v0.3.0b2`.
 - **Tests:** `tests/assistant/test_ai_n54_openai_empty_assistant.py` (3).
+
+### 13.28 AI-N55 — "how does SPADE work", general theory and not-simulable requests · **Medium** · **Fix under check (2026-12-07)**
+
+- **Found:** 2026-12-07 by Luciano in the Assistant page. He asked "how i work spade? what kind of simulation i can do?", and the assistant answered with one sentence plus cards. The cards were the model's own note ("say so, do not answer from general knowledge"), a table of `docs/audit/release/fresh_clone.md`, and a section of `docs/planning/PLAN_AGENTE_ASISTENTE_2026-11-02.md` that quotes the system prompt.
+- **Reproduced** without a browser, same model:
+  - "What is field-oriented control…" got "no specific information".
+  - "Simula el motor de inducción con FOC" got questions about the motor's nominal speed, torque and voltage, although `recommend_plant` had returned "not simulated; closest pmsm_v1, dc_perm_ex_v2".
+- **Cause:**
+  - `assistant_catalog.yaml` had no entry for SPADE as a whole.
+  - The prompt and the catalog's note allowed only answers from SPADE's documents, so general theory was refused by design (round 3).
+  - In question mode the visible text is cut to one checked sentence.
+  - No guard used the not-simulable result in the text.
+- **Requirement (Luciano, 2026-12-07):** answer theory in English and Spanish; run the simulations asked in writing; ask for the required values the user did not give.
+- **Fix (branch `feat/assistant-robustness`):**
+  - an overview entry built from the code;
+  - `docs/planning/` excluded from search;
+  - a "General theory" section in the prompt;
+  - guards `theory_answers` and `not_simulable_text`.
+  - Details and the pre-registered check are in `docs/audit/assistant/ai_n55_robustness_criteria.md`.
+- **Tests:** `tests/assistant/test_ai_n55_robustness.py`.

@@ -382,6 +382,16 @@ entries:
     assistant_can_drive: false
     docs: [README.md]
 
+  # ------------------------------------------------------------------ SPADE as a whole (AI-N55, 2026-12-07)
+  spade:
+    kind: overview
+    title: "SPADE"
+    what: "SPADE is a simulation platform for electric drives and power converters. Every result is SIMULATED (no real hardware). From the chat: describe what you want to simulate; the assistant records the values in the draft panel (each with its origin), asks for the required values you did not give, shows a proposal card, and runs it only after you confirm (Run button or yes). Results appear in a card and in Experiment Runs."
+    when: "To start: name a plant and a controller (e.g. the stock DC motor with PI at 100 rad/s for 0.2 s), or a goal to tune (e.g. speed overshoot below 5 %). The plants and controllers you can simulate from the chat are listed below; the GUI pages offer more."
+    implemented_by: [driveflow.assistant.catalog]
+    assistant_can_drive: true
+    docs: [README.md]
+
 not_simulable:
   - topic: induction motor
     why: "No induction-motor plant in SPADE today (planned after phase 2)."

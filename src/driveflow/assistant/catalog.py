@@ -30,7 +30,12 @@ MAX_HITS = 5
 #: feed those errors back (F1.1 round 3).
 #: AI-N30 (2026-11-08): the harness-fix evidence quotes F1.11's requests too.
 #: docs/archive/: superseded documents (decision C4, 2026-11-09) must not be cited as SPADE's current state.
-EXCLUDED_DOCS = re.compile(r"docs/audit/assistant/(f1_1|ai_n30_)|docs/archive/")
+#: docs/planning/ (AI-N55, 2026-12-07): plans, not SPADE's current state; one of them quotes the assistant's system prompt.
+EXCLUDED_DOCS = re.compile(r"docs/audit/assistant/(f1_1|ai_n30_)|docs/archive/|docs/planning/")
+#: AI-N55: what the model is told when the catalog has no entry (general theory may be explained, labelled as such)
+NOT_IN_CATALOG_NOTE = ("not documented in SPADE's catalog. If the question is about SPADE itself (a feature, page, plant or result), say you do not have it "
+                       "documented; search_docs may find a mention. If it is general engineering theory (e.g. how FOC or MPC works), you may explain "
+                       "it briefly as general background, say that it is general background and not SPADE's documentation, and give no numbers about SPADE.")
 
 
 @lru_cache(maxsize=1)
@@ -65,8 +70,10 @@ def explain_spade(state: SessionState, topic: str) -> dict:
         matches = [k for k, e in cat["entries"].items() if any(t in n or n in t for n in _names(k, e) if len(n) > 2)]
     guide_hits = [g for g in guide if _norm(g) == t or t in _norm(guide[g]["label"])]
     blocked = [x for x in cat.get("not_simulable", []) if _norm(x["topic"]).split()[0] in t]
+    if len(matches) > 1 and "spade" in matches:  # AI-N55: the overview only when nothing more specific matches
+        matches.remove("spade")
     if not matches and not guide_hits:
-        out = {"documented": False, "note": "not documented in SPADE's catalog; say so, do not answer from general knowledge. search_docs may find a mention."}
+        out = {"documented": False, "note": NOT_IN_CATALOG_NOTE}
         if blocked:
             out["not_simulable"] = blocked
         return out
@@ -74,6 +81,8 @@ def explain_spade(state: SessionState, topic: str) -> dict:
     for k in matches[:3]:
         e = dict(cat["entries"][k])
         e["id"] = k
+        if k == "spade":
+            e["simulations"] = simulable_pairs()
         e["algorithm_guide_entries"] = [{kk: guide[g][kk] for kk in ("id", "label", "family", "why", "assumptions", "limitations", "page")} for g in e.get("algorithm_guide", []) if g in guide]
         entries.append(e)
     for g in guide_hits:
@@ -81,6 +90,18 @@ def explain_spade(state: SessionState, topic: str) -> dict:
             entries.append({"id": g, "kind": "algorithm", **{kk: guide[g][kk] for kk in ("label", "family", "why", "assumptions", "limitations", "page")}})
     return {"documented": True, "entries": entries, "source": "configs/assistant_catalog.yaml, configs/algorithm_guide.yaml",
             "note": "answer only from these entries and cite the page, file or finding ID"}
+
+
+def simulable_pairs() -> list:
+    """AI-N55: the plants the assistant can drive and their controllers, from the catalog and Scenario (never by hand)."""
+    from driveflow.datagen.scenario import Scenario
+
+    out = []
+    for e in load_catalog()["entries"].values():
+        if e.get("kind") == "plant" and e.get("assistant_can_drive"):
+            ctrls = sorted(c for c, p in Scenario._VALID_PAIRS if p == e["plant_config_id"])
+            out.append(f"{e['plant_config_id']} ({e['title']}): {', '.join(ctrls)}")
+    return out
 
 
 @lru_cache(maxsize=1)

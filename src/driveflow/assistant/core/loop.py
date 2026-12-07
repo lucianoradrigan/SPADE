@@ -105,11 +105,13 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "objective_needs_plant": True, "nudge_draft": True, "nudge_docs": True,
                   "cards": True, "verified_cite": True, "nodoc_rule": True, "glossary_trigger": True,
                   "spade_answer_cards": True, "strip_draft_numbers": True, "update_draft_retries": 2, "final_think": False, "harness_v2": True,
-                  "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None}
+                  "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
+                  "theory_answers": True, "not_simulable_text": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
-              "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None}
+              "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
+              "theory_answers": False, "not_simulable_text": False}
 _NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
@@ -122,6 +124,9 @@ NOTES = {
     "verified": "Your citation is not a docs/ path or a finding ID that exists. Cite one that the tools returned (e.g. docs/VALIDATION_SUMMARY.md or AI-N12).",
     "nodoc": "You said it is not documented, but search_docs returned results (or you ran fewer than two different queries). Answer from those results and cite them, "
              "or run one more, different search_docs query first.",
+    "theory": "This is a general theory question. Answer it in {lang}: explain it in a few short paragraphs from general engineering "
+              "knowledge, saying that it is general background and not SPADE's documentation, with no numbers about SPADE; then, in one "
+              "sentence, what SPADE offers on the topic if explain_spade finds it.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
 #: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
@@ -146,6 +151,31 @@ JOB_DONE = {
            "failed": "Job {job} failed; there are no results.", "cancelled": "Job {job} was cancelled; there are no results."},
 }
 _SPADE_REF = re.compile(r"\b(S-\d+|AI-N\d+|AI-\d+|F\d\.\d+|FE-\d+|SPADE)\b", re.I)
+#: AI-N55: the model's own label for an answer from general engineering knowledge (system prompt, "General theory")
+_GENERAL = re.compile(r"(general background|general engineering knowledge|not (from )?SPADE.s documentation|conocimiento general|contexto general|"
+                      r"informaci[oó]n general|explicaci[oó]n general|no (es |proviene de |viene de |sale de )?(de )?(la )?documentaci[oó]n (oficial )?de SPADE)", re.I)
+
+#: AI-N55: shown before a general-theory answer when the model's own label did not survive the guardrails
+THEORY_LABEL = {"es": "Contexto general (no es documentación de SPADE):", "en": "General background (not SPADE's documentation):"}
+
+#: AI-N55: a question about general theory (how / why / what is …) that does not name SPADE or one of its findings
+_THEORY_Q = re.compile(r"^\W*(what\s+is|what\s+are|what'?s|how\s+does|how\s+do|how\s+is|why|explain|describe|difference|what\s+is\s+the\s+difference|"
+                       r"qu[eé]\s+es|qu[eé]\s+son|c[oó]mo\s+funciona|c[oó]mo\s+se|por\s+qu[eé]|expl[ií]ca|expl[ií]came|describe|cu[aá]l\s+es\s+la\s+diferencia|diferencia)\b", re.I)
+
+
+def is_theory_question(text: str) -> bool:
+    t = text or ""  # a SPADE identifier (dc_pmg132_v2, FOC_MTPA, run_experiments) makes it a question about SPADE
+    return bool(_THEORY_Q.search(t)) and not _SPADE_REF.search(t) and not re.search(r"\b[A-Za-z]+_[A-Za-z0-9_]+\b", t)
+
+
+def _says_nodoc(text: str | None, guards: dict) -> bool:
+    """"Not documented", ignoring the general-background label of AI-N55 ("no es documentación de SPADE")."""
+    t = text or ""
+    if guards.get("theory_answers"):
+        t = _GENERAL.sub("", t)
+    return bool(_NODOC.search(t))
+
+
 _CITED = re.compile(r"(docs/|\.md\b|\.ya?ml\b|no lo tengo documentado|not documented|fuente|source|según|according to|p[aá]gina|page)", re.I)
 STOP_MESSAGES = {
     "errors": "The assistant stopped after 3 failed tool calls in a row; please rephrase. / El asistente se detuvo tras 3 llamadas fallidas seguidas; reformula el pedido.",
@@ -236,6 +266,14 @@ class Agent:
         self.state.ledger.add_user_message(seq, text)
         self.messages.append({"role": "user", "content": text})
         self.trace.add("user", seq=seq, text=text)
+        self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and is_theory_question(text))
+        if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
+            from driveflow.assistant import answer
+
+            lang = {"es": "Spanish", "en": "English"}[answer.language(text)]
+            self.messages.append({"role": "system" if self.guards.get("harness_v2") else "user",
+                                  "content": NOTE_PREFIX + NOTES["theory"].format(lang=lang)})
+            self.trace.add("note", key="theory")
         self.trace.draft_events.append({"role": "user", "seq": seq, "text": text})
         if confirmed_how is not None:
             ok = self.state.confirm(seq, confirmed_how)
@@ -314,7 +352,8 @@ class Agent:
                     nudged.add("docs")
                     self._note("docs", res)
                     continue
-                if self.guards.get("nodoc_rule") and "nodoc" not in nudged and _NODOC.search(reply.text or "") and not self._nodoc_allowed():
+                if (self.guards.get("nodoc_rule") and "nodoc" not in nudged and _says_nodoc(reply.text, self.guards) and not self._nodoc_allowed()
+                        and not getattr(self, "_theory_q", False)):  # AI-N55: a theory answer may say SPADE does not document it
                     nudged.add("nodoc")
                     self._note("nodoc", res)
                     continue
@@ -575,7 +614,11 @@ class Agent:
         doc_cards = [c for c in res.cards if c.get("tool") in ("search_docs", "explain_spade")]
         v2 = self.guards.get("harness_v2")
         spade_mode = self.state.mode in ("question", "undetermined") if v2 else True
-        if self.guards.get("spade_answer_cards") and asks_spade and doc_cards and spade_mode:
+        theory = (self.guards.get("theory_answers") and spade_mode and not _SPADE_REF.search(user_text or "")
+                  and (getattr(self, "_theory_q", False) or (_GENERAL.search(raw or "") and not _says_nodoc(raw, self.guards))))
+        if theory:  # AI-N55: general background labelled as such is kept whole (the user did not ask about SPADE itself)
+            self.trace.add("postprocess", what="theory_answer", raw=raw)
+        elif self.guards.get("spade_answer_cards") and asks_spade and doc_cards and spade_mode:
             res.text, kept = answer.spade_answer(raw, doc_cards, lang)
             self.trace.add("postprocess", what="spade_answer", raw=raw, kept_sentence=kept)
         elif self.guards.get("strip_draft_numbers") and self.state.mode in ("configuration", "objective"):
@@ -585,6 +628,8 @@ class Agent:
                 self.trace.add("postprocess", what="strip_draft_numbers", raw=raw, removed=removed, shown=res.text)
         if v2:
             self._harness_v2(res, user_text, lang)
+        if theory and res.text.strip() and not _GENERAL.search(res.text):
+            res.text = THEORY_LABEL[lang] + "\n\n" + res.text
         self._plant_cards(res)
 
     def _harness_v2(self, res: TurnResult, user_text: str, lang: str) -> None:
@@ -615,6 +660,15 @@ class Agent:
             if n_job:
                 res.text = (res.text + " " if res.text else "") + gr.JOB_STATE_LEAD[lang]
                 self.trace.add("postprocess", what="strip_job_state", raw=before, removed=n_job, shown=res.text)
+        ns = gr.not_simulable(tool_events) if self.guards.get("not_simulable_text") else None
+        if ns and self.state.draft.plant is None and self.state.proposal is None:
+            before = res.text
+            subs = "; ".join(f"{x['plant']} ({x['title']})" for x in ns.get("closest_substitutes", [])) or "-"
+            res.text = gr.NOT_SIMULABLE_TEXT[lang].format(subs=subs)
+            if not any(c.get("tool") == "limits" for c in res.cards):
+                res.cards.append({"tool": "limits", "title": "What SPADE says about this request", "source": "tool results of this turn",
+                                  "lines": gr._evidence_limits(tool_events)})
+            self.trace.add("postprocess", what="not_simulable_text", raw=before, shown=res.text)
         res.cards[:] = gr.drop_search_cards_on_nodoc(res.cards)
         launched = any(e["kind"] == "tool_result" and e["name"] in ("run_experiments", "run_tuning") and isinstance(e.get("result"), dict) and "job_id" in e["result"]
                        for e in events)

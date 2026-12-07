@@ -68,6 +68,10 @@ guards:
   # with a card, suggestions as cards, capability / launch claims bounded to the tools' words, the card answer
   # only in question mode, notes with the system role (assistant/guardrails.py).
   harness_v2: true
+  # AI-N55 (Luciano 2026-12-07: "debe responder preguntas teóricas en inglés y español"): general theory labelled as
+  # general background is kept whole; a not-simulable request gets SPADE's sentence naming the substitutes.
+  theory_answers: true
+  not_simulable_text: true
 
 # Plan §4.4. driveflow.assistant.draft.DEFAULT_LIMITS must match (tests/assistant/test_assistant_llm.py).
 limits:

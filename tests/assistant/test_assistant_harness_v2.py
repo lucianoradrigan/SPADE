@@ -19,9 +19,9 @@ def reply(content="", *calls):
     return {"request": {"messages": [], "tools": [], "seed": 0}, "reply": {"message": msg, "prompt_eval_count": 3, "eval_count": 2}}
 
 
-def agent(*replies):
+def agent(*replies, **guards):
     c = llm.ReplayClient({"format": 1, "exchanges": list(replies)}, strict=False)
-    return Agent(c, ALL, guards=DEFAULT_GUARDS)
+    return Agent(c, ALL, guards={**DEFAULT_GUARDS, **guards})
 
 
 # ----------------------------------------------------------------------------- "not documented" (search)
@@ -69,7 +69,8 @@ def test_suggestion_has_a_card_with_its_source():
 def test_capability_claims_are_replaced_by_the_tools_words():
     a = agent(reply("", call("set_mode", mode="configuration"), call("recommend_plant", description="motor de inducción")),
               reply("SPADE no puede entrenar clasificadores ni simular fallas. Puedo simular un PMSM."),
-              reply("SPADE no puede entrenar clasificadores ni simular fallas. Puedo simular un PMSM."))  # after the nudge_draft note
+              reply("SPADE no puede entrenar clasificadores ni simular fallas. Puedo simular un PMSM."),  # after the nudge_draft note
+              not_simulable_text=False)  # this guard alone; AI-N55's sentence is tested in test_ai_n55_robustness.py
     res = a.user_turn("Simula un motor de inducción de jaula de ardilla.")
     assert "no puede entrenar" not in res.text and guardrails.LIMITS_LEAD["es"] in res.text  # F1.12 fix: lead-in after the kept text
     lim = [c for c in res.cards if c["tool"] == "limits"][0]

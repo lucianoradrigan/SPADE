@@ -55,10 +55,11 @@ def card_from_tool(name: str, arguments: dict, result: dict) -> list:
     if name == "explain_spade":
         if not result.get("documented"):
             return [{"tool": name, "title": f"Not in SPADE's catalog: {(arguments or {}).get('topic', '')}", "source": "configs/assistant_catalog.yaml",
-                     "lines": [result.get("note", "")]}]
+                     "lines": ["SPADE's catalog has no entry for this topic."]}]  # AI-N55: the note is for the model, not the user
         cards = []
         for e in result.get("entries", []):
             lines = [f"{k}: {_fmt(e[k])}" for k in ("what", "when", "page", "limitations", "family", "why", "assumptions", "docs") if e.get(k)]
+            lines += [f"can simulate: {x}" for x in e.get("simulations", [])]
             cards.append({"tool": name, "title": str(e.get("title") or e.get("label") or e.get("id")), "source": result.get("source", "configs/assistant_catalog.yaml"),
                           "lines": lines})
         return cards

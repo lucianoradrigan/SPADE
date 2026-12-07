@@ -166,6 +166,22 @@ _JOB_STATE = re.compile(r"\b(job|trabajo|simulaci[oó]n|simulation|sintoni[zs]ac
                         r"cancelled|cancelad[oa]|worker|lanzad[oa]|launched|iniciad[oa]|started)\b|\bjob-\d{8}T", re.I)
 _REASONING = re.compile(r"^\s*(the user (wants|asked|said|is asking)|i (need|should|must|will) (to )?(ask|explain|check|clarify|call|use)|let me (clarify|check|think)|"
                         r"el usuario (quiere|pide|dijo|pregunta)|debo (preguntar|explicar|llamar)|necesito (explicar|preguntar) al usuario)", re.I)
+#: AI-N55 (2026-12-07): when recommend_plant says the request is not simulable and no plant is chosen, SPADE's own
+#: sentence replaces the model's (the model asked for made-up values instead of naming the substitutes).
+NOT_SIMULABLE_TEXT = {"es": "SPADE no simula lo que pides; el motivo está en la tarjeta. Lo más parecido que sí simula: {subs}. ¿Quieres usar uno de ellos?",
+                      "en": "SPADE does not simulate what you asked for; the reason is in the card. The closest it does simulate: {subs}. Do you want to use one of them?"}
+
+
+def not_simulable(tool_events: list) -> dict | None:
+    """The last not_simulable block that recommend_plant returned in this turn, if any."""
+    found = None
+    for e in tool_events:
+        r = e.get("result")
+        if e.get("name") == "recommend_plant" and isinstance(r, dict) and isinstance(r.get("not_simulable"), dict):
+            found = r["not_simulable"]
+    return found
+
+
 JOB_STATE_LEAD = {"es": "El estado del trabajo está en la tarjeta.", "en": "The job's state is in the card."}
 FALLBACK = {"es": "Revisa las tarjetas.", "en": "See the cards."}
 
