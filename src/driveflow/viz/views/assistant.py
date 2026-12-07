@@ -127,7 +127,7 @@ def placement_notice(client) -> tuple[str | None, str | None]:
     return hardware.warning_for(info), caption
 
 
-def _avatar(placeholder, compact=False, beat=0, speaking=False, key="assistant_avatar"):
+def _avatar(placeholder, compact=False, beat=0, speaking=False, key="assistant_avatar", talk=0):
     ss = st.session_state
     if ss.get("assistant_unavailable"):
         state, label, progress = "unavailable", "Assistant unavailable", None
@@ -139,11 +139,14 @@ def _avatar(placeholder, compact=False, beat=0, speaking=False, key="assistant_a
     # 2026-12-07: the SVG figure's text goes with the first paint of each run; later paints send its digest only
     send_svg = ss.get("_assistant_svg_run") != ss.get("_assistant_run")
     ss["_assistant_svg_run"] = ss.get("_assistant_run")
+    # the greeting: asked while the chat is empty; the browser waves once per page load (avatar.js), and a repaint during
+    # the wave continues it instead of restarting it
+    wave = 0 if ss.get("assistant_history") else 1
     with placeholder.container():
         cloud = ss.get("assistant_cloud")  # C7: the avatar must not say "local model" in cloud mode
         radrigan_avatar(state, label=label, progress=progress, compact=compact, beat=beat, speaking=speaking, key=f"{key}_{n}",
                         tagline=f"AI assistant · cloud: {cloud['provider']}/{cloud['model']}" if cloud else None,
-                        since=ss.get("_assistant_turn_since"), send_svg=send_svg)
+                        since=ss.get("_assistant_turn_since"), send_svg=send_svg, wave=wave, talk=talk)
 
 
 def _render_cards(cards: list) -> None:
@@ -250,7 +253,7 @@ def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
             _render_cards(cards)
         st.caption(_answered_in(wall_s, usage))
     ss.assistant_history.append({"role": "assistant", "text": res.text, "cards": cards, "wall_s": wall_s, "usage": usage})
-    _paint_all(avatar_slot)
+    _paint_all(avatar_slot, talk=len(ss.assistant_history))  # the answer is on screen: the avatar talks once
 
 
 def _apply_job_updates(agent) -> bool:

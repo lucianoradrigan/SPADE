@@ -95,8 +95,8 @@
 .has-svg .rad-thought i { width: 11px; height: 11px; background: var(--cyan); }
 .has-svg.s-tool .rad-thought, .has-svg.s-extracting .rad-thought { opacity: 1; }
 /* answering: the mouth opens a little a few times and the open hand gestures */
-.has-svg.speaking .rad-svg #mouth { animation: rad-talk .2s ease-in-out 6 alternate; }
-.has-svg.speaking .rad-svg #arm-left { animation: rad-gesture 1.3s ease-in-out 1; }
+.has-svg.speaking .rad-svg #mouth, .has-svg.talk .rad-svg #mouth { animation: rad-talk .2s ease-in-out 6 alternate; }
+.has-svg.speaking .rad-svg #arm-left, .has-svg.talk .rad-svg #arm-left { animation: rad-gesture 1.3s ease-in-out 1; }
 .rad-svg #arm-left.wave { animation: rad-wave 1.6s ease-in-out 1; }
 @keyframes rad-blink { 0%, 93%, 100% { transform: scaleY(0) } 95.5% { transform: scaleY(1) } }
 @keyframes rad-sway { 0%, 100% { transform: rotate(0) } 50% { transform: rotate(2.5deg) } }
