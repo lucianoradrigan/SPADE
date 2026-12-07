@@ -7,8 +7,13 @@ replacement of them in the same directories. On 2026-11-09 these are:
   src/driveflow/viz/assets/assistant/base.webp
   src/driveflow/viz/assets/assistant/hand.webp
   src/driveflow/viz/assets/assistant/figure.svg (animated figure, 2026-12-07, built by scripts/build_avatar_svg.py
-    from the drawing Luciano Radrigan supplied)
+    from the drawing Luciano Radrigan supplied, dr-siete-fiel.svg; it includes the derived elements added there:
+    the underlay fills, the two eyelids and the separated irises)
   src/driveflow/viz/assets/assistant/head.png (its head, for the chat bubbles)
+  scripts/build_avatar_svg.py: the code is MIT like the rest of SPADE; the shapes and colours it writes into the figure
+    (the UNDERLAY and LIDS strings) are part of the avatar and covered by this licence
+  any screenshot or rendering of figure.svg, in the repository or produced by its tests and gates
+    (e.g. docs/audit/release/*/g5_browser_turn.png)
   docs/screenshots/assistant/avatar_*.png (13 screenshots of the assistant's avatar states)
   docs/audit/release/fresh_clone/14_assistant.png (Assistant page in the fresh-clone check)
   docs/audit/release/dev_stability_2026-11-12/14_assistant.png (Assistant page in the dev stability check, 2026-11-12)

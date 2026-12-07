@@ -15,6 +15,7 @@ Gates:
   G4  fresh clone of the pushed branch (no data/, no workspace/, Ollama unreachable): smoke --launch, then every page in
       a real browser (Playwright) without an exception
   G5  assistant with the real model: pytest --run-llm -m llm, then one real turn in a browser (Playwright, Ollama),
+      with the avatar checked through it (SVG, rest and greeting, thinking with the counter, talking; reduced motion),
       with the whole model on the GPU (AI-N48: /api/ps read every 5 s; a partial offload makes G5 fail)
   G6  AI Diagnostics: every selectable classifier at speeds inside and outside its trained envelope (AppTest; the
       evaluated run must be the selected one), plus the default sample in a real browser (Playwright)
@@ -265,7 +266,8 @@ def _g5_run(args, cmd) -> dict:
         stop_app(app)
     turn = last_line(out)
     m = re.search(r"messages=(\d+) after (\d+) s", turn)
-    ok = code == 0 and m and int(m.group(1)) >= 3
+    avatar_ok = all(f"{k}=1" in turn for k in ("svg", "idle", "wave", "thinking", "counter", "talk")) and "still=1 counter=1" in turn
+    ok = code == 0 and m and int(m.group(1)) >= 3 and avatar_ok
     return gate("G5", "pass" if ok else "fail", " ".join(cmd[1:]) + " + one real turn in Chrome (Playwright)", f"LLM tests: {llm}; browser turn: {turn}")
 
 
@@ -406,29 +408,71 @@ def browser_pages(base: str, out_json: str, repo: str) -> None:
     Path(out_json).write_text(json.dumps(rows, indent=1), encoding="utf-8")
 
 
+#: 2026-12-07 (Luciano: G5 must cover the avatar): read every avatar of the page (Streamlit v2 components, shadow DOM)
+AVATAR_PROBE = """() => Array.from(document.querySelectorAll('*')).filter(e => e.shadowRoot && e.shadowRoot.querySelector('.rad-root'))
+  .map(e => { const r = e.shadowRoot.querySelector('.rad-root'), a = r.querySelector('#arm-left'), l = r.querySelector('.lid');
+    return {cls: r.className, svg: !!r.querySelector('.rad-svg svg'), visible: r.getBoundingClientRect().width > 0,
+            status: (r.querySelector('.rad-status-text') || {}).textContent || '', wave: !!(a && a.classList.contains('wave')),
+            arm_anim: a ? getComputedStyle(a).animationName : null, lid_anim: l ? getComputedStyle(l).animationName : null,
+            greeted: !!window.__radGreetT}; })
+  .filter(x => x.visible)"""
+
+
+def _avatar_turn(page, text: str, seen: dict, wait_s: int = 180) -> int:
+    """Send one message and sample the avatar every 0.3 s until the answer is on screen (and 2 s more)."""
+    n0 = page.locator("[data-testid='stChatMessage']").count()
+    box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
+    box.fill(text)
+    box.press("Enter")
+    t0, done_at, n = time.time(), None, n0
+    while time.time() - t0 < wait_s and (done_at is None or time.time() - done_at < 2.5):
+        for x in page.evaluate(AVATAR_PROBE):
+            seen["svg"] |= x["svg"]
+            seen["thinking"] |= any(c in x["cls"] for c in ("s-thinking", "s-tool"))
+            seen["counter"] |= bool(re.search(r"\d+ s$", x["status"]))
+            seen["talk"] |= " talk" in x["cls"]
+            seen["still"] &= (x["arm_anim"] in (None, "none") and x["lid_anim"] in (None, "none")) if seen.get("reduced") else True
+        n = page.locator("[data-testid='stChatMessage']").count()
+        if done_at is None and n >= n0 + 2:
+            done_at = time.time()
+        page.wait_for_timeout(300)
+    return n
+
+
 def browser_turn(base: str, shot: str) -> None:
-    """G5: one real assistant turn in the browser (the lesson of AI-N39)."""
+    """G5: one real assistant turn in the browser (the lesson of AI-N39), and the avatar through it: the SVG figure, at rest
+    with the greeting wave, thinking with the seconds counter, talking after the answer; then a second page with
+    prefers-reduced-motion: no animation, the counter still shown."""
     pw, b = _browser()
     page = b.new_context(viewport={"width": 1440, "height": 1300}).new_page()
     page.goto(base + "/", wait_until="domcontentloaded")
     _settle(page)
     page.goto(base + "/assistant", wait_until="domcontentloaded")
     page.wait_for_selector("[data-testid='stChatInputTextArea'], textarea", timeout=90000)
-    page.wait_for_timeout(3000)
-    box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
-    box.fill("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.5 s.")
-    box.press("Enter")
-    t0, n = time.time(), 0
-    while time.time() - t0 < 180:
-        n = page.locator("[data-testid='stChatMessage']").count()
-        if n >= 3:
+    seen = {"svg": False, "idle": False, "wave": False, "thinking": False, "counter": False, "talk": False, "still": True}
+    for _ in range(100):  # the avatar is drawn a few seconds after the chat input on a first load
+        if any(x["svg"] for x in page.evaluate(AVATAR_PROBE)):
             break
-        page.wait_for_timeout(1000)
-    page.wait_for_timeout(2000)
+        page.wait_for_timeout(300)
+    for _ in range(10):  # the greeting: the open hand waves during the session's first seconds
+        for x in page.evaluate(AVATAR_PROBE):
+            seen["idle"] |= "s-idle" in x["cls"]
+            seen["wave"] |= x["wave"] or x["greeted"]  # the class lasts one wave; the browser records that it greeted
+        page.wait_for_timeout(300)
+    t0 = time.time()
+    n = _avatar_turn(page, "Simulate the stock DC motor with a PI controller at 100 rad/s for 0.5 s.", seen)
+    elapsed = time.time() - t0
     page.screenshot(path=shot)
+    rm = {"svg": False, "thinking": False, "counter": False, "talk": False, "still": True, "reduced": True}
+    page2 = b.new_context(viewport={"width": 1440, "height": 1300}, reduced_motion="reduce").new_page()
+    page2.goto(base + "/assistant", wait_until="domcontentloaded")
+    page2.wait_for_selector("[data-testid='stChatInputTextArea'], textarea", timeout=90000)
+    page2.wait_for_timeout(2000)
+    _avatar_turn(page2, "What is S-21?", rm)
     b.close()
     pw.stop()
-    print(f"messages={n} after {time.time() - t0:.0f} s")
+    flags = " ".join(f"{k}={int(v)}" for k, v in seen.items() if k != "still")
+    print(f"messages={n} after {elapsed:.0f} s; avatar {flags}; reduced-motion still={int(rm['still'])} counter={int(rm['counter'])}")
 
 
 def browser_g6(base: str, out_dir: str) -> None:

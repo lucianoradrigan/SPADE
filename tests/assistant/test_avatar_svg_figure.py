@@ -53,3 +53,29 @@ def test_the_chat_head_comes_from_the_figure():
 def test_the_license_covers_the_new_avatar_files():
     lic = (ROOT / "licenses/avatar/LICENSE").read_text()
     assert "src/driveflow/viz/assets/assistant/figure.svg" in lic and "src/driveflow/viz/assets/assistant/head.png" in lic
+
+
+def test_greeting_and_talk_are_sent_and_handled_in_the_browser():
+    p = ra.avatar_props("idle", wave=1, talk=3)
+    assert p["wave"] == 1 and p["talk"] == 3
+    js = (COMP / "avatar.js").read_text()
+    assert "window.__radGreetT" in js and "animationDelay" in js  # once per page load; a repaint continues the wave
+    assert 'classList.add("talk")' in js and ".talk .rad-svg #mouth" in (COMP / "avatar.css").read_text()
+
+
+def test_the_page_greets_only_while_the_chat_is_empty_and_talks_after_an_answer():
+    src = (ROOT / "src/driveflow/viz/views/assistant.py").read_text()
+    assert 'wave = 0 if ss.get("assistant_history") else 1' in src
+    assert "_paint_all(avatar_slot, talk=len(ss.assistant_history))" in src
+
+
+def test_g5_checks_the_avatar():
+    g = (ROOT / "scripts/release_gates.py").read_text()
+    for flag in ("svg", "idle", "wave", "thinking", "counter", "talk"):
+        assert f'"{flag}"' in g
+    assert 'reduced_motion="reduce"' in g and "still=1 counter=1" in g
+
+
+def test_the_license_names_the_derived_elements():
+    lic = (ROOT / "licenses/avatar/LICENSE").read_text()
+    assert "underlay fills, the two eyelids and the separated irises" in lic and "scripts/build_avatar_svg.py" in lic

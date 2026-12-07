@@ -9,6 +9,7 @@ const SILHOUETTE = '<svg class="rad-silhouette" viewBox="0 0 100 120" aria-hidde
   '<path d="M8 120c0-30 18-50 42-50s42 20 42 50z" fill="#2a2640"/></svg>';
 
 const BUSY = ["thinking", "using_tool", "extracting"];
+const GREET_S = 1.6;  // the length of rad-wave (avatar.css)
 
 export default function (component) {
   render(component);
@@ -74,8 +75,21 @@ function render(component) {
   root.querySelector(".rad-bar").style.width = d.state === "running" && d.progress != null ? Math.round(d.progress * 100) + "%" : "0";
   // one wave when a reply starts streaming; one beat per increment of d.beat (streamed words)
   const waver = hasSvg ? svgHost.querySelector("#arm-left") : hand;
-  if (!reduced && d.wave && waver && root.dataset.wave !== String(d.wave)) { waver.classList.remove("wave"); void waver.getBoundingClientRect(); waver.classList.add("wave"); }
+  // the greeting: once per page load. Each repaint mounts a new avatar, so a repaint during the wave continues it
+  // (negative delay) instead of restarting or cutting it.
+  if (!reduced && d.wave && waver) {
+    const now = Date.now();
+    if (!window.__radGreetT) window.__radGreetT = now;
+    const ago = (now - window.__radGreetT) / 1000;
+    if (ago < GREET_S) { waver.style.animationDelay = -ago + "s"; waver.classList.add("wave"); }
+  }
   root.dataset.wave = String(d.wave || 0);
+  // after an answer: the mouth and the open hand move once (class "talk" for 1.4 s)
+  if (!reduced && d.talk && root.dataset.talk !== String(d.talk)) {
+    root.classList.add("talk");
+    setTimeout(() => root.classList.remove("talk"), 1400);
+  }
+  root.dataset.talk = String(d.talk || 0);
   if (!reduced && d.beat && root.dataset.beat !== String(d.beat)) { figure.classList.remove("beat"); void figure.offsetWidth; figure.classList.add("beat"); }
   root.dataset.beat = String(d.beat || 0);
   // pause animations while the tab is hidden

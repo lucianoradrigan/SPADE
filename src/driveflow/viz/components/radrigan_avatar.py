@@ -76,7 +76,7 @@ def _figure(avatar_dir: str) -> dict | None:
 
 def avatar_props(state: str, label: str | None = None, progress: float | None = None, compact: bool = False, beat: int = 0, wave: int = 0,
                  speaking: bool = False, avatar_dir: str = "", report_env: bool = False, tagline: str | None = None,
-                 since: float | None = None, send_svg: bool = True) -> dict:
+                 since: float | None = None, send_svg: bool = True, talk: int = 0) -> dict:
     """The data sent to the component (pure; tested without a browser).
 
     report_env (AI-N39, 2026-11-12): the component reports {reduced_motion, state, has_assets} back to Python only when
@@ -85,7 +85,8 @@ def avatar_props(state: str, label: str | None = None, progress: float | None = 
     avatar demo page (the FE-3 spike) asks for it.
 
     since (2026-12-07): epoch milliseconds when the turn started; while busy the status counts the seconds.
-    send_svg: False sends only the figure's digest (the browser keeps the SVG text sent earlier in the same run)."""
+    send_svg: False sends only the figure's digest (the browser keeps the SVG text sent earlier in the same run).
+    talk: non-zero on the paint after an answer: the mouth and the open hand move once (about 1.4 s)."""
     if state not in STATES:
         raise UnknownAvatarState(f"unknown avatar state {state!r}; states: {list(STATES)}")
     if progress is not None and not 0.0 <= float(progress) <= 1.0:
@@ -96,7 +97,7 @@ def avatar_props(state: str, label: str | None = None, progress: float | None = 
     return {"state": state, "label": label, "progress": progress, "compact": bool(compact), "beat": int(beat), "wave": int(wave), "speaking": bool(speaking),
             "name": persona.get("name", "SPADE assistant"), "tagline": tagline or persona.get("tagline", "AI assistant · local model"),  # C7: tagline set in cloud mode
             "images": _images(avatar_dir),
-            "figure": _figure_props(avatar_dir, send_svg), "since": since,
+            "figure": _figure_props(avatar_dir, send_svg), "since": since, "talk": int(talk),
             "report_env": bool(report_env)}
 
 
@@ -109,10 +110,10 @@ def _figure_props(avatar_dir: str, send_svg: bool) -> dict | None:
 
 def radrigan_avatar(state: str, label: str | None = None, progress: float | None = None, compact: bool = False, beat: int = 0, wave: int = 0,
                     speaking: bool = False, key: str = "radrigan_avatar", avatar_dir: str = "", report_env: bool = False, tagline: str | None = None,
-                    since: float | None = None, send_svg: bool = True):
+                    since: float | None = None, send_svg: bool = True, talk: int = 0):
     """Mount the avatar. Raises UnknownAvatarState for a state outside the 11 of ESPEC_FRONTEND §1.3.
     report_env: see avatar_props (AI-N39); False on the Assistant page."""
-    return _component()(key=key, data=avatar_props(state, label, progress, compact, beat, wave, speaking, avatar_dir, report_env, tagline, since, send_svg),
+    return _component()(key=key, data=avatar_props(state, label, progress, compact, beat, wave, speaking, avatar_dir, report_env, tagline, since, send_svg, talk),
                         on_env_change=lambda: None)
 
 
