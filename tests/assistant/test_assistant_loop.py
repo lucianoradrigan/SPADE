@@ -119,12 +119,14 @@ def test_confirm_needs_a_pending_proposal():
 
 def test_tools_by_state():
     s = policy.SessionState()
-    assert policy.visible_tools(s) == ["set_mode", "explain_spade", "search_docs", "recommend_plant", "describe_plant"]
+    # search_code (2026-12-07) only where questions are answered, never in the simulation modes
+    assert policy.visible_tools(s) == ["set_mode", "explain_spade", "search_docs", "recommend_plant", "describe_plant", "search_code"]
     s.mode = "question"
-    assert policy.visible_tools(s) == ["set_mode", "explain_spade", "search_docs"]
+    assert policy.visible_tools(s) == ["set_mode", "explain_spade", "search_docs", "search_code"]
     s.mode = "configuration"
     v = policy.visible_tools(s)
     assert "update_draft" in v and "propose_experiments" not in v and "run_experiments" not in v and "describe_tunable" not in v
+    assert "search_code" not in v
     s.draft.patch(READY_OPS, _ledger("100 rad/s"))
     v = policy.visible_tools(s)
     assert "propose_experiments" in v and "run_experiments" not in v

@@ -105,11 +105,11 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "objective_needs_plant": True, "nudge_draft": True, "nudge_docs": True,
                   "cards": True, "verified_cite": True, "nodoc_rule": True, "glossary_trigger": True,
                   "spade_answer_cards": True, "strip_draft_numbers": True, "update_draft_retries": 2, "final_think": False, "harness_v2": True,
-                  "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None}
+                  "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None, "code_change_claims": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
-              "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None}
+              "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None, "code_change_claims": False}
 _NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
@@ -301,7 +301,7 @@ class Agent:
             self.trace.add("model", visible_tools=names, text=reply.text, tool_calls=[{"name": c.name, "arguments": c.arguments, "error": c.error} for c in reply.tool_calls],
                            prompt_tokens=reply.prompt_tokens, completion_tokens=reply.completion_tokens, latency_s=reply.latency_s)
             if not reply.tool_calls:
-                looked_up = any(self._turn_counts.get(t) for t in ("search_docs", "explain_spade"))
+                looked_up = any(self._turn_counts.get(t) for t in ("search_docs", "explain_spade", "search_code"))
                 changed = self.state.draft.hash() != start_hash or json.dumps(self.state.draft.objective, sort_keys=True, default=str) != start_obj
                 worked = any(n not in ("set_mode", "explain_spade", "search_docs", "recommend_plant", "describe_plant", "describe_tunable", "suggest_value")
                              for n in self._turn_counts)
@@ -615,6 +615,11 @@ class Agent:
             if n_job:
                 res.text = (res.text + " " if res.text else "") + gr.JOB_STATE_LEAD[lang]
                 self.trace.add("postprocess", what="strip_job_state", raw=before, removed=n_job, shown=res.text)
+        if self.guards.get("code_change_claims") and self.state.mode in ("question", "undetermined"):
+            before = res.text
+            res.text, n_claim = gr.bound_change_claims(res.text, lang)
+            if n_claim:
+                self.trace.add("postprocess", what="bound_change_claims", raw=before, removed=n_claim, shown=res.text)
         res.cards[:] = gr.drop_search_cards_on_nodoc(res.cards)
         launched = any(e["kind"] == "tool_result" and e["name"] in ("run_experiments", "run_tuning") and isinstance(e.get("result"), dict) and "job_id" in e["result"]
                        for e in events)

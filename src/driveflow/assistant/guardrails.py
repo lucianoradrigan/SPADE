@@ -166,6 +166,26 @@ _JOB_STATE = re.compile(r"\b(job|trabajo|simulaci[oó]n|simulation|sintoni[zs]ac
                         r"cancelled|cancelad[oa]|worker|lanzad[oa]|launched|iniciad[oa]|started)\b|\bjob-\d{8}T", re.I)
 _REASONING = re.compile(r"^\s*(the user (wants|asked|said|is asking)|i (need|should|must|will) (to )?(ask|explain|check|clarify|call|use)|let me (clarify|check|think)|"
                         r"el usuario (quiere|pide|dijo|pregunta)|debo (preguntar|explicar|llamar)|necesito (explicar|preguntar) al usuario)", re.I)
+#: 2026-12-07: the assistant has no tool that edits code, so a claim that it changed code is removed and replaced
+CHANGE_CLAIM = re.compile(r"\b(I(?:'ve| have)? (?:added|implemented|changed|modified|created|updated|patched|applied)|"
+                          r"(?:he|hemos) (?:añadido|agregado|implementado|cambiado|modificado|creado|actualizado|aplicado))\b", re.I)
+PROPOSAL_ONLY = {"es": "Es una propuesta: no apliqué ningún cambio al código.", "en": "This is a proposal: no change was applied to the code."}
+
+
+def bound_change_claims(text: str, lang: str) -> tuple[str, int]:
+    """(text, sentences removed): sentences claiming a code change are removed and the proposal-only sentence added."""
+    us = answer.units(text)
+    keep, removed = [], 0
+    for u, sep in us:
+        if u.strip() and CHANGE_CLAIM.search(u):
+            removed += 1
+            continue
+        keep.append(u + ("\n" if "\n" in sep else " "))
+    if not removed:
+        return text, 0
+    return ("".join(keep).strip() + "\n\n" + PROPOSAL_ONLY[lang]).strip(), removed
+
+
 JOB_STATE_LEAD = {"es": "El estado del trabajo está en la tarjeta.", "en": "The job's state is in the card."}
 FALLBACK = {"es": "Revisa las tarjetas.", "en": "See the cards."}
 

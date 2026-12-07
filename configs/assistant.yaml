@@ -68,6 +68,8 @@ guards:
   # with a card, suggestions as cards, capability / launch claims bounded to the tools' words, the card answer
   # only in question mode, notes with the system role (assistant/guardrails.py).
   harness_v2: true
+  # 2026-12-07 (Luciano: code-change requests get a proposal): the assistant cannot edit code; a claim that it did is removed.
+  code_change_claims: true
 
 # Plan §4.4. driveflow.assistant.draft.DEFAULT_LIMITS must match (tests/assistant/test_assistant_llm.py).
 limits:

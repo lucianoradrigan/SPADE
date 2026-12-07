@@ -12,8 +12,8 @@ from driveflow.assistant.config import load_config
 from driveflow.assistant.core import llm
 from driveflow.assistant.providers import OllamaProvider, ReplayProvider
 
-#: sha256 of prompts/system_v1.md on 2026-12-03 (dev a6d9a85), before AI-N50 was corrected
-LOCAL_PROMPT_SHA256 = "246d58100d7131a662c01dcea8a5beae991194b2e47907a10fb0649dc16c5d27"
+#: sha256 of prompts/system_v1.md: 2026-12-03 (dev a6d9a85) 246d5810…; 2026-12-07 "SPADE's code and change requests" (search_code): now
+LOCAL_PROMPT_SHA256 = "df4625958229b93cbb72795012f50f3e9a76d3a62d3d61ce4a59043fb2454249"
 
 
 class FakeCloud:

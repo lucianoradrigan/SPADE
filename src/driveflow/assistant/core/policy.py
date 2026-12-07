@@ -28,8 +28,9 @@ MODES = ("undetermined", "configuration", "objective", "question")
 ALWAYS = ("set_mode", "explain_spade", "search_docs")
 #: mode -> tools visible in that mode regardless of the draft's state (besides ALWAYS).
 BY_MODE = {
-    "undetermined": ("recommend_plant", "describe_plant"),
-    "question": (),
+    # search_code (2026-12-07): questions on SPADE's implementation and code-change requests; not in the simulation modes
+    "undetermined": ("recommend_plant", "describe_plant", "search_code"),
+    "question": ("search_code",),
     "configuration": ("recommend_plant", "describe_plant", "suggest_value", "update_draft", "validate_draft", "estimate_cost"),
     "objective": ("recommend_plant", "describe_plant", "suggest_value", "update_draft", "describe_tunable", "update_objective", "validate_draft"),
 }

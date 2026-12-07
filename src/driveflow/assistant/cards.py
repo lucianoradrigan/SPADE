@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-CARD_TOOLS = ("explain_spade", "search_docs", "describe_plant", "describe_tunable", "propose_experiments", "propose_tuning", "summarize_results", "check_requirements",
+CARD_TOOLS = ("explain_spade", "search_docs", "search_code", "describe_plant", "describe_tunable", "propose_experiments", "propose_tuning", "summarize_results", "check_requirements",
               "suggest_value", "get_job_status", "run_experiments", "run_tuning")
 SHOWN_NOTE = ("This result is shown to the user verbatim, as a card with its source. Do not restate or paraphrase it, "
               "do not repeat its values: add at most one sentence.")
@@ -62,6 +62,10 @@ def card_from_tool(name: str, arguments: dict, result: dict) -> list:
             cards.append({"tool": name, "title": str(e.get("title") or e.get("label") or e.get("id")), "source": result.get("source", "configs/assistant_catalog.yaml"),
                           "lines": lines})
         return cards
+    if name == "search_code":  # 2026-12-07: where in SPADE's code (file:line, definition, docstring), verbatim
+        cards = [{"tool": name, "title": f"{h['name']} ({h['kind']})", "source": h["cite"], "lines": [h["definition"], *h["doc"].splitlines()]}
+                 for h in result.get("hits", [])[:MAX_SEARCH_CARDS]]
+        return cards or [{"tool": name, "title": f"Nothing in SPADE's code for: {result.get('query', '')}", "source": "src/, configs/, scripts/", "lines": []}]
     if name == "search_docs":
         # At most MAX_SEARCH_CARDS: the glossary's own rows come first (search_docs puts them first).
         cards = []

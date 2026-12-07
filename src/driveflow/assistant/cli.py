@@ -53,7 +53,9 @@ def build_agent(client=None, config: dict | None = None, on_event=None):
 
     cfg = config or load_config()
     client = client or OllamaProvider(cfg)  # C4: the default provider is the local model (D7); any LLMProvider goes the same path
-    return Agent(client, tools.CONFIG_TOOLS + objective.OBJECTIVE_TOOLS + catalog.CATALOG_TOOLS, system_prompt=system_prompt(client),
+    from driveflow.assistant import code_search
+
+    return Agent(client, tools.CONFIG_TOOLS + objective.OBJECTIVE_TOOLS + catalog.CATALOG_TOOLS + code_search.CODE_TOOLS, system_prompt=system_prompt(client),
                  limits=cfg.get("limits"), seed=int(cfg.get("seed", 0)), guards=cfg.get("guards"), on_event=on_event)
 
 

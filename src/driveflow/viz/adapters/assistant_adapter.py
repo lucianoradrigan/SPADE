@@ -29,6 +29,7 @@ TERMINAL_JOB_STATES = ("completed", "partially_completed", "failed", "cancelled"
 #: (tests/assistant/test_assistant_events.py).
 TOOL_LABELS = {
     "set_mode": "Understanding the request…",
+    "search_code": "Looking in SPADE's code…",
     "recommend_plant": "Choosing the plant…",
     "describe_plant": "Checking the plant…",
     "suggest_value": "Looking up a suggested value…",
