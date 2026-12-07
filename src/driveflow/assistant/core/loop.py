@@ -106,12 +106,14 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "cards": True, "verified_cite": True, "nodoc_rule": True, "glossary_trigger": True,
                   "spade_answer_cards": True, "strip_draft_numbers": True, "update_draft_retries": 2, "final_think": False, "harness_v2": True,
                   "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
-                  "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True}
+                  "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
+                  "request_limits": True, "auto_propose": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
               "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
-              "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False}
+              "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
+              "request_limits": False, "auto_propose": False}
 _NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
@@ -125,7 +127,7 @@ NOTES = {
     "nodoc": "You said it is not documented, but search_docs returned results (or you ran fewer than two different queries). Answer from those results and cite them, "
              "or run one more, different search_docs query first.",
     "language": "The user writes in {lang}. Write every message of this turn in {lang}.",
-    "theory": "This is a general theory question. Answer it in {lang}: explain it in a few short paragraphs from general engineering "
+    "theory": "This is a general theory question. Answer it in {lang}: explain it in two or three short paragraphs from general engineering "
               "knowledge, saying that it is general background and not SPADE's documentation, with no numbers about SPADE; then, in one "
               "sentence, what SPADE offers on the topic if explain_spade finds it.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
@@ -290,6 +292,18 @@ class Agent:
         if self.guards.get("language_note"):
             self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["language"].format(lang=lang_name)})
             self.trace.add("note", key="language", lang=self.lang)
+        self._turn_block = None  # AI-N55 v3: what the user's own words make impossible or ambiguous in this turn
+        if self.guards.get("request_limits") and confirmed_how is None:
+            from driveflow.assistant import guardrails as _gr, tools as _tools
+
+            ns = _tools.not_simulable_in(text)
+            amb = _gr.ambiguous_basis(text)
+            if ns:
+                self._turn_block = {"kind": "not_simulable", **ns}
+            elif amb:
+                self._turn_block = {"kind": "ambiguous", "quantity": amb}
+            if self._turn_block:
+                self.trace.add("note", key="request_limits", block=self._turn_block)
         self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and is_theory_question(text)
                               and not _names_spade_concept(text))
         if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
@@ -454,6 +468,11 @@ class Agent:
             self._turn_calls[key] = True
             counts[call.name] = counts.get(call.name, 0) + 1
         refusal = check_call(self.state, call.name)
+        block = getattr(self, "_turn_block", None)
+        if not refusal and block and call.name in ("propose_experiments", "propose_tuning"):
+            refusal = (f"SPADE cannot propose this request: {block['reason']}. Tell the user and offer the closest alternative."
+                       if block["kind"] == "not_simulable" else
+                       f"the basis of {block['quantity']} is ambiguous: ask the user whether it is peak or RMS, phase or line, before proposing")
         if refusal:
             self.trace.add("tool_refused", name=call.name, arguments=call.arguments, reason=refusal)
             return {"error": refusal}, True
@@ -632,6 +651,8 @@ class Agent:
         from driveflow.assistant import answer
 
         raw, lang = res.text, (getattr(self, "lang", None) if self.guards.get("language_note") else None) or answer.language(user_text)
+        if self._auto_propose(res, lang):
+            raw = res.text
         doc_cards = [c for c in res.cards if c.get("tool") in ("search_docs", "explain_spade")]
         v2 = self.guards.get("harness_v2")
         spade_mode = self.state.mode in ("question", "undetermined") if v2 else True
@@ -661,6 +682,25 @@ class Agent:
                 res.cards.append(got[1])
                 self.trace.add("postprocess", what="defining_values", shown=got[0])
         self._plant_cards(res)
+
+    def _auto_propose(self, res: TurnResult, lang: str) -> bool:
+        """AI-N55 v3 (Luciano 2026-12-07, decision 4): the draft is complete with coherent defaults but the model only asked;
+        SPADE makes the proposal through the same checked path (it never launches). Not when this turn is blocked."""
+        from driveflow.assistant.core.llm import ToolCall
+        from driveflow.assistant.core.policy import draft_ready
+
+        if not (self.guards.get("auto_propose") and not res.stopped and self.state.mode == "configuration" and self.state.proposal is None
+                and not getattr(self, "_turn_block", None) and draft_ready(self.state) and not self._proposed_this_turn()):
+            return False
+        call = ToolCall(name="propose_experiments", arguments={}, id="spade-auto-propose")
+        result, failed = self._execute(call)
+        if failed or not (isinstance(result, dict) and "draft_hash" in result):
+            return False
+        self.messages.append({"role": "system" if self.guards.get("harness_v2") else "user",
+                              "content": NOTE_PREFIX + "SPADE proposed the experiment from the draft (the card is shown); the user must confirm it before anything runs."})
+        res.text = FIXED_TEXT["proposal"][lang] if self.guards.get("proposal_fixed_text") else res.text
+        self.trace.add("postprocess", what="auto_propose", shown=res.text)
+        return True
 
     def _proposed_this_turn(self) -> bool:
         events = self.trace.events[getattr(self, "_turn_event_start", 0):]
@@ -696,7 +736,16 @@ class Agent:
                 res.text = (res.text + " " if res.text else "") + gr.JOB_STATE_LEAD[lang]
                 self.trace.add("postprocess", what="strip_job_state", raw=before, removed=n_job, shown=res.text)
         ns = gr.not_simulable(tool_events) if self.guards.get("not_simulable_text") else None
-        if ns and self.state.draft.plant is None and self.state.proposal is None:
+        block = getattr(self, "_turn_block", None)
+        from_words = bool(block and block["kind"] == "not_simulable" and self.guards.get("not_simulable_text"))
+        if from_words and not ns:
+            ns = {k: block[k] for k in ("reason", "closest_substitutes")}
+            tool_events = tool_events + [{"name": "recommend_plant", "result": {"not_simulable": ns}}]  # the card shows the reason
+        if block and block["kind"] == "ambiguous" and self.state.proposal is None:
+            before = res.text
+            res.text = gr.AMBIGUOUS_TEXT[lang].format(q=block["quantity"])
+            self.trace.add("postprocess", what="ambiguous_basis", raw=before, shown=res.text)
+        elif ns and (self.state.draft.plant is None or from_words) and self.state.proposal is None:
             before = res.text
             subs = "; ".join(f"{x['plant']} ({x['title']})" for x in ns.get("closest_substitutes", [])) or "-"
             res.text = gr.NOT_SIMULABLE_TEXT[lang].format(subs=subs)

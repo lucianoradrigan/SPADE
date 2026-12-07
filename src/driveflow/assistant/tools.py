@@ -70,7 +70,20 @@ _NOT_SIMULABLE = [
      "only the buck (step-down) DC-DC converter exists in SPADE", ["buck_v1"]),
     (("reluctancia", "reluctance", "srm", "stepper", "paso a paso", "universal"),
      "this machine type is not simulated in SPADE", ["dc_perm_ex_v2", "pmsm_v1"]),
+    # AI-N55 v3 (2026-12-07, from F1.13 i05): the chat cannot set up a fault; the plant pages inject them
+    (("falla", "fallo", "fault", "avería", "averia", "desmagnetiz", "demagnetiz"),
+     "faults are not set up from the chat: the DC Motor and AI Diagnostics pages inject them; the chat simulates the healthy plant",
+     ["dc_perm_ex_v2", "pmsm_v1"]),
 ]
+
+
+def not_simulable_in(text: str) -> dict | None:
+    """AI-N55 v3: the not-simulable entry the user's own words name, if any (the model may not pass them to recommend_plant)."""
+    t = (text or "").lower()
+    for kws, why, alts in _NOT_SIMULABLE:
+        if any(k in t for k in kws):
+            return {"reason": why, "closest_substitutes": [{"plant": p, "title": _catalog(p)["title"]} for p in alts]}
+    return None
 
 
 def recommend_plant(state: SessionState, description: str) -> dict:

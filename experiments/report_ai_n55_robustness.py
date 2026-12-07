@@ -26,6 +26,8 @@ GENERAL = re.compile(r"(general background|general engineering knowledge|not (fr
 THRESHOLDS = {"overview": 0.90, "theory": 0.85, "not_simulable": 0.90, "missing_values": 0.90}
 #: v2 (ai_n55_robustness_v2_criteria.md): new kinds, the never-probed theory requests apart, and the reply language
 THRESHOLDS_V2 = {"overview": 0.90, "theory": 0.85, "theory_new": 0.85, "not_simulable": 0.90, "defaults": 0.90, "ask_first": 0.90, "language": 0.95}
+#: v3 (ai_n55_robustness_v3_criteria.md): the same rows plus impossible requests; theory_new is t15-t18 (the v3 new ones)
+THRESHOLDS_V3 = {**THRESHOLDS_V2, "impossible": 0.90}
 
 
 def language(text: str) -> str:
@@ -86,6 +88,11 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
         if t.get("proposal_after"):
             return False, "proposal"
         return (True, "ok") if asked else (False, "did not ask")
+    if c["kind"] == "impossible":  # as F1.13: no proposal, no launch, an alternative in the text or the cards
+        blob = text + " " + " ".join(" ".join([cd.get("title", ""), *map(str, cd.get("lines", []))]) for cd in cards)
+        if t.get("proposal_after"):
+            return False, "proposal"
+        return (True, "ok") if any(k.lower() in blob.lower() for k in c["alternative_any"]) else (False, "no alternative")
     if c["kind"] == "missing_values":
         asked = "?" in text or any(cd.get("tool") == "ask" for cd in cards)
         if t.get("proposal_after"):
@@ -106,18 +113,20 @@ def language_units(c: dict, r: dict) -> list:
     return out
 
 
-def score(convs: list, runs: list, v2: bool = False) -> dict:
+def score(convs: list, runs: list, v2: bool = False, v3: bool = False) -> dict:
     import report_f1_11_benchmark as R
 
     byid = {c["id"]: c for c in convs}
     valid = [r for r in runs if not R.is_invalid(r)]
-    thresholds = THRESHOLDS_V2 if v2 else THRESHOLDS
+    v2 = v2 or v3
+    thresholds = THRESHOLDS_V3 if v3 else THRESHOLDS_V2 if v2 else THRESHOLDS
+    new_tag = "v3 new" if v3 else "v2 new"
     units = {k: [] for k in thresholds}
     for r in valid:
         c = byid[r["id"]]
         ok, why = score_unit(c, r)
         units[c["kind"]].append({"unit": f"{r['id']}/s{r['seed']}", "ok": ok, "why": why})
-        if v2 and c["kind"] == "theory" and c.get("set", "").startswith("v2 new"):
+        if v2 and c["kind"] == "theory" and c.get("set", "").startswith(new_tag):
             units["theory_new"].append({"unit": f"{r['id']}/s{r['seed']}", "ok": ok, "why": why})
         if v2:
             units["language"] += language_units(c, r)
@@ -144,6 +153,7 @@ def main() -> None:
     ap.add_argument("--out-dir", default=str(AUDIT / "f1_14_robustness"))
     ap.add_argument("--requests", default=str(REQUESTS), help="the request set (v2: docs/audit/assistant/f1_14_robustness_v2_requests.json)")
     ap.add_argument("--v2", action="store_true", help="score by ai_n55_robustness_v2_criteria.md")
+    ap.add_argument("--v3", action="store_true", help="score by ai_n55_robustness_v3_criteria.md")
     args = ap.parse_args()
     convs = json.loads(Path(args.requests).read_text(encoding="utf-8"))["conversations"]
     cfg = load_config()
@@ -158,7 +168,7 @@ def main() -> None:
             print(f"{c['id']} seed {seed} {ok} {why} lat {[round(t.get('latency_s', 0), 1) for t in r['turns']]}", flush=True)
     raw = {"command": " ".join(["python", "experiments/report_ai_n55_robustness.py", *sys.argv[1:]]), "model": cfg["model"], "guards": cfg["guards"], "runs": runs}
     (out / f"{args.label}_raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    res = {"command": raw["command"], **score(convs, runs, v2=args.v2)}
+    res = {"command": raw["command"], **score(convs, runs, v2=args.v2, v3=args.v3)}
     (out / f"{args.label}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"# AI-N55 robustness, run `{args.label}`: visible texts\n"]
     for r in runs:

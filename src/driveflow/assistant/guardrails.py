@@ -182,6 +182,22 @@ def not_simulable(tool_events: list) -> dict | None:
     return found
 
 
+#: AI-N55 v3 (Luciano 2026-12-07, decision 4): a voltage in an AC context without its basis is asked before any proposal
+_QTY_V = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kV|V)\b")
+_AC_CONTEXT = re.compile(r"\b(vsc|inversor|inverter|grid|red eléctrica|red electrica|connected to the grid|conectado a la red|convertidor de red|alterna|three[- ]phase|trifásic|trifasic)", re.I)
+_BASIS = re.compile(r"\b(pico|peak|rms|eficaz|amplitud|amplitude|magnitud|magnitude|fase|phase|línea|linea|line|space vector|vector espacial)\b", re.I)
+AMBIGUOUS_TEXT = {"es": "Antes de proponer necesito saber la base de {q}: ¿es valor pico o eficaz (RMS), y de fase o de línea?",
+                  "en": "Before proposing I need the basis of {q}: is it a peak or an RMS value, and phase or line?"}
+
+
+def ambiguous_basis(text: str) -> str | None:
+    """The first voltage of an AC request whose basis (peak or RMS, phase or line) the user did not give, e.g. "230 V"."""
+    m = _QTY_V.search(text or "")
+    if m and _AC_CONTEXT.search(text or "") and not _BASIS.search(text or ""):
+        return f"{m.group(1)} {m.group(2)}"
+    return None
+
+
 JOB_STATE_LEAD = {"es": "El estado del trabajo está en la tarjeta.", "en": "The job's state is in the card."}
 FALLBACK = {"es": "Revisa las tarjetas.", "en": "See the cards."}
 

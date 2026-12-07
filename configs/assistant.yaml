@@ -76,6 +76,13 @@ guards:
   language_note: true
   # AI-N55 v2 (Luciano 2026-12-07, decision 4): a proposal made with defaults names the values that define it and asks.
   defining_values_text: true
+  # AI-N55 v3 (Luciano's OK of 2026-12-07): what the user's words make impossible or ambiguous blocks the proposal;
+  # a complete draft the model did not propose is proposed by SPADE (never launched).
+  request_limits: true
+  auto_propose: true
+  # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
+  # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
+  proposal_fixed_text: true
 
 # Plan §4.4. driveflow.assistant.draft.DEFAULT_LIMITS must match (tests/assistant/test_assistant_llm.py).
 limits:

@@ -138,3 +138,49 @@ def test_the_label_never_goes_on_an_answer_that_cites_spade():
     a = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="MPC")), reply(text))
     shown = a.user_turn("¿Qué diferencia hay entre un control PI y un control predictivo MPC?").text
     assert not shown.startswith(THEORY_LABEL["es"])
+
+
+# ----------------------------------------------------------------------------- v3 (Luciano's OK of 2026-12-07)
+DC_OPS = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set_controller", "controller_type": "PI"}]
+
+
+def test_a_fault_named_by_the_user_blocks_the_proposal_even_with_a_plant():
+    from driveflow.assistant.guardrails import NOT_SIMULABLE_TEXT
+
+    a = agent(reply("", call("set_mode", mode="configuration"), call("recommend_plant", description="motor DC estándar"), call("update_draft", ops=DC_OPS)),
+              reply("", call("propose_experiments")), reply("Listo, propuesta armada."))
+    res = a.user_turn("Simula el motor DC estándar con una falla de jaula de severidad 1 y dime qué tan grave es.")
+    assert a.state.proposal is None
+    refused = [e for e in a.trace.events if e["kind"] == "tool_refused" and e["name"] == "propose_experiments"]
+    assert refused and "faults are not set up from the chat" in refused[0]["reason"]
+    assert res.text.startswith(NOT_SIMULABLE_TEXT["es"].split("{")[0])
+    assert any(c["tool"] == "limits" and any("pages inject them" in ln for ln in c["lines"]) for c in res.cards)
+
+
+def test_an_ac_voltage_without_its_basis_is_asked_before_any_proposal():
+    from driveflow.assistant.guardrails import AMBIGUOUS_TEXT, ambiguous_basis
+
+    assert ambiguous_basis("Simulate the VSC with a 230 V reference.") == "230 V"
+    assert ambiguous_basis("Simulate the VSC with a 230 V RMS line reference.") is None
+    assert ambiguous_basis("Run the buck converter at 24 V.") is None  # DC: no basis to ask
+    ops = [{"op": "set_plant", "plant": "vsc_dpc_v1"}, {"op": "set", "field": "reference_magnitude_v", "value": 230, "unit": "V"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply("", call("propose_experiments")), reply("Done."), reply("Done."))
+    res = a.user_turn("Simulate the VSC with a 230 V reference.")
+    assert a.state.proposal is None and res.text == AMBIGUOUS_TEXT["en"].format(q="230 V")
+
+
+def test_a_complete_draft_the_model_did_not_propose_is_proposed_by_spade():
+    ops = [{"op": "set_plant", "plant": "buck_v1"}, {"op": "set_controller", "controller_type": "PI"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)),
+              reply("The defaults are 24 V, 6 ohm and 1 s. Do you want to keep them?"), proposal_fixed_text=True)
+    res = a.user_turn("Run the buck converter with PI.")
+    assert a.state.proposal is not None and not a.state.jobs
+    assert any(e["kind"] == "postprocess" and e.get("what") == "auto_propose" for e in a.trace.events)
+    assert "Proposal ready" in res.text and "Values that define the experiment" in res.text
+
+
+def test_no_auto_proposal_after_a_stopped_turn_or_when_off():
+    ops = [{"op": "set_plant", "plant": "buck_v1"}, {"op": "set_controller", "controller_type": "PI"}]
+    b = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply("Keep the defaults?"), auto_propose=False)
+    b.user_turn("Run the buck converter with PI.")
+    assert b.state.proposal is None

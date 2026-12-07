@@ -36,7 +36,9 @@ def run(provider):
     from driveflow.assistant.cli import build_agent
     from driveflow.assistant.config import load_config
 
-    agent = build_agent(client=provider, config=load_config())
+    cfg = load_config()  # the contract checks the provider plumbing, including a final text reply: the fixed sentence stays off here
+    cfg["guards"] = {**cfg["guards"], "proposal_fixed_text": False}
+    agent = build_agent(client=provider, config=cfg)
     res = agent.user_turn(USER)
     return agent, res
 
