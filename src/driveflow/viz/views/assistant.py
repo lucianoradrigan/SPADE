@@ -136,10 +136,14 @@ def _avatar(placeholder, compact=False, beat=0, speaking=False, key="assistant_a
     # A placeholder repainted during one run needs a new element key each time.
     n = ss.get("_assistant_avatar_paints", 0) + 1
     ss["_assistant_avatar_paints"] = n
+    # 2026-12-07: the SVG figure's text goes with the first paint of each run; later paints send its digest only
+    send_svg = ss.get("_assistant_svg_run") != ss.get("_assistant_run")
+    ss["_assistant_svg_run"] = ss.get("_assistant_run")
     with placeholder.container():
         cloud = ss.get("assistant_cloud")  # C7: the avatar must not say "local model" in cloud mode
         radrigan_avatar(state, label=label, progress=progress, compact=compact, beat=beat, speaking=speaking, key=f"{key}_{n}",
-                        tagline=f"AI assistant · cloud: {cloud['provider']}/{cloud['model']}" if cloud else None)
+                        tagline=f"AI assistant · cloud: {cloud['provider']}/{cloud['model']}" if cloud else None,
+                        since=ss.get("_assistant_turn_since"), send_svg=send_svg)
 
 
 def _render_cards(cards: list) -> None:
@@ -221,6 +225,7 @@ def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
     agent.on_event = lambda e: (ss.assistant_events.append(e), _paint_all(avatar_slot))
     u0 = dict(getattr(agent.client, "usage_total", {}) or {})
     t0 = time.monotonic()
+    ss["_assistant_turn_since"] = time.time() * 1000  # the avatar counts the seconds of this turn
     try:
         res = agent.user_turn(text, confirmed_how=how)
         wall_s = time.monotonic() - t0
@@ -233,6 +238,7 @@ def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
         return
     finally:
         agent.on_event = ss.assistant_events.append
+        ss.pop("_assistant_turn_since", None)
     ss.assistant_unavailable = None
     u1 = getattr(agent.client, "usage_total", None)
     usage = {k: (u1.get(k) or 0) - (u0.get(k) or 0) for k in ("prompt_tokens", "completion_tokens")} if u1 is not None else None
@@ -412,6 +418,7 @@ def _reset_session(cloud: dict | None) -> None:
 
 
 def render() -> None:
+    st.session_state["_assistant_run"] = st.session_state.get("_assistant_run", 0) + 1  # the avatar's SVG: once per run
     st.markdown(NARROW_CSS, unsafe_allow_html=True)
     ticket = st.query_params.get("mcp_ticket")
     if ticket:

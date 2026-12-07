@@ -56,14 +56,36 @@ def _images(avatar_dir: str) -> dict | None:
             "digest": hashlib.sha256(raw["base"] + raw["hand"]).hexdigest()[:12]}
 
 
+@lru_cache(maxsize=4)
+def _figure(avatar_dir: str) -> dict | None:
+    """2026-12-07: the animated figure (figure.svg next to the image layers; built by scripts/build_avatar_svg.py).
+    Optional: without it the two image layers are used."""
+    from driveflow.assistant.config import avatar_assets, load_config
+
+    cfg = load_config()
+    if avatar_dir:
+        cfg = {**cfg, "persona": {**(cfg.get("persona") or {}), "avatar_dir": avatar_dir}}
+    p = Path(avatar_assets(cfg)["dir"]) / "figure.svg"
+    if not p.is_file():
+        return None
+    text = p.read_text(encoding="utf-8")
+    if "<script" in text.lower() or "href=" in text.lower():  # inserted with innerHTML: only plain shapes are accepted
+        return None
+    return {"digest": hashlib.sha256(text.encode()).hexdigest()[:12], "svg": text}
+
+
 def avatar_props(state: str, label: str | None = None, progress: float | None = None, compact: bool = False, beat: int = 0, wave: int = 0,
-                 speaking: bool = False, avatar_dir: str = "", report_env: bool = False, tagline: str | None = None) -> dict:
+                 speaking: bool = False, avatar_dir: str = "", report_env: bool = False, tagline: str | None = None,
+                 since: float | None = None, send_svg: bool = True) -> dict:
     """The data sent to the component (pure; tested without a browser).
 
     report_env (AI-N39, 2026-11-12): the component reports {reduced_motion, state, has_assets} back to Python only when
     asked. Reporting it sets the component's state, and in a browser that requests a rerun; on the Assistant page every
     repaint is a new component, so each repaint during a turn restarted the script and the turn never finished. Only the
-    avatar demo page (the FE-3 spike) asks for it."""
+    avatar demo page (the FE-3 spike) asks for it.
+
+    since (2026-12-07): epoch milliseconds when the turn started; while busy the status counts the seconds.
+    send_svg: False sends only the figure's digest (the browser keeps the SVG text sent earlier in the same run)."""
     if state not in STATES:
         raise UnknownAvatarState(f"unknown avatar state {state!r}; states: {list(STATES)}")
     if progress is not None and not 0.0 <= float(progress) <= 1.0:
@@ -74,14 +96,24 @@ def avatar_props(state: str, label: str | None = None, progress: float | None = 
     return {"state": state, "label": label, "progress": progress, "compact": bool(compact), "beat": int(beat), "wave": int(wave), "speaking": bool(speaking),
             "name": persona.get("name", "SPADE assistant"), "tagline": tagline or persona.get("tagline", "AI assistant · local model"),  # C7: tagline set in cloud mode
             "images": _images(avatar_dir),
+            "figure": _figure_props(avatar_dir, send_svg), "since": since,
             "report_env": bool(report_env)}
 
 
+def _figure_props(avatar_dir: str, send_svg: bool) -> dict | None:
+    f = _figure(avatar_dir)
+    if f is None:
+        return None
+    return {"digest": f["digest"], **({"svg": f["svg"]} if send_svg else {})}
+
+
 def radrigan_avatar(state: str, label: str | None = None, progress: float | None = None, compact: bool = False, beat: int = 0, wave: int = 0,
-                    speaking: bool = False, key: str = "radrigan_avatar", avatar_dir: str = "", report_env: bool = False, tagline: str | None = None):
+                    speaking: bool = False, key: str = "radrigan_avatar", avatar_dir: str = "", report_env: bool = False, tagline: str | None = None,
+                    since: float | None = None, send_svg: bool = True):
     """Mount the avatar. Raises UnknownAvatarState for a state outside the 11 of ESPEC_FRONTEND §1.3.
     report_env: see avatar_props (AI-N39); False on the Assistant page."""
-    return _component()(key=key, data=avatar_props(state, label, progress, compact, beat, wave, speaking, avatar_dir, report_env, tagline), on_env_change=lambda: None)
+    return _component()(key=key, data=avatar_props(state, label, progress, compact, beat, wave, speaking, avatar_dir, report_env, tagline, since, send_svg),
+                        on_env_change=lambda: None)
 
 
 #: R3 (2026-11-15, ESPEC §1.1 A3): the head of the provisional base layer, as fractions of its size (x0, y0, x1, y1),
@@ -106,6 +138,9 @@ def chat_head_image(avatar_dir: str = ""):
     a = avatar_assets(cfg)
     if not a["ok"]:
         return None
+    head = Path(a["dir"]) / "head.png"  # 2026-12-07: the head of figure.svg (scripts/build_avatar_svg.py), when present
+    if head.is_file():
+        return Image.open(head).convert("RGBA").resize((HEAD_PX, HEAD_PX), Image.LANCZOS)
     im = Image.open(BytesIO(a["files"]["base.webp"].read_bytes())).convert("RGBA")
     w, h = im.size
     x0, y0, x1, y1 = HEAD_BOX
