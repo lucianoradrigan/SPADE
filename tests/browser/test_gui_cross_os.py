@@ -63,7 +63,10 @@ def _free_port() -> int:
 def _start(cmd, env) -> tuple[subprocess.Popen, str]:
     port = cmd[-1] if cmd[-1].isdigit() else None
     log = open(Path(env["SPADE_WORKSPACE"]) / f"server_{port}.log", "w", encoding="utf-8")
-    proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+    # its own process group: `spade gui` starts Streamlit as a child, which must stop with it (2026-12-07: a test
+    # run left that child serving after terminate() stopped only the parent)
+    group = {"start_new_session": True} if os.name == "posix" else {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
+    proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, **group)
     base = f"http://127.0.0.1:{port}"
     deadline = time.time() + 240
     while time.time() < deadline:
@@ -74,16 +77,28 @@ def _start(cmd, env) -> tuple[subprocess.Popen, str]:
                     return proc, base
         except OSError:
             time.sleep(1)
-    proc.kill()
+    _stop(proc)
     raise AssertionError(f"no health answer from {cmd}")
 
 
 def _stop(proc):
-    proc.terminate()
-    try:
+    """Stop the server and its children (the whole process group / tree)."""
+    if os.name == "posix":
+        import signal
+
+        for sig, wait in ((signal.SIGTERM, 20), (signal.SIGKILL, 5)):
+            try:
+                os.killpg(proc.pid, sig)
+            except ProcessLookupError:
+                break
+            try:
+                proc.wait(timeout=wait)
+                break
+            except subprocess.TimeoutExpired:
+                continue
+    else:
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], capture_output=True, check=False)
         proc.wait(timeout=20)
-    except subprocess.TimeoutExpired:
-        proc.kill()
 
 
 @pytest.fixture(scope="module")
