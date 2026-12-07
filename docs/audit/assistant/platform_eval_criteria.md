@@ -43,3 +43,10 @@ Asked by Luciano on 2026-12-07: test the assistant with his dataset of possible 
 ## What follows the baseline (not decided here)
 
 How to "retrain" is Luciano's decision, after the baseline. Retraining the model's weights needs packages outside `[dev]` and `[cloud]` and the original model weights. Alternatives that keep answers grounded in tools are possible too. Whatever is chosen gets its own pre-registered check on the **test** split.
+
+## Deviation (2026-12-07, recorded before any result was scored)
+
+The full run went at about 23 s per variant, about 10 h for 1600 variants. The retraining check compares on the **test** half only (`platform_retrain_criteria.md`), so after 92 variants I stopped it and resumed with `--only-split test`.
+- The 92 variants already measured, from both halves, are kept.
+- The train half of `baseline` is therefore partial and descriptive.
+- No score had been computed when this was decided.
