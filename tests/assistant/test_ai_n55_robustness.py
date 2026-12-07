@@ -92,3 +92,49 @@ def test_a_theory_question_gets_the_note_in_the_users_language_and_the_whole_ans
     notes = [m["content"] for m in a.messages if m["role"] == "system" and "general theory question" in m["content"]]
     assert notes and "in English" in notes[0]
     assert shown == THEORY_LABEL["en"] + "\n\n" + text
+
+
+# ----------------------------------------------------------------------------- v2 (Luciano 2026-12-07)
+def test_a_proposal_with_defaults_names_the_defining_values_and_asks():
+    ops = [{"op": "set_plant", "plant": "buck_v1"}, {"op": "set_controller", "controller_type": "PI"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply("", call("propose_experiments")),
+              reply("Proposal ready."))
+    res = a.user_turn("Run the buck converter with PI.")
+    assert a.state.proposal is not None and not a.state.jobs
+    assert "Values that define the experiment: output voltage reference 24 V (default), load resistance 6 Ω (default), duration 1 s (default)." in res.text
+    assert res.text.rstrip().endswith("Do you want to change any of them?")
+    card = [c for c in res.cards if c["tool"] == "defining"][0]
+    assert "buck_vout_ref_v = 24 V (SPADE default: runner.BUCK_DEFAULT_VOUT_REF_V)" in card["lines"]
+
+
+def test_values_given_by_the_user_are_not_asked_again():
+    from driveflow.assistant import defining
+    from driveflow.assistant.draft import Draft, Value
+
+    d = Draft(plant="dc_perm_ex_v2", controller_type="PI", base={k: Value(v, u, "user", "user message 1") for k, v, u in
+                                                                    (("omega_ref_rad_s", 100, "rad/s"), ("duration_s", 0.2, "s"), ("load_torque_nm", 3, "N*m"))})
+    assert defining.sentence_and_card(d, "es") is None
+    d.base.pop("load_torque_nm")
+    text, _card = defining.sentence_and_card(d, "es")
+    assert text == ("Valores que definen el experimento: velocidad de referencia 100 rad/s, duración 0.2 s, "
+                    "par de carga adicional 0 N·m (por defecto). ¿Quieres cambiar alguno?")
+
+
+def test_the_pmsm_has_no_representative_current_default():
+    from driveflow.assistant import defining
+    from driveflow.assistant.draft import Draft
+
+    assert defining.values(Draft(plant="pmsm_v1", controller_type="FOC_MTPA")) == []  # asked, never proposed with a made-up current
+
+
+def test_direct_power_control_is_an_acronym_collision():
+    r = catalog.explain_spade(None, "direct power control")
+    assert [e["id"] for e in r["entries"]] == ["acronym_direct_power_control"]
+    assert [e["id"] for e in catalog.explain_spade(None, "DPC")["entries"]][0] == "controller_DPC"
+
+
+def test_the_label_never_goes_on_an_answer_that_cites_spade():
+    text = "En SPADE el MPC es lineal y no tiene integrador. Fuente: configs/assistant_catalog.yaml."
+    a = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="MPC")), reply(text))
+    shown = a.user_turn("¿Qué diferencia hay entre un control PI y un control predictivo MPC?").text
+    assert not shown.startswith(THEORY_LABEL["es"])

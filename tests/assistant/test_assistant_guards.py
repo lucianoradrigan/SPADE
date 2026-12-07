@@ -43,7 +43,8 @@ def agent(*replies, guards=DEFAULT_GUARDS, mode=None):
 
 
 def kinds(a, kind):
-    return [e for e in a.trace.events if e["kind"] == kind]
+    # the per-turn language note (AI-N56) is tested in test_ai_n56_language.py
+    return [e for e in a.trace.events if e["kind"] == kind and not (kind == "note" and e.get("key") == "language")]
 
 
 def test_identical_call_in_the_same_turn_is_refused():

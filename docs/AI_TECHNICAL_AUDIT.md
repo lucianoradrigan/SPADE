@@ -272,6 +272,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N53 | Low | Contradictory hardware message (`spade doctor`) | **Corrected after v0.3.0b1 (2026-12-06; in v0.3.0b2)** (§13.26): on GitHub's windows-latest runner (β5/β6-CI-proxy) doctor said "16.0 GB, below the 16 GB the assistant needs": the RAM was just under 16 GB and was printed rounded up. Now a value that would round to the limit is printed with two decimals, truncated ("15.99 GB"). The threshold is unchanged. `tests/test_doctor.py::test_ai_n53_*` |
 | AI-N54 | Medium | Cloud mode stops with OpenAI-compatible providers | **Corrected after v0.3.0b1 (2026-12-06; in v0.3.0b2)** (§13.27): after an empty model reply (no text, no tool calls), the next Chat Completions request carried an assistant message with `content: null` and no `tool_calls`. Ollama's /v1 refused it (HTTP 400 "invalid message content type: <nil>"), and the turn ended in an error. OpenAI's API requires content in that case too. Now such a message goes as `""`. `tests/assistant/test_ai_n54_openai_empty_assistant.py` |
 | AI-N55 | Medium | The assistant could not say how SPADE works, refused general theory, and asked for made-up values on a request it cannot simulate | **Fix under check (2026-12-07, branch `feat/assistant-robustness`)** (§13.28): no catalog entry for SPADE as a whole (the cards showed the model's own note, an audit table and a planning document quoting the system prompt); general theory answered "not documented"; for an induction motor the model asked for nominal values instead of naming the substitutes. Pre-registered check: `docs/audit/assistant/ai_n55_robustness_criteria.md`. `tests/assistant/test_ai_n55_robustness.py` |
+| AI-N56 | Low | The assistant answered in Spanish to requests in English, and SPADE's language detector read short Spanish follow-ups and the Run button as English | **Fix under check (2026-12-07, branch `feat/assistant-robustness`)** (§13.29): one language per conversation (`answer.turn_language`), a runtime note every turn, SPADE's fixed sentences in that language. `tests/assistant/test_ai_n56_language.py` |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1216,3 +1217,17 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - guards `theory_answers` and `not_simulable_text`.
   - Details and the pre-registered check are in `docs/audit/assistant/ai_n55_robustness_criteria.md`.
 - **Tests:** `tests/assistant/test_ai_n55_robustness.py`.
+- **First version:** did not pass its pre-registered check (`docs/audit/assistant/ai_n55_robustness_results_v1.md`). Second version under check: `docs/audit/assistant/ai_n55_robustness_v2_criteria.md` (Luciano's decisions of 2026-12-07: missing values with defaults are proposed with the defining values named; "direct power control" as an acronym collision).
+
+### 13.29 AI-N56 — replies in Spanish to requests in English · **Low** · **Fix under check (2026-12-07)**
+
+- **Found:** 2026-12-07, reading the AI-N55 runs.
+  - The model answered in Spanish to English requests: F1.13 `base` m03 (both turns, 3 seeds); robustness s02 (`before` and `after`) and s04 (`after`).
+  - Separately, `answer.language` (one regular expression of Spanish words) read "Usa dc_perm_ex_v2 y esas tres velocidades." and the Run button ("/run") as English, so SPADE's fixed sentences could come out in English inside a Spanish conversation.
+- **Cause:** the prompt says "answer in the user's language", but nothing restated the language in each turn. The detector looked at the current message only.
+- **Fix (branch `feat/assistant-robustness`):**
+  - `answer.turn_language` counts Spanish and English markers. A message with no clear signal or shorter than 3 words keeps the conversation's language. A confirmation from the interface never changes it.
+  - Guard `language_note`: a runtime note every turn names the language.
+  - The fixed sentences use the conversation's language.
+  - No other text of the prompt changed.
+- **Tests:** `tests/assistant/test_ai_n56_language.py`. The test of the Run-button sentence, which expected English after a Spanish request, now expects Spanish.

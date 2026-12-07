@@ -288,6 +288,13 @@ entries:
     implemented_by: [driveflow.control.dpc.controller]
     assistant_can_drive: true
     docs: [README.md]
+  acronym_direct_power_control:
+    # AI-N55 v2 (Luciano 2026-12-07): an acronym collision; the model had explained SPADE's DPC for "direct power control"
+    kind: acronym_collision
+    title: "Direct power control (not SPADE's DPC)"
+    what: "Acronym collision. In SPADE, DPC is the direct predictive neural controller of the VSC (controller_type DPC). Direct power control, the classic switching-table or predictive control of a grid converter's active and reactive power, has the same acronym but is a different method and is not implemented in SPADE."
+    assistant_can_drive: false
+    docs: [README.md]
   controller_FOC_MTPA:
     kind: controller
     controller_type: FOC_MTPA

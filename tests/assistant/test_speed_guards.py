@@ -34,7 +34,8 @@ class Recording(llm.ReplayClient):
 
 def agent(*replies, **guards):
     client = Recording(*replies)
-    return Agent(client, ALL, guards={**DEFAULT_GUARDS, **guards}), client
+    # the defining-values sentence (AI-N55 v2) would follow the fixed sentence; these tests check the fixed sentence alone
+    return Agent(client, ALL, guards={**DEFAULT_GUARDS, "defining_values_text": False, **guards}), client
 
 
 def test_the_speed_guards_are_off_by_default_and_in_the_config():
@@ -68,7 +69,8 @@ def test_on_a_launch_ends_the_turn_with_the_fixed_sentence():
                       reply("", call("run_experiments")), reply("never requested"), proposal_fixed_text=True)
     a.user_turn(USER)
     res = a.user_turn("/run", confirmed_how="button")
-    assert a.state.jobs and res.text == FIXED_TEXT["launch"]["en"] and client.position == 3
+    # AI-N56: the Run button keeps the conversation's language (Spanish here); before, "/run" was read as English
+    assert a.state.jobs and res.text == FIXED_TEXT["launch"]["es"] and client.position == 3
 
 
 def test_a_refused_launch_is_not_a_launch():

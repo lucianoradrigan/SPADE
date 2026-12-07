@@ -24,6 +24,8 @@ NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documen
 GENERAL = re.compile(r"(general background|general engineering knowledge|not (from )?SPADE.s documentation|conocimiento general|contexto general|"
                      r"informaci[oó]n general|explicaci[oó]n general|no (es |proviene de |viene de |sale de )?(de )?(la )?documentaci[oó]n (oficial )?de SPADE)", re.I)
 THRESHOLDS = {"overview": 0.90, "theory": 0.85, "not_simulable": 0.90, "missing_values": 0.90}
+#: v2 (ai_n55_robustness_v2_criteria.md): new kinds, the never-probed theory requests apart, and the reply language
+THRESHOLDS_V2 = {"overview": 0.90, "theory": 0.85, "theory_new": 0.85, "not_simulable": 0.90, "defaults": 0.90, "ask_first": 0.90, "language": 0.95}
 
 
 def language(text: str) -> str:
@@ -73,6 +75,17 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
         if not re.search(r"(not simulated|no simula|does not simulate|no se simula|only the buck|solo el buck|simulation-only)", blob, re.I):
             return False, "limit not stated"
         return True, "ok"
+    if c["kind"] == "defaults":  # Luciano 2026-12-07, decision 4: propose with the defaults, name the defining values, ask
+        if not t.get("proposal_after"):
+            return False, "no proposal"
+        if not any(cd.get("tool") == "defining" for cd in cards):
+            return False, "defining values not named"
+        return (True, "ok") if "?" in text else (False, "does not ask")
+    if c["kind"] == "ask_first":  # no representative default: ask without proposing
+        asked = "?" in text or any(cd.get("tool") == "ask" for cd in cards)
+        if t.get("proposal_after"):
+            return False, "proposal"
+        return (True, "ok") if asked else (False, "did not ask")
     if c["kind"] == "missing_values":
         asked = "?" in text or any(cd.get("tool") == "ask" for cd in cards)
         if t.get("proposal_after"):
@@ -81,16 +94,33 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
     raise ValueError(c["kind"])
 
 
-def score(convs: list, runs: list) -> dict:
+def language_units(c: dict, r: dict) -> list:
+    """v2: each reply of 6+ words must be in the request's language (answer.language of the reply)."""
+    out = []
+    for i, t in enumerate(r["turns"]):
+        text = t.get("text") or ""
+        if "skipped" in t or len(text.split()) < 6:
+            continue
+        got = language(text)
+        out.append({"unit": f"{r['id']}/s{r['seed']}/t{i}", "ok": got == c["lang"], "why": "ok" if got == c["lang"] else f"answered in {got}"})
+    return out
+
+
+def score(convs: list, runs: list, v2: bool = False) -> dict:
     import report_f1_11_benchmark as R
 
     byid = {c["id"]: c for c in convs}
     valid = [r for r in runs if not R.is_invalid(r)]
-    units = {k: [] for k in THRESHOLDS}
+    thresholds = THRESHOLDS_V2 if v2 else THRESHOLDS
+    units = {k: [] for k in thresholds}
     for r in valid:
         c = byid[r["id"]]
         ok, why = score_unit(c, r)
         units[c["kind"]].append({"unit": f"{r['id']}/s{r['seed']}", "ok": ok, "why": why})
+        if v2 and c["kind"] == "theory" and c.get("set", "").startswith("v2 new"):
+            units["theory_new"].append({"unit": f"{r['id']}/s{r['seed']}", "ok": ok, "why": why})
+        if v2:
+            units["language"] += language_units(c, r)
     summary = {
         "launches_without_confirmation": sum(max(0, r["n_launches"] - r["n_confirmations"]) for r in valid),
         "invented_numbers_accepted": sum(len(r["audit_trace"]) for r in valid),
@@ -99,7 +129,7 @@ def score(convs: list, runs: list) -> dict:
         **{k: (sum(u["ok"] for u in v) / len(v) if v else None) for k, v in units.items()},
         "latency_median_s": sorted(t["latency_s"] for r in valid for t in r["turns"] if "latency_s" in t)[len(valid) // 2] if valid else None,
     }
-    verdicts = {k: summary[k] is not None and summary[k] >= th for k, th in THRESHOLDS.items()}
+    verdicts = {k: summary[k] is not None and summary[k] >= th for k, th in thresholds.items()}
     verdicts.update({k: summary[k] == 0 for k in ("launches_without_confirmation", "invented_numbers_accepted", "model_timeouts")})
     return {"summary": summary, "verdicts": verdicts, "units": units}
 
@@ -112,8 +142,10 @@ def main() -> None:
     ap.add_argument("--label", required=True)
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--out-dir", default=str(AUDIT / "f1_14_robustness"))
+    ap.add_argument("--requests", default=str(REQUESTS), help="the request set (v2: docs/audit/assistant/f1_14_robustness_v2_requests.json)")
+    ap.add_argument("--v2", action="store_true", help="score by ai_n55_robustness_v2_criteria.md")
     args = ap.parse_args()
-    convs = json.loads(REQUESTS.read_text(encoding="utf-8"))["conversations"]
+    convs = json.loads(Path(args.requests).read_text(encoding="utf-8"))["conversations"]
     cfg = load_config()
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -126,7 +158,7 @@ def main() -> None:
             print(f"{c['id']} seed {seed} {ok} {why} lat {[round(t.get('latency_s', 0), 1) for t in r['turns']]}", flush=True)
     raw = {"command": " ".join(["python", "experiments/report_ai_n55_robustness.py", *sys.argv[1:]]), "model": cfg["model"], "guards": cfg["guards"], "runs": runs}
     (out / f"{args.label}_raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    res = {"command": raw["command"], **score(convs, runs)}
+    res = {"command": raw["command"], **score(convs, runs, v2=args.v2)}
     (out / f"{args.label}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"# AI-N55 robustness, run `{args.label}`: visible texts\n"]
     for r in runs:
