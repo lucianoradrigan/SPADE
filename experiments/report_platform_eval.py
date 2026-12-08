@@ -69,6 +69,10 @@ def run(args) -> None:
     rows = load(args.dataset)
     sp = split(rows)
     cfg = load_config()
+    if args.base_url:  # the fine-tuned arm: a private Ollama instance (platform_retrain_criteria.md)
+        cfg["base_url"] = args.base_url
+    if args.model_tag:
+        cfg["model"] = {**cfg["model"], "tag": args.model_tag, "digest": args.model_digest}
     OUT.mkdir(parents=True, exist_ok=True)
     raw = OUT / f"{args.label}_raw.jsonl"
     done = {json.loads(line)["variant_id"] for line in raw.read_text(encoding="utf-8").splitlines()} if raw.exists() else set()
@@ -84,7 +88,8 @@ def run(args) -> None:
                 rec = {"variant_id": v["variant_id"], "base_id": r["base_id"], "split": sp[r["base_id"]], "text": t.get("text", ""),
                        "cards": [{"title": c.get("title"), "source": c.get("source"), "lines": c.get("lines", [])} for c in t.get("cards", [])],
                        "tools": t.get("tools", []), "latency_s": t.get("latency_s"), "proposal_after": t.get("proposal_after"),
-                       "n_launches": res["n_launches"], "error": t.get("error"), "gpu_residency": res["gpu_residency"].get("status")}
+                       "n_launches": res["n_launches"], "error": t.get("error"), "gpu_residency": res["gpu_residency"].get("status"),
+                       "model": cfg["model"]["tag"], "base_url": cfg["base_url"]}
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 fh.flush()
                 print(v["variant_id"], round(t.get("latency_s", 0), 1), rec["gpu_residency"], flush=True)
@@ -154,6 +159,9 @@ def main() -> None:
     ap.add_argument("--dataset", required=True)
     ap.add_argument("--label", default="baseline")
     ap.add_argument("--only-split", choices=("train", "test"))
+    ap.add_argument("--base-url", help="another local Ollama (the fine-tuned arm)")
+    ap.add_argument("--model-tag")
+    ap.add_argument("--model-digest")
     args = ap.parse_args()
     if args.cmd == "split":
         rows = load(args.dataset)
