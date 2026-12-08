@@ -108,14 +108,14 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
-                  "unused_values_end": True, "theory_retry": True}
+                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
               "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
-              "unused_values_end": False, "theory_retry": False}
+              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False}
 _NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
@@ -872,6 +872,20 @@ class Agent:
             before = res.text
             res.text = gr.AMBIGUOUS_TEXT[lang].format(q=block["quantity"])
             self.trace.add("postprocess", what="ambiguous_basis", raw=before, shown=res.text)
+        elif ns and self.guards.get("not_simulable_theory") and is_theory_question(user_text or ""):
+            # AI-N55 v6 (Luciano 2026-12-08, F1.14 v5 t30): a theory turn is answered; one short line says what SPADE does not
+            # simulate. The turn's kind comes from the user's text alone (is_theory_question: deterministic); a turn that asks to
+            # simulate keeps the replacement below.
+            from driveflow.assistant import tools as _tools
+
+            name = _tools.not_simulable_name(user_text) or _tools.not_simulable_name(" ".join(
+                str((e.get("arguments") or {}).get("description", "")) for e in events if e.get("name") == "recommend_plant"))
+            if name:
+                line = gr.NOT_SIMULABLE_LINE[lang].format(x=name[lang])
+                if line not in res.text:
+                    before = res.text
+                    res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + line
+                    self.trace.add("postprocess", what="not_simulable_theory_line", raw=before, shown=res.text)
         elif ns and (self.state.draft.plant is None or from_words) and self.state.proposal is None:
             before = res.text
             subs = "; ".join(f"{x['plant']} ({x['title']})" for x in ns.get("closest_substitutes", [])) or "-"

@@ -170,6 +170,8 @@ _REASONING = re.compile(r"^\s*(the user (wants|asked|said|is asking)|i (need|sho
                         r"el usuario (quiere|pide|dijo|pregunta)|debo (preguntar|explicar|llamar)|necesito (explicar|preguntar) al usuario)", re.I)
 #: AI-N55 (2026-12-07): when recommend_plant says the request is not simulable and no plant is chosen, SPADE's own
 #: sentence replaces the model's (the model asked for made-up values instead of naming the substitutes).
+#: AI-N55 v6 (Luciano 2026-12-08): a theory answer about something SPADE does not simulate is kept, with this line at the end
+NOT_SIMULABLE_LINE = {"es": "SPADE no simula {x}.", "en": "SPADE does not simulate {x}."}
 NOT_SIMULABLE_TEXT = {"es": "SPADE no simula lo que pides; el motivo está en la tarjeta. Lo más parecido que sí simula: {subs}. ¿Quieres usar uno de ellos?",
                       "en": "SPADE does not simulate what you asked for; the reason is in the card. The closest it does simulate: {subs}. Do you want to use one of them?"}
 

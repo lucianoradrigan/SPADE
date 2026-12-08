@@ -88,6 +88,8 @@ guards:
   # proposal; one retry when a theory answer is empty or explains nothing (apologies, offers of help), never for its length
   unused_values_end: true
   theory_retry: true
+  # AI-N55 v6: a theory question about something SPADE does not simulate is answered, with one line naming it at the end
+  not_simulable_theory: true
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true

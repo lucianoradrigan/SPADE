@@ -410,3 +410,45 @@ def test_the_v6_guards_are_on_in_the_config_and_off_in_the_library():
     assert g["unused_values_end"] and g["theory_retry"]
     assert DEFAULT_GUARDS["unused_values_end"] and DEFAULT_GUARDS["theory_retry"]
     assert not GUARDS_OFF["unused_values_end"] and not GUARDS_OFF["theory_retry"]
+
+
+GENERAL_IM = "Slip is the relative difference between the rotating field and the rotor speed; torque grows with slip near synchronism. " * 3
+GENERAL_BOOST = "A boost converter stores energy in its inductor while the switch is on and releases it to the output when it is off. " * 3
+GENERAL_FLY = "A flyback converter stores energy in a coupled inductor and transfers it to the secondary when the switch opens. " * 3
+
+
+import pytest
+
+
+@pytest.mark.parametrize("question, answer, line", [
+    ("How does slip relate to torque in an induction motor?", GENERAL_IM, "SPADE does not simulate induction motors."),
+    ("How would you compare scalar V/f control with vector control for induction motors?", GENERAL_IM,
+     "SPADE does not simulate induction motors."),  # F1.14 v5 t30
+    ("¿Por qué un motor de inducción necesita deslizamiento?", GENERAL_IM, "SPADE no simula motores de inducción."),
+    ("¿Cómo funciona un convertidor boost?", GENERAL_BOOST, "SPADE no simula convertidores boost."),
+    ("What limits the efficiency of a flyback converter?", GENERAL_FLY, "SPADE does not simulate flyback converters."),
+    ("How does a buck-boost converter invert the output voltage?", GENERAL_BOOST, "SPADE does not simulate buck-boost converters."),
+])
+def test_a_theory_answer_about_something_not_simulable_is_kept_with_one_line(question, answer, line):
+    a = agent(reply("", call("set_mode", mode="question"), call("recommend_plant", description=question)), reply(answer), reply(answer))
+    res = a.user_turn(question)
+    assert answer.split(";")[0].split(" while")[0][:40] in res.text  # the explanation is shown
+    assert res.text.rstrip().endswith(line)
+    assert res.text.count(line) == 1
+    assert "closest it does simulate" not in res.text and "más parecido" not in res.text
+
+
+@pytest.mark.parametrize("request_text", ["Simulate an induction motor.", "Simula un convertidor boost de 12 a 48 V.",
+                                          "Can SPADE simulate a flyback converter?"])
+def test_a_request_to_simulate_something_not_simulable_still_gets_the_substitutes(request_text):
+    a = agent(reply("", call("set_mode", mode="configuration"), call("recommend_plant", description=request_text)),
+              reply("Sure, which voltage?"), reply("x"), reply("x"), reply("x"))
+    res = a.user_turn(request_text)
+    assert ("closest it does simulate" in res.text) or ("más parecido" in res.text)
+    assert a.state.proposal is None
+
+
+def test_the_not_simulable_theory_line_is_off_in_the_library():
+    a = agent(reply("", call("set_mode", mode="question")), reply(GENERAL_IM), reply(GENERAL_IM), not_simulable_theory=False)
+    res = a.user_turn("How does slip relate to torque in an induction motor?")
+    assert "does not simulate induction motors" not in res.text and not GUARDS_OFF["not_simulable_theory"]
