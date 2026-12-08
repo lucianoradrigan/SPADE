@@ -1,0 +1,25 @@
+{
+ "typo_pairs": 800,
+ "different_case_best_matches": 1600,
+ "register_pairs": 400,
+ "typo_pair": {
+  "min": 0.75,
+  "p01": 0.7692,
+  "p05": 0.8,
+  "median": 0.8675
+ },
+ "different_case_best": {
+  "median": 0.233,
+  "p95": 0.3636,
+  "p99": 0.4196,
+  "max": 0.5
+ },
+ "register_pair_not_used": {
+  "median": 0.0307,
+  "p95": 0.1221
+ },
+ "threshold": 0.55,
+ "typo_pairs_caught": 1.0,
+ "different_cases_flagged": 0.0,
+ "rule": "THRESHOLD is the smallest multiple of 0.05 above the different-case maximum, so that no two different platform items are near-duplicates; it must still catch at least 95 % of the typo pairs"
+}

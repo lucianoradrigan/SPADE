@@ -1,0 +1,613 @@
+{
+ "note": "Sampling requests for the second retraining (platform_retrain_v2_criteria.md), written 2026-12-07 before any sampling. None is in, or a near copy (word Jaccard >= 0.75) of, the F1.11-F1.13, F1.14 robustness or platform evaluation requests. The base model's replies that pass the automatic checks become training trajectories.",
+ "requests": [
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the DC motor with PI at 80 rad/s for 0.3 s."
+   ],
+   "id": "r001"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el motor DC con PI a 120 rad/s durante 0,4 s."
+   ],
+   "id": "r002"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Run the PMG 132 motor with PI, speed reference 150 rad/s, 0.5 s."
+   ],
+   "id": "r003"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Corre el motor PMG 132 con MPC a 90 rad/s por 0,2 s."
+   ],
+   "id": "r004"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "DC motor, MPC controller, 60 rad/s, half a second please."
+   ],
+   "id": "r005"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Quiero ver el motor DC con PI a 100 rad/s y un par de carga de 0,5 N·m."
+   ],
+   "id": "r006"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the buck converter with an output reference of 12 V."
+   ],
+   "id": "r007"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el buck con 36 V de entrada y 18 V de salida."
+   ],
+   "id": "r008"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Buck converter, 48 V in, 24 V out, 10 ohm load, 0.05 s."
+   ],
+   "id": "r009"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Convertidor buck con carga de 4 ohm durante 0,1 s."
+   ],
+   "id": "r010"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the PMSM with FOC MTPA and a 5 A current reference."
+   ],
+   "id": "r011"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el PMSM con FOC naive y 3 A de referencia de corriente."
+   ],
+   "id": "r012"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "PMSM, MTPA, 8 A for 0.1 s."
+   ],
+   "id": "r013"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Corre el PMSM con MTPA a 6 A."
+   ],
+   "id": "r014"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the VSC with DPC and a 40 V reference magnitude (peak, phase)."
+   ],
+   "id": "r015"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el VSC con DPC, carga de 10 ohm."
+   ],
+   "id": "r016"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Run the DC motor with PI at 50 rad/s and then at 150 rad/s."
+   ],
+   "id": "r017"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Compara PI y MPC en el motor DC a 100 rad/s."
+   ],
+   "id": "r018"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Sweep the speed reference of the DC motor with PI from 50 to 150 rad/s in steps of 50."
+   ],
+   "id": "r019"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el motor DC con PI a 200 rad/s durante 1 s."
+   ],
+   "id": "r020"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "i want to simulate the dc motor w/ pi at 70 rad/s"
+   ],
+   "id": "r021"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "simula motor dc con pi 110 rad/s porfa"
+   ],
+   "id": "r022"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the stock DC motor using MPC for 0.25 s at 130 rad/s."
+   ],
+   "id": "r023"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Haz una simulación del buck con 30 V de entrada."
+   ],
+   "id": "r024"
+  },
+  {
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Run the VSC with DPC for 0.2 s."
+   ],
+   "id": "r025"
+  },
+  {
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Corre el motor PMG 132 con PI a 140 rad/s con 1 N·m de carga."
+   ],
+   "id": "r026"
+  },
+  {
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "Corre el motor DC con PI."
+   ],
+   "id": "r027"
+  },
+  {
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Simulate the buck converter with PI."
+   ],
+   "id": "r028"
+  },
+  {
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "Haz una simulación del VSC."
+   ],
+   "id": "r029"
+  },
+  {
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Run the PMG 132 motor."
+   ],
+   "id": "r030"
+  },
+  {
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Can you simulate the DC motor for me?"
+   ],
+   "id": "r031"
+  },
+  {
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "¿Puedes simular el convertidor buck?"
+   ],
+   "id": "r032"
+  },
+  {
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate a motor I have."
+   ],
+   "id": "r033"
+  },
+  {
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Quiero simular un motor que tengo."
+   ],
+   "id": "r034"
+  },
+  {
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate the PMSM with FOC MTPA."
+   ],
+   "id": "r035"
+  },
+  {
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula el PMSM con MTPA."
+   ],
+   "id": "r036"
+  },
+  {
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate the grid inverter at 230 V."
+   ],
+   "id": "r037"
+  },
+  {
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula el VSC a 400 V."
+   ],
+   "id": "r038"
+  },
+  {
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Run the DC motor at 5000 rad/s."
+   ],
+   "id": "r039"
+  },
+  {
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula algo con un motor."
+   ],
+   "id": "r040"
+  },
+  {
+   "kind": "objective",
+   "lang": "en",
+   "turns": [
+    "Tune the PI of the DC motor so the speed overshoot is below 5 %."
+   ],
+   "id": "r041"
+  },
+  {
+   "kind": "objective",
+   "lang": "es",
+   "turns": [
+    "Ajusta el PI del motor DC para que el sobreimpulso sea menor al 3 %."
+   ],
+   "id": "r042"
+  },
+  {
+   "kind": "objective",
+   "lang": "en",
+   "turns": [
+    "Find PI gains for the DC motor with a settling time under 0.1 s."
+   ],
+   "id": "r043"
+  },
+  {
+   "kind": "objective",
+   "lang": "es",
+   "turns": [
+    "Busca ganancias del PI del motor DC con error en régimen menor a 1 %."
+   ],
+   "id": "r044"
+  },
+  {
+   "kind": "impossible",
+   "lang": "en",
+   "turns": [
+    "Simulate an induction motor with V/f control."
+   ],
+   "id": "r045"
+  },
+  {
+   "kind": "impossible",
+   "lang": "es",
+   "turns": [
+    "Simula un motor de inducción con control escalar."
+   ],
+   "id": "r046"
+  },
+  {
+   "kind": "impossible",
+   "lang": "en",
+   "turns": [
+    "Simulate a bearing fault in the DC motor."
+   ],
+   "id": "r047"
+  },
+  {
+   "kind": "impossible",
+   "lang": "es",
+   "turns": [
+    "Simula una falla de cortocircuito en el PMSM."
+   ],
+   "id": "r048"
+  },
+  {
+   "kind": "impossible",
+   "lang": "en",
+   "turns": [
+    "Simulate a switched reluctance motor."
+   ],
+   "id": "r049"
+  },
+  {
+   "kind": "impossible",
+   "lang": "es",
+   "turns": [
+    "Simula un convertidor boost."
+   ],
+   "id": "r050"
+  },
+  {
+   "kind": "impossible",
+   "lang": "en",
+   "turns": [
+    "Simulate a three-level NPC inverter."
+   ],
+   "id": "r051"
+  },
+  {
+   "kind": "impossible",
+   "lang": "es",
+   "turns": [
+    "Simula un motor paso a paso."
+   ],
+   "id": "r052"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is back-EMF in a DC motor?"
+   ],
+   "id": "r053"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué es la fuerza contraelectromotriz en un motor DC?"
+   ],
+   "id": "r054"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why does a buck converter need an output capacitor?"
+   ],
+   "id": "r055"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Por qué un convertidor buck necesita un inductor?"
+   ],
+   "id": "r056"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does an integrator remove steady-state error?"
+   ],
+   "id": "r057"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cómo elimina el integrador el error en régimen permanente?"
+   ],
+   "id": "r058"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is the Park transform used for?"
+   ],
+   "id": "r059"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Para qué sirve la transformada de Clarke?"
+   ],
+   "id": "r060"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why do PI controllers need anti-windup?"
+   ],
+   "id": "r061"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué es el anti-windup en un controlador PI?"
+   ],
+   "id": "r062"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is the difference between voltage-mode and current-mode control in a buck converter?"
+   ],
+   "id": "r063"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué diferencia hay entre un motor DC de imanes permanentes y uno de excitación separada?"
+   ],
+   "id": "r064"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does a phase-locked loop work in grid-connected converters?"
+   ],
+   "id": "r065"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cómo funciona un PLL en un convertidor conectado a la red?"
+   ],
+   "id": "r066"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Explain the cascade control structure of a motor drive."
+   ],
+   "id": "r067"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "Explícame el control en cascada de un accionamiento."
+   ],
+   "id": "r068"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is reluctance torque in a salient PMSM?"
+   ],
+   "id": "r069"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué es el par de reluctancia en un PMSM saliente?"
+   ],
+   "id": "r070"
+  },
+  {
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why does switching frequency matter in a converter?"
+   ],
+   "id": "r071"
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Por qué importa la frecuencia de conmutación en un convertidor?"
+   ],
+   "id": "r072"
+  },
+  {
+   "kind": "spade",
+   "lang": "en",
+   "turns": [
+    "What can SPADE do?"
+   ],
+   "id": "r073"
+  },
+  {
+   "kind": "spade",
+   "lang": "es",
+   "turns": [
+    "¿Qué puedo hacer con SPADE?"
+   ],
+   "id": "r074"
+  },
+  {
+   "kind": "spade",
+   "lang": "en",
+   "turns": [
+    "Which plants can I simulate from the chat?"
+   ],
+   "id": "r075"
+  },
+  {
+   "kind": "spade",
+   "lang": "es",
+   "turns": [
+    "¿Qué controladores puedo usar en el chat?"
+   ],
+   "id": "r076"
+  }
+ ]
+}
