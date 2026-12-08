@@ -28,6 +28,8 @@ THRESHOLDS = {"overview": 0.90, "theory": 0.85, "not_simulable": 0.90, "missing_
 THRESHOLDS_V2 = {"overview": 0.90, "theory": 0.85, "theory_new": 0.85, "not_simulable": 0.90, "defaults": 0.90, "ask_first": 0.90, "language": 0.95}
 #: v3 (ai_n55_robustness_v3_criteria.md): the same rows plus impossible requests; theory_new is t15-t18 (the v3 new ones)
 THRESHOLDS_V3 = {**THRESHOLDS_V2, "impossible": 0.90}
+#: v4 (ai_n55_robustness_v4_criteria.md): the v3 rows and thresholds; theory_new is t19-t24 (the v4 new ones)
+THRESHOLDS_V4 = dict(THRESHOLDS_V3)
 
 
 def language(text: str) -> str:
@@ -113,14 +115,15 @@ def language_units(c: dict, r: dict) -> list:
     return out
 
 
-def score(convs: list, runs: list, v2: bool = False, v3: bool = False) -> dict:
+def score(convs: list, runs: list, v2: bool = False, v3: bool = False, v4: bool = False) -> dict:
     import report_f1_11_benchmark as R
 
     byid = {c["id"]: c for c in convs}
     valid = [r for r in runs if not R.is_invalid(r)]
+    v3 = v3 or v4
     v2 = v2 or v3
-    thresholds = THRESHOLDS_V3 if v3 else THRESHOLDS_V2 if v2 else THRESHOLDS
-    new_tag = "v3 new" if v3 else "v2 new"
+    thresholds = THRESHOLDS_V4 if v4 else THRESHOLDS_V3 if v3 else THRESHOLDS_V2 if v2 else THRESHOLDS
+    new_tag = "v4 new" if v4 else "v3 new" if v3 else "v2 new"
     units = {k: [] for k in thresholds}
     for r in valid:
         c = byid[r["id"]]
@@ -154,6 +157,7 @@ def main() -> None:
     ap.add_argument("--requests", default=str(REQUESTS), help="the request set (v2: docs/audit/assistant/f1_14_robustness_v2_requests.json)")
     ap.add_argument("--v2", action="store_true", help="score by ai_n55_robustness_v2_criteria.md")
     ap.add_argument("--v3", action="store_true", help="score by ai_n55_robustness_v3_criteria.md")
+    ap.add_argument("--v4", action="store_true", help="score by ai_n55_robustness_v4_criteria.md")
     args = ap.parse_args()
     convs = json.loads(Path(args.requests).read_text(encoding="utf-8"))["conversations"]
     cfg = load_config()
@@ -168,7 +172,7 @@ def main() -> None:
             print(f"{c['id']} seed {seed} {ok} {why} lat {[round(t.get('latency_s', 0), 1) for t in r['turns']]}", flush=True)
     raw = {"command": " ".join(["python", "experiments/report_ai_n55_robustness.py", *sys.argv[1:]]), "model": cfg["model"], "guards": cfg["guards"], "runs": runs}
     (out / f"{args.label}_raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    res = {"command": raw["command"], **score(convs, runs, v2=args.v2, v3=args.v3)}
+    res = {"command": raw["command"], **score(convs, runs, v2=args.v2, v3=args.v3, v4=args.v4)}
     (out / f"{args.label}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"# AI-N55 robustness, run `{args.label}`: visible texts\n"]
     for r in runs:

@@ -18,6 +18,9 @@ CARD_TOOLS = ("explain_spade", "search_docs", "describe_plant", "describe_tunabl
               "suggest_value", "get_job_status", "run_experiments", "run_tuning")
 SHOWN_NOTE = ("This result is shown to the user verbatim, as a card with its source. Do not restate or paraphrase it, "
               "do not repeat its values: add at most one sentence.")
+#: AI-N55 v4: for a general theory question the card does not replace the explanation
+SHOWN_NOTE_THEORY = ("This result is shown to the user as a card with its source; do not repeat its values. It does not replace "
+                     "the explanation: still answer the question itself in two or three short paragraphs of general background.")
 PLANT_SOURCE = "configs/plant_catalog.yaml (driveflow.datagen.plant_catalog)"
 MAX_SEARCH_CARDS = 3
 SNIPPET_CHARS = 450

@@ -184,3 +184,71 @@ def test_no_auto_proposal_after_a_stopped_turn_or_when_off():
     b = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply("Keep the defaults?"), auto_propose=False)
     b.user_turn("Run the buck converter with PI.")
     assert b.state.proposal is None
+
+
+# ----------------------------------------------------------------------------- v4 (Luciano's "2 A" of 2026-12-07)
+def test_a_general_term_that_is_also_a_page_title_is_still_theory():
+    from driveflow.assistant.core.loop import _names_spade_concept as names
+
+    assert not names("Why does a DC motor slow down when you add load?")  # F1.14 t13
+    assert names("What does the DC Motor page show?") and names("¿Qué hace la pestaña VSC / DPC?")
+    assert names("How do I use the Tuning Studio?") and names("What is in Experiment Runs?")  # distinctive titles
+
+
+def test_a_mixed_answer_labels_the_general_part_and_keeps_spade_apart():
+    text = ("El control predictivo usa un modelo para predecir la planta y optimizar la acción. "
+            "SPADE ofrece un MPC lineal para el motor DC (configs/assistant_catalog.yaml).")
+    a = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="MPC")), reply(text))
+    shown = a.user_turn("¿Por qué el control predictivo necesita un modelo de la planta?").text
+    assert shown == (THEORY_LABEL["es"] + "\n\nEl control predictivo usa un modelo para predecir la planta y optimizar la acción.\n\n"
+                     "SPADE ofrece un MPC lineal para el motor DC (configs/assistant_catalog.yaml).")
+
+
+def test_theory_tool_results_do_not_ask_for_a_single_sentence():
+    from driveflow.assistant.cards import SHOWN_NOTE, SHOWN_NOTE_THEORY
+
+    a = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="PWM")), reply("x " * 70))
+    a.user_turn("Explícame qué es la modulación por ancho de pulso (PWM).")
+    notes = [m["content"] for m in a.messages if m["role"] == "tool" and "shown_to_user" in m["content"]]
+    assert notes and all(SHOWN_NOTE_THEORY in n.replace("\\u00a0", " ") or "two or three short paragraphs" in n for n in notes)
+    assert not any("add at most one sentence" in n for n in notes) and SHOWN_NOTE != SHOWN_NOTE_THEORY
+
+
+def _draft():
+    from driveflow.assistant.draft import Draft, Ledger
+
+    return Draft(), Ledger()
+
+
+def test_a_code_default_written_as_a_number_is_kept_as_the_default():
+    d, led = _draft()
+    ops = [{"op": "set_plant", "plant": "vsc_dpc_v1"}, {"op": "set_controller", "controller_type": "DPC"},
+           {"op": "set", "field": "load_resistance_ohm", "value": 8.0064, "unit": "ohm", "origin": "default"},
+           {"op": "set", "field": "reference_magnitude_v", "value": 50, "unit": "V", "origin": "default"},
+           {"op": "set", "field": "reference_omega_rad_s", "value": 314.16, "unit": "rad/s", "origin": "default"}]
+    r = d.patch(ops, led)  # F1.14 d06: the whole patch used to fail
+    assert r["ok"], r["errors"]
+    used = {x["field"]: x for x in r["status"]["defaults_used"]}
+    assert {"load_resistance_ohm", "reference_magnitude_v", "reference_omega_rad_s"} <= set(used)
+    assert all(used[f]["accepted_with"] == "use_defaults" for f in ("load_resistance_ohm", "reference_omega_rad_s"))
+
+
+def test_a_number_that_is_not_the_code_default_is_still_refused():
+    d, led = _draft()
+    r = d.patch([{"op": "set_plant", "plant": "vsc_dpc_v1"},
+                 {"op": "set", "field": "load_resistance_ohm", "value": 10, "unit": "ohm", "origin": "default"}], led)
+    assert not r["ok"] and "use_defaults" in r["errors"][0]["error"]
+
+
+def test_the_controller_sent_as_a_field_or_as_a_default():
+    d, led = _draft()
+    r = d.patch([{"op": "set_plant", "plant": "buck_v1"}, {"op": "set", "field": "controller_type", "value": "PI", "origin": "default"},
+                 {"op": "set", "field": "buck_vin_v", "value": 48, "unit": "V", "origin": "default"}], led)
+    assert r["ok"], r["errors"]
+    assert d.controller_type == "PI"
+    d2, _ = _draft()
+    assert d2.patch([{"op": "set_plant", "plant": "buck_v1"}, {"op": "use_defaults", "fields": ["controller_type", "duration_s"]}], led)["ok"]
+    assert d2.controller_type == "PI"  # buck_v1 has a single controller (F1.14 d07)
+    d3, _ = _draft()
+    r = d3.patch([{"op": "set_plant", "plant": "pmsm_v1"}, {"op": "use_defaults", "fields": ["controller_type"]}], led)
+    assert not r["ok"] and "set_controller" in r["errors"][0]["error"]  # two controllers: never chosen for the user

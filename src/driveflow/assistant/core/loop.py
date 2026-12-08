@@ -170,6 +170,11 @@ _THEORY_Q = re.compile(r"^\W*(what\s+is|what\s+are|what'?s|how\s+does|how\s+do|h
                        r"qu[eé]\s+diferencia|en\s+qu[eé]\s+se\s+diferencia|para\s+qu[eé]\s+sirve|cu[aá]ndo\s+conviene|when\s+should)\b", re.I)
 
 
+_GENERIC_TITLE_WORDS = {"dc", "ac", "motor", "motors", "pmsm", "foc", "vsc", "dpc", "dc-dc", "converter", "converters", "overview", "transfer",
+                        "learning", "monitoring", "documentation", "assistant", "/", "-"}
+_PAGE_WORD = re.compile(r"\b(page|pages|tab|view|screen|sidebar|p[aá]gina|p[aá]ginas|pesta[nñ]a|vista|pantalla|men[uú])\b", re.I)
+
+
 def _names_spade_concept(text: str) -> bool:
     """The question names a page or a job of SPADE by its title (e.g. "Tuning Studio", "Experiment Runs"): then it is a
     question about SPADE, not general theory."""
@@ -177,7 +182,27 @@ def _names_spade_concept(text: str) -> bool:
 
     low = catalog._norm(text or "")
     titles = [catalog._norm(e.get("title", "")) for e in catalog.load_catalog()["entries"].values() if e.get("kind") in ("page", "job")]
-    return any(t and f" {t} " in f" {low} " for t in titles)
+    hits = [t for t in titles if t and f" {t} " in f" {low} "]
+    # AI-N55 v4 (F1.14 t13): a title made only of general engineering words ("DC Motor", "VSC / DPC") names the page only
+    # when the question also speaks of a page, a tab or a view; "why does a DC motor slow down" is theory
+    return any(not set(t.split()) <= _GENERIC_TITLE_WORDS or _PAGE_WORD.search(text or "") for t in hits)
+
+
+def _label_theory(text: str, lang: str) -> str:
+    """The general-background label goes before the general part only. A mixed answer (AI-N55 v4, F1.14 t04/t18: general
+    explanation, then what SPADE offers citing its files) keeps the SPADE part after the label's paragraph, in its own
+    paragraph; an answer that starts with SPADE's files gets no label (it would be false there)."""
+    from driveflow.assistant import answer
+
+    units = list(answer.units(text))
+    first = next((i for i, (u, _sep) in enumerate(units) if _SPADE_SOURCE.search(u) or _SPADE_REF.search(u)), None)
+    if first is None:
+        return THEORY_LABEL[lang] + "\n\n" + text
+    if first == 0:
+        return text
+    general = "".join(u + sep for u, sep in units[:first]).strip()
+    rest = "".join(u + sep for u, sep in units[first:]).strip()
+    return THEORY_LABEL[lang] + "\n\n" + general + "\n\n" + rest
 
 
 def is_theory_question(text: str) -> bool:
@@ -497,7 +522,9 @@ class Agent:
             new = cards.card_from_tool(call.name, call.arguments, result)
             if new and hasattr(self, "_res"):
                 self._res.cards.extend(new)
-                result = {**result, "shown_to_user": cards.SHOWN_NOTE}
+                theory = getattr(self, "_theory_q", False) and call.name in ("explain_spade", "search_docs")
+                # AI-N55 v4 (F1.14 t06): "add at most one sentence" cut general-theory answers to a line
+                result = {**result, "shown_to_user": cards.SHOWN_NOTE_THEORY if theory else cards.SHOWN_NOTE}
         self.trace.add("tool_result", name=call.name, arguments=call.arguments, result=result)
         self.trace.draft_events.append({"role": "tool", "name": call.name, "call_id": call.id, "result": result})
         self._record_patch(call, result)
@@ -670,9 +697,8 @@ class Agent:
                 self.trace.add("postprocess", what="strip_draft_numbers", raw=raw, removed=removed, shown=res.text)
         if v2:
             self._harness_v2(res, user_text, lang)
-        if theory and res.text.strip() and not _GENERAL.search(res.text) and not _SPADE_SOURCE.search(res.text):
-            # the label is added only to an answer that does not cite SPADE's own files (it would be false there)
-            res.text = THEORY_LABEL[lang] + "\n\n" + res.text
+        if theory and res.text.strip() and not _GENERAL.search(res.text):
+            res.text = _label_theory(res.text, lang)
         if self.guards.get("defining_values_text") and self.state.proposal is not None and self._proposed_this_turn():
             from driveflow.assistant import defining
 

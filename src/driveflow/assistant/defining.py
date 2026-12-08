@@ -53,10 +53,15 @@ def code_default(plant: str, name: str) -> tuple | None:
         from driveflow.datagen import runner
 
         return runner._VSC_R_OHM, "ohm", "runner._VSC_R_OHM (the DPC training load)"
-    if name == "reference_magnitude_v":
+    if name in ("reference_magnitude_v", "reference_omega_rad_s") and plant == "vsc_dpc_v1":
         from driveflow.control.dpc.reference import RotatingReference
 
-        return RotatingReference().magnitude_v, "V", "control/dpc/reference.RotatingReference"
+        attr, unit = {"reference_magnitude_v": ("magnitude_v", "V"), "reference_omega_rad_s": ("omega_rad_s", "rad/s")}[name]
+        return getattr(RotatingReference(), attr), unit, "control/dpc/reference.RotatingReference"
+    if name == "buck_vin_v" and plant == "buck_v1":
+        from driveflow.sim.buck_system import BuckParams
+
+        return BuckParams().v_in_v, "V", "sim/buck_system.BuckParams"
     return None
 
 
