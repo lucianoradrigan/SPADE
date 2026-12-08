@@ -65,7 +65,7 @@ tasks:
     why: "Averaged state-space models give steady state and closed-loop dynamics directly from L, C, R and the duty."
     assumptions: "Dynamics of interest are well below the switching frequency."
     limitations: "No switching ripple, losses or discontinuous conduction."
-    page: "pages/dcdc_converters.py"
+    page: "app_pages/dcdc_converters.py"
     accepts: [simulated]
 
   # ---------------------------------------------------------------- control
@@ -76,7 +76,7 @@ tasks:
     why: "With a model, gains or an optimal action can be computed and their stability argued; no training data is needed."
     assumptions: "The model's parameters are known well enough; constraints are explicit."
     limitations: "Performance degrades with model mismatch; MPC costs computation per step."
-    page: "pages/dc_motor.py"
+    page: "app_pages/dc_motor.py"
     accepts: [simulated]
   - id: learned_controller
     phase: control
@@ -85,7 +85,7 @@ tasks:
     why: "Training against the model's own equations gives an explicit policy that is cheap to evaluate at run time."
     assumptions: "The identified model used in training matches the plant; operating points are inside the training range."
     limitations: "Off the training range the network can fail without warning (SPADE schedules two networks by operating point for this reason)."
-    page: "pages/vsc_dpc.py"
+    page: "app_pages/vsc_dpc.py"
     accepts: [simulated]
   - id: model_free_control
     phase: control
@@ -102,7 +102,7 @@ tasks:
     why: "Any RL library that speaks Gymnasium can train against the same physics SPADE's pages simulate."
     assumptions: "The environment's observation, action and reward contract fits the task."
     limitations: "Environments only: training algorithms are not part of this version."
-    page: "pages/rl_lab.py"
+    page: "app_pages/rl_lab.py"
     accepts: [simulated]
 
   # ---------------------------------------------------------------- maintenance
@@ -113,7 +113,7 @@ tasks:
     why: "Fault signatures in current and vibration are learned from labelled windows; calibration makes the confidence usable."
     assumptions: "Labelled windows of every fault class; the deployment conditions resemble training."
     limitations: "A fault type absent from training gets a confident wrong class unless an OOD check is in place."
-    page: "pages/ai_diagnostics.py"
+    page: "app_pages/ai_diagnostics.py"
     accepts: [simulated, measured]
   - id: unknown_condition
     phase: maintenance
@@ -122,7 +122,7 @@ tasks:
     why: "It scores how far an input is from the training features, independently of which class is picked."
     assumptions: "A detector fitted on in-distribution training and validation windows only."
     limitations: "Detection rates for unseen faults can be low; a model without a fitted detector cannot report this state."
-    page: "pages/ai_diagnostics.py"
+    page: "app_pages/ai_diagnostics.py"
     accepts: [simulated, measured]
   - id: parameter_identification
     phase: maintenance
@@ -131,7 +131,7 @@ tasks:
     why: "The circuit equations constrain the fit, so few samples suffice and the result is a physical parameter, not a black-box score."
     assumptions: "The model structure is right (no unmodelled ESR or nonlinearity) and the operating point is given."
     limitations: "A parameter estimate, not a validated fault diagnosis; noise biases the estimate."
-    page: "pages/vsc_dpc.py"
+    page: "app_pages/vsc_dpc.py"
     accepts: [simulated, measured]
   - id: adaptation
     phase: maintenance
@@ -140,7 +140,7 @@ tasks:
     why: "A model trained on simulation is updated with a smaller set of new labelled windows."
     assumptions: "The new data shares the channels and labels of the original model."
     limitations: "Few new samples can overfit; the adapted model needs its own evaluation."
-    page: "pages/transfer_learning.py"
+    page: "app_pages/transfer_learning.py"
     accepts: [simulated, measured]
   - id: anomaly_monitoring
     phase: maintenance
@@ -149,7 +149,7 @@ tasks:
     why: "The observed run is compared with simulations of each fault hypothesis at the same operating point; rules catch hard limits."
     assumptions: "The simulator reproduces the healthy and faulty behaviour; the operating point is known or estimable."
     limitations: "Several simulations per check; the anomaly score is heuristic, not a calibrated probability."
-    page: "pages/monitoring.py"
+    page: "app_pages/monitoring.py"
     accepts: [simulated]
   - id: remaining_useful_life
     phase: maintenance

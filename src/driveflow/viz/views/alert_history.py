@@ -18,7 +18,7 @@ def render() -> None:
     log = sa.alert_history()
     if not log:
         st.info("No alert recorded in this session yet — run a monitoring pass on the Monitoring page.", icon=":material/info:")
-        st.page_link("pages/monitoring.py", label="Go to Monitoring", icon=":material/monitor_heart:")
+        st.page_link("app_pages/monitoring.py", label="Go to Monitoring", icon=":material/monitor_heart:")
         return
     df = alert_log_frame(log)
     c1, c2, c3 = st.columns(3)

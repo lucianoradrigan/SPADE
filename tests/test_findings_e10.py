@@ -46,7 +46,7 @@ def test_ai_n16_gui_says_coverage_not_validated():
 
     at = AppTest.from_file(str(ROOT / "src" / "driveflow" / "viz" / "app.py"), default_timeout=300)
     at.run()
-    at.switch_page("pages/vsc_dpc.py").run()
+    at.switch_page("app_pages/vsc_dpc.py").run()
     at.select_slider(key="pid_noise").set_value(1.0).run()
     at.radio(key="pid_estimator").set_value("least_squares").run()
     at.number_input(key="pid_nboot_least_squares").set_value(10).run()

@@ -80,5 +80,5 @@ def test_ollama_down_page_keeps_working(tmp_path):
 def test_page_is_registered_in_intelligence_without_touching_other_pages():
     from driveflow.viz.app import PAGES
 
-    assert ("pages/assistant.py", "Assistant", ":material/forum:") in PAGES["Intelligence"]
-    assert [p for p, _t, _i in PAGES["Intelligence"]][:4] == ["pages/ai_diagnostics.py", "pages/edge_deployment.py", "pages/transfer_learning.py", "pages/model_registry.py"]
+    assert ("app_pages/assistant.py", "Assistant", ":material/forum:") in PAGES["Intelligence"]
+    assert [p for p, _t, _i in PAGES["Intelligence"]][:4] == ["app_pages/ai_diagnostics.py", "app_pages/edge_deployment.py", "app_pages/transfer_learning.py", "app_pages/model_registry.py"]

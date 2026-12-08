@@ -16,7 +16,7 @@ OUTSIDE = "Outside the trained range"
 def _page(name: str) -> AppTest:
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page(f"pages/{name}.py").run()
+    at.switch_page(f"app_pages/{name}.py").run()
     assert not at.exception
     return at
 

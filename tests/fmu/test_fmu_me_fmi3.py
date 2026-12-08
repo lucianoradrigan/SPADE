@@ -241,7 +241,7 @@ def test_plant_studio_offers_the_plecs_fmu_engine_with_its_requirements():
 
     at = AppTest.from_file(str(ROOT / "src" / "driveflow" / "viz" / "app.py"), default_timeout=300)
     at.run()
-    at.switch_page("pages/plecs_plant_studio.py").run()
+    at.switch_page("app_pages/plecs_plant_studio.py").run()
     at.button(key="plecs_goal_gym").click().run()
     at.radio(key="fmu_stage").set_value("2. Engine").run()
     at.radio(key="fmu_engine").set_value("PLECS FMU").run()

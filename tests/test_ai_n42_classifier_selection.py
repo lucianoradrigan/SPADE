@@ -24,7 +24,7 @@ def test_the_chosen_classifier_survives_reruns_and_is_the_one_evaluated():
     value = next(str(r["run_dir"]) for r in list_classifier_runs("dc_motor") if Path(r["run_dir"]).resolve() == RUN.resolve())
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page("pages/ai_diagnostics.py").run()
+    at.switch_page("app_pages/ai_diagnostics.py").run()
     _classifier(at).set_value(value).run()
     assert _classifier(at).value == value
     at.slider(key="ia_omega_ref_slider").set_value(120.0).run()  # an unrelated widget: a rerun must keep the choice
@@ -39,7 +39,7 @@ def test_an_explicit_request_still_selects_a_run():
     value = next(str(r["run_dir"]) for r in list_classifier_runs("dc_motor") if Path(r["run_dir"]).resolve() == RUN.resolve())
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page("pages/ai_diagnostics.py").run()
+    at.switch_page("app_pages/ai_diagnostics.py").run()
     at.session_state["ia_model_request"] = value
     at.run()
     assert _classifier(at).value == value

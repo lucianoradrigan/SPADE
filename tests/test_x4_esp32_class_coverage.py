@@ -28,7 +28,7 @@ def test_the_esp32_run_records_the_class_coverage_finding():
 def test_model_registry_shows_the_class_coverage_warning():
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page("pages/model_registry.py").run()
+    at.switch_page("app_pages/model_registry.py").run()
     assert not at.exception
     assert any("Class coverage" in str(w.value) and "esp32" in str(w.value) for w in at.warning)
     table = next(d.value for d in at.dataframe if "class limitation" in getattr(d.value, "columns", []))

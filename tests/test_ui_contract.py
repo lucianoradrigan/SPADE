@@ -29,7 +29,7 @@ _SPANISH = re.compile(r"\b(Fase|Corrientes|Envolvente|Plano|Generar|vibración|E
 def _page(name: str) -> AppTest:
     at = AppTest.from_file(APP_PATH, default_timeout=180)
     at.run()
-    at.switch_page(f"pages/{name}.py").run()
+    at.switch_page(f"app_pages/{name}.py").run()
     return at
 
 
@@ -56,9 +56,9 @@ def test_results_are_frozen_per_run_and_survive_navigation():
     at.button(key="dc_run_button").click().run()
     run1 = at.session_state["dc_result"]["run"]
     assert run1["params"]["duration_s"] == 0.1
-    at.switch_page("pages/vsc_dpc.py").run()
+    at.switch_page("app_pages/vsc_dpc.py").run()
     at.button(key="dpc_run_button").click().run()
-    at.switch_page("pages/dc_motor.py").run()
+    at.switch_page("app_pages/dc_motor.py").run()
     assert at.session_state["dc_result"]["run"]["run_id"] == run1["run_id"]
     at.slider(key="dc_duration_slider").set_value(0.2).run()  # change a control, do not re-run
     assert at.session_state["dc_result"]["run"]["params"]["duration_s"] == 0.1  # not relabelled
@@ -220,7 +220,7 @@ def test_the_citation_is_shown_in_the_app(page):
 
     at = AppTest.from_file(APP_PATH, default_timeout=120)
     at.run()
-    at.switch_page(f"pages/{page}.py").run()
+    at.switch_page(f"app_pages/{page}.py").run()
     assert not at.exception
     assert CITATION_TEXT in [c.value for c in at.code]
 

@@ -15,7 +15,7 @@ APP = str(Path(__file__).resolve().parents[1] / "src" / "driveflow" / "viz" / "a
 def _page() -> AppTest:
     at = AppTest.from_file(APP, default_timeout=180)
     at.run()
-    at.switch_page("pages/dcdc_converters.py").run()
+    at.switch_page("app_pages/dcdc_converters.py").run()
     assert not at.exception, at.exception
     return at
 

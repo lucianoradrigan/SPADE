@@ -25,14 +25,14 @@ APP_PATH = str(Path(__file__).resolve().parents[1] / "src" / "driveflow" / "viz"
 def _open():
     at = AppTest.from_file(APP_PATH, default_timeout=120)
     at.run()
-    at.switch_page("pages/ai_diagnostics.py").run()
+    at.switch_page("app_pages/ai_diagnostics.py").run()
     return at
 
 
 def _open_edge():
     at = AppTest.from_file(APP_PATH, default_timeout=120)
     at.run()
-    at.switch_page("pages/edge_deployment.py").run()
+    at.switch_page("app_pages/edge_deployment.py").run()
     return at
 
 

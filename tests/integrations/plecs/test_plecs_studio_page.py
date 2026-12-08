@@ -21,7 +21,7 @@ def _dataset_root(tmp_path, monkeypatch):
 def _open():
     at = AppTest.from_file(APP_PATH, default_timeout=180)
     at.run()
-    at.switch_page("pages/plecs_plant_studio.py").run()
+    at.switch_page("app_pages/plecs_plant_studio.py").run()
     assert not at.exception
     return at
 
@@ -93,7 +93,7 @@ def test_dataset_route_end_to_end(tmp_path):
     assert list(table["Status"]) == ["ok", "ok", "failed"] and list(table["Vref"]) == [10.0, 52.5, 95.0]
     p = RunStore().get_profile("buck_demo")
     assert p.capabilities.can_simulate_batch and not p.capabilities.can_step_interactively
-    at.switch_page("pages/plecs_plant_studio.py").run()
+    at.switch_page("app_pages/plecs_plant_studio.py").run()
     plants = next(d.value for d in at.dataframe if "Readiness" in getattr(d.value, "columns", []))
     assert plants.iloc[0]["Batch sweep"] == "Shown" and plants.iloc[0]["Interactive stepping"] == "Not supported"
 

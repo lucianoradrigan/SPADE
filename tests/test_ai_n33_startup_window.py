@@ -45,7 +45,7 @@ def test_startup_window_detection():
 def _ai_page():
     at = AppTest.from_file(APP, default_timeout=300)
     at.run()
-    at.switch_page("pages/ai_diagnostics.py").run()
+    at.switch_page("app_pages/ai_diagnostics.py").run()
     return at
 
 

@@ -47,7 +47,7 @@ def test_ai_diagnostics_defaults_to_150_rad_s():
 def _sample(run: str | None, speed: float) -> AppTest:
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page("pages/ai_diagnostics.py").run()
+    at.switch_page("app_pages/ai_diagnostics.py").run()
     if run is not None:  # through the widget itself (AI-N42: the page used to reset this choice on every rerun)
         from driveflow.ai.custom_training import list_classifier_runs
 

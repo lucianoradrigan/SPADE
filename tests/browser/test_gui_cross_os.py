@@ -402,3 +402,25 @@ def test_cloud_mode_in_the_browser(browser, cloud_gui):
         assert "sk-ant-browser-test" not in page.content() and not _exceptions(page)
     finally:
         page.context.close()
+
+
+@pytest.mark.parametrize("stem", sorted(ACTIONS))
+def test_each_page_opens_by_its_direct_url_on_a_fresh_server(env, browser, stem):
+    """v0.3.1 (Luciano 2026-12-08): /assistant opened first after a server start showed Streamlit's flat page list and a
+    narrow layout: a folder named pages/ next to app.py made Streamlit run the page without app.py until st.navigation
+    was first called. The pages live in app_pages/ now. Each page is the FIRST URL its own fresh server sees."""
+    exe = shutil.which("spade")
+    port = str(_free_port())
+    cmd = [exe, "gui", "--port", port] if exe else [sys.executable, "-m", "driveflow.spade_cli", "gui", "--port", port]
+    proc, base = _start(cmd, env)
+    try:
+        page = browser.new_page()
+        page.goto(f"{base}/{stem}")
+        page.wait_for_selector("[data-testid='stApp']", timeout=90000)
+        page.wait_for_selector("[data-testid='stNavSectionHeader']", timeout=60000)  # app.py's grouped menu, not the flat one
+        assert page.title() == "SPADE · Engineering Workbench"  # set_page_config of app.py ran
+        assert page.url.rstrip("/").endswith("" if stem == "overview" else f"/{stem}")  # overview is the default page: /
+        page.close()
+    finally:
+        _stop(proc)
+
