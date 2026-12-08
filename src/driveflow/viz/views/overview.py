@@ -22,12 +22,12 @@ from driveflow.viz.theme.tokens import GROUP_ACCENT, SERIES
 from driveflow.viz.views.system_diagram import render_system_diagram
 
 _WORKFLOW = [
-    ("pages/dc_motor.py", "1 · Simulate", "DC motor / PMSM / VSC physics"),
-    ("pages/ai_diagnostics.py", "2 · Diagnose", "promoted classifier / forecaster"),
-    ("pages/transfer_learning.py", "3 · Adapt", "gated transfer learning"),
-    ("pages/model_registry.py", "4 · Validate", "registry, lineage, promotion"),
-    ("pages/edge_deployment.py", "5 · Deploy", "ESP32, Raspberry Pi, C2000"),
-    ("pages/monitoring.py", "6 · Monitor", "agent consensus (simulated)"),
+    ("app_pages/dc_motor.py", "1 · Simulate", "DC motor / PMSM / VSC physics"),
+    ("app_pages/ai_diagnostics.py", "2 · Diagnose", "promoted classifier / forecaster"),
+    ("app_pages/transfer_learning.py", "3 · Adapt", "gated transfer learning"),
+    ("app_pages/model_registry.py", "4 · Validate", "registry, lineage, promotion"),
+    ("app_pages/edge_deployment.py", "5 · Deploy", "ESP32, Raspberry Pi, C2000"),
+    ("app_pages/monitoring.py", "6 · Monitor", "agent consensus (simulated)"),
 ]
 
 
@@ -51,28 +51,28 @@ _GROUPS = [
     ("Simulation",
      "Physics-based models of the drives and converters. Every signal used elsewhere in SPADE starts here: "
      "configure a plant, run it under a controller, inject conditions and inspect the waveforms.",
-     [("pages/dc_motor.py", "DC Motor", "PI/MPC speed control of a DC motor with bearing-fault injection, electrical and vibration signals, and the AI suggestion next to the injected condition."),
-      ("pages/pmsm.py", "PMSM / FOC", "Field-oriented control of a salient PMSM in the dq frame, comparing MTPA with i_d = 0 at equal current. Control demo only, no diagnosis."),
-      ("pages/vsc_dpc.py", "VSC / DPC", "Direct power control of a voltage source converter by a trained network tracking a rotating reference, shown in the complex plane."),
-      ("pages/dcdc_converters.py", "DC-DC Converters", "Averaged synchronous buck under an average-current-mode PI cascade, plus the DAB modulation selector and phase-shift diagram."),
-      ("pages/plecs_plant_studio.py", "PLECS Plant Studio", "Builds new plants from circuits: PLECS RPC sweeps for datasets and verified FMUs (OpenModelica or PLECS) as Gymnasium plants.")]),
+     [("app_pages/dc_motor.py", "DC Motor", "PI/MPC speed control of a DC motor with bearing-fault injection, electrical and vibration signals, and the AI suggestion next to the injected condition."),
+      ("app_pages/pmsm.py", "PMSM / FOC", "Field-oriented control of a salient PMSM in the dq frame, comparing MTPA with i_d = 0 at equal current. Control demo only, no diagnosis."),
+      ("app_pages/vsc_dpc.py", "VSC / DPC", "Direct power control of a voltage source converter by a trained network tracking a rotating reference, shown in the complex plane."),
+      ("app_pages/dcdc_converters.py", "DC-DC Converters", "Averaged synchronous buck under an average-current-mode PI cascade, plus the DAB modulation selector and phase-shift diagram."),
+      ("app_pages/plecs_plant_studio.py", "PLECS Plant Studio", "Builds new plants from circuits: PLECS RPC sweeps for datasets and verified FMUs (OpenModelica or PLECS) as Gymnasium plants.")]),
     ("Design & Control",
      "Controller design on top of the simulated plants. Tools here propose candidate controllers and benchmark them "
      "against the classical baseline; nothing replaces the default controller automatically.",
-     [("pages/tuning_studio.py", "Tuning Studio", "Optimizes controller parameters on simulated scenarios and compares the candidate with the baseline on a separate evaluation grid."),
-      ("pages/rl_lab.py", "RL Lab", "Defines environment and reward, trains DQN or DDPG agents as jobs and benchmarks the policies against the classical controllers.")]),
+     [("app_pages/tuning_studio.py", "Tuning Studio", "Optimizes controller parameters on simulated scenarios and compares the candidate with the baseline on a separate evaluation grid."),
+      ("app_pages/rl_lab.py", "RL Lab", "Defines environment and reward, trains DQN or DDPG agents as jobs and benchmarks the policies against the classical controllers.")]),
     ("Intelligence",
      "Data-driven models trained on simulated data: fault classification and forecasting, safe adaptation to new "
      "conditions, and the registry that records which model is promoted and why.",
-     [("pages/ai_diagnostics.py", "AI Diagnostics", "Runs the promoted classifier/forecaster of a domain on a simulated sample or an uploaded file, or trains a new classifier on a custom grid."),
-      ("pages/edge_deployment.py", "Edge Deployment", "Takes a model to an ESP32, a Raspberry Pi 5 or a TI C2000, with export, ready-to-copy inference code and a tutorial per board."),
-      ("pages/transfer_learning.py", "Transfer Learning", "Guided fine-tuning of a promoted model with dataset checks, an independent test set and a fail-closed promotion gate with human approval."),
-      ("pages/model_registry.py", "Model Registry", "Every trained run on disk with its promotion status, lineage, validation gate and edge-export evidence.")]),
+     [("app_pages/ai_diagnostics.py", "AI Diagnostics", "Runs the promoted classifier/forecaster of a domain on a simulated sample or an uploaded file, or trains a new classifier on a custom grid."),
+      ("app_pages/edge_deployment.py", "Edge Deployment", "Takes a model to an ESP32, a Raspberry Pi 5 or a TI C2000, with export, ready-to-copy inference code and a tutorial per board."),
+      ("app_pages/transfer_learning.py", "Transfer Learning", "Guided fine-tuning of a promoted model with dataset checks, an independent test set and a fail-closed promotion gate with human approval."),
+      ("app_pages/model_registry.py", "Model Registry", "Every trained run on disk with its promotion status, lineage, validation gate and edge-export evidence.")]),
     ("Operations",
      "Supervision of the running system. Monitoring agents turn telemetry into alerts and a consensus status; "
      "in this repository the telemetry is simulated.",
-     [("pages/monitoring.py", "Monitoring", "Status derived from all active alerts, with each agent's contribution to the consensus visible and auditable."),
-      ("pages/alert_history.py", "Alert History", "Every alert event, resolution and acknowledgement recorded in this session, in arrival order.")]),
+     [("app_pages/monitoring.py", "Monitoring", "Status derived from all active alerts, with each agent's contribution to the consensus visible and auditable."),
+      ("app_pages/alert_history.py", "Alert History", "Every alert event, resolution and acknowledgement recorded in this session, in arrival order.")]),
 ]
 
 
@@ -105,16 +105,16 @@ def render() -> None:
         st.markdown("##### Deploy a model to edge hardware")
         st.caption("From a trained model to code running on the board, with ready-to-copy inference code and a tutorial for each one.")
         board_cards(_EDGE_NOTES)
-        st.page_link("pages/edge_deployment.py", label="Open Edge Deployment", icon=":material/developer_board:")
+        st.page_link("app_pages/edge_deployment.py", label="Open Edge Deployment", icon=":material/developer_board:")
 
     left, mid, right = st.columns([1.1, 1.3, 1], gap="medium")
     with left, st.container(border=True):
         st.markdown("##### Quick launch")
-        st.page_link("pages/dc_motor.py", label="DC motor — PI/MPC simulation & fault injection", icon=":material/electric_bolt:")
-        st.page_link("pages/pmsm.py", label="PMSM / FOC — MTPA control-law demo (no diagnosis)", icon=":material/radio_button_checked:")
-        st.page_link("pages/vsc_dpc.py", label="VSC / DPC — trained network, complex plane", icon=":material/power:")
-        st.page_link("pages/ai_diagnostics.py", label="AI Diagnostics — promoted models", icon=":material/psychology:")
-        st.page_link("pages/monitoring.py", label="Monitoring — agent consensus", icon=":material/monitor_heart:")
+        st.page_link("app_pages/dc_motor.py", label="DC motor — PI/MPC simulation & fault injection", icon=":material/electric_bolt:")
+        st.page_link("app_pages/pmsm.py", label="PMSM / FOC — MTPA control-law demo (no diagnosis)", icon=":material/radio_button_checked:")
+        st.page_link("app_pages/vsc_dpc.py", label="VSC / DPC — trained network, complex plane", icon=":material/power:")
+        st.page_link("app_pages/ai_diagnostics.py", label="AI Diagnostics — promoted models", icon=":material/psychology:")
+        st.page_link("app_pages/monitoring.py", label="Monitoring — agent consensus", icon=":material/monitor_heart:")
     with mid, st.container(border=True):
         st.markdown("##### Recent runs (this session)")
         log = run_log()
@@ -133,7 +133,7 @@ def render() -> None:
         view = derive_motor_view(sa if src == "simulated" else None, "dc_motor", motor_id="dc_motor/sim", source_mode=src, rpm=last.get("rpm") if last.get("domain") == "dc_motor" else None)
         render_motor_status(view, compact=True)
         st.caption(f"{view.status.upper()} — {view.status_reason}.")
-        st.page_link("pages/monitoring.py", label="Open monitoring", icon=":material/arrow_forward:")
+        st.page_link("app_pages/monitoring.py", label="Open monitoring", icon=":material/arrow_forward:")
 
     st.divider()
     _render_tool_groups()

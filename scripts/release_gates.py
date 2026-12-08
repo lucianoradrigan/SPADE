@@ -286,7 +286,7 @@ out = []
 for run in runs:
     rdir = promoted if run is None else Path(run)
     for w in speeds:
-        at = AppTest.from_file(app, default_timeout=300); at.run(); at.switch_page("pages/ai_diagnostics.py").run()
+        at = AppTest.from_file(app, default_timeout=300); at.run(); at.switch_page("app_pages/ai_diagnostics.py").run()
         if run is not None:
             [s for s in at.selectbox if s.label == "Classifier"][0].set_value(run).run()
         at.slider(key="ia_omega_ref_slider").set_value(w).run()

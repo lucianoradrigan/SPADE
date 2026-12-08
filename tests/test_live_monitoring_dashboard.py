@@ -15,7 +15,7 @@ APP_PATH = str(Path(__file__).resolve().parents[1] / "src" / "driveflow" / "viz"
 def _open():
     at = AppTest.from_file(APP_PATH, default_timeout=120)
     at.run()
-    at.switch_page("pages/monitoring.py").run()
+    at.switch_page("app_pages/monitoring.py").run()
     return at
 
 
@@ -135,7 +135,7 @@ class TestStatusHonesty:
         sa.record_alert("dc_motor", Alert("rule_x", "high", "alert", 1.0))
         at.session_state["lm_server_agent"] = sa
         at.run()
-        at.switch_page("pages/monitoring.py").run()
+        at.switch_page("app_pages/monitoring.py").run()
         at.button(key="lm_ack_rule_x_default").click().run()
         assert not at.exception
         assert "CRITICAL" in _kpi_text(at)

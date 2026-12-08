@@ -105,7 +105,7 @@ def _sweep_history(rows) -> None:
         st.dataframe(pd.DataFrame(s["failures"]), hide_index=True, width="stretch")
         if s["job_id"] and st.button("Open log in Experiment Runs", key=f"plecs_log_{s['run_id']}", icon=":material/receipt_long:"):
             st.session_state["runs_selected_job"] = s["job_id"]
-            st.switch_page("pages/experiment_runs.py")
+            st.switch_page("app_pages/experiment_runs.py")
 
 
 # ----------------------------------------------------------------------------- Create Plant

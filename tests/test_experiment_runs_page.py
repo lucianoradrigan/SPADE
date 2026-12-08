@@ -26,7 +26,7 @@ APP = str(Path(__file__).resolve().parents[1] / "src" / "driveflow" / "viz" / "a
 def _page() -> AppTest:
     at = AppTest.from_file(APP, default_timeout=180)
     at.run()
-    at.switch_page("pages/experiment_runs.py").run()
+    at.switch_page("app_pages/experiment_runs.py").run()
     assert not at.exception, at.exception
     return at
 
@@ -49,8 +49,8 @@ def test_job_queued_from_the_page_survives_navigation_and_reload():
     assert not at.exception, at.exception
     jobs = JobService().list()
     assert len(jobs) == 1 and jobs[0].state == JobState.QUEUED and jobs[0].kind == "scenario_sweep"
-    at.switch_page("pages/overview.py").run()
-    at.switch_page("pages/experiment_runs.py").run()
+    at.switch_page("app_pages/overview.py").run()
+    at.switch_page("app_pages/experiment_runs.py").run()
     assert jobs[0].job_id in _text(at) or at.selectbox(key="runs_job_select").value == jobs[0].job_id
     fresh = _page()  # a new browser session: state comes from the store, not st.session_state
     assert fresh.selectbox(key="runs_job_select").value == jobs[0].job_id
@@ -86,7 +86,7 @@ def test_sidebar_counts_jobs():
 def test_interactive_page_runs_are_mirrored_as_legacy_records():
     at = AppTest.from_file(APP, default_timeout=180)
     at.run()
-    at.switch_page("pages/dc_motor.py").run()
+    at.switch_page("app_pages/dc_motor.py").run()
     at.slider(key="dc_duration_slider").set_value(0.1).run()
     at.button(key="dc_run_button").click().run()
     runs = [r for r in JobService().store.list_runs() if r.status == "legacy_session"]

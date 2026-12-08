@@ -92,7 +92,7 @@ def test_plant_studio_download_runs_as_a_job(release, tmp_path):
     release()
     at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "src" / "driveflow" / "viz" / "app.py"), default_timeout=300)
     at.run()
-    at.switch_page("pages/plecs_plant_studio.py").run()
+    at.switch_page("app_pages/plecs_plant_studio.py").run()
     at.button(key="plecs_goal_gym").click().run()
     at.radio(key="fmu_stage").set_value("2. Engine").run()
     at.text_input(key="fmu_dl_tag").set_value(TAG).run()

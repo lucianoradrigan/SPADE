@@ -4,13 +4,15 @@ Run with either of:
     streamlit run src/driveflow/viz/app.py
     streamlit run src/driveflow/viz/dashboard.py   # legacy command, same app
 
-Native st.navigation (Streamlit >= 1.36). Each page is a thin script in pages/ that calls one
+Native st.navigation (Streamlit >= 1.36). Each page is a thin script in app_pages/ that calls one
 render() function in views/ -- the views hold the UI logic and are importable/testable; numerics
 stay in the library packages (sim/, control/, models/, ai/, monitoring/, analysis/), reached via
 adapters/. The five original macro-phases map onto sections: A -> Simulation (DC Motor, PMSM),
 B -> Simulation (VSC / DPC), IA -> AI Diagnostics + Model Registry, TL -> Transfer Learning,
 LM -> Monitoring + Alert History.
 """
+
+from pathlib import Path
 
 import streamlit as st
 
@@ -20,34 +22,34 @@ from driveflow.viz.theme.css import inject_base_css
 
 PAGES = {
     "Workspace": [
-        ("pages/overview.py", "Overview", ":material/home:"),
-        ("pages/experiment_runs.py", "Experiment Runs", ":material/work_history:"),
+        ("app_pages/overview.py", "Overview", ":material/home:"),
+        ("app_pages/experiment_runs.py", "Experiment Runs", ":material/work_history:"),
     ],
     "Simulation": [
-        ("pages/dc_motor.py", "DC Motor", ":material/electric_bolt:"),
-        ("pages/pmsm.py", "PMSM / FOC", ":material/radio_button_checked:"),
-        ("pages/vsc_dpc.py", "VSC / DPC", ":material/power:"),
-        ("pages/dcdc_converters.py", "DC-DC Converters", ":material/bolt:"),
-        ("pages/plecs_plant_studio.py", "PLECS Plant Studio", ":material/schema:"),
+        ("app_pages/dc_motor.py", "DC Motor", ":material/electric_bolt:"),
+        ("app_pages/pmsm.py", "PMSM / FOC", ":material/radio_button_checked:"),
+        ("app_pages/vsc_dpc.py", "VSC / DPC", ":material/power:"),
+        ("app_pages/dcdc_converters.py", "DC-DC Converters", ":material/bolt:"),
+        ("app_pages/plecs_plant_studio.py", "PLECS Plant Studio", ":material/schema:"),
     ],
     "Design & Control": [
-        ("pages/tuning_studio.py", "Tuning Studio", ":material/tune:"),
-        ("pages/rl_lab.py", "RL Lab", ":material/smart_toy:"),
+        ("app_pages/tuning_studio.py", "Tuning Studio", ":material/tune:"),
+        ("app_pages/rl_lab.py", "RL Lab", ":material/smart_toy:"),
     ],
     "Intelligence": [
-        ("pages/ai_diagnostics.py", "AI Diagnostics", ":material/psychology:"),
-        ("pages/edge_deployment.py", "Edge Deployment", ":material/developer_board:"),
-        ("pages/transfer_learning.py", "Transfer Learning", ":material/sync_alt:"),
-        ("pages/model_registry.py", "Model Registry", ":material/inventory_2:"),
-        ("pages/assistant.py", "Assistant", ":material/forum:"),
+        ("app_pages/ai_diagnostics.py", "AI Diagnostics", ":material/psychology:"),
+        ("app_pages/edge_deployment.py", "Edge Deployment", ":material/developer_board:"),
+        ("app_pages/transfer_learning.py", "Transfer Learning", ":material/sync_alt:"),
+        ("app_pages/model_registry.py", "Model Registry", ":material/inventory_2:"),
+        ("app_pages/assistant.py", "Assistant", ":material/forum:"),
     ],
     "Operations": [
-        ("pages/monitoring.py", "Monitoring", ":material/monitor_heart:"),
-        ("pages/alert_history.py", "Alert History", ":material/list_alt:"),
+        ("app_pages/monitoring.py", "Monitoring", ":material/monitor_heart:"),
+        ("app_pages/alert_history.py", "Alert History", ":material/list_alt:"),
     ],
     "Help": [
-        ("pages/documentation.py", "Documentation", ":material/menu_book:"),
-        ("pages/algorithm_guide.py", "Algorithm Guide", ":material/alt_route:"),
+        ("app_pages/documentation.py", "Documentation", ":material/menu_book:"),
+        ("app_pages/algorithm_guide.py", "Algorithm Guide", ":material/alt_route:"),
     ],
 }
 
@@ -64,13 +66,17 @@ def _sidebar_status() -> None:
             st.caption(":material/warning: Jobs: store unavailable")
         else:
             st.caption(f":material/work_history: Jobs: {jobs['running']} running · {jobs['queued']} queued · {jobs['workers']} worker(s)")
-        st.page_link("pages/experiment_runs.py", label="Open queue", icon=":material/list:")
+        st.page_link("app_pages/experiment_runs.py", label="Open queue", icon=":material/list:")
 
 
 def main() -> None:
     st.set_page_config(page_title="SPADE · Engineering Workbench", layout="wide", page_icon=":material/settings_input_component:")
     inject_base_css()
-    nav = {section: [st.Page(path, title=title, icon=icon, default=(path == "pages/overview.py")) for path, title, icon in items] for section, items in PAGES.items()}
+    # v0.3.1: the folder is app_pages/, not pages/. Streamlit treats a pages/ folder next to the main script as the old
+    # multipage mode until st.navigation is first called, so the first URL opened directly after a server start
+    # (/assistant) ran the page without this script: flat menu, narrow layout. Each URL is fixed explicitly (url_path).
+    nav = {section: [st.Page(path, title=title, icon=icon, url_path=Path(path).stem, default=(path == "app_pages/overview.py"))
+                     for path, title, icon in items] for section, items in PAGES.items()}
     page = st.navigation(nav, position="sidebar", expanded=True)
     _sidebar_status()
     page.run()

@@ -23,7 +23,7 @@ def test_the_message_depends_only_on_the_speed(w, expect):
 def _page(name):
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page(f"pages/{name}.py").run()
+    at.switch_page(f"app_pages/{name}.py").run()
     return at
 
 

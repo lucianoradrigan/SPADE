@@ -285,7 +285,7 @@ def _jobs_panel() -> None:
         total = job.progress_total or 1
         st.progress(min(1.0, (job.progress_done or 0) / total), text=f"{j['job_id']} · {job.state.value} · {job.progress_done or 0}/{job.progress_total or '?'}")
     try:  # a link only exists inside the app's navigation; the view rendered alone (tests, demo) gets a caption
-        st.page_link("pages/experiment_runs.py", label="Open Experiment Runs", icon=":material/open_in_new:")
+        st.page_link("app_pages/experiment_runs.py", label="Open Experiment Runs", icon=":material/open_in_new:")
     except Exception:  # noqa: BLE001 -- StreamlitAPIException / KeyError when the page is not registered
         st.caption("The runs are listed on the Experiment Runs page.")
 

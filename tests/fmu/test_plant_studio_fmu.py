@@ -31,7 +31,7 @@ def _need(name="BuckAveraged"):
 def _open(stage=None):
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page("pages/plecs_plant_studio.py").run()
+    at.switch_page("app_pages/plecs_plant_studio.py").run()
     at.button(key="plecs_goal_gym").click().run()
     if stage:
         at.radio(key="fmu_stage").set_value(stage).run()

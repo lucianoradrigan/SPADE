@@ -15,7 +15,7 @@ entries:
   # ------------------------------------------------------------------ pages (viz/app.py PAGES)
   overview:
     kind: page
-    page: pages/overview.py
+    page: app_pages/overview.py
     title: Overview
     what: "Landing page: workspace checks, the engineering workflow, this session's runs, motor status (UNKNOWN until monitored) and a clickable system diagram."
     when: "To see whether the workspace is healthy and where to go next."
@@ -24,7 +24,7 @@ entries:
     docs: [README.md]
   experiment_runs:
     kind: page
-    page: pages/experiment_runs.py
+    page: app_pages/experiment_runs.py
     title: Experiment Runs
     what: "Durable job queue and run history. Long jobs run in a separate worker process; every run keeps its configuration hash, seed, versions, logs and a reproducible command."
     when: "To follow a launched job, see failed conditions, or compare runs."
@@ -34,7 +34,7 @@ entries:
     docs: [README.md]
   dc_motor:
     kind: page
-    page: pages/dc_motor.py
+    page: app_pages/dc_motor.py
     title: DC Motor
     what: "Permanently excited DC motor with a PI or MPC speed controller, bearing-fault injection (current signature and synthetic vibration), KPIs, time signals, spectrum with fault-frequency markers, AI suggestion and provenance export."
     when: "To simulate the DC drive, compare PI and MPC, or generate faulted signals."
@@ -46,7 +46,7 @@ entries:
     docs: [docs/SIMULATION_STABILITY_REPORT.md]
   pmsm:
     kind: page
-    page: pages/pmsm.py
+    page: app_pages/pmsm.py
     title: PMSM / FOC
     what: "Salient PMSM with field-oriented current control near standstill: MTPA versus the naive i_d = 0 policy. A control-law demo, explicitly without diagnosis."
     when: "To compare current-control policies on a PMSM."
@@ -56,7 +56,7 @@ entries:
     docs: [README.md]
   vsc_dpc:
     kind: page
-    page: pages/vsc_dpc.py
+    page: app_pages/vsc_dpc.py
     title: VSC / DPC
     what: "Voltage source converter with an L-C filter under a trained DPC neural controller: tracking, complex plane and a dataset-upload evaluator."
     when: "To see how the learned controller tracks a rotating voltage reference."
@@ -66,7 +66,7 @@ entries:
     docs: [README.md]
   dcdc_converters:
     kind: page
-    page: pages/dcdc_converters.py
+    page: app_pages/dcdc_converters.py
     title: DC-DC Converters
     what: "Averaged synchronous buck under a PI cascade, and a DAB modulation selector whose simulation needs PLECS."
     when: "To simulate the buck or explore DAB modulation choices."
@@ -76,7 +76,7 @@ entries:
     docs: [README.md]
   plecs_plant_studio:
     kind: page
-    page: pages/plecs_plant_studio.py
+    page: app_pages/plecs_plant_studio.py
     title: PLECS Plant Studio
     what: "Datasets from PLECS Standalone RPC sweeps (needs a local PLECS licence), surrogate plants fitted to them, and FMUs from OpenModelica or PLECS published as Gymnasium plants after a 13-check verification."
     when: "To bring an external circuit model into SPADE."
@@ -86,7 +86,7 @@ entries:
     docs: [README.md]
   tuning_studio:
     kind: page
-    page: pages/tuning_studio.py
+    page: app_pages/tuning_studio.py
     title: Tuning Studio
     what: "PSO, Bayesian and NSGA-II tuning of the DC-motor speed PI, and PSO / Bayesian tuning of the buck PI, on a tuning grid, compared with the baseline on a separate evaluation grid."
     when: "To find controller gains that balance overshoot, settling and load disturbance instead of tuning by hand."
@@ -98,7 +98,7 @@ entries:
     docs: [docs/VALIDATION_SUMMARY.md]
   rl_lab:
     kind: page
-    page: pages/rl_lab.py
+    page: app_pages/rl_lab.py
     title: RL Lab
     what: "DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid."
     when: "To try a learned controller and compare it with PI / DPC."
@@ -109,7 +109,7 @@ entries:
     docs: [README.md]
   ai_diagnostics:
     kind: page
-    page: pages/ai_diagnostics.py
+    page: app_pages/ai_diagnostics.py
     title: AI Diagnostics
     what: "Evaluate a fault classifier (the promoted one or another on this machine) on a sample run or an uploaded file, or train a classifier on a custom simulated grid."
     when: "To diagnose bearing faults from current and vibration windows, or train a candidate model."
@@ -123,7 +123,7 @@ entries:
     docs: [docs/AI_TECHNICAL_AUDIT.md]
   edge_deployment:
     kind: page
-    page: pages/edge_deployment.py
+    page: app_pages/edge_deployment.py
     title: Edge Deployment
     what: "One tab per board (ESP32, Raspberry Pi 5, TI C2000): scope and limits, model download, C2000 export, inference code generated from the run and a tutorial."
     when: "To run a promoted model on a microcontroller or single-board computer."
@@ -133,7 +133,7 @@ entries:
     docs: [docs/AI_TECHNICAL_AUDIT.md]
   transfer_learning:
     kind: page
-    page: pages/transfer_learning.py
+    page: app_pages/transfer_learning.py
     title: Transfer Learning
     what: "Four-step gated wizard (data, setup, validate, promote) that adapts the promoted model, another local model or an imported Keras model, by full or feature transfer."
     when: "To adapt a classifier to new data with gated validation."
@@ -143,7 +143,7 @@ entries:
     docs: [README.md]
   assistant:
     kind: page
-    page: pages/assistant.py
+    page: app_pages/assistant.py
     title: Assistant
     what: "Chat with SPADE's local assistant (Ollama): it configures and launches simulations and controller tuning after your confirmation (Run button or a yes right after a proposal), and answers questions about SPADE from its documentation, shown as cards with their source."
     when: "To set up a simulation or a tuning by chat, or to ask what SPADE documents."
@@ -153,7 +153,7 @@ entries:
     docs: [docs/audit/assistant/f1_10_demo.md]
   model_registry:
     kind: page
-    page: pages/model_registry.py
+    page: app_pages/model_registry.py
     title: Model Registry
     what: "Every model run on disk: status from evidence, lineage, gate, artifacts with SHA-256, audit findings, edge-export lifecycle and rollback."
     when: "To see which model is promoted and what is known about it."
@@ -162,7 +162,7 @@ entries:
     docs: [docs/AI_TECHNICAL_AUDIT.md]
   monitoring:
     kind: page
-    page: pages/monitoring.py
+    page: app_pages/monitoring.py
     title: Monitoring
     what: "SIMULATED monitoring: agent consensus, status from all active alerts, motor status and acknowledgement."
     when: "To see how the monitoring agents react to simulated conditions."
@@ -173,7 +173,7 @@ entries:
     docs: [README.md]
   alert_history:
     kind: page
-    page: pages/alert_history.py
+    page: app_pages/alert_history.py
     title: Alert History
     what: "Filterable, exportable alert log."
     when: "To review past alerts."
@@ -182,7 +182,7 @@ entries:
     docs: [README.md]
   documentation:
     kind: page
-    page: pages/documentation.py
+    page: app_pages/documentation.py
     title: Documentation
     what: "Status semantics, data formats and known limitations."
     when: "To read how SPADE labels and stores things."
@@ -191,7 +191,7 @@ entries:
     docs: [README.md]
   algorithm_guide:
     kind: page
-    page: pages/algorithm_guide.py
+    page: app_pages/algorithm_guide.py
     title: Algorithm Guide
     what: "Three questions lead to an algorithm family, its assumptions and limits, and the SPADE page that implements it."
     when: "To choose an approach before choosing a page."

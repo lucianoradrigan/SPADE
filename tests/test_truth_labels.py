@@ -37,7 +37,7 @@ NO_RESULTS = {"algorithm_guide": "a static guide to algorithm families; it shows
 def _page(name: str, action: str | None = None) -> AppTest:
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page(f"pages/{name}.py").run()
+    at.switch_page(f"app_pages/{name}.py").run()
     if action:
         if name == "dc_motor":
             at.slider(key="dc_duration_slider").set_value(1.0).run()

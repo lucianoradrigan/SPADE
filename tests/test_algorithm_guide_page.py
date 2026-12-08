@@ -24,7 +24,7 @@ def test_table_is_valid_and_cites_the_paper():
 
 def test_validation_catches_broken_entries():
     guide = yaml.safe_load(ga.GUIDE_PATH.read_text())
-    guide["tasks"][0] = {**guide["tasks"][0], "page": "pages/does_not_exist.py", "accepts": ["simulated"]}
+    guide["tasks"][0] = {**guide["tasks"][0], "page": "app_pages/does_not_exist.py", "accepts": ["simulated"]}
     guide["tasks"].append({**guide["tasks"][1], "phase": "deployment"})
     problems = " ".join(ga.validate(guide, ga.registered_pages()))
     assert "not registered" in problems and "duplicate id" in problems and "unknown phase" in problems
@@ -52,7 +52,7 @@ def test_no_page_reads_plecs_data_yet():
 def test_apptest_walks_every_combination():
     at = AppTest.from_file(APP_PATH, default_timeout=180)
     at.run()
-    at.switch_page("pages/algorithm_guide.py").run()
+    at.switch_page("app_pages/algorithm_guide.py").run()
     assert not at.exception
     guide = ga.load_guide()
     registered = ga.registered_pages()
