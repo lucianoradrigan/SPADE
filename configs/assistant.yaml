@@ -68,6 +68,25 @@ guards:
   # with a card, suggestions as cards, capability / launch claims bounded to the tools' words, the card answer
   # only in question mode, notes with the system role (assistant/guardrails.py).
   harness_v2: true
+  # AI-N55 (Luciano 2026-12-07: "debe responder preguntas teóricas en inglés y español"): general theory labelled as
+  # general background is kept whole; a not-simulable request gets SPADE's sentence naming the substitutes.
+  theory_answers: true
+  not_simulable_text: true
+  # AI-N56 (2026-12-07): one language per conversation, told to the model every turn.
+  language_note: true
+  # AI-N55 v2 (Luciano 2026-12-07, decision 4): a proposal made with defaults names the values that define it and asks.
+  defining_values_text: true
+  # AI-N55 v3 (Luciano's OK of 2026-12-07): what the user's words make impossible or ambiguous blocks the proposal;
+  # a complete draft the model did not propose is proposed by SPADE (never launched).
+  request_limits: true
+  auto_propose: true
+  # AI-N55 v5 (Luciano's "v5 ok" of 2026-12-08): a value the user gave reaches the draft or is asked, never replaced by a
+  # default; "my own motor" without data is asked; a theory answer that starts with SPADE is asked once for the general part.
+  user_values: true
+  theory_general_first: true
+  # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
+  # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
+  proposal_fixed_text: true
 
 # Plan §4.4. driveflow.assistant.draft.DEFAULT_LIMITS must match (tests/assistant/test_assistant_llm.py).
 limits:

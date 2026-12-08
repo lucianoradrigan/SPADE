@@ -42,6 +42,8 @@ ORIGINS = ("user", "derived", "suggested", "default", "assumed", "datasheet")
 PATCH_ORIGINS = ("user", "suggested", "default", "assumed")  # what a patch may declare in phase 1
 PHASE4_FIELDS = ("fault_type", "electrical_severity", "mechanical_severity", "fault_order_override", "extra_faults")
 GENERATED_FIELDS = ("scenario_id", "plant_config_id", "controller_type")
+#: a code default written by the model as a rounded number (314.16 for 2*pi*50) is recognised; the exact default is used
+CODE_DEFAULT_REL_TOL = 1e-4
 #: preset = the machine (dict-field keys and supply); base = the operating point of every run.
 MACHINE_FIELDS = ("dc_supply_v", "buck_vin_v")
 #: fields that are fractions in [0, 1]: "50 %" may be given as 0.5.
@@ -323,6 +325,14 @@ class Draft:
         if kind == "use_defaults":
             out = []
             for path in op["fields"]:
+                if path == "controller_type":
+                    # AI-N55 v4 (F1.14 d07): a plant with a single controller has an obvious choice; otherwise ask
+                    allowed = _catalog(self.plant)["controllers"]
+                    if self.controller_type is None and len(allowed) != 1:
+                        raise PatchError(f"controller_type has no default on {self.plant}: use set_controller with one of {allowed}")
+                    self.controller_type = self.controller_type or allowed[0]
+                    out.append(f"controller_type = {self.controller_type}")
+                    continue
                 meta = self._default_meta(path)
                 if meta["importance"] == "required" and meta["default"] is None:
                     raise PatchError(f"{path} has no default on {self.plant}: ask the user")
@@ -336,6 +346,12 @@ class Draft:
         if kind in ("set", "assume"):
             path = op["field"]
             origin = "assumed" if kind == "assume" else op.get("origin", "user")
+            if kind == "set" and path == "controller_type" and isinstance(op.get("value"), str):
+                # AI-N55 v4: the controller sent as a field is the same choice as set_controller (F1.14 d07)
+                return self._apply({"op": "set_controller", "controller_type": op["value"]}, ledger)
+            kept = self._code_default_kept(path, op, origin) if kind == "set" else None
+            if kept is not None:
+                return kept
             if kind == "assume" and not op.get("reason"):
                 raise PatchError("an assumed value needs a 'reason'")
             v = self._checked_value(path, op["value"], op.get("unit"), origin, ledger, op.get("reason"))
@@ -358,6 +374,29 @@ class Draft:
             self.vary[path] = values
             return f"vary {path} over {len(values)} values"
         raise PatchError(f"unknown operation {kind!r}; operations: set_plant, set_controller, set, assume, unset, vary, combine, use_defaults")
+
+    def _code_default_kept(self, path: str, op: dict, origin: str) -> str | None:
+        """AI-N55 v4 (F1.14 d06/d07): "set" with origin "default" of a field whose default lives in the code (the catalog
+        default is None) and a value equal to that code default is the same as use_defaults for that field. The number the
+        model sent is not stored: the plant applies its own default. Any other value still fails (no invented defaults)."""
+        from driveflow.assistant import defining
+
+        if origin != "default" or not _is_number(op.get("value")) or "." in path:
+            return None
+        meta = field_meta(self.plant, path)
+        if meta["default"] is not None:
+            return None
+        cd = defining.code_default(self.plant, path)
+        if cd is None:
+            return None
+        unit = op.get("unit") if op.get("unit") not in ("",) else None
+        try:
+            si = nb.to_si(op["value"], unit, meta["unit"]) if unit not in (None, "%") else float(op["value"])
+        except Exception:  # noqa: BLE001 - a wrong unit is reported by the normal path
+            return None
+        if not math.isclose(si, float(cd[0]), rel_tol=CODE_DEFAULT_REL_TOL):
+            return None
+        return self._apply({"op": "use_defaults", "fields": [path]}, None)
 
     def _default_meta(self, path: str) -> dict:
         """field_meta, also for a whole group (its default is the dict of its keys' defaults)."""

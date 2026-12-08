@@ -43,9 +43,8 @@ def texts(at):
 
 
 def test_complete_configuration_conversation_with_the_run_button(tmp_path):
-    ex = [reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")),
-          reply("¿Confirmas la simulación de 100 rad/s?"),
-          reply("", call("run_experiments")), reply("Lanzado; avísame cuando termine."),
+    ex = [reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")),  # proposal_fixed_text (on in the config since 2026-12-07): no model reply after propose / run
+          reply("", call("run_experiments")),
           reply("", call("get_job_status"), call("summarize_results")), reply("Listo.")]
     at = page(tmp_path, ex).run()
     assert not at.exception
@@ -55,7 +54,7 @@ def test_complete_configuration_conversation_with_the_run_button(tmp_path):
     at.chat_input[0].set_value("Simula el motor DC de stock con PI a 100 rad/s durante 0,1 s.").run()
     assert not at.exception
     t = texts(at)
-    assert "Proposal: 1 experiment(s) on dc_perm_ex_v2 (PI)" in t and "Revisa el borrador en el panel" in t  # the draft number was not repeated
+    assert "Proposal: 1 experiment(s) on dc_perm_ex_v2 (PI)" in t and "Propuesta lista" in t  # SPADE's fixed sentence: no number repeated
     df = at.dataframe[0].value
     assert list(df[df["Field"] == "omega_ref_rad_s"]["Origin"]) == ["USER"]
     run_btn = [b for b in at.button if b.label == "Run"][0]

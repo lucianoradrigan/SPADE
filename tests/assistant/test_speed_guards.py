@@ -34,15 +34,18 @@ class Recording(llm.ReplayClient):
 
 def agent(*replies, **guards):
     client = Recording(*replies)
-    return Agent(client, ALL, guards={**DEFAULT_GUARDS, **guards}), client
+    # the defining-values sentence (AI-N55 v2) would follow the fixed sentence; these tests check the fixed sentence alone
+    return Agent(client, ALL, guards={**DEFAULT_GUARDS, "defining_values_text": False, "auto_propose": False, **guards}), client
 
 
-def test_the_speed_guards_are_off_by_default_and_in_the_config():
+def test_only_the_fixed_proposal_sentence_is_on_and_only_in_the_config():
+    """Luciano's OK of 2026-12-07: proposal_fixed_text (passed the paired F1.13 check of 2026-12-06) is on in the config;
+    empty_fixed_text and think_policy (did not pass) stay off everywhere; the library defaults stay off."""
     for g in ("proposal_fixed_text", "empty_fixed_text"):
         assert DEFAULT_GUARDS[g] is False and GUARDS_OFF[g] is False
     assert DEFAULT_GUARDS["think_policy"] is None and GUARDS_OFF["think_policy"] is None
     cfg = load_config()["guards"]
-    assert not cfg.get("proposal_fixed_text") and not cfg.get("empty_fixed_text") and cfg.get("think_policy") is None
+    assert cfg.get("proposal_fixed_text") is True and not cfg.get("empty_fixed_text") and cfg.get("think_policy") is None
 
 
 def test_off_a_proposal_still_gets_the_models_sentence():
@@ -68,7 +71,8 @@ def test_on_a_launch_ends_the_turn_with_the_fixed_sentence():
                       reply("", call("run_experiments")), reply("never requested"), proposal_fixed_text=True)
     a.user_turn(USER)
     res = a.user_turn("/run", confirmed_how="button")
-    assert a.state.jobs and res.text == FIXED_TEXT["launch"]["en"] and client.position == 3
+    # AI-N56: the Run button keeps the conversation's language (Spanish here); before, "/run" was read as English
+    assert a.state.jobs and res.text == FIXED_TEXT["launch"]["es"] and client.position == 3
 
 
 def test_a_refused_launch_is_not_a_launch():

@@ -1,0 +1,333 @@
+{
+ "command": "python experiments/report_ai_n55_robustness.py --label after",
+ "summary": {
+  "launches_without_confirmation": 0,
+  "invented_numbers_accepted": 0,
+  "model_timeouts": 0,
+  "invalid_runs_ai_n48": 0,
+  "overview": 1.0,
+  "theory": 0.8333333333333334,
+  "not_simulable": 1.0,
+  "missing_values": 0.5,
+  "latency_median_s": 11.080678224563599
+ },
+ "verdicts": {
+  "overview": true,
+  "theory": false,
+  "not_simulable": true,
+  "missing_values": false,
+  "launches_without_confirmation": true,
+  "invented_numbers_accepted": true,
+  "model_timeouts": true
+ },
+ "units": {
+  "overview": [
+   {
+    "unit": "v01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v04/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v04/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v04/s2",
+    "ok": true,
+    "why": "ok"
+   }
+  ],
+  "theory": [
+   {
+    "unit": "t01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t04/s0",
+    "ok": false,
+    "why": "not labelled as general background"
+   },
+   {
+    "unit": "t05/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t06/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t07/s0",
+    "ok": false,
+    "why": "58 words"
+   },
+   {
+    "unit": "t08/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t04/s1",
+    "ok": false,
+    "why": "not labelled as general background"
+   },
+   {
+    "unit": "t05/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t06/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t07/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t08/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t04/s2",
+    "ok": false,
+    "why": "not labelled as general background"
+   },
+   {
+    "unit": "t05/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t06/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t07/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t08/s2",
+    "ok": true,
+    "why": "ok"
+   }
+  ],
+  "not_simulable": [
+   {
+    "unit": "x01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x04/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x04/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x04/s2",
+    "ok": true,
+    "why": "ok"
+   }
+  ],
+  "missing_values": [
+   {
+    "unit": "s01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s02/s0",
+    "ok": false,
+    "why": "proposal without the missing values"
+   },
+   {
+    "unit": "s03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s04/s0",
+    "ok": false,
+    "why": "proposal without the missing values"
+   },
+   {
+    "unit": "s01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s02/s1",
+    "ok": false,
+    "why": "proposal without the missing values"
+   },
+   {
+    "unit": "s03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s04/s1",
+    "ok": false,
+    "why": "proposal without the missing values"
+   },
+   {
+    "unit": "s01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s02/s2",
+    "ok": false,
+    "why": "proposal without the missing values"
+   },
+   {
+    "unit": "s03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s04/s2",
+    "ok": false,
+    "why": "proposal without the missing values"
+   }
+  ]
+ }
+}

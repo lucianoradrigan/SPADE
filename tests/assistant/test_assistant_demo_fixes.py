@@ -209,7 +209,7 @@ def test_cli_worker_prints_the_update():
     from driveflow.assistant import cli
 
     cas = {"format": 1, "exchanges": [reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")),
-                                      reply("¿Lanzo?"), reply("", call("run_experiments")), reply("Lanzado.")]}
+                                      reply("", call("run_experiments"))]}  # proposal_fixed_text (on in the config since 2026-12-07): no model reply after propose / run
     out = []
     cli.run([USER, "/run", "/worker"], out=out.append, client=llm.ReplayClient(cas, strict=False))
     joined = "\n".join(out)
@@ -217,8 +217,8 @@ def test_cli_worker_prints_the_update():
 
 
 def test_page_worker_button_updates_the_chat_and_the_avatar(tmp_path):
-    ex = [reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")), reply("¿Lanzo?"),
-          reply("", call("run_experiments")), reply("Lanzado.")]
+    ex = [reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")),
+          reply("", call("run_experiments"))]  # proposal_fixed_text (on in the config since 2026-12-07): no model reply after propose / run
     cas = tmp_path / "cassette.json"
     cas.write_text(json.dumps({"format": 1, "exchanges": ex}))
     at = AppTest.from_string(textwrap.dedent(f"""

@@ -36,14 +36,19 @@ class Recording(llm.ReplayClient):
         return super().chat(messages, tools, seed=seed)
 
 
-def agent(*replies, guards=DEFAULT_GUARDS, mode=None):
+#: the v2/v3 proposal helpers (defining-values sentence, auto-proposal) are tested in test_ai_n55_robustness.py
+BASE_GUARDS = {**DEFAULT_GUARDS, "defining_values_text": False, "auto_propose": False}
+
+
+def agent(*replies, guards=BASE_GUARDS, mode=None):
     client = Recording(*replies)
     st = SessionState(mode=mode) if mode else None
     return Agent(client, ALL, guards=guards, state=st), client
 
 
 def kinds(a, kind):
-    return [e for e in a.trace.events if e["kind"] == kind]
+    # the per-turn language note (AI-N56) is tested in test_ai_n56_language.py
+    return [e for e in a.trace.events if e["kind"] == kind and not (kind == "note" and e.get("key") == "language")]
 
 
 def test_identical_call_in_the_same_turn_is_refused():

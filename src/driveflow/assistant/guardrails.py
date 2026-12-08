@@ -31,6 +31,8 @@ independent test):
 
 from __future__ import annotations
 
+import json
+import math
 import re
 
 from driveflow.assistant import answer
@@ -166,6 +168,95 @@ _JOB_STATE = re.compile(r"\b(job|trabajo|simulaci[oó]n|simulation|sintoni[zs]ac
                         r"cancelled|cancelad[oa]|worker|lanzad[oa]|launched|iniciad[oa]|started)\b|\bjob-\d{8}T", re.I)
 _REASONING = re.compile(r"^\s*(the user (wants|asked|said|is asking)|i (need|should|must|will) (to )?(ask|explain|check|clarify|call|use)|let me (clarify|check|think)|"
                         r"el usuario (quiere|pide|dijo|pregunta)|debo (preguntar|explicar|llamar)|necesito (explicar|preguntar) al usuario)", re.I)
+#: AI-N55 (2026-12-07): when recommend_plant says the request is not simulable and no plant is chosen, SPADE's own
+#: sentence replaces the model's (the model asked for made-up values instead of naming the substitutes).
+NOT_SIMULABLE_TEXT = {"es": "SPADE no simula lo que pides; el motivo está en la tarjeta. Lo más parecido que sí simula: {subs}. ¿Quieres usar uno de ellos?",
+                      "en": "SPADE does not simulate what you asked for; the reason is in the card. The closest it does simulate: {subs}. Do you want to use one of them?"}
+
+
+def not_simulable(tool_events: list) -> dict | None:
+    """The last not_simulable block that recommend_plant returned in this turn, if any."""
+    found = None
+    for e in tool_events:
+        r = e.get("result")
+        if e.get("name") == "recommend_plant" and isinstance(r, dict) and isinstance(r.get("not_simulable"), dict):
+            found = r["not_simulable"]
+    return found
+
+
+#: AI-N55 v3 (Luciano 2026-12-07, decision 4): a voltage in an AC context without its basis is asked before any proposal
+_QTY_V = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kV|V)\b")
+_AC_CONTEXT = re.compile(r"\b(vsc|inversor|inverter|grid|red eléctrica|red electrica|connected to the grid|conectado a la red|convertidor de red|alterna|three[- ]phase|trifásic|trifasic)", re.I)
+_BASIS = re.compile(r"\b(pico|peak|rms|eficaz|amplitud|amplitude|magnitud|magnitude|fase|phase|línea|linea|line|space vector|vector espacial)\b", re.I)
+AMBIGUOUS_TEXT = {"es": "Antes de proponer necesito saber la base de {q}: ¿es valor pico o eficaz (RMS), y de fase o de línea?",
+                  "en": "Before proposing I need the basis of {q}: is it a peak or an RMS value, and phase or line?"}
+
+
+def ambiguous_basis(text: str) -> str | None:
+    """The first voltage of an AC request whose basis (peak or RMS, phase or line) the user did not give, e.g. "230 V"."""
+    m = _QTY_V.search(text or "")
+    if m and _AC_CONTEXT.search(text or "") and not _BASIS.search(text or ""):
+        return f"{m.group(1)} {m.group(2)}"
+    return None
+
+
+#: AI-N55 v5 (Luciano's OK of 2026-12-08): a value the user gave reaches the draft or is refused, never replaced by a default
+#: (F1.14 v4: "30 % load" and "60 V" out of range were silently proposed with the defaults). A number counts when a unit
+#: follows it; it is accounted for when a value of the draft equals it, after an SI prefix, rpm <-> rad/s or percent scaling.
+_USER_QTY = re.compile(r"(?<![\w.,])(\d+(?:[.,]\d+)?)\s*(%|[A-Za-zµΩ°][\w·*/^µΩ²]*)")
+_NOT_UNIT = re.compile(r"^(x|veces|times|seeds?|semillas?|experiments?|experimentos?|runs?|corridas?|simulations?|simulaciones?|controllers?|"
+                       r"controladores?|casos?|cases?|pasos?|steps?|phases?|fases?|niveles?|levels?|points?|puntos?|values?|valores?|"
+                       r"motors?|motores?|machines?|m[aá]quinas?|models?|modelos?|converters?|convertidor(?:es)?|plants?|plantas?|"
+                       r"y|and|o|or|de|of|a|to|en|in|con|with|para|for|por|el|la|los|las|the|un|una)$", re.I)
+_SCALES = (1.0, 1e3, 1e-3, 1e6, 1e-6, 1e9, 1e-9, 2 * math.pi / 60, 60 / (2 * math.pi))
+
+
+def draft_numbers(draft) -> list:
+    """The numeric values of the draft (not the quoted sources) and of its objective."""
+    vals = []
+    for v in [*draft.preset.values(), *draft.base.values(), *(x for vs in draft.vary.values() for x in vs)]:
+        if isinstance(v.value, (int, float)) and not isinstance(v.value, bool):
+            vals.append(float(v.value))
+    if draft.objective:
+        vals += [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?", json.dumps(draft.objective, default=str))]
+    return vals
+
+
+def user_quantities(text: str) -> list:
+    """(number, unit) pairs of the user's text: a number followed by a unit or %, not inside an identifier."""
+    return [(float(m.group(1).replace(",", ".")), m.group(1), m.group(2)) for m in _USER_QTY.finditer(text or "") if not _NOT_UNIT.match(m.group(2))]
+
+
+def unaccounted_values(text: str, draft) -> list:
+    """The user's quantities that no value of the draft equals (to 1e-3, after the scalings above)."""
+    vals = draft_numbers(draft)
+    out = []
+    for x, raw, unit in user_quantities(text):
+        scales = (*_SCALES, 1e-2) if unit == "%" else _SCALES  # a percentage may be stored as a fraction
+        if any((x == 0 and v == 0) or (x != 0 and math.isclose(v, x * s, rel_tol=1e-3)) for v in vals for s in scales):
+            continue
+        q = f"{raw} {unit}"
+        if q not in out:
+            out.append(q)
+    return out
+
+
+USER_VALUES_TEXT = {"es": "No usé {vals} de tu pedido. ¿A qué corresponde{pl} o qué valor prefieres?",
+                    "en": "I did not use {vals} from your request. What does it refer to, or which value do you prefer?"}
+
+#: AI-N55 v5: "my own motor" without its data is asked, not proposed with SPADE's stock plant (F1.14 v4 k06)
+_OWN_PLANT = re.compile(r"\b(?:my|our|mi|mis|nuestro|nuestra)\s+(?:own\s+|propio\s+|propia\s+)?(?:(?:dc|ac|cc|bldc|pmsm)\s+)?"
+                        r"(?:own\s+|propio\s+|propia\s+)?(motor|motors|motores|converter|convertidor|inverter|inversor|buck|machine|m[aá]quina)\b", re.I)
+OWN_PLANT_TEXT = {"es": "Para simular tu propio {x} necesito sus parámetros. ¿Los tienes, o uso el de serie de SPADE?",
+                  "en": "To simulate your own {x} I need its parameters. Do you have them, or should I use SPADE's stock one?"}
+
+
+def own_plant(text: str) -> str | None:
+    """The plant word of "my own motor" / "mi motor" when the text gives no quantity of it."""
+    m = _OWN_PLANT.search(text or "")
+    return m.group(1) if m and not user_quantities(text) else None
+
+
 JOB_STATE_LEAD = {"es": "El estado del trabajo está en la tarjeta.", "en": "The job's state is in the card."}
 FALLBACK = {"es": "Revisa las tarjetas.", "en": "See the cards."}
 

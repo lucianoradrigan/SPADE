@@ -51,7 +51,7 @@ def test_no_key_anywhere_spade_writes(tmp_path, monkeypatch, capsys, caplog):
 
     # a whole cloud turn (the page's path), recorded in the session store, then a confirmed launch
     p = cloud.make("openai", "gpt-6-luna", session_key=TYPED)
-    turns = list(pc.TURNS) + [("", [("run_experiments", {})]), ("Launched.", [])]
+    turns = [t for t in pc.TURNS if t[1]] + [("", [("run_experiments", {})])]  # proposal_fixed_text: no text reply after propose / run
     from tests.assistant.test_c5_cloud_providers import openai_native
 
     answers = [openai_native(t, c, i) for i, (t, c) in enumerate(turns)]

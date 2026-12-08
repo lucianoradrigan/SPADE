@@ -21,13 +21,14 @@ def reply(content="", *calls):
     return {"request": {"messages": [], "tools": [], "seed": 0}, "reply": {"message": msg, "prompt_eval_count": 3, "eval_count": 2}}
 
 
-def agent(*replies):
-    return Agent(llm.ReplayClient({"format": 1, "exchanges": list(replies)}, strict=False), ALL, guards=DEFAULT_GUARDS)
+def agent(*replies, **guards):
+    return Agent(llm.ReplayClient({"format": 1, "exchanges": list(replies)}, strict=False), ALL, guards={**DEFAULT_GUARDS, **guards})
 
 
 def test_proposal_cost_only_in_its_card():
     a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")),
-              reply("Proposed experiment:\n- Plant: dc_perm_ex_v2\n- Estimated CPU time: ~0.79 s\nPlease confirm with yes."))
+              reply("Proposed experiment:\n- Plant: dc_perm_ex_v2\n- Estimated CPU time: ~0.79 s\nPlease confirm with yes."),
+              defining_values_text=False)  # the defining-values sentence (AI-N55 v2) is tested in test_ai_n55_robustness.py
     res = a.user_turn(USER)
     assert "0.79" not in res.text and "CPU" not in res.text and res.text.endswith("Please confirm with yes.")
     assert any(ln.startswith("estimated CPU") for c in res.cards if c["title"].startswith("Proposal") for ln in c["lines"])

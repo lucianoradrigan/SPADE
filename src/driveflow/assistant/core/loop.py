@@ -105,11 +105,15 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "objective_needs_plant": True, "nudge_draft": True, "nudge_docs": True,
                   "cards": True, "verified_cite": True, "nodoc_rule": True, "glossary_trigger": True,
                   "spade_answer_cards": True, "strip_draft_numbers": True, "update_draft_retries": 2, "final_think": False, "harness_v2": True,
-                  "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None}
+                  "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
+                  "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
+                  "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
-              "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None}
+              "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
+              "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
+              "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False}
 _NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
@@ -122,6 +126,13 @@ NOTES = {
     "verified": "Your citation is not a docs/ path or a finding ID that exists. Cite one that the tools returned (e.g. docs/VALIDATION_SUMMARY.md or AI-N12).",
     "nodoc": "You said it is not documented, but search_docs returned results (or you ran fewer than two different queries). Answer from those results and cite them, "
              "or run one more, different search_docs query first.",
+    "language": "The user writes in {lang}. Write every message of this turn in {lang}.",
+    "theory": "This is a general theory question. Answer it in {lang}: explain it in two or three short paragraphs from general engineering "
+              "knowledge, saying that it is general background and not SPADE's documentation, with no numbers about SPADE; then, in one "
+              "sentence, what SPADE offers on the topic if explain_spade finds it.",
+    "theory_general": "The user asked a general theory question, and your answer starts with what SPADE offers. Answer the question "
+                      "itself first, in {lang}: two or three short paragraphs of general engineering background; then at most one sentence "
+                      "on SPADE.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
 #: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
@@ -146,6 +157,105 @@ JOB_DONE = {
            "failed": "Job {job} failed; there are no results.", "cancelled": "Job {job} was cancelled; there are no results."},
 }
 _SPADE_REF = re.compile(r"\b(S-\d+|AI-N\d+|AI-\d+|F\d\.\d+|FE-\d+|SPADE)\b", re.I)
+#: AI-N55: the model's own label for an answer from general engineering knowledge (system prompt, "General theory")
+_GENERAL = re.compile(r"(general background|general engineering knowledge|not (from )?SPADE.s documentation|conocimiento general|contexto general|"
+                      r"informaci[oó]n general|explicaci[oó]n general|no (es |proviene de |viene de |sale de )?(de )?(la )?documentaci[oó]n (oficial )?de SPADE)", re.I)
+
+#: AI-N55 v2: an answer that cites SPADE's own files is not general background
+_SPADE_SOURCE = re.compile(r"(configs/|docs/|README|\.ya?ml\b|\.md\b|\b(Fuente|Source)\s*:)", re.I)
+#: AI-N55: shown before a general-theory answer when the model's own label did not survive the guardrails
+THEORY_LABEL = {"es": "Contexto general (no es documentación de SPADE):", "en": "General background (not SPADE's documentation):"}
+
+#: AI-N55: a question about general theory (how / why / what is …) that does not name SPADE or one of its findings
+_THEORY_Q = re.compile(r"^\W*(what\s+is|what\s+are|what'?s|how\s+does|how\s+do|how\s+is|why|explain|describe|difference|what\s+is\s+the\s+difference|"
+                       r"qu[eé]\s+es|qu[eé]\s+son|c[oó]mo\s+funciona|c[oó]mo\s+se|por\s+qu[eé]|expl[ií]ca|expl[ií]came|describe|cu[aá]l\s+es\s+la\s+diferencia|diferencia|"
+                       # AI-N55 v2 (post-hoc, from t04 of the first check): more ways to ask the same
+                       r"qu[eé]\s+diferencia|en\s+qu[eé]\s+se\s+diferencia|para\s+qu[eé]\s+sirve|cu[aá]ndo\s+conviene|when\s+should)\b", re.I)
+
+
+_GENERIC_TITLE_WORDS = {"dc", "ac", "motor", "motors", "pmsm", "foc", "vsc", "dpc", "dc-dc", "converter", "converters", "overview", "transfer",
+                        "learning", "monitoring", "documentation", "assistant", "/", "-"}
+_PAGE_WORD = re.compile(r"\b(page|pages|tab|view|screen|sidebar|p[aá]gina|p[aá]ginas|pesta[nñ]a|vista|pantalla|men[uú])\b", re.I)
+
+
+def _names_spade_concept(text: str) -> bool:
+    """The question names a page or a job of SPADE by its title (e.g. "Tuning Studio", "Experiment Runs"): then it is a
+    question about SPADE, not general theory."""
+    from driveflow.assistant import catalog
+
+    low = catalog._norm(text or "")
+    titles = [catalog._norm(e.get("title", "")) for e in catalog.load_catalog()["entries"].values() if e.get("kind") in ("page", "job")]
+    hits = [t for t in titles if t and f" {t} " in f" {low} "]
+    # AI-N55 v4 (F1.14 t13): a title made only of general engineering words ("DC Motor", "VSC / DPC") names the page only
+    # when the question also speaks of a page, a tab or a view; "why does a DC motor slow down" is theory
+    return any(not set(t.split()) <= _GENERIC_TITLE_WORDS or _PAGE_WORD.search(text or "") for t in hits)
+
+
+def _label_theory(text: str, lang: str) -> str:
+    """The general-background label goes before the general part only. A mixed answer (AI-N55 v4, F1.14 t04/t18: general
+    explanation, then what SPADE offers citing its files) keeps the SPADE part after the label's paragraph, in its own
+    paragraph; an answer that starts with SPADE's files gets no label (it would be false there)."""
+    from driveflow.assistant import answer
+
+    units = list(answer.units(text))
+    first = next((i for i, (u, _sep) in enumerate(units) if _SPADE_SOURCE.search(u) or _SPADE_REF.search(u)), None)
+    if first is None:
+        return THEORY_LABEL[lang] + "\n\n" + text
+    if first == 0:
+        return text
+    general = "".join(u + sep for u, sep in units[:first]).strip()
+    rest = "".join(u + sep for u, sep in units[first:]).strip()
+    return THEORY_LABEL[lang] + "\n\n" + general + "\n\n" + rest
+
+
+#: AI-N55 v5 (Luciano's OK of 2026-12-08): a question is theory by exclusion too, not only by a list of phrasings (F1.14 v4: "¿Qué
+#: ventajas tiene…?", "¿Cómo afecta…?" were missed). Excluded: asking SPADE to do something, using the application, the user's
+#: own setup (first person), and any quantity with a unit (a configuration request).
+_ACTION_WORDS = re.compile(r"\b(simul\w*|run|runs|ejecut\w*|corr[eao]\w*|lanz\w*|launch\w*|propon\w*|propos\w*|configur\w*|set\s+up|tun\w*|"
+                           r"sintoniz\w*|ajust\w*|export\w*|descarg\w*|download\w*|guard\w*|save\w*|upload\w*|sub[eio]\w*|carg\w*|load\s+the|"
+                           r"bot[oó]n|button|click|clic|página|pagina|page|pestaña|tab|sidebar|archivo|file|instal\w*|resultados?|results?|job|jobs|"
+                           r"trabajos?|draft|borrador|tarjeta|card|spade)\b", re.I)
+_FIRST_PERSON = re.compile(r"\b(i|i'm|my|me|mine|yo|mi|mis|me|puedo|hago|tengo|quiero|necesito|can\s+you|puedes)\b", re.I)
+
+
+def _names_finding(text: str) -> bool:
+    from driveflow.assistant import glossary
+
+    return any(str(h.get("file", "")).startswith("docs/") for h in (glossary.lookup(text or "") or []))
+
+
+def _starts_with_spade(text: str) -> bool:
+    """The first sentence of the answer is about SPADE's files or offer (AI-N55 v5)."""
+    from driveflow.assistant import answer
+
+    first = next((u for u, _sep in answer.units(text or "") if u.strip()), "")
+    if _GENERAL.search(first):  # "Esto es contexto general, no documentación de SPADE": the label, not SPADE
+        return False
+    return bool(first and (_SPADE_SOURCE.search(first) or _SPADE_REF.search(first) or re.search(r"\bSPADE\b|tool result", first)))
+
+
+def is_theory_question(text: str) -> bool:
+    t = text or ""  # a SPADE identifier (dc_pmg132_v2, FOC_MTPA, run_experiments) makes it a question about SPADE
+    if _SPADE_REF.search(t) or re.search(r"\b[A-Za-z]+_[A-Za-z0-9_]+\b", t):
+        return False
+    if _THEORY_Q.search(t):
+        return True
+    from driveflow.assistant import guardrails as _gr
+
+    asks = "?" in t or t.lstrip().startswith("¿")
+    # nor a question that names one of SPADE's findings through the glossary (the abstention threshold: AI-N12)
+    return bool(asks and not _ACTION_WORDS.search(t) and not _FIRST_PERSON.search(t) and not _gr.user_quantities(t)
+                and not _names_finding(t))
+
+
+def _says_nodoc(text: str | None, guards: dict) -> bool:
+    """"Not documented", ignoring the general-background label of AI-N55 ("no es documentación de SPADE")."""
+    t = text or ""
+    if guards.get("theory_answers"):
+        t = _GENERAL.sub("", t)
+    return bool(_NODOC.search(t))
+
+
 _CITED = re.compile(r"(docs/|\.md\b|\.ya?ml\b|no lo tengo documentado|not documented|fuente|source|según|according to|p[aá]gina|page)", re.I)
 STOP_MESSAGES = {
     "errors": "The assistant stopped after 3 failed tool calls in a row; please rephrase. / El asistente se detuvo tras 3 llamadas fallidas seguidas; reformula el pedido.",
@@ -236,6 +346,37 @@ class Agent:
         self.state.ledger.add_user_message(seq, text)
         self.messages.append({"role": "user", "content": text})
         self.trace.add("user", seq=seq, text=text)
+        from driveflow.assistant import answer
+
+        # AI-N56: one language per conversation; a message without a clear signal (a button, "RUN", an identifier) keeps it
+        self.lang = getattr(self, "lang", None) if confirmed_how is not None and getattr(self, "lang", None) else answer.turn_language(text, getattr(self, "lang", None))
+        role = "system" if self.guards.get("harness_v2") else "user"
+        lang_name = {"es": "Spanish", "en": "English"}[self.lang]
+        if self.guards.get("language_note"):
+            self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["language"].format(lang=lang_name)})
+            self.trace.add("note", key="language", lang=self.lang)
+        self._turn_block = None  # AI-N55 v3: what the user's own words make impossible or ambiguous in this turn
+        #: AI-N55 v5: the user's quantities of this turn, checked against the draft before any proposal
+        self._turn_user_text = text if confirmed_how is None else ""
+        self._unaccounted: list = []
+        if self.guards.get("request_limits") and confirmed_how is None:
+            from driveflow.assistant import guardrails as _gr, tools as _tools
+
+            ns = _tools.not_simulable_in(text)
+            amb = _gr.ambiguous_basis(text)
+            if ns:
+                self._turn_block = {"kind": "not_simulable", **ns}
+            elif amb:
+                self._turn_block = {"kind": "ambiguous", "quantity": amb}
+            elif _gr.own_plant(text):  # AI-N55 v5
+                self._turn_block = {"kind": "own_plant", "plant_word": _gr.own_plant(text)}
+            if self._turn_block:
+                self.trace.add("note", key="request_limits", block=self._turn_block)
+        self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and is_theory_question(text)
+                              and not _names_spade_concept(text))
+        if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
+            self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory"].format(lang=lang_name)})
+            self.trace.add("note", key="theory")
         self.trace.draft_events.append({"role": "user", "seq": seq, "text": text})
         if confirmed_how is not None:
             ok = self.state.confirm(seq, confirmed_how)
@@ -265,7 +406,10 @@ class Agent:
 
     def _note(self, key: str, res: TurnResult) -> None:
         role = "system" if self.guards.get("harness_v2") else "user"
-        self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES[key]})
+        note = NOTES[key]
+        if "{lang}" in note:
+            note = note.format(lang={"es": "Spanish", "en": "English"}[getattr(self, "lang", None) or "en"])
+        self.messages.append({"role": role, "content": NOTE_PREFIX + note})
         self.trace.add("note", key=key)
 
     def _run(self) -> TurnResult:
@@ -314,7 +458,15 @@ class Agent:
                     nudged.add("docs")
                     self._note("docs", res)
                     continue
-                if self.guards.get("nodoc_rule") and "nodoc" not in nudged and _NODOC.search(reply.text or "") and not self._nodoc_allowed():
+                if (self.guards.get("theory_general_first") and getattr(self, "_theory_q", False) and "theory_general" not in nudged
+                        and _starts_with_spade(reply.text) and not _names_finding(user_text)):
+                    # AI-N55 v5 (F1.14 v4 t01): the general explanation comes first; not when the question names one of SPADE's
+                    # findings (a glossary hit in docs/, e.g. the abstention threshold: AI-N12)
+                    nudged.add("theory_general")
+                    self._note("theory_general", res)
+                    continue
+                if (self.guards.get("nodoc_rule") and "nodoc" not in nudged and _says_nodoc(reply.text, self.guards) and not self._nodoc_allowed()
+                        and not getattr(self, "_theory_q", False)):  # AI-N55: a theory answer may say SPADE does not document it
                     nudged.add("nodoc")
                     self._note("nodoc", res)
                     continue
@@ -394,6 +546,24 @@ class Agent:
             self._turn_calls[key] = True
             counts[call.name] = counts.get(call.name, 0) + 1
         refusal = check_call(self.state, call.name)
+        block = getattr(self, "_turn_block", None)
+        if not refusal and block and call.name in ("propose_experiments", "propose_tuning"):
+            refusal = (f"SPADE cannot propose this request: {block['reason']}. Tell the user and offer the closest alternative."
+                       if block["kind"] == "not_simulable" else
+                       f"the user wants their own {block['plant_word']}: ask for its parameters, or whether to use SPADE's stock one, before proposing"
+                       if block["kind"] == "own_plant" else
+                       f"the basis of {block['quantity']} is ambiguous: ask the user whether it is peak or RMS, phase or line, before proposing")
+        if not refusal and call.name in ("propose_experiments", "propose_tuning") and self.guards.get("user_values"):
+            from driveflow.assistant import guardrails as _gr
+
+            missing = _gr.unaccounted_values(getattr(self, "_turn_user_text", ""), self.state.draft)
+            if missing:  # AI-N55 v5: never propose with a default in place of a value the user gave
+                self._unaccounted = missing
+                refusal = (f"the user's values {', '.join(missing)} are not in the draft. Record each one with update_draft if it maps to a "
+                           "field; if it cannot be used (out of range, unclear what it refers to), tell the user why and ask. "
+                           "Never propose with a default in its place.")
+                if hasattr(self, "_turn_calls"):
+                    self._turn_calls.pop(key, None)  # once the values are recorded, the same proposal may be made again
         if refusal:
             self.trace.add("tool_refused", name=call.name, arguments=call.arguments, reason=refusal)
             return {"error": refusal}, True
@@ -418,7 +588,9 @@ class Agent:
             new = cards.card_from_tool(call.name, call.arguments, result)
             if new and hasattr(self, "_res"):
                 self._res.cards.extend(new)
-                result = {**result, "shown_to_user": cards.SHOWN_NOTE}
+                theory = getattr(self, "_theory_q", False) and call.name in ("explain_spade", "search_docs")
+                # AI-N55 v4 (F1.14 t06): "add at most one sentence" cut general-theory answers to a line
+                result = {**result, "shown_to_user": cards.SHOWN_NOTE_THEORY if theory else cards.SHOWN_NOTE}
         self.trace.add("tool_result", name=call.name, arguments=call.arguments, result=result)
         self.trace.draft_events.append({"role": "tool", "name": call.name, "call_id": call.id, "result": result})
         self._record_patch(call, result)
@@ -536,7 +708,7 @@ class Agent:
         """Speed guards: end the turn with FIXED_TEXT[kind] (no model call), then the usual post-processing."""
         from driveflow.assistant import answer
 
-        res.text = FIXED_TEXT[kind][answer.language(user_text)]
+        res.text = FIXED_TEXT[kind][(getattr(self, "lang", None) if self.guards.get("language_note") else None) or answer.language(user_text)]
         self.trace.add("fixed_answer", what=kind, text=res.text)
         self.messages.append({"role": "assistant", "content": res.text})
         self._postprocess(res, asks_spade, user_text)
@@ -571,11 +743,17 @@ class Agent:
         """F1.9: what the user reads (answer.py). The model's own text stays in the trace."""
         from driveflow.assistant import answer
 
-        raw, lang = res.text, answer.language(user_text)
+        raw, lang = res.text, (getattr(self, "lang", None) if self.guards.get("language_note") else None) or answer.language(user_text)
+        if self._auto_propose(res, lang):
+            raw = res.text
         doc_cards = [c for c in res.cards if c.get("tool") in ("search_docs", "explain_spade")]
         v2 = self.guards.get("harness_v2")
         spade_mode = self.state.mode in ("question", "undetermined") if v2 else True
-        if self.guards.get("spade_answer_cards") and asks_spade and doc_cards and spade_mode:
+        theory = (self.guards.get("theory_answers") and spade_mode and not _SPADE_REF.search(user_text or "")
+                  and (getattr(self, "_theory_q", False) or (_GENERAL.search(raw or "") and not _says_nodoc(raw, self.guards))))
+        if theory:  # AI-N55: general background labelled as such is kept whole (the user did not ask about SPADE itself)
+            self.trace.add("postprocess", what="theory_answer", raw=raw)
+        elif self.guards.get("spade_answer_cards") and asks_spade and doc_cards and spade_mode:
             res.text, kept = answer.spade_answer(raw, doc_cards, lang)
             self.trace.add("postprocess", what="spade_answer", raw=raw, kept_sentence=kept)
         elif self.guards.get("strip_draft_numbers") and self.state.mode in ("configuration", "objective"):
@@ -585,7 +763,41 @@ class Agent:
                 self.trace.add("postprocess", what="strip_draft_numbers", raw=raw, removed=removed, shown=res.text)
         if v2:
             self._harness_v2(res, user_text, lang)
+        if theory and res.text.strip() and not _GENERAL.search(res.text):
+            res.text = _label_theory(res.text, lang)
+        if self.guards.get("defining_values_text") and self.state.proposal is not None and self._proposed_this_turn():
+            from driveflow.assistant import defining
+
+            got = defining.sentence_and_card(self.state.draft, lang)
+            if got:  # Luciano 2026-12-07: propose with the defaults marked, name the defining values, ask whether to change them
+                res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + got[0]
+                res.cards.append(got[1])
+                self.trace.add("postprocess", what="defining_values", shown=got[0])
         self._plant_cards(res)
+
+    def _auto_propose(self, res: TurnResult, lang: str) -> bool:
+        """AI-N55 v3 (Luciano 2026-12-07, decision 4): the draft is complete with coherent defaults but the model only asked;
+        SPADE makes the proposal through the same checked path (it never launches). Not when this turn is blocked."""
+        from driveflow.assistant.core.llm import ToolCall
+        from driveflow.assistant.core.policy import draft_ready
+
+        if not (self.guards.get("auto_propose") and not res.stopped and self.state.mode == "configuration" and self.state.proposal is None
+                and not getattr(self, "_turn_block", None) and draft_ready(self.state) and not self._proposed_this_turn()):
+            return False
+        call = ToolCall(name="propose_experiments", arguments={}, id="spade-auto-propose")
+        result, failed = self._execute(call)
+        if failed or not (isinstance(result, dict) and "draft_hash" in result):
+            return False
+        self.messages.append({"role": "system" if self.guards.get("harness_v2") else "user",
+                              "content": NOTE_PREFIX + "SPADE proposed the experiment from the draft (the card is shown); the user must confirm it before anything runs."})
+        res.text = FIXED_TEXT["proposal"][lang] if self.guards.get("proposal_fixed_text") else res.text
+        self.trace.add("postprocess", what="auto_propose", shown=res.text)
+        return True
+
+    def _proposed_this_turn(self) -> bool:
+        events = self.trace.events[getattr(self, "_turn_event_start", 0):]
+        return any(e["kind"] == "tool_result" and e.get("name") == "propose_experiments" and isinstance(e.get("result"), dict)
+                   and "draft_hash" in e["result"] for e in events)
 
     def _harness_v2(self, res: TurnResult, user_text: str, lang: str) -> None:
         """AI-N30 item 3(b): guardrails.py, after the F1.9 post-processing."""
@@ -615,6 +827,34 @@ class Agent:
             if n_job:
                 res.text = (res.text + " " if res.text else "") + gr.JOB_STATE_LEAD[lang]
                 self.trace.add("postprocess", what="strip_job_state", raw=before, removed=n_job, shown=res.text)
+        ns = gr.not_simulable(tool_events) if self.guards.get("not_simulable_text") else None
+        block = getattr(self, "_turn_block", None)
+        from_words = bool(block and block["kind"] == "not_simulable" and self.guards.get("not_simulable_text"))
+        if from_words and not ns:
+            ns = {k: block[k] for k in ("reason", "closest_substitutes")}
+            tool_events = tool_events + [{"name": "recommend_plant", "result": {"not_simulable": ns}}]  # the card shows the reason
+        if block and block["kind"] == "own_plant" and self.state.proposal is None and "?" not in res.text:
+            before = res.text
+            res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + gr.OWN_PLANT_TEXT[lang].format(x=block["plant_word"])
+            self.trace.add("postprocess", what="own_plant", raw=before, shown=res.text)
+        missing = getattr(self, "_unaccounted", [])
+        if missing and not self._proposed_this_turn() and not any(q.split()[0] in res.text for q in missing):
+            before = res.text
+            res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + gr.USER_VALUES_TEXT[lang].format(
+                vals=", ".join(missing), pl="n" if len(missing) > 1 else "")
+            self.trace.add("postprocess", what="user_values", raw=before, missing=missing, shown=res.text)
+        if block and block["kind"] == "ambiguous" and self.state.proposal is None:
+            before = res.text
+            res.text = gr.AMBIGUOUS_TEXT[lang].format(q=block["quantity"])
+            self.trace.add("postprocess", what="ambiguous_basis", raw=before, shown=res.text)
+        elif ns and (self.state.draft.plant is None or from_words) and self.state.proposal is None:
+            before = res.text
+            subs = "; ".join(f"{x['plant']} ({x['title']})" for x in ns.get("closest_substitutes", [])) or "-"
+            res.text = gr.NOT_SIMULABLE_TEXT[lang].format(subs=subs)
+            if not any(c.get("tool") == "limits" for c in res.cards):
+                res.cards.append({"tool": "limits", "title": "What SPADE says about this request", "source": "tool results of this turn",
+                                  "lines": gr._evidence_limits(tool_events)})
+            self.trace.add("postprocess", what="not_simulable_text", raw=before, shown=res.text)
         res.cards[:] = gr.drop_search_cards_on_nodoc(res.cards)
         launched = any(e["kind"] == "tool_result" and e["name"] in ("run_experiments", "run_tuning") and isinstance(e.get("result"), dict) and "job_id" in e["result"]
                        for e in events)

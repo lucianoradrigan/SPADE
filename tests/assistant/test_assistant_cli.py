@@ -25,8 +25,8 @@ def replay(*replies):
 
 def test_complete_configuration_conversation():
     client = replay(reply("", call("set_mode", mode="configuration"), call("describe_plant", plant="dc_perm_ex_v2"), call("update_draft", ops=OPS)),
-                    reply("", call("propose_experiments")), reply("¿Confirmas la simulación de 100 rad/s?"),
-                    reply("", call("run_experiments")), reply("Lanzado."),
+                    reply("", call("propose_experiments")),  # proposal_fixed_text (on in the config since 2026-12-07): no model reply after propose / run
+                    reply("", call("run_experiments")),
                     reply("", call("get_job_status"), call("summarize_results")), reply("Listo, revisa los resultados."))
     out = []
     agent = cli.run(["Simula el motor DC de stock con PI a 100 rad/s durante 0,1 s.", "sí", "/worker", "¿resultados?", "/quit"], out=out.append, client=client)

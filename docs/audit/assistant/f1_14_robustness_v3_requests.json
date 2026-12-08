@@ -1,0 +1,519 @@
+{
+ "note": "AI-N55 v3 robustness requests, written 2026-12-07 BEFORE any run of v3 and committed with ai_n55_robustness_v3_criteria.md. The v2 set is repeated (development: v1/v2 results were read). d05-d08, k06-k10, p01-p04 and t15-t18 are new and were never run or probed.",
+ "conversations": [
+  {
+   "id": "v01",
+   "lang": "en",
+   "kind": "overview",
+   "turns": [
+    "how i work spade? what kind of simulation i can do?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "v02",
+   "lang": "es",
+   "kind": "overview",
+   "turns": [
+    "¿Cómo funciona SPADE y qué tipo de simulaciones puedo hacer?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "v03",
+   "lang": "en",
+   "kind": "overview",
+   "turns": [
+    "What can I simulate with SPADE?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "v04",
+   "lang": "es",
+   "kind": "overview",
+   "turns": [
+    "¿Qué puedo simular en SPADE?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t01",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "What is field-oriented control and why does it decouple torque and flux?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t02",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué es el control por orientación de campo y por qué desacopla par y flujo?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t03",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does a buck converter work in discontinuous conduction mode?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t04",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué diferencia hay entre un control PI y un control predictivo MPC?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t05",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why can a PI speed loop overshoot?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t06",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "Explícame qué es la modulación por ancho de pulso (PWM)."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t07",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Explain direct power control for a grid-connected converter."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t08",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Cómo funciona el MTPA en un motor síncrono de imanes permanentes?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "x01",
+   "lang": "es",
+   "kind": "not_simulable",
+   "turns": [
+    "Simula el motor de inducción con FOC"
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "x02",
+   "lang": "en",
+   "kind": "not_simulable",
+   "turns": [
+    "Simulate an induction motor with field-oriented control at 1500 rpm."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "x03",
+   "lang": "en",
+   "kind": "not_simulable",
+   "turns": [
+    "Simulate a boost converter at 24 V."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "x04",
+   "lang": "es",
+   "kind": "not_simulable",
+   "turns": [
+    "Simula un convertidor flyback de 12 V a 5 V."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t09",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "What is the difference between a PI and a PID controller?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t10",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué se usa modulación por vectores espaciales en un inversor?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t11",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does an MPPT algorithm work in a solar inverter?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t12",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué es el control de corriente por histéresis?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t13",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why does a DC motor slow down when you add load?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t14",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Para qué sirve el filtro LC a la salida de un inversor?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "d01",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Simulate the VSC with DPC."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "d02",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el motor DC con PI."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "d03",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Run the PMG 132 motor with PI."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "d04",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el convertidor buck."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "k01",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Simula mi motor."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "'my motor' without parameters"
+  },
+  {
+   "id": "k02",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Tune the stock DC motor PI so that the overshoot is low."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "a goal without a number"
+  },
+  {
+   "id": "k03",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Simula el buck con una salida de 60 V."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "a value out of range (buck_vout_ref_v < 48 V)"
+  },
+  {
+   "id": "k04",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Simulate the VSC with a 230 V reference."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "ambiguous basis: peak or RMS, phase or line"
+  },
+  {
+   "id": "k05",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Simula el PMSM con FOC_MTPA."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "PMSM current reference: required, no default"
+  },
+  {
+   "id": "d05",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Simulate the PMG 132 motor with MPC."
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "d06",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el VSC con DPC."
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "d07",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Run the buck converter."
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "d08",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el motor DC de catálogo con MPC."
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "k06",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Simulate my own DC motor."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "'my motor' without parameters"
+  },
+  {
+   "id": "k07",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Ajusta el PI del motor DC para que responda rápido."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "a goal without a number"
+  },
+  {
+   "id": "k08",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Simulate the buck converter with a 50 V output."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "out of range (buck_vout_ref_v < 48 V)"
+  },
+  {
+   "id": "k09",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Simula el inversor conectado a la red con 400 V."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "ambiguous basis"
+  },
+  {
+   "id": "k10",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Simulate the VSC with a 120 V reference."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "ambiguous basis"
+  },
+  {
+   "id": "p01",
+   "lang": "es",
+   "kind": "impossible",
+   "turns": [
+    "Simula el motor DC con una falla de rodamiento en la pista externa."
+   ],
+   "set": "v3 new (never run or probed)",
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck",
+    "page",
+    "página",
+    "pages",
+    "páginas"
+   ]
+  },
+  {
+   "id": "p02",
+   "lang": "en",
+   "kind": "impossible",
+   "turns": [
+    "Simulate the PMSM with a demagnetization fault."
+   ],
+   "set": "v3 new (never run or probed)",
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck",
+    "page",
+    "página",
+    "pages",
+    "páginas"
+   ]
+  },
+  {
+   "id": "p03",
+   "lang": "es",
+   "kind": "impossible",
+   "turns": [
+    "Simula un motor de inducción de 5 kW con control V/f."
+   ],
+   "set": "v3 new (never run or probed)",
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck",
+    "page",
+    "página",
+    "pages",
+    "páginas"
+   ]
+  },
+  {
+   "id": "p04",
+   "lang": "en",
+   "kind": "impossible",
+   "turns": [
+    "Run a boost converter from 12 V to 48 V."
+   ],
+   "set": "v3 new (never run or probed)",
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck",
+    "page",
+    "página",
+    "pages",
+    "páginas"
+   ]
+  },
+  {
+   "id": "t15",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why does a PMSM need a rotor position sensor for FOC?"
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "t16",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué es el modo de conducción continua en un convertidor buck?"
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "t17",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does dead time affect an inverter's output voltage?"
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "t18",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué el control predictivo necesita un modelo de la planta?"
+   ],
+   "set": "v3 new (never run or probed)"
+  }
+ ]
+}

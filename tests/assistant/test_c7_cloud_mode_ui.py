@@ -23,7 +23,7 @@ from tests.assistant import provider_contract as pc
 def factory(provider, model, session_key=None, base_url=None):
     p = cloud.make(provider, model, session_key=session_key, base_url=base_url)
     native = anthropic_native if provider == "anthropic" else openai_native
-    turns = list(pc.TURNS) + [("", [("run_experiments", {})]), ("Launched.", [])]
+    turns = [t for t in pc.TURNS if t[1]] + [("", [("run_experiments", {})])]  # proposal_fixed_text: no text reply after propose / run
     answers = [native(t, c, i) for i, (t, c) in enumerate(turns)]
     p._send = lambda req: answers.pop(0)
     return p

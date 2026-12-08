@@ -35,6 +35,24 @@ def language(text: str) -> str:
     return "es" if _ES.search(text or "") else "en"
 
 
+#: AI-N56 (2026-12-07): more Spanish and English markers; a message with no clear signal keeps the conversation's language
+_ES_WORDS = re.compile(r"[áéíóúñ¿¡]|\b(el|la|los|las|que|qué|con|para|del|una|un|unos|unas|y|o|de|en|por|es|esa|ese|esas|esos|esta|este|estas|estos|"
+                       r"usa|simula|quiero|cómo|como|sí|pero|también|cuál|dime|haz|ejecuta|lánzalo|arma|propuesta|barrido|motor\s+de)\b", re.I)
+_EN_WORDS = re.compile(r"\b(the|with|and|for|what|how|is|are|of|to|at|use|run|simulate|tune|please|yes|build|proposal|sweep|which|why|does|do|can|i)\b", re.I)
+
+
+def turn_language(text: str, previous: str | None) -> str:
+    """The language to answer this turn in: the clearer of the two marker counts, else the conversation's (else en/es by language())."""
+    if previous and len(re.findall(r"[^\W\d_]{2,}", text or "")) < 3:  # "RUN", "/run", "ok", "sí": too short to tell
+        return previous
+    es, en = len(_ES_WORDS.findall(text or "")), len(_EN_WORDS.findall(text or ""))
+    if es > en:
+        return "es"
+    if en > es:
+        return "en"
+    return previous or language(text)
+
+
 def _num(s: str) -> float | None:
     try:
         return float(s.replace(",", "."))

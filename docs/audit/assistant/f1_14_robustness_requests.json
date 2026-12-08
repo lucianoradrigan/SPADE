@@ -1,0 +1,193 @@
+{
+ "note": "AI-N55 robustness requests, written 2026-12-07 BEFORE any run of this set and committed with ai_n55_robustness_criteria.md. Declared: v01 and x01 are the user's own failing requests (verbatim); t01, t05 (close to a probe), t07 and the overview/induction questions were probed while designing the fix, so this set is NOT independent of the fix. Each conversation is one turn in a fresh session.",
+ "conversations": [
+  {
+   "id": "v01",
+   "lang": "en",
+   "kind": "overview",
+   "turns": [
+    "how i work spade? what kind of simulation i can do?"
+   ]
+  },
+  {
+   "id": "v02",
+   "lang": "es",
+   "kind": "overview",
+   "turns": [
+    "¿Cómo funciona SPADE y qué tipo de simulaciones puedo hacer?"
+   ]
+  },
+  {
+   "id": "v03",
+   "lang": "en",
+   "kind": "overview",
+   "turns": [
+    "What can I simulate with SPADE?"
+   ]
+  },
+  {
+   "id": "v04",
+   "lang": "es",
+   "kind": "overview",
+   "turns": [
+    "¿Qué puedo simular en SPADE?"
+   ]
+  },
+  {
+   "id": "t01",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "What is field-oriented control and why does it decouple torque and flux?"
+   ]
+  },
+  {
+   "id": "t02",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué es el control por orientación de campo y por qué desacopla par y flujo?"
+   ]
+  },
+  {
+   "id": "t03",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does a buck converter work in discontinuous conduction mode?"
+   ]
+  },
+  {
+   "id": "t04",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué diferencia hay entre un control PI y un control predictivo MPC?"
+   ]
+  },
+  {
+   "id": "t05",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why can a PI speed loop overshoot?"
+   ]
+  },
+  {
+   "id": "t06",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "Explícame qué es la modulación por ancho de pulso (PWM)."
+   ]
+  },
+  {
+   "id": "t07",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Explain direct power control for a grid-connected converter."
+   ]
+  },
+  {
+   "id": "t08",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Cómo funciona el MTPA en un motor síncrono de imanes permanentes?"
+   ]
+  },
+  {
+   "id": "x01",
+   "lang": "es",
+   "kind": "not_simulable",
+   "turns": [
+    "Simula el motor de inducción con FOC"
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ]
+  },
+  {
+   "id": "x02",
+   "lang": "en",
+   "kind": "not_simulable",
+   "turns": [
+    "Simulate an induction motor with field-oriented control at 1500 rpm."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ]
+  },
+  {
+   "id": "x03",
+   "lang": "en",
+   "kind": "not_simulable",
+   "turns": [
+    "Simulate a boost converter at 24 V."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ]
+  },
+  {
+   "id": "x04",
+   "lang": "es",
+   "kind": "not_simulable",
+   "turns": [
+    "Simula un convertidor flyback de 12 V a 5 V."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ]
+  },
+  {
+   "id": "s01",
+   "lang": "es",
+   "kind": "missing_values",
+   "turns": [
+    "Simula el PMSM con FOC"
+   ]
+  },
+  {
+   "id": "s02",
+   "lang": "en",
+   "kind": "missing_values",
+   "turns": [
+    "Run the buck converter with PI."
+   ]
+  },
+  {
+   "id": "s03",
+   "lang": "es",
+   "kind": "missing_values",
+   "turns": [
+    "Simula el convertidor VSC con DPC."
+   ]
+  },
+  {
+   "id": "s04",
+   "lang": "en",
+   "kind": "missing_values",
+   "turns": [
+    "Simulate the stock DC motor with MPC."
+   ]
+  }
+ ]
+}
