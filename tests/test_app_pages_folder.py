@@ -9,7 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_no_pages_folder_next_to_the_main_script():
-    assert not (ROOT / "src/driveflow/viz/pages").exists()
+    # A checkout updated with git pull keeps an untracked pages/__pycache__/ (git does not remove it). Checked on a
+    # fresh server on 2026-12-08: with no page script in it, Streamlit falls back to app.py and the pages open
+    # correctly, so only a page script there is an error.
+    assert not list((ROOT / "src/driveflow/viz/pages").glob("*.py"))
     assert len(list((ROOT / "src/driveflow/viz/app_pages").glob("*.py"))) == 18
 
 
