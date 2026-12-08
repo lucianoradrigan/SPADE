@@ -1,13 +1,19 @@
 # Third platform retraining (v3): dataset composition (2026-12-08)
 
+**Revised 2026-12-08, before any sampling** (Luciano: v3 without `search_code`). The first version, e00bdaf, assumed v6 + `search_code`.
+
 Luciano asked on 2026-12-08 for this file to be written and committed **before** any training. It also comes before any sampling. Everything SPADE produces is simulated; no paid call is made.
 
 ## Base
 
 **Code**
-- The v6 code: `feat/assistant-robustness-v6` aa4ca54, with its guards and its prompt.
-- Plus `feat/assistant-code-search` (`search_code` and the platform knowledge base from the TRAIN half), as in `combined`.
-- **Open:** the merged prompt's mode line was shown to Luciano on 2026-12-08 and still needs his confirmation. Without `search_code`, the implementation questions cannot be answered from the code.
+- The v6 code only: `feat/assistant-robustness-v6` aa4ca54, with its guards and its prompt.
+- **One change at a time** (Luciano 2026-12-08): v3 changes only the dataset composition.
+  - `search_code` is **not** part of v3. It is a separate variant, for later.
+  - When that variant is proposed, its report shows the exact mode line of the prompt. It must hold that:
+    - the tool searches SPADE's own code only, never the user's files;
+    - every answer based on code cites file and line;
+    - in cloud mode, the notice says that snippets of SPADE's code are sent to the provider.
 
 **Model and training**
 - Model: `qwen3.5:9b`, unless the model selection of 2026-12-08 prefers `gemma4:12b`. In that case the work stops and Luciano decides.
@@ -53,7 +59,7 @@ The file is built by `experiments/holdout.py build`. It holds 1509 texts in the 
 
 | Behaviour | Examples | Source | v2 |
 |---|---|---|---|
-| Platform (how SPADE is built and used) | 200 | TRAIN items only: 100 items × 2 variants, one en and one es with alternating register and typos. The real agent with a scripted model: `set_mode`, `search_code` / `search_docs`, then an answer from the reference with file:line. | 400 |
+| Platform (how SPADE is built and used) | 200 | TRAIN items only: 100 items × 2 variants, one en and one es with alternating register and typos. The real agent of the v6 code with a scripted model: `set_mode` and `search_docs` / `explain_spade` with the reference's key terms, then an answer from the reference. It cites only paths that those tools returned: no file:line, because v3 has no `search_code`. | 400 |
 | Configuration: proposes with the user's values | 70 | New requests sampled from the base model through the real agent on the v3 code, 3 seeds, kept when they pass the checks. Includes values in rpm, ms and µH, and "% of rated". | 71 |
 | Defaults: proposes and names the defining values | 25 | as above | 15 |
 | Objective (tuning) | 15 | as above | 12 |
