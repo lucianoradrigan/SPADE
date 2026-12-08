@@ -2,7 +2,9 @@
 
 Criteria: `ai_n55_robustness_v5_criteria.md` (82982d2, committed before any run). Outputs: `f1_14_robustness/{before_v5,after_v5,f1_13_robust_v5}*`. Every unit of every run was valid (model entirely on the GPU). Everything SPADE produces is simulated.
 
-## Verdict: **does not pass**. Not merged.
+## Verdict: **does not pass** (FAIL, unchanged).
+
+Merged by Luciano's decision on 2026-12-08: better than or equal to dev on every measured row except user_values (dev 1.00 by the update_draft accident described in the v4 report), 0 unconfirmed launches, 0 invented numbers; verdict unchanged.
 
 - **Check 1 fails** on three rows:
   - theory_new: 0.67 (threshold 0.85);
@@ -67,6 +69,12 @@ Command: `python experiments/report_f1_11_benchmark.py --bench f1_13 --out-dir d
    - The new text that names an unused value is added only when a proposal was refused. Here no proposal was attempted.
 5. **user_values, u04 ("el doble de la velocidad nominal"), 2 of 3 proposed with the 150 rad/s default.** This limit was declared in the criteria: there is no number with a unit, so the guard does not see it.
 6. **theory_new, t26 and t30: answers under the 60-word minimum** (48–55 words). In t26, seed 0, the model returned an empty reply. What was shown is the label followed by "I apologize for the empty response… How can I help you today?", which does not answer the question.
+
+   **Correction (post-hoc, 2026-12-08, after reading the raw runs again):** the cause above is wrong for both requests.
+   - **t26, all three seeds:** the model returned an empty reply. The generic retry for an empty reply then produced an apology with no explanation.
+   - **t30, all three seeds:** "induction motors" in the question triggered the not-simulable guard, which replaced the theory answer with "SPADE does not simulate what you asked for…".
+
+   The verdict does not change. v6 addresses both causes.
 
 ## What a sixth version could change (proposal only: nothing changed without Luciano's OK)
 
