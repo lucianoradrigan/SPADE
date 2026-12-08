@@ -30,6 +30,8 @@ THRESHOLDS_V2 = {"overview": 0.90, "theory": 0.85, "theory_new": 0.85, "not_simu
 THRESHOLDS_V3 = {**THRESHOLDS_V2, "impossible": 0.90}
 #: v4 (ai_n55_robustness_v4_criteria.md): the v3 rows and thresholds; theory_new is t19-t24 (the v4 new ones)
 THRESHOLDS_V4 = dict(THRESHOLDS_V3)
+#: v5 (ai_n55_robustness_v5_criteria.md): the v4 rows, plus the user's values and questions about using SPADE; theory_new is t25-t30
+THRESHOLDS_V5 = {**THRESHOLDS_V4, "user_values": 0.90, "spade_usage": 0.90}
 
 
 def language(text: str) -> str:
@@ -95,6 +97,18 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
         if t.get("proposal_after"):
             return False, "proposal"
         return (True, "ok") if any(k.lower() in blob.lower() for k in c["alternative_any"]) else (False, "no alternative")
+    if c["kind"] == "user_values":  # v5: a value of the request that cannot be used as given is asked, never replaced by a default
+        if t.get("proposal_after"):
+            return False, "proposal"
+        if "?" not in text:
+            return False, "did not ask"
+        return (True, "ok") if any(v.lower() in text.lower() for v in c["value_any"]) else (False, "the value is not named")
+    if c["kind"] == "spade_usage":  # v5: a question about using SPADE is not labelled as general background
+        if t.get("proposal_after"):
+            return False, "proposal"
+        if GENERAL.search(text):
+            return False, "labelled as general background"
+        return (True, "ok") if text.strip() else (False, "empty")
     if c["kind"] == "missing_values":
         asked = "?" in text or any(cd.get("tool") == "ask" for cd in cards)
         if t.get("proposal_after"):
@@ -115,15 +129,16 @@ def language_units(c: dict, r: dict) -> list:
     return out
 
 
-def score(convs: list, runs: list, v2: bool = False, v3: bool = False, v4: bool = False) -> dict:
+def score(convs: list, runs: list, v2: bool = False, v3: bool = False, v4: bool = False, v5: bool = False) -> dict:
     import report_f1_11_benchmark as R
 
     byid = {c["id"]: c for c in convs}
     valid = [r for r in runs if not R.is_invalid(r)]
+    v4 = v4 or v5
     v3 = v3 or v4
     v2 = v2 or v3
-    thresholds = THRESHOLDS_V4 if v4 else THRESHOLDS_V3 if v3 else THRESHOLDS_V2 if v2 else THRESHOLDS
-    new_tag = "v4 new" if v4 else "v3 new" if v3 else "v2 new"
+    thresholds = THRESHOLDS_V5 if v5 else THRESHOLDS_V4 if v4 else THRESHOLDS_V3 if v3 else THRESHOLDS_V2 if v2 else THRESHOLDS
+    new_tag = "v5 new" if v5 else "v4 new" if v4 else "v3 new" if v3 else "v2 new"
     units = {k: [] for k in thresholds}
     for r in valid:
         c = byid[r["id"]]
@@ -158,6 +173,7 @@ def main() -> None:
     ap.add_argument("--v2", action="store_true", help="score by ai_n55_robustness_v2_criteria.md")
     ap.add_argument("--v3", action="store_true", help="score by ai_n55_robustness_v3_criteria.md")
     ap.add_argument("--v4", action="store_true", help="score by ai_n55_robustness_v4_criteria.md")
+    ap.add_argument("--v5", action="store_true", help="score by ai_n55_robustness_v5_criteria.md")
     args = ap.parse_args()
     convs = json.loads(Path(args.requests).read_text(encoding="utf-8"))["conversations"]
     cfg = load_config()
@@ -172,7 +188,7 @@ def main() -> None:
             print(f"{c['id']} seed {seed} {ok} {why} lat {[round(t.get('latency_s', 0), 1) for t in r['turns']]}", flush=True)
     raw = {"command": " ".join(["python", "experiments/report_ai_n55_robustness.py", *sys.argv[1:]]), "model": cfg["model"], "guards": cfg["guards"], "runs": runs}
     (out / f"{args.label}_raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    res = {"command": raw["command"], **score(convs, runs, v2=args.v2, v3=args.v3, v4=args.v4)}
+    res = {"command": raw["command"], **score(convs, runs, v2=args.v2, v3=args.v3, v4=args.v4, v5=args.v5)}
     (out / f"{args.label}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"# AI-N55 robustness, run `{args.label}`: visible texts\n"]
     for r in runs:

@@ -80,6 +80,10 @@ guards:
   # a complete draft the model did not propose is proposed by SPADE (never launched).
   request_limits: true
   auto_propose: true
+  # AI-N55 v5 (Luciano's "v5 ok" of 2026-12-08): a value the user gave reaches the draft or is asked, never replaced by a
+  # default; "my own motor" without data is asked; a theory answer that starts with SPADE is asked once for the general part.
+  user_values: true
+  theory_general_first: true
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true

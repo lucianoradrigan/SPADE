@@ -135,7 +135,8 @@ def test_direct_power_control_is_an_acronym_collision():
 
 def test_the_label_never_goes_on_an_answer_that_cites_spade():
     text = "En SPADE el MPC es lineal y no tiene integrador. Fuente: configs/assistant_catalog.yaml."
-    a = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="MPC")), reply(text))
+    # v5: such an answer first gets one note asking for the general part (theory_general_first); here only the label rule
+    a = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="MPC")), reply(text), theory_general_first=False)
     shown = a.user_turn("¿Qué diferencia hay entre un control PI y un control predictivo MPC?").text
     assert not shown.startswith(THEORY_LABEL["es"])
 
@@ -252,3 +253,73 @@ def test_the_controller_sent_as_a_field_or_as_a_default():
     d3, _ = _draft()
     r = d3.patch([{"op": "set_plant", "plant": "pmsm_v1"}, {"op": "use_defaults", "fields": ["controller_type"]}], led)
     assert not r["ok"] and "set_controller" in r["errors"][0]["error"]  # two controllers: never chosen for the user
+
+
+# ----------------------------------------------------------------------------- v5 (Luciano's "v5 ok" of 2026-12-08)
+def test_a_value_the_user_gave_is_never_replaced_by_a_default():
+    from driveflow.assistant.guardrails import unaccounted_values
+
+    ops = DC_OPS + [{"op": "set", "field": "omega_ref_rad_s", "value": 110, "unit": "rad/s", "origin": "user"},
+                    {"op": "set", "field": "duration_s", "value": 0.35, "unit": "s", "origin": "user"}]
+    text = "Simulate the standard DC motor with PI at 110 rad/s and 30 % load, for 0.35 s."  # F1.13 m03
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply("", call("propose_experiments")),
+              reply("The proposal is ready."), reply("The proposal is ready."))
+    res = a.user_turn(text)
+    assert a.state.proposal is None  # neither the model's proposal nor SPADE's auto-proposal
+    refused = [e for e in a.trace.events if e["kind"] == "tool_refused" and e["name"] == "propose_experiments"]
+    assert refused and "30 %" in refused[0]["reason"]
+    assert "30 %" in res.text and "?" in res.text
+    assert unaccounted_values(text, a.state.draft) == ["30 %"]
+
+
+def test_recorded_values_in_other_units_and_names_are_accounted_for():
+    from driveflow.assistant.draft import Draft, Value
+    from driveflow.assistant.guardrails import unaccounted_values
+
+    d = Draft(base={"l": Value(0.00025, "H", "user", "u"), "w": Value(157.08, "rad/s", "user", "u"), "t": Value(0.2, "s", "user", "u")})
+    assert unaccounted_values("Run the PMG 132 motor at 1500 rpm with 250 µH for 0,2 s, 3 experiments, 3 phases.", d) == []
+    assert unaccounted_values("Simula el buck con una salida de 60 V.", d) == ["60 V"]  # F1.14 k03
+    assert unaccounted_values("Use 0.025 ohm.", d) == ["0.025 ohm"]  # no percent scaling without %
+
+
+def test_once_the_values_are_recorded_the_same_proposal_goes_through():
+    ops = DC_OPS + [{"op": "set", "field": "omega_ref_rad_s", "value": 95, "unit": "rad/s", "origin": "user"}]
+    more = [{"op": "set", "field": "load_torque_nm", "value": 9, "unit": "N*m", "origin": "user"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply("", call("propose_experiments")),
+              reply("", call("update_draft", ops=more)), reply("", call("propose_experiments")), reply("Ready."))
+    a.user_turn("Simula el motor DC estándar con PI a 95 rad/s y 9 N·m de carga.")
+    assert a.state.proposal is not None and not a.state.jobs
+
+
+def test_my_own_motor_without_data_is_asked_not_proposed():
+    from driveflow.assistant.guardrails import OWN_PLANT_TEXT, own_plant
+
+    assert own_plant("Simulate my own DC motor.") == "motor" and own_plant("Simula mi motor.") == "motor"
+    assert own_plant("Simula mi motor con R = 0.5 ohm.") is None and own_plant("Simula el motor DC para mi tesis.") is None
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=DC_OPS)), reply("", call("propose_experiments")),
+              reply("Done."), reply("Done."))
+    res = a.user_turn("Simulate my own DC motor.")  # F1.14 k06
+    assert a.state.proposal is None and res.text.endswith(OWN_PLANT_TEXT["en"].format(x="motor"))
+
+
+def test_theory_is_detected_by_exclusion_too():
+    from driveflow.assistant.core.loop import is_theory_question as q
+
+    assert q("¿Qué ventajas tiene el MPC frente al PI en el control de velocidad?")  # F1.14 t22
+    assert q("¿Cómo afecta la inercia del rotor a la respuesta de velocidad de un motor?")  # t24
+    assert q("Is a higher switching frequency always better?")
+    for s in ("¿Cómo exporto los resultados?", "Can you simulate the PMSM?", "¿Qué pasa si la carga sube a 10 N·m?",
+              "Simula mi motor.", "¿Puedo ver el borrador?", "What does dc_pmg132_v2 model?"):
+        assert not q(s), s
+
+
+def test_a_theory_answer_that_starts_with_spade_is_asked_for_the_general_part_once():
+    spade_first = "Based on the tool result, SPADE offers FOC_MTPA and FOC_naive for the PMSM."
+    general = "Field-oriented control transforms the stator currents into a rotating frame. " * 8
+    a = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="FOC")), reply(spade_first), reply(general))
+    res = a.user_turn("What is field-oriented control and why does it decouple torque and flux?")  # F1.14 t01
+    assert any(e["kind"] == "note" and e.get("key") == "theory_general" for e in a.trace.events)
+    assert res.text.startswith(THEORY_LABEL["en"]) and "Field-oriented control transforms" in res.text
+    b = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="FOC")), reply(spade_first), theory_general_first=False)
+    b.user_turn("What is field-oriented control and why does it decouple torque and flux?")
+    assert not any(e["kind"] == "note" and e.get("key") == "theory_general" for e in b.trace.events)
