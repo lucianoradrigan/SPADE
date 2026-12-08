@@ -410,9 +410,9 @@ def browser_pages(base: str, out_json: str, repo: str) -> None:
 
 #: 2026-12-07 (Luciano: G5 must cover the avatar): read every avatar of the page (Streamlit v2 components, shadow DOM)
 AVATAR_PROBE = """() => Array.from(document.querySelectorAll('*')).filter(e => e.shadowRoot && e.shadowRoot.querySelector('.rad-root'))
-  .map(e => { const r = e.shadowRoot.querySelector('.rad-root'), a = r.querySelector('#arm-left'), l = r.querySelector('.lid');
+  .map(e => { const r = e.shadowRoot.querySelector('.rad-root'), a = r.querySelector('#arm-left'), l = r.querySelector('#blink');
     return {cls: r.className, svg: !!r.querySelector('.rad-svg svg'), visible: r.getBoundingClientRect().width > 0,
-            status: (r.querySelector('.rad-status-text') || {}).textContent || '', wave: !!(a && a.classList.contains('wave')),
+            status: (r.querySelector('.rad-status-text') || {}).textContent || '', pose: ((r.querySelector('.rad-svg svg') || {}).dataset || {}).state || null, wave: !!(a && a.classList.contains('wave')),
             arm_anim: a ? getComputedStyle(a).animationName : null, lid_anim: l ? getComputedStyle(l).animationName : null,
             greeted: !!window.__radGreetT}; })
   .filter(x => x.visible)"""
@@ -431,6 +431,9 @@ def _avatar_turn(page, text: str, seen: dict, wait_s: int = 180) -> int:
             seen["thinking"] |= any(c in x["cls"] for c in ("s-thinking", "s-tool"))
             seen["counter"] |= bool(re.search(r"\d+ s$", x["status"]))
             seen["talk"] |= " talk" in x["cls"]
+            if "speaking" in seen:  # 2026-12-08: the figure's own pose (data-state on its <svg>)
+                seen["speaking"] |= x.get("pose") == "speaking"
+                seen["pose_thinking"] |= x.get("pose") == "thinking"
             seen["still"] &= (x["arm_anim"] in (None, "none") and x["lid_anim"] in (None, "none")) if seen.get("reduced") else True
         n = page.locator("[data-testid='stChatMessage']").count()
         if done_at is None and n >= n0 + 2:
@@ -449,7 +452,8 @@ def browser_turn(base: str, shot: str) -> None:
     _settle(page)
     page.goto(base + "/assistant", wait_until="domcontentloaded")
     page.wait_for_selector("[data-testid='stChatInputTextArea'], textarea", timeout=90000)
-    seen = {"svg": False, "idle": False, "wave": False, "thinking": False, "counter": False, "talk": False, "still": True}
+    seen = {"svg": False, "idle": False, "wave": False, "thinking": False, "counter": False, "talk": False, "speaking": False,
+            "pose_thinking": False, "still": True}
     for _ in range(100):  # the avatar is drawn a few seconds after the chat input on a first load
         if any(x["svg"] for x in page.evaluate(AVATAR_PROBE)):
             break
