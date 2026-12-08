@@ -28,6 +28,7 @@ import hashlib
 import itertools
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -78,6 +79,13 @@ class Evidence:
     quantities: list = field(default_factory=list)  # user: list[nb.Quantity]
     numbers: list = field(default_factory=list)  # tool: list[float] (SI, as the tool returned them)
     result: object = None  # tool: the result itself (suggest_value results are matched by field)
+    text: str = ""  # user: the message itself (AI-N55 v6: "% of rated" is read from it)
+
+
+#: AI-N55 v6: the tolerance of a value converted from the user's unit (the user_values guard's, guardrails.unaccounted_values)
+CONVERSION_REL_TOL = 1e-3
+#: AI-N55 v6: "% of rated / nominal" in the user's message
+_RATED_WORD = re.compile(r"\b(rated|nominal|nominale?s?)\b", re.I)
 
 
 class Ledger:
@@ -87,7 +95,7 @@ class Ledger:
         self.items: list[Evidence] = []
 
     def add_user_message(self, seq: int, text: str) -> None:
-        self.items.append(Evidence("user", f"user message {seq}", quantities=nb.extract_quantities(text)))
+        self.items.append(Evidence("user", f"user message {seq}", quantities=nb.extract_quantities(text), text=text or ""))
 
     def add_tool_result(self, tool: str, call_id: str, result) -> None:
         self.items.append(Evidence("tool", f"tool {tool} (call {call_id})", tool=tool, numbers=nb.numbers_in(result), result=result))
@@ -115,11 +123,24 @@ class Ledger:
                     return f"{ev.source}: '{q.text}'"
                 if target is None:
                     continue
+                # AI-N55 v6 (Luciano 2026-12-08): a value the model converted from the user's unit (1200 rpm -> 125.66 rad/s,
+                # 50 uH -> 0.05 mH) is compared to CONVERSION_REL_TOL, as the user_values guard does; the same unit stays exact
+                tol = nb.REL_TOL if (q.unit or unit) == unit else CONVERSION_REL_TOL
                 try:
-                    if nb.same(nb.to_si(q.value, q.unit if q.unit is not None else unit, field_unit), target):
+                    if nb.same(nb.to_si(q.value, q.unit if q.unit is not None else unit, field_unit), target, rel_tol=tol):
                         return f"{ev.source}: '{q.text}'"
                 except nb.UnitError:
                     continue
+        return None
+
+    def percent_of_rated(self, si_value: float, rated: float) -> tuple[float, str] | None:
+        """AI-N55 v6: (percentage, source) of a user's "N % of rated / del nominal" equal to si_value with this rated value."""
+        for ev in reversed(self.items):
+            if ev.kind != "user" or not _RATED_WORD.search(ev.text):
+                continue
+            for q in ev.quantities:
+                if q.unit == "%" and not q.ambiguous and nb.same(q.value / 100.0 * rated, si_value, rel_tol=CONVERSION_REL_TOL):
+                    return q.value, f"{ev.source}: '{q.text}'"
         return None
 
     @staticmethod
@@ -436,6 +457,12 @@ class Draft:
         if origin == "user":
             src = ledger.user_quantity(value, unit, field_unit if not percent_of_rated else "%", fraction_field=path in FRACTION_FIELDS,
                                        field_range=None if percent_of_rated else meta.get("range"))
+            if src is None and path == LOAD_FIELD and unit not in (None, "%"):
+                # AI-N55 v6: "50 % of rated load" sent as the torque the model computed: kept as the user's percentage
+                rated = self.rated_torque()
+                pct = ledger.percent_of_rated(nb.to_si(value, unit, field_unit), rated[0]) if rated else None
+                if pct is not None:
+                    return Value(pct[0], "%", "user", pct[1], "percent of the rated torque; SPADE converts it with the motor's rated torque")
             if src is None:
                 raise PatchError(f"{path} = {value} {unit or ''}: the user did not write this quantity (an ambiguous number like '1.500' does not count): ask the user".replace("  ", " "))
             if percent_of_rated:

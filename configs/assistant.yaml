@@ -84,6 +84,10 @@ guards:
   # default; "my own motor" without data is asked; a theory answer that starts with SPADE is asked once for the general part.
   user_values: true
   theory_general_first: true
+  # AI-N55 v6 (Luciano 2026-12-08): the user's values not in the draft are named at the end of any configuration turn without a
+  # proposal; one retry when a theory answer is empty or explains nothing (apologies, offers of help), never for its length
+  unused_values_end: true
+  theory_retry: true
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true

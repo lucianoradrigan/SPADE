@@ -68,9 +68,12 @@ def test_invented_numbers_are_refused_and_the_patch_is_atomic():
     r = d.patch([{"op": "set", "field": "duration_s", "value": 2, "unit": "s"}, {"op": "set", "field": "omega_ref_rad_s", "value": 3000, "unit": "rpm"}], led)
     assert not r["ok"] and r["errors"][0]["op"] == 0 and "did not write" in r["errors"][0]["error"]
     assert d.hash() == before  # nothing applied
-    for value, unit in ((314, "rad/s"), (314.16, "rad/s"), (3000, "rad/s")):
+    for value, unit in ((310, "rad/s"), (3000, "rad/s")):
         r = d.patch([{"op": "set", "field": "omega_ref_rad_s", "value": value, "unit": unit}], led)
         assert not r["ok"], (value, unit)
+    # AI-N55 v6 (Luciano 2026-12-08): a value converted from the user's unit is compared to 1e-3, as the user_values guard does
+    for value in (314.16, 314):
+        assert dc_draft(led).patch([{"op": "set", "field": "omega_ref_rad_s", "value": value, "unit": "rad/s"}], led)["ok"], value
     assert d.patch([{"op": "set", "field": "omega_ref_rad_s", "value": 3000, "unit": "rpm"}], led)["ok"]
 
 

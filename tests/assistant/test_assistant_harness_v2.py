@@ -53,7 +53,8 @@ def test_missing_required_values_are_asked_with_a_card():
     res = a.user_turn("Simula el PMSM durante 0,1 s.")
     card = [c for c in res.cards if c["tool"] == "ask"][0]
     assert any(ln.startswith("controller_type") for ln in card["lines"]) and any(ln.startswith("pmsm_current_ref_a") for ln in card["lines"])
-    assert res.text.endswith(guardrails.ASK["es"])  # the model did not ask: the interface does
+    assert guardrails.ASK["es"] in res.text  # the model did not ask: the interface does
+    assert "0,1 s" in res.text  # AI-N55 v6: the user's value the model did not record is named too
 
 
 def test_suggestion_has_a_card_with_its_source():

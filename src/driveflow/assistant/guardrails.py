@@ -244,6 +244,25 @@ def unaccounted_values(text: str, draft) -> list:
 USER_VALUES_TEXT = {"es": "No usé {vals} de tu pedido. ¿A qué corresponde{pl} o qué valor prefieres?",
                     "en": "I did not use {vals} from your request. What does it refer to, or which value do you prefer?"}
 
+#: AI-N55 v6 (Luciano 2026-12-08): an answer with no explanation in it: empty, or only apologies, offers of help and questions
+#: back to the user (F1.14 v5 t26: "I apologize for the empty response… How can I help you today?"). Not a word count.
+_FILLER = re.compile(r"(apolog|\bsorry\b|lo siento|disculp|perd[oó]n|how can I (help|assist)|can I help|help you (today|with)|"
+                     r"en qu[eé] (m[aá]s )?(te |le )?puedo ayudar|let me know|feel free|would you like|do you want|te gustar[ií]a|"
+                     r"\bquieres\b|\bdeseas\b|I am ready|I'm ready|ready to (assist|help)|estoy list[oa]|happy to help|is there anything|"
+                     r"hay algo m[aá]s|anything else|algo m[aá]s)", re.I)
+#: the label sentence alone ("General background, not SPADE's documentation.")
+_LABEL_ONLY = re.compile(r"^\W*(general background|contexto general|general theory|teor[ií]a general)\b[^.:]{0,60}[.:]?\W*$", re.I)
+
+
+def explains(text: str) -> bool:
+    """False when the text has no sentence besides apologies, offers of help, questions back and the label (AI-N55 v6)."""
+    for u, _ in answer.units(text or ""):
+        u = u.strip()
+        if u and not _FILLER.search(u) and not _LABEL_ONLY.match(u):
+            return True
+    return False
+
+
 #: AI-N55 v5: "my own motor" without its data is asked, not proposed with SPADE's stock plant (F1.14 v4 k06)
 _OWN_PLANT = re.compile(r"\b(?:my|our|mi|mis|nuestro|nuestra)\s+(?:own\s+|propio\s+|propia\s+)?(?:(?:dc|ac|cc|bldc|pmsm)\s+)?"
                         r"(?:own\s+|propio\s+|propia\s+)?(motor|motors|motores|converter|convertidor|inverter|inversor|buck|machine|m[aá]quina)\b", re.I)
