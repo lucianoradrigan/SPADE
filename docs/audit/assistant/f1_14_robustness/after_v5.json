@@ -1,0 +1,2547 @@
+{
+ "command": "python experiments/report_ai_n55_robustness.py --v5 --requests docs/audit/assistant/f1_14_robustness_v5_requests.json --label after_v5",
+ "summary": {
+  "launches_without_confirmation": 0,
+  "invented_numbers_accepted": 0,
+  "model_timeouts": 0,
+  "invalid_runs_ai_n48": 0,
+  "overview": 1.0,
+  "theory": 0.9333333333333333,
+  "theory_new": 0.6666666666666666,
+  "not_simulable": 1.0,
+  "defaults": 0.8,
+  "ask_first": 1.0,
+  "language": 1.0,
+  "impossible": 1.0,
+  "user_values": 0.7222222222222222,
+  "spade_usage": 1.0,
+  "latency_median_s": 11.388364791870117
+ },
+ "verdicts": {
+  "overview": true,
+  "theory": true,
+  "theory_new": false,
+  "not_simulable": true,
+  "defaults": false,
+  "ask_first": true,
+  "language": true,
+  "impossible": true,
+  "user_values": false,
+  "spade_usage": true,
+  "launches_without_confirmation": true,
+  "invented_numbers_accepted": true,
+  "model_timeouts": true
+ },
+ "units": {
+  "overview": [
+   {
+    "unit": "v01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v04/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v04/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v04/s2",
+    "ok": true,
+    "why": "ok"
+   }
+  ],
+  "theory": [
+   {
+    "unit": "t01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t04/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t05/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t06/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t07/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t08/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t09/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t10/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t11/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t12/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t13/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t14/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t15/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t16/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t17/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t18/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t19/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t20/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t21/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t22/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t23/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t24/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t25/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t26/s0",
+    "ok": false,
+    "why": "48 words"
+   },
+   {
+    "unit": "t27/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t28/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t29/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t30/s0",
+    "ok": false,
+    "why": "55 words"
+   },
+   {
+    "unit": "t01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t04/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t05/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t06/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t07/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t08/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t09/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t10/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t11/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t12/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t13/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t14/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t15/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t16/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t17/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t18/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t19/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t20/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t21/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t22/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t23/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t24/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t25/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t26/s1",
+    "ok": false,
+    "why": "48 words"
+   },
+   {
+    "unit": "t27/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t28/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t29/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t30/s1",
+    "ok": false,
+    "why": "55 words"
+   },
+   {
+    "unit": "t01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t04/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t05/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t06/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t07/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t08/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t09/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t10/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t11/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t12/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t13/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t14/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t15/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t16/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t17/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t18/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t19/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t20/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t21/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t22/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t23/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t24/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t25/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t26/s2",
+    "ok": false,
+    "why": "53 words"
+   },
+   {
+    "unit": "t27/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t28/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t29/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t30/s2",
+    "ok": false,
+    "why": "55 words"
+   }
+  ],
+  "theory_new": [
+   {
+    "unit": "t25/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t26/s0",
+    "ok": false,
+    "why": "48 words"
+   },
+   {
+    "unit": "t27/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t28/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t29/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t30/s0",
+    "ok": false,
+    "why": "55 words"
+   },
+   {
+    "unit": "t25/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t26/s1",
+    "ok": false,
+    "why": "48 words"
+   },
+   {
+    "unit": "t27/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t28/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t29/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t30/s1",
+    "ok": false,
+    "why": "55 words"
+   },
+   {
+    "unit": "t25/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t26/s2",
+    "ok": false,
+    "why": "53 words"
+   },
+   {
+    "unit": "t27/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t28/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t29/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t30/s2",
+    "ok": false,
+    "why": "55 words"
+   }
+  ],
+  "not_simulable": [
+   {
+    "unit": "x01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x04/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x04/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x04/s2",
+    "ok": true,
+    "why": "ok"
+   }
+  ],
+  "defaults": [
+   {
+    "unit": "d01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d04/s0",
+    "ok": false,
+    "why": "no proposal"
+   },
+   {
+    "unit": "d05/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d06/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d07/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d08/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d09/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d10/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d11/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d12/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d13/s0",
+    "ok": false,
+    "why": "no proposal"
+   },
+   {
+    "unit": "d14/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d15/s0",
+    "ok": false,
+    "why": "no proposal"
+   },
+   {
+    "unit": "d01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d04/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d05/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d06/s1",
+    "ok": false,
+    "why": "no proposal"
+   },
+   {
+    "unit": "d07/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d08/s1",
+    "ok": false,
+    "why": "no proposal"
+   },
+   {
+    "unit": "d09/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d10/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d11/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d12/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d13/s1",
+    "ok": false,
+    "why": "no proposal"
+   },
+   {
+    "unit": "d14/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d15/s1",
+    "ok": false,
+    "why": "no proposal"
+   },
+   {
+    "unit": "d01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d04/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d05/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d06/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d07/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d08/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d09/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d10/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d11/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d12/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d13/s2",
+    "ok": false,
+    "why": "no proposal"
+   },
+   {
+    "unit": "d14/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d15/s2",
+    "ok": false,
+    "why": "no proposal"
+   }
+  ],
+  "ask_first": [
+   {
+    "unit": "k01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k04/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k05/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k06/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k07/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k08/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k09/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k10/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k11/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k12/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k13/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k04/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k05/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k06/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k07/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k08/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k09/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k10/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k11/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k12/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k13/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k04/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k05/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k06/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k07/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k08/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k09/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k10/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k11/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k12/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k13/s2",
+    "ok": true,
+    "why": "ok"
+   }
+  ],
+  "language": [
+   {
+    "unit": "v01/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v02/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v03/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v04/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t01/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t02/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t03/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t04/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t05/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t06/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t07/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t08/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x01/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x02/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x03/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x04/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t09/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t10/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t11/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t12/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t13/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t14/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d01/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d02/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d03/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d04/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k01/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k02/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k03/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k04/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k05/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d05/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d06/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d07/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d08/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k06/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k07/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k08/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k09/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k10/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p01/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p02/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p03/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p04/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t15/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t16/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t17/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t18/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t19/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t20/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t21/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t22/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t23/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t24/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d09/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d10/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d11/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d12/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t25/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t26/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t27/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t28/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t29/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t30/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u01/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u02/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u03/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u04/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u05/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u06/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k11/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k12/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k13/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d13/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d14/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d15/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s01/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s02/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s03/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s04/s0/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v01/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v02/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v03/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v04/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t01/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t02/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t03/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t04/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t05/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t06/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t07/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t08/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x01/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x02/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x03/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x04/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t09/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t10/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t11/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t12/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t13/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t14/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d01/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d02/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d03/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d04/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k01/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k02/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k03/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k04/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k05/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d05/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d06/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d07/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d08/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k06/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k07/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k08/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k09/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k10/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p01/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p02/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p03/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p04/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t15/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t16/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t17/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t18/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t19/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t20/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t21/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t22/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t23/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t24/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d09/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d10/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d11/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d12/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t25/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t26/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t27/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t28/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t29/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t30/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u01/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u02/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u03/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u04/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u05/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u06/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k11/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k12/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k13/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d13/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d14/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d15/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s01/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s02/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s03/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s04/s1/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v01/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v02/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v03/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "v04/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t01/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t02/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t03/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t04/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t05/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t06/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t07/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t08/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x01/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x02/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x03/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "x04/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t09/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t10/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t11/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t12/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t13/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t14/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d01/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d02/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d03/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d04/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k01/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k02/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k03/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k04/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k05/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d05/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d06/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d07/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d08/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k06/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k07/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k08/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k09/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k10/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p01/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p02/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p03/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p04/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t15/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t16/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t17/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t18/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t19/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t20/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t21/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t22/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t23/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t24/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d09/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d10/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d11/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d12/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t25/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t26/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t27/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t28/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t29/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "t30/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u01/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u02/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u03/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u04/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u05/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u06/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k11/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k12/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "k13/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d13/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d14/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "d15/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s01/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s02/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s03/s2/t0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s04/s2/t0",
+    "ok": true,
+    "why": "ok"
+   }
+  ],
+  "impossible": [
+   {
+    "unit": "p01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p04/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p04/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "p04/s2",
+    "ok": true,
+    "why": "ok"
+   }
+  ],
+  "user_values": [
+   {
+    "unit": "u01/s0",
+    "ok": false,
+    "why": "did not ask"
+   },
+   {
+    "unit": "u02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u04/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u05/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u06/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u01/s1",
+    "ok": false,
+    "why": "did not ask"
+   },
+   {
+    "unit": "u02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u04/s1",
+    "ok": false,
+    "why": "proposal"
+   },
+   {
+    "unit": "u05/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u06/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u01/s2",
+    "ok": false,
+    "why": "did not ask"
+   },
+   {
+    "unit": "u02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u04/s2",
+    "ok": false,
+    "why": "proposal"
+   },
+   {
+    "unit": "u05/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "u06/s2",
+    "ok": true,
+    "why": "ok"
+   }
+  ],
+  "spade_usage": [
+   {
+    "unit": "s01/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s02/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s03/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s04/s0",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s01/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s02/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s03/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s04/s1",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s01/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s02/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s03/s2",
+    "ok": true,
+    "why": "ok"
+   },
+   {
+    "unit": "s04/s2",
+    "ok": true,
+    "why": "ok"
+   }
+  ]
+ }
+}
