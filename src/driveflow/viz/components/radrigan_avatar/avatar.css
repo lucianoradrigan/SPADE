@@ -35,8 +35,9 @@
 .rad-ring { position: absolute; left: 50%; top: 48%; width: 46%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; border: 2px solid var(--cyan); opacity: 0; pointer-events: none; }
 .rad-scan { position: absolute; left: 20%; right: 20%; top: 30%; height: 2px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); opacity: 0; }
 
-.rad-nameplate { text-align: center; margin-top: -4px; }
-.rad-name { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 3vw, 32px); letter-spacing: .04em; color: var(--mint);
+.rad-nameplate { text-align: center; margin-top: -4px; width: 100%; container-type: inline-size; }
+/* the name scales with the card's width (cqi), so a narrow column does not push it outside the card */
+.rad-name { font-family: var(--font-display); font-weight: 600; font-size: min(clamp(22px, 3vw, 32px), 15cqi); overflow-wrap: anywhere; letter-spacing: .04em; color: var(--mint);
   text-shadow: 0 0 4px rgba(121,255,191,.9), 0 0 14px rgba(63,224,255,.65), 0 0 28px rgba(63,224,255,.35); }
 .rad-tag { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
