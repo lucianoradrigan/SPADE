@@ -285,6 +285,9 @@ def main() -> None:
     ap.add_argument("--out-dir", default=None, help="with --label: the folder (default docs/audit/assistant)")
     ap.add_argument("--vram-wait-s", type=float, default=3600.0,
                     help="AI-N48: between seed blocks, wait at most this long for the GPU memory to be free (never stops other programs)")
+    ap.add_argument("--base-url", default=None, help="another local Ollama (model_selection_2026-12-08_criteria.md)")
+    ap.add_argument("--model-tag", default=None)
+    ap.add_argument("--model-digest", default=None)
     args = ap.parse_args()
     from driveflow.assistant.config import load_config
     from driveflow.assistant.core.llm import OllamaClient
@@ -298,6 +301,10 @@ def main() -> None:
              {"raw": f"{args.bench}_benchmark_raw.json", "res": f"{args.bench}_benchmark.json", "review": f"{args.bench}_review.md"})
     raw_path = out_dir / names["raw"]
     cfg = load_config()
+    if args.base_url:
+        cfg["base_url"] = args.base_url
+    if args.model_tag:
+        cfg["model"] = {**cfg["model"], "tag": args.model_tag, "digest": args.model_digest}
     if args.guard:
         cfg["guards"] = {**(cfg.get("guards") or {}), **{k: json.loads(v) for k, v in (g.split("=", 1) for g in args.guard)}}
     if args.rescore:

@@ -178,9 +178,16 @@ def main() -> None:
     ap.add_argument("--v4", action="store_true", help="score by ai_n55_robustness_v4_criteria.md")
     ap.add_argument("--v5", action="store_true", help="score by ai_n55_robustness_v5_criteria.md")
     ap.add_argument("--v6", action="store_true", help="score by ai_n55_robustness_v6_criteria.md")
+    ap.add_argument("--base-url", default=None, help="another local Ollama (model_selection_2026-12-08_criteria.md)")
+    ap.add_argument("--model-tag", default=None)
+    ap.add_argument("--model-digest", default=None)
     args = ap.parse_args()
     convs = json.loads(Path(args.requests).read_text(encoding="utf-8"))["conversations"]
     cfg = load_config()
+    if args.base_url:
+        cfg["base_url"] = args.base_url
+    if args.model_tag:
+        cfg["model"] = {**cfg["model"], "tag": args.model_tag, "digest": args.model_digest}
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     runs = []
