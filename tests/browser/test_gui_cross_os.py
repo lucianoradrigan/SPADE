@@ -23,6 +23,8 @@ from pathlib import Path
 
 import pytest
 
+from driveflow.assistant.core.loop import FIXED_TEXT
+
 pytestmark = pytest.mark.browser
 ROOT = Path(__file__).resolve().parents[2]
 CHROME = "/usr/bin/google-chrome"
@@ -245,8 +247,10 @@ OPS = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set_controller", "
 @pytest.fixture(scope="module")
 def replay_gui(env, tmp_path_factory):
     cas = tmp_path_factory.mktemp("cassette") / "turn.json"
+    # proposal_fixed_text and auto_propose are on in configs/assistant.yaml (Luciano's OK of 2026-12-07, in dev with the v5 merge):
+    # a proposal or a launch ends the turn with SPADE's fixed sentence, so no model reply follows propose / run
     exchanges = [_reply("", _call("set_mode", mode="configuration"), _call("update_draft", ops=OPS)), _reply("", _call("propose_experiments")),
-                 _reply("Please check the draft and press Run."), _reply("", _call("run_experiments")), _reply("Launched; I will tell you when it finishes.")]
+                 _reply("", _call("run_experiments"))]
     cas.write_text(json.dumps({"format": 1, "exchanges": exchanges}), encoding="utf-8")
     proc, base = _start([sys.executable, str(ROOT / "tests" / "browser" / "replay_server.py"), str(cas), str(_free_port())], env)
     yield base
@@ -271,10 +275,10 @@ def test_a_whole_assistant_turn_in_the_browser(browser, replay_gui):
         assert run.is_enabled(), "the Run button stays disabled after the proposal"
         run.click()  # the confirmation comes from the interface only
         t0 = time.time()
-        while time.time() - t0 < 180 and "Launched" not in _main_text(page):
+        while time.time() - t0 < 180 and not re.search(r"Job job-\S+ submitted", _main_text(page)):
             page.wait_for_timeout(1000)
         _settle(page)
-        assert "Launched" in _main_text(page), "the turn after Run did not finish"
+        assert re.search(r"Job job-\S+ submitted", _main_text(page)), "the turn after Run did not finish (no submitted-job card)"
         assert page.locator(".rad-root").count() > 0 and not _exceptions(page)
     finally:
         page.context.close()
@@ -288,7 +292,7 @@ def defaults_gui(env, tmp_path_factory):
     """AI-N52 in the GUI (D1 of 2026-12-05): a turn that accepts the stock motor with use_defaults, then proposes."""
     cas = tmp_path_factory.mktemp("cassette_n52") / "turn.json"
     exchanges = [_reply("", _call("set_mode", mode="configuration"), _call("update_draft", ops=OPS + [{"op": "use_defaults", "fields": STOCK}])),
-                 _reply("", _call("propose_experiments")), _reply("Please check the proposal and press Run.")]
+                 _reply("", _call("propose_experiments"))]
     cas.write_text(json.dumps({"format": 1, "exchanges": exchanges}), encoding="utf-8")
     proc, base = _start([sys.executable, str(ROOT / "tests" / "browser" / "replay_server.py"), str(cas), str(_free_port())], env)
     yield base
@@ -305,7 +309,7 @@ def test_ai_n52_defaults_used_in_the_browser(browser, defaults_gui):
         box.fill("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.1 s.")
         box.press("Enter")
         t0 = time.time()
-        while time.time() - t0 < 180 and "Please check the proposal" not in _main_text(page):
+        while time.time() - t0 < 180 and "Proposal: 1 experiment(s)" not in _main_text(page):
             page.wait_for_timeout(1000)
         _settle(page)
         assert "Proposal: 1 experiment(s) on dc_perm_ex_v2 (PI)" in _main_text(page)
@@ -348,10 +352,11 @@ def test_ai_n49_the_avatar_drops_a_recovered_tool_error_in_the_browser(browser, 
         box.fill("Set up the stock DC motor with a PI controller at 100 rad/s for 0.1 s.")
         box.press("Enter")
         t0 = time.time()
-        while time.time() - t0 < 180 and "The draft is ready" not in _main_text(page):
+        # the draft is complete, so SPADE proposes it (auto_propose) and the turn ends with the fixed proposal sentence
+        while time.time() - t0 < 180 and FIXED_TEXT["proposal"]["en"] not in _main_text(page):
             page.wait_for_timeout(1000)
         _settle(page)
-        assert "The draft is ready" in _main_text(page), "the turn did not finish in the browser"
+        assert FIXED_TEXT["proposal"]["en"] in _main_text(page), "the turn did not finish in the browser"
         page.wait_for_timeout(1500)  # the component applies its last props
         states = page.eval_on_selector_all(".rad-root", "els => els.map(e => [e.dataset.state, e.querySelector('.rad-status-text').textContent])")
         assert states, "no avatar on the page"
