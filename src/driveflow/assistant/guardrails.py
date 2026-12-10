@@ -256,6 +256,31 @@ _FILLER = re.compile(r"(apolog|\bsorry\b|lo siento|disculp|perd[oó]n|how can I 
 _LABEL_ONLY = re.compile(r"^\W*(general background|contexto general|general theory|teor[ií]a general)\b[^.:]{0,60}[.:]?\W*$", re.I)
 
 
+#: AI-N55 v7 (Luciano 2026-12-09, F1.14 v6 t32: "Based on SPADE's documentation, there is no specific information about the
+#: causes of torque ripple…"): a sentence that only says SPADE's documentation does not cover the topic
+_NOT_DOCUMENTED = re.compile(r"(not documented|no documentation|not (in|part of|covered (in|by)) SPADE|(is|there is|there's|I found|I have|contains?|includes?|provides?) no "
+                             r"(specific |detailed |further )?(information|details|documentation|data)|"
+                             r"(does not|doesn'?t|did not|didn'?t|could not|couldn'?t|cannot|can'?t) (find|contain|include|cover|provide|have|mention|document)|"
+                             r"no (lo )?(tengo|est[aá]) documentad|no (hay|tengo|encontr[eé]|contiene|incluye) (informaci[oó]n|documentaci[oó]n|datos|detalles)|"
+                             r"sin documentaci[oó]n|no (encontr[eé]|aparece|figura|cubre|menciona|documenta)|no se (documenta|menciona|encuentra))", re.I)
+
+
+def only_not_documented(text: str) -> bool:
+    """True when every sentence only says that SPADE's documentation does not cover the topic (or is an apology, an offer
+    of help, a question back or the label), and at least one says it (AI-N55 v7). A sentence that explains anything else
+    makes it False."""
+    said = False
+    for u, _ in answer.units(text or ""):
+        u = u.strip()
+        if not u:
+            continue
+        if _NOT_DOCUMENTED.search(u):
+            said = True
+        elif not (_FILLER.search(u) or _LABEL_ONLY.match(u)):
+            return False
+    return said
+
+
 def explains(text: str) -> bool:
     """False when the text has no sentence besides apologies, offers of help, questions back and the label (AI-N55 v6)."""
     for u, _ in answer.units(text or ""):

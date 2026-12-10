@@ -452,3 +452,67 @@ def test_the_not_simulable_theory_line_is_off_in_the_library():
     a = agent(reply("", call("set_mode", mode="question")), reply(GENERAL_IM), reply(GENERAL_IM), not_simulable_theory=False)
     res = a.user_turn("How does slip relate to torque in an induction motor?")
     assert "does not simulate induction motors" not in res.text and not GUARDS_OFF["not_simulable_theory"]
+
+
+# ---- AI-N55 v7 (Luciano 2026-12-09): a theory answer that only says "not documented" is retried once (F1.14 v6 t32)
+T32 = ("Based on SPADE's documentation, there is no specific information about the causes of torque ripple in permanent magnet motors "
+       "(such as cogging, saturation, or harmonics).")  # F1.14 v6 t32, all three seeds
+RIPPLE = ("Torque ripple in a permanent magnet motor is caused by cogging between the magnets and the stator slots, "
+          "and by a back-EMF that is not sinusoidal. ") * 2
+
+
+#: a question is_theory_question accepts. t32's own wording ("What causes torque ripple in a permanent magnet motor?") is not one:
+#: "what causes" is not a theory opener and the glossary links "torque ripple" to S-19, so the v7 retry does not reach it
+#: (ai_n55_robustness_v7_criteria.md; a question for Luciano, not changed in v7)
+THEORY_Q = "Why does a permanent magnet motor produce torque ripple?"
+
+
+def test_v7_only_not_documented_is_recognised():
+    from driveflow.assistant.guardrails import only_not_documented
+
+    assert only_not_documented(T32)
+    assert only_not_documented("No encontré información sobre eso en la documentación de SPADE. ¿Quieres que busque otra cosa?")
+    assert only_not_documented("SPADE's documentation does not cover this topic.")
+    assert not only_not_documented(RIPPLE) and not only_not_documented("")
+    assert not only_not_documented(T32 + " Cogging comes from the interaction of the magnets with the stator slots.")
+
+
+def test_v7_a_theory_answer_that_only_says_not_documented_is_retried_once():
+    a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="torque ripple permanent magnet motor")),
+              reply(T32), reply(RIPPLE), reply(RIPPLE))
+    res = a.user_turn(THEORY_Q)
+    assert [e.get("key") for e in a.trace.events if e["kind"] == "note"].count("theory_retry") == 1
+    assert "cogging between the magnets" in res.text and "no specific information" not in res.text
+    b = agent(reply(T32), reply(T32), reply(T32), reply(T32))  # once only, even if the second answer says the same
+    b.user_turn(THEORY_Q)
+    assert [e.get("key") for e in b.trace.events if e["kind"] == "note"].count("theory_retry") == 1
+    c = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="torque ripple permanent magnet motor")),
+              reply(T32), reply(RIPPLE), theory_nodoc_retry=False)  # v6 behaviour without the guard
+    assert "cogging" not in c.user_turn(THEORY_Q).text and not any(e.get("key") == "theory_retry" for e in c.trace.events if e["kind"] == "note")
+
+
+def test_v7_a_spade_feature_that_does_not_exist_stays_not_documented():
+    """Mandatory test of the round: a question about a SPADE function that does not exist keeps its "not documented" answer
+    and gets no retry that could make the function up."""
+    nodoc = "SPADE's documentation does not include a Modbus interface; no lo tengo documentado."
+    for q in ("Does SPADE have a Modbus interface?", "¿SPADE tiene interfaz Modbus?", "How do I configure the Modbus page of SPADE?",
+              "¿Cómo exporto una corrida de SPADE a una placa dSPACE?"):
+        a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="Modbus interface"), call("search_docs", query="Modbus protocol")),
+                  reply(nodoc), reply("Yes: the Modbus page is under Monitoring, with a register map."))
+        res = a.user_turn(q)
+        assert not any(e.get("key") == "theory_retry" for e in a.trace.events if e["kind"] == "note"), q
+        assert "register map" not in res.text and "Modbus page is under" not in res.text, q
+
+
+def test_v7_t32_wording_is_not_a_theory_question_today():
+    from driveflow.assistant.core.loop import is_theory_question
+
+    assert is_theory_question(THEORY_Q)
+    assert not is_theory_question("What causes torque ripple in a permanent magnet motor?")  # documented limit of v7
+
+
+def test_v7_guard_on_in_the_config_and_off_in_the_library():
+    from driveflow.assistant.config import load_config
+
+    assert load_config()["guards"]["theory_nodoc_retry"] is True
+    assert DEFAULT_GUARDS["theory_nodoc_retry"] is True and GUARDS_OFF["theory_nodoc_retry"] is False

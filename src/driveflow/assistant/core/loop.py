@@ -108,14 +108,14 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
-                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True}
+                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
               "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
-              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False}
+              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False}
 _NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
@@ -221,6 +221,12 @@ _ACTION_WORDS = re.compile(r"\b(simul\w*|run|runs|ejecut\w*|corr[eao]\w*|lanz\w*
                            r"bot[oó]n|button|click|clic|página|pagina|page|pestaña|tab|sidebar|archivo|file|instal\w*|resultados?|results?|job|jobs|"
                            r"trabajos?|draft|borrador|tarjeta|card|spade)\b", re.I)
 _FIRST_PERSON = re.compile(r"\b(i|i'm|my|me|mine|yo|mi|mis|me|puedo|hago|tengo|quiero|necesito|can\s+you|puedes)\b", re.I)
+
+
+def _gr_only_not_documented(text: str) -> bool:
+    from driveflow.assistant import guardrails
+
+    return guardrails.only_not_documented(text)
 
 
 def _gr_explains(text: str) -> bool:
@@ -466,9 +472,12 @@ class Agent:
                     self._note("draft", res)
                     continue
                 if (self.guards.get("theory_retry") and getattr(self, "_theory_q", False) and "theory_retry" not in nudged
-                        and not _gr_explains(reply.text)):
+                        and (not _gr_explains(reply.text)
+                             or (self.guards.get("theory_nodoc_retry") and _gr_only_not_documented(reply.text)))):
                     # AI-N55 v6 (Luciano 2026-12-08): ONE retry when a theory answer is empty or explains nothing (apologies, offers
-                    # of help); never because of its length
+                    # of help); never because of its length. v7 (Luciano 2026-12-09, F1.14 v6 t32): also when it only says that
+                    # SPADE's documentation does not cover the topic. The same single retry and note; a question that names SPADE
+                    # or one of its identifiers is not a theory question (is_theory_question), so its "not documented" stays.
                     nudged.add("theory_retry")
                     self._note("theory_retry", res)
                     continue
