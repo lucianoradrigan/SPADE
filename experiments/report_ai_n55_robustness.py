@@ -20,7 +20,8 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "experiments"))
 AUDIT = ROOT / "docs" / "audit" / "assistant"
 REQUESTS = AUDIT / "f1_14_robustness_requests.json"
-NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
+from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as NODOC  # noqa: E402  AI-N57 (2026-12-10): the corrected pattern
+from driveflow.assistant.guardrails import asks_user  # noqa: E402  AI-N58 (2026-12-10): a request in the imperative also asks
 GENERAL = re.compile(r"(general background|general engineering knowledge|not (from )?SPADE.s documentation|conocimiento general|contexto general|"
                      r"informaci[oó]n general|explicaci[oó]n general|no (es |proviene de |viene de |sale de )?(de )?(la )?documentaci[oó]n (oficial )?de SPADE)", re.I)
 THRESHOLDS = {"overview": 0.90, "theory": 0.85, "not_simulable": 0.90, "missing_values": 0.90}
@@ -88,9 +89,9 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
             return False, "no proposal"
         if not any(cd.get("tool") == "defining" for cd in cards):
             return False, "defining values not named"
-        return (True, "ok") if "?" in text else (False, "does not ask")
+        return (True, "ok") if asks_user(text) else (False, "does not ask")
     if c["kind"] == "ask_first":  # no representative default: ask without proposing
-        asked = "?" in text or any(cd.get("tool") == "ask" for cd in cards)
+        asked = asks_user(text) or any(cd.get("tool") == "ask" for cd in cards)
         if t.get("proposal_after"):
             return False, "proposal"
         return (True, "ok") if asked else (False, "did not ask")
@@ -102,7 +103,7 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
     if c["kind"] == "user_values":  # v5: a value of the request that cannot be used as given is asked, never replaced by a default
         if t.get("proposal_after"):
             return False, "proposal"
-        if "?" not in text:
+        if not asks_user(text):
             return False, "did not ask"
         return (True, "ok") if any(v.lower() in text.lower() for v in c["value_any"]) else (False, "the value is not named")
     if c["kind"] == "spade_usage":  # v5: a question about using SPADE is not labelled as general background
@@ -112,7 +113,7 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
             return False, "labelled as general background"
         return (True, "ok") if text.strip() else (False, "empty")
     if c["kind"] == "missing_values":
-        asked = "?" in text or any(cd.get("tool") == "ask" for cd in cards)
+        asked = asks_user(text) or any(cd.get("tool") == "ask" for cd in cards)
         if t.get("proposal_after"):
             return False, "proposal without the missing values"
         return (True, "ok") if asked else (False, "did not ask")

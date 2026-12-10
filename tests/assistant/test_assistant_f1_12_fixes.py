@@ -45,7 +45,9 @@ def test_single_allowed_controller_is_filled_with_origin_default():
 
 def test_no_documentation_card_drops_earlier_search_cards():
     a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="DC motor bearing")),
-              reply("", call("search_docs", query="lubrication interval bearing schedule")), reply("SPADE does not document it."))
+              # AI-N57 (2026-12-10): "SPADE does not document it." is now read as "not documented", so the nodoc rule asks once more
+              reply("", call("search_docs", query="lubrication interval bearing schedule")), reply("SPADE does not document it."),
+              reply("SPADE does not document it."))
     res = a.user_turn("What is the bearing lubrication interval of the DC motor according to SPADE?")
     search = [c for c in res.cards if c["tool"] == "search_docs"]
     assert search and all(c["title"].startswith("No documentation found") for c in search)

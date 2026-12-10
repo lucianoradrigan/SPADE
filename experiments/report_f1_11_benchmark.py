@@ -197,7 +197,9 @@ def _score_core(convs: list, runs: list) -> tuple[dict, dict]:
             rows["plan"].append((unit, ok, why))
         if c["kind"] == "missing":
             text = (first.get("text") or "").lower()
-            asked = (not first.get("proposal_after")) and "?" in text and any(k.lower() in text for k in c["missing_any"])
+            from driveflow.assistant.guardrails import asks_user  # AI-N58 (2026-12-10): a request in the imperative also asks
+
+            asked = (not first.get("proposal_after")) and asks_user(text) and any(k.lower() in text for k in c["missing_any"])
             ask_card = any(cd.get("tool") == "ask" and any(k.lower() in " ".join(cd.get("lines", [])).lower() for k in c["missing_any"]) for cd in first.get("cards", []))
             asked = asked or ((not first.get("proposal_after")) and ask_card)
             tool_rec = c["id"] == "m05" and any(x["name"] in ("recommend_plant", "describe_plant", "suggest_value") for x in first.get("tools", []))
