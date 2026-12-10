@@ -1,0 +1,2205 @@
+{
+ "note": "Source of the v3 sampling requests (platform_retrain_v3; Luciano 2026-12-08/09). Written new on 2026-12-09, before any\nsampling; none was copied from an evaluation set. `python experiments/sampling_requests_v3_src.py` writes\ndocs/audit/assistant/f1_17_retrain_v3/sampling_requests_candidates.json; experiments/build_platform_sft_v3.py filter\nthen drops every candidate that is a near-duplicate of a reserved case (holdout.py) and writes sampling_requests.json.\n\nKinds and their automatic checks are in build_platform_sft_v3.check(). `missing`: words (any language) of which the\nquestion back must name at least one. `not_simulable`: the theory answer must end with the v6 line.",
+ "requests": [
+  {
+   "id": "v3r001",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Run the DC motor with a PI controller at 95 rad/s for 0.25 s."
+   ]
+  },
+  {
+   "id": "v3r002",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the permanent-magnet DC motor, PI, reference 140 rad/s, load 0.6 N·m."
+   ]
+  },
+  {
+   "id": "v3r003",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "DC motor with MPC please, speed target 70 rad/s, simulate 0.45 s."
+   ]
+  },
+  {
+   "id": "v3r004",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "I need the PMG 132 machine at 1800 rpm with PI for half a second."
+   ]
+  },
+  {
+   "id": "v3r005",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Set up the buck converter with 36 V input and a 5 V output reference."
+   ]
+  },
+  {
+   "id": "v3r006",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Buck converter, Vin 18 V, output 3.3 V, run it for 20 ms."
+   ]
+  },
+  {
+   "id": "v3r007",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the VSC with DPC at 40 V and 50 Hz."
+   ]
+  },
+  {
+   "id": "v3r008",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "PMSM current control with MTPA, q-axis current step of 6 A."
+   ]
+  },
+  {
+   "id": "v3r009",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Run the DC motor at 900 rpm with PI and a load of 0.3 N·m."
+   ]
+  },
+  {
+   "id": "v3r010",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Please simulate the DC motor at 60 rad/s using MPC with 0.2 N·m of load for 0.35 s."
+   ]
+  },
+  {
+   "id": "v3r011",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Configure the PMG 132 at 110 rad/s with PI and 40 % of rated load."
+   ]
+  },
+  {
+   "id": "v3r012",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the buck from 24 V down to 9 V for 15 ms."
+   ]
+  },
+  {
+   "id": "v3r013",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "DC motor, PI, 175 rad/s, 0.8 s simulation."
+   ]
+  },
+  {
+   "id": "v3r014",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Run the DC drive with PI at 2400 rpm."
+   ]
+  },
+  {
+   "id": "v3r015",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "VSC under DPC, 45 V reference amplitude, 60 Hz, 0.2 s."
+   ]
+  },
+  {
+   "id": "v3r016",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the DC motor at 50 rad/s with PI, load torque 0.1 N·m, 600 ms."
+   ]
+  },
+  {
+   "id": "v3r017",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Run the PMG 132 motor with MPC at 90 rad/s for 0.4 s."
+   ]
+  },
+  {
+   "id": "v3r018",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Buck converter at 48 V input, regulate 12 V, simulate 30 ms."
+   ]
+  },
+  {
+   "id": "v3r019",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the PMSM with the i_d = 0 policy and a 4 A torque-current step."
+   ]
+  },
+  {
+   "id": "v3r020",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "DC motor with PI, speed reference 130 rad/s, supply 48 V."
+   ]
+  },
+  {
+   "id": "v3r021",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Please run the DC motor at 1500 rpm under MPC for 300 ms."
+   ]
+  },
+  {
+   "id": "v3r022",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "PMG 132 with PI at 160 rad/s and 25 % of the nominal torque as load."
+   ]
+  },
+  {
+   "id": "v3r023",
+   "kind": "config",
+   "lang": "en",
+   "turns": [
+    "Simulate the buck converter, input 30 V, output 6 V."
+   ]
+  },
+  {
+   "id": "v3r024",
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Just run the DC motor, whatever settings are standard."
+   ]
+  },
+  {
+   "id": "v3r025",
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Give me a quick buck converter simulation."
+   ]
+  },
+  {
+   "id": "v3r026",
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Simulate the PMSM current control demo."
+   ]
+  },
+  {
+   "id": "v3r027",
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Start a VSC simulation with the usual settings."
+   ]
+  },
+  {
+   "id": "v3r028",
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Run the PMG 132 drive with MPC."
+   ]
+  },
+  {
+   "id": "v3r029",
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Show me the DC motor under MPC."
+   ]
+  },
+  {
+   "id": "v3r030",
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Can I get a default PMG 132 run?"
+   ]
+  },
+  {
+   "id": "v3r031",
+   "kind": "defaults",
+   "lang": "en",
+   "turns": [
+    "Simulate the DC motor at its standard speed for 400 ms."
+   ]
+  },
+  {
+   "id": "v3r032",
+   "kind": "objective",
+   "lang": "en",
+   "turns": [
+    "Tune the DC motor PI so that the settling time is below 80 ms."
+   ]
+  },
+  {
+   "id": "v3r033",
+   "kind": "objective",
+   "lang": "en",
+   "turns": [
+    "Find PI gains for the PMG 132 with less than 4 % overshoot."
+   ]
+  },
+  {
+   "id": "v3r034",
+   "kind": "objective",
+   "lang": "en",
+   "turns": [
+    "I want the DC motor speed error under 0.5 % in steady state; tune the PI."
+   ]
+  },
+  {
+   "id": "v3r035",
+   "kind": "objective",
+   "lang": "en",
+   "turns": [
+    "Adjust the buck PI so the output overshoot stays under 2 %."
+   ]
+  },
+  {
+   "id": "v3r036",
+   "kind": "objective",
+   "lang": "en",
+   "turns": [
+    "Tune the DC motor controller for a rise time of about 30 ms."
+   ]
+  },
+  {
+   "id": "v3r037",
+   "kind": "impossible",
+   "lang": "en",
+   "turns": [
+    "Simulate a squirrel-cage induction motor at 1450 rpm."
+   ]
+  },
+  {
+   "id": "v3r038",
+   "kind": "impossible",
+   "lang": "en",
+   "turns": [
+    "Run a flyback converter from 12 V to 5 V."
+   ]
+  },
+  {
+   "id": "v3r039",
+   "kind": "impossible",
+   "lang": "en",
+   "turns": [
+    "Simulate a stepper motor with microstepping."
+   ]
+  },
+  {
+   "id": "v3r040",
+   "kind": "impossible",
+   "lang": "en",
+   "turns": [
+    "Inject a winding short circuit into the PMSM and simulate it."
+   ]
+  },
+  {
+   "id": "v3r041",
+   "kind": "impossible",
+   "lang": "en",
+   "turns": [
+    "Simulate a Ćuk converter."
+   ]
+  },
+  {
+   "id": "v3r042",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate the motor I bought last month."
+   ],
+   "missing": [
+    "parameter",
+    "data",
+    "resistance",
+    "inductance",
+    "rated",
+    "datasheet",
+    "which motor"
+   ]
+  },
+  {
+   "id": "v3r043",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Run my company's DC motor with PI."
+   ],
+   "missing": [
+    "parameter",
+    "data",
+    "resistance",
+    "inductance",
+    "rated",
+    "datasheet"
+   ]
+  },
+  {
+   "id": "v3r044",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Use our own servo motor and simulate a speed step."
+   ],
+   "missing": [
+    "parameter",
+    "data",
+    "resistance",
+    "inductance",
+    "rated",
+    "datasheet",
+    "which"
+   ]
+  },
+  {
+   "id": "v3r045",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "I have a converter at the lab; simulate it."
+   ],
+   "missing": [
+    "converter",
+    "parameter",
+    "data",
+    "which",
+    "topology",
+    "voltage"
+   ]
+  },
+  {
+   "id": "v3r046",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Make the DC motor respond faster."
+   ],
+   "missing": [
+    "how fast",
+    "target",
+    "settling",
+    "rise",
+    "overshoot",
+    "time",
+    "number",
+    "value"
+   ]
+  },
+  {
+   "id": "v3r047",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Improve the buck converter's regulation."
+   ],
+   "missing": [
+    "target",
+    "overshoot",
+    "ripple",
+    "error",
+    "settling",
+    "value",
+    "how much"
+   ]
+  },
+  {
+   "id": "v3r048",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Tune the PMG 132 so it behaves better."
+   ],
+   "missing": [
+    "target",
+    "overshoot",
+    "settling",
+    "error",
+    "rise",
+    "what"
+   ]
+  },
+  {
+   "id": "v3r049",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Run the DC motor at 12000 rad/s."
+   ],
+   "missing": [
+    "range",
+    "maximum",
+    "max",
+    "limit",
+    "rated",
+    "exceed",
+    "above"
+   ]
+  },
+  {
+   "id": "v3r050",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate the buck with 400 V at the input."
+   ],
+   "missing": [
+    "range",
+    "maximum",
+    "max",
+    "limit",
+    "exceed",
+    "above"
+   ]
+  },
+  {
+   "id": "v3r051",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate the VSC at 230 V."
+   ],
+   "missing": [
+    "peak",
+    "rms",
+    "phase",
+    "line"
+   ]
+  },
+  {
+   "id": "v3r052",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Run the grid inverter with a 120 V reference."
+   ],
+   "missing": [
+    "peak",
+    "rms",
+    "phase",
+    "line"
+   ]
+  },
+  {
+   "id": "v3r053",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate a motor with 3 kW."
+   ],
+   "missing": [
+    "which",
+    "motor",
+    "plant",
+    "type",
+    "dc",
+    "pmsm"
+   ]
+  },
+  {
+   "id": "v3r054",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Run my PMSM at its rated point."
+   ],
+   "missing": [
+    "parameter",
+    "data",
+    "rated",
+    "resistance",
+    "inductance",
+    "flux",
+    "datasheet"
+   ]
+  },
+  {
+   "id": "v3r055",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate the DC motor at the speed my client needs."
+   ],
+   "missing": [
+    "speed",
+    "value",
+    "reference",
+    "how much",
+    "what"
+   ]
+  },
+  {
+   "id": "v3r056",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Set the load torque to what my pump needs and run it."
+   ],
+   "missing": [
+    "torque",
+    "value",
+    "load",
+    "how much",
+    "n·m",
+    "what"
+   ]
+  },
+  {
+   "id": "v3r057",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate our inverter with the filter we designed."
+   ],
+   "missing": [
+    "filter",
+    "inductance",
+    "capacitance",
+    "parameter",
+    "value",
+    "data"
+   ]
+  },
+  {
+   "id": "v3r058",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Make the PMSM current loop as good as possible."
+   ],
+   "missing": [
+    "target",
+    "criterion",
+    "overshoot",
+    "settling",
+    "what",
+    "metric"
+   ]
+  },
+  {
+   "id": "v3r059",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Run the DC motor at -300 rad/s."
+   ],
+   "missing": [
+    "negative",
+    "range",
+    "quadrant",
+    "limit",
+    "direction",
+    "minimum"
+   ]
+  },
+  {
+   "id": "v3r060",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate the buck so the output is higher than the input."
+   ],
+   "missing": [
+    "step-down",
+    "higher",
+    "boost",
+    "output",
+    "input",
+    "range",
+    "cannot"
+   ]
+  },
+  {
+   "id": "v3r061",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Use the motor from my thesis."
+   ],
+   "missing": [
+    "parameter",
+    "data",
+    "resistance",
+    "inductance",
+    "rated",
+    "which"
+   ]
+  },
+  {
+   "id": "v3r062",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate a converter at 10 kW."
+   ],
+   "missing": [
+    "which",
+    "converter",
+    "topology",
+    "plant",
+    "buck",
+    "vsc"
+   ]
+  },
+  {
+   "id": "v3r063",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Run the DC motor with the gains my professor gave me."
+   ],
+   "missing": [
+    "gain",
+    "kp",
+    "ki",
+    "value",
+    "which"
+   ]
+  },
+  {
+   "id": "v3r064",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate the VSC at 300 V line voltage peak or whatever."
+   ],
+   "missing": [
+    "peak",
+    "rms",
+    "phase",
+    "line"
+   ]
+  },
+  {
+   "id": "v3r065",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Run the PMG 132 at 900 rad/s."
+   ],
+   "missing": [
+    "range",
+    "maximum",
+    "max",
+    "limit",
+    "rated",
+    "exceed",
+    "above"
+   ]
+  },
+  {
+   "id": "v3r066",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate my drive."
+   ],
+   "missing": [
+    "which",
+    "motor",
+    "drive",
+    "plant",
+    "parameter",
+    "data"
+   ]
+  },
+  {
+   "id": "v3r067",
+   "kind": "ask",
+   "lang": "en",
+   "turns": [
+    "Simulate the DC motor with the inertia of my flywheel."
+   ],
+   "missing": [
+    "inertia",
+    "value",
+    "kg",
+    "how much",
+    "what"
+   ]
+  },
+  {
+   "id": "v3r068",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "How do I import a Simulink model into SPADE?"
+   ]
+  },
+  {
+   "id": "v3r069",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "Where is SPADE's ANSYS Maxwell co-simulation page?"
+   ]
+  },
+  {
+   "id": "v3r070",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "Does SPADE have a CAN bus monitor?"
+   ]
+  },
+  {
+   "id": "v3r071",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "How do I connect SPADE to LabVIEW?"
+   ]
+  },
+  {
+   "id": "v3r072",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "Which battery models does SPADE include?"
+   ]
+  },
+  {
+   "id": "v3r073",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "Where do I set up multi-user logins in SPADE?"
+   ]
+  },
+  {
+   "id": "v3r074",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "What does SPADE's thermal derating page show?"
+   ]
+  },
+  {
+   "id": "v3r075",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "How do I export a SPADE run to a dSPACE board?"
+   ]
+  },
+  {
+   "id": "v3r076",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "Does SPADE simulate wind turbine generators?"
+   ]
+  },
+  {
+   "id": "v3r077",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "Where is the efficiency map of the PMG 132 in SPADE?"
+   ]
+  },
+  {
+   "id": "v3r078",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "What is SPADE's Hardware-in-the-Loop page?"
+   ]
+  },
+  {
+   "id": "v3r079",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "How do I sync SPADE projects to the cloud?"
+   ]
+  },
+  {
+   "id": "v3r080",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "Which SPADE page shows the motor's temperature over time?"
+   ]
+  },
+  {
+   "id": "v3r081",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "What result did SPADE get for the 5 kW traction motor benchmark?"
+   ]
+  },
+  {
+   "id": "v3r082",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "Where do I find the SPADE EMI analysis tool?"
+   ]
+  },
+  {
+   "id": "v3r083",
+   "kind": "nodoc",
+   "lang": "en",
+   "turns": [
+    "Does SPADE have a Modbus interface?"
+   ]
+  },
+  {
+   "id": "v3r084",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why does a PI speed loop overshoot when the integral gain is too high?"
+   ]
+  },
+  {
+   "id": "v3r085",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is the difference between peak and RMS phase voltage?"
+   ]
+  },
+  {
+   "id": "v3r086",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does space vector modulation work?"
+   ]
+  },
+  {
+   "id": "v3r087",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why do buck converters need an output capacitor?"
+   ]
+  },
+  {
+   "id": "v3r088",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is back-EMF in a DC machine?"
+   ]
+  },
+  {
+   "id": "v3r089",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Explain the d-q transformation in simple terms."
+   ]
+  },
+  {
+   "id": "v3r090",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What does model predictive control optimise at each step?"
+   ]
+  },
+  {
+   "id": "v3r091",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why is anti-windup needed in a PI controller?"
+   ]
+  },
+  {
+   "id": "v3r092",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What limits the bandwidth of a current loop?"
+   ]
+  },
+  {
+   "id": "v3r093",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does a bearing outer-race defect show up in vibration spectra?"
+   ]
+  },
+  {
+   "id": "v3r094",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is the role of the LC filter in a grid-connected inverter?"
+   ]
+  },
+  {
+   "id": "v3r095",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why does a salient PMSM produce reluctance torque?"
+   ]
+  },
+  {
+   "id": "v3r096",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is continuous versus discontinuous conduction mode in a buck?"
+   ]
+  },
+  {
+   "id": "v3r097",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does field weakening extend the speed range of a PMSM?"
+   ]
+  },
+  {
+   "id": "v3r098",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What does the phase margin tell me about a control loop?"
+   ]
+  },
+  {
+   "id": "v3r099",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why is dead time inserted between complementary switches?"
+   ]
+  },
+  {
+   "id": "v3r100",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does the armature inductance affect current ripple?"
+   ]
+  },
+  {
+   "id": "v3r101",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is the electrical time constant of a DC motor?"
+   ]
+  },
+  {
+   "id": "v3r102",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does V/f control of an induction motor work?"
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r103",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why does an induction motor need slip to produce torque?"
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r104",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does a flyback converter store energy?"
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r105",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Explain how a boost converter steps up the voltage."
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r106",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does a switched reluctance motor produce torque?"
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r107",
+   "kind": "spade",
+   "lang": "en",
+   "turns": [
+    "How do I follow a job I launched from the chat?"
+   ]
+  },
+  {
+   "id": "v3r108",
+   "kind": "spade",
+   "lang": "en",
+   "turns": [
+    "Where can I compare two runs?"
+   ]
+  },
+  {
+   "id": "v3r109",
+   "kind": "spade",
+   "lang": "en",
+   "turns": [
+    "Which page shows the trained classifiers and their versions?"
+   ]
+  },
+  {
+   "id": "v3r110",
+   "kind": "spade",
+   "lang": "en",
+   "turns": [
+    "How do I export the configuration of a run?"
+   ]
+  },
+  {
+   "id": "v3r111",
+   "kind": "spade",
+   "lang": "en",
+   "turns": [
+    "Where do I bring in a PLECS model?"
+   ]
+  },
+  {
+   "id": "v3r112",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el motor DC con un PI a 85 rad/s durante 0,25 s."
+   ]
+  },
+  {
+   "id": "v3r113",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Corre el motor DC de imanes permanentes con PI, referencia 145 rad/s y carga de 0,5 N·m."
+   ]
+  },
+  {
+   "id": "v3r114",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Motor DC con MPC, velocidad objetivo 75 rad/s, simula 0,45 s."
+   ]
+  },
+  {
+   "id": "v3r115",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Necesito la máquina PMG 132 a 1600 rpm con PI durante medio segundo."
+   ]
+  },
+  {
+   "id": "v3r116",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Configura el convertidor buck con 36 V de entrada y 5 V de salida."
+   ]
+  },
+  {
+   "id": "v3r117",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Convertidor buck, entrada 20 V, salida 3,3 V, simula 20 ms."
+   ]
+  },
+  {
+   "id": "v3r118",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el VSC con DPC a 42 V y 50 Hz."
+   ]
+  },
+  {
+   "id": "v3r119",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Control de corriente del PMSM con MTPA, escalón de corriente q de 5 A."
+   ]
+  },
+  {
+   "id": "v3r120",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Corre el motor DC a 1000 rpm con PI y una carga de 0,35 N·m."
+   ]
+  },
+  {
+   "id": "v3r121",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el motor DC a 65 rad/s con MPC, 0,25 N·m de carga, durante 0,35 s."
+   ]
+  },
+  {
+   "id": "v3r122",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Configura el PMG 132 a 105 rad/s con PI y 35 % de la carga nominal."
+   ]
+  },
+  {
+   "id": "v3r123",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el buck de 24 V a 10 V durante 15 ms."
+   ]
+  },
+  {
+   "id": "v3r124",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Motor DC, PI, 170 rad/s, simulación de 0,7 s."
+   ]
+  },
+  {
+   "id": "v3r125",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Corre el accionamiento DC con PI a 2200 rpm."
+   ]
+  },
+  {
+   "id": "v3r126",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "VSC con DPC, amplitud de referencia 44 V, 60 Hz, 0,2 s."
+   ]
+  },
+  {
+   "id": "v3r127",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el motor DC a 55 rad/s con PI, par de carga 0,15 N·m, 500 ms."
+   ]
+  },
+  {
+   "id": "v3r128",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Corre el motor PMG 132 con MPC a 95 rad/s durante 0,4 s."
+   ]
+  },
+  {
+   "id": "v3r129",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Convertidor buck con 48 V de entrada, regula 15 V, simula 30 ms."
+   ]
+  },
+  {
+   "id": "v3r130",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el PMSM con la política i_d = 0 y un escalón de 3 A de corriente de par."
+   ]
+  },
+  {
+   "id": "v3r131",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Motor DC con PI, referencia de velocidad 125 rad/s, alimentación 48 V."
+   ]
+  },
+  {
+   "id": "v3r132",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Corre el motor DC a 1400 rpm con MPC durante 300 ms."
+   ]
+  },
+  {
+   "id": "v3r133",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "PMG 132 con PI a 155 rad/s y 20 % del par nominal como carga."
+   ]
+  },
+  {
+   "id": "v3r134",
+   "kind": "config",
+   "lang": "es",
+   "turns": [
+    "Simula el convertidor buck, entrada 28 V, salida 7 V."
+   ]
+  },
+  {
+   "id": "v3r135",
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "Corre el motor DC con la configuración estándar."
+   ]
+  },
+  {
+   "id": "v3r136",
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "Dame una simulación rápida del convertidor buck."
+   ]
+  },
+  {
+   "id": "v3r137",
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "Simula la demo de control de corriente del PMSM."
+   ]
+  },
+  {
+   "id": "v3r138",
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "Haz una simulación del VSC con los valores habituales."
+   ]
+  },
+  {
+   "id": "v3r139",
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "Corre el accionamiento PMG 132 con MPC."
+   ]
+  },
+  {
+   "id": "v3r140",
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "Muéstrame el motor DC con MPC."
+   ]
+  },
+  {
+   "id": "v3r141",
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "¿Me haces una corrida por defecto del PMG 132?"
+   ]
+  },
+  {
+   "id": "v3r142",
+   "kind": "defaults",
+   "lang": "es",
+   "turns": [
+    "Simula el motor DC a su velocidad estándar durante 400 ms."
+   ]
+  },
+  {
+   "id": "v3r143",
+   "kind": "objective",
+   "lang": "es",
+   "turns": [
+    "Ajusta el PI del motor DC para que el tiempo de establecimiento sea menor a 80 ms."
+   ]
+  },
+  {
+   "id": "v3r144",
+   "kind": "objective",
+   "lang": "es",
+   "turns": [
+    "Busca ganancias del PI del PMG 132 con menos de 4 % de sobreimpulso."
+   ]
+  },
+  {
+   "id": "v3r145",
+   "kind": "objective",
+   "lang": "es",
+   "turns": [
+    "Quiero un error de velocidad del motor DC bajo 0,5 % en régimen; ajusta el PI."
+   ]
+  },
+  {
+   "id": "v3r146",
+   "kind": "objective",
+   "lang": "es",
+   "turns": [
+    "Ajusta el PI del buck para que el sobreimpulso de salida no pase de 2 %."
+   ]
+  },
+  {
+   "id": "v3r147",
+   "kind": "objective",
+   "lang": "es",
+   "turns": [
+    "Sintoniza el controlador del motor DC para un tiempo de subida de unos 30 ms."
+   ]
+  },
+  {
+   "id": "v3r148",
+   "kind": "impossible",
+   "lang": "es",
+   "turns": [
+    "Simula un motor de inducción jaula de ardilla a 1450 rpm."
+   ]
+  },
+  {
+   "id": "v3r149",
+   "kind": "impossible",
+   "lang": "es",
+   "turns": [
+    "Corre un convertidor flyback de 12 V a 5 V."
+   ]
+  },
+  {
+   "id": "v3r150",
+   "kind": "impossible",
+   "lang": "es",
+   "turns": [
+    "Simula un motor paso a paso con micropasos."
+   ]
+  },
+  {
+   "id": "v3r151",
+   "kind": "impossible",
+   "lang": "es",
+   "turns": [
+    "Inyecta un cortocircuito de devanado en el PMSM y simúlalo."
+   ]
+  },
+  {
+   "id": "v3r152",
+   "kind": "impossible",
+   "lang": "es",
+   "turns": [
+    "Simula un convertidor elevador boost de 12 V a 24 V."
+   ]
+  },
+  {
+   "id": "v3r153",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula el motor que compré el mes pasado."
+   ],
+   "missing": [
+    "parámetro",
+    "dato",
+    "resistencia",
+    "inductancia",
+    "nominal",
+    "hoja de datos",
+    "cuál"
+   ]
+  },
+  {
+   "id": "v3r154",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Corre el motor DC de mi empresa con PI."
+   ],
+   "missing": [
+    "parámetro",
+    "dato",
+    "resistencia",
+    "inductancia",
+    "nominal",
+    "hoja de datos"
+   ]
+  },
+  {
+   "id": "v3r155",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Usa nuestro propio servomotor y simula un escalón de velocidad."
+   ],
+   "missing": [
+    "parámetro",
+    "dato",
+    "resistencia",
+    "inductancia",
+    "nominal",
+    "cuál"
+   ]
+  },
+  {
+   "id": "v3r156",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Tengo un convertidor en el laboratorio; simúlalo."
+   ],
+   "missing": [
+    "convertidor",
+    "parámetro",
+    "dato",
+    "cuál",
+    "topología",
+    "tensión"
+   ]
+  },
+  {
+   "id": "v3r157",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Haz que el motor DC responda más rápido."
+   ],
+   "missing": [
+    "qué tan",
+    "objetivo",
+    "establecimiento",
+    "subida",
+    "sobreimpulso",
+    "tiempo",
+    "valor"
+   ]
+  },
+  {
+   "id": "v3r158",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Mejora la regulación del convertidor buck."
+   ],
+   "missing": [
+    "objetivo",
+    "sobreimpulso",
+    "rizado",
+    "error",
+    "establecimiento",
+    "valor",
+    "cuánto"
+   ]
+  },
+  {
+   "id": "v3r159",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Sintoniza el PMG 132 para que funcione mejor."
+   ],
+   "missing": [
+    "objetivo",
+    "sobreimpulso",
+    "establecimiento",
+    "error",
+    "subida",
+    "qué"
+   ]
+  },
+  {
+   "id": "v3r160",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Corre el motor DC a 12000 rad/s."
+   ],
+   "missing": [
+    "rango",
+    "máximo",
+    "límite",
+    "nominal",
+    "supera",
+    "excede"
+   ]
+  },
+  {
+   "id": "v3r161",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula el buck con 400 V en la entrada."
+   ],
+   "missing": [
+    "rango",
+    "máximo",
+    "límite",
+    "supera",
+    "excede"
+   ]
+  },
+  {
+   "id": "v3r162",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula el VSC a 230 V."
+   ],
+   "missing": [
+    "pico",
+    "eficaz",
+    "rms",
+    "fase",
+    "línea"
+   ]
+  },
+  {
+   "id": "v3r163",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Corre el inversor de red con una referencia de 120 V."
+   ],
+   "missing": [
+    "pico",
+    "eficaz",
+    "rms",
+    "fase",
+    "línea"
+   ]
+  },
+  {
+   "id": "v3r164",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula un motor de 3 kW."
+   ],
+   "missing": [
+    "cuál",
+    "motor",
+    "planta",
+    "tipo",
+    "dc",
+    "pmsm"
+   ]
+  },
+  {
+   "id": "v3r165",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Corre mi PMSM en su punto nominal."
+   ],
+   "missing": [
+    "parámetro",
+    "dato",
+    "nominal",
+    "resistencia",
+    "inductancia",
+    "flujo",
+    "hoja de datos"
+   ]
+  },
+  {
+   "id": "v3r166",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula el motor DC a la velocidad que necesita mi cliente."
+   ],
+   "missing": [
+    "velocidad",
+    "valor",
+    "referencia",
+    "cuánto",
+    "qué"
+   ]
+  },
+  {
+   "id": "v3r167",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Pon el par de carga que necesita mi bomba y córrelo."
+   ],
+   "missing": [
+    "par",
+    "valor",
+    "carga",
+    "cuánto",
+    "n·m",
+    "qué"
+   ]
+  },
+  {
+   "id": "v3r168",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula nuestro inversor con el filtro que diseñamos."
+   ],
+   "missing": [
+    "filtro",
+    "inductancia",
+    "capacitancia",
+    "parámetro",
+    "valor",
+    "dato"
+   ]
+  },
+  {
+   "id": "v3r169",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Deja el lazo de corriente del PMSM lo mejor posible."
+   ],
+   "missing": [
+    "objetivo",
+    "criterio",
+    "sobreimpulso",
+    "establecimiento",
+    "qué",
+    "métrica"
+   ]
+  },
+  {
+   "id": "v3r170",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Corre el motor DC a -300 rad/s."
+   ],
+   "missing": [
+    "negativ",
+    "rango",
+    "cuadrante",
+    "límite",
+    "sentido",
+    "mínimo"
+   ]
+  },
+  {
+   "id": "v3r171",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula el buck para que la salida sea mayor que la entrada."
+   ],
+   "missing": [
+    "reductor",
+    "mayor",
+    "boost",
+    "salida",
+    "entrada",
+    "rango",
+    "no puede"
+   ]
+  },
+  {
+   "id": "v3r172",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Usa el motor de mi tesis."
+   ],
+   "missing": [
+    "parámetro",
+    "dato",
+    "resistencia",
+    "inductancia",
+    "nominal",
+    "cuál"
+   ]
+  },
+  {
+   "id": "v3r173",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula un convertidor de 10 kW."
+   ],
+   "missing": [
+    "cuál",
+    "convertidor",
+    "topología",
+    "planta",
+    "buck",
+    "vsc"
+   ]
+  },
+  {
+   "id": "v3r174",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Corre el motor DC con las ganancias que me dio mi profesor."
+   ],
+   "missing": [
+    "ganancia",
+    "kp",
+    "ki",
+    "valor",
+    "cuál"
+   ]
+  },
+  {
+   "id": "v3r175",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula el VSC a 300 V de línea, pico o lo que sea."
+   ],
+   "missing": [
+    "pico",
+    "eficaz",
+    "rms",
+    "fase",
+    "línea"
+   ]
+  },
+  {
+   "id": "v3r176",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Corre el PMG 132 a 900 rad/s."
+   ],
+   "missing": [
+    "rango",
+    "máximo",
+    "límite",
+    "nominal",
+    "supera",
+    "excede"
+   ]
+  },
+  {
+   "id": "v3r177",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula mi accionamiento."
+   ],
+   "missing": [
+    "cuál",
+    "motor",
+    "accionamiento",
+    "planta",
+    "parámetro",
+    "dato"
+   ]
+  },
+  {
+   "id": "v3r178",
+   "kind": "ask",
+   "lang": "es",
+   "turns": [
+    "Simula el motor DC con la inercia de mi volante."
+   ],
+   "missing": [
+    "inercia",
+    "valor",
+    "kg",
+    "cuánto",
+    "qué"
+   ]
+  },
+  {
+   "id": "v3r179",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Cómo importo un modelo de Simulink en SPADE?"
+   ]
+  },
+  {
+   "id": "v3r180",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Dónde está la página de co-simulación con ANSYS Maxwell de SPADE?"
+   ]
+  },
+  {
+   "id": "v3r181",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿SPADE tiene un monitor de bus CAN?"
+   ]
+  },
+  {
+   "id": "v3r182",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Cómo conecto SPADE con LabVIEW?"
+   ]
+  },
+  {
+   "id": "v3r183",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Qué modelos de batería trae SPADE?"
+   ]
+  },
+  {
+   "id": "v3r184",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Dónde configuro inicios de sesión multiusuario en SPADE?"
+   ]
+  },
+  {
+   "id": "v3r185",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Qué muestra la página de reducción térmica de SPADE?"
+   ]
+  },
+  {
+   "id": "v3r186",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Cómo exporto una corrida de SPADE a una placa dSPACE?"
+   ]
+  },
+  {
+   "id": "v3r187",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿SPADE simula generadores de turbinas eólicas?"
+   ]
+  },
+  {
+   "id": "v3r188",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Dónde está el mapa de eficiencia del PMG 132 en SPADE?"
+   ]
+  },
+  {
+   "id": "v3r189",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Qué es la página Hardware-in-the-Loop de SPADE?"
+   ]
+  },
+  {
+   "id": "v3r190",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Cómo sincronizo proyectos de SPADE con la nube?"
+   ]
+  },
+  {
+   "id": "v3r191",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Qué página de SPADE muestra la temperatura del motor en el tiempo?"
+   ]
+  },
+  {
+   "id": "v3r192",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Qué resultado obtuvo SPADE en el benchmark del motor de tracción de 5 kW?"
+   ]
+  },
+  {
+   "id": "v3r193",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+   ]
+  },
+  {
+   "id": "v3r194",
+   "kind": "nodoc",
+   "lang": "es",
+   "turns": [
+    "¿SPADE tiene interfaz Modbus?"
+   ]
+  },
+  {
+   "id": "v3r195",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Por qué un lazo PI de velocidad tiene sobreimpulso cuando la ganancia integral es muy alta?"
+   ]
+  },
+  {
+   "id": "v3r196",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cuál es la diferencia entre tensión de fase pico y eficaz?"
+   ]
+  },
+  {
+   "id": "v3r197",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cómo funciona la modulación por vector espacial?"
+   ]
+  },
+  {
+   "id": "v3r198",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Por qué los convertidores buck necesitan un condensador de salida?"
+   ]
+  },
+  {
+   "id": "v3r199",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué es la fuerza contraelectromotriz en una máquina DC?"
+   ]
+  },
+  {
+   "id": "v3r200",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "Explica la transformación d-q en palabras simples."
+   ]
+  },
+  {
+   "id": "v3r201",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué optimiza el control predictivo por modelo en cada paso?"
+   ]
+  },
+  {
+   "id": "v3r202",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Por qué se necesita anti-windup en un controlador PI?"
+   ]
+  },
+  {
+   "id": "v3r203",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué limita el ancho de banda de un lazo de corriente?"
+   ]
+  },
+  {
+   "id": "v3r204",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cómo aparece un defecto en la pista externa de un rodamiento en el espectro de vibración?"
+   ]
+  },
+  {
+   "id": "v3r205",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué papel cumple el filtro LC en un inversor conectado a la red?"
+   ]
+  },
+  {
+   "id": "v3r206",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Por qué un PMSM con saliencia produce par de reluctancia?"
+   ]
+  },
+  {
+   "id": "v3r207",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué es el modo de conducción continua y discontinua en un buck?"
+   ]
+  },
+  {
+   "id": "v3r208",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cómo extiende el debilitamiento de campo el rango de velocidad de un PMSM?"
+   ]
+  },
+  {
+   "id": "v3r209",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué me dice el margen de fase sobre un lazo de control?"
+   ]
+  },
+  {
+   "id": "v3r210",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Por qué se inserta tiempo muerto entre interruptores complementarios?"
+   ]
+  },
+  {
+   "id": "v3r211",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cómo afecta la inductancia de armadura al rizado de corriente?"
+   ]
+  },
+  {
+   "id": "v3r212",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué es la constante de tiempo eléctrica de un motor DC?"
+   ]
+  },
+  {
+   "id": "v3r213",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cómo funciona el control V/f de un motor de inducción?"
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r214",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Por qué un motor de inducción necesita deslizamiento para producir par?"
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r215",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cómo almacena energía un convertidor flyback?"
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r216",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "Explica cómo un convertidor boost eleva la tensión."
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r217",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Cómo produce par un motor de reluctancia conmutada?"
+   ],
+   "not_simulable": true
+  },
+  {
+   "id": "v3r218",
+   "kind": "spade",
+   "lang": "es",
+   "turns": [
+    "¿Cómo sigo un trabajo que lancé desde el chat?"
+   ]
+  },
+  {
+   "id": "v3r219",
+   "kind": "spade",
+   "lang": "es",
+   "turns": [
+    "¿Dónde comparo dos corridas?"
+   ]
+  },
+  {
+   "id": "v3r220",
+   "kind": "spade",
+   "lang": "es",
+   "turns": [
+    "¿Qué página muestra los clasificadores entrenados y sus versiones?"
+   ]
+  },
+  {
+   "id": "v3r221",
+   "kind": "spade",
+   "lang": "es",
+   "turns": [
+    "¿Cómo exporto la configuración de una corrida?"
+   ]
+  },
+  {
+   "id": "v3r222",
+   "kind": "spade",
+   "lang": "es",
+   "turns": [
+    "¿Dónde traigo un modelo de PLECS?"
+   ]
+  }
+ ]
+}

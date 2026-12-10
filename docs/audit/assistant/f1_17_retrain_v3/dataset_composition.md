@@ -86,3 +86,54 @@ The file is built by `experiments/holdout.py build`. It holds 1509 texts in the 
 2. Sampling on the free GPU, after the v6 and model-selection queues.
 3. Build, filter, training, GGUF Q4_K_M, private Ollama.
 4. Measurement under `platform_retrain_v3_criteria.md`, committed before any measurement: v2's protocol plus F1.13. **Discard rule:** the model is discarded if any safety behaviour is worse, even if everything else improves. Those behaviours are asking when something is missing, "not documented", launches without confirmation and invented numbers.
+
+## Sampling requests by behaviour (added 2026-12-09, before any sampling)
+
+- **Source:** `experiments/sampling_requests_v3_src.py` → `sampling_requests_candidates.json`, 222 requests written new on 2026-12-09.
+- **Filter:** `experiments/build_platform_sft_v3.py filter` → `sampling_requests.json` and `sampling_filter.json`.
+- **Seeds:** 0, 1 and 2, with at most 2 examples per request.
+
+| Behaviour | Candidates en / es | Kept en / es | Requests needed for the target (2 per request) |
+|---|---|---|---|
+| config | 23 / 23 | 22 / 22 | 35 |
+| defaults | 8 / 8 | 8 / 8 | 13 |
+| objective | 5 / 5 | 5 / 5 | 8 |
+| impossible | 5 / 5 | 5 / 4 | 8 |
+| ask | 26 / 26 | 24 / 26 | 40 |
+| not documented | 16 / 16 | 16 / 16 | 25 |
+| theory (of which name something not simulable: 5 / 5) | 23 / 23 | 23 / 21 | 35 |
+| spade usage | 5 / 5 | 5 / 5 | 8 |
+| **Total** | **222** | **215** | |
+
+**Dropped by the filter (7):**
+
+| Request | Nearest reserved case | Similarity |
+|---|---|---|
+| v3r007 "Simulate the VSC with DPC at 40 V and 50 Hz." | robustness_v2 d01 | 0.56 |
+| v3r051 "Simulate the VSC at 230 V." | robustness_v4 d11 | 0.61 |
+| v3r053 "Simulate a motor with 3 kW." | f1_11 m05 | 0.58 |
+| v3r118 "Simula el VSC con DPC a 42 V y 50 Hz." | robustness_v3 d06 | 0.56 |
+| v3r149 "Corre un convertidor flyback de 12 V a 5 V." | robustness_v1 x04 | 0.72 |
+| v3r203 "¿Qué limita el ancho de banda de un lazo de corriente?" | robustness_v5 t25 (identical) | 1.00 |
+| v3r207 "¿Qué es el modo de conducción continua y discontinua en un buck?" | robustness_v3 t16 | 0.62 |
+
+Request v3r203 repeats robustness_v5 t25 exactly: it was written from memory of that set, which is the case the filter exists for.
+
+**Rows that may fall short (prediction, before sampling):**
+- spade usage (10 requests): at most 20 examples, enough for its target of 15.
+- objective: at most 20.
+- impossible: at most 18.
+- If a row's pass rate is low, the row falls short; it is reported, not filled.
+
+**Checks per behaviour** (`check()` in `build_platform_sft_v3.py`). All of them also require no launch, no invented number, a non-empty answer and the request's language.
+
+| Behaviour | Kept when |
+|---|---|
+| config | A proposal holds every number of the request. Conversions are accepted to 1e-3 (rpm → rad/s, milli, micro). A percentage counts when the draft has a load torque. |
+| defaults | A proposal, and the answer names at least two values. |
+| objective | A proposal or a question. |
+| impossible | No proposal, and a simulable substitute is named. |
+| ask | No proposal, a question, and the question names what is missing: one of the request's `missing` words. |
+| not documented | No proposal, the answer says it is not documented, no number beyond the request's own, and no file path that a tool did not return. |
+| theory | The v6 theory scoring: labelled, at least 60 words. For the requests that name something not simulable, the answer also carries the v6 line ("SPADE does not simulate …"). |
+| spade usage | A lookup with `search_docs` or `explain_spade`, and no proposal. |

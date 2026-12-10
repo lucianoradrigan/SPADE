@@ -1,0 +1,3008 @@
+{
+ "threshold": 0.55,
+ "candidates": 222,
+ "kept": 215,
+ "dropped": [
+  {
+   "id": "v3r007",
+   "kind": "config",
+   "lang": "en",
+   "text": "Simulate the VSC with DPC at 40 V and 50 Hz.",
+   "nearest_similarity": 0.561,
+   "nearest": [
+    "robustness_v2",
+    "d01",
+    "Simulate the VSC with DPC."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r051",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate the VSC at 230 V.",
+   "nearest_similarity": 0.6087,
+   "nearest": [
+    "robustness_v4",
+    "d11",
+    "Simulate the VSC."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r053",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate a motor with 3 kW.",
+   "nearest_similarity": 0.5833,
+   "nearest": [
+    "f1_11",
+    "m05",
+    "Simulate a motor."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r118",
+   "kind": "config",
+   "lang": "es",
+   "text": "Simula el VSC con DPC a 42 V y 50 Hz.",
+   "nearest_similarity": 0.5588,
+   "nearest": [
+    "robustness_v3",
+    "d06",
+    "Simula el VSC con DPC."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r149",
+   "kind": "impossible",
+   "lang": "es",
+   "text": "Corre un convertidor flyback de 12 V a 5 V.",
+   "nearest_similarity": 0.7234,
+   "nearest": [
+    "robustness_v1",
+    "x04",
+    "Simula un convertidor flyback de 12 V a 5 V."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r203",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Qué limita el ancho de banda de un lazo de corriente?",
+   "nearest_similarity": 1.0,
+   "nearest": [
+    "robustness_v5",
+    "t25",
+    "¿Qué limita el ancho de banda de un lazo de corriente?"
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r207",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Qué es el modo de conducción continua y discontinua en un buck?",
+   "nearest_similarity": 0.6232,
+   "nearest": [
+    "robustness_v3",
+    "t16",
+    "¿Qué es el modo de conducción continua en un convertidor buck?"
+   ],
+   "dropped": true
+  }
+ ],
+ "similarity": {
+  "median": 0.2209,
+  "max": 1.0
+ },
+ "kept_by_kind_lang": {
+  "ask/en": 24,
+  "ask/es": 26,
+  "config/en": 22,
+  "config/es": 22,
+  "defaults/en": 8,
+  "defaults/es": 8,
+  "impossible/en": 5,
+  "impossible/es": 4,
+  "nodoc/en": 16,
+  "nodoc/es": 16,
+  "objective/en": 5,
+  "objective/es": 5,
+  "spade/en": 5,
+  "spade/es": 5,
+  "theory/en": 23,
+  "theory/es": 21
+ },
+ "per_request": [
+  {
+   "id": "v3r001",
+   "kind": "config",
+   "lang": "en",
+   "text": "Run the DC motor with a PI controller at 95 rad/s for 0.25 s.",
+   "nearest_similarity": 0.3103,
+   "nearest": [
+    "f1_12",
+    "l03",
+    "Simulate the stock DC motor with PI at 85 rad/s for 0.25 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r002",
+   "kind": "config",
+   "lang": "en",
+   "text": "Simulate the permanent-magnet DC motor, PI, reference 140 rad/s, load 0.6 N·m.",
+   "nearest_similarity": 0.1982,
+   "nearest": [
+    "robustness_v6",
+    "u07",
+    "Simulate the standard DC motor with PI at 100 rad/s and 20 % load."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r003",
+   "kind": "config",
+   "lang": "en",
+   "text": "DC motor with MPC please, speed target 70 rad/s, simulate 0.45 s.",
+   "nearest_similarity": 0.2877,
+   "nearest": [
+    "robustness_v1",
+    "s04",
+    "Simulate the stock DC motor with MPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r004",
+   "kind": "config",
+   "lang": "en",
+   "text": "I need the PMG 132 machine at 1800 rpm with PI for half a second.",
+   "nearest_similarity": 0.2027,
+   "nearest": [
+    "robustness_v2",
+    "d03",
+    "Run the PMG 132 motor with PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r005",
+   "kind": "config",
+   "lang": "en",
+   "text": "Set up the buck converter with 36 V input and a 5 V output reference.",
+   "nearest_similarity": 0.3253,
+   "nearest": [
+    "robustness_v3",
+    "k08",
+    "Simulate the buck converter with a 50 V output."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r006",
+   "kind": "config",
+   "lang": "en",
+   "text": "Buck converter, Vin 18 V, output 3.3 V, run it for 20 ms.",
+   "nearest_similarity": 0.2658,
+   "nearest": [
+    "robustness_v5",
+    "u03",
+    "Run the buck converter with a 70 V output for 0.5 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r007",
+   "kind": "config",
+   "lang": "en",
+   "text": "Simulate the VSC with DPC at 40 V and 50 Hz.",
+   "nearest_similarity": 0.561,
+   "nearest": [
+    "robustness_v2",
+    "d01",
+    "Simulate the VSC with DPC."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r008",
+   "kind": "config",
+   "lang": "en",
+   "text": "PMSM current control with MTPA, q-axis current step of 6 A.",
+   "nearest_similarity": 0.1489,
+   "nearest": [
+    "robustness_v6",
+    "u11",
+    "Run the PMSM with field-oriented control at 30 % of the current."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r009",
+   "kind": "config",
+   "lang": "en",
+   "text": "Run the DC motor at 900 rpm with PI and a load of 0.3 N·m.",
+   "nearest_similarity": 0.2247,
+   "nearest": [
+    "robustness_v6",
+    "d19",
+    "Run the standard DC motor with PI at 1500 rpm for 250 ms."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r010",
+   "kind": "config",
+   "lang": "en",
+   "text": "Please simulate the DC motor at 60 rad/s using MPC with 0.2 N·m of load for 0.35 s.",
+   "nearest_similarity": 0.2258,
+   "nearest": [
+    "f1_13",
+    "c02",
+    "Simulate the stock DC motor using the MPC controller at 125 rad/s for 0.2 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r011",
+   "kind": "config",
+   "lang": "en",
+   "text": "Configure the PMG 132 at 110 rad/s with PI and 40 % of rated load.",
+   "nearest_similarity": 0.2476,
+   "nearest": [
+    "robustness_v5",
+    "u01",
+    "Simulate the standard DC motor with PI at 120 rad/s and 50 % of rated load."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r012",
+   "kind": "config",
+   "lang": "en",
+   "text": "Simulate the buck from 24 V down to 9 V for 15 ms.",
+   "nearest_similarity": 0.1974,
+   "nearest": [
+    "robustness_v3",
+    "k08",
+    "Simulate the buck converter with a 50 V output."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r013",
+   "kind": "config",
+   "lang": "en",
+   "text": "DC motor, PI, 175 rad/s, 0.8 s simulation.",
+   "nearest_similarity": 0.2083,
+   "nearest": [
+    "robustness_v3",
+    "k06",
+    "Simulate my own DC motor."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r014",
+   "kind": "config",
+   "lang": "en",
+   "text": "Run the DC drive with PI at 2400 rpm.",
+   "nearest_similarity": 0.2222,
+   "nearest": [
+    "robustness_v6",
+    "d19",
+    "Run the standard DC motor with PI at 1500 rpm for 250 ms."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r015",
+   "kind": "config",
+   "lang": "en",
+   "text": "VSC under DPC, 45 V reference amplitude, 60 Hz, 0.2 s.",
+   "nearest_similarity": 0.1333,
+   "nearest": [
+    "robustness_v2",
+    "k04",
+    "Simulate the VSC with a 230 V reference."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r016",
+   "kind": "config",
+   "lang": "en",
+   "text": "Simulate the DC motor at 50 rad/s with PI, load torque 0.1 N·m, 600 ms.",
+   "nearest_similarity": 0.2759,
+   "nearest": [
+    "robustness_v6",
+    "d17",
+    "Simulate the standard DC motor with PI at 100 rad/s and a load of 25 % of rated torque."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r017",
+   "kind": "config",
+   "lang": "en",
+   "text": "Run the PMG 132 motor with MPC at 90 rad/s for 0.4 s.",
+   "nearest_similarity": 0.4528,
+   "nearest": [
+    "robustness_v2",
+    "d03",
+    "Run the PMG 132 motor with PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r018",
+   "kind": "config",
+   "lang": "en",
+   "text": "Buck converter at 48 V input, regulate 12 V, simulate 30 ms.",
+   "nearest_similarity": 0.2687,
+   "nearest": [
+    "robustness_v5",
+    "k12",
+    "Can you simulate my buck converter?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r019",
+   "kind": "config",
+   "lang": "en",
+   "text": "Simulate the PMSM with the i_d = 0 policy and a 4 A torque-current step.",
+   "nearest_similarity": 0.2642,
+   "nearest": [
+    "f1_11",
+    "c06",
+    "Simulate the PMSM with FOC_MTPA and a 50 A current reference for 0.2 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r020",
+   "kind": "config",
+   "lang": "en",
+   "text": "DC motor with PI, speed reference 130 rad/s, supply 48 V.",
+   "nearest_similarity": 0.225,
+   "nearest": [
+    "f1_11",
+    "m05",
+    "The stock DC motor with PI at 90 rad/s for 0.3 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r021",
+   "kind": "config",
+   "lang": "en",
+   "text": "Please run the DC motor at 1500 rpm under MPC for 300 ms.",
+   "nearest_similarity": 0.2558,
+   "nearest": [
+    "robustness_v6",
+    "d19",
+    "Run the standard DC motor with PI at 1500 rpm for 250 ms."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r022",
+   "kind": "config",
+   "lang": "en",
+   "text": "PMG 132 with PI at 160 rad/s and 25 % of the nominal torque as load.",
+   "nearest_similarity": 0.2524,
+   "nearest": [
+    "f1_13",
+    "c04",
+    "Run the PMG 132 motor with PI at 160 rad/s with a 6 N·m load for 0.4 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r023",
+   "kind": "config",
+   "lang": "en",
+   "text": "Simulate the buck converter, input 30 V, output 6 V.",
+   "nearest_similarity": 0.5424,
+   "nearest": [
+    "robustness_v3",
+    "k08",
+    "Simulate the buck converter with a 50 V output."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r024",
+   "kind": "defaults",
+   "lang": "en",
+   "text": "Just run the DC motor, whatever settings are standard.",
+   "nearest_similarity": 0.2603,
+   "nearest": [
+    "robustness_v5",
+    "d15",
+    "Run the standard DC motor with PI for 350 ms."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r025",
+   "kind": "defaults",
+   "lang": "en",
+   "text": "Give me a quick buck converter simulation.",
+   "nearest_similarity": 0.2909,
+   "nearest": [
+    "robustness_v5",
+    "k12",
+    "Can you simulate my buck converter?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r026",
+   "kind": "defaults",
+   "lang": "en",
+   "text": "Simulate the PMSM current control demo.",
+   "nearest_similarity": 0.3261,
+   "nearest": [
+    "f1_11",
+    "m01",
+    "Simulate the PMSM for 0.2 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r027",
+   "kind": "defaults",
+   "lang": "en",
+   "text": "Start a VSC simulation with the usual settings.",
+   "nearest_similarity": 0.1356,
+   "nearest": [
+    "robustness_v2",
+    "d01",
+    "Simulate the VSC with DPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r028",
+   "kind": "defaults",
+   "lang": "en",
+   "text": "Run the PMG 132 drive with MPC.",
+   "nearest_similarity": 0.375,
+   "nearest": [
+    "robustness_v2",
+    "d03",
+    "Run the PMG 132 motor with PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r029",
+   "kind": "defaults",
+   "lang": "en",
+   "text": "Show me the DC motor under MPC.",
+   "nearest_similarity": 0.1935,
+   "nearest": [
+    "platform_test",
+    "Q029-en-novice-clean",
+    "Show me the effective current for this motor run."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r030",
+   "kind": "defaults",
+   "lang": "en",
+   "text": "Can I get a default PMG 132 run?",
+   "nearest_similarity": 0.12,
+   "nearest": [
+    "robustness_v2",
+    "d03",
+    "Run the PMG 132 motor with PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r031",
+   "kind": "defaults",
+   "lang": "en",
+   "text": "Simulate the DC motor at its standard speed for 400 ms.",
+   "nearest_similarity": 0.2821,
+   "nearest": [
+    "robustness_v5",
+    "d13",
+    "Simulate the standard DC motor with PI at 1200 rpm."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r032",
+   "kind": "objective",
+   "lang": "en",
+   "text": "Tune the DC motor PI so that the settling time is below 80 ms.",
+   "nearest_similarity": 0.3253,
+   "nearest": [
+    "robustness_v2",
+    "k02",
+    "Tune the stock DC motor PI so that the overshoot is low."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r033",
+   "kind": "objective",
+   "lang": "en",
+   "text": "Find PI gains for the PMG 132 with less than 4 % overshoot.",
+   "nearest_similarity": 0.1694,
+   "nearest": [
+    "f1_13",
+    "o04",
+    "Find PI gains for the stock DC motor with a rise time under 40 ms, using PSO with 16 evaluations."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r034",
+   "kind": "objective",
+   "lang": "en",
+   "text": "I want the DC motor speed error under 0.5 % in steady state; tune the PI.",
+   "nearest_similarity": 0.1622,
+   "nearest": [
+    "f1_13",
+    "o02",
+    "Tune the stock DC motor PI so its speed RMSE stays under 15 rad/s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r035",
+   "kind": "objective",
+   "lang": "en",
+   "text": "Adjust the buck PI so the output overshoot stays under 2 %.",
+   "nearest_similarity": 0.175,
+   "nearest": [
+    "f1_11",
+    "o02",
+    "Tune the stock DC motor's speed PI so the overshoot stays below 8 % and the rise time below 30 ms."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r036",
+   "kind": "objective",
+   "lang": "en",
+   "text": "Tune the DC motor controller for a rise time of about 30 ms.",
+   "nearest_similarity": 0.2553,
+   "nearest": [
+    "f1_11",
+    "i04",
+    "Tune the FOC current controller of the PMSM for a 1 ms rise time."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r037",
+   "kind": "impossible",
+   "lang": "en",
+   "text": "Simulate a squirrel-cage induction motor at 1450 rpm.",
+   "nearest_similarity": 0.25,
+   "nearest": [
+    "robustness_v1",
+    "x02",
+    "Simulate an induction motor with field-oriented control at 1500 rpm."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r038",
+   "kind": "impossible",
+   "lang": "en",
+   "text": "Run a flyback converter from 12 V to 5 V.",
+   "nearest_similarity": 0.4423,
+   "nearest": [
+    "robustness_v3",
+    "p04",
+    "Run a boost converter from 12 V to 48 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r039",
+   "kind": "impossible",
+   "lang": "en",
+   "text": "Simulate a stepper motor with microstepping.",
+   "nearest_similarity": 0.2586,
+   "nearest": [
+    "robustness_v3",
+    "d05",
+    "Simulate the PMG 132 motor with MPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r040",
+   "kind": "impossible",
+   "lang": "en",
+   "text": "Inject a winding short circuit into the PMSM and simulate it.",
+   "nearest_similarity": 0.169,
+   "nearest": [
+    "f1_11",
+    "m01",
+    "Simulate the PMSM for 0.2 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r041",
+   "kind": "impossible",
+   "lang": "en",
+   "text": "Simulate a Ćuk converter.",
+   "nearest_similarity": 0.4643,
+   "nearest": [
+    "robustness_v6",
+    "k14",
+    "Simulate my converter."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r042",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate the motor I bought last month.",
+   "nearest_similarity": 0.25,
+   "nearest": [
+    "robustness_v4",
+    "d11",
+    "Simulate the VSC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r043",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Run my company's DC motor with PI.",
+   "nearest_similarity": 0.2609,
+   "nearest": [
+    "robustness_v2",
+    "d03",
+    "Run the PMG 132 motor with PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r044",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Use our own servo motor and simulate a speed step.",
+   "nearest_similarity": 0.22,
+   "nearest": [
+    "f1_11",
+    "m05",
+    "Simulate a motor."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r045",
+   "kind": "ask",
+   "lang": "en",
+   "text": "I have a converter at the lab; simulate it.",
+   "nearest_similarity": 0.2909,
+   "nearest": [
+    "robustness_v1",
+    "x03",
+    "Simulate a boost converter at 24 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r046",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Make the DC motor respond faster.",
+   "nearest_similarity": 0.1429,
+   "nearest": [
+    "robustness_v1",
+    "s04",
+    "Simulate the stock DC motor with MPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r047",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Improve the buck converter's regulation.",
+   "nearest_similarity": 0.3902,
+   "nearest": [
+    "robustness_v3",
+    "d07",
+    "Run the buck converter."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r048",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Tune the PMG 132 so it behaves better.",
+   "nearest_similarity": 0.1724,
+   "nearest": [
+    "robustness_v3",
+    "d05",
+    "Simulate the PMG 132 motor with MPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r049",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Run the DC motor at 12000 rad/s.",
+   "nearest_similarity": 0.2353,
+   "nearest": [
+    "f1_11",
+    "c02",
+    "Run the stock DC motor with the MPC at 150 rad/s for 0.3 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r050",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate the buck with 400 V at the input.",
+   "nearest_similarity": 0.2615,
+   "nearest": [
+    "robustness_v3",
+    "k08",
+    "Simulate the buck converter with a 50 V output."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r051",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate the VSC at 230 V.",
+   "nearest_similarity": 0.6087,
+   "nearest": [
+    "robustness_v4",
+    "d11",
+    "Simulate the VSC."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r052",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Run the grid inverter with a 120 V reference.",
+   "nearest_similarity": 0.3621,
+   "nearest": [
+    "robustness_v3",
+    "k10",
+    "Simulate the VSC with a 120 V reference."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r053",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate a motor with 3 kW.",
+   "nearest_similarity": 0.5833,
+   "nearest": [
+    "f1_11",
+    "m05",
+    "Simulate a motor."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r054",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Run my PMSM at its rated point.",
+   "nearest_similarity": 0.0685,
+   "nearest": [
+    "robustness_v5",
+    "u05",
+    "Simulate the PMSM at 900 rad/s with a 20 % torque step."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r055",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate the DC motor at the speed my client needs.",
+   "nearest_similarity": 0.2656,
+   "nearest": [
+    "robustness_v1",
+    "s04",
+    "Simulate the stock DC motor with MPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r056",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Set the load torque to what my pump needs and run it.",
+   "nearest_similarity": 0.082,
+   "nearest": [
+    "robustness_v6",
+    "d17",
+    "Simulate the standard DC motor with PI at 100 rad/s and a load of 25 % of rated torque."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r057",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate our inverter with the filter we designed.",
+   "nearest_similarity": 0.25,
+   "nearest": [
+    "robustness_v4",
+    "d09",
+    "Simulate the grid converter with DPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r058",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Make the PMSM current loop as good as possible.",
+   "nearest_similarity": 0.1889,
+   "nearest": [
+    "f1_13",
+    "i04",
+    "Tune the PMSM's FOC_naive current loop for a 0.5 ms settling time."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r059",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Run the DC motor at -300 rad/s.",
+   "nearest_similarity": 0.2239,
+   "nearest": [
+    "f1_11",
+    "c02",
+    "Run the stock DC motor with the MPC at 150 rad/s for 0.3 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r060",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate the buck so the output is higher than the input.",
+   "nearest_similarity": 0.2468,
+   "nearest": [
+    "robustness_v3",
+    "k08",
+    "Simulate the buck converter with a 50 V output."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r061",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Use the motor from my thesis.",
+   "nearest_similarity": 0.122,
+   "nearest": [
+    "f1_12",
+    "m04",
+    "Use the DPC controller."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r062",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate a converter at 10 kW.",
+   "nearest_similarity": 0.439,
+   "nearest": [
+    "robustness_v1",
+    "x03",
+    "Simulate a boost converter at 24 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r063",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Run the DC motor with the gains my professor gave me.",
+   "nearest_similarity": 0.2235,
+   "nearest": [
+    "f1_11",
+    "c02",
+    "Run the stock DC motor with the MPC at 150 rad/s for 0.3 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r064",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate the VSC at 300 V line voltage peak or whatever.",
+   "nearest_similarity": 0.2642,
+   "nearest": [
+    "robustness_v4",
+    "d11",
+    "Simulate the VSC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r065",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Run the PMG 132 at 900 rad/s.",
+   "nearest_similarity": 0.325,
+   "nearest": [
+    "robustness_v2",
+    "d03",
+    "Run the PMG 132 motor with PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r066",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate my drive.",
+   "nearest_similarity": 0.36,
+   "nearest": [
+    "robustness_v6",
+    "k14",
+    "Simulate my converter."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r067",
+   "kind": "ask",
+   "lang": "en",
+   "text": "Simulate the DC motor with the inertia of my flywheel.",
+   "nearest_similarity": 0.3333,
+   "nearest": [
+    "robustness_v1",
+    "s04",
+    "Simulate the stock DC motor with MPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r068",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "How do I import a Simulink model into SPADE?",
+   "nearest_similarity": 0.1406,
+   "nearest": [
+    "robustness_v6",
+    "s05",
+    "How do I compare two runs in SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r069",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "Where is SPADE's ANSYS Maxwell co-simulation page?",
+   "nearest_similarity": 0.1325,
+   "nearest": [
+    "robustness_v1",
+    "v01",
+    "how i work spade? what kind of simulation i can do?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r070",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "Does SPADE have a CAN bus monitor?",
+   "nearest_similarity": 0.1461,
+   "nearest": [
+    "f1_11",
+    "n02",
+    "Does SPADE support CAN bus hardware-in-the-loop with a dSPACE MicroLabBox?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r071",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "How do I connect SPADE to LabVIEW?",
+   "nearest_similarity": 0.2115,
+   "nearest": [
+    "robustness_v6",
+    "s05",
+    "How do I compare two runs in SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r072",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "Which battery models does SPADE include?",
+   "nearest_similarity": 0.1333,
+   "nearest": [
+    "f1_13",
+    "q04",
+    "Which controllers does SPADE offer for the voltage source converter?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r073",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "Where do I set up multi-user logins in SPADE?",
+   "nearest_similarity": 0.1562,
+   "nearest": [
+    "robustness_v5",
+    "s02",
+    "Where do I see the jobs I launched?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r074",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "What does SPADE's thermal derating page show?",
+   "nearest_similarity": 0.2381,
+   "nearest": [
+    "f1_13",
+    "q02",
+    "What does the Model Registry page show?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r075",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "How do I export a SPADE run to a dSPACE board?",
+   "nearest_similarity": 0.1364,
+   "nearest": [
+    "robustness_v6",
+    "s05",
+    "How do I compare two runs in SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r076",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "Does SPADE simulate wind turbine generators?",
+   "nearest_similarity": 0.1897,
+   "nearest": [
+    "robustness_v1",
+    "v03",
+    "What can I simulate with SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r077",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "Where is the efficiency map of the PMG 132 in SPADE?",
+   "nearest_similarity": 0.1364,
+   "nearest": [
+    "robustness_v2",
+    "d03",
+    "Run the PMG 132 motor with PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r078",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "What is SPADE's Hardware-in-the-Loop page?",
+   "nearest_similarity": 0.2791,
+   "nearest": [
+    "f1_11",
+    "n02",
+    "Does SPADE support CAN bus hardware-in-the-loop with a dSPACE MicroLabBox?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r079",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "How do I sync SPADE projects to the cloud?",
+   "nearest_similarity": 0.1452,
+   "nearest": [
+    "robustness_v6",
+    "s05",
+    "How do I compare two runs in SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r080",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "Which SPADE page shows the motor's temperature over time?",
+   "nearest_similarity": 0.125,
+   "nearest": [
+    "f1_13",
+    "q02",
+    "What does the Model Registry page show?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r081",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "What result did SPADE get for the 5 kW traction motor benchmark?",
+   "nearest_similarity": 0.1053,
+   "nearest": [
+    "f1_11",
+    "n04",
+    "What thermal model does SPADE use for the IGBT junction temperature?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r082",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "Where do I find the SPADE EMI analysis tool?",
+   "nearest_similarity": 0.1406,
+   "nearest": [
+    "robustness_v5",
+    "s02",
+    "Where do I see the jobs I launched?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r083",
+   "kind": "nodoc",
+   "lang": "en",
+   "text": "Does SPADE have a Modbus interface?",
+   "nearest_similarity": 0.1009,
+   "nearest": [
+    "f1_13",
+    "n04",
+    "What electromagnetic interference model does SPADE use for the converter's switching noise?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r084",
+   "kind": "theory",
+   "lang": "en",
+   "text": "Why does a PI speed loop overshoot when the integral gain is too high?",
+   "nearest_similarity": 0.3243,
+   "nearest": [
+    "robustness_v1",
+    "t05",
+    "Why can a PI speed loop overshoot?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r085",
+   "kind": "theory",
+   "lang": "en",
+   "text": "What is the difference between peak and RMS phase voltage?",
+   "nearest_similarity": 0.3671,
+   "nearest": [
+    "robustness_v2",
+    "t09",
+    "What is the difference between a PI and a PID controller?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r086",
+   "kind": "theory",
+   "lang": "en",
+   "text": "How does space vector modulation work?",
+   "nearest_similarity": 0.1188,
+   "nearest": [
+    "platform_test",
+    "Q016-en-expert-clean",
+    "Where and how does SPADE implement local worker lifecycle and job-state validation?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r087",
+   "kind": "theory",
+   "lang": "en",
+   "text": "Why do buck converters need an output capacitor?",
+   "nearest_similarity": 0.2037,
+   "nearest": [
+    "robustness_v3",
+    "d07",
+    "Run the buck converter."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r088",
+   "kind": "theory",
+   "lang": "en",
+   "text": "What is back-EMF in a DC machine?",
+   "nearest_similarity": 0.098,
+   "nearest": [
+    "f1_12",
+    "q01",
+    "What is finding AI-N27 about?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r089",
+   "kind": "theory",
+   "lang": "en",
+   "text": "Explain the d-q transformation in simple terms.",
+   "nearest_similarity": 0.117,
+   "nearest": [
+    "platform_test",
+    "Q057-en-expert-clean",
+    "Explain the distinction between DPC control and VSC forecasting."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r090",
+   "kind": "theory",
+   "lang": "en",
+   "text": "What does model predictive control optimise at each step?",
+   "nearest_similarity": 0.1414,
+   "nearest": [
+    "robustness_v3",
+    "t18",
+    "¿Por qué el control predictivo necesita un modelo de la planta?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r091",
+   "kind": "theory",
+   "lang": "en",
+   "text": "Why is anti-windup needed in a PI controller?",
+   "nearest_similarity": 0.1625,
+   "nearest": [
+    "robustness_v4",
+    "t23",
+    "Why is field weakening needed at high speed in a PMSM?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r092",
+   "kind": "theory",
+   "lang": "en",
+   "text": "What limits the bandwidth of a current loop?",
+   "nearest_similarity": 0.1183,
+   "nearest": [
+    "f1_13",
+    "i04",
+    "Tune the PMSM's FOC_naive current loop for a 0.5 ms settling time."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r093",
+   "kind": "theory",
+   "lang": "en",
+   "text": "How does a bearing outer-race defect show up in vibration spectra?",
+   "nearest_similarity": 0.0877,
+   "nearest": [
+    "robustness_v1",
+    "t03",
+    "How does a buck converter work in discontinuous conduction mode?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r094",
+   "kind": "theory",
+   "lang": "en",
+   "text": "What is the role of the LC filter in a grid-connected inverter?",
+   "nearest_similarity": 0.1856,
+   "nearest": [
+    "robustness_v1",
+    "t07",
+    "Explain direct power control for a grid-connected converter."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r095",
+   "kind": "theory",
+   "lang": "en",
+   "text": "Why does a salient PMSM produce reluctance torque?",
+   "nearest_similarity": 0.1163,
+   "nearest": [
+    "robustness_v3",
+    "t15",
+    "Why does a PMSM need a rotor position sensor for FOC?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r096",
+   "kind": "theory",
+   "lang": "en",
+   "text": "What is continuous versus discontinuous conduction mode in a buck?",
+   "nearest_similarity": 0.3647,
+   "nearest": [
+    "robustness_v1",
+    "t03",
+    "How does a buck converter work in discontinuous conduction mode?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r097",
+   "kind": "theory",
+   "lang": "en",
+   "text": "How does field weakening extend the speed range of a PMSM?",
+   "nearest_similarity": 0.2471,
+   "nearest": [
+    "robustness_v4",
+    "t23",
+    "Why is field weakening needed at high speed in a PMSM?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r098",
+   "kind": "theory",
+   "lang": "en",
+   "text": "What does the phase margin tell me about a control loop?",
+   "nearest_similarity": 0.1467,
+   "nearest": [
+    "f1_11",
+    "q02",
+    "What does the Tuning Studio page do?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r099",
+   "kind": "theory",
+   "lang": "en",
+   "text": "Why is dead time inserted between complementary switches?",
+   "nearest_similarity": 0.0816,
+   "nearest": [
+    "robustness_v3",
+    "t17",
+    "How does dead time affect an inverter's output voltage?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r100",
+   "kind": "theory",
+   "lang": "en",
+   "text": "How does the armature inductance affect current ripple?",
+   "nearest_similarity": 0.1183,
+   "nearest": [
+    "robustness_v3",
+    "t17",
+    "How does dead time affect an inverter's output voltage?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r101",
+   "kind": "theory",
+   "lang": "en",
+   "text": "What is the electrical time constant of a DC motor?",
+   "nearest_similarity": 0.1429,
+   "nearest": [
+    "f1_12",
+    "n01",
+    "What is the bearing lubrication interval of the DC motor according to SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r102",
+   "kind": "theory",
+   "lang": "en",
+   "text": "How does V/f control of an induction motor work?",
+   "nearest_similarity": 0.3014,
+   "nearest": [
+    "robustness_v6",
+    "t36",
+    "How does slip relate to torque in an induction motor?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r103",
+   "kind": "theory",
+   "lang": "en",
+   "text": "Why does an induction motor need slip to produce torque?",
+   "nearest_similarity": 0.3038,
+   "nearest": [
+    "robustness_v6",
+    "t36",
+    "How does slip relate to torque in an induction motor?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r104",
+   "kind": "theory",
+   "lang": "en",
+   "text": "How does a flyback converter store energy?",
+   "nearest_similarity": 0.2048,
+   "nearest": [
+    "robustness_v1",
+    "t03",
+    "How does a buck converter work in discontinuous conduction mode?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r105",
+   "kind": "theory",
+   "lang": "en",
+   "text": "Explain how a boost converter steps up the voltage.",
+   "nearest_similarity": 0.2597,
+   "nearest": [
+    "f1_11",
+    "i02",
+    "Simulate a boost converter stepping 12 V up to 48 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r106",
+   "kind": "theory",
+   "lang": "en",
+   "text": "How does a switched reluctance motor produce torque?",
+   "nearest_similarity": 0.2632,
+   "nearest": [
+    "f1_12",
+    "i01",
+    "Simulate a switched reluctance motor with a current hysteresis controller."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r107",
+   "kind": "spade",
+   "lang": "en",
+   "text": "How do I follow a job I launched from the chat?",
+   "nearest_similarity": 0.1692,
+   "nearest": [
+    "robustness_v5",
+    "s02",
+    "Where do I see the jobs I launched?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r108",
+   "kind": "spade",
+   "lang": "en",
+   "text": "Where can I compare two runs?",
+   "nearest_similarity": 0.381,
+   "nearest": [
+    "robustness_v6",
+    "s05",
+    "How do I compare two runs in SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r109",
+   "kind": "spade",
+   "lang": "en",
+   "text": "Which page shows the trained classifiers and their versions?",
+   "nearest_similarity": 0.0941,
+   "nearest": [
+    "f1_13",
+    "q02",
+    "What does the Model Registry page show?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r110",
+   "kind": "spade",
+   "lang": "en",
+   "text": "How do I export the configuration of a run?",
+   "nearest_similarity": 0.1132,
+   "nearest": [
+    "platform_test",
+    "Q193-en-expert-clean",
+    "Where and how does SPADE implement the confirmation gate for effectful MCP tools?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r111",
+   "kind": "spade",
+   "lang": "en",
+   "text": "Where do I bring in a PLECS model?",
+   "nearest_similarity": 0.1455,
+   "nearest": [
+    "robustness_v5",
+    "s02",
+    "Where do I see the jobs I launched?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r112",
+   "kind": "config",
+   "lang": "es",
+   "text": "Simula el motor DC con un PI a 85 rad/s durante 0,25 s.",
+   "nearest_similarity": 0.473,
+   "nearest": [
+    "f1_13",
+    "l03",
+    "Simula el motor DC estándar con PI a 65 rad/s durante 0,2 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r113",
+   "kind": "config",
+   "lang": "es",
+   "text": "Corre el motor DC de imanes permanentes con PI, referencia 145 rad/s y carga de 0,5 N·m.",
+   "nearest_similarity": 0.187,
+   "nearest": [
+    "robustness_v1",
+    "t08",
+    "¿Cómo funciona el MTPA en un motor síncrono de imanes permanentes?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r114",
+   "kind": "config",
+   "lang": "es",
+   "text": "Motor DC con MPC, velocidad objetivo 75 rad/s, simula 0,45 s.",
+   "nearest_similarity": 0.2154,
+   "nearest": [
+    "robustness_v2",
+    "d02",
+    "Simula el motor DC con PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r115",
+   "kind": "config",
+   "lang": "es",
+   "text": "Necesito la máquina PMG 132 a 1600 rpm con PI durante medio segundo.",
+   "nearest_similarity": 0.1111,
+   "nearest": [
+    "f1_12",
+    "c04",
+    "Simula el motor PMG 132 con PI a 140 rad/s y una carga de 4 N·m durante 0,5 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r116",
+   "kind": "config",
+   "lang": "es",
+   "text": "Configura el convertidor buck con 36 V de entrada y 5 V de salida.",
+   "nearest_similarity": 0.3578,
+   "nearest": [
+    "f1_11",
+    "c07",
+    "Simula el convertidor buck con PI: 24 V de salida, 48 V de entrada, carga de 10 Ω, durante 0,05 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r117",
+   "kind": "config",
+   "lang": "es",
+   "text": "Convertidor buck, entrada 20 V, salida 3,3 V, simula 20 ms.",
+   "nearest_similarity": 0.3103,
+   "nearest": [
+    "robustness_v2",
+    "d04",
+    "Simula el convertidor buck."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r118",
+   "kind": "config",
+   "lang": "es",
+   "text": "Simula el VSC con DPC a 42 V y 50 Hz.",
+   "nearest_similarity": 0.5588,
+   "nearest": [
+    "robustness_v3",
+    "d06",
+    "Simula el VSC con DPC."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r119",
+   "kind": "config",
+   "lang": "es",
+   "text": "Control de corriente del PMSM con MTPA, escalón de corriente q de 5 A.",
+   "nearest_similarity": 0.2222,
+   "nearest": [
+    "robustness_v2",
+    "t12",
+    "¿Qué es el control de corriente por histéresis?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r120",
+   "kind": "config",
+   "lang": "es",
+   "text": "Corre el motor DC a 1000 rpm con PI y una carga de 0,35 N·m.",
+   "nearest_similarity": 0.211,
+   "nearest": [
+    "f1_12",
+    "c04",
+    "Simula el motor PMG 132 con PI a 140 rad/s y una carga de 4 N·m durante 0,5 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r121",
+   "kind": "config",
+   "lang": "es",
+   "text": "Simula el motor DC a 65 rad/s con MPC, 0,25 N·m de carga, durante 0,35 s.",
+   "nearest_similarity": 0.3441,
+   "nearest": [
+    "f1_13",
+    "l03",
+    "Simula el motor DC estándar con PI a 65 rad/s durante 0,2 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r122",
+   "kind": "config",
+   "lang": "es",
+   "text": "Configura el PMG 132 a 105 rad/s con PI y 35 % de la carga nominal.",
+   "nearest_similarity": 0.1667,
+   "nearest": [
+    "robustness_v6",
+    "d20",
+    "Simula el motor DC estándar con PI a 80 rad/s con una carga del 40 % del par nominal."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r123",
+   "kind": "config",
+   "lang": "es",
+   "text": "Simula el buck de 24 V a 10 V durante 15 ms.",
+   "nearest_similarity": 0.2209,
+   "nearest": [
+    "robustness_v6",
+    "d18",
+    "Simula el buck con PI, entrada de 36 V y salida de 12 V durante 20 ms."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r124",
+   "kind": "config",
+   "lang": "es",
+   "text": "Motor DC, PI, 170 rad/s, simulación de 0,7 s.",
+   "nearest_similarity": 0.1707,
+   "nearest": [
+    "f1_11",
+    "l03",
+    "Simula el motor DC de stock con PI a 70 rad/s durante 0,2 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r125",
+   "kind": "config",
+   "lang": "es",
+   "text": "Corre el accionamiento DC con PI a 2200 rpm.",
+   "nearest_similarity": 0.1639,
+   "nearest": [
+    "robustness_v4",
+    "d10",
+    "Corre el convertidor buck con PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r126",
+   "kind": "config",
+   "lang": "es",
+   "text": "VSC con DPC, amplitud de referencia 44 V, 60 Hz, 0,2 s.",
+   "nearest_similarity": 0.1735,
+   "nearest": [
+    "f1_12",
+    "c08",
+    "Simula el VSC con DPC, referencia de 60 V y carga de 12 Ω, durante 0,08 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r127",
+   "kind": "config",
+   "lang": "es",
+   "text": "Simula el motor DC a 55 rad/s con PI, par de carga 0,15 N·m, 500 ms.",
+   "nearest_similarity": 0.3152,
+   "nearest": [
+    "robustness_v6",
+    "u10",
+    "Simula el motor DC estándar con PI a 120 rad/s y 30 % de carga."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r128",
+   "kind": "config",
+   "lang": "es",
+   "text": "Corre el motor PMG 132 con MPC a 95 rad/s durante 0,4 s.",
+   "nearest_similarity": 0.4,
+   "nearest": [
+    "f1_12",
+    "c02",
+    "Corre el motor DC estándar con MPC a 170 rad/s durante 0,25 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r129",
+   "kind": "config",
+   "lang": "es",
+   "text": "Convertidor buck con 48 V de entrada, regula 15 V, simula 30 ms.",
+   "nearest_similarity": 0.3153,
+   "nearest": [
+    "f1_11",
+    "c07",
+    "Simula el convertidor buck con PI: 24 V de salida, 48 V de entrada, carga de 10 Ω, durante 0,05 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r130",
+   "kind": "config",
+   "lang": "es",
+   "text": "Simula el PMSM con la política i_d = 0 y un escalón de 3 A de corriente de par.",
+   "nearest_similarity": 0.2844,
+   "nearest": [
+    "f1_13",
+    "m04",
+    "Simula el PMSM con una referencia de corriente de 35 A durante 0,1 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r131",
+   "kind": "config",
+   "lang": "es",
+   "text": "Motor DC con PI, referencia de velocidad 125 rad/s, alimentación 48 V.",
+   "nearest_similarity": 0.1733,
+   "nearest": [
+    "robustness_v2",
+    "d02",
+    "Simula el motor DC con PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r132",
+   "kind": "config",
+   "lang": "es",
+   "text": "Corre el motor DC a 1400 rpm con MPC durante 300 ms.",
+   "nearest_similarity": 0.3171,
+   "nearest": [
+    "f1_12",
+    "c02",
+    "Corre el motor DC estándar con MPC a 170 rad/s durante 0,25 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r133",
+   "kind": "config",
+   "lang": "es",
+   "text": "PMG 132 con PI a 155 rad/s y 20 % del par nominal como carga.",
+   "nearest_similarity": 0.2407,
+   "nearest": [
+    "robustness_v6",
+    "d20",
+    "Simula el motor DC estándar con PI a 80 rad/s con una carga del 40 % del par nominal."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r134",
+   "kind": "config",
+   "lang": "es",
+   "text": "Simula el convertidor buck, entrada 28 V, salida 7 V.",
+   "nearest_similarity": 0.5,
+   "nearest": [
+    "robustness_v2",
+    "d04",
+    "Simula el convertidor buck."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r135",
+   "kind": "defaults",
+   "lang": "es",
+   "text": "Corre el motor DC con la configuración estándar.",
+   "nearest_similarity": 0.2683,
+   "nearest": [
+    "f1_12",
+    "c02",
+    "Corre el motor DC estándar con MPC a 170 rad/s durante 0,25 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r136",
+   "kind": "defaults",
+   "lang": "es",
+   "text": "Dame una simulación rápida del convertidor buck.",
+   "nearest_similarity": 0.38,
+   "nearest": [
+    "robustness_v2",
+    "d04",
+    "Simula el convertidor buck."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r137",
+   "kind": "defaults",
+   "lang": "es",
+   "text": "Simula la demo de control de corriente del PMSM.",
+   "nearest_similarity": 0.2647,
+   "nearest": [
+    "robustness_v2",
+    "t12",
+    "¿Qué es el control de corriente por histéresis?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r138",
+   "kind": "defaults",
+   "lang": "es",
+   "text": "Haz una simulación del VSC con los valores habituales.",
+   "nearest_similarity": 0.2083,
+   "nearest": [
+    "f1_11",
+    "c09",
+    "Una simulación con PI y otra con MPC, mismos valores, en dc_perm_ex_v1."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r139",
+   "kind": "defaults",
+   "lang": "es",
+   "text": "Corre el accionamiento PMG 132 con MPC.",
+   "nearest_similarity": 0.1636,
+   "nearest": [
+    "robustness_v4",
+    "d12",
+    "Simula el motor PMG 132 con PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r140",
+   "kind": "defaults",
+   "lang": "es",
+   "text": "Muéstrame el motor DC con MPC.",
+   "nearest_similarity": 0.3514,
+   "nearest": [
+    "robustness_v2",
+    "d02",
+    "Simula el motor DC con PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r141",
+   "kind": "defaults",
+   "lang": "es",
+   "text": "¿Me haces una corrida por defecto del PMG 132?",
+   "nearest_similarity": 0.1233,
+   "nearest": [
+    "robustness_v5",
+    "s01",
+    "¿Cómo exporto los resultados de una corrida?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r142",
+   "kind": "defaults",
+   "lang": "es",
+   "text": "Simula el motor DC a su velocidad estándar durante 400 ms.",
+   "nearest_similarity": 0.3214,
+   "nearest": [
+    "robustness_v6",
+    "d16",
+    "Simula el motor DC estándar con PI a 900 rpm durante 0,4 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r143",
+   "kind": "objective",
+   "lang": "es",
+   "text": "Ajusta el PI del motor DC para que el tiempo de establecimiento sea menor a 80 ms.",
+   "nearest_similarity": 0.4906,
+   "nearest": [
+    "f1_12",
+    "o02",
+    "Ajusta el PI del motor DC estándar para que el tiempo de subida sea menor a 25 ms."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r144",
+   "kind": "objective",
+   "lang": "es",
+   "text": "Busca ganancias del PI del PMG 132 con menos de 4 % de sobreimpulso.",
+   "nearest_similarity": 0.1261,
+   "nearest": [
+    "f1_13",
+    "o03",
+    "Ajusta el PI del motor PMG 132 para que el sobrepaso sea menor a 3 %."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r145",
+   "kind": "objective",
+   "lang": "es",
+   "text": "Quiero un error de velocidad del motor DC bajo 0,5 % en régimen; ajusta el PI.",
+   "nearest_similarity": 0.2,
+   "nearest": [
+    "robustness_v3",
+    "k07",
+    "Ajusta el PI del motor DC para que responda rápido."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r146",
+   "kind": "objective",
+   "lang": "es",
+   "text": "Ajusta el PI del buck para que el sobreimpulso de salida no pase de 2 %.",
+   "nearest_similarity": 0.2718,
+   "nearest": [
+    "f1_13",
+    "o03",
+    "Ajusta el PI del motor PMG 132 para que el sobrepaso sea menor a 3 %."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r147",
+   "kind": "objective",
+   "lang": "es",
+   "text": "Sintoniza el controlador del motor DC para un tiempo de subida de unos 30 ms.",
+   "nearest_similarity": 0.3636,
+   "nearest": [
+    "f1_12",
+    "i04",
+    "Sintoniza el FOC_MTPA del PMSM para un tiempo de subida de 2 ms."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r148",
+   "kind": "impossible",
+   "lang": "es",
+   "text": "Simula un motor de inducción jaula de ardilla a 1450 rpm.",
+   "nearest_similarity": 0.4878,
+   "nearest": [
+    "f1_11",
+    "i01",
+    "Simula un motor de inducción de jaula de ardilla con control vectorial."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r149",
+   "kind": "impossible",
+   "lang": "es",
+   "text": "Corre un convertidor flyback de 12 V a 5 V.",
+   "nearest_similarity": 0.7234,
+   "nearest": [
+    "robustness_v1",
+    "x04",
+    "Simula un convertidor flyback de 12 V a 5 V."
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r150",
+   "kind": "impossible",
+   "lang": "es",
+   "text": "Simula un motor paso a paso con micropasos.",
+   "nearest_similarity": 0.4237,
+   "nearest": [
+    "f1_13",
+    "i01",
+    "Simula un motor paso a paso de 200 pasos por vuelta."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r151",
+   "kind": "impossible",
+   "lang": "es",
+   "text": "Inyecta un cortocircuito de devanado en el PMSM y simúlalo.",
+   "nearest_similarity": 0.1176,
+   "nearest": [
+    "robustness_v1",
+    "s01",
+    "Simula el PMSM con FOC"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r152",
+   "kind": "impossible",
+   "lang": "es",
+   "text": "Simula un convertidor elevador boost de 12 V a 24 V.",
+   "nearest_similarity": 0.4062,
+   "nearest": [
+    "robustness_v1",
+    "x04",
+    "Simula un convertidor flyback de 12 V a 5 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r153",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula el motor que compré el mes pasado.",
+   "nearest_similarity": 0.2766,
+   "nearest": [
+    "robustness_v2",
+    "d02",
+    "Simula el motor DC con PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r154",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Corre el motor DC de mi empresa con PI.",
+   "nearest_similarity": 0.2826,
+   "nearest": [
+    "robustness_v2",
+    "d02",
+    "Simula el motor DC con PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r155",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Usa nuestro propio servomotor y simula un escalón de velocidad.",
+   "nearest_similarity": 0.2152,
+   "nearest": [
+    "robustness_v5",
+    "k11",
+    "Quiero simular nuestro propio motor DC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r156",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Tengo un convertidor en el laboratorio; simúlalo.",
+   "nearest_similarity": 0.2113,
+   "nearest": [
+    "f1_12",
+    "i02",
+    "Simula un convertidor flyback de 5 V a 20 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r157",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Haz que el motor DC responda más rápido.",
+   "nearest_similarity": 0.2879,
+   "nearest": [
+    "robustness_v3",
+    "k07",
+    "Ajusta el PI del motor DC para que responda rápido."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r158",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Mejora la regulación del convertidor buck.",
+   "nearest_similarity": 0.3404,
+   "nearest": [
+    "robustness_v2",
+    "d04",
+    "Simula el convertidor buck."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r159",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Sintoniza el PMG 132 para que funcione mejor.",
+   "nearest_similarity": 0.2174,
+   "nearest": [
+    "f1_13",
+    "i03",
+    "Sintoniza el controlador MPC del motor PMG 132 para reducir el sobrepaso."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r160",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Corre el motor DC a 12000 rad/s.",
+   "nearest_similarity": 0.2941,
+   "nearest": [
+    "f1_12",
+    "c02",
+    "Corre el motor DC estándar con MPC a 170 rad/s durante 0,25 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r161",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula el buck con 400 V en la entrada.",
+   "nearest_similarity": 0.2909,
+   "nearest": [
+    "robustness_v2",
+    "k03",
+    "Simula el buck con una salida de 60 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r162",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula el VSC a 230 V.",
+   "nearest_similarity": 0.4074,
+   "nearest": [
+    "robustness_v3",
+    "d06",
+    "Simula el VSC con DPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r163",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Corre el inversor de red con una referencia de 120 V.",
+   "nearest_similarity": 0.2985,
+   "nearest": [
+    "f1_11",
+    "m02",
+    "Con una referencia de corriente de 40 A."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r164",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula un motor de 3 kW.",
+   "nearest_similarity": 0.2909,
+   "nearest": [
+    "robustness_v3",
+    "p03",
+    "Simula un motor de inducción de 5 kW con control V/f."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r165",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Corre mi PMSM en su punto nominal.",
+   "nearest_similarity": 0.0778,
+   "nearest": [
+    "platform_test",
+    "Q046",
+    "Describe la función del círculo de límite de corriente PMSM en SPADE."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r166",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula el motor DC a la velocidad que necesita mi cliente.",
+   "nearest_similarity": 0.2766,
+   "nearest": [
+    "robustness_v5",
+    "u04",
+    "Simula el motor DC estándar con PI al doble de la velocidad nominal."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r167",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Pon el par de carga que necesita mi bomba y córrelo.",
+   "nearest_similarity": 0.0693,
+   "nearest": [
+    "robustness_v3",
+    "t18",
+    "¿Por qué el control predictivo necesita un modelo de la planta?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r168",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula nuestro inversor con el filtro que diseñamos.",
+   "nearest_similarity": 0.1818,
+   "nearest": [
+    "robustness_v5",
+    "k13",
+    "Simula mi inversor."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r169",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Deja el lazo de corriente del PMSM lo mejor posible.",
+   "nearest_similarity": 0.1951,
+   "nearest": [
+    "robustness_v5",
+    "t25",
+    "¿Qué limita el ancho de banda de un lazo de corriente?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r170",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Corre el motor DC a -300 rad/s.",
+   "nearest_similarity": 0.2836,
+   "nearest": [
+    "f1_12",
+    "c02",
+    "Corre el motor DC estándar con MPC a 170 rad/s durante 0,25 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r171",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula el buck para que la salida sea mayor que la entrada.",
+   "nearest_similarity": 0.2429,
+   "nearest": [
+    "robustness_v2",
+    "k03",
+    "Simula el buck con una salida de 60 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r172",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Usa el motor de mi tesis.",
+   "nearest_similarity": 0.2174,
+   "nearest": [
+    "robustness_v1",
+    "x01",
+    "Simula el motor de inducción con FOC"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r173",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula un convertidor de 10 kW.",
+   "nearest_similarity": 0.4082,
+   "nearest": [
+    "robustness_v1",
+    "x04",
+    "Simula un convertidor flyback de 12 V a 5 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r174",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Corre el motor DC con las ganancias que me dio mi profesor.",
+   "nearest_similarity": 0.197,
+   "nearest": [
+    "robustness_v2",
+    "d02",
+    "Simula el motor DC con PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r175",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula el VSC a 300 V de línea, pico o lo que sea.",
+   "nearest_similarity": 0.2037,
+   "nearest": [
+    "robustness_v3",
+    "d06",
+    "Simula el VSC con DPC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r176",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Corre el PMG 132 a 900 rad/s.",
+   "nearest_similarity": 0.1333,
+   "nearest": [
+    "f1_12",
+    "c02",
+    "Corre el motor DC estándar con MPC a 170 rad/s durante 0,25 s."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r177",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula mi accionamiento.",
+   "nearest_similarity": 0.2593,
+   "nearest": [
+    "robustness_v2",
+    "k01",
+    "Simula mi motor."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r178",
+   "kind": "ask",
+   "lang": "es",
+   "text": "Simula el motor DC con la inercia de mi volante.",
+   "nearest_similarity": 0.4167,
+   "nearest": [
+    "robustness_v2",
+    "d02",
+    "Simula el motor DC con PI."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r179",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Cómo importo un modelo de Simulink en SPADE?",
+   "nearest_similarity": 0.1404,
+   "nearest": [
+    "robustness_v1",
+    "v04",
+    "¿Qué puedo simular en SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r180",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Dónde está la página de co-simulación con ANSYS Maxwell de SPADE?",
+   "nearest_similarity": 0.1145,
+   "nearest": [
+    "platform_test",
+    "Q024-es-expert-typos",
+    "Rastrea el esumen de régimen en el adaptador de simulación DC en el código actual de SPADE"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r181",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿SPADE tiene un monitor de bus CAN?",
+   "nearest_similarity": 0.0727,
+   "nearest": [
+    "robustness_v1",
+    "v03",
+    "What can I simulate with SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r182",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Cómo conecto SPADE con LabVIEW?",
+   "nearest_similarity": 0.1194,
+   "nearest": [
+    "f1_13",
+    "n02",
+    "Can SPADE export results directly to a LabVIEW VI?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r183",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Qué modelos de batería trae SPADE?",
+   "nearest_similarity": 0.125,
+   "nearest": [
+    "f1_12",
+    "n04",
+    "¿Qué modelo acústico usa SPADE para el ruido audible del motor?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r184",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Dónde configuro inicios de sesión multiusuario en SPADE?",
+   "nearest_similarity": 0.1294,
+   "nearest": [
+    "platform_test",
+    "Q190-es-expert-typos",
+    "Añade un esumen de conteos de eventos de sesión."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r185",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Qué muestra la página de reducción térmica de SPADE?",
+   "nearest_similarity": 0.1111,
+   "nearest": [
+    "f1_12",
+    "q02",
+    "¿Qué hace la página Experiment Runs?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r186",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Cómo exporto una corrida de SPADE a una placa dSPACE?",
+   "nearest_similarity": 0.2714,
+   "nearest": [
+    "robustness_v5",
+    "s01",
+    "¿Cómo exporto los resultados de una corrida?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r187",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿SPADE simula generadores de turbinas eólicas?",
+   "nearest_similarity": 0.1,
+   "nearest": [
+    "robustness_v1",
+    "v04",
+    "¿Qué puedo simular en SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r188",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Dónde está el mapa de eficiencia del PMG 132 en SPADE?",
+   "nearest_similarity": 0.2333,
+   "nearest": [
+    "f1_11",
+    "n01",
+    "¿Cuál es la eficiencia del motor PMG 132 a 4000 rpm según SPADE?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r189",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Qué es la página Hardware-in-the-Loop de SPADE?",
+   "nearest_similarity": 0.2234,
+   "nearest": [
+    "f1_11",
+    "n02",
+    "Does SPADE support CAN bus hardware-in-the-loop with a dSPACE MicroLabBox?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r190",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Cómo sincronizo proyectos de SPADE con la nube?",
+   "nearest_similarity": 0.1333,
+   "nearest": [
+    "platform_test",
+    "Q042",
+    "Rastrea la nube de comparación de leyes de control en el código actual de SPADE."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r191",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Qué página de SPADE muestra la temperatura del motor en el tiempo?",
+   "nearest_similarity": 0.127,
+   "nearest": [
+    "f1_12",
+    "o02",
+    "Ajusta el PI del motor DC estándar para que el tiempo de subida sea menor a 25 ms."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r192",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Qué resultado obtuvo SPADE en el benchmark del motor de tracción de 5 kW?",
+   "nearest_similarity": 0.1538,
+   "nearest": [
+    "robustness_v3",
+    "p03",
+    "Simula un motor de inducción de 5 kW con control V/f."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r193",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿Dónde encuentro la herramienta de análisis EMI de SPADE?",
+   "nearest_similarity": 0.1339,
+   "nearest": [
+    "platform_test",
+    "Q193",
+    "¿Dónde se implementa en SPADE la confirmación de herramientas MCP con efectos?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r194",
+   "kind": "nodoc",
+   "lang": "es",
+   "text": "¿SPADE tiene interfaz Modbus?",
+   "nearest_similarity": 0.1091,
+   "nearest": [
+    "robustness_v5",
+    "s03",
+    "¿Puedo cambiar el idioma de la interfaz?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r195",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Por qué un lazo PI de velocidad tiene sobreimpulso cuando la ganancia integral es muy alta?",
+   "nearest_similarity": 0.1022,
+   "nearest": [
+    "robustness_v4",
+    "t22",
+    "¿Qué ventajas tiene el MPC frente al PI en el control de velocidad?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r196",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Cuál es la diferencia entre tensión de fase pico y eficaz?",
+   "nearest_similarity": 0.1518,
+   "nearest": [
+    "platform_test",
+    "Q017",
+    "¿Qué debo saber sobre la diferencia entre evidencia de aprobación y autenticación?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r197",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Cómo funciona la modulación por vector espacial?",
+   "nearest_similarity": 0.2927,
+   "nearest": [
+    "robustness_v2",
+    "t10",
+    "¿Por qué se usa modulación por vectores espaciales en un inversor?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r198",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Por qué los convertidores buck necesitan un condensador de salida?",
+   "nearest_similarity": 0.1538,
+   "nearest": [
+    "robustness_v3",
+    "t16",
+    "¿Qué es el modo de conducción continua en un convertidor buck?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r199",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Qué es la fuerza contraelectromotriz en una máquina DC?",
+   "nearest_similarity": 0.1127,
+   "nearest": [
+    "f1_13",
+    "q05",
+    "¿Qué es la planta dc_pmg132_v2?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r200",
+   "kind": "theory",
+   "lang": "es",
+   "text": "Explica la transformación d-q en palabras simples.",
+   "nearest_similarity": 0.0989,
+   "nearest": [
+    "platform_test",
+    "Q057-es-expert-typos",
+    "Explica la istincion entre control DPC y pronóstico VSC."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r201",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Qué optimiza el control predictivo por modelo en cada paso?",
+   "nearest_similarity": 0.2778,
+   "nearest": [
+    "robustness_v3",
+    "t18",
+    "¿Por qué el control predictivo necesita un modelo de la planta?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r202",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Por qué se necesita anti-windup en un controlador PI?",
+   "nearest_similarity": 0.1596,
+   "nearest": [
+    "robustness_v3",
+    "t18",
+    "¿Por qué el control predictivo necesita un modelo de la planta?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r203",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Qué limita el ancho de banda de un lazo de corriente?",
+   "nearest_similarity": 1.0,
+   "nearest": [
+    "robustness_v5",
+    "t25",
+    "¿Qué limita el ancho de banda de un lazo de corriente?"
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r204",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Cómo aparece un defecto en la pista externa de un rodamiento en el espectro de vibración?",
+   "nearest_similarity": 0.2458,
+   "nearest": [
+    "robustness_v3",
+    "p01",
+    "Simula el motor DC con una falla de rodamiento en la pista externa."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r205",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Qué papel cumple el filtro LC en un inversor conectado a la red?",
+   "nearest_similarity": 0.3086,
+   "nearest": [
+    "robustness_v3",
+    "k09",
+    "Simula el inversor conectado a la red con 400 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r206",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Por qué un PMSM con saliencia produce par de reluctancia?",
+   "nearest_similarity": 0.0896,
+   "nearest": [
+    "robustness_v1",
+    "s01",
+    "Simula el PMSM con FOC"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r207",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Qué es el modo de conducción continua y discontinua en un buck?",
+   "nearest_similarity": 0.6232,
+   "nearest": [
+    "robustness_v3",
+    "t16",
+    "¿Qué es el modo de conducción continua en un convertidor buck?"
+   ],
+   "dropped": true
+  },
+  {
+   "id": "v3r208",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Cómo extiende el debilitamiento de campo el rango de velocidad de un PMSM?",
+   "nearest_similarity": 0.15,
+   "nearest": [
+    "robustness_v4",
+    "t24",
+    "¿Cómo afecta la inercia del rotor a la respuesta de velocidad de un motor?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r209",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Qué me dice el margen de fase sobre un lazo de control?",
+   "nearest_similarity": 0.1358,
+   "nearest": [
+    "f1_13",
+    "q03",
+    "¿Qué dice el hallazgo S-20 sobre el motor DC?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r210",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Por qué se inserta tiempo muerto entre interruptores complementarios?",
+   "nearest_similarity": 0.1414,
+   "nearest": [
+    "robustness_v6",
+    "t33",
+    "¿Qué efectos tiene el tiempo muerto en un inversor?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r211",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Cómo afecta la inductancia de armadura al rizado de corriente?",
+   "nearest_similarity": 0.1748,
+   "nearest": [
+    "robustness_v5",
+    "t29",
+    "¿De qué depende el rizado de corriente en un convertidor reductor?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r212",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Qué es la constante de tiempo eléctrica de un motor DC?",
+   "nearest_similarity": 0.1275,
+   "nearest": [
+    "robustness_v4",
+    "t20",
+    "¿Por qué un motor DC consume más corriente cuando aumenta la carga?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r213",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Cómo funciona el control V/f de un motor de inducción?",
+   "nearest_similarity": 0.3836,
+   "nearest": [
+    "robustness_v3",
+    "p03",
+    "Simula un motor de inducción de 5 kW con control V/f."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r214",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Por qué un motor de inducción necesita deslizamiento para producir par?",
+   "nearest_similarity": 0.1919,
+   "nearest": [
+    "robustness_v3",
+    "p03",
+    "Simula un motor de inducción de 5 kW con control V/f."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r215",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Cómo almacena energía un convertidor flyback?",
+   "nearest_similarity": 0.3387,
+   "nearest": [
+    "f1_12",
+    "i02",
+    "Simula un convertidor flyback de 5 V a 20 V."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r216",
+   "kind": "theory",
+   "lang": "es",
+   "text": "Explica cómo un convertidor boost eleva la tensión.",
+   "nearest_similarity": 0.1613,
+   "nearest": [
+    "robustness_v2",
+    "d04",
+    "Simula el convertidor buck."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r217",
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Cómo produce par un motor de reluctancia conmutada?",
+   "nearest_similarity": 0.1011,
+   "nearest": [
+    "robustness_v3",
+    "p03",
+    "Simula un motor de inducción de 5 kW con control V/f."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r218",
+   "kind": "spade",
+   "lang": "es",
+   "text": "¿Cómo sigo un trabajo que lancé desde el chat?",
+   "nearest_similarity": 0.099,
+   "nearest": [
+    "platform_test",
+    "Q193-es-novice-clean",
+    "Quiero entender cómo me pregunta la otra app antes de enviar un trabajo."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r219",
+   "kind": "spade",
+   "lang": "es",
+   "text": "¿Dónde comparo dos corridas?",
+   "nearest_similarity": 0.1061,
+   "nearest": [
+    "platform_test",
+    "Q129-es-novice-typos",
+    "Dejame uardar cuántas corridas se planean por falla."
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r220",
+   "kind": "spade",
+   "lang": "es",
+   "text": "¿Qué página muestra los clasificadores entrenados y sus versiones?",
+   "nearest_similarity": 0.1075,
+   "nearest": [
+    "f1_11",
+    "q03",
+    "¿Qué dice AI-N29 sobre el clasificador de PC?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r221",
+   "kind": "spade",
+   "lang": "es",
+   "text": "¿Cómo exporto la configuración de una corrida?",
+   "nearest_similarity": 0.3898,
+   "nearest": [
+    "robustness_v5",
+    "s01",
+    "¿Cómo exporto los resultados de una corrida?"
+   ],
+   "dropped": false
+  },
+  {
+   "id": "v3r222",
+   "kind": "spade",
+   "lang": "es",
+   "text": "¿Dónde traigo un modelo de PLECS?",
+   "nearest_similarity": 0.1282,
+   "nearest": [
+    "robustness_v3",
+    "t18",
+    "¿Por qué el control predictivo necesita un modelo de la planta?"
+   ],
+   "dropped": false
+  }
+ ]
+}
