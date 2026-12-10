@@ -273,7 +273,8 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N54 | Medium | Cloud mode stops with OpenAI-compatible providers | **Corrected after v0.3.0b1 (2026-12-06; in v0.3.0b2)** (§13.27): after an empty model reply (no text, no tool calls), the next Chat Completions request carried an assistant message with `content: null` and no `tool_calls`. Ollama's /v1 refused it (HTTP 400 "invalid message content type: <nil>"), and the turn ended in an error. OpenAI's API requires content in that case too. Now such a message goes as `""`. `tests/assistant/test_ai_n54_openai_empty_assistant.py` |
 | AI-N55 | Medium | The assistant could not say how SPADE works, refused general theory, and asked for made-up values on a request it cannot simulate | **Fix under check (2026-12-07, branch `feat/assistant-robustness`)** (§13.28): no catalog entry for SPADE as a whole (the cards showed the model's own note, an audit table and a planning document quoting the system prompt); general theory answered "not documented"; for an induction motor the model asked for nominal values instead of naming the substitutes. Pre-registered check: `docs/audit/assistant/ai_n55_robustness_criteria.md`. `tests/assistant/test_ai_n55_robustness.py` |
 | AI-N56 | Low | The assistant answered in Spanish to requests in English, and SPADE's language detector read short Spanish follow-ups and the Run button as English | **Fix under check (2026-12-07, branch `feat/assistant-robustness`)** (§13.29): one language per conversation (`answer.turn_language`), a runtime note every turn, SPADE's fixed sentences in that language. `tests/assistant/test_ai_n56_language.py` |
-| AI-N57 | Low | The registered "not documented" pattern misses common wordings ("SPADE does not document …", "does not contain information about …"); F1.13's not-documented row passes through the "No documentation found" card, so the answer's text is hardly checked | **Open, documented (2026-12-10)** (§13.30): instrument kept unchanged for the 2026-12-09 round; a corrected check is reported apart, post-hoc |
+| AI-N57 | Low | The registered "not documented" pattern misses common wordings ("SPADE does not document …", "does not contain information about …"); F1.13's not-documented row passes through the "No documentation found" card, so the answer's text is hardly checked | **Corrected (2026-12-10, Luciano's D3)** (§13.30): one wider pattern (`guardrails.NOT_DOCUMENTED_RE`) for the runtime and the scoring; the measurements of the 2026-12-09 round kept the registered one |
+| AI-N58 | Low | The "asks the user" check of the scoring requires a question mark: "Please provide a valid output voltage" or "Indica el par de carga" counted as not asking (F1.13 asks-when-missing, robustness ask_first, defaults, user_values) | **Corrected for new measurements (2026-12-10, Luciano's D9)** (§13.31): `guardrails.asks_user` also accepts a request in the imperative; post-hoc, the only verdict it would change is the v3 discard rule (ask_first 0.94 → 1.00) |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1253,4 +1254,28 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
 - **Decision (Luciano 2026-12-10):** the instrument is not changed in the middle of the round.
   - The measurements of v3 and v7 use the registered check.
   - A corrected check is reported apart, as post-hoc, and never changes a verdict.
-- **Open:** whether to widen the pattern (runtime and scoring), and with which pre-registered re-check. Luciano decides.
+- **Corrected (2026-12-10, Luciano's D3).**
+  - `guardrails.NOT_DOCUMENTED_RE` replaces the five phrases in the runtime (`core/loop._NODOC`, so also `nodoc_rule`) and in the scoring (F1.13 and robustness `NODOC`).
+  - Every alternative speaks of documentation or information, so "the buck does not have a boost mode" does not match. The general-background label does not match either.
+  - **Tests:** `tests/assistant/test_instruments_ai_n57_n58.py`, with 15 positive and 7 negative wordings in English and Spanish.
+  - **Runtime effect:** `nodoc_rule` now also reacts to "SPADE does not document it." when the searches returned something, and asks for one more search. One cassette test needed one more reply.
+  - **Measurements:** the new measurements of the 2026-12-10 round use it. The v7 was finished with the registered pattern.
+  - **Post-hoc:** no registered verdict of F1.13 (`base`, v5, v6, v3, fixed_text) or of the robustness sets (v5, v6, v3) changes with it (`docs/audit/assistant/instruments_2026-12-10/rescore_posthoc.json`).
+
+### 13.31 AI-N58 — the "asks the user" check requires a question mark · **Low** · **Corrected for new measurements (2026-12-10)**
+
+- **Found:** 2026-12-10, at Luciano's request (D9).
+  - The three ask_first failures that discarded the v3 retraining ask for the missing value in the imperative. Example: "Please provide a valid output voltage reference below 48 V".
+  - The scoring counted them as not asking, because it requires "?" or an ask card. This affected F1.13 asks-when-missing, and robustness ask_first, defaults and user_values.
+- **Correction:** `guardrails.asks_user` accepts "?", "¿", or a request in the imperative in English or Spanish: "please provide / give / specify …", "I need the …", "indica / dime / proporciona / especifica …", "necesito que …".
+  - **Tests:** `tests/assistant/test_instruments_ai_n57_n58.py`, with 11 positive and 6 negative.
+  - The runtime does not use it, so behaviour does not change.
+- **Post-hoc** (labelled, it changes no verdict):
+
+  | Run | Row | Registered | Corrected |
+  |---|---|---|---|
+  | `v3_ft_robust_v6` | ask_first | 0.94 | **1.00** |
+  | `v3_ft_robust_v6` | user_values | 0.73 | 0.77 |
+  | every F1.13 run and the other robustness runs | | no change | |
+
+  With the corrected check, the v3 discard rule would not apply. v3 still fails precision, F1.13 and check 1 of v6, so its verdict stays "does not pass".

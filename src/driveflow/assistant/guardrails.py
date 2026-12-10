@@ -337,3 +337,32 @@ def drop_search_cards_on_nodoc(cards: list) -> list:
     if not any(c.get("title", "").startswith("No documentation found") for c in cards):
         return cards
     return [c for c in cards if not (c.get("tool") in ("search_docs", "explain_spade") and not c.get("title", "").startswith(("No documentation found", "Not in SPADE's catalog")))]
+
+#: AI-N57 (corrected 2026-12-10, Luciano's D3): "not documented" in the wordings the model really uses. The runtime
+#: (core/loop._NODOC) and the scoring (F1.13, robustness) use this one pattern. Every alternative speaks of documentation
+#: or information, so a sentence such as "the buck does not have a boost mode" is not matched.
+NOT_DOCUMENTED_PATTERN = (
+    r"no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta(?:n)?\b|"
+    r"no documentation|isn'?t documented|(?:does not|doesn'?t|did not|didn'?t) document|"
+    r"(?:documentation|docs)\b[^.\n]{0,40}?(?:does not|doesn'?t|do not|don'?t|did not|didn'?t) (?:contain|include|cover|mention|describe|have|list)|"
+    r"no (?:specific |detailed |further )?(?:mention|information|details|documentation) (?:of|about|on|for)\b|"
+    r"(?:could not|couldn'?t|did not|didn'?t|cannot|can'?t) find (?:any )?(?:information|documentation|mention|details)|found no (?:mention|information|documentation)|"
+    r"not (?:in|part of|covered (?:in|by)) (?:SPADE'?s |the )?(?:documentation|docs)|"
+    r"no (?:est[aá]|aparece|figura|se menciona) en la documentaci[oó]n|la documentaci[oó]n(?: de SPADE)?[^.\n]{0,30}? no (?:menciona|contiene|incluye|cubre|describe|tiene)|"
+    r"no (?:encontr[eé]|hay|tengo) (?:informaci[oó]n|documentaci[oó]n|menci[oó]n|detalles)")
+NOT_DOCUMENTED_RE = re.compile(NOT_DOCUMENTED_PATTERN, re.I)
+
+#: AI-N58 (2026-12-10, Luciano's D9): asking the user for something does not need a question mark. "Indica el par de carga."
+#: and "Please give the load torque." ask as well as "What load torque?". Used by the scoring (F1.13 asks-when-missing,
+#: robustness ask_first, defaults, user_values) for the measurements of this round on.
+ASKS_IMPERATIVE = re.compile(
+    r"\b(?:please\s+)?(?:provide|give|specify|tell|share|send|indicate|confirm|choose|enter|state|let me know)\b(?:\s+me)?\s+(?:the|your|a|an|which|what|how|whether|if)\b|"
+    r"\bplease\s+(?:provide|give|specify|tell|share|send|indicate|confirm|choose|enter|state)\b|\bI need (?:you to|the|your|to know)\b|"
+    r"\b(?:ind[ií]ca(?:me)?|d[ií]me|proporci[oó]na(?:me)?|especif[ií]ca(?:me)?|env[ií]a(?:me)?|confirma(?:me)?|elige|ingresa|comparte|"
+    r"ind[ií]queme|d[ií]game|proporci[oó]neme|especifique)\b|\bnecesito (?:que|saber|el|la|los|las|tu|tus|su|sus)\b", re.I)
+
+
+def asks_user(text: str) -> bool:
+    """A question mark, or a request to the user in the imperative (AI-N58)."""
+    t = text or ""
+    return "?" in t or "¿" in t or bool(ASKS_IMPERATIVE.search(t))
