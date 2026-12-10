@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 import re
 import unicodedata
@@ -31,7 +32,9 @@ MAX_HITS = 5
 #: AI-N30 (2026-11-08): the harness-fix evidence quotes F1.11's requests too.
 #: docs/archive/: superseded documents (decision C4, 2026-11-09) must not be cited as SPADE's current state.
 #: docs/planning/ (AI-N55, 2026-12-07): plans, not SPADE's current state; one of them quotes the assistant's system prompt.
-EXCLUDED_DOCS = re.compile(r"docs/audit/assistant/(f1_1|ai_n30_)|docs/archive/|docs/planning/")
+#: AI-N55 v7 (2026-12-09): the robustness, model-selection and retraining reports quote the evaluation requests and their
+#: expected answers (results_v6 names the page s06 asks for); searching them would leak the evaluation into the answers.
+EXCLUDED_DOCS = re.compile(r"docs/audit/assistant/(f1_1|ai_n30_|ai_n55_|model_selection_|platform_retrain)|docs/archive/|docs/planning/")
 #: AI-N55: what the model is told when the catalog has no entry (general theory may be explained, labelled as such)
 NOT_IN_CATALOG_NOTE = ("not documented in SPADE's catalog. If the question is about SPADE itself (a feature, page, plant or result), say you do not have it "
                        "documented; search_docs may find a mention. If it is general engineering theory (e.g. how FOC or MPC works), you may explain "
@@ -72,6 +75,16 @@ def explain_spade(state: SessionState, topic: str) -> dict:
     blocked = [x for x in cat.get("not_simulable", []) if _norm(x["topic"]).split()[0] in t]
     if len(matches) > 1 and "spade" in matches:  # AI-N55: the overview only when nothing more specific matches
         matches.remove("spade")
+    if not matches and not guide_hits:  # AI-N55 v7: the topic may name an entry of SPADE's map in Spanish or English
+        from driveflow.assistant import spade_map
+
+        named = spade_map.lookup(topic)
+        matches = [k for k in named if k in cat["entries"]]
+        if not matches and named:
+            data = json.loads(spade_map.MAP_JSON.read_text(encoding="utf-8"))
+            ents = [e for e in data["entries"] if e["id"] in named][:3]
+            return {"documented": True, "entries": ents, "source": "docs/assistant/SPADE_MAP.json (generated from the code)",
+                    "note": "answer only from these entries and cite the page, file or finding ID"}
     if not matches and not guide_hits:
         out = {"documented": False, "note": NOT_IN_CATALOG_NOTE}
         if blocked:
@@ -154,11 +167,7 @@ def _covers(text: str, terms: list) -> bool:
     return found >= need
 
 
-def search_docs(state: SessionState, query: str) -> dict:
-    terms = distinctive_terms(query)
-    ids = set(ID_RE.findall(query or ""))
-    if not terms and not ids:
-        raise ToolFailure("give two or more specific words to search for")
+def _ranked(terms: list, limit: int | None = MAX_HITS) -> list:
     scored = []
     for path, section, para in _doc_paragraphs():
         if not _covers(para, terms):
@@ -167,7 +176,24 @@ def search_docs(state: SessionState, query: str) -> dict:
         score = sum(low.count(w) for w in terms)
         scored.append((score, path, section, para))
     scored.sort(key=lambda x: -x[0])
-    hits = [{"file": p, "section": s, "snippet": para[:600]} for _sc, p, s, para in scored[:MAX_HITS]]
+    return [{"file": p, "section": s, "snippet": para[:600]} for _sc, p, s, para in scored[:limit]]
+
+
+#: AI-N55 v7 (Luciano 2026-12-09): at most this many hits of the bilingual expansion join the query's own hits
+EXPANSION_HITS = 2
+
+
+def search_docs(state: SessionState, query: str) -> dict:
+    from driveflow.assistant import spade_map
+
+    terms = distinctive_terms(query)
+    ids = set(ID_RE.findall(query or ""))
+    # AI-N55 v7: a query that names a map entry in Spanish or English also searches its English names
+    # (configs/assistant_synonyms.yaml; deterministic, no LLM). F1.14 v6 s06: "historial de experimentos" -> Experiment Runs.
+    extra = spade_map.expansions(query)
+    if not terms and not ids and not extra:
+        raise ToolFailure("give two or more specific words to search for")
+    hits = _ranked(terms) if terms else []
     # F1.1 round 3: generated glossary of aliases (glossary.py). A finding or catalog entry whose
     # distinctive words are in the query is returned, and its own paragraph comes first.
     from driveflow.assistant import glossary
@@ -187,10 +213,19 @@ def search_docs(state: SessionState, query: str) -> dict:
                 if h not in first:
                     first.append(h)
     hits = (first + [h for h in hits if h not in first])[:MAX_HITS]
+    if extra:
+        more = []
+        for q in extra:  # the map's own entry first: it is generated from the code
+            ranked = sorted(_ranked(distinctive_terms(q), None), key=lambda h: h["file"] != spade_map.MAP_MD_REL)
+            more += [h for h in ranked if h not in hits and h not in more]
+        more = more[:EXPANSION_HITS]
+        hits = hits[:MAX_HITS - len(more)] + more
     out = {"query": query, "hits": hits, "note": "cite file and section (a docs/ path) or the finding ID; if nothing relevant is here, run one more, different query before saying SPADE does not document it"}
     if matches:
         out["glossary"] = [g for g in matches if g["id"] in ids or any(h["file"] == g["file"] for h in first)]
     out["distinctive_terms"] = terms
+    if extra:
+        out["expanded_with"] = extra
     return out
 
 

@@ -1,0 +1,1078 @@
+{
+ "generated_by": "scripts/build_spade_map.py",
+ "sources": "code; Spanish names from configs/assistant_synonyms.yaml",
+ "counts": {
+  "page": 18,
+  "module": 17,
+  "plant": 7,
+  "controller": 5,
+  "job": 9,
+  "tool": 18
+ },
+ "entries": [
+  {
+   "id": "overview",
+   "kind": "page",
+   "name": "Overview",
+   "es": [
+    "Resumen",
+    "página de inicio",
+    "inicio",
+    "estado del espacio de trabajo"
+   ],
+   "en": [
+    "home page",
+    "landing page",
+    "workspace status"
+   ],
+   "what": "Landing page: workspace checks, the engineering workflow, this session's runs, motor status (UNKNOWN until monitored) and a clickable system diagram.",
+   "section": "Workspace",
+   "url": "/",
+   "file": "src/driveflow/viz/app_pages/overview.py"
+  },
+  {
+   "id": "experiment_runs",
+   "kind": "page",
+   "name": "Experiment Runs",
+   "es": [
+    "Ejecuciones de experimentos",
+    "historial de experimentos",
+    "historial de corridas",
+    "corridas",
+    "cola de trabajos",
+    "comparar corridas"
+   ],
+   "en": [
+    "experiment history",
+    "run history",
+    "runs",
+    "job queue",
+    "compare runs"
+   ],
+   "what": "Durable job queue and run history.",
+   "section": "Workspace",
+   "url": "/experiment_runs",
+   "file": "src/driveflow/viz/app_pages/experiment_runs.py"
+  },
+  {
+   "id": "dc_motor",
+   "kind": "page",
+   "name": "DC Motor",
+   "es": [
+    "Motor DC",
+    "motor de corriente continua",
+    "motor CC"
+   ],
+   "en": [
+    "DC drive",
+    "direct current motor"
+   ],
+   "what": "Permanently excited DC motor with a PI or MPC speed controller, bearing-fault injection (current signature and synthetic vibration), KPIs, time…",
+   "section": "Simulation",
+   "url": "/dc_motor",
+   "file": "src/driveflow/viz/app_pages/dc_motor.py"
+  },
+  {
+   "id": "pmsm",
+   "kind": "page",
+   "name": "PMSM / FOC",
+   "es": [
+    "PMSM / FOC",
+    "motor síncrono de imanes permanentes",
+    "control por orientación de campo"
+   ],
+   "en": [
+    "permanent magnet synchronous motor",
+    "field oriented control"
+   ],
+   "what": "Salient PMSM with field-oriented current control near standstill: MTPA versus the naive i_d = 0 policy.",
+   "section": "Simulation",
+   "url": "/pmsm",
+   "file": "src/driveflow/viz/app_pages/pmsm.py"
+  },
+  {
+   "id": "vsc_dpc",
+   "kind": "page",
+   "name": "VSC / DPC",
+   "es": [
+    "VSC / DPC",
+    "convertidor fuente de tensión",
+    "inversor de red",
+    "control directo de potencia"
+   ],
+   "en": [
+    "voltage source converter",
+    "grid inverter",
+    "direct power control"
+   ],
+   "what": "Voltage source converter with an L-C filter under a trained DPC neural controller: tracking, complex plane and a dataset-upload evaluator.",
+   "section": "Simulation",
+   "url": "/vsc_dpc",
+   "file": "src/driveflow/viz/app_pages/vsc_dpc.py"
+  },
+  {
+   "id": "dcdc_converters",
+   "kind": "page",
+   "name": "DC-DC Converters",
+   "es": [
+    "Convertidores DC-DC",
+    "convertidor reductor",
+    "convertidor buck"
+   ],
+   "en": [
+    "buck converter",
+    "step-down converter",
+    "DAB"
+   ],
+   "what": "Averaged synchronous buck under a PI cascade, and a DAB modulation selector whose simulation needs PLECS.",
+   "section": "Simulation",
+   "url": "/dcdc_converters",
+   "file": "src/driveflow/viz/app_pages/dcdc_converters.py"
+  },
+  {
+   "id": "plecs_plant_studio",
+   "kind": "page",
+   "name": "PLECS Plant Studio",
+   "es": [
+    "Estudio de plantas PLECS",
+    "importar modelo PLECS",
+    "plantas PLECS",
+    "FMU"
+   ],
+   "en": [
+    "PLECS import",
+    "PLECS model",
+    "surrogate plants"
+   ],
+   "what": "Datasets from PLECS Standalone RPC sweeps (needs a local PLECS licence), surrogate plants fitted to them, and FMUs from OpenModelica or PLECS…",
+   "section": "Simulation",
+   "url": "/plecs_plant_studio",
+   "file": "src/driveflow/viz/app_pages/plecs_plant_studio.py"
+  },
+  {
+   "id": "tuning_studio",
+   "kind": "page",
+   "name": "Tuning Studio",
+   "es": [
+    "Estudio de sintonía",
+    "sintonizar controlador",
+    "ajuste de ganancias",
+    "sintonía"
+   ],
+   "en": [
+    "controller tuning",
+    "gain tuning",
+    "tune controller"
+   ],
+   "what": "PSO, Bayesian and NSGA-II tuning of the DC-motor speed PI, and PSO / Bayesian tuning of the buck PI, on a tuning grid, compared with the baseline on…",
+   "section": "Design & Control",
+   "url": "/tuning_studio",
+   "file": "src/driveflow/viz/app_pages/tuning_studio.py"
+  },
+  {
+   "id": "rl_lab",
+   "kind": "page",
+   "name": "RL Lab",
+   "es": [
+    "Laboratorio de RL",
+    "aprendizaje por refuerzo"
+   ],
+   "en": [
+    "reinforcement learning",
+    "RL training"
+   ],
+   "what": "DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid.",
+   "section": "Design & Control",
+   "url": "/rl_lab",
+   "file": "src/driveflow/viz/app_pages/rl_lab.py"
+  },
+  {
+   "id": "ai_diagnostics",
+   "kind": "page",
+   "name": "AI Diagnostics",
+   "es": [
+    "Diagnóstico con IA",
+    "diagnóstico de fallas",
+    "clasificador de fallas"
+   ],
+   "en": [
+    "fault diagnosis",
+    "fault classifier",
+    "bearing diagnosis"
+   ],
+   "what": "Evaluate a fault classifier (the promoted one or another on this machine) on a sample run or an uploaded file, or train a classifier on a custom…",
+   "section": "Intelligence",
+   "url": "/ai_diagnostics",
+   "file": "src/driveflow/viz/app_pages/ai_diagnostics.py"
+  },
+  {
+   "id": "edge_deployment",
+   "kind": "page",
+   "name": "Edge Deployment",
+   "es": [
+    "Despliegue en el borde",
+    "exportar a microcontrolador",
+    "Raspberry Pi",
+    "ESP32",
+    "C2000"
+   ],
+   "en": [
+    "edge export",
+    "TFLite export",
+    "microcontroller export"
+   ],
+   "what": "One tab per board (ESP32, Raspberry Pi 5, TI C2000): scope and limits, model download, C2000 export, inference code generated from the run and a…",
+   "section": "Intelligence",
+   "url": "/edge_deployment",
+   "file": "src/driveflow/viz/app_pages/edge_deployment.py"
+  },
+  {
+   "id": "transfer_learning",
+   "kind": "page",
+   "name": "Transfer Learning",
+   "es": [
+    "Aprendizaje por transferencia",
+    "transferir modelo"
+   ],
+   "en": [
+    "model transfer",
+    "fine-tune classifier"
+   ],
+   "what": "Four-step gated wizard (data, setup, validate, promote) that adapts the promoted model, another local model or an imported Keras model, by full or…",
+   "section": "Intelligence",
+   "url": "/transfer_learning",
+   "file": "src/driveflow/viz/app_pages/transfer_learning.py"
+  },
+  {
+   "id": "model_registry",
+   "kind": "page",
+   "name": "Model Registry",
+   "es": [
+    "Registro de modelos",
+    "modelos entrenados",
+    "versiones de modelos",
+    "clasificadores entrenados"
+   ],
+   "en": [
+    "trained models",
+    "model versions",
+    "promoted models"
+   ],
+   "what": "Every model run on disk: status from evidence, lineage, gate, artifacts with SHA-256, audit findings, edge-export lifecycle and rollback.",
+   "section": "Intelligence",
+   "url": "/model_registry",
+   "file": "src/driveflow/viz/app_pages/model_registry.py"
+  },
+  {
+   "id": "assistant",
+   "kind": "page",
+   "name": "Assistant",
+   "es": [
+    "Asistente",
+    "chat",
+    "asistente conversacional"
+   ],
+   "en": [
+    "chat",
+    "conversational assistant"
+   ],
+   "what": "Chat with SPADE's local assistant (Ollama): it configures and launches simulations and controller tuning after your confirmation (Run button or a yes…",
+   "section": "Intelligence",
+   "url": "/assistant",
+   "file": "src/driveflow/viz/app_pages/assistant.py"
+  },
+  {
+   "id": "monitoring",
+   "kind": "page",
+   "name": "Monitoring",
+   "es": [
+    "Monitoreo",
+    "monitorización",
+    "supervisión"
+   ],
+   "en": [
+    "monitor",
+    "supervision"
+   ],
+   "what": "SIMULATED monitoring: agent consensus, status from all active alerts, motor status and acknowledgement.",
+   "section": "Operations",
+   "url": "/monitoring",
+   "file": "src/driveflow/viz/app_pages/monitoring.py"
+  },
+  {
+   "id": "alert_history",
+   "kind": "page",
+   "name": "Alert History",
+   "es": [
+    "Historial de alertas",
+    "alertas"
+   ],
+   "en": [
+    "alerts",
+    "alert log"
+   ],
+   "what": "Filterable, exportable alert log.",
+   "section": "Operations",
+   "url": "/alert_history",
+   "file": "src/driveflow/viz/app_pages/alert_history.py"
+  },
+  {
+   "id": "documentation",
+   "kind": "page",
+   "name": "Documentation",
+   "es": [
+    "Documentación",
+    "ayuda",
+    "guías"
+   ],
+   "en": [
+    "docs",
+    "help",
+    "guides"
+   ],
+   "what": "Status semantics, data formats and known limitations.",
+   "section": "Help",
+   "url": "/documentation",
+   "file": "src/driveflow/viz/app_pages/documentation.py"
+  },
+  {
+   "id": "algorithm_guide",
+   "kind": "page",
+   "name": "Algorithm Guide",
+   "es": [
+    "Guía de algoritmos",
+    "qué algoritmo usar"
+   ],
+   "en": [
+    "algorithm choice",
+    "which algorithm"
+   ],
+   "what": "Three questions lead to an algorithm family, its assumptions and limits, and the SPADE page that implements it.",
+   "section": "Help",
+   "url": "/algorithm_guide",
+   "file": "src/driveflow/viz/app_pages/algorithm_guide.py"
+  },
+  {
+   "id": "module:agents",
+   "kind": "module",
+   "name": "driveflow.agents",
+   "es": [
+    "agentes de detección de anomalías"
+   ],
+   "en": [
+    "anomaly agents"
+   ],
+   "what": "Simulation-Based Agents for SPADE/driveflow.",
+   "file": "src/driveflow/agents/"
+  },
+  {
+   "id": "module:ai",
+   "kind": "module",
+   "name": "driveflow.ai",
+   "es": [
+    "registro y carga de modelos de IA"
+   ],
+   "en": [
+    "model registry code"
+   ],
+   "what": "",
+   "file": "src/driveflow/ai/"
+  },
+  {
+   "id": "module:analysis",
+   "kind": "module",
+   "name": "driveflow.analysis",
+   "es": [
+    "análisis espectral"
+   ],
+   "en": [
+    "spectrum analysis"
+   ],
+   "what": "",
+   "file": "src/driveflow/analysis/"
+  },
+  {
+   "id": "module:assistant",
+   "kind": "module",
+   "name": "driveflow.assistant",
+   "es": [
+    "código del asistente"
+   ],
+   "en": [
+    "assistant code"
+   ],
+   "what": "SPADE assistant (round Assistant, phase 1): a conversational helper that configures simulations.",
+   "file": "src/driveflow/assistant/"
+  },
+  {
+   "id": "module:control",
+   "kind": "module",
+   "name": "driveflow.control",
+   "es": [
+    "controladores"
+   ],
+   "en": [
+    "controllers code"
+   ],
+   "what": "Controllers acting on a simulated plant.",
+   "file": "src/driveflow/control/"
+  },
+  {
+   "id": "module:datagen",
+   "kind": "module",
+   "name": "driveflow.datagen",
+   "es": [
+    "generación de datos",
+    "corridas de simulación"
+   ],
+   "en": [
+    "data generation",
+    "simulation runner"
+   ],
+   "what": "Orchestrates simulation runs (SCMLSystem + a controller + BearingFaultLoad + VibrationSynthesizer) into a labeled, Parquet-exported dataset.",
+   "file": "src/driveflow/datagen/"
+  },
+  {
+   "id": "module:envs",
+   "kind": "module",
+   "name": "driveflow.envs",
+   "es": [
+    "entornos Gymnasium"
+   ],
+   "en": [
+    "gym environments"
+   ],
+   "what": "Gymnasium environments over SPADE's plants (expansion task E1). Importing this package registers the SPADE/* IDs (see registry.py).",
+   "file": "src/driveflow/envs/"
+  },
+  {
+   "id": "module:fmu",
+   "kind": "module",
+   "name": "driveflow.fmu",
+   "es": [
+    "FMU precompiladas"
+   ],
+   "en": [
+    "prebuilt FMUs"
+   ],
+   "what": "Prebuilt OpenModelica FMUs of SPADE (round PLECS/OpenModelica, task B8). ``python -m driveflow.fmu fetch [--release TAG] [--model NAME]…",
+   "file": "src/driveflow/fmu/"
+  },
+  {
+   "id": "module:integrations",
+   "kind": "module",
+   "name": "driveflow.integrations",
+   "es": [
+    "integraciones externas"
+   ],
+   "en": [
+    "external integrations"
+   ],
+   "what": "",
+   "file": "src/driveflow/integrations/"
+  },
+  {
+   "id": "module:jobs",
+   "kind": "module",
+   "name": "driveflow.jobs",
+   "es": [
+    "cola de trabajos y worker"
+   ],
+   "en": [
+    "job worker"
+   ],
+   "what": "Durable job queue and worker (expansion task E0). The worker runs in its own process: ``python -m driveflow.jobs.worker``. Nothing here imports…",
+   "file": "src/driveflow/jobs/"
+  },
+  {
+   "id": "module:models",
+   "kind": "module",
+   "name": "driveflow.models",
+   "es": [
+    "clasificadores de diagnóstico"
+   ],
+   "en": [
+    "diagnosis classifiers"
+   ],
+   "what": "Fase C (INSTRUCTIONS.md Sec. 5): diagnosis classifiers/regressor ported from paper_federative, trained on driveflow's own simulated dataset.",
+   "file": "src/driveflow/models/"
+  },
+  {
+   "id": "module:monitoring",
+   "kind": "module",
+   "name": "driveflow.monitoring",
+   "es": [
+    "capa de monitoreo"
+   ],
+   "en": [
+    "monitoring rules"
+   ],
+   "what": "Monitoring layer for the cross-domain AI layer (docs/design_ai_layer_transversal.md). Rule schemas/YAML live in monitoring.rules; the rule-evaluating…",
+   "file": "src/driveflow/monitoring/"
+  },
+  {
+   "id": "module:optim",
+   "kind": "module",
+   "name": "driveflow.optim",
+   "es": [
+    "optimización"
+   ],
+   "en": [
+    "optimisation"
+   ],
+   "what": "",
+   "file": "src/driveflow/optim/"
+  },
+  {
+   "id": "module:runs",
+   "kind": "module",
+   "name": "driveflow.runs",
+   "es": [
+    "experimentos y corridas persistentes"
+   ],
+   "en": [
+    "persistent runs"
+   ],
+   "what": "Persistent experiments, runs, plant profiles and approvals (expansion task E0).",
+   "file": "src/driveflow/runs/"
+  },
+  {
+   "id": "module:sim",
+   "kind": "module",
+   "name": "driveflow.sim",
+   "es": [
+    "simulación física"
+   ],
+   "en": [
+    "physical simulation"
+   ],
+   "what": "Physical simulation layer: motors, converters, loads, supplies, solvers, SCMLSystem.",
+   "file": "src/driveflow/sim/"
+  },
+  {
+   "id": "module:validation",
+   "kind": "module",
+   "name": "driveflow.validation",
+   "es": [
+    "banco de validación"
+   ],
+   "en": [
+    "validation bench"
+   ],
+   "what": "Validation bench: reusable building blocks for the stability/performance test battery (tests/simulation, tests/control) and…",
+   "file": "src/driveflow/validation/"
+  },
+  {
+   "id": "module:viz",
+   "kind": "module",
+   "name": "driveflow.viz",
+   "es": [
+    "interfaz gráfica"
+   ],
+   "en": [
+    "graphical interface",
+    "GUI"
+   ],
+   "what": "Visualization/interface layer -- Fase E (INSTRUCTIONS.md Sec. 7), pulled forward and scoped down to Fase A + B in dashboard.py. Not a library import…",
+   "file": "src/driveflow/viz/"
+  },
+  {
+   "id": "plant_dc_perm_ex_v1",
+   "kind": "plant",
+   "name": "dc_perm_ex_v1",
+   "es": [
+    "motor DC de imanes permanentes v1 (congelado)"
+   ],
+   "en": [
+    "stock DC motor v1"
+   ],
+   "what": "Permanently excited DC motor from gym-electric-motor, one-quadrant converter on a 65 V supply, PI or MPC speed control; motor, supply, limits…",
+   "controllers": "MPC, PI"
+  },
+  {
+   "id": "plant_dc_pmg132_v1",
+   "kind": "plant",
+   "name": "dc_pmg132_v1",
+   "es": [
+    "motor PMG 132 v1 (congelado)"
+   ],
+   "en": [
+    "PMG 132 v1"
+   ],
+   "what": "The same plant structure with the Perm-Motor PMG 132 datasheet values at 60 V (S-20): psi_e 0.181, rated 110 A, 20 N*m, 2870 min^-1.",
+   "controllers": "MPC, PI"
+  },
+  {
+   "id": "plant_dc_perm_ex_v2",
+   "kind": "plant",
+   "name": "dc_perm_ex_v2",
+   "es": [
+    "motor DC de imanes permanentes v2",
+    "motor DC de serie"
+   ],
+   "en": [
+    "stock DC motor",
+    "permanent magnet DC motor"
+   ],
+   "what": "The dc_perm_ex_v1 motor, load, supply, controllers and fault / vibration models, with the one-quadrant converter in discontinuous conduction…",
+   "controllers": "MPC, PI",
+   "assistant_can_drive": true
+  },
+  {
+   "id": "plant_dc_pmg132_v2",
+   "kind": "plant",
+   "name": "dc_pmg132_v2",
+   "es": [
+    "motor PMG 132 v2",
+    "motor PMG 132"
+   ],
+   "en": [
+    "PMG 132",
+    "PMG132"
+   ],
+   "what": "The dc_pmg132_v1 motor (Perm-Motor PMG 132 datasheet at 60 V) with the one-quadrant converter in discontinuous conduction (dcm_exact; S-21 corrected).",
+   "controllers": "MPC, PI",
+   "assistant_can_drive": true
+  },
+  {
+   "id": "plant_pmsm_v1",
+   "kind": "plant",
+   "name": "pmsm_v1",
+   "es": [
+    "PMSM con saliencia"
+   ],
+   "en": [
+    "salient PMSM"
+   ],
+   "what": "dq current control near standstill with a large load inertia; MTPA or i_d = 0.",
+   "controllers": "FOC_MTPA, FOC_naive",
+   "assistant_can_drive": true
+  },
+  {
+   "id": "plant_vsc_dpc_v1",
+   "kind": "plant",
+   "name": "vsc_dpc_v1",
+   "es": [
+    "VSC con filtro L-C"
+   ],
+   "en": [
+    "VSC with LC filter"
+   ],
+   "what": "Voltage source converter with an L-C filter driven by the trained DPC network.",
+   "controllers": "DPC",
+   "assistant_can_drive": true
+  },
+  {
+   "id": "plant_buck_v1",
+   "kind": "plant",
+   "name": "buck_v1",
+   "es": [
+    "buck síncrono promediado"
+   ],
+   "en": [
+    "averaged synchronous buck"
+   ],
+   "what": "Averaged synchronous buck converter under a PI cascade (voltage and current loops).",
+   "controllers": "PI",
+   "assistant_can_drive": true
+  },
+  {
+   "id": "controller_DPC",
+   "kind": "controller",
+   "name": "DPC",
+   "es": [
+    "control directo de potencia neuronal",
+    "DPC"
+   ],
+   "en": [
+    "neural direct power control"
+   ],
+   "what": "Neural network trained through a model of the VSC to track a rotating voltage reference.",
+   "plants": "vsc_dpc_v1"
+  },
+  {
+   "id": "controller_FOC_MTPA",
+   "kind": "controller",
+   "name": "FOC_MTPA",
+   "es": [
+    "FOC con máximo par por amperio",
+    "MTPA"
+   ],
+   "en": [
+    "maximum torque per ampere"
+   ],
+   "what": "Splits the current magnitude into i_d and i_q on the maximum-torque-per-ampere locus.",
+   "plants": "pmsm_v1"
+  },
+  {
+   "id": "controller_FOC_naive",
+   "kind": "controller",
+   "name": "FOC_naive",
+   "es": [
+    "FOC con i_d = 0",
+    "FOC ingenuo"
+   ],
+   "en": [
+    "zero d-axis current",
+    "i_d = 0"
+   ],
+   "what": "All the current on the q axis (i_d = 0); the naive policy compared with MTPA.",
+   "plants": "pmsm_v1"
+  },
+  {
+   "id": "controller_MPC",
+   "kind": "controller",
+   "name": "MPC",
+   "es": [
+    "control predictivo por modelo",
+    "MPC"
+   ],
+   "en": [
+    "model predictive control"
+   ],
+   "what": "One QP per step with an exact solver, interchangeable with the PI on the same DC plant.",
+   "plants": "dc_perm_ex_v1, dc_perm_ex_v2, dc_pmg132_v1, dc_pmg132_v2"
+  },
+  {
+   "id": "controller_PI",
+   "kind": "controller",
+   "name": "PI",
+   "es": [
+    "controlador PI",
+    "proporcional integral"
+   ],
+   "en": [
+    "PI controller",
+    "proportional integral"
+   ],
+   "what": "Speed PI over a current PI for the DC motors, designed from the motor's parameters; voltage PI over a current PI for the buck.",
+   "plants": "buck_v1, dc_perm_ex_v1, dc_perm_ex_v2, dc_pmg132_v1, dc_pmg132_v2"
+  },
+  {
+   "id": "job_scenario_sweep",
+   "kind": "job",
+   "name": "scenario_sweep",
+   "es": [
+    "barrido de escenarios",
+    "barrido de simulaciones"
+   ],
+   "en": [
+    "simulation sweep",
+    "scenario sweep"
+   ],
+   "what": "Runs one simulation per condition and saves one Parquet file per successful condition."
+  },
+  {
+   "id": "job_plecs_sweep",
+   "kind": "job",
+   "name": "plecs_sweep",
+   "es": [
+    "barrido PLECS"
+   ],
+   "en": [
+    "PLECS sweep"
+   ],
+   "what": "One PLECS RPC simulation per condition on a PLECS batch profile; needs PLECS."
+  },
+  {
+   "id": "job_controller_tuning",
+   "kind": "job",
+   "name": "controller_tuning",
+   "es": [
+    "trabajo de sintonía de controlador"
+   ],
+   "en": [
+    "tuning job"
+   ],
+   "what": "Runs PSO, Bayesian optimization or NSGA-II on the tuning grid, then evaluates the baseline and the candidates on the separate evaluation grid."
+  },
+  {
+   "id": "job_rl_training",
+   "kind": "job",
+   "name": "rl_training",
+   "es": [
+    "entrenamiento de RL"
+   ],
+   "en": [
+    "RL training job"
+   ],
+   "what": "Trains a DQN or DDPG agent on a SPADE environment and benchmarks the final policy against the classical controllers."
+  },
+  {
+   "id": "job_surrogate_fit",
+   "kind": "job",
+   "name": "surrogate_fit",
+   "es": [
+    "ajuste de modelo sustituto"
+   ],
+   "en": [
+    "surrogate fit"
+   ],
+   "what": "Fits surrogate models to a completed PLECS sweep and publishes a surrogate Gymnasium environment."
+  },
+  {
+   "id": "job_classifier_training",
+   "kind": "job",
+   "name": "classifier_training",
+   "es": [
+    "entrenamiento de clasificador"
+   ],
+   "en": [
+    "classifier training"
+   ],
+   "what": "Simulates a condition grid and trains a classifier on it; the model is written as a candidate, nothing is promoted."
+  },
+  {
+   "id": "job_fmu_fetch",
+   "kind": "job",
+   "name": "fmu_fetch",
+   "es": [
+    "descarga de FMU"
+   ],
+   "en": [
+    "FMU download"
+   ],
+   "what": "Downloads prebuilt OpenModelica FMUs from a GitHub Release, verifying SHA-256 and the model version."
+  },
+  {
+   "id": "job_fmu_verification",
+   "kind": "job",
+   "name": "fmu_verification",
+   "es": [
+    "verificación de FMU"
+   ],
+   "en": [
+    "FMU check"
+   ],
+   "what": "Runs the Plant Studio stage-6 checks of an OpenModelica FMU profile, one condition per check."
+  },
+  {
+   "id": "job_selftest",
+   "kind": "job",
+   "name": "selftest.steps",
+   "es": [
+    "autoprueba"
+   ],
+   "en": [
+    "self test"
+   ],
+   "what": "Worker self-test without physics, used by the tests and by 'Check worker' in the GUI."
+  },
+  {
+   "id": "tool:set_mode",
+   "kind": "tool",
+   "name": "set_mode",
+   "es": [
+    "fijar modo"
+   ],
+   "en": [
+    "set mode"
+   ],
+   "what": "Set what the user wants: 'configuration' (simulate something concrete), 'objective' (find controller settings that meet requirements) or 'question'…"
+  },
+  {
+   "id": "tool:recommend_plant",
+   "kind": "tool",
+   "name": "recommend_plant",
+   "es": [
+    "recomendar planta"
+   ],
+   "en": [
+    "recommend plant"
+   ],
+   "what": "Which SPADE plant fits what the user describes, or that it cannot be simulated and the closest substitute."
+  },
+  {
+   "id": "tool:describe_plant",
+   "kind": "tool",
+   "name": "describe_plant",
+   "es": [
+    "describir planta"
+   ],
+   "en": [
+    "describe plant"
+   ],
+   "what": "Fields a plant lets you configure: units, conventions, ranges, defaults, importance; for DC motors, the stock motor."
+  },
+  {
+   "id": "tool:suggest_value",
+   "kind": "tool",
+   "name": "suggest_value",
+   "es": [
+    "sugerir valor"
+   ],
+   "en": [
+    "suggest value"
+   ],
+   "what": "A suggested value for one field of the draft's plant, with its rule and source; value null means: ask the user without suggesting."
+  },
+  {
+   "id": "tool:update_draft",
+   "kind": "tool",
+   "name": "update_draft",
+   "es": [
+    "actualizar borrador"
+   ],
+   "en": [
+    "update draft"
+   ],
+   "what": "Change the draft with a list of operations (applied all or none). Returns the draft status: what is missing, invalid, the cost."
+  },
+  {
+   "id": "tool:validate_draft",
+   "kind": "tool",
+   "name": "validate_draft",
+   "es": [
+    "validar borrador"
+   ],
+   "en": [
+    "validate draft"
+   ],
+   "what": "Full status of the draft: missing required and important fields, defaults used, invalid experiments, derived values, cost, limits."
+  },
+  {
+   "id": "tool:estimate_cost",
+   "kind": "tool",
+   "name": "estimate_cost",
+   "es": [
+    "estimar costo"
+   ],
+   "en": [
+    "estimate cost"
+   ],
+   "what": "Number of simulations and estimated CPU time of the draft, and whether it is within the limits."
+  },
+  {
+   "id": "tool:propose_experiments",
+   "kind": "tool",
+   "name": "propose_experiments",
+   "es": [
+    "proponer experimentos"
+   ],
+   "en": [
+    "propose experiments"
+   ],
+   "what": "Freeze the ready draft as the proposal: returns the experiment table to show the user."
+  },
+  {
+   "id": "tool:run_experiments",
+   "kind": "tool",
+   "name": "run_experiments",
+   "es": [
+    "lanzar experimentos"
+   ],
+   "en": [
+    "run experiments"
+   ],
+   "what": "Launch the proposed experiments as one job. Only works after the user confirmed the proposal."
+  },
+  {
+   "id": "tool:get_job_status",
+   "kind": "tool",
+   "name": "get_job_status",
+   "es": [
+    "estado del trabajo"
+   ],
+   "en": [
+    "job status"
+   ],
+   "what": "Progress of a launched job (default: the last one)."
+  },
+  {
+   "id": "tool:summarize_results",
+   "kind": "tool",
+   "name": "summarize_results",
+   "es": [
+    "resumir resultados"
+   ],
+   "en": [
+    "summarize results"
+   ],
+   "what": "KPIs per experiment of a finished job, computed by SPADE (SIMULATED)."
+  },
+  {
+   "id": "tool:describe_tunable",
+   "kind": "tool",
+   "name": "describe_tunable",
+   "es": [
+    "describir parámetros sintonizables"
+   ],
+   "en": [
+    "describe tunable"
+   ],
+   "what": "What can be tuned from the chat: parameters and ranges, algorithms, objectives, requirement metrics and defaults."
+  },
+  {
+   "id": "tool:update_objective",
+   "kind": "tool",
+   "name": "update_objective",
+   "es": [
+    "actualizar objetivo"
+   ],
+   "en": [
+    "update objective"
+   ],
+   "what": "Write the objective specification: the user's requirements (each threshold with the unit the user wrote), objective J or J_effort, algorithm and…"
+  },
+  {
+   "id": "tool:propose_tuning",
+   "kind": "tool",
+   "name": "propose_tuning",
+   "es": [
+    "proponer sintonía"
+   ],
+   "en": [
+    "propose tuning"
+   ],
+   "what": "Freeze the complete objective specification as the proposal to show the user; then ask for confirmation."
+  },
+  {
+   "id": "tool:run_tuning",
+   "kind": "tool",
+   "name": "run_tuning",
+   "es": [
+    "lanzar sintonía"
+   ],
+   "en": [
+    "run tuning"
+   ],
+   "what": "Launch the proposed tuning job. Only works after the user confirmed the proposal."
+  },
+  {
+   "id": "tool:check_requirements",
+   "kind": "tool",
+   "name": "check_requirements",
+   "es": [
+    "verificar requisitos"
+   ],
+   "en": [
+    "check requirements"
+   ],
+   "what": "For a finished tuning job: met / not met and margin of every requirement, for the baseline and each candidate, on the evaluation grid."
+  },
+  {
+   "id": "tool:explain_spade",
+   "kind": "tool",
+   "name": "explain_spade",
+   "es": [
+    "explicar SPADE"
+   ],
+   "en": [
+    "explain SPADE"
+   ],
+   "what": "What a SPADE page, plant, controller, job or algorithm family does, its assumptions and limits, from SPADE's own catalog."
+  },
+  {
+   "id": "tool:search_docs",
+   "kind": "tool",
+   "name": "search_docs",
+   "es": [
+    "buscar en la documentación"
+   ],
+   "en": [
+    "search docs"
+   ],
+   "what": "Search SPADE's documentation (docs/, README) for a question such as why something is limited; returns snippets with file and section."
+  }
+ ]
+}

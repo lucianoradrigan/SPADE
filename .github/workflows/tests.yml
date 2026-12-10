@@ -43,6 +43,11 @@ jobs:
           python -c "from driveflow.ai.transfer import ModelLoader, DataMerger, TransferLearningPipeline, ModelValidator"
           python -c "from driveflow.agents import SimulationBasedAgent, DCMotorAnomalyDetector, VSCDPCAnomalyDetector, AnomalyDetector, AnomalyExplainer"
 
+      - name: Regenerate SPADE's map and fail if the committed one is out of date (AI-N55 v7)
+        run: |
+          python scripts/build_spade_map.py
+          git diff --exit-code -- docs/assistant/SPADE_MAP.md docs/assistant/SPADE_MAP.json
+
       - name: Run pytest (all categories except slow)
         env:
           TF_CPP_MIN_LOG_LEVEL: "2"

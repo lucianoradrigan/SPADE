@@ -1,0 +1,96 @@
+# Spanish names and search aliases of SPADE's map entries (AI-N55 v7, Luciano's D5 of 2026-12-09).
+#
+# A fixed table, written and reviewed by hand. It is never produced by the LLM. scripts/build_spade_map.py adds these
+# names to docs/assistant/SPADE_MAP.{md,json}. catalog.search_docs and catalog.explain_spade use them to expand a
+# query, deterministically and without the LLM.
+#
+# - es: Spanish names. The first one is shown in the map.
+# - en: extra English aliases. The entry's own title is always included.
+#
+# Keys are the ids of the map: assistant_catalog.yaml keys for pages, plants, controllers and jobs; module:<package>
+# and tool:<name> for the rest. tests/assistant/test_spade_map.py fails when an entry of the map has no Spanish name
+# here, or when a key here is not in the map.
+
+version: 1
+entries:
+  # ---------------------------------------------------------------- pages
+  overview: {es: [Resumen, página de inicio, inicio, estado del espacio de trabajo], en: [home page, landing page, workspace status]}
+  experiment_runs: {es: [Ejecuciones de experimentos, historial de experimentos, historial de corridas, corridas, cola de trabajos, comparar corridas],
+                    en: [experiment history, run history, runs, job queue, compare runs]}
+  dc_motor: {es: [Motor DC, motor de corriente continua, motor CC], en: [DC drive, direct current motor]}
+  pmsm: {es: [PMSM / FOC, motor síncrono de imanes permanentes, control por orientación de campo], en: [permanent magnet synchronous motor, field oriented control]}
+  vsc_dpc: {es: [VSC / DPC, convertidor fuente de tensión, inversor de red, control directo de potencia], en: [voltage source converter, grid inverter, direct power control]}
+  dcdc_converters: {es: [Convertidores DC-DC, convertidor reductor, convertidor buck], en: [buck converter, step-down converter, DAB]}
+  plecs_plant_studio: {es: [Estudio de plantas PLECS, importar modelo PLECS, plantas PLECS, FMU], en: [PLECS import, PLECS model, surrogate plants]}
+  tuning_studio: {es: [Estudio de sintonía, sintonizar controlador, ajuste de ganancias, sintonía], en: [controller tuning, gain tuning, tune controller]}
+  rl_lab: {es: [Laboratorio de RL, aprendizaje por refuerzo], en: [reinforcement learning, RL training]}
+  ai_diagnostics: {es: [Diagnóstico con IA, diagnóstico de fallas, clasificador de fallas], en: [fault diagnosis, fault classifier, bearing diagnosis]}
+  edge_deployment: {es: [Despliegue en el borde, exportar a microcontrolador, Raspberry Pi, ESP32, C2000], en: [edge export, TFLite export, microcontroller export]}
+  transfer_learning: {es: [Aprendizaje por transferencia, transferir modelo], en: [model transfer, fine-tune classifier]}
+  model_registry: {es: [Registro de modelos, modelos entrenados, versiones de modelos, clasificadores entrenados], en: [trained models, model versions, promoted models]}
+  assistant: {es: [Asistente, chat, asistente conversacional], en: [chat, conversational assistant]}
+  monitoring: {es: [Monitoreo, monitorización, supervisión], en: [monitor, supervision]}
+  alert_history: {es: [Historial de alertas, alertas], en: [alerts, alert log]}
+  documentation: {es: [Documentación, ayuda, guías], en: [docs, help, guides]}
+  algorithm_guide: {es: [Guía de algoritmos, qué algoritmo usar], en: [algorithm choice, which algorithm]}
+  # ---------------------------------------------------------------- plants
+  plant_dc_perm_ex_v1: {es: [motor DC de imanes permanentes v1 (congelado)], en: [stock DC motor v1]}
+  plant_dc_perm_ex_v2: {es: [motor DC de imanes permanentes v2, motor DC de serie], en: [stock DC motor, permanent magnet DC motor]}
+  plant_dc_pmg132_v1: {es: [motor PMG 132 v1 (congelado)], en: [PMG 132 v1]}
+  plant_dc_pmg132_v2: {es: [motor PMG 132 v2, motor PMG 132], en: [PMG 132, PMG132]}
+  plant_pmsm_v1: {es: [PMSM con saliencia], en: [salient PMSM]}
+  plant_vsc_dpc_v1: {es: [VSC con filtro L-C], en: [VSC with LC filter]}
+  plant_buck_v1: {es: [buck síncrono promediado], en: [averaged synchronous buck]}
+  # ---------------------------------------------------------------- controllers
+  controller_PI: {es: [controlador PI, proporcional integral], en: [PI controller, proportional integral]}
+  controller_MPC: {es: [control predictivo por modelo, MPC], en: [model predictive control]}
+  controller_DPC: {es: [control directo de potencia neuronal, DPC], en: [neural direct power control]}
+  controller_FOC_MTPA: {es: [FOC con máximo par por amperio, MTPA], en: [maximum torque per ampere]}
+  controller_FOC_naive: {es: [FOC con i_d = 0, FOC ingenuo], en: [zero d-axis current, i_d = 0]}
+  # ---------------------------------------------------------------- job kinds
+  job_scenario_sweep: {es: [barrido de escenarios, barrido de simulaciones], en: [simulation sweep, scenario sweep]}
+  job_plecs_sweep: {es: [barrido PLECS], en: [PLECS sweep]}
+  job_controller_tuning: {es: [trabajo de sintonía de controlador], en: [tuning job]}
+  job_rl_training: {es: [entrenamiento de RL], en: [RL training job]}
+  job_surrogate_fit: {es: [ajuste de modelo sustituto], en: [surrogate fit]}
+  job_classifier_training: {es: [entrenamiento de clasificador], en: [classifier training]}
+  job_fmu_fetch: {es: [descarga de FMU], en: [FMU download]}
+  job_fmu_verification: {es: [verificación de FMU], en: [FMU check]}
+  job_selftest: {es: [autoprueba], en: [self test]}
+  # ---------------------------------------------------------------- modules (src/driveflow/<package>)
+  module:agents: {es: [agentes de detección de anomalías], en: [anomaly agents]}
+  module:ai: {es: [registro y carga de modelos de IA], en: [model registry code]}
+  module:analysis: {es: [análisis espectral], en: [spectrum analysis]}
+  module:assistant: {es: [código del asistente], en: [assistant code]}
+  module:control: {es: [controladores], en: [controllers code]}
+  module:datagen: {es: [generación de datos, corridas de simulación], en: [data generation, simulation runner]}
+  module:envs: {es: [entornos Gymnasium], en: [gym environments]}
+  module:fmu: {es: [FMU precompiladas], en: [prebuilt FMUs]}
+  module:integrations: {es: [integraciones externas], en: [external integrations]}
+  module:jobs: {es: [cola de trabajos y worker], en: [job worker]}
+  module:models: {es: [clasificadores de diagnóstico], en: [diagnosis classifiers]}
+  module:monitoring: {es: [capa de monitoreo], en: [monitoring rules]}
+  module:optim: {es: [optimización], en: [optimisation]}
+  module:runs: {es: [experimentos y corridas persistentes], en: [persistent runs]}
+  module:sim: {es: [simulación física], en: [physical simulation]}
+  module:validation: {es: [banco de validación], en: [validation bench]}
+  module:viz: {es: [interfaz gráfica], en: [graphical interface, GUI]}
+  # ---------------------------------------------------------------- assistant tools
+  tool:set_mode: {es: [fijar modo], en: [set mode]}
+  tool:recommend_plant: {es: [recomendar planta], en: [recommend plant]}
+  tool:describe_plant: {es: [describir planta], en: [describe plant]}
+  tool:suggest_value: {es: [sugerir valor], en: [suggest value]}
+  tool:update_draft: {es: [actualizar borrador], en: [update draft]}
+  tool:validate_draft: {es: [validar borrador], en: [validate draft]}
+  tool:estimate_cost: {es: [estimar costo], en: [estimate cost]}
+  tool:propose_experiments: {es: [proponer experimentos], en: [propose experiments]}
+  tool:run_experiments: {es: [lanzar experimentos], en: [run experiments]}
+  tool:get_job_status: {es: [estado del trabajo], en: [job status]}
+  tool:summarize_results: {es: [resumir resultados], en: [summarize results]}
+  tool:describe_tunable: {es: [describir parámetros sintonizables], en: [describe tunable]}
+  tool:update_objective: {es: [actualizar objetivo], en: [update objective]}
+  tool:propose_tuning: {es: [proponer sintonía], en: [propose tuning]}
+  tool:run_tuning: {es: [lanzar sintonía], en: [run tuning]}
+  tool:check_requirements: {es: [verificar requisitos], en: [check requirements]}
+  tool:explain_spade: {es: [explicar SPADE], en: [explain SPADE]}
+  tool:search_docs: {es: [buscar en la documentación], en: [search docs]}
