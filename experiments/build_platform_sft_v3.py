@@ -350,10 +350,10 @@ def _select(cands: list, target: int, sub_key=None, sub_target=0) -> list:
             by_lang[lang].sort(key=lambda e: not e.get(sub_key))
     half = target // 2
     take = {lang: min(half, len(by_lang[lang])) for lang in by_lang}
-    for a, b in (("en", "es"), ("es", "en")):
-        short = half - take[a]
-        if short > 0:
-            take[b] = min(len(by_lang[b]), take[b] + min(short, LANG_SLACK))
+    # dataset_composition.md: each language within +-LANG_SLACK of half the row, so |en - es| <= 2 * LANG_SLACK; a language
+    # that is short makes the row short, it is never made up by the other language (deviation 2 of 2026-12-10)
+    lo = min(take.values())
+    take = {lang: min(n, lo + 2 * LANG_SLACK) for lang, n in take.items()}
     out = []
     for lang in by_lang:
         chosen = by_lang[lang][: take[lang]]

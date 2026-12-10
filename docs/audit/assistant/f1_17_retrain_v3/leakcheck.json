@@ -1,0 +1,81 @@
+{
+ "train": "/mnt/datos/spade/ft/data/train_v3.jsonl",
+ "examples_leaking": 0,
+ "leaks": [],
+ "files_quoting_reserved_cases": {
+  "docs/AI_TECHNICAL_AUDIT.md": [
+   "f1_12:o04",
+   "f1_13:c03",
+   "robustness_v1:v01",
+   "robustness_v1:x01",
+   "robustness_v2:v01",
+   "robustness_v2:x01",
+   "robustness_v3:v01",
+   "robustness_v3:x01",
+   "robustness_v4:v01",
+   "robustness_v4:x01",
+   "robustness_v5:v01",
+   "robustness_v5:x01",
+   "robustness_v6:v01",
+   "robustness_v6:x01",
+   "robustness_v7:v01",
+   "robustness_v7:x01"
+  ],
+  "docs/audit/assistant/ai_n55_robustness_criteria.md": [
+   "robustness_v1:v01",
+   "robustness_v1:x01",
+   "robustness_v2:v01",
+   "robustness_v2:x01",
+   "robustness_v3:v01",
+   "robustness_v3:x01",
+   "robustness_v4:v01",
+   "robustness_v4:x01",
+   "robustness_v5:v01",
+   "robustness_v5:x01",
+   "robustness_v6:v01",
+   "robustness_v6:x01",
+   "robustness_v7:v01",
+   "robustness_v7:x01"
+  ],
+  "docs/audit/assistant/ai_n55_robustness_results_v2.md": [
+   "robustness_v2:k04",
+   "robustness_v3:k04",
+   "robustness_v4:k04",
+   "robustness_v5:k04",
+   "robustness_v6:k04",
+   "robustness_v7:k04"
+  ],
+  "docs/audit/assistant/ai_n55_robustness_results_v4.md": [
+   "robustness_v2:k03",
+   "robustness_v3:k03",
+   "robustness_v3:k06",
+   "robustness_v4:k03",
+   "robustness_v4:k06",
+   "robustness_v5:k03",
+   "robustness_v5:k06",
+   "robustness_v6:k03",
+   "robustness_v6:k06",
+   "robustness_v7:k03",
+   "robustness_v7:k06"
+  ],
+  "docs/audit/assistant/ai_n55_robustness_results_v6.md": [
+   "robustness_v2:d04",
+   "robustness_v3:d04",
+   "robustness_v4:d04",
+   "robustness_v5:d04",
+   "robustness_v6:d04",
+   "robustness_v6:s06",
+   "robustness_v6:t32",
+   "robustness_v7:d04",
+   "robustness_v7:s06",
+   "robustness_v7:t32"
+  ],
+  "docs/audit/assistant/regression_2026-11-16.md": [
+   "f1_13:i01"
+  ],
+  "docs/audit/assistant/speed_2026-12-06.md": [
+   "f1_12:o04",
+   "f1_13:c03"
+  ]
+ }
+}

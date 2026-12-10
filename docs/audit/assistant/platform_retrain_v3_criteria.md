@@ -119,3 +119,46 @@ Invalid units (AI-N48) are re-run (`--resume`) and never counted.
    - F1.13 and the robustness banks keep their registered check (`_NODOC` / `NODOC`) for every measurement of this round.
    - The corrected check (AI-N57) is reported apart, as post-hoc.
    - The deviation above concerns only which training samples are kept, not how anything is measured.
+
+## Deviation 2 (2026-12-10, 03:00): recorded before any result of `v3_ft` was read
+
+**What happened**
+- The selection in `build()` broke the composition rule "every row is split 50 % en and 50 % es, ±2". When one language was short, the other took the ±2 slack **on top of** half the target, so the rows came out as:
+
+  | Row | en | es |
+  |---|---|---|
+  | ask | 24 | 41 |
+  | not documented | 20 | 10 |
+  | defaults | 9 | 14 |
+
+- An adapter was trained on that file (01:37–02:09), and the platform evaluation of `v3_ft` started at 02:12.
+
+**What was done**
+- **Stopped, by PID:** the queue and the evaluation, at 03:00. Their outputs were set aside, unread:
+  - `ft/out/lora_v3_unbalanced_stopped`;
+  - `ft/data/train_v3_unbalanced.jsonl`;
+  - `r1207/v3_set_aside/v3_ft_raw.jsonl`.
+- **Fixed:** each language is now kept within ±2 of half the row (|en − es| ≤ 4). A short language makes the row short; the other language never makes up for it.
+- **Rebuilt** from the same samples, and the leak gate passed again (0).
+- **Training and measurement start again** with the same recipe and criteria.
+
+## The dataset as built (2026-12-10), against the targets of `dataset_composition.md`
+
+| Row | Target | Built (en / es) | Why short |
+|---|---|---|---|
+| platform | 200 | **96** (48 / 48) | the leak check dropped 104 trajectories whose `search_docs` result came from `docs/audit/` or from a file quoting reserved cases |
+| config | 70 | 70 (35 / 35) | |
+| defaults | 25 | 21 (9 / 12) | en passes |
+| objective | 15 | 14 (7 / 7) | |
+| impossible | 15 | 14 (7 / 7) | |
+| ask | 80 | **52** (24 / 28) | en passes; a proposal or no question mark |
+| not documented | 50 | **24** (14 / 10) | es passes |
+| theory | 70 | 70 (35 / 35), 16 naming something not simulable | |
+| spade usage | 15 | 12 (6 / 6) | |
+| **Total** | **540** | **373** | platform 26 % of the set (v2: 67 %) |
+
+**Other counts**
+- 135 examples were dropped by the leak check (`leak_filtered.jsonl`).
+- 0 were dropped by the near-duplicate filter (`filtered_out.jsonl`).
+- 76 not-documented samples were re-checked under deviation 1, and 23 kept.
+- Following the rule, no row was filled with copies.

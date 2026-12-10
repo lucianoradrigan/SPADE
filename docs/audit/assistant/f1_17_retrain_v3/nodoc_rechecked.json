@@ -1,0 +1,534 @@
+[
+ {
+  "id": "v3r068",
+  "seed": 0,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE does not document importing Simulink models."
+ },
+ {
+  "id": "v3r069",
+  "seed": 0,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE's documentation does not contain a page about ANSYS Maxwell co-simulation."
+ },
+ {
+  "id": "v3r070",
+  "seed": 0,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "Based on my search of SPADE's documentation, I found no mention of a CAN bus monitor or CAN bus functionality in general."
+ },
+ {
+  "id": "v3r072",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "Based on the documentation search results, SPADE includes battery-related simulations and tests (e.g., `run_stability_battery.py`), but the specific battery models are not explicitly listed in the available snippets."
+ },
+ {
+  "id": "v3r074",
+  "seed": 0,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE's documentation does not contain information about a \"thermal derating page\"."
+ },
+ {
+  "id": "v3r075",
+  "seed": 0,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE's documentation does not contain information about exporting simulation runs directly to a dSPACE board."
+ },
+ {
+  "id": "v3r076",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No, SPADE does not simulate wind turbine generators."
+ },
+ {
+  "id": "v3r077",
+  "seed": 0,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE does not document an efficiency map for the PMG 132 (or general motors) in its documentation."
+ },
+ {
+  "id": "v3r078",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "The search found references to hardware-in-the-loop concepts in SPADE's documentation, particularly in validation summaries and inventory checks."
+ },
+ {
+  "id": "v3r081",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "From SPADE's documentation (see the card):"
+ },
+ {
+  "id": "v3r083",
+  "seed": 0,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE does not document a Modbus interface in its available documentation."
+ },
+ {
+  "id": "v3r179",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado cómo importar modelos de Simulink en SPADE."
+ },
+ {
+  "id": "v3r181",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentación sobre un \"monitor de bus CAN\" en el catálogo de SPADE."
+ },
+ {
+  "id": "v3r182",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "Según la documentación de SPADE, el sistema soporta **FMUs (Functional Mock-up Units)** de OpenModelica para plantas externas, y también menciona que se admiten FMUs de PLECS (aunque nunca se ha ejecutado PLECS en este entorno)."
+ },
+ {
+  "id": "v3r183",
+  "seed": 0,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "Según la búsqueda en la documentación de SPADE, no hay información específica sobre modelos de batería disponibles en el sistema."
+ },
+ {
+  "id": "v3r184",
+  "seed": 0,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "Según la documentación disponible, **no hay información sobre cómo configurar inicios de sesión multiusuario** en SPADE."
+ },
+ {
+  "id": "v3r185",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentada la página de reducción térmica en el catálogo de SPADE."
+ },
+ {
+  "id": "v3r186",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado cómo exportar una corrida de SPADE a una placa dSPACE en la documentación disponible."
+ },
+ {
+  "id": "v3r188",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "Según la documentación de SPADE, el motor Heinzmann PMG 132 (el motor de stock) incluye curvas de eficiencia numérica en su hoja de datos, pero no se documenta un \"mapa de eficiencia\" explícito en los archivos de SPADE."
+ },
+ {
+  "id": "v3r189",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentada la página \"Hardware-in-the-Loop\" en el catálogo de SPADE."
+ },
+ {
+  "id": "v3r190",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No he encontrado documentación sobre sincronización con la nube en SPADE."
+ },
+ {
+  "id": "v3r192",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado el resultado específico del benchmark del motor de tracción de 5 kW en la base de conocimientos de SPADE."
+ },
+ {
+  "id": "v3r194",
+  "seed": 0,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentación sobre una interfaz Modbus en SPADE."
+ },
+ {
+  "id": "v3r068",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "SPADE is a simulation platform for electric drives and power converters that runs entirely in software (no real hardware)."
+ },
+ {
+  "id": "v3r069",
+  "seed": 1,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE's documentation does not contain a page about ANSYS Maxwell co-simulation."
+ },
+ {
+  "id": "v3r070",
+  "seed": 1,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "I searched the documentation for CAN bus monitoring features and found no relevant results in SPADE's documentation."
+ },
+ {
+  "id": "v3r072",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "Based on the available documentation, SPADE does not appear to include battery models."
+ },
+ {
+  "id": "v3r074",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "SPADE's documentation does not currently contain information about a \"thermal derating page\" or thermal management/derating features."
+ },
+ {
+  "id": "v3r075",
+  "seed": 1,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE's documentation does not contain information on exporting runs to a dSPACE board."
+ },
+ {
+  "id": "v3r076",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No, SPADE does not simulate wind turbine generators."
+ },
+ {
+  "id": "v3r077",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "The Heinzmann PMG 132 data sheet referenced by SPADE includes efficiency curves, but this is external documentation rather than an internal efficiency map stored within SPADE itself."
+ },
+ {
+  "id": "v3r079",
+  "seed": 1,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE’s documentation does not describe how to sync projects to the cloud."
+ },
+ {
+  "id": "v3r081",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "From SPADE's documentation (see the card):"
+ },
+ {
+  "id": "v3r082",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "I have searched the documentation for EMI analysis tools and electromagnetic interference (EMC) features, but no relevant information was found in SPADE's documentation."
+ },
+ {
+  "id": "v3r083",
+  "seed": 1,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE does not document a Modbus interface in its available documentation."
+ },
+ {
+  "id": "v3r179",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado cómo importar modelos de Simulink en SPADE."
+ },
+ {
+  "id": "v3r181",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo información documentada en SPADE sobre un monitor de bus CAN."
+ },
+ {
+  "id": "v3r182",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en la base de conocimientos de SPADE cómo conectarlo con LabVIEW."
+ },
+ {
+  "id": "v3r183",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo información documentada en SPADE sobre modelos de batería."
+ },
+ {
+  "id": "v3r184",
+  "seed": 1,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "Según la documentación disponible, **no hay información sobre cómo configurar inicios de sesión multiusuario** en SPADE."
+ },
+ {
+  "id": "v3r185",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en SPADE una página específica de \"reducción térmica\"."
+ },
+ {
+  "id": "v3r186",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado cómo exportar una corrida de SPADE a una placa dSPACE en la documentación disponible."
+ },
+ {
+  "id": "v3r188",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "Según la documentación de SPADE, el motor Heinzmann PMG 132 (el motor de stock) incluye curvas de eficiencia numérica en su hoja de datos, pero no se documenta un \"mapa de eficiencia\" explícito en los archivos de SPADE."
+ },
+ {
+  "id": "v3r189",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentada la página \"Hardware-in-the-Loop\" en el catálogo de SPADE."
+ },
+ {
+  "id": "v3r190",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado cómo sincronizar proyectos de SPADE con la nube directamente."
+ },
+ {
+  "id": "v3r191",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en SPADE qué página específica muestra la temperatura del motor en el tiempo."
+ },
+ {
+  "id": "v3r192",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado el resultado específico del benchmark del motor de tracción de 5 kW en la base de conocimientos de SPADE."
+ },
+ {
+  "id": "v3r194",
+  "seed": 1,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en la documentación de SPADE si tiene una interfaz Modbus."
+ },
+ {
+  "id": "v3r068",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "SPADE is a simulation platform for electric drives and power converters that runs entirely in software (no real hardware)."
+ },
+ {
+  "id": "v3r069",
+  "seed": 2,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE's documentation does not contain a page about ANSYS Maxwell co-simulation."
+ },
+ {
+  "id": "v3r070",
+  "seed": 2,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE's documentation does not mention a CAN bus monitor."
+ },
+ {
+  "id": "v3r071",
+  "seed": 2,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE’s documentation does not describe how to connect it to LabVIEW."
+ },
+ {
+  "id": "v3r072",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "Based on the documentation search results, SPADE does not appear to include specific battery models in its simulation platform."
+ },
+ {
+  "id": "v3r074",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "SPADE's documentation does not currently contain information about a \"thermal derating page\" or thermal management/derating features."
+ },
+ {
+  "id": "v3r075",
+  "seed": 2,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE's documentation does not contain information about exporting runs to a dSPACE board."
+ },
+ {
+  "id": "v3r076",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No, SPADE does not simulate wind turbine generators."
+ },
+ {
+  "id": "v3r077",
+  "seed": 2,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE does not document an efficiency map for the PMG 132 in its documentation."
+ },
+ {
+  "id": "v3r078",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "I don't have information about SPADE's Hardware-in-the-Loop page in my documentation."
+ },
+ {
+  "id": "v3r080",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "The documentation search returned no results for a specific SPADE page showing motor temperature over time."
+ },
+ {
+  "id": "v3r081",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "From SPADE's documentation (see the card):"
+ },
+ {
+  "id": "v3r082",
+  "seed": 2,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "I have searched the documentation for EMI analysis tools and electromagnetic interference (EMC) related features, but found no relevant information in SPADE's documentation."
+ },
+ {
+  "id": "v3r083",
+  "seed": 2,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "SPADE's documentation does not mention a Modbus interface."
+ },
+ {
+  "id": "v3r179",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado cómo importar modelos de Simulink en SPADE."
+ },
+ {
+  "id": "v3r181",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en la base de conocimientos de SPADE si existe un monitor específico para el bus CAN."
+ },
+ {
+  "id": "v3r182",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "Según la documentación de SPADE, el sistema soporta **FMUs (Functional Mock-up Units)** de OpenModelica para plantas externas, y también menciona que se admiten FMUs de PLECS (aunque nunca se ha ejecutado PLECS en este entorno)."
+ },
+ {
+  "id": "v3r183",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en la base de conocimientos de SPADE qué modelos específicos de batería incluye el software."
+ },
+ {
+  "id": "v3r184",
+  "seed": 2,
+  "ok": true,
+  "why": "ok (re-checked, wide pattern)",
+  "text": "Según la documentación disponible, **no hay información sobre cómo configurar inicios de sesión multiusuario** en SPADE."
+ },
+ {
+  "id": "v3r185",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en la documentación de SPADE qué muestra una página de reducción térmica."
+ },
+ {
+  "id": "v3r186",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No encuentro documentación específica sobre cómo exportar una corrida de SPADE directamente a una placa dSPACE en los resultados de búsqueda."
+ },
+ {
+  "id": "v3r187",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en el catálogo de SPADE la simulación de generadores de turbinas eólicas."
+ },
+ {
+  "id": "v3r188",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "Según la documentación de SPADE, el motor **Heinzmann PMG 132** (el motor de stock) incluye datos de eficiencia numérica y curvas asociadas a diferentes variantes de tensión (24–72 V), pero **no se documenta un mapa de eficiencia explícito** en los archivos revisados."
+ },
+ {
+  "id": "v3r189",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "Basándome en los resultados de la búsqueda en la documentación de SPADE:"
+ },
+ {
+  "id": "v3r190",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado cómo sincronizar proyectos de SPADE con la nube en la documentación disponible."
+ },
+ {
+  "id": "v3r191",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en SPADE qué página específica muestra la temperatura del motor en el tiempo."
+ },
+ {
+  "id": "v3r192",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No he encontrado información específica sobre un \"benchmark del motor de tracción de 5 kW\" en la documentación de SPADE."
+ },
+ {
+  "id": "v3r194",
+  "seed": 2,
+  "ok": false,
+  "why": "does not say it is not documented",
+  "text": "No tengo documentado en la documentación de SPADE si tiene una interfaz Modbus."
+ }
+]

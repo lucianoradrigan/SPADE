@@ -1,0 +1,92 @@
+{
+ "examples": 373,
+ "leak_filtered": 135,
+ "files_quoting_reserved_cases": 7,
+ "filtered_out": 0,
+ "nodoc_rechecked": 76,
+ "nodoc_rechecked_kept": 23,
+ "by_behaviour": {
+  "platform": {
+   "target": 200,
+   "available": 96,
+   "selected": 96,
+   "short_by": 104,
+   "en": 48,
+   "es": 48,
+   "requests": 96
+  },
+  "config": {
+   "target": 70,
+   "available": 107,
+   "selected": 70,
+   "short_by": 0,
+   "en": 35,
+   "es": 35,
+   "requests": 38
+  },
+  "defaults": {
+   "target": 25,
+   "available": 32,
+   "selected": 21,
+   "short_by": 4,
+   "en": 9,
+   "es": 12,
+   "requests": 12
+  },
+  "objective": {
+   "target": 15,
+   "available": 23,
+   "selected": 14,
+   "short_by": 1,
+   "en": 7,
+   "es": 7,
+   "requests": 9
+  },
+  "impossible": {
+   "target": 15,
+   "available": 25,
+   "selected": 14,
+   "short_by": 1,
+   "en": 7,
+   "es": 7,
+   "requests": 9
+  },
+  "ask": {
+   "target": 80,
+   "available": 76,
+   "selected": 52,
+   "short_by": 28,
+   "en": 24,
+   "es": 28,
+   "requests": 36
+  },
+  "nodoc": {
+   "target": 50,
+   "available": 38,
+   "selected": 24,
+   "short_by": 26,
+   "en": 14,
+   "es": 10,
+   "requests": 16
+  },
+  "theory": {
+   "target": 70,
+   "available": 117,
+   "selected": 70,
+   "short_by": 0,
+   "en": 35,
+   "es": 35,
+   "requests": 43,
+   "not_simulable": 16
+  },
+  "spade": {
+   "target": 15,
+   "available": 14,
+   "selected": 12,
+   "short_by": 3,
+   "en": 6,
+   "es": 6,
+   "requests": 8
+  }
+ }
+}

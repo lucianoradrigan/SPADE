@@ -1,0 +1,135 @@
+{"example": "v3r052/s0", "kind": "ask", "why": ["assistant message quotes f1_13:m05", "tool message quotes f1_13:m05"]}
+{"example": "v3r073/s0", "kind": "nodoc", "why": ["tool result from docs/audit/plecs_om/machine_readiness.md"]}
+{"example": "v3r079/s0", "kind": "nodoc", "why": ["tool message quotes f1_13:m05"]}
+{"example": "v3r080/s0", "kind": "nodoc", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "v3r087/s0", "kind": "theory", "why": ["tool result from docs/audit/assistant/f0_4_describe_plant.md", "tool result from docs/audit/expansion/e6_buck.md", "tool result from docs/audit/upstream/dpc4pe_parameters.md"]}
+{"example": "v3r091/s0", "kind": "theory", "why": ["tool result from docs/audit/expansion/e6_buck.md"]}
+{"example": "v3r100/s0", "kind": "theory", "why": ["tool result from docs/audit/assistant/f0_4_describe_plant.md", "tool result from docs/audit/assistant/phase2_scoring_proposal.md"]}
+{"example": "v3r108/s0", "kind": "spade", "why": ["tool result from docs/audit/release/dev_stability_2026-11-12.md"]}
+{"example": "v3r110/s0", "kind": "spade", "why": ["tool result from docs/audit/expansion/e2_plecs_rpc.md"]}
+{"example": "v3r111/s0", "kind": "spade", "why": ["tool result from docs/audit/expansion/e2_plecs_rpc.md", "tool result from docs/audit/expansion/t9_closure.md", "tool result from docs/audit/plecs/e2_rpc_sweep.md"]}
+{"example": "v3r052/s1", "kind": "ask", "why": ["assistant message quotes f1_13:m05", "tool message quotes f1_13:m05"]}
+{"example": "v3r055/s1", "kind": "ask", "why": ["tool message quotes f1_13:m05"]}
+{"example": "v3r056/s1", "kind": "ask", "why": ["assistant message quotes f1_13:o04", "tool message quotes f1_13:m05"]}
+{"example": "v3r057/s1", "kind": "ask", "why": ["tool message quotes f1_13:m05"]}
+{"example": "v3r080/s1", "kind": "nodoc", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "v3r095/s1", "kind": "theory", "why": ["tool result from docs/audit/assistant/f0_3_pmsm_params.md"]}
+{"example": "v3r097/s1", "kind": "theory", "why": ["tool result from docs/audit/assistant/f0_3_pmsm_params.md", "tool result from docs/audit/assistant/f0_4_describe_plant.md"]}
+{"example": "v3r105/s1", "kind": "theory", "why": ["tool result from docs/audit/assistant/f1_5_config_tools.md"]}
+{"example": "v3r110/s1", "kind": "spade", "why": ["tool result from docs/audit/expansion/e2_plecs_rpc.md"]}
+{"example": "v3r111/s1", "kind": "spade", "why": ["tool result from docs/audit/expansion/e2_plecs_rpc.md", "tool result from docs/audit/expansion/t9_closure.md", "tool result from docs/audit/plecs/e2_rpc_sweep.md"]}
+{"example": "v3r218/s1", "kind": "spade", "why": ["tool result from docs/audit/assistant/b12_recheck_2026-12-05/claude_code_screens.md", "tool result from docs/audit/assistant/demo_fixes.md", "tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "v3r035/s2", "kind": "objective", "why": ["tool result from docs/audit/assistant/b12/claude_code_screens.md", "tool result from docs/audit/expansion/e7_tuning_effort.md"]}
+{"example": "v3r044/s2", "kind": "ask", "why": ["assistant message quotes f1_13:o04"]}
+{"example": "v3r052/s2", "kind": "ask", "why": ["assistant message quotes f1_13:m05", "tool message quotes f1_13:m05"]}
+{"example": "v3r056/s2", "kind": "ask", "why": ["tool message quotes f1_13:m05"]}
+{"example": "v3r057/s2", "kind": "ask", "why": ["tool message quotes f1_13:m05"]}
+{"example": "v3r079/s2", "kind": "nodoc", "why": ["tool message quotes f1_13:m05"]}
+{"example": "v3r095/s2", "kind": "theory", "why": ["tool result from docs/audit/assistant/f0_3_pmsm_params.md"]}
+{"example": "v3r107/s2", "kind": "spade", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "v3r110/s2", "kind": "spade", "why": ["tool result from docs/audit/expansion/e2_plecs_rpc.md"]}
+{"example": "v3r152/s2", "kind": "impossible", "why": ["tool result from docs/audit/assistant/f1_5_config_tools.md"]}
+{"example": "Q002-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q002-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q003-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/f1_9_cli_prompt.md"]}
+{"example": "Q003-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/f1_9_cli_prompt.md"]}
+{"example": "Q007-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/release/beta_install_proxy_2026-12-05.md", "tool result from docs/audit/release/v0.2.1_gates.md", "tool result from docs/audit/release/v0.2.2_gates.md"]}
+{"example": "Q007-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/release/beta_install_proxy_2026-12-05.md", "tool result from docs/audit/release/v0.2.1_gates.md", "tool result from docs/audit/release/v0.2.2_gates.md"]}
+{"example": "Q011-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f1_8_sessions.md", "tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q011-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f1_8_sessions.md", "tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q012-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q012-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q014-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q014-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q019-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q019-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e0_foundations.md"]}
+{"example": "Q020-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/t9_closure.md"]}
+{"example": "Q020-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/t9_closure.md"]}
+{"example": "Q021-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/e3_v2_plants.md", "tool result from docs/audit/assistant/s21_dc_perm_ex_v2_proposal.md"]}
+{"example": "Q021-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/e3_v2_plants.md", "tool result from docs/audit/assistant/s21_dc_perm_ex_v2_proposal.md"]}
+{"example": "Q022-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/e3_v2_plants.md"]}
+{"example": "Q022-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/e3_v2_plants.md"]}
+{"example": "Q027-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e8_rl_lab.md"]}
+{"example": "Q027-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e8_rl_lab.md"]}
+{"example": "Q028-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/e3_v2_plants.md"]}
+{"example": "Q028-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/e3_v2_plants.md"]}
+{"example": "Q037-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/f0_4_describe_plant.md"]}
+{"example": "Q037-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/f0_4_describe_plant.md"]}
+{"example": "Q044-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f0_3_pmsm_params.md", "tool result from docs/audit/assistant/golden_set.md", "tool result from docs/audit/expansion/t6_pmsm_env.md", "tool result from docs/audit/frontend/inventory_2026-11-12.md"]}
+{"example": "Q044-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f0_3_pmsm_params.md", "tool result from docs/audit/assistant/golden_set.md", "tool result from docs/audit/expansion/t6_pmsm_env.md", "tool result from docs/audit/frontend/inventory_2026-11-12.md"]}
+{"example": "Q045-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f0_4_describe_plant.md"]}
+{"example": "Q045-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f0_4_describe_plant.md"]}
+{"example": "Q050-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/frontend/inventory_2026-11-12.md"]}
+{"example": "Q050-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/frontend/inventory_2026-11-12.md"]}
+{"example": "Q058-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e1_gym_envs.md"]}
+{"example": "Q058-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e1_gym_envs.md"]}
+{"example": "Q061-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/plecs_om/b1_modelica_plants.md"]}
+{"example": "Q061-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/plecs_om/b1_modelica_plants.md"]}
+{"example": "Q064-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/t8_dab_prep.md", "tool result from docs/audit/plecs_om/a2_researcher_kit.md"]}
+{"example": "Q064-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/t8_dab_prep.md", "tool result from docs/audit/plecs_om/a2_researcher_kit.md"]}
+{"example": "Q066-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e6_buck.md"]}
+{"example": "Q066-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e6_buck.md"]}
+{"example": "Q075-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/plecs_om/a1_surrogate_from_plecs.md", "tool result from docs/audit/plecs_om/b3_om_fmu_spike.md", "tool result from docs/audit/plecs_om/b3_preregistration.md"]}
+{"example": "Q075-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/plecs_om/a1_surrogate_from_plecs.md", "tool result from docs/audit/plecs_om/b3_om_fmu_spike.md", "tool result from docs/audit/plecs_om/b3_preregistration.md"]}
+{"example": "Q077-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e2_plecs_rpc.md", "tool result from docs/audit/expansion/t9_closure.md"]}
+{"example": "Q077-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e2_plecs_rpc.md", "tool result from docs/audit/expansion/t9_closure.md"]}
+{"example": "Q079-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e2_plecs_rpc.md"]}
+{"example": "Q079-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e2_plecs_rpc.md"]}
+{"example": "Q083-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/plecs_om/b2_fmu_adapter.md"]}
+{"example": "Q083-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/plecs_om/b2_fmu_adapter.md"]}
+{"example": "Q087-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/plecs_om/b2_fmu_adapter.md"]}
+{"example": "Q087-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/plecs_om/b2_fmu_adapter.md"]}
+{"example": "Q094-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e5_surrogate.md"]}
+{"example": "Q094-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e5_surrogate.md"]}
+{"example": "Q102-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/b12/claude_code_screens.md"]}
+{"example": "Q102-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/b12/claude_code_screens.md"]}
+{"example": "Q111-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e10a_unknown_condition.md"]}
+{"example": "Q111-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e10a_unknown_condition.md"]}
+{"example": "Q112-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/claims/claims_audit_2026-11-16.md"]}
+{"example": "Q112-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/claims/claims_audit_2026-11-16.md"]}
+{"example": "Q113-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e10a_unknown_condition.md"]}
+{"example": "Q113-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e10a_unknown_condition.md"]}
+{"example": "Q114-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e10a_unknown_condition.md"]}
+{"example": "Q114-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e10a_unknown_condition.md"]}
+{"example": "Q118-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/release/ai_n40.md"]}
+{"example": "Q118-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/release/ai_n40.md"]}
+{"example": "Q119-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e10a_unknown_condition.md"]}
+{"example": "Q119-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/expansion/e10a_unknown_condition.md"]}
+{"example": "Q121-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/ai_n27_regen_preregistration.md"]}
+{"example": "Q121-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/ai_n27_regen_preregistration.md"]}
+{"example": "Q132-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/ai/dc_motor_residual_anomaly.md", "tool result from docs/audit/ai/dc_motor_residual_gate.md", "tool result from docs/audit/expansion/e14_residual_forecaster.md"]}
+{"example": "Q132-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/ai/dc_motor_residual_anomaly.md", "tool result from docs/audit/ai/dc_motor_residual_gate.md", "tool result from docs/audit/expansion/e14_residual_forecaster.md"]}
+{"example": "Q133-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/ai/dc_motor_residual_gate.md", "tool result from docs/audit/ai/e11a_igbt_data_audit.md"]}
+{"example": "Q133-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/ai/dc_motor_residual_gate.md", "tool result from docs/audit/ai/e11a_igbt_data_audit.md"]}
+{"example": "Q147-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/expansion/e7_tuning_studio.md"]}
+{"example": "Q147-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/expansion/e7_tuning_studio.md"]}
+{"example": "Q154-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q154-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q155-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q155-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q156-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q156-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q157-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q157-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q159-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/c2000/ai_n26_sample_rate.md", "tool result from docs/audit/c2000/report.md"]}
+{"example": "Q159-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/c2000/ai_n26_sample_rate.md", "tool result from docs/audit/c2000/report.md"]}
+{"example": "Q166-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q166-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q174-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/ai_n55_robustness_criteria.md", "tool result from docs/audit/assistant/f1_3_loop_policy.md", "tool result from docs/audit/assistant/f1_7_catalog.md", "tool result from docs/audit/assistant/platform_eval_criteria.md"]}
+{"example": "Q174-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/ai_n55_robustness_criteria.md", "tool result from docs/audit/assistant/f1_3_loop_policy.md", "tool result from docs/audit/assistant/f1_7_catalog.md", "tool result from docs/audit/assistant/platform_eval_criteria.md"]}
+{"example": "Q175-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/f1_3_loop_policy.md", "tool result from docs/audit/b3/v4_mcp_client_test.md"]}
+{"example": "Q175-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/f1_3_loop_policy.md", "tool result from docs/audit/b3/v4_mcp_client_test.md"]}
+{"example": "Q184-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/b3/v4_mcp_client_test.md"]}
+{"example": "Q184-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/b3/v4_mcp_client_test.md"]}
+{"example": "Q185-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f1_8_sessions.md"]}
+{"example": "Q185-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f1_8_sessions.md"]}
+{"example": "Q186-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q186-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']"]}
+{"example": "Q188-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/latency_2026-12-06.md", "tool result from docs/audit/frontend/assistant_polish_2026-11-12.md"]}
+{"example": "Q188-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/latency_2026-12-06.md", "tool result from docs/audit/frontend/assistant_polish_2026-11-12.md"]}
+{"example": "Q191-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/b12_recheck_2026-12-05.md", "tool result from docs/audit/assistant/b12_recheck_2026-12-05/claude_code_screens.md"]}
+{"example": "Q191-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/AI_TECHNICAL_AUDIT.md, which quotes ['f1_12:o04', 'f1_13:c03']", "tool result from docs/audit/assistant/b12_recheck_2026-12-05.md", "tool result from docs/audit/assistant/b12_recheck_2026-12-05/claude_code_screens.md"]}
+{"example": "Q195-en-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f1_6_objective.md", "tool result from docs/audit/assistant/f1_9_cli_prompt.md"]}
+{"example": "Q195-es-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/f1_6_objective.md", "tool result from docs/audit/assistant/f1_9_cli_prompt.md"]}
+{"example": "Q196-en-expert-clean/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/b12_recheck_2026-12-05/claude_code_screens.md", "tool result from docs/audit/assistant/demo_fixes.md"]}
+{"example": "Q196-es-novice-typos/s0", "kind": "platform", "why": ["tool result from docs/audit/assistant/b12_recheck_2026-12-05/claude_code_screens.md", "tool result from docs/audit/assistant/demo_fixes.md"]}
