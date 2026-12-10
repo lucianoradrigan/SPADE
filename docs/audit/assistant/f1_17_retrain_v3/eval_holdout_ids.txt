@@ -1,5 +1,5 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 1663 texts; banks: f1_11, f1_12, f1_13, platform_test, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7
+# 1699 texts; banks: f1_11, f1_12, f1_13, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -1663,3 +1663,39 @@ robustness_v7	p13	¿Qué plantas de SPADE aceptan el controlador MPC?
 robustness_v7	p14	¿Qué página de SPADE entrena agentes DQN o DDPG?
 robustness_v7	p15	¿Qué tipo de trabajo entrena un clasificador en SPADE?
 robustness_v7	p16	¿En qué archivo está la página del motor DC?
+r4_explain_first	r4e01	Why does a three-phase inverter need a DC-link capacitor?
+r4_explain_first	r4e02	How does a speed observer help a drive without an encoder?
+r4_explain_first	r4e03	What is the role of the integrator in a current controller?
+r4_explain_first	r4e04	Why do switching harmonics appear at multiples of the carrier frequency?
+r4_explain_first	r4e05	How does load inertia change the tuning of a speed loop?
+r4_explain_first	r4e06	What makes a synchronous buck more efficient than a diode buck?
+r4_explain_first	r4e07	¿Por qué un inversor trifásico necesita un condensador en el enlace DC?
+r4_explain_first	r4e08	¿Cómo ayuda un observador de velocidad a un accionamiento sin encoder?
+r4_explain_first	r4e09	¿Qué papel cumple el integrador en un controlador de corriente?
+r4_explain_first	r4e10	¿Por qué aparecen armónicos de conmutación en múltiplos de la portadora?
+r4_explain_first	r4e11	¿Cómo cambia la inercia de la carga el ajuste de un lazo de velocidad?
+r4_explain_first	r4e12	¿Qué hace más eficiente a un buck síncrono que uno con diodo?
+r4_explain_first	r4q01	For each trained model, what details does SPADE's registry page list?
+r4_explain_first	r4q02	How does the Tuning Studio compare candidates with the baseline?
+r4_explain_first	r4q03	What does the Edge Deployment page offer for the TI C2000?
+r4_explain_first	r4q04	What checks does PLECS Plant Studio run before publishing an FMU?
+r4_explain_first	r4q05	How does the Transfer Learning wizard validate a model?
+r4_explain_first	r4q06	What does the Monitoring page show about the motor status?
+r4_explain_first	r4q07	Para cada modelo entrenado, ¿qué detalles lista la página de registro de SPADE?
+r4_explain_first	r4q08	¿Cómo compara Tuning Studio a los candidatos con la línea base?
+r4_explain_first	r4q09	¿Qué ofrece la página Edge Deployment para la TI C2000?
+r4_explain_first	r4q10	¿Qué verificaciones hace PLECS Plant Studio antes de publicar una FMU?
+r4_explain_first	r4q11	¿Cómo valida un modelo el asistente de Transfer Learning?
+r4_explain_first	r4q12	¿Qué muestra la página Monitoring sobre el estado del motor?
+r4_explain_first	r4o01	What can SPADE do for someone tuning a DC drive?
+r4_explain_first	r4o02	What does SPADE offer for fault diagnosis?
+r4_explain_first	r4o03	What can I do with SPADE's reinforcement learning tools?
+r4_explain_first	r4o04	What does SPADE offer for power converters?
+r4_explain_first	r4o05	How can SPADE help me bring a PLECS model in?
+r4_explain_first	r4o06	What does SPADE give me for deploying a model on a board?
+r4_explain_first	r4o07	¿Qué puede hacer SPADE por alguien que ajusta un accionamiento DC?
+r4_explain_first	r4o08	¿Qué ofrece SPADE para el diagnóstico de fallas?
+r4_explain_first	r4o09	¿Qué puedo hacer con las herramientas de aprendizaje por refuerzo de SPADE?
+r4_explain_first	r4o10	¿Qué ofrece SPADE para convertidores de potencia?
+r4_explain_first	r4o11	¿Cómo me ayuda SPADE a traer un modelo de PLECS?
+r4_explain_first	r4o12	¿Qué me da SPADE para desplegar un modelo en una placa?

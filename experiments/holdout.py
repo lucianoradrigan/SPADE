@@ -81,6 +81,9 @@ def reserved(dataset: str) -> list:
     for bank, name in ROBUSTNESS.items():
         for c in json.loads((AUDIT / name).read_text())["conversations"]:
             out += [(bank, c["id"], t) for t in c.get("turns", []) if isinstance(t, str)]
+    r4 = AUDIT / "r4_explain_first_requests.json"  # round 2026-12-10, R4
+    if r4.exists():
+        out += [("r4_explain_first", q["id"], q["text"]) for q in json.loads(r4.read_text())["requests"]]
     ms = AUDIT / "model_selection_2026-12-08/requests.json"
     if ms.exists():
         for c in json.loads(ms.read_text())["conversations"]:
