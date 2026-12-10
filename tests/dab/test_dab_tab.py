@@ -27,7 +27,7 @@ def test_bridge_waveform_duty_matches_the_inner_shift(d):
 def test_dab_tab_shows_the_diagram_and_empty_states():
     at = AppTest.from_file(APP_PATH, default_timeout=180)
     at.run()
-    at.switch_page("pages/dcdc_converters.py").run()
+    at.switch_page("app_pages/dcdc_converters.py").run()
     assert not at.exception and [t.label for t in at.tabs][:2] == ["Buck", "DAB"]
     at.selectbox(key="dab_strategy").set_value("SPS").run()
     assert at.slider(key="dab_d1").disabled and at.slider(key="dab_d2").disabled

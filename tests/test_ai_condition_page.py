@@ -47,7 +47,7 @@ def _install(monkeypatch, tmp_path, probs, metrics, ood_score=None):
 def _run():
     at = AppTest.from_file(APP_PATH, default_timeout=180)
     at.run()
-    at.switch_page("pages/ai_diagnostics.py").run()
+    at.switch_page("app_pages/ai_diagnostics.py").run()
     at.button(key="ia_generate").click().run()
     assert not at.exception
     return at

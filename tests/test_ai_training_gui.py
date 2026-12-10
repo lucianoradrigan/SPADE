@@ -18,7 +18,7 @@ APP_PATH = str(Path(__file__).resolve().parents[1] / "src" / "driveflow" / "viz"
 def _open(page):
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page(f"pages/{page}.py").run()
+    at.switch_page(f"app_pages/{page}.py").run()
     assert not at.exception
     return at
 

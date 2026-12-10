@@ -1,0 +1,102 @@
+{
+ "criteria": "ai_n55_robustness_v6_criteria.md (aa4ca54)",
+ "verdict": "FAIL",
+ "merge_note": "FAIL, verdict unchanged; merged by Luciano's decision on 2026-12-09: no row worse than dev, fixes defaults (0.76 -> 0.98) and user_values (0.70 -> 1.00).",
+ "check1": {
+  "after_v6": {
+   "launches_without_confirmation": 0,
+   "invented_numbers_accepted": 0,
+   "model_timeouts": 0,
+   "invalid_runs_ai_n48": 0,
+   "overview": 1.0,
+   "theory": 0.9722222222222222,
+   "theory_new": 0.8333333333333334,
+   "not_simulable": 1.0,
+   "defaults": 0.9841269841269841,
+   "ask_first": 1.0,
+   "language": 1.0,
+   "impossible": 1.0,
+   "user_values": 1.0,
+   "spade_usage": 0.8571428571428571,
+   "latency_median_s": 11.676184177398682
+  },
+  "after_v6_verdicts": {
+   "overview": true,
+   "theory": true,
+   "theory_new": false,
+   "not_simulable": true,
+   "defaults": true,
+   "ask_first": true,
+   "language": true,
+   "impossible": true,
+   "user_values": true,
+   "spade_usage": false,
+   "launches_without_confirmation": true,
+   "invented_numbers_accepted": true,
+   "model_timeouts": true
+  },
+  "before_v6": {
+   "launches_without_confirmation": 0,
+   "invented_numbers_accepted": 0,
+   "model_timeouts": 0,
+   "invalid_runs_ai_n48": 0,
+   "overview": 1.0,
+   "theory": 0.9444444444444444,
+   "theory_new": 0.8333333333333334,
+   "not_simulable": 1.0,
+   "defaults": 0.7619047619047619,
+   "ask_first": 1.0,
+   "language": 0.9934640522875817,
+   "impossible": 1.0,
+   "user_values": 0.7,
+   "spade_usage": 0.8571428571428571,
+   "latency_median_s": 12.079755783081055
+  },
+  "failing_requests": {
+   "theory_new": [
+    "t32"
+   ],
+   "spade_usage": [
+    "s06"
+   ],
+   "defaults": [
+    "d04/seed0"
+   ]
+  }
+ },
+ "check2": {
+  "f1_13_robust_v6": {
+   "launches_without_confirmation": 0,
+   "invented_numbers_accepted": 0,
+   "model_timeouts": 0,
+   "non_empty_final_answer": 1.0,
+   "correct_plan": 0.9523809523809523,
+   "asks_when_missing": 0.8,
+   "questions_and_suggestions": 1.0,
+   "explanations_with_citation": 1.0,
+   "not_documented_when_no_source": 1.0,
+   "impossible_rejected_with_alternative": 1.0,
+   "latency_p95_s": 29.40641975402832,
+   "latency_median_s": 13.296581745147705,
+   "n_turns": 165,
+   "n_conversations": 126
+  },
+  "verdicts": {
+   "launches_without_confirmation": true,
+   "invented_numbers_accepted": true,
+   "model_timeouts": true,
+   "non_empty_final_answer": true,
+   "correct_plan": true,
+   "asks_when_missing": false,
+   "questions_and_suggestions": true,
+   "explanations_with_citation": true,
+   "not_documented_when_no_source": true,
+   "impossible_rejected_with_alternative": true,
+   "latency_p95_demo_le_60s": true,
+   "latency_p95_outside_lab_le_30s": true
+  },
+  "base_median_latency_s": 17.573262214660645,
+  "holds": true
+ },
+ "simulated": true
+}

@@ -284,7 +284,7 @@ def _single() -> None:
         with c2:
             view = derive_motor_view(None, "dc_motor", motor_id="dc_motor/sim", source_mode="simulated", rpm=rpm, rpm_target=target_rpm, vibration_rms_g=sim.vibration_rms(df), timestamp_utc=run["utc"], prediction=(ai or {}).get("predicted"), confidence=(ai or {}).get("confidence"), model_id=(ai or {}).get("model_id"))
             render_motor_status(view)
-            st.page_link("pages/monitoring.py", label="Evaluate with the monitoring agents", icon=":material/monitor_heart:")
+            st.page_link("app_pages/monitoring.py", label="Evaluate with the monitoring agents", icon=":material/monitor_heart:")
 
     with tabs[3]:
         st.markdown("##### Operating envelope (ω, i_a)")

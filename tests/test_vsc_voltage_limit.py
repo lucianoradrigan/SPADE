@@ -56,7 +56,7 @@ def test_vsc_page_warns_and_limits():
     app = str(Path(__file__).resolve().parents[1] / "src" / "driveflow" / "viz" / "app.py")
     at = AppTest.from_file(app, default_timeout=300)
     at.run()
-    at.switch_page("pages/vsc_dpc.py").run()
+    at.switch_page("app_pages/vsc_dpc.py").run()
     at.slider(key="dpc_magnitude_slider").set_value(150.0).run()
     at.slider(key="dpc_duration_slider").set_value(0.05).run()
     at.button(key="dpc_run_button").click().run()

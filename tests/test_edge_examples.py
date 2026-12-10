@@ -143,7 +143,7 @@ class TestPage:
     def _open():
         at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "src" / "driveflow" / "viz" / "app.py"), default_timeout=120)
         at.run()
-        at.switch_page("pages/edge_deployment.py").run()
+        at.switch_page("app_pages/edge_deployment.py").run()
         return at
 
     def test_every_board_shows_code_and_tutorial(self):

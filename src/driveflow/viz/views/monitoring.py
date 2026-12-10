@@ -157,4 +157,4 @@ def render() -> None:
             alerts_table(alert_log_frame(history))
         else:
             st.caption("Nothing recorded yet — click Run monitoring.")
-        st.page_link("pages/alert_history.py", label="Open the full alert history", icon=":material/list_alt:")
+        st.page_link("app_pages/alert_history.py", label="Open the full alert history", icon=":material/list_alt:")

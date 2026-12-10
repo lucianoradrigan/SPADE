@@ -44,7 +44,7 @@ def _install(monkeypatch, tmp_path, threshold, gate_s=None):
 def _diagnostics():
     at = AppTest.from_file(APP_PATH, default_timeout=240)
     at.run()
-    at.switch_page("pages/ai_diagnostics.py").run()
+    at.switch_page("app_pages/ai_diagnostics.py").run()
     at.button(key="ia_generate").click().run()
     assert not at.exception
     return at
@@ -78,7 +78,7 @@ def test_above_threshold_state(monkeypatch, tmp_path):
 def test_vsc_keeps_its_forecaster_panel():
     at = AppTest.from_file(APP_PATH, default_timeout=240)
     at.run()
-    at.switch_page("pages/ai_diagnostics.py").run()
+    at.switch_page("app_pages/ai_diagnostics.py").run()
     at.selectbox(key="ia_domain").set_value("vsc_dpc").run()
     at.button(key="ia_generate").click().run()
     assert not at.exception and "Forecast residual" not in _text(at)

@@ -21,7 +21,7 @@ APP_PATH = str(ROOT / "src" / "driveflow" / "viz" / "app.py")
 def _page(name: str) -> AppTest:
     at = AppTest.from_file(APP_PATH, default_timeout=180)
     at.run()
-    at.switch_page(f"pages/{name}.py").run()
+    at.switch_page(f"app_pages/{name}.py").run()
     return at
 
 

@@ -71,7 +71,7 @@ def _text(at):
 def test_ai_diagnostics_labels_a_ball_prediction():
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page("pages/ai_diagnostics.py").run()
+    at.switch_page("app_pages/ai_diagnostics.py").run()
     at.selectbox(key="ia_fault_type").set_value("ball").run()
     at.button(key="ia_generate").click().run()
     assert not at.exception
@@ -81,7 +81,7 @@ def test_ai_diagnostics_labels_a_ball_prediction():
 def test_model_registry_shows_the_limitation_for_every_ball_cage_run():
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page("pages/model_registry.py").run()
+    at.switch_page("app_pages/model_registry.py").run()
     assert not at.exception
     table = next(d.value for d in at.dataframe if "class limitation" in getattr(d.value, "columns", []))
     flagged = set(table.loc[table["class limitation"] == SYNTHETIC_LABEL, "run"])

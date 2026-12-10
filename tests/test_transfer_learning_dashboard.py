@@ -20,7 +20,7 @@ APP_PATH = str(Path(__file__).resolve().parents[1] / "src" / "driveflow" / "viz"
 def _open(domain="dc_motor"):
     at = AppTest.from_file(APP_PATH, default_timeout=300)
     at.run()
-    at.switch_page("pages/transfer_learning.py").run()
+    at.switch_page("app_pages/transfer_learning.py").run()
     if domain != "dc_motor":
         at.selectbox(key="tl_domain").set_value(domain).run()
     return at
