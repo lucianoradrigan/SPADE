@@ -108,14 +108,14 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
-                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True}
+                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "deterministic_routes": False}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
               "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
-              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False}
+              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "deterministic_routes": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -174,6 +174,13 @@ _SPADE_SOURCE = re.compile(r"(configs/|docs/|README|\.ya?ml\b|\.md\b|\b(Fuente|S
 THEORY_LABEL = {"es": "Contexto general (no es documentación de SPADE):", "en": "General background (not SPADE's documentation):"}
 
 #: AI-N55: a question about general theory (how / why / what is …) that does not name SPADE or one of its findings
+#: R3 item 4: an explicit request to simulate or run (a question about a topic is not one)
+_SIMULATE_VERB = re.compile(r"\b(?:simulat\w*|simul[ae]\w*|run|corr[ea]\w*|ejecut\w*|launch\w*|lanz\w*)\b", re.I)
+#: R3 item 4: the overview question, alone (a question about one page or one topic takes the model path)
+_OVERVIEW_Q = re.compile(r"^\W*(?:(?:hi|hello|hola)\W+)?(?:how\s+does\s+spade\s+work|what\s+can\s+(?:i|you)\s+(?:simulate|do)(?:\s+(?:with|in)\s+spade)?|"
+                         r"what\s+(?:does|can)\s+spade\s+(?:do|offer|simulate)|what\s+is\s+spade|"
+                         r"c[oó]mo\s+funciona\s+spade|qu[eé]\s+(?:puedo|se\s+puede)\s+(?:simular|hacer)(?:\s+(?:con|en)\s+spade)?|"
+                         r"qu[eé]\s+(?:hace|ofrece|simula)\s+spade|qu[eé]\s+es\s+spade)\W*$", re.I)
 _THEORY_Q = re.compile(r"^\W*(what\s+is|what\s+are|what'?s|how\s+does|how\s+do|how\s+is|why|explain|describe|difference|what\s+is\s+the\s+difference|"
                        r"qu[eé]\s+es|qu[eé]\s+son|c[oó]mo\s+funciona|c[oó]mo\s+se|por\s+qu[eé]|expl[ií]ca|expl[ií]came|describe|cu[aá]l\s+es\s+la\s+diferencia|diferencia|"
                        # AI-N55 v2 (post-hoc, from t04 of the first check): more ways to ask the same
@@ -438,6 +445,10 @@ class Agent:
         user_text = next((m["content"] for m in reversed(self.messages) if m["role"] == "user"), "")
         asks_spade = self.guards["nudge_docs"] and self._spade_reference(user_text)
         nudged: set = set()
+        if self.guards.get("deterministic_routes") and not self.state.confirmation:
+            det = self._deterministic_route(res, user_text, asks_spade)
+            if det is not None:
+                return det
         while True:
             if res.model_calls >= self.limits["max_model_calls_per_turn"]:
                 return self._stop(res, "max_model_calls_per_turn")
@@ -541,6 +552,43 @@ class Agent:
                     return self._stop(res, "errors")
             if done_kind and self.guards.get("proposal_fixed_text"):
                 return self._fixed_answer(res, done_kind, asks_spade, user_text)
+
+    def _deterministic_route(self, res: TurnResult, user_text: str, asks_spade: bool) -> TurnResult | None:
+        """R3 item 4 (round 2026-12-10, Luciano's D5): when the answer is already a card, the turn runs the same tools
+        without a model call: "how does SPADE work / what can I simulate" (explain_spade "SPADE"), and a request to
+        simulate something SPADE does not simulate (recommend_plant; the harness then shows SPADE's sentence naming the
+        substitutes, as on the model path). Guards, confirmation and safety texts are the same; any other request, or
+        any doubt, takes the model path."""
+        if self.state.proposal is not None or self.state.jobs or len([m for m in self.messages if m["role"] == "user"]) > 1:
+            return None
+        block = getattr(self, "_turn_block", None) or {}
+        if block.get("kind") == "not_simulable" and not getattr(self, "_theory_q", False) and _SIMULATE_VERB.search(user_text or ""):
+            route, calls = "not_simulable", [ToolCall("set_mode", {"mode": "configuration"}, "spade-det-1"),
+                                             ToolCall("recommend_plant", {"description": user_text}, "spade-det-2")]
+        elif _OVERVIEW_Q.match(user_text or ""):
+            route, calls = "overview", [ToolCall("set_mode", {"mode": "question"}, "spade-det-1"), ToolCall("explain_spade", {"topic": "SPADE"}, "spade-det-2")]
+        else:
+            return None
+        self.messages.append({"role": "assistant", "content": "", "tool_calls": [c.to_message() for c in calls]})
+        for call in calls:
+            res.tool_calls += 1
+            self._emit(ev.ToolCallEvent(phase="start", tool=call.name))
+            result, failed = self._execute(call)
+            self._emit(ev.ToolCallEvent(phase="end", tool=call.name, ok=not failed))
+            self._emit_outcome(call.name, result, failed)
+            self._tool_message(call, result)
+            if failed:
+                return None if res.tool_calls == 1 else self._final_answer(res, "final", stopped=None)
+        self.trace.add("deterministic_route", route=route)
+        res.text = ""
+        self.messages.append({"role": "assistant", "content": ""})
+        self._postprocess(res, asks_spade or route == "overview", user_text)
+        if not res.text.strip():
+            from driveflow.assistant import answer
+
+            res.text = answer.CARD_ONLY[getattr(self, "lang", None) or answer.language(user_text)]
+        self.messages[-1]["content"] = res.text
+        return res
 
     def _execute(self, call: ToolCall) -> tuple[dict, bool]:
         if call.error:
