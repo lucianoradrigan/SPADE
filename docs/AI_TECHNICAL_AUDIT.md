@@ -273,6 +273,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N54 | Medium | Cloud mode stops with OpenAI-compatible providers | **Corrected after v0.3.0b1 (2026-12-06; in v0.3.0b2)** (§13.27): after an empty model reply (no text, no tool calls), the next Chat Completions request carried an assistant message with `content: null` and no `tool_calls`. Ollama's /v1 refused it (HTTP 400 "invalid message content type: <nil>"), and the turn ended in an error. OpenAI's API requires content in that case too. Now such a message goes as `""`. `tests/assistant/test_ai_n54_openai_empty_assistant.py` |
 | AI-N55 | Medium | The assistant could not say how SPADE works, refused general theory, and asked for made-up values on a request it cannot simulate | **Fix under check (2026-12-07, branch `feat/assistant-robustness`)** (§13.28): no catalog entry for SPADE as a whole (the cards showed the model's own note, an audit table and a planning document quoting the system prompt); general theory answered "not documented"; for an induction motor the model asked for nominal values instead of naming the substitutes. Pre-registered check: `docs/audit/assistant/ai_n55_robustness_criteria.md`. `tests/assistant/test_ai_n55_robustness.py` |
 | AI-N56 | Low | The assistant answered in Spanish to requests in English, and SPADE's language detector read short Spanish follow-ups and the Run button as English | **Fix under check (2026-12-07, branch `feat/assistant-robustness`)** (§13.29): one language per conversation (`answer.turn_language`), a runtime note every turn, SPADE's fixed sentences in that language. `tests/assistant/test_ai_n56_language.py` |
+| AI-N57 | Low | The registered "not documented" pattern misses common wordings ("SPADE does not document …", "does not contain information about …"); F1.13's not-documented row passes through the "No documentation found" card, so the answer's text is hardly checked | **Open, documented (2026-12-10)** (§13.30): instrument kept unchanged for the 2026-12-09 round; a corrected check is reported apart, post-hoc |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1231,3 +1232,25 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - The fixed sentences use the conversation's language.
   - No other text of the prompt changed.
 - **Tests:** `tests/assistant/test_ai_n56_language.py`. The test of the Run-button sentence, which expected English after a Spanish request, now expects Spanish.
+
+### 13.30 AI-N57 — the "not documented" check misses common wordings · **Low** · **Open, documented (2026-12-10)**
+
+- **Found:** 2026-12-10, while sampling the v3 retraining data.
+  - The same narrow pattern in the sampler rejected 11 of the first 16 correct "not documented" answers, for example "SPADE does not document importing Simulink models." (`docs/audit/assistant/platform_retrain_v3_criteria.md`, deviation of 2026-12-10).
+  - Luciano asked whether the same check is used in measurements. It is.
+- **Where the pattern lives:** `core/loop._NODOC` is "no lo tengo documentado", "not documented", "no está documentad…", "sin documentación" or "no documenta". It is used by:
+  - F1.13's not-documented row (`experiments/report_f1_11_benchmark.py`, with the "No documentation found" / "Not in SPADE's catalog" card as an alternative);
+  - the robustness scoring (`NODOC`, for theory and, in v7, `not_documented_new`);
+  - the runtime guards that react to "not documented" (`nodoc_rule`).
+- **Measured, post-hoc** (F1.13 not-documented units; the wider pattern is `guardrails._NOT_DOCUMENTED`, branch `feat/assistant-robustness-v7`):
+
+  | Run | Units | The text matches the registered pattern | Pass only by the card | Say "not documented" only in the wider pattern |
+  |---|---|---|---|---|
+  | `base` | 12 | 3 | 9 | 6 |
+  | `f1_13_robust_v6` | 12 | 0 | 12 | 3 |
+
+  The row's verdicts do not change, because the card carries them. What the check really measures is that SPADE's tool found nothing, not what the answer says.
+- **Decision (Luciano 2026-12-10):** the instrument is not changed in the middle of the round.
+  - The measurements of v3 and v7 use the registered check.
+  - A corrected check is reported apart, as post-hoc, and never changes a verdict.
+- **Open:** whether to widen the pattern (runtime and scoring), and with which pre-registered re-check. Luciano decides.
