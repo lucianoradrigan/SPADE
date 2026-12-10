@@ -118,7 +118,6 @@ def backend(out: str, seeds: list[int]) -> None:
 
 def browser(out: str) -> None:
     import os
-    import shutil
     import socket
     import subprocess
     import tempfile
@@ -131,8 +130,8 @@ def browser(out: str) -> None:
     port = s.getsockname()[1]
     s.close()
     env = {**os.environ, "SPADE_WORKSPACE": tempfile.mkdtemp(prefix="spade_r2_gui_"), "TF_CPP_MIN_LOG_LEVEL": "3"}
-    exe = shutil.which("spade")
-    cmd = [exe, "gui", "--port", str(port)] if exe else [sys.executable, "-m", "driveflow.spade_cli", "gui", "--port", str(port)]
+    # this checkout's code (PYTHONPATH), never another installed `spade`
+    cmd = [sys.executable, "-m", "driveflow.spade_cli", "gui", "--port", str(port)]
     proc = subprocess.Popen(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     base = f"http://127.0.0.1:{port}"
     try:
