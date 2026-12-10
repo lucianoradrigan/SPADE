@@ -107,3 +107,42 @@ def test_selective_thinking_is_off_only_in_undetermined_and_question_mode():
                         reply("¿Lanzo?"))
     b.user_turn(USER)
     assert client_b.thinks[0] is None
+
+
+# Luciano's D4 of 2026-12-09: the fixed sentence follows the language of the user's LAST message; only a message too short
+# to tell (answer.MIN_WORDS_FOR_LANGUAGE) keeps the conversation's language.
+EN_USER = "Simulate the stock DC motor with PI at 100 rad/s for 0.1 s."
+
+
+def _two_turns(first, second):
+    a, client = agent(reply("Do you want me to set it up?" if first == EN_USER else "¿Quieres que lo prepare?"),
+                      reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")),
+                      reply("never requested"), proposal_fixed_text=True, language_note=True)
+    a.user_turn(first)
+    res = a.user_turn(second)
+    assert a.state.proposal is not None and client.position == 3  # the fourth reply is never requested
+    return res
+
+
+def test_d4_an_english_conversation_answered_ok_keeps_english():
+    from driveflow.assistant import answer
+
+    assert answer.MIN_WORDS_FOR_LANGUAGE == 3
+    assert _two_turns(EN_USER, "ok").text == FIXED_TEXT["proposal"]["en"]
+
+
+def test_d4_a_spanish_conversation_that_switches_to_english_gets_english():
+    res = _two_turns(USER, "Now please propose it with these values for me.")
+    assert res.text == FIXED_TEXT["proposal"]["en"]
+
+
+def test_d4_a_last_message_in_spanish_gets_spanish():
+    res = _two_turns(EN_USER, "Sí, por favor, prepara la propuesta con esos valores.")
+    assert res.text == FIXED_TEXT["proposal"]["es"]
+
+
+def test_d4_short_replies_keep_the_conversations_language():
+    from driveflow.assistant import answer
+
+    for short in ("ok", "sí", "dale", "RUN", "/run", "ok 👍"):
+        assert answer.turn_language(short, "es") == "es" and answer.turn_language(short, "en") == "en", short

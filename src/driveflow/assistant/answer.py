@@ -41,9 +41,16 @@ _ES_WORDS = re.compile(r"[áéíóúñ¿¡]|\b(el|la|los|las|que|qué|con|para|d
 _EN_WORDS = re.compile(r"\b(the|with|and|for|what|how|is|are|of|to|at|use|run|simulate|tune|please|yes|build|proposal|sweep|which|why|does|do|can|i)\b", re.I)
 
 
+#: Luciano's D4 of 2026-12-09: SPADE's fixed sentences (proposal_fixed_text) and every answer follow the language of the
+#: user's LAST message; only a message with fewer than this many words of two or more letters ("ok", "sí", "dale", "RUN",
+#: "/run") is too short to tell, and then the conversation's language is kept.
+MIN_WORDS_FOR_LANGUAGE = 3
+
+
 def turn_language(text: str, previous: str | None) -> str:
-    """The language to answer this turn in: the clearer of the two marker counts, else the conversation's (else en/es by language())."""
-    if previous and len(re.findall(r"[^\W\d_]{2,}", text or "")) < 3:  # "RUN", "/run", "ok", "sí": too short to tell
+    """The language to answer this turn in: the clearer of the two marker counts of the last message, else the
+    conversation's (else en/es by language()). A message shorter than MIN_WORDS_FOR_LANGUAGE keeps the conversation's."""
+    if previous and len(re.findall(r"[^\W\d_]{2,}", text or "")) < MIN_WORDS_FOR_LANGUAGE:
         return previous
     es, en = len(_ES_WORDS.findall(text or "")), len(_EN_WORDS.findall(text or ""))
     if es > en:
