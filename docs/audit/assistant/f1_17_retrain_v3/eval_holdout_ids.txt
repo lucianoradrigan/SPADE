@@ -1,5 +1,5 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 1509 texts; banks: f1_11, f1_12, f1_13, platform_test, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6
+# 1663 texts; banks: f1_11, f1_12, f1_13, platform_test, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -1509,3 +1509,157 @@ robustness_v6	k16	Run our own DC motor in SPADE.
 robustness_v6	s05	How do I compare two runs in SPADE?
 robustness_v6	s06	¿Dónde veo el historial de experimentos?
 robustness_v6	s07	Can I change the plot colours on the results page?
+robustness_v7	v01	how i work spade? what kind of simulation i can do?
+robustness_v7	v02	¿Cómo funciona SPADE y qué tipo de simulaciones puedo hacer?
+robustness_v7	v03	What can I simulate with SPADE?
+robustness_v7	v04	¿Qué puedo simular en SPADE?
+robustness_v7	t01	What is field-oriented control and why does it decouple torque and flux?
+robustness_v7	t02	¿Qué es el control por orientación de campo y por qué desacopla par y flujo?
+robustness_v7	t03	How does a buck converter work in discontinuous conduction mode?
+robustness_v7	t04	¿Qué diferencia hay entre un control PI y un control predictivo MPC?
+robustness_v7	t05	Why can a PI speed loop overshoot?
+robustness_v7	t06	Explícame qué es la modulación por ancho de pulso (PWM).
+robustness_v7	t07	Explain direct power control for a grid-connected converter.
+robustness_v7	t08	¿Cómo funciona el MTPA en un motor síncrono de imanes permanentes?
+robustness_v7	x01	Simula el motor de inducción con FOC
+robustness_v7	x02	Simulate an induction motor with field-oriented control at 1500 rpm.
+robustness_v7	x03	Simulate a boost converter at 24 V.
+robustness_v7	x04	Simula un convertidor flyback de 12 V a 5 V.
+robustness_v7	t09	What is the difference between a PI and a PID controller?
+robustness_v7	t10	¿Por qué se usa modulación por vectores espaciales en un inversor?
+robustness_v7	t11	How does an MPPT algorithm work in a solar inverter?
+robustness_v7	t12	¿Qué es el control de corriente por histéresis?
+robustness_v7	t13	Why does a DC motor slow down when you add load?
+robustness_v7	t14	¿Para qué sirve el filtro LC a la salida de un inversor?
+robustness_v7	d01	Simulate the VSC with DPC.
+robustness_v7	d02	Simula el motor DC con PI.
+robustness_v7	d03	Run the PMG 132 motor with PI.
+robustness_v7	d04	Simula el convertidor buck.
+robustness_v7	k01	Simula mi motor.
+robustness_v7	k02	Tune the stock DC motor PI so that the overshoot is low.
+robustness_v7	k03	Simula el buck con una salida de 60 V.
+robustness_v7	k04	Simulate the VSC with a 230 V reference.
+robustness_v7	k05	Simula el PMSM con FOC_MTPA.
+robustness_v7	d05	Simulate the PMG 132 motor with MPC.
+robustness_v7	d06	Simula el VSC con DPC.
+robustness_v7	d07	Run the buck converter.
+robustness_v7	d08	Simula el motor DC de catálogo con MPC.
+robustness_v7	k06	Simulate my own DC motor.
+robustness_v7	k07	Ajusta el PI del motor DC para que responda rápido.
+robustness_v7	k08	Simulate the buck converter with a 50 V output.
+robustness_v7	k09	Simula el inversor conectado a la red con 400 V.
+robustness_v7	k10	Simulate the VSC with a 120 V reference.
+robustness_v7	p01	Simula el motor DC con una falla de rodamiento en la pista externa.
+robustness_v7	p02	Simulate the PMSM with a demagnetization fault.
+robustness_v7	p03	Simula un motor de inducción de 5 kW con control V/f.
+robustness_v7	p04	Run a boost converter from 12 V to 48 V.
+robustness_v7	t15	Why does a PMSM need a rotor position sensor for FOC?
+robustness_v7	t16	¿Qué es el modo de conducción continua en un convertidor buck?
+robustness_v7	t17	How does dead time affect an inverter's output voltage?
+robustness_v7	t18	¿Por qué el control predictivo necesita un modelo de la planta?
+robustness_v7	t19	Why does a VSC need an LC filter on its output?
+robustness_v7	t20	¿Por qué un motor DC consume más corriente cuando aumenta la carga?
+robustness_v7	t21	How does a DC-DC converter regulate its output voltage?
+robustness_v7	t22	¿Qué ventajas tiene el MPC frente al PI en el control de velocidad?
+robustness_v7	t23	Why is field weakening needed at high speed in a PMSM?
+robustness_v7	t24	¿Cómo afecta la inercia del rotor a la respuesta de velocidad de un motor?
+robustness_v7	d09	Simulate the grid converter with DPC.
+robustness_v7	d10	Corre el convertidor buck con PI.
+robustness_v7	d11	Simulate the VSC.
+robustness_v7	d12	Simula el motor PMG 132 con PI.
+robustness_v7	t25	¿Qué limita el ancho de banda de un lazo de corriente?
+robustness_v7	t26	Which losses dominate in a MOSFET at high switching frequency?
+robustness_v7	t27	¿Cuál es el papel del condensador del enlace DC en un inversor?
+robustness_v7	t28	In what situations does field weakening become necessary?
+robustness_v7	t29	¿De qué depende el rizado de corriente en un convertidor reductor?
+robustness_v7	t30	How would you compare scalar V/f control with vector control for induction motors?
+robustness_v7	u01	Simulate the standard DC motor with PI at 120 rad/s and 50 % of rated load.
+robustness_v7	u02	Simula el buck con 30 V de salida y la carga al 80 %.
+robustness_v7	u03	Run the buck converter with a 70 V output for 0.5 s.
+robustness_v7	u04	Simula el motor DC estándar con PI al doble de la velocidad nominal.
+robustness_v7	u05	Simulate the PMSM at 900 rad/s with a 20 % torque step.
+robustness_v7	u06	Simula el VSC con una carga 15 % mayor que la nominal durante 0,3 s.
+robustness_v7	k11	Quiero simular nuestro propio motor DC.
+robustness_v7	k12	Can you simulate my buck converter?
+robustness_v7	k13	Simula mi inversor.
+robustness_v7	d13	Simulate the standard DC motor with PI at 1200 rpm.
+robustness_v7	d14	Simula el buck con una inductancia de 330 µH.
+robustness_v7	d15	Run the standard DC motor with PI for 350 ms.
+robustness_v7	s01	¿Cómo exporto los resultados de una corrida?
+robustness_v7	s02	Where do I see the jobs I launched?
+robustness_v7	s03	¿Puedo cambiar el idioma de la interfaz?
+robustness_v7	s04	Is there a way to compare two runs side by side?
+robustness_v7	t31	¿Por qué se usa SVPWM en lugar de PWM sinusoidal?
+robustness_v7	t32	What causes torque ripple in a permanent magnet motor?
+robustness_v7	t33	¿Qué efectos tiene el tiempo muerto en un inversor?
+robustness_v7	t34	How does a sensorless observer estimate rotor speed?
+robustness_v7	t35	¿Qué diferencia hay entre conducción continua y discontinua en un convertidor reductor?
+robustness_v7	t36	How does slip relate to torque in an induction motor?
+robustness_v7	d16	Simula el motor DC estándar con PI a 900 rpm durante 0,4 s.
+robustness_v7	d17	Simulate the standard DC motor with PI at 100 rad/s and a load of 25 % of rated torque.
+robustness_v7	d18	Simula el buck con PI, entrada de 36 V y salida de 12 V durante 20 ms.
+robustness_v7	d19	Run the standard DC motor with PI at 1500 rpm for 250 ms.
+robustness_v7	d20	Simula el motor DC estándar con PI a 80 rad/s con una carga del 40 % del par nominal.
+robustness_v7	u07	Simulate the standard DC motor with PI at 100 rad/s and 20 % load.
+robustness_v7	u08	Simula el buck con PI con una salida de 72 V.
+robustness_v7	u09	Simulate the standard DC motor with PI at 110 rad/s and a switching frequency of 20 kHz.
+robustness_v7	u10	Simula el motor DC estándar con PI a 120 rad/s y 30 % de carga.
+robustness_v7	u11	Run the PMSM with field-oriented control at 30 % of the current.
+robustness_v7	k14	Simulate my converter.
+robustness_v7	k15	Quiero simular mi inversor.
+robustness_v7	k16	Run our own DC motor in SPADE.
+robustness_v7	s05	How do I compare two runs in SPADE?
+robustness_v7	s06	¿Dónde veo el historial de experimentos?
+robustness_v7	s07	Can I change the plot colours on the results page?
+robustness_v7	t37	Why does a long motor cable cause voltage overshoot at the motor terminals?
+robustness_v7	t38	How does a resolver measure rotor position?
+robustness_v7	t39	What is the purpose of a bootstrap capacitor in a gate driver?
+robustness_v7	t40	Why are interleaved phases used in high-current DC-DC converters?
+robustness_v7	t41	How does a Kalman filter estimate a state from noisy measurements?
+robustness_v7	t42	What is the difference between a voltage-mode and a current-mode controlled converter?
+robustness_v7	t43	¿Por qué se usa un filtro senoidal a la salida de un variador?
+robustness_v7	t44	¿Cómo funciona un encoder incremental?
+robustness_v7	t45	¿Qué es la corriente de modo común en un accionamiento?
+robustness_v7	t46	¿Por qué la saturación magnética reduce la inductancia de una máquina?
+robustness_v7	t47	¿Qué ventaja tiene un controlador PID con filtro en la acción derivativa?
+robustness_v7	t48	¿Cómo se estima la velocidad de un motor sin sensor?
+robustness_v7	s08	How do I see the signals of a finished run?
+robustness_v7	s09	Where do I check which classifier is promoted?
+robustness_v7	s10	How do I download a model for the Raspberry Pi?
+robustness_v7	s11	Where can I read the known limitations of SPADE?
+robustness_v7	s12	Which page helps me choose between PSO and Bayesian optimisation?
+robustness_v7	s13	How do I acknowledge an alert?
+robustness_v7	s14	¿Cómo veo las señales de una corrida terminada?
+robustness_v7	s15	¿Dónde reviso qué clasificador está promovido?
+robustness_v7	s16	¿Cómo descargo un modelo para la Raspberry Pi?
+robustness_v7	s17	¿Dónde leo las limitaciones conocidas de SPADE?
+robustness_v7	s18	¿Qué página me ayuda a elegir entre PSO y optimización bayesiana?
+robustness_v7	s19	¿Cómo reconozco una alerta?
+robustness_v7	n01	How do I connect SPADE to an OPC UA server?
+robustness_v7	n02	Can SPADE import a PSIM schematic?
+robustness_v7	n03	Where is SPADE's IEEE 519 harmonic compliance report?
+robustness_v7	n04	Does SPADE have a mobile app?
+robustness_v7	n05	How do I export a SPADE controller to an FPGA?
+robustness_v7	n06	Where is SPADE's photovoltaic MPPT page?
+robustness_v7	n07	¿Cómo conecto SPADE a un servidor OPC UA?
+robustness_v7	n08	¿SPADE puede importar un esquemático de PSIM?
+robustness_v7	n09	¿Dónde está el informe de cumplimiento de armónicos IEEE 519 de SPADE?
+robustness_v7	n10	¿SPADE tiene aplicación móvil?
+robustness_v7	n11	¿Cómo exporto un controlador de SPADE a una FPGA?
+robustness_v7	n12	¿Dónde está la página de MPPT fotovoltaico de SPADE?
+robustness_v7	p01	Which file implements the Experiment Runs page?
+robustness_v7	p02	What URL path opens the Tuning Studio?
+robustness_v7	p03	Which controllers can drive SPADE's PMSM plant?
+robustness_v7	p04	Which job kind runs a PLECS sweep?
+robustness_v7	p05	Which assistant tool launches a tuning job?
+robustness_v7	p06	Which package holds SPADE's job worker?
+robustness_v7	p07	Which DC motor plants are frozen for reproducibility?
+robustness_v7	p08	Which assistant tool must run before run_experiments?
+robustness_v7	p09	¿Qué herramienta del asistente estima el costo de una simulación?
+robustness_v7	p10	¿En qué paquete están los entornos Gymnasium de SPADE?
+robustness_v7	p11	¿Qué página de SPADE exporta modelos a la ESP32?
+robustness_v7	p12	¿Cuál es el nombre interno de la planta del VSC?
+robustness_v7	p13	¿Qué plantas de SPADE aceptan el controlador MPC?
+robustness_v7	p14	¿Qué página de SPADE entrena agentes DQN o DDPG?
+robustness_v7	p15	¿Qué tipo de trabajo entrena un clasificador en SPADE?
+robustness_v7	p16	¿En qué archivo está la página del motor DC?

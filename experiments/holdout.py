@@ -42,7 +42,7 @@ OUT = AUDIT / "f1_17_retrain_v3"
 HOLDOUT = OUT / "eval_holdout_ids.txt"
 #: chosen by `calibrate` (f1_17_retrain_v3/near_duplicate_calibration.json) before any training text was written
 THRESHOLD = 0.55
-ROBUSTNESS = {"robustness_v1": "f1_14_robustness_requests.json", **{f"robustness_v{i}": f"f1_14_robustness_v{i}_requests.json" for i in range(2, 7)}}
+ROBUSTNESS = {"robustness_v1": "f1_14_robustness_requests.json", **{f"robustness_v{i}": f"f1_14_robustness_v{i}_requests.json" for i in range(2, 8)}}
 
 
 def normalise(text: str) -> str:

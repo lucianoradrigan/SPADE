@@ -103,3 +103,19 @@ Invalid units (AI-N48) are re-run (`--resume`) and never counted.
 **Not changed**
 - The other checks. An "ask" answer must still contain a question mark and name what is missing, as in v2: "Could you provide: …" without a question mark is still rejected.
 - The criteria and the evaluation sets.
+
+## Additions of 2026-12-10 (Luciano), before the dataset was built and before any training. The criteria do not change.
+
+1. **Leak check before training.** No example of the dataset may draw on `docs/audit/` or on any other file that quotes evaluation cases.
+   - **What `build()` does first:**
+     - It drops every example that has a tool result from `docs/audit/`, or from a searchable file that quotes a reserved case. A file quotes a case when its normalised text holds a reserved text of 4 or more words (`leak_sources.json`; 7 files on 2026-12-10, `docs/AI_TECHNICAL_AUDIT.md` among them).
+     - It also drops every example with a tool result or a reply that holds a reserved text.
+     - The dropped examples are listed in `leak_filtered.jsonl`.
+   - **Then:** the near-duplicate filter runs again on what is left.
+   - **Gate:** `build_platform_sft_v3.py leakcheck <train.jsonl>` runs on the final file before training, and training does not start unless it reports 0 (`leakcheck.json`).
+2. **The reserved cases now include the v7 set** (bank `robustness_v7`, 154 texts; 1663 texts in all). They were added before training, as the round asks for every new request.
+3. **Who writes the new requests.** The sampling requests were written by Claude Code, which knows the reserved cases: it has read the evaluation sets and their results. Its memory is not a defence, and the near-duplicate filter is. v3r203 shows it: it repeated robustness_v5 t25 word for word and the filter dropped it.
+4. **The "not documented" instrument.**
+   - F1.13 and the robustness banks keep their registered check (`_NODOC` / `NODOC`) for every measurement of this round.
+   - The corrected check (AI-N57) is reported apart, as post-hoc.
+   - The deviation above concerns only which training samples are kept, not how anything is measured.

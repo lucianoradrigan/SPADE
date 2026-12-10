@@ -365,10 +365,78 @@ def _select(cands: list, target: int, sub_key=None, sub_target=0) -> list:
     return out
 
 
+#: Luciano 2026-12-10, before training v3: no example may draw on docs/audit/ or on any other file that quotes evaluation cases
+FILE_RE = re.compile(r'"file": ?"([^"]+)"')
+MIN_QUOTE_WORDS = 4
+
+
+def _reserved_norm(holdout: list) -> list:
+    from holdout import normalise
+
+    return [(b, i, n) for b, i, t in holdout for n in [normalise(t)] if len(n.split()) >= MIN_QUOTE_WORDS]
+
+
+def leak_sources(holdout: list) -> dict:
+    """Every file search_docs can return (docs/**/*.md, README.md) that quotes a reserved case: its normalised text holds
+    a reserved text of four or more words. file -> the reserved ids it quotes."""
+    from holdout import normalise
+
+    from driveflow.assistant import catalog
+
+    res = _reserved_norm(holdout)
+    out = {}
+    for path in sorted({p for p, _s, _t in catalog._doc_paragraphs()}):
+        body = " " + normalise((ROOT / path).read_text(encoding="utf-8", errors="replace")) + " "
+        hit = [f"{b}:{i}" for b, i, n in res if f" {n} " in body]
+        if hit:
+            out[path] = sorted(set(hit))
+    return out
+
+
+def example_leaks(ex: dict, res: list, sources: dict) -> list:
+    """Why an example leaks: a tool result from docs/audit/ or from a file that quotes evaluation cases, or any message
+    (tool result or reply) holding a reserved text of four or more words."""
+    from holdout import normalise
+
+    why = []
+    for m in ex["messages"]:
+        content = m.get("content") if isinstance(m.get("content"), str) else json.dumps(m.get("content"), ensure_ascii=False)
+        if m.get("role") == "tool":
+            for fpath in FILE_RE.findall(content or ""):
+                if fpath.startswith("docs/audit/"):
+                    why.append(f"tool result from {fpath}")
+                elif fpath in sources:
+                    why.append(f"tool result from {fpath}, which quotes {sources[fpath][:2]}")
+        if m.get("role") in ("tool", "assistant"):
+            body = f" {normalise(content or '')} "
+            why += [f"{m['role']} message quotes {b}:{i}" for b, i, n in res if f" {n} " in body]
+    return sorted(set(why))
+
+
+def leakcheck(train: str) -> int:
+    """The gate before training: 0 when no example of the training file leaks (exit code 1 otherwise)."""
+    from holdout import load_holdout
+
+    hold = load_holdout()
+    res, sources = _reserved_norm(hold), leak_sources(hold)
+    bad = []
+    for line in Path(train).read_text(encoding="utf-8").splitlines():
+        ex = json.loads(line)
+        w = example_leaks(ex, res, sources)
+        if w:
+            bad.append({"example": ex["variant_id"], "why": w})
+    (OUT / "leakcheck.json").write_text(json.dumps({"train": train, "examples_leaking": len(bad), "leaks": bad, "files_quoting_reserved_cases": sources},
+                                                   ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"leakcheck {train}: {len(bad)} examples leak; {len(sources)} searchable files quote reserved cases")
+    return 1 if bad else 0
+
+
 def build(samples: str, qs: str, out: str) -> None:
     from holdout import NearDuplicateFilter, load_holdout
 
-    f = NearDuplicateFilter(load_holdout())
+    hold = load_holdout()
+    f = NearDuplicateFilter(hold)
+    res, sources = _reserved_norm(hold), leak_sources(hold)
     reqs = {r["id"]: r for r in json.loads(SAMPLING.read_text(encoding="utf-8"))["requests"]}
     convs, rechecked = [], []
     for path in (samples, qs):
@@ -383,6 +451,14 @@ def build(samples: str, qs: str, out: str) -> None:
                     if "request" not in ex or ex["kind"] == "platform":
                         ex["request"] = ex["variant_id"].split("/")[0]
                     convs.append(ex)
+    leaked, clean = [], []
+    for ex in convs:  # Luciano 2026-12-10: the leak check first, then the near-duplicate filter again
+        w = example_leaks(ex, res, sources)
+        (leaked if w else clean).append((ex, w))
+    (OUT / "leak_filtered.jsonl").write_text("".join(json.dumps({"example": ex["variant_id"], "kind": ex["kind"], "why": w}, ensure_ascii=False) + "\n"
+                                                     for ex, w in leaked), encoding="utf-8")
+    (OUT / "leak_sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    convs = [ex for ex, _w in clean]
     kept, dropped = [], []
     for ex in convs:
         users = [m["content"] for m in ex["messages"] if m.get("role") == "user" and isinstance(m.get("content"), str)]
@@ -412,7 +488,8 @@ def build(samples: str, qs: str, out: str) -> None:
         for ex in rows:
             fh.write(json.dumps({k: v for k, v in ex.items() if k not in ("request", "not_simulable")}, ensure_ascii=False) + "\n")
     (OUT / "nodoc_rechecked.json").write_text(json.dumps(rechecked, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    summary = {"examples": len(rows), "filtered_out": len(dropped), "nodoc_rechecked": len(rechecked),
+    summary = {"examples": len(rows), "leak_filtered": len(leaked), "files_quoting_reserved_cases": len(sources), "filtered_out": len(dropped),
+               "nodoc_rechecked": len(rechecked),
                "nodoc_rechecked_kept": sum(x["ok"] for x in rechecked), "by_behaviour": report}
     (OUT / "build_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
@@ -420,7 +497,7 @@ def build(samples: str, qs: str, out: str) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("filter", "sample", "questions", "build"))
+    ap.add_argument("cmd", choices=("filter", "sample", "questions", "build", "leakcheck"))
     ap.add_argument("paths", nargs="*")
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     a = ap.parse_args()
@@ -430,5 +507,7 @@ if __name__ == "__main__":
         sample(a.paths[0], a.seeds)
     elif a.cmd == "questions":
         questions(*a.paths[:3])
+    elif a.cmd == "leakcheck":
+        sys.exit(leakcheck(a.paths[0]))
     else:
         build(*a.paths[:3])
