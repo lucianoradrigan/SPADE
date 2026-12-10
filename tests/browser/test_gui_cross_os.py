@@ -273,6 +273,11 @@ def test_a_whole_assistant_turn_in_the_browser(browser, replay_gui):
         assert page.locator("[data-testid='stChatMessage']").count() >= 2
         run = _button(page, "Run")
         assert run.is_enabled(), "the Run button stays disabled after the proposal"
+        # nothing is launched before the confirmation: no job card, no job in the store, and the scripted run_experiments
+        # reply (the third) has not been requested
+        assert not re.search(r"Job job-\S+ submitted", text) and "queued" not in text, "a job was launched before Run"
+        page.wait_for_timeout(3000)
+        assert not re.search(r"Job job-\S+ submitted", _main_text(page)), "a job was launched before Run"
         run.click()  # the confirmation comes from the interface only
         t0 = time.time()
         while time.time() - t0 < 180 and not re.search(r"Job job-\S+ submitted", _main_text(page)):
@@ -322,6 +327,7 @@ def test_ai_n52_defaults_used_in_the_browser(browser, defaults_gui):
         for f in STOCK:
             assert f + ":" in inner, f
         assert "r_a 0.016" in inner and inner.count("origin DEFAULT (accepted with use_defaults)") == len(STOCK)
+        assert not re.search(r"Job job-\S+ submitted", _main_text(page)), "a proposal launched without confirmation"
         if os.environ.get("SPADE_BROWSER_SHOTS"):  # evidence screenshot, only when asked for
             page.screenshot(path=str(Path(os.environ["SPADE_BROWSER_SHOTS"]) / "ai_n52_defaults_used.png"), full_page=True)
         assert not _exceptions(page)
@@ -361,6 +367,7 @@ def test_ai_n49_the_avatar_drops_a_recovered_tool_error_in_the_browser(browser, 
         states = page.eval_on_selector_all(".rad-root", "els => els.map(e => [e.dataset.state, e.querySelector('.rad-status-text').textContent])")
         assert states, "no avatar on the page"
         assert all(s != "error" and "controller_type" not in t for s, t in states), states
+        assert not re.search(r"Job job-\S+ submitted", _main_text(page)), "SPADE's own proposal launched without confirmation"
         assert not _exceptions(page)
     finally:
         page.context.close()
