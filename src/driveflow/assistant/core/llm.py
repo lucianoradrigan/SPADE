@@ -213,6 +213,8 @@ class OllamaClient:
         if self.config.get("num_predict"):
             options["num_predict"] = int(self.config["num_predict"])  # output-token cap per call (F1.1 round 2)
         payload = {"model": self.tag, "messages": messages, "stream": False, "options": options}
+        if self.config.get("keep_alive"):  # R3 item 2 (round 2026-12-10): the model stays loaded between turns
+            payload["keep_alive"] = self.config["keep_alive"]
         if tools:
             payload["tools"] = tools
         if think is not None:

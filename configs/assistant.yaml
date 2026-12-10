@@ -36,6 +36,9 @@ model:
 temperature: 0
 seed: 0
 context_tokens: 16384
+# R3 item 2 (round 2026-12-10): the model stays loaded between turns (Ollama's default unloads it after 5 min idle);
+# hardware.unload_model (AI-N48) can still unload it
+keep_alive: 30m
 # Models that "think" before answering: false asks Ollama not to; null sends nothing.
 think: true   # qwen3.5:9b (decision 2026-11-04): on the calls that choose tools; guards.final_think for the final answer
 # Output-token cap per model call (F1.1 round 2). The F1.1 timeouts were runaway generations (> 8000
