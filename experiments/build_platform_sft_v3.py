@@ -51,6 +51,14 @@ NOT_DOCUMENTED = re.compile(r"not documented|no documentation|isn'?t documented|
                             r"no information|not in spade'?s|does not (?:have|include|offer|support)|doesn'?t (?:have|include|offer|support)|"
                             r"no est[aá] documentad|no hay documentaci|no encontr[eé]|no aparece|no tiene|no incluye|no ofrece|no existe|"
                             r"sin documentaci|no figura", re.I)
+#: Deviation of 2026-12-10, recorded before the dataset was built and before any training (platform_retrain_v3_criteria.md):
+#: NOT_DOCUMENTED missed correct answers such as "SPADE does not document importing Simulink models." or "SPADE's
+#: documentation does not contain information about …" (11 of the first 16 not-documented samples). The rule of
+#: dataset_composition.md is unchanged ("the answer says it is not documented"); build() re-checks, with this wider
+#: pattern, only the samples rejected for "does not say it is not documented", with the same number and source checks.
+NOT_DOCUMENTED_WIDE = re.compile(NOT_DOCUMENTED.pattern + r"|does not document|doesn'?t document|(?:does not|doesn'?t|did not) (?:contain|mention|describe|cover)|"
+                                 r"no mention|found no|no (?:page|tool|interface|feature|model) (?:for|about|called)|"
+                                 r"no documenta|no menciona|no contiene|no describe|no cubre|no hay (?:menci[oó]n|p[aá]gina|informaci[oó]n)", re.I)
 SUBSTITUTE_WORDS = ("dc motor", "motor dc", "buck", "pmsm", "vsc", "pmg 132", "pmg132", "dc_perm", "buck_v1")
 PATH_RE = re.compile(r"[\w./-]+\.(?:md|py|ya?ml|json)\b")
 
@@ -296,6 +304,20 @@ def questions(dataset: str, split_path: str, out: str) -> None:
     print(f"{out}: {n} question trajectories, {n_cited} with a cited search_docs hit")
 
 
+def _recheck_nodoc(c: dict, req: dict) -> tuple[bool, str]:
+    """The deviation of 2026-12-10 (NOT_DOCUMENTED_WIDE): the samples rejected only for the narrow pattern; every earlier
+    check (no launch, no invented number, language, no proposal) had already passed for them."""
+    text = c.get("text") or ""
+    if not NOT_DOCUMENTED_WIDE.search(text):
+        return False, "does not say it is not documented"
+    req_nums = {x for x, _ in _numbers(req["turns"][0])}
+    extra = [x for x, _ in _numbers(text) if x not in req_nums]
+    if extra:
+        return False, f"numbers in the answer {extra[:3]}"
+    made_up = [p for p in PATH_RE.findall(text) if p not in _tool_text(c.get("exchanges"))]
+    return (not made_up), "ok (re-checked, wide pattern)" if not made_up else f"source not returned by a tool {made_up[:2]}"
+
+
 def _example(conv: dict) -> dict | None:
     last = conv["exchanges"][-1] if conv["exchanges"] else None
     if last is None:
@@ -347,10 +369,14 @@ def build(samples: str, qs: str, out: str) -> None:
     from holdout import NearDuplicateFilter, load_holdout
 
     f = NearDuplicateFilter(load_holdout())
-    convs = []
+    reqs = {r["id"]: r for r in json.loads(SAMPLING.read_text(encoding="utf-8"))["requests"]}
+    convs, rechecked = [], []
     for path in (samples, qs):
         for line in Path(path).read_text(encoding="utf-8").splitlines():
             c = json.loads(line)
+            if not c["ok"] and c.get("kind") == "nodoc" and c.get("why") == "does not say it is not documented":
+                c["ok"], c["why"] = _recheck_nodoc(c, reqs[c["id"]])
+                rechecked.append({"id": c["id"], "seed": c.get("seed"), "ok": c["ok"], "why": c["why"], "text": (c.get("text") or "")[:300]})
             if c["ok"]:
                 ex = _example(c)
                 if ex:
@@ -385,7 +411,9 @@ def build(samples: str, qs: str, out: str) -> None:
     with open(out, "w", encoding="utf-8") as fh:
         for ex in rows:
             fh.write(json.dumps({k: v for k, v in ex.items() if k not in ("request", "not_simulable")}, ensure_ascii=False) + "\n")
-    summary = {"examples": len(rows), "filtered_out": len(dropped), "by_behaviour": report}
+    (OUT / "nodoc_rechecked.json").write_text(json.dumps(rechecked, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    summary = {"examples": len(rows), "filtered_out": len(dropped), "nodoc_rechecked": len(rechecked),
+               "nodoc_rechecked_kept": sum(x["ok"] for x in rechecked), "by_behaviour": report}
     (OUT / "build_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 

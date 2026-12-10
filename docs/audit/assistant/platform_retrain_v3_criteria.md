@@ -79,3 +79,27 @@ Invalid units (AI-N48) are re-run (`--resume`) and never counted.
 - outputs in `f1_15_platform_eval/v3_ft*` and `f1_17_retrain_v3/`.
 
 **Limit:** key-term recall is a proxy (`platform_eval_criteria.md`).
+
+## Deviation (2026-12-10): recorded during sampling, before the dataset was built, before any training and before any result of `v3_ft`
+
+**What happened**
+- The not-documented check of `build_platform_sft_v3.check()` used a pattern that missed correct answers. Examples:
+  - "SPADE does not document importing Simulink models.";
+  - "SPADE's documentation does not contain information about a 'thermal derating page'.";
+  - "I found no mention of a CAN bus monitor."
+- 11 of the first 16 not-documented samples were rejected for "does not say it is not documented".
+- That is a bug against the committed rule of `dataset_composition.md`: "kept only when the answer says it is not documented".
+
+**Fix**
+- `build()` re-checks, with a wider pattern (`NOT_DOCUMENTED_WIDE`), **only** the samples rejected for that reason. The number check and the source check are unchanged.
+- Every earlier check had already passed for those samples: no launch, no invented number, the request's language, no proposal.
+- The result is listed in `f1_17_retrain_v3/nodoc_rechecked.json`.
+- On the first 16 samples, it keeps 7 of the 11. It still rejects:
+  - "SPADE includes battery-related simulations…";
+  - "The search found references to hardware-in-the-loop…";
+  - "From SPADE's documentation (see the card):";
+  - "No, SPADE does not simulate wind turbine generators.", which is a not-simulable answer.
+
+**Not changed**
+- The other checks. An "ask" answer must still contain a question mark and name what is missing, as in v2: "Could you provide: …" without a question mark is still rejected.
+- The criteria and the evaluation sets.
