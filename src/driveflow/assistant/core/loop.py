@@ -107,13 +107,15 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "spade_answer_cards": True, "strip_draft_numbers": True, "update_draft_retries": 2, "final_think": False, "harness_v2": True,
                   "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
-                  "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True}
+                  "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
+                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
               "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
-              "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False}
+              "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
+              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False}
 _NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
@@ -133,6 +135,9 @@ NOTES = {
     "theory_general": "The user asked a general theory question, and your answer starts with what SPADE offers. Answer the question "
                       "itself first, in {lang}: two or three short paragraphs of general engineering background; then at most one sentence "
                       "on SPADE.",
+    "theory_retry": "The user asked a general theory question and your last message did not answer it. Answer the question now, in "
+                    "{lang}: two or three short paragraphs of general engineering background, saying that it is general background and "
+                    "not SPADE's documentation. Do not apologise and do not offer other help.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
 #: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
@@ -216,6 +221,12 @@ _ACTION_WORDS = re.compile(r"\b(simul\w*|run|runs|ejecut\w*|corr[eao]\w*|lanz\w*
                            r"bot[oó]n|button|click|clic|página|pagina|page|pestaña|tab|sidebar|archivo|file|instal\w*|resultados?|results?|job|jobs|"
                            r"trabajos?|draft|borrador|tarjeta|card|spade)\b", re.I)
 _FIRST_PERSON = re.compile(r"\b(i|i'm|my|me|mine|yo|mi|mis|me|puedo|hago|tengo|quiero|necesito|can\s+you|puedes)\b", re.I)
+
+
+def _gr_explains(text: str) -> bool:
+    from driveflow.assistant import guardrails
+
+    return guardrails.explains(text)
 
 
 def _names_finding(text: str) -> bool:
@@ -453,6 +464,13 @@ class Agent:
                         and not worked and self.state.proposal is None and not self.state.jobs):
                     nudged.add("draft")
                     self._note("draft", res)
+                    continue
+                if (self.guards.get("theory_retry") and getattr(self, "_theory_q", False) and "theory_retry" not in nudged
+                        and not _gr_explains(reply.text)):
+                    # AI-N55 v6 (Luciano 2026-12-08): ONE retry when a theory answer is empty or explains nothing (apologies, offers
+                    # of help); never because of its length
+                    nudged.add("theory_retry")
+                    self._note("theory_retry", res)
                     continue
                 if asks_spade and not looked_up and "docs" not in nudged:
                     nudged.add("docs")
@@ -838,15 +856,36 @@ class Agent:
             res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + gr.OWN_PLANT_TEXT[lang].format(x=block["plant_word"])
             self.trace.add("postprocess", what="own_plant", raw=before, shown=res.text)
         missing = getattr(self, "_unaccounted", [])
+        if (not missing and self.guards.get("unused_values_end") and self.state.mode in ("configuration", "objective")
+                and getattr(self, "_turn_user_text", "") and not self._proposed_this_turn() and not (block and block["kind"] == "not_simulable")):
+            # AI-N55 v6 (Luciano 2026-12-08, F1.14 v5 u01): at the end of any configuration turn without a proposal, the user's
+            # values that are not in the draft are named, not only after a refused proposal
+            missing = gr.unaccounted_values(self._turn_user_text, self.state.draft)
+            self._unaccounted = missing
+        uv_tail = ""
         if missing and not self._proposed_this_turn() and not any(q.split()[0] in res.text for q in missing):
             before = res.text
-            res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + gr.USER_VALUES_TEXT[lang].format(
-                vals=", ".join(missing), pl="n" if len(missing) > 1 else "")
+            uv_tail = gr.USER_VALUES_TEXT[lang].format(vals=", ".join(missing), pl="n" if len(missing) > 1 else "")
+            res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + uv_tail
             self.trace.add("postprocess", what="user_values", raw=before, missing=missing, shown=res.text)
         if block and block["kind"] == "ambiguous" and self.state.proposal is None:
             before = res.text
             res.text = gr.AMBIGUOUS_TEXT[lang].format(q=block["quantity"])
             self.trace.add("postprocess", what="ambiguous_basis", raw=before, shown=res.text)
+        elif ns and self.guards.get("not_simulable_theory") and is_theory_question(user_text or ""):
+            # AI-N55 v6 (Luciano 2026-12-08, F1.14 v5 t30): a theory turn is answered; one short line says what SPADE does not
+            # simulate. The turn's kind comes from the user's text alone (is_theory_question: deterministic); a turn that asks to
+            # simulate keeps the replacement below.
+            from driveflow.assistant import tools as _tools
+
+            name = _tools.not_simulable_name(user_text) or _tools.not_simulable_name(" ".join(
+                str((e.get("arguments") or {}).get("description", "")) for e in events if e.get("name") == "recommend_plant"))
+            if name:
+                line = gr.NOT_SIMULABLE_LINE[lang].format(x=name[lang])
+                if line not in res.text:
+                    before = res.text
+                    res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + line
+                    self.trace.add("postprocess", what="not_simulable_theory_line", raw=before, shown=res.text)
         elif ns and (self.state.draft.plant is None or from_words) and self.state.proposal is None:
             before = res.text
             subs = "; ".join(f"{x['plant']} ({x['title']})" for x in ns.get("closest_substitutes", [])) or "-"
@@ -869,8 +908,11 @@ class Agent:
         card = gr.missing_card(self.state)
         if card:
             res.cards.append(card)
-            if "?" not in res.text:
-                res.text = (res.text + " " if res.text else "") + gr.ASK[lang]
+            tail = uv_tail if uv_tail and res.text.endswith(uv_tail) else ""  # AI-N55 v6: the values question does not hide this one
+            head = res.text[:len(res.text) - len(tail)].rstrip() if tail else res.text
+            if "?" not in head:
+                head = (head + " " if head else "") + gr.ASK[lang]
+                res.text = head + ("\n\n" + tail if tail else "")
             self.trace.add("postprocess", what="missing_card", fields=card["lines"])
         if not res.text.strip():
             res.text = gr.FALLBACK[lang]

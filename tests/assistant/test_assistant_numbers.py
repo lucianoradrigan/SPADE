@@ -74,8 +74,7 @@ def test_user_values_are_accepted(text, value, unit, field_unit):
 
 
 @pytest.mark.parametrize("text, value, unit, field_unit", [
-    ("a 3000 rpm", 314, "rad/s", "rad/s"),  # the model "rounds" 314.159... to 314
-    ("a 3000 rpm", 314.16, "rad/s", "rad/s"),
+    ("a 3000 rpm", 310, "rad/s", "rad/s"),  # AI-N55 v6: a conversion is compared to 1e-3 (314 and 314.16 are accepted)
     ("a 300 rpm", 300, "rad/s", "rad/s"),  # the number without its unit is another quantity
     ("a 1.500 rpm", 1500, "rpm", "rad/s"),  # ambiguous: never a user value
     ("a 1.500 rpm", 1.5, "rpm", "rad/s"),

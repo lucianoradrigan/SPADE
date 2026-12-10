@@ -77,6 +77,36 @@ _NOT_SIMULABLE = [
 ]
 
 
+#: AI-N55 v6 (Luciano 2026-12-08): what a theory answer names in its last line ("SPADE does not simulate induction motors").
+#: The longest keyword found in the text wins (buck-boost before boost). Not listed: the entry's own wording.
+NOT_SIMULABLE_NAMES = {
+    "buck-boost": ("buck-boost converters", "convertidores buck-boost"), "flyback": ("flyback converters", "convertidores flyback"),
+    "forward converter": ("forward converters", "convertidores forward"), "boost": ("boost converters", "convertidores boost"),
+    "elevador": ("boost converters", "convertidores elevadores"), "step-up": ("boost converters", "convertidores elevadores"),
+    "ćuk": ("Ćuk converters", "convertidores Ćuk"), "cuk": ("Ćuk converters", "convertidores Ćuk"),
+    "inducción": ("induction motors", "motores de inducción"), "induccion": ("induction motors", "motores de inducción"),
+    "induction": ("induction motors", "motores de inducción"), "asíncrono": ("induction motors", "motores de inducción"),
+    "asincrono": ("induction motors", "motores de inducción"), "asynchronous": ("induction motors", "motores de inducción"),
+    "jaula de ardilla": ("induction motors", "motores de inducción"), "squirrel": ("induction motors", "motores de inducción"),
+    "reluctancia": ("reluctance motors", "motores de reluctancia"), "reluctance": ("reluctance motors", "motores de reluctancia"),
+    "srm": ("switched reluctance motors", "motores de reluctancia conmutada"), "stepper": ("stepper motors", "motores paso a paso"),
+    "paso a paso": ("stepper motors", "motores paso a paso"), "universal": ("universal motors", "motores universales"),
+}
+_FAULT_NAME = ("faults set up from the chat (the DC Motor and AI Diagnostics pages inject them)",
+               "fallas configuradas desde el chat (las inyectan las páginas DC Motor y AI Diagnostics)")
+
+
+def not_simulable_name(text: str) -> dict | None:
+    """{"en", "es"}: what SPADE does not simulate, as named in the user's text; None when nothing not simulable is named."""
+    t = (text or "").lower()
+    for kws, why, _ in _NOT_SIMULABLE:
+        found = sorted((k for k in kws if k in t), key=len, reverse=True)
+        if found:
+            en, es = NOT_SIMULABLE_NAMES.get(found[0], _FAULT_NAME if "fault" in why else (why, why))
+            return {"en": en, "es": es}
+    return None
+
+
 def not_simulable_in(text: str) -> dict | None:
     """AI-N55 v3: the not-simulable entry the user's own words name, if any (the model may not pass them to recommend_plant)."""
     t = (text or "").lower()

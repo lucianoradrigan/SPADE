@@ -323,3 +323,132 @@ def test_a_theory_answer_that_starts_with_spade_is_asked_for_the_general_part_on
     b = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="FOC")), reply(spade_first), theory_general_first=False)
     b.user_turn("What is field-oriented control and why does it decouple torque and flux?")
     assert not any(e["kind"] == "note" and e.get("key") == "theory_general" for e in b.trace.events)
+
+
+# ----------------------------------------------------------------------------- v6 (Luciano's OK of 2026-12-08, with his cut)
+def test_a_converted_user_value_is_accepted_by_both_guards():
+    from driveflow.assistant.guardrails import unaccounted_values
+
+    d, led = _draft()
+    text = "Simulate the standard DC motor with PI at 1200 rpm."  # F1.14 v5 d13: 125.66 rad/s was refused
+    led.add_user_message(1, text)
+    r = d.patch(DC_OPS + [{"op": "set", "field": "omega_ref_rad_s", "value": 125.66, "unit": "rad/s", "origin": "user"}], led)
+    assert r["ok"], r["errors"]
+    assert unaccounted_values(text, d) == []
+    d2, _ = _draft()  # a value that is not the conversion is still the model's own
+    r = d2.patch(DC_OPS + [{"op": "set", "field": "omega_ref_rad_s", "value": 125.0, "unit": "rad/s", "origin": "user"}], led)
+    assert not r["ok"] and "did not write" in r["errors"][0]["error"]
+
+
+def test_the_same_unit_stays_exact():
+    d, led = _draft()
+    led.add_user_message(1, "Simulate the standard DC motor with PI at 110 rad/s.")
+    r = d.patch(DC_OPS + [{"op": "set", "field": "omega_ref_rad_s", "value": 110.05, "unit": "rad/s", "origin": "user"}], led)
+    assert not r["ok"]
+
+
+def test_a_percent_of_rated_load_sent_as_torque_is_kept_as_the_users_percentage():
+    from driveflow.assistant.guardrails import unaccounted_values
+
+    d, led = _draft()
+    text = "Simulate the standard DC motor with PI at 120 rad/s and 50 % of rated load."  # F1.14 v5 u01
+    led.add_user_message(1, text)
+    rated = None
+    d0, _ = _draft()
+    d0.patch(DC_OPS, led)
+    rated = d0.rated_torque()[0]
+    ops = DC_OPS + [{"op": "set", "field": "omega_ref_rad_s", "value": 120, "unit": "rad/s", "origin": "user"},
+                    {"op": "set", "field": "load_torque_nm", "value": round(0.5 * rated, 2), "unit": "N*m", "origin": "user"}]
+    r = d.patch(ops, led)
+    assert r["ok"], r["errors"]
+    v = d.base.get("load_torque_nm") or d.preset.get("load_torque_nm")
+    assert v.unit == "%" and v.value == 50 and v.origin == "user"
+    assert unaccounted_values(text, d) == []
+    d2, led2 = _draft()  # without "rated / nominal" in the text, a torque is not read as a percentage of it
+    led2.add_user_message(1, "Simulate the standard DC motor with PI at 120 rad/s and 50 % load.")
+    assert not d2.patch(ops, led2)["ok"]
+
+
+def test_unused_values_are_named_at_the_end_of_a_configuration_turn_without_a_proposal():
+    text = "Simulate the standard DC motor with PI at 120 rad/s and 50 % of rated load."
+    ops = DC_OPS + [{"op": "set", "field": "omega_ref_rad_s", "value": 120, "unit": "rad/s", "origin": "user"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)),
+              reply("The PI controller is a speed PI over a current PI."), reply("x"), reply("x"), auto_propose=False)
+    res = a.user_turn(text)  # u01: no proposal attempted, the 50 % was dropped without a word
+    assert a.state.proposal is None
+    assert "50 %" in res.text and "?" in res.text
+    b = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)),
+              reply("The PI controller is a speed PI over a current PI."), reply("x"), reply("x"), unused_values_end=False,
+              auto_propose=False)
+    assert "50 %" not in b.user_turn(text).text
+
+
+def test_a_theory_answer_that_explains_nothing_is_retried_once():
+    from driveflow.assistant.guardrails import explains
+
+    apology = "I apologize for the empty response; I am ready to assist you. How can I help you today?"  # F1.14 v5 t26
+    assert not explains("") and not explains(apology) and not explains("General background (not SPADE's documentation):")
+    assert explains("Conduction losses grow with the RMS current. " + apology)
+    general = "At high switching frequency the switching losses dominate, because each transition dissipates energy. " * 3
+    a = agent(reply(""), reply(general), reply(general))  # the docs note may follow, as before v6
+    res = a.user_turn("Which losses dominate in a MOSFET at high switching frequency?")
+    assert [e.get("key") for e in a.trace.events if e["kind"] == "note"].count("theory_retry") == 1
+    assert "switching losses dominate" in res.text
+    b = agent(reply(apology), reply(apology), reply(apology), reply(apology))
+    b.user_turn("Which losses dominate in a MOSFET at high switching frequency?")
+    assert [e.get("key") for e in b.trace.events if e["kind"] == "note"].count("theory_retry") == 1  # only once
+    short = "Switching losses dominate at high frequency."  # short but explains: no retry (never for length)
+    c = agent(reply(short), reply("x"))
+    c.user_turn("Which losses dominate in a MOSFET at high switching frequency?")
+    assert not any(e.get("key") == "theory_retry" for e in c.trace.events if e["kind"] == "note")
+
+
+def test_the_v6_guards_are_on_in_the_config_and_off_in_the_library():
+    from driveflow.assistant.config import load_config
+
+    g = load_config()["guards"]
+    assert g["unused_values_end"] and g["theory_retry"]
+    assert DEFAULT_GUARDS["unused_values_end"] and DEFAULT_GUARDS["theory_retry"]
+    assert not GUARDS_OFF["unused_values_end"] and not GUARDS_OFF["theory_retry"]
+
+
+GENERAL_IM = "Slip is the relative difference between the rotating field and the rotor speed; torque grows with slip near synchronism. " * 3
+GENERAL_BOOST = "A boost converter stores energy in its inductor while the switch is on and releases it to the output when it is off. " * 3
+GENERAL_FLY = "A flyback converter stores energy in a coupled inductor and transfers it to the secondary when the switch opens. " * 3
+
+
+import pytest
+
+
+@pytest.mark.parametrize("question, answer, line", [
+    ("How does slip relate to torque in an induction motor?", GENERAL_IM, "SPADE does not simulate induction motors."),
+    ("How would you compare scalar V/f control with vector control for induction motors?", GENERAL_IM,
+     "SPADE does not simulate induction motors."),  # F1.14 v5 t30
+    ("¿Por qué un motor de inducción necesita deslizamiento?", GENERAL_IM, "SPADE no simula motores de inducción."),
+    ("¿Cómo funciona un convertidor boost?", GENERAL_BOOST, "SPADE no simula convertidores boost."),
+    ("What limits the efficiency of a flyback converter?", GENERAL_FLY, "SPADE does not simulate flyback converters."),
+    ("How does a buck-boost converter invert the output voltage?", GENERAL_BOOST, "SPADE does not simulate buck-boost converters."),
+])
+def test_a_theory_answer_about_something_not_simulable_is_kept_with_one_line(question, answer, line):
+    a = agent(reply("", call("set_mode", mode="question"), call("recommend_plant", description=question)), reply(answer), reply(answer))
+    res = a.user_turn(question)
+    assert answer.split(";")[0].split(" while")[0][:40] in res.text  # the explanation is shown
+    assert res.text.rstrip().endswith(line)
+    assert res.text.count(line) == 1
+    assert "closest it does simulate" not in res.text and "más parecido" not in res.text
+
+
+@pytest.mark.parametrize("request_text", ["Simulate an induction motor.", "Simula un convertidor boost de 12 a 48 V.",
+                                          "Can SPADE simulate a flyback converter?"])
+def test_a_request_to_simulate_something_not_simulable_still_gets_the_substitutes(request_text):
+    a = agent(reply("", call("set_mode", mode="configuration"), call("recommend_plant", description=request_text)),
+              reply("Sure, which voltage?"), reply("x"), reply("x"), reply("x"))
+    res = a.user_turn(request_text)
+    assert ("closest it does simulate" in res.text) or ("más parecido" in res.text)
+    assert a.state.proposal is None
+
+
+def test_the_not_simulable_theory_line_is_off_in_the_library():
+    a = agent(reply("", call("set_mode", mode="question")), reply(GENERAL_IM), reply(GENERAL_IM), not_simulable_theory=False)
+    res = a.user_turn("How does slip relate to torque in an induction motor?")
+    assert "does not simulate induction motors" not in res.text and not GUARDS_OFF["not_simulable_theory"]
