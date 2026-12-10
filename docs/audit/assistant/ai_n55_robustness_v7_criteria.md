@@ -11,10 +11,7 @@ Luciano's round of 2026-12-09 (`INSTRUCCIONES_CLAUDE_CODE_2026-12-09_ASISTENTE.m
    - **When it applies:** `is_theory_question` holds and every sentence of the answer only says that SPADE's documentation does not cover the topic (`guardrails.only_not_documented`).
    - **What happens:** the single v6 theory retry asks for the general explanation, labelled as general background. The note is the same, and there is still one retry per turn.
    - **A question about a SPADE feature that does not exist** names SPADE, so it is not a theory question and keeps its "not documented". There is a test for this, as the round requires.
-   - **Declared limit:** t32's own wording, "What causes torque ripple in a permanent magnet motor?", is **not** classified as theory today.
-     - "what causes" is not a theory opener.
-     - The glossary links "torque ripple" to S-19, so the question counts as one about a finding.
-     - Change 1 therefore does not reach t32 itself. Changing the classification was not approved, so it is left as a question for Luciano.
+   - **The limit stated on 2026-12-09 is closed by change 4 below:** t32's wording, "What causes torque ripple in a permanent magnet motor?", was not classified as theory.
 2. **SPADE's map, generated from the code** (`scripts/build_spade_map.py` → `docs/assistant/SPADE_MAP.md` and `.json`; 3,863 Qwen tokens).
 
    | Covers | Count | Source |
@@ -93,3 +90,21 @@ The runs start after the v3 retraining queue (`platform_retrain_v3_criteria.md`)
 - Criteria are not changed after results are seen. Post-hoc analyses are labelled as such.
 
 **LLM variability (Part I §4):** like every robustness version, this check uses 3 seeds at temperature 0, which is the protocol D6 confirms. A difference between `after_v7` and `before_v7` on one row is reported, not claimed, unless it is repeated.
+
+## Additions of 2026-12-10 (Luciano), before any run of v7. The criteria, thresholds, request set and scoring do not change.
+
+4. **Theory classification, approved as a general rule. It is a code change made before the measurement** (guard `theory_classification_v7`, on in `configs/assistant.yaml`, off in the library).
+   - **Causal openers count as theory:** "what causes", "what makes", "what happens when", "why does", "how does", "qué causa", "qué provoca", "a qué se debe", "por qué", "cómo funciona", "cómo afecta", and similar. This does not apply to a causal question about the user's own run (first person, a quantity, an action word).
+   - **A glossary match with a finding adds context** (runtime note `theory_context`, naming the finding IDs). It no longer reclassifies the question.
+   - **A question that names the finding's ID** ("¿Qué es S-19?") still takes the finding's path.
+   - **Tests:**
+     - positive: t32's wording, plus causal questions in English and Spanish;
+     - negative: "¿Qué es S-19?", "What causes S-21?", an identifier, "SPADE", "the overshoot I get at 100 rad/s".
+     - The assistant suite passes: 635 passed, 3 skipped.
+   - **Consequence, stated for Luciano:** a theory question whose words the glossary links to a finding ("What is the abstention threshold?", AI-N12) now gets the general answer first, with the finding named as context. Before v7, that link only skipped the "general part first" retry. The docs-path tests keep the v6 classification on purpose: they test the docs machinery, not the classification.
+5. **Who writes the new requests.** The v7 requests were written by Claude Code, which knows the reserved cases: it has read the evaluation sets and their results. Its memory is not a defence, and the near-duplicate filter is. The maximum similarity of the 52 new requests was 0.48; in the v3 set, the filter caught one request that repeated a reserved case word for word.
+6. **The "not documented" instrument (AI-N57).**
+   - The registered checks keep scoring every row of this round, `not_documented_new` included:
+     - F1.13's `_NODOC` and its "No documentation found" card;
+     - the robustness `NODOC`.
+   - They miss answers such as "SPADE does not document …". A corrected check is reported apart, as post-hoc, and never changes the verdict.

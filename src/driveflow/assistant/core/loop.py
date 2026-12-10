@@ -108,14 +108,16 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
-                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True}
+                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
+                  "theory_classification_v7": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
               "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
-              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False}
+              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
+              "theory_classification_v7": False}
 _NODOC = re.compile(r"(no lo tengo documentado|not documented|no est[aá] documentad|sin documentaci[oó]n|no documenta)", re.I)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
@@ -138,6 +140,8 @@ NOTES = {
     "theory_retry": "The user asked a general theory question and your last message did not answer it. Answer the question now, in "
                     "{lang}: two or three short paragraphs of general engineering background, saying that it is general background and "
                     "not SPADE's documentation. Do not apologise and do not offer other help.",
+    "theory_context": "SPADE's documentation has related entries: {ids}. Answer the general question first; you may then name them in one "
+                      "sentence, citing the ID, if search_docs confirms they are related.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
 #: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
@@ -172,6 +176,11 @@ _SPADE_SOURCE = re.compile(r"(configs/|docs/|README|\.ya?ml\b|\.md\b|\b(Fuente|S
 THEORY_LABEL = {"es": "Contexto general (no es documentación de SPADE):", "en": "General background (not SPADE's documentation):"}
 
 #: AI-N55: a question about general theory (how / why / what is …) that does not name SPADE or one of its findings
+#: AI-N55 v7 (Luciano 2026-12-09, F1.14 v6 t32 "What causes torque ripple…", approved as a general rule): causal openers
+_THEORY_CAUSAL = re.compile(r"^\W*(what\s+causes|what\s+makes|what\s+happens\s+(when|if)|what\s+is\s+the\s+cause|what\s+are\s+the\s+causes|"
+                            r"why\s+does|why\s+do|why\s+is|why\s+are|how\s+does|how\s+do|"
+                            r"qu[eé]\s+causa|qu[eé]\s+provoca|qu[eé]\s+origina|qu[eé]\s+pasa\s+(cuando|si)|a\s+qu[eé]\s+se\s+debe|"
+                            r"cu[aá]l(es)?\s+(es|son)\s+las?\s+causas?|por\s+qu[eé]|c[oó]mo\s+funciona|c[oó]mo\s+afecta)\b", re.I)
 _THEORY_Q = re.compile(r"^\W*(what\s+is|what\s+are|what'?s|how\s+does|how\s+do|how\s+is|why|explain|describe|difference|what\s+is\s+the\s+difference|"
                        r"qu[eé]\s+es|qu[eé]\s+son|c[oó]mo\s+funciona|c[oó]mo\s+se|por\s+qu[eé]|expl[ií]ca|expl[ií]came|describe|cu[aá]l\s+es\s+la\s+diferencia|diferencia|"
                        # AI-N55 v2 (post-hoc, from t04 of the first check): more ways to ask the same
@@ -251,18 +260,33 @@ def _starts_with_spade(text: str) -> bool:
     return bool(first and (_SPADE_SOURCE.search(first) or _SPADE_REF.search(first) or re.search(r"\bSPADE\b|tool result", first)))
 
 
-def is_theory_question(text: str) -> bool:
+def is_theory_question(text: str, v7: bool = False) -> bool:
+    """Deterministic, from the user's text alone. A SPADE identifier or a finding ID (S-19, AI-N12) makes it a question about
+    SPADE. With ``v7`` (guard theory_classification_v7, Luciano 2026-12-09): causal openers in English and Spanish count
+    as theory, and a glossary match with a finding no longer reclassifies the question (it adds context instead,
+    Agent.user_turn); only naming the finding's ID does."""
     t = text or ""  # a SPADE identifier (dc_pmg132_v2, FOC_MTPA, run_experiments) makes it a question about SPADE
     if _SPADE_REF.search(t) or re.search(r"\b[A-Za-z]+_[A-Za-z0-9_]+\b", t):
         return False
     if _THEORY_Q.search(t):
         return True
+    if v7 and _THEORY_CAUSAL.search(t):  # a causal opener about the user's own run ("the overshoot I get at 100 rad/s") is not theory
+        from driveflow.assistant import guardrails as _g
+
+        return not (_FIRST_PERSON.search(t) or _g.user_quantities(t) or _ACTION_WORDS.search(t))
     from driveflow.assistant import guardrails as _gr
 
     asks = "?" in t or t.lstrip().startswith("¿")
     # nor a question that names one of SPADE's findings through the glossary (the abstention threshold: AI-N12)
     return bool(asks and not _ACTION_WORDS.search(t) and not _FIRST_PERSON.search(t) and not _gr.user_quantities(t)
-                and not _names_finding(t))
+                and (v7 or not _names_finding(t)))
+
+
+def finding_context(text: str) -> list:
+    """AI-N55 v7: the findings (docs/) the glossary links to a theory question, as context for the answer."""
+    from driveflow.assistant import glossary
+
+    return [h["id"] for h in (glossary.lookup(text or "") or []) if str(h.get("file", "")).startswith("docs/")]
 
 
 def _says_nodoc(text: str | None, guards: dict) -> bool:
@@ -389,11 +413,16 @@ class Agent:
                 self._turn_block = {"kind": "own_plant", "plant_word": _gr.own_plant(text)}
             if self._turn_block:
                 self.trace.add("note", key="request_limits", block=self._turn_block)
-        self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and is_theory_question(text)
+        v7 = bool(self.guards.get("theory_classification_v7"))
+        self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and is_theory_question(text, v7)
                               and not _names_spade_concept(text))
         if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
             self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory"].format(lang=lang_name)})
             self.trace.add("note", key="theory")
+            ctx = finding_context(text) if v7 else []
+            if ctx:  # AI-N55 v7: a glossary match adds context, it does not reclassify the question
+                self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory_context"].format(ids=", ".join(ctx))})
+                self.trace.add("note", key="theory_context", findings=ctx)
         self.trace.draft_events.append({"role": "user", "seq": seq, "text": text})
         if confirmed_how is not None:
             ok = self.state.confirm(seq, confirmed_how)
@@ -486,7 +515,7 @@ class Agent:
                     self._note("docs", res)
                     continue
                 if (self.guards.get("theory_general_first") and getattr(self, "_theory_q", False) and "theory_general" not in nudged
-                        and _starts_with_spade(reply.text) and not _names_finding(user_text)):
+                        and _starts_with_spade(reply.text) and (self.guards.get("theory_classification_v7") or not _names_finding(user_text))):
                     # AI-N55 v5 (F1.14 v4 t01): the general explanation comes first; not when the question names one of SPADE's
                     # findings (a glossary hit in docs/, e.g. the abstention threshold: AI-N12)
                     nudged.add("theory_general")
@@ -881,7 +910,7 @@ class Agent:
             before = res.text
             res.text = gr.AMBIGUOUS_TEXT[lang].format(q=block["quantity"])
             self.trace.add("postprocess", what="ambiguous_basis", raw=before, shown=res.text)
-        elif ns and self.guards.get("not_simulable_theory") and is_theory_question(user_text or ""):
+        elif ns and self.guards.get("not_simulable_theory") and is_theory_question(user_text or "", bool(self.guards.get("theory_classification_v7"))):
             # AI-N55 v6 (Luciano 2026-12-08, F1.14 v5 t30): a theory turn is answered; one short line says what SPADE does not
             # simulate. The turn's kind comes from the user's text alone (is_theory_question: deterministic); a turn that asks to
             # simulate keeps the replacement below.

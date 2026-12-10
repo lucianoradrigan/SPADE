@@ -92,6 +92,9 @@ guards:
   not_simulable_theory: true
   # AI-N55 v7 (Luciano 2026-12-09, F1.14 v6 t32): the one theory retry also when the answer only says SPADE's documentation does not cover it
   theory_nodoc_retry: true
+  # AI-N55 v7 (Luciano 2026-12-10, general rule): causal openers are theory; a glossary match with a finding adds context, it
+  # reclassifies the question only when the question names the finding's ID
+  theory_classification_v7: true
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true
