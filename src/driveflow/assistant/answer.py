@@ -95,13 +95,71 @@ def claims_supported(sentence: str, cards: list) -> bool:
     return True
 
 
-def spade_answer(text: str, cards: list, lang: str) -> tuple[str, bool]:
-    """(text shown, kept): the first sentence if its claims are in the cards, else the fixed lead-in."""
+def spade_answer(text: str, cards: list, lang: str, max_sentences: int = 1) -> tuple[str, bool]:
+    """(text shown, kept): the first sentence if its claims are in the cards, else the fixed lead-in. With
+    ``max_sentences`` > 1 (R4, Luciano's D6 of 2026-12-10, guard explain_first): up to that many sentences, in order,
+    each kept only if its own claims are in the cards (the same check as the first one)."""
     s = sentences(text)
     first = s[0] if s else ""
-    if first and claims_supported(first, cards):
-        return first, True
-    return CARD_ONLY[lang], False
+    if max_sentences <= 1:
+        if first and claims_supported(first, cards):
+            return first, True
+        return CARD_ONLY[lang], False
+    kept = [x for x in s if x.strip() and claims_supported(x, cards)][:max_sentences]
+    if not kept:
+        return CARD_ONLY[lang], False
+    return " ".join(kept), True
+
+
+#: R4 (Luciano's D6 of 2026-12-10): sources go to one last line, at most three, never inside the explanation
+SOURCES_LEAD = {"en": "Sources", "es": "Fuentes"}
+MAX_SOURCES = 3
+_REF = re.compile(r"\[(?P<label>[^\]]+)\]\((?P<target>[^)\s]+)\)|(?P<url>https?://\S+[^\s.,;)])|"
+                  r"(?P<path>`?\b(?:docs|configs|src|tests|experiments|scripts)/[\w./-]*\w`?|`?\bREADME\.md\b`?|`?\b[\w-]+\.(?:md|ya?ml)\b`?)")
+_SOURCE_LINE = re.compile(r"(?:(?<=^)|(?<=\n)|(?<=[.!?]\s))\s*[*_]*(?:sources?|fuentes?|references?|referencias?)[*_]*\s*:\s*[^\n]*", re.I)
+
+
+def explain_first(text: str, lang: str) -> str:
+    """Moves every path, link and "Source(s):" line of the answer to one last line with at most MAX_SOURCES
+    entries, in the order they appear, keeping the explanation's words (a Markdown link keeps its label).
+    Deterministic; numbers, negations and the rest of the text are untouched."""
+    if not text or not text.strip():
+        return text
+    found: list = []
+
+    def keep(src: str) -> None:
+        src = (src or "").strip(" `*_.,;()")
+        if src and src not in found:
+            found.append(src)
+
+    def ref(m) -> str:
+        if m.group("label"):
+            keep(m.group("target"))
+            return m.group("label")
+        keep(m.group("url") or m.group("path"))
+        return ""
+
+    def src_line(m) -> str:
+        for x in _REF.finditer(m.group(0)):
+            keep(x.group("target") or x.group("url") or x.group("path"))
+        rest = re.sub(r"^\s*[*_]*(?:sources?|fuentes?|references?|referencias?)[*_]*\s*:\s*", "", m.group(0), flags=re.I)
+        for part in re.split(r"[;,]\s*", _REF.sub("", rest)):
+            if re.search(r"\w", part) and len(part.split()) <= 4:  # a page name such as "Experiment Runs"
+                keep(part)
+        return ""
+
+    body = _SOURCE_LINE.sub(src_line, text)
+    body = _REF.sub(ref, body)
+    body = re.sub(r"\(\s*[,;:]?\s*\)|\[\s*\]", "", body)          # empty brackets left by a removed path
+    body = re.sub(r"\(\s*[,;]\s*", "(", body)
+    body = re.sub(r"\s*[,;]\s*\)", ")", body)
+    body = re.sub(r"\s+([,.;:])", r"\1", body)
+    body = re.sub(r"[ \t]{2,}", " ", body)
+    body = re.sub(r"\n{3,}", "\n\n", body).strip()
+    if not found:
+        return body
+    return body + f"\n\n{SOURCES_LEAD[lang]}: " + "; ".join(found[:MAX_SOURCES])
+
 
 
 def draft_numbers(draft) -> set:

@@ -108,14 +108,14 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
-                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True}
+                  "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "explain_first": False}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
               "proposal_fixed_text": False, "empty_fixed_text": False, "think_policy": None,
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
-              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False}
+              "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "explain_first": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -774,7 +774,7 @@ class Agent:
         if theory:  # AI-N55: general background labelled as such is kept whole (the user did not ask about SPADE itself)
             self.trace.add("postprocess", what="theory_answer", raw=raw)
         elif self.guards.get("spade_answer_cards") and asks_spade and doc_cards and spade_mode:
-            res.text, kept = answer.spade_answer(raw, doc_cards, lang)
+            res.text, kept = answer.spade_answer(raw, doc_cards, lang, max_sentences=6 if self.guards.get("explain_first") else 1)
             self.trace.add("postprocess", what="spade_answer", raw=raw, kept_sentence=kept)
         elif self.guards.get("strip_draft_numbers") and self.state.mode in ("configuration", "objective"):
             text, removed = answer.strip_draft_numbers(raw, self.state.draft)
@@ -785,6 +785,12 @@ class Agent:
             self._harness_v2(res, user_text, lang)
         if theory and res.text.strip() and not _GENERAL.search(res.text):
             res.text = _label_theory(res.text, lang)
+        if self.guards.get("explain_first") and spade_mode and not self._proposed_this_turn():
+            # R4 (Luciano's D6 of 2026-12-10): the explanation first, then one line with at most three sources
+            shown = answer.explain_first(res.text, lang)
+            if shown != res.text:
+                self.trace.add("postprocess", what="explain_first", raw=res.text, shown=shown)
+                res.text = shown
         if self.guards.get("defining_values_text") and self.state.proposal is not None and self._proposed_this_turn():
             from driveflow.assistant import defining
 

@@ -90,6 +90,8 @@ guards:
   theory_retry: true
   # AI-N55 v6: a theory question about something SPADE does not simulate is answered, with one line naming it at the end
   not_simulable_theory: true
+  # R4 (Luciano's D6 of 2026-12-10): questions are answered with the explanation first and one last line of at most three sources
+  explain_first: true
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true
