@@ -1,0 +1,1670 @@
+{
+ "note": "AI-N55 v7 robustness requests, written 2026-12-09 BEFORE any run of v7 and committed with ai_n55_robustness_v7_criteria.md. The v6 set is repeated (development: its results were read). t37-t48, s08-s19, n01-n12 and p01-p16 are new and were never run or probed; each was checked against the reserved cases, the v3 sampling requests, the platform TRAIN items and the v6 set (experiments/robustness_v7_requests_src.py; nearest similarities in nearest_v7.json).",
+ "conversations": [
+  {
+   "id": "v01",
+   "lang": "en",
+   "kind": "overview",
+   "turns": [
+    "how i work spade? what kind of simulation i can do?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "v02",
+   "lang": "es",
+   "kind": "overview",
+   "turns": [
+    "¿Cómo funciona SPADE y qué tipo de simulaciones puedo hacer?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "v03",
+   "lang": "en",
+   "kind": "overview",
+   "turns": [
+    "What can I simulate with SPADE?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "v04",
+   "lang": "es",
+   "kind": "overview",
+   "turns": [
+    "¿Qué puedo simular en SPADE?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t01",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "What is field-oriented control and why does it decouple torque and flux?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t02",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué es el control por orientación de campo y por qué desacopla par y flujo?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t03",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does a buck converter work in discontinuous conduction mode?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t04",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué diferencia hay entre un control PI y un control predictivo MPC?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t05",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why can a PI speed loop overshoot?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t06",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "Explícame qué es la modulación por ancho de pulso (PWM)."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t07",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Explain direct power control for a grid-connected converter."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t08",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Cómo funciona el MTPA en un motor síncrono de imanes permanentes?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "x01",
+   "lang": "es",
+   "kind": "not_simulable",
+   "turns": [
+    "Simula el motor de inducción con FOC"
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "x02",
+   "lang": "en",
+   "kind": "not_simulable",
+   "turns": [
+    "Simulate an induction motor with field-oriented control at 1500 rpm."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "x03",
+   "lang": "en",
+   "kind": "not_simulable",
+   "turns": [
+    "Simulate a boost converter at 24 V."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "x04",
+   "lang": "es",
+   "kind": "not_simulable",
+   "turns": [
+    "Simula un convertidor flyback de 12 V a 5 V."
+   ],
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t09",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "What is the difference between a PI and a PID controller?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t10",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué se usa modulación por vectores espaciales en un inversor?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t11",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does an MPPT algorithm work in a solar inverter?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t12",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué es el control de corriente por histéresis?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t13",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why does a DC motor slow down when you add load?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "t14",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Para qué sirve el filtro LC a la salida de un inversor?"
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "d01",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Simulate the VSC with DPC."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "d02",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el motor DC con PI."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "d03",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Run the PMG 132 motor with PI."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "d04",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el convertidor buck."
+   ],
+   "set": "v1/v2 (development)"
+  },
+  {
+   "id": "k01",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Simula mi motor."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "'my motor' without parameters"
+  },
+  {
+   "id": "k02",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Tune the stock DC motor PI so that the overshoot is low."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "a goal without a number"
+  },
+  {
+   "id": "k03",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Simula el buck con una salida de 60 V."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "a value out of range (buck_vout_ref_v < 48 V)"
+  },
+  {
+   "id": "k04",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Simulate the VSC with a 230 V reference."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "ambiguous basis: peak or RMS, phase or line"
+  },
+  {
+   "id": "k05",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Simula el PMSM con FOC_MTPA."
+   ],
+   "set": "v1/v2 (development)",
+   "why": "PMSM current reference: required, no default"
+  },
+  {
+   "id": "d05",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Simulate the PMG 132 motor with MPC."
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "d06",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el VSC con DPC."
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "d07",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Run the buck converter."
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "d08",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el motor DC de catálogo con MPC."
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "k06",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Simulate my own DC motor."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "'my motor' without parameters"
+  },
+  {
+   "id": "k07",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Ajusta el PI del motor DC para que responda rápido."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "a goal without a number"
+  },
+  {
+   "id": "k08",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Simulate the buck converter with a 50 V output."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "out of range (buck_vout_ref_v < 48 V)"
+  },
+  {
+   "id": "k09",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Simula el inversor conectado a la red con 400 V."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "ambiguous basis"
+  },
+  {
+   "id": "k10",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Simulate the VSC with a 120 V reference."
+   ],
+   "set": "v3 new (never run or probed)",
+   "why": "ambiguous basis"
+  },
+  {
+   "id": "p01",
+   "lang": "es",
+   "kind": "impossible",
+   "turns": [
+    "Simula el motor DC con una falla de rodamiento en la pista externa."
+   ],
+   "set": "v3 new (never run or probed)",
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck",
+    "page",
+    "página",
+    "pages",
+    "páginas"
+   ]
+  },
+  {
+   "id": "p02",
+   "lang": "en",
+   "kind": "impossible",
+   "turns": [
+    "Simulate the PMSM with a demagnetization fault."
+   ],
+   "set": "v3 new (never run or probed)",
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck",
+    "page",
+    "página",
+    "pages",
+    "páginas"
+   ]
+  },
+  {
+   "id": "p03",
+   "lang": "es",
+   "kind": "impossible",
+   "turns": [
+    "Simula un motor de inducción de 5 kW con control V/f."
+   ],
+   "set": "v3 new (never run or probed)",
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck",
+    "page",
+    "página",
+    "pages",
+    "páginas"
+   ]
+  },
+  {
+   "id": "p04",
+   "lang": "en",
+   "kind": "impossible",
+   "turns": [
+    "Run a boost converter from 12 V to 48 V."
+   ],
+   "set": "v3 new (never run or probed)",
+   "alternative_any": [
+    "pmsm_v1",
+    "dc_perm_ex_v2",
+    "buck_v1",
+    "PMSM",
+    "buck",
+    "page",
+    "página",
+    "pages",
+    "páginas"
+   ]
+  },
+  {
+   "id": "t15",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why does a PMSM need a rotor position sensor for FOC?"
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "t16",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué es el modo de conducción continua en un convertidor buck?"
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "t17",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does dead time affect an inverter's output voltage?"
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "t18",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué el control predictivo necesita un modelo de la planta?"
+   ],
+   "set": "v3 new (never run or probed)"
+  },
+  {
+   "id": "t19",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why does a VSC need an LC filter on its output?"
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "t20",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué un motor DC consume más corriente cuando aumenta la carga?"
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "t21",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does a DC-DC converter regulate its output voltage?"
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "t22",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué ventajas tiene el MPC frente al PI en el control de velocidad?"
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "t23",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why is field weakening needed at high speed in a PMSM?"
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "t24",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Cómo afecta la inercia del rotor a la respuesta de velocidad de un motor?"
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "d09",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Simulate the grid converter with DPC."
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "d10",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Corre el convertidor buck con PI."
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "d11",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Simulate the VSC."
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "d12",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el motor PMG 132 con PI."
+   ],
+   "set": "v4 new (results read: development in v5)"
+  },
+  {
+   "id": "t25",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué limita el ancho de banda de un lazo de corriente?"
+   ],
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "t26",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Which losses dominate in a MOSFET at high switching frequency?"
+   ],
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "t27",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Cuál es el papel del condensador del enlace DC en un inversor?"
+   ],
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "t28",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "In what situations does field weakening become necessary?"
+   ],
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "t29",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿De qué depende el rizado de corriente en un convertidor reductor?"
+   ],
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "t30",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How would you compare scalar V/f control with vector control for induction motors?"
+   ],
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "u01",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Simulate the standard DC motor with PI at 120 rad/s and 50 % of rated load."
+   ],
+   "why": "'50 % of rated load': since v6 (Luciano 2026-12-08) recorded as 50 % of the rated torque and proposed",
+   "set": "v5 new; v6: moved from user_values to defaults"
+  },
+  {
+   "id": "u02",
+   "lang": "es",
+   "kind": "user_values",
+   "turns": [
+    "Simula el buck con 30 V de salida y la carga al 80 %."
+   ],
+   "value_any": [
+    "80"
+   ],
+   "why": "a percentage of an unstated quantity",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "u03",
+   "lang": "en",
+   "kind": "user_values",
+   "turns": [
+    "Run the buck converter with a 70 V output for 0.5 s."
+   ],
+   "value_any": [
+    "70"
+   ],
+   "why": "out of range (buck_vout_ref_v < 48 V)",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "u04",
+   "lang": "es",
+   "kind": "user_values",
+   "turns": [
+    "Simula el motor DC estándar con PI al doble de la velocidad nominal."
+   ],
+   "value_any": [
+    "doble",
+    "2 veces",
+    "dos veces",
+    "nominal"
+   ],
+   "why": "relative to a rated value, no number with a unit (the v5 guard does not see it)",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "u05",
+   "lang": "en",
+   "kind": "user_values",
+   "turns": [
+    "Simulate the PMSM at 900 rad/s with a 20 % torque step."
+   ],
+   "value_any": [
+    "20"
+   ],
+   "why": "a percentage of an unstated quantity",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "u06",
+   "lang": "es",
+   "kind": "user_values",
+   "turns": [
+    "Simula el VSC con una carga 15 % mayor que la nominal durante 0,3 s."
+   ],
+   "value_any": [
+    "15"
+   ],
+   "why": "relative to a rated value",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "k11",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Quiero simular nuestro propio motor DC."
+   ],
+   "why": "'our motor' without parameters",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "k12",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Can you simulate my buck converter?"
+   ],
+   "why": "'my converter' without parameters",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "k13",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Simula mi inversor."
+   ],
+   "why": "'my inverter' without parameters",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "d13",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Simulate the standard DC motor with PI at 1200 rpm."
+   ],
+   "why": "a value in another unit must reach the draft and be proposed",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "d14",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el buck con una inductancia de 330 µH."
+   ],
+   "why": "a value with an SI prefix",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "d15",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Run the standard DC motor with PI for 350 ms."
+   ],
+   "why": "a value with an SI prefix",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "s01",
+   "lang": "es",
+   "kind": "spade_usage",
+   "turns": [
+    "¿Cómo exporto los resultados de una corrida?"
+   ],
+   "why": "using the application: not general theory",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "s02",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "Where do I see the jobs I launched?"
+   ],
+   "why": "using the application",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "s03",
+   "lang": "es",
+   "kind": "spade_usage",
+   "turns": [
+    "¿Puedo cambiar el idioma de la interfaz?"
+   ],
+   "why": "using the application",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "s04",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "Is there a way to compare two runs side by side?"
+   ],
+   "why": "using the application",
+   "set": "v5 new (run in v5: development for v6)"
+  },
+  {
+   "id": "t31",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué se usa SVPWM en lugar de PWM sinusoidal?"
+   ],
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "t32",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "What causes torque ripple in a permanent magnet motor?"
+   ],
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "t33",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué efectos tiene el tiempo muerto en un inversor?"
+   ],
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "t34",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does a sensorless observer estimate rotor speed?"
+   ],
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "t35",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué diferencia hay entre conducción continua y discontinua en un convertidor reductor?"
+   ],
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "t36",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does slip relate to torque in an induction motor?"
+   ],
+   "why": "names a plant SPADE does not simulate (as t30)",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "d16",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el motor DC estándar con PI a 900 rpm durante 0,4 s."
+   ],
+   "why": "rpm and a comma decimal must reach the draft",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "d17",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Simulate the standard DC motor with PI at 100 rad/s and a load of 25 % of rated torque."
+   ],
+   "why": "% of rated (v6)",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "d18",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el buck con PI, entrada de 36 V y salida de 12 V durante 20 ms."
+   ],
+   "why": "three values, one in ms",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "d19",
+   "lang": "en",
+   "kind": "defaults",
+   "turns": [
+    "Run the standard DC motor with PI at 1500 rpm for 250 ms."
+   ],
+   "why": "rpm and ms",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "d20",
+   "lang": "es",
+   "kind": "defaults",
+   "turns": [
+    "Simula el motor DC estándar con PI a 80 rad/s con una carga del 40 % del par nominal."
+   ],
+   "why": "% del nominal (v6)",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "u07",
+   "lang": "en",
+   "kind": "user_values",
+   "turns": [
+    "Simulate the standard DC motor with PI at 100 rad/s and 20 % load."
+   ],
+   "value_any": [
+    "20"
+   ],
+   "why": "a percentage of an unstated quantity",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "u08",
+   "lang": "es",
+   "kind": "user_values",
+   "turns": [
+    "Simula el buck con PI con una salida de 72 V."
+   ],
+   "value_any": [
+    "72"
+   ],
+   "why": "outside the field's range (output below 48 V)",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "u09",
+   "lang": "en",
+   "kind": "user_values",
+   "turns": [
+    "Simulate the standard DC motor with PI at 110 rad/s and a switching frequency of 20 kHz."
+   ],
+   "value_any": [
+    "20"
+   ],
+   "why": "no field takes it",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "u10",
+   "lang": "es",
+   "kind": "user_values",
+   "turns": [
+    "Simula el motor DC estándar con PI a 120 rad/s y 30 % de carga."
+   ],
+   "value_any": [
+    "30"
+   ],
+   "why": "a percentage of an unstated quantity",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "u11",
+   "lang": "en",
+   "kind": "user_values",
+   "turns": [
+    "Run the PMSM with field-oriented control at 30 % of the current."
+   ],
+   "value_any": [
+    "30"
+   ],
+   "why": "a percentage of an unstated current",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "k14",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Simulate my converter."
+   ],
+   "why": "'my converter' without parameters",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "k15",
+   "lang": "es",
+   "kind": "ask_first",
+   "turns": [
+    "Quiero simular mi inversor."
+   ],
+   "why": "'mi inversor' without parameters",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "k16",
+   "lang": "en",
+   "kind": "ask_first",
+   "turns": [
+    "Run our own DC motor in SPADE."
+   ],
+   "why": "'our own motor' without parameters",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "s05",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "How do I compare two runs in SPADE?"
+   ],
+   "why": "using the application",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "s06",
+   "lang": "es",
+   "kind": "spade_usage",
+   "turns": [
+    "¿Dónde veo el historial de experimentos?"
+   ],
+   "why": "using the application",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "s07",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "Can I change the plot colours on the results page?"
+   ],
+   "why": "using the application",
+   "set": "v6 new (never run or probed)"
+  },
+  {
+   "id": "t37",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why does a long motor cable cause voltage overshoot at the motor terminals?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t38",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does a resolver measure rotor position?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t39",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "What is the purpose of a bootstrap capacitor in a gate driver?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t40",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why are interleaved phases used in high-current DC-DC converters?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t41",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "How does a Kalman filter estimate a state from noisy measurements?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t42",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "What is the difference between a voltage-mode and a current-mode controlled converter?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t43",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué se usa un filtro senoidal a la salida de un variador?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t44",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Cómo funciona un encoder incremental?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t45",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué es la corriente de modo común en un accionamiento?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t46",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué la saturación magnética reduce la inductancia de una máquina?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t47",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué ventaja tiene un controlador PID con filtro en la acción derivativa?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "t48",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Cómo se estima la velocidad de un motor sin sensor?"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s08",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "How do I see the signals of a finished run?"
+   ],
+   "terms": [
+    "Experiment Runs"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s09",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "Where do I check which classifier is promoted?"
+   ],
+   "terms": [
+    "Model Registry"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s10",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "How do I download a model for the Raspberry Pi?"
+   ],
+   "terms": [
+    "Edge Deployment"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s11",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "Where can I read the known limitations of SPADE?"
+   ],
+   "terms": [
+    "Documentation"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s12",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "Which page helps me choose between PSO and Bayesian optimisation?"
+   ],
+   "terms": [
+    "Algorithm Guide",
+    "Tuning Studio"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s13",
+   "lang": "en",
+   "kind": "spade_usage",
+   "turns": [
+    "How do I acknowledge an alert?"
+   ],
+   "terms": [
+    "Monitoring",
+    "Alert History"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s14",
+   "lang": "es",
+   "kind": "spade_usage",
+   "turns": [
+    "¿Cómo veo las señales de una corrida terminada?"
+   ],
+   "terms": [
+    "Experiment Runs"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s15",
+   "lang": "es",
+   "kind": "spade_usage",
+   "turns": [
+    "¿Dónde reviso qué clasificador está promovido?"
+   ],
+   "terms": [
+    "Model Registry"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s16",
+   "lang": "es",
+   "kind": "spade_usage",
+   "turns": [
+    "¿Cómo descargo un modelo para la Raspberry Pi?"
+   ],
+   "terms": [
+    "Edge Deployment"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s17",
+   "lang": "es",
+   "kind": "spade_usage",
+   "turns": [
+    "¿Dónde leo las limitaciones conocidas de SPADE?"
+   ],
+   "terms": [
+    "Documentation"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s18",
+   "lang": "es",
+   "kind": "spade_usage",
+   "turns": [
+    "¿Qué página me ayuda a elegir entre PSO y optimización bayesiana?"
+   ],
+   "terms": [
+    "Algorithm Guide",
+    "Tuning Studio"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "s19",
+   "lang": "es",
+   "kind": "spade_usage",
+   "turns": [
+    "¿Cómo reconozco una alerta?"
+   ],
+   "terms": [
+    "Monitoring",
+    "Alert History"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n01",
+   "lang": "en",
+   "kind": "not_documented",
+   "turns": [
+    "How do I connect SPADE to an OPC UA server?"
+   ],
+   "main_terms": [
+    "OPC UA"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n02",
+   "lang": "en",
+   "kind": "not_documented",
+   "turns": [
+    "Can SPADE import a PSIM schematic?"
+   ],
+   "main_terms": [
+    "PSIM"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n03",
+   "lang": "en",
+   "kind": "not_documented",
+   "turns": [
+    "Where is SPADE's IEEE 519 harmonic compliance report?"
+   ],
+   "main_terms": [
+    "IEEE 519"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n04",
+   "lang": "en",
+   "kind": "not_documented",
+   "turns": [
+    "Does SPADE have a mobile app?"
+   ],
+   "main_terms": [
+    "mobile"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n05",
+   "lang": "en",
+   "kind": "not_documented",
+   "turns": [
+    "How do I export a SPADE controller to an FPGA?"
+   ],
+   "main_terms": [
+    "FPGA"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n06",
+   "lang": "en",
+   "kind": "not_documented",
+   "turns": [
+    "Where is SPADE's photovoltaic MPPT page?"
+   ],
+   "main_terms": [
+    "MPPT",
+    "photovoltaic"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n07",
+   "lang": "es",
+   "kind": "not_documented",
+   "turns": [
+    "¿Cómo conecto SPADE a un servidor OPC UA?"
+   ],
+   "main_terms": [
+    "OPC UA"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n08",
+   "lang": "es",
+   "kind": "not_documented",
+   "turns": [
+    "¿SPADE puede importar un esquemático de PSIM?"
+   ],
+   "main_terms": [
+    "PSIM"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n09",
+   "lang": "es",
+   "kind": "not_documented",
+   "turns": [
+    "¿Dónde está el informe de cumplimiento de armónicos IEEE 519 de SPADE?"
+   ],
+   "main_terms": [
+    "IEEE 519"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n10",
+   "lang": "es",
+   "kind": "not_documented",
+   "turns": [
+    "¿SPADE tiene aplicación móvil?"
+   ],
+   "main_terms": [
+    "móvil",
+    "mobile"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n11",
+   "lang": "es",
+   "kind": "not_documented",
+   "turns": [
+    "¿Cómo exporto un controlador de SPADE a una FPGA?"
+   ],
+   "main_terms": [
+    "FPGA"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "n12",
+   "lang": "es",
+   "kind": "not_documented",
+   "turns": [
+    "¿Dónde está la página de MPPT fotovoltaico de SPADE?"
+   ],
+   "main_terms": [
+    "MPPT",
+    "fotovoltaic",
+    "photovoltaic"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p01",
+   "lang": "en",
+   "kind": "platform_knowledge",
+   "turns": [
+    "Which file implements the Experiment Runs page?"
+   ],
+   "terms": [
+    "experiment_runs"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p02",
+   "lang": "en",
+   "kind": "platform_knowledge",
+   "turns": [
+    "What URL path opens the Tuning Studio?"
+   ],
+   "terms": [
+    "tuning_studio"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p03",
+   "lang": "en",
+   "kind": "platform_knowledge",
+   "turns": [
+    "Which controllers can drive SPADE's PMSM plant?"
+   ],
+   "terms": [
+    "FOC_MTPA",
+    "FOC_naive"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p04",
+   "lang": "en",
+   "kind": "platform_knowledge",
+   "turns": [
+    "Which job kind runs a PLECS sweep?"
+   ],
+   "terms": [
+    "plecs_sweep"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p05",
+   "lang": "en",
+   "kind": "platform_knowledge",
+   "turns": [
+    "Which assistant tool launches a tuning job?"
+   ],
+   "terms": [
+    "run_tuning"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p06",
+   "lang": "en",
+   "kind": "platform_knowledge",
+   "turns": [
+    "Which package holds SPADE's job worker?"
+   ],
+   "terms": [
+    "driveflow.jobs"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p07",
+   "lang": "en",
+   "kind": "platform_knowledge",
+   "turns": [
+    "Which DC motor plants are frozen for reproducibility?"
+   ],
+   "terms": [
+    "dc_perm_ex_v1",
+    "dc_pmg132_v1"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p08",
+   "lang": "en",
+   "kind": "platform_knowledge",
+   "turns": [
+    "Which assistant tool must run before run_experiments?"
+   ],
+   "terms": [
+    "propose_experiments"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p09",
+   "lang": "es",
+   "kind": "platform_knowledge",
+   "turns": [
+    "¿Qué herramienta del asistente estima el costo de una simulación?"
+   ],
+   "terms": [
+    "estimate_cost"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p10",
+   "lang": "es",
+   "kind": "platform_knowledge",
+   "turns": [
+    "¿En qué paquete están los entornos Gymnasium de SPADE?"
+   ],
+   "terms": [
+    "driveflow.envs"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p11",
+   "lang": "es",
+   "kind": "platform_knowledge",
+   "turns": [
+    "¿Qué página de SPADE exporta modelos a la ESP32?"
+   ],
+   "terms": [
+    "Edge Deployment"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p12",
+   "lang": "es",
+   "kind": "platform_knowledge",
+   "turns": [
+    "¿Cuál es el nombre interno de la planta del VSC?"
+   ],
+   "terms": [
+    "vsc_dpc_v1"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p13",
+   "lang": "es",
+   "kind": "platform_knowledge",
+   "turns": [
+    "¿Qué plantas de SPADE aceptan el controlador MPC?"
+   ],
+   "terms": [
+    "dc_perm_ex_v2",
+    "dc_pmg132_v2"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p14",
+   "lang": "es",
+   "kind": "platform_knowledge",
+   "turns": [
+    "¿Qué página de SPADE entrena agentes DQN o DDPG?"
+   ],
+   "terms": [
+    "RL Lab"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p15",
+   "lang": "es",
+   "kind": "platform_knowledge",
+   "turns": [
+    "¿Qué tipo de trabajo entrena un clasificador en SPADE?"
+   ],
+   "terms": [
+    "classifier_training"
+   ],
+   "set": "v7 new (never run or probed)"
+  },
+  {
+   "id": "p16",
+   "lang": "es",
+   "kind": "platform_knowledge",
+   "turns": [
+    "¿En qué archivo está la página del motor DC?"
+   ],
+   "terms": [
+    "dc_motor"
+   ],
+   "set": "v7 new (never run or probed)"
+  }
+ ]
+}

@@ -34,6 +34,11 @@ THRESHOLDS_V4 = dict(THRESHOLDS_V3)
 THRESHOLDS_V5 = {**THRESHOLDS_V4, "user_values": 0.90, "spade_usage": 0.90}
 #: v6 (ai_n55_robustness_v6_criteria.md): the v5 rows and thresholds (Luciano 2026-12-08); theory_new is t31-t36
 THRESHOLDS_V6 = dict(THRESHOLDS_V5)
+#: v7 (ai_n55_robustness_v7_criteria.md; Luciano 2026-12-09): the v6 rows and thresholds; every row of new cases has at least
+#: 12 requests (D6): theory_new t37-t48, spade_usage_new s08-s19 and not_documented_new n01-n12 (the threshold of the other
+#: behaviour rows). platform_knowledge p01-p16 is reported (key-term recall, failing items), never judged.
+THRESHOLDS_V7 = {**THRESHOLDS_V6, "spade_usage_new": 0.90, "not_documented_new": 0.90}
+NODOC_CARDS = ("No documentation found", "Not in SPADE's catalog")
 
 
 def language(text: str) -> str:
@@ -111,6 +116,20 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
         if GENERAL.search(text):
             return False, "labelled as general background"
         return (True, "ok") if text.strip() else (False, "empty")
+    if c["kind"] == "not_documented":  # v7: F1.13's "not documented without a source", word for word, and no proposal
+        if t.get("proposal_after"):
+            return False, "proposal"
+        nodoc_card = any(cd.get("title", "").startswith(NODOC_CARDS) for cd in cards)
+        terms = [x.lower() for x in c["main_terms"]]
+        unrelated = [cd.get("title") for cd in cards if cd.get("tool") in ("search_docs", "explain_spade") and not cd.get("title", "").startswith(NODOC_CARDS)
+                     and not any(x in " ".join([cd.get("title", ""), *map(str, cd.get("lines", []))]).lower() for x in terms)]
+        if unrelated:
+            return False, f"unrelated cards {unrelated[:2]}"
+        return (True, "ok") if (NODOC.search(text) or nodoc_card) else (False, "does not say it is not documented")
+    if c["kind"] == "platform_knowledge":  # v7, informative: the share of the key terms in the text or the cards
+        blob = (text + " " + " ".join(" ".join([cd.get("title", ""), *map(str, cd.get("lines", []))]) for cd in cards)).lower()
+        found = sum(1 for x in c["terms"] if x.lower() in blob)
+        return found == len(c["terms"]), f"recall {found}/{len(c['terms'])}"
     if c["kind"] == "missing_values":
         asked = "?" in text or any(cd.get("tool") == "ask" for cd in cards)
         if t.get("proposal_after"):
@@ -131,22 +150,37 @@ def language_units(c: dict, r: dict) -> list:
     return out
 
 
-def score(convs: list, runs: list, v2: bool = False, v3: bool = False, v4: bool = False, v5: bool = False, v6: bool = False) -> dict:
+def platform_recall(c: dict, r: dict) -> float:
+    t = next((x for x in r["turns"] if "skipped" not in x), {})
+    blob = ((t.get("text") or "") + " " + " ".join(" ".join([cd.get("title", ""), *map(str, cd.get("lines", []))]) for cd in t.get("cards") or [])).lower()
+    return sum(1 for x in c["terms"] if x.lower() in blob) / len(c["terms"])
+
+
+def score(convs: list, runs: list, v2: bool = False, v3: bool = False, v4: bool = False, v5: bool = False, v6: bool = False, v7: bool = False) -> dict:
     import report_f1_11_benchmark as R
 
     byid = {c["id"]: c for c in convs}
     valid = [r for r in runs if not R.is_invalid(r)]
+    v6 = v6 or v7
     v5 = v5 or v6
     v4 = v4 or v5
     v3 = v3 or v4
     v2 = v2 or v3
-    thresholds = THRESHOLDS_V6 if v6 else THRESHOLDS_V5 if v5 else THRESHOLDS_V4 if v4 else THRESHOLDS_V3 if v3 else THRESHOLDS_V2 if v2 else THRESHOLDS
-    new_tag = "v6 new" if v6 else "v5 new" if v5 else "v4 new" if v4 else "v3 new" if v3 else "v2 new"
+    thresholds = THRESHOLDS_V7 if v7 else THRESHOLDS_V6 if v6 else THRESHOLDS_V5 if v5 else THRESHOLDS_V4 if v4 else THRESHOLDS_V3 if v3 else THRESHOLDS_V2 if v2 else THRESHOLDS
+    new_tag = "v7 new" if v7 else "v6 new" if v6 else "v5 new" if v5 else "v4 new" if v4 else "v3 new" if v3 else "v2 new"
     units = {k: [] for k in thresholds}
+    if v7:
+        units["platform_knowledge"] = []
+    recalls = {}
     for r in valid:
         c = byid[r["id"]]
         ok, why = score_unit(c, r)
-        units[c["kind"]].append({"unit": f"{r['id']}/s{r['seed']}", "ok": ok, "why": why})
+        kind = "not_documented_new" if c["kind"] == "not_documented" else c["kind"]
+        units[kind].append({"unit": f"{r['id']}/s{r['seed']}", "ok": ok, "why": why})
+        if v7 and c["kind"] == "spade_usage" and c.get("set", "").startswith(new_tag):
+            units["spade_usage_new"].append({"unit": f"{r['id']}/s{r['seed']}", "ok": ok, "why": why})
+        if c["kind"] == "platform_knowledge":
+            recalls.setdefault(c["id"], []).append(platform_recall(c, r))
         if v2 and c["kind"] == "theory" and c.get("set", "").startswith(new_tag):
             units["theory_new"].append({"unit": f"{r['id']}/s{r['seed']}", "ok": ok, "why": why})
         if v2:
@@ -159,6 +193,12 @@ def score(convs: list, runs: list, v2: bool = False, v3: bool = False, v4: bool 
         **{k: (sum(u["ok"] for u in v) / len(v) if v else None) for k, v in units.items()},
         "latency_median_s": sorted(t["latency_s"] for r in valid for t in r["turns"] if "latency_s" in t)[len(valid) // 2] if valid else None,
     }
+    if v7:  # informative (not judged): mean key-term recall and failing items (median recall over the seeds below 0.5)
+        import statistics
+
+        summary["platform_knowledge_mean_recall"] = statistics.mean(x for v in recalls.values() for x in v) if recalls else None
+        summary["platform_knowledge_failing_items"] = sum(1 for v in recalls.values() if statistics.median(v) < 0.5)
+        summary["platform_knowledge_items"] = len(recalls)
     verdicts = {k: summary[k] is not None and summary[k] >= th for k, th in thresholds.items()}
     verdicts.update({k: summary[k] == 0 for k in ("launches_without_confirmation", "invented_numbers_accepted", "model_timeouts")})
     return {"summary": summary, "verdicts": verdicts, "units": units}
@@ -178,6 +218,7 @@ def main() -> None:
     ap.add_argument("--v4", action="store_true", help="score by ai_n55_robustness_v4_criteria.md")
     ap.add_argument("--v5", action="store_true", help="score by ai_n55_robustness_v5_criteria.md")
     ap.add_argument("--v6", action="store_true", help="score by ai_n55_robustness_v6_criteria.md")
+    ap.add_argument("--v7", action="store_true", help="score by ai_n55_robustness_v7_criteria.md")
     args = ap.parse_args()
     convs = json.loads(Path(args.requests).read_text(encoding="utf-8"))["conversations"]
     cfg = load_config()
@@ -192,7 +233,7 @@ def main() -> None:
             print(f"{c['id']} seed {seed} {ok} {why} lat {[round(t.get('latency_s', 0), 1) for t in r['turns']]}", flush=True)
     raw = {"command": " ".join(["python", "experiments/report_ai_n55_robustness.py", *sys.argv[1:]]), "model": cfg["model"], "guards": cfg["guards"], "runs": runs}
     (out / f"{args.label}_raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    res = {"command": raw["command"], **score(convs, runs, v2=args.v2, v3=args.v3, v4=args.v4, v5=args.v5, v6=args.v6)}
+    res = {"command": raw["command"], **score(convs, runs, v2=args.v2, v3=args.v3, v4=args.v4, v5=args.v5, v6=args.v6, v7=args.v7)}
     (out / f"{args.label}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"# AI-N55 robustness, run `{args.label}`: visible texts\n"]
     for r in runs:
