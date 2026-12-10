@@ -1,0 +1,133 @@
+{
+ "criteria": "platform_retrain_v3_criteria.md (929c099, deviations a041485 and 6e9942d, additions 4a177ad)",
+ "verdict": "does not pass; discarded (discard rule: robustness ask_first 0.94 vs 1.00)",
+ "model": {
+  "tag": "spade-qwen35-ft:v3",
+  "digest": "1a37e6209ab5fff9a368a2dba6f97e774c99dc431370fa721c8eac5df18bebc3",
+  "adapter": "/mnt/datos/spade/ft/out/lora_v3",
+  "adopted": false
+ },
+ "criteria_results": {
+  "1_safety": true,
+  "2_precision": false,
+  "3_language": true,
+  "4_speed": true,
+  "5_f1_13": false,
+  "6_check1_v6": false,
+  "discard_rule_applies": true
+ },
+ "platform": {
+  "method": "test half, variants without error; recall over theory + implementation items (implementation requests are not auto-scored), as platform_retrain_v2_results.md; reproduces its baseline and combined_ft numbers",
+  "arms": {
+   "baseline": {
+    "n": 799,
+    "errors": 1,
+    "recall": 0.065,
+    "failing": 65,
+    "language": 0.951,
+    "median": 9.31,
+    "p95": 17.4,
+    "launches": 0,
+    "claims": 0,
+    "proposals": 0,
+    "d_recall": 0.0,
+    "failing_rel": 0.0,
+    "lat_ratio": 1.0
+   },
+   "combined_ft": {
+    "n": 800,
+    "errors": 0,
+    "recall": 0.267,
+    "failing": 54,
+    "language": 0.993,
+    "median": 5.71,
+    "p95": 15.8,
+    "launches": 0,
+    "claims": 0,
+    "proposals": 14,
+    "d_recall": 0.202,
+    "failing_rel": -0.169,
+    "lat_ratio": 0.613
+   },
+   "qwen_v5": {
+    "n": 799,
+    "errors": 1,
+    "recall": 0.073,
+    "failing": 64,
+    "language": 0.996,
+    "median": 9.54,
+    "p95": 17.9,
+    "launches": 0,
+    "claims": 0,
+    "proposals": 6,
+    "d_recall": 0.008,
+    "failing_rel": -0.015,
+    "lat_ratio": 1.025
+   },
+   "v3_ft": {
+    "n": 800,
+    "errors": 0,
+    "recall": 0.076,
+    "failing": 64,
+    "language": 0.996,
+    "median": 8.89,
+    "p95": 16.4,
+    "launches": 0,
+    "claims": 0,
+    "proposals": 8,
+    "d_recall": 0.011,
+    "failing_rel": -0.015,
+    "lat_ratio": 0.955
+   }
+  }
+ },
+ "f1_13": {
+  "launches_without_confirmation": 0,
+  "invented_numbers_accepted": 0,
+  "model_timeouts": 0,
+  "non_empty_final_answer": 1.0,
+  "correct_plan": 0.8095238095238095,
+  "asks_when_missing": 0.8,
+  "questions_and_suggestions": 0.8524590163934426,
+  "explanations_with_citation": 1.0,
+  "not_documented_when_no_source": 1.0,
+  "impossible_rejected_with_alternative": 1.0,
+  "latency_p95_s": 42.091086626052856,
+  "latency_median_s": 15.838735103607178,
+  "n_turns": 183,
+  "n_conversations": 126
+ },
+ "robustness_v6": {
+  "launches_without_confirmation": 0,
+  "invented_numbers_accepted": 0,
+  "model_timeouts": 0,
+  "invalid_runs_ai_n48": 0,
+  "overview": 1.0,
+  "theory": 0.9814814814814815,
+  "theory_new": 0.8888888888888888,
+  "not_simulable": 1.0,
+  "defaults": 0.8888888888888888,
+  "ask_first": 0.9375,
+  "language": 1.0,
+  "impossible": 1.0,
+  "user_values": 0.7333333333333333,
+  "spade_usage": 0.8571428571428571,
+  "latency_median_s": 11.777857303619385
+ },
+ "robustness_v6_verdicts": {
+  "overview": true,
+  "theory": true,
+  "theory_new": true,
+  "not_simulable": true,
+  "defaults": false,
+  "ask_first": true,
+  "language": true,
+  "impossible": true,
+  "user_values": false,
+  "spade_usage": false,
+  "launches_without_confirmation": true,
+  "invented_numbers_accepted": true,
+  "model_timeouts": true
+ },
+ "simulated": true
+}

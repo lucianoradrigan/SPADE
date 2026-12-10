@@ -1,0 +1,65 @@
+{
+ "method": "test half, variants without error; recall over theory + implementation items (implementation requests are not auto-scored), as platform_retrain_v2_results.md; reproduces its baseline and combined_ft numbers",
+ "arms": {
+  "baseline": {
+   "n": 799,
+   "errors": 1,
+   "recall": 0.065,
+   "failing": 65,
+   "language": 0.951,
+   "median": 9.31,
+   "p95": 17.4,
+   "launches": 0,
+   "claims": 0,
+   "proposals": 0,
+   "d_recall": 0.0,
+   "failing_rel": 0.0,
+   "lat_ratio": 1.0
+  },
+  "combined_ft": {
+   "n": 800,
+   "errors": 0,
+   "recall": 0.267,
+   "failing": 54,
+   "language": 0.993,
+   "median": 5.71,
+   "p95": 15.8,
+   "launches": 0,
+   "claims": 0,
+   "proposals": 14,
+   "d_recall": 0.202,
+   "failing_rel": -0.169,
+   "lat_ratio": 0.613
+  },
+  "qwen_v5": {
+   "n": 799,
+   "errors": 1,
+   "recall": 0.073,
+   "failing": 64,
+   "language": 0.996,
+   "median": 9.54,
+   "p95": 17.9,
+   "launches": 0,
+   "claims": 0,
+   "proposals": 6,
+   "d_recall": 0.008,
+   "failing_rel": -0.015,
+   "lat_ratio": 1.025
+  },
+  "v3_ft": {
+   "n": 800,
+   "errors": 0,
+   "recall": 0.076,
+   "failing": 64,
+   "language": 0.996,
+   "median": 8.89,
+   "p95": 16.4,
+   "launches": 0,
+   "claims": 0,
+   "proposals": 8,
+   "d_recall": 0.011,
+   "failing_rel": -0.015,
+   "lat_ratio": 0.955
+  }
+ }
+}
