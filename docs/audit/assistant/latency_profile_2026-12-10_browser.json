@@ -1,0 +1,74 @@
+{
+ "units": [
+  {
+   "kind": "theory",
+   "lang": "en",
+   "text": "Why does a current loop need to be faster than the speed loop?",
+   "first_text_s": 8.564827487105504,
+   "done_s": 8.796535135013983
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Por qué el lazo de corriente debe ser más rápido que el de velocidad?",
+   "first_text_s": 14.669485798920505,
+   "done_s": 14.68409936397802
+  },
+  {
+   "kind": "overview",
+   "lang": "en",
+   "text": "Give me a short tour of what SPADE offers.",
+   "first_text_s": 7.971860421006568,
+   "done_s": 7.973134826985188
+  },
+  {
+   "kind": "overview",
+   "lang": "es",
+   "text": "Cuéntame brevemente qué ofrece SPADE.",
+   "first_text_s": 8.271125282975845,
+   "done_s": 8.50910034799017
+  },
+  {
+   "kind": "configuration",
+   "lang": "en",
+   "text": "I want to simulate the stock DC motor with a PI controller.",
+   "first_text_s": 16.235360444989055,
+   "done_s": 16.236571729998104
+  },
+  {
+   "kind": "configuration",
+   "lang": "es",
+   "text": "Quiero simular el motor DC de serie con un controlador PI.",
+   "first_text_s": 11.127271730918437,
+   "done_s": 11.134489674004726
+  },
+  {
+   "kind": "proposal",
+   "lang": "en",
+   "text": "Please set up a 0.3-second run: stock DC motor, PI control, speed target of 110 rad/s.",
+   "first_text_s": 10.693311251001433,
+   "done_s": 10.69460862595588
+  },
+  {
+   "kind": "proposal",
+   "lang": "es",
+   "text": "Prepara una corrida de 0,3 segundos: motor DC de serie, control PI, velocidad objetivo de 115 rad/s.",
+   "first_text_s": 13.008817694964819,
+   "done_s": 13.011144376010634
+  },
+  {
+   "kind": "not_documented",
+   "lang": "en",
+   "text": "Does SPADE include a Profibus gateway page?",
+   "first_text_s": 5.83179129101336,
+   "done_s": 6.039855638984591
+  },
+  {
+   "kind": "not_documented",
+   "lang": "es",
+   "text": "¿SPADE trae una página de pasarela Profibus?",
+   "first_text_s": 6.115682390984148,
+   "done_s": 6.341170483035967
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "think_share": {
+  "theory/en/0": 0.36164383561643837,
+  "theory/es/0": 0.5451327433628319,
+  "overview/en/0": 0.4052863436123348,
+  "overview/es/0": 0.3691275167785235,
+  "configuration/en/0": 0.6589673913043478,
+  "configuration/es/0": 0.8372641509433962,
+  "proposal/en/0": 0.6413612565445026,
+  "proposal/es/0": 0.7431192660550459,
+  "not_documented/en/0": 0.2603305785123967,
+  "not_documented/es/0": 0.512,
+  "theory/en/1": 0.36164383561643837,
+  "theory/es/1": 0.5451327433628319,
+  "overview/en/1": 0.4052863436123348,
+  "overview/es/1": 0.3691275167785235,
+  "configuration/en/1": 0.6589673913043478,
+  "configuration/es/1": 0.7315247895229187,
+  "proposal/en/1": 0.49732620320855614,
+  "proposal/es/1": 0.7431192660550459,
+  "not_documented/en/1": 0.2603305785123967,
+  "not_documented/es/1": 0.512,
+  "theory/en/2": 0.36164383561643837,
+  "theory/es/2": 0.5451327433628319,
+  "overview/en/2": 0.4052863436123348,
+  "overview/es/2": 0.3691275167785235,
+  "configuration/en/2": 0.6589673913043478,
+  "configuration/es/2": 0.8372641509433962,
+  "proposal/en/2": 0.49732620320855614,
+  "proposal/es/2": 0.7431192660550459,
+  "not_documented/en/2": 0.2603305785123967,
+  "not_documented/es/2": 0.512
+ },
+ "thinking_tokens": 7719,
+ "output_tokens": 6140,
+ "prompt_tokens": {
+  "system_prompt": 707,
+  "all_tool_schemas": 2108
+ }
+}

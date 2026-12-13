@@ -1,0 +1,154 @@
+{
+ "units": 30,
+ "invalid_ai_n48": 0,
+ "per_kind": {
+  "theory": {
+   "turn_s": 7.42,
+   "model_calls": 1.0,
+   "prefill_tokens": 1547.5,
+   "prefill_s": 0.34,
+   "gen_tokens": 468.0,
+   "thinking_s": 3.22,
+   "output_s": 3.6,
+   "tools_s": 0.0,
+   "rest_s": 0.0
+  },
+  "overview": {
+   "turn_s": 7.66,
+   "model_calls": 2.0,
+   "prefill_tokens": 3334.5,
+   "prefill_s": 0.53,
+   "gen_tokens": 486.5,
+   "thinking_s": 2.74,
+   "output_s": 4.33,
+   "tools_s": 0.0,
+   "rest_s": 0.0
+  },
+  "configuration": {
+   "turn_s": 15.81,
+   "model_calls": 6.5,
+   "prefill_tokens": 20770.5,
+   "prefill_s": 2.4,
+   "gen_tokens": 830.0,
+   "thinking_s": 7.97,
+   "output_s": 4.13,
+   "tools_s": 0.0,
+   "rest_s": 0.0
+  },
+  "proposal": {
+   "turn_s": 11.87,
+   "model_calls": 5.0,
+   "prefill_tokens": 16141.0,
+   "prefill_s": 2.27,
+   "gen_tokens": 570.0,
+   "thinking_s": 5.79,
+   "output_s": 2.51,
+   "tools_s": 0.0,
+   "rest_s": 0.0
+  },
+  "not_documented": {
+   "turn_s": 5.65,
+   "model_calls": 4.0,
+   "prefill_tokens": 6395.5,
+   "prefill_s": 0.64,
+   "gen_tokens": 294.5,
+   "thinking_s": 1.66,
+   "output_s": 2.6,
+   "tools_s": 0.37,
+   "rest_s": 0.0
+  }
+ },
+ "share_of_turn_time": {
+  "load_s": 0.0,
+  "prefill_s": 0.134,
+  "thinking_s": 0.452,
+  "output_s": 0.352,
+  "gen_s": 0.804,
+  "http_overhead_s": 0.052,
+  "tools_s": 0.009,
+  "rest_s": 0.0
+ },
+ "model_calls_median": 3.5,
+ "turn_median_s": 8.31,
+ "turn_p95_s": 16.71,
+ "prompt_tokens": {
+  "system_prompt": 707,
+  "all_tool_schemas": 2108
+ },
+ "browser": {
+  "first_text_median_s": 9.63,
+  "done_median_s": 9.75,
+  "units": [
+   {
+    "kind": "theory",
+    "lang": "en",
+    "text": "Why does a current loop need to be faster than the speed loop?",
+    "first_text_s": 8.564827487105504,
+    "done_s": 8.796535135013983
+   },
+   {
+    "kind": "theory",
+    "lang": "es",
+    "text": "¿Por qué el lazo de corriente debe ser más rápido que el de velocidad?",
+    "first_text_s": 14.669485798920505,
+    "done_s": 14.68409936397802
+   },
+   {
+    "kind": "overview",
+    "lang": "en",
+    "text": "Give me a short tour of what SPADE offers.",
+    "first_text_s": 7.971860421006568,
+    "done_s": 7.973134826985188
+   },
+   {
+    "kind": "overview",
+    "lang": "es",
+    "text": "Cuéntame brevemente qué ofrece SPADE.",
+    "first_text_s": 8.271125282975845,
+    "done_s": 8.50910034799017
+   },
+   {
+    "kind": "configuration",
+    "lang": "en",
+    "text": "I want to simulate the stock DC motor with a PI controller.",
+    "first_text_s": 16.235360444989055,
+    "done_s": 16.236571729998104
+   },
+   {
+    "kind": "configuration",
+    "lang": "es",
+    "text": "Quiero simular el motor DC de serie con un controlador PI.",
+    "first_text_s": 11.127271730918437,
+    "done_s": 11.134489674004726
+   },
+   {
+    "kind": "proposal",
+    "lang": "en",
+    "text": "Please set up a 0.3-second run: stock DC motor, PI control, speed target of 110 rad/s.",
+    "first_text_s": 10.693311251001433,
+    "done_s": 10.69460862595588
+   },
+   {
+    "kind": "proposal",
+    "lang": "es",
+    "text": "Prepara una corrida de 0,3 segundos: motor DC de serie, control PI, velocidad objetivo de 115 rad/s.",
+    "first_text_s": 13.008817694964819,
+    "done_s": 13.011144376010634
+   },
+   {
+    "kind": "not_documented",
+    "lang": "en",
+    "text": "Does SPADE include a Profibus gateway page?",
+    "first_text_s": 5.83179129101336,
+    "done_s": 6.039855638984591
+   },
+   {
+    "kind": "not_documented",
+    "lang": "es",
+    "text": "¿SPADE trae una página de pasarela Profibus?",
+    "first_text_s": 6.115682390984148,
+    "done_s": 6.341170483035967
+   }
+  ]
+ }
+}
