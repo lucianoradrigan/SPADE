@@ -275,6 +275,9 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N56 | Low | The assistant answered in Spanish to requests in English, and SPADE's language detector read short Spanish follow-ups and the Run button as English | **Fix under check (2026-12-07, branch `feat/assistant-robustness`)** (§13.29): one language per conversation (`answer.turn_language`), a runtime note every turn, SPADE's fixed sentences in that language. `tests/assistant/test_ai_n56_language.py` |
 | AI-N57 | Low | The registered "not documented" pattern misses common wordings ("SPADE does not document …", "does not contain information about …"); F1.13's not-documented row passes through the "No documentation found" card, so the answer's text is hardly checked | **Corrected (2026-12-10, Luciano's D3)** (§13.30): one wider pattern (`guardrails.NOT_DOCUMENTED_RE`) for the runtime and the scoring; the measurements of the 2026-12-09 round kept the registered one |
 | AI-N58 | Low | The "asks the user" check of the scoring requires a question mark: "Please provide a valid output voltage" or "Indica el par de carga" counted as not asking (F1.13 asks-when-missing, robustness ask_first, defaults, user_values) | **Corrected for new measurements (2026-12-10, Luciano's D9)** (§13.31): `guardrails.asks_user` also accepts a request in the imperative; post-hoc, the only verdict it would change is the v3 discard rule (ask_first 0.94 → 1.00) |
+| AI-N59 | Medium | A checkout updated with `git pull` from v0.3.0 keeps an untracked `src/driveflow/viz/pages/__pycache__/`; Streamlit then falls back to its old multipage mode, and a page opened as the first URL (`/assistant`) shows "Page not found" with the chat input inert | **Open, documented (2026-12-14)** (§13.32): correction on `fix/AI-N59-stale-pages` (warning in `spade gui`, nothing deleted) |
+| AI-N60 | Low | G5's avatar browser test records a state only if it is not among the last two, so a turn "idle → thinking → idle" is recorded as ending in "thinking" and the gate fails although the page returned to rest | **Open, documented (2026-12-14)** (§13.33): correction on `fix/AI-N60-g5-avatar-states` (test only) |
+| AI-N61 | Low | A turn answered without any model call (R3's `deterministic_routes`) is marked invalid by the AI-N48 residency check (latency 0.0): R3 could not score not_simulable and impossible | **Open, documented (2026-12-14)** (§13.34): a deterministic turn needs its own validity rule (v8, A3.4) |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1279,3 +1282,32 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   | every F1.13 run and the other robustness runs | | no change | |
 
   With the corrected check, the v3 discard rule would not apply. v3 still fails precision, F1.13 and check 1 of v6, so its verdict stays "does not pass".
+
+### 13.32 AI-N59 — a leftover `viz/pages/__pycache__/` breaks a page opened as the first URL · **Medium** · **Open, documented (2026-12-14)**
+
+- **Found:** 2026-12-14, running G1–G8 on `dev` cd1ec3b as a diagnostic (round 2026-12-10, R5; no release).
+  - G5's browser turn failed: the chat input was inert. A screenshot showed Streamlit's dialog "Page not found. The page that you have requested does not seem to exist. Running the app's main page."
+- **Cause:**
+  - v0.3.0 had the page scripts in `src/driveflow/viz/pages/`; v0.3.1 moved them to `app_pages/` (29f1a91). A checkout updated with `git pull` keeps the untracked, ignored `pages/__pycache__/`.
+  - With that folder next to `app.py`, Streamlit uses its old multipage mode for the first page, and `/assistant` is not found.
+  - This contradicts the note of 26093b9 ("with none, Streamlit falls back to app.py"). That check did not reproduce the folder of `.pyc` files of a real old checkout.
+- **Checked:** the same server and URL with the folder shows the dialog (1 dialog, chat inert), and without it shows none (0 dialogs). G5's tests: fail with it in two runs, pass (2/2) without it.
+- **Who it affects:** anyone who updates from v0.3.0 with `git pull`. G4 uses a fresh clone, so it never sees it.
+- **Evidence:** `proposed_agent/REPORTE_CONSOLIDADO_2026-12-10.md` §6; the diagnostic gates in `/mnt/datos/spade/r1207/gates_diag/` (not committed, no release).
+
+### 13.33 AI-N60 — G5's avatar test can fail although the avatar returned to rest · **Low** · **Open, documented (2026-12-14)**
+
+- **Found:** 2026-12-14, re-running G5 alone after AI-N59 was set aside.
+  - `test_one_real_turn_in_a_browser_with_the_avatar_states` failed with `('header', ['idle', 'thinking'])`, although its waiting loop had ended because no avatar was in "thinking" or "using_tool" any more.
+- **Cause:** the test appends a state only if it is not among the last two of the sequence (`if st not in seq[-2:]`). A turn that goes "idle → thinking → idle" never appends the last "idle", so the sequence ends in "thinking".
+  - It shows up when a turn has no tool or talking state in between, as with the fixed proposal sentence.
+  - The same test passed in a direct run a minute before.
+- **Kind:** a defect of the test, not of the product.
+
+### 13.34 AI-N61 — deterministic turns are marked invalid by the AI-N48 check · **Low** · **Open, documented (2026-12-14)**
+
+- **Found:** 2026-12-13, in R3's robustness run (`feat/R3-runtime`, `docs/audit/assistant/r3_runtime_results.md`).
+- **What happened:** the guard `deterministic_routes` answers the overview question and an explicit not-simulable request without any model call. The AI-N48 residency check needs the model to have run, so each such turn was marked invalid, with latency 0.0.
+  - 30 runs were affected, and the rows not_simulable and impossible were left unscored.
+- **What it means:** a turn without a model call needs its own validity rule. The validity check must not depend on residency when the model did not run.
+- R3 did not pass for other reasons (latency), so no verdict depends on it.
