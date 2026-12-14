@@ -59,9 +59,13 @@ def test_one_real_turn_in_a_browser_with_the_avatar_states(tmp_path):
             box.fill("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.5 s.")
             box.press("Enter")
             seen, t0 = {}, time.time()  # avatar kind ('header' = compact, 'side') -> its state sequence
+            last = {}  # AI-N60: avatar kind -> every state it shows in the latest pass (the current state)
             while time.time() - t0 < 180:
                 found = pg.evaluate(STATES_JS)  # during a repaint an old and a new element of a kind can coexist
                 states = [st for _, st in found]
+                last = {}
+                for kind, st in found:
+                    last.setdefault(kind, set()).add(st)
                 for kind, st in found:
                     seq = seen.setdefault(kind, [])
                     if st not in seq[-2:]:
@@ -79,7 +83,9 @@ def test_one_real_turn_in_a_browser_with_the_avatar_states(tmp_path):
         assert set(seen) == {"header", "side"}, f"expected the side and the compact header avatar: {seen}"
         for k, seq in seen.items():  # R3: BOTH avatars follow the turn (on narrow screens only the header one is visible)
             assert {"thinking", "using_tool"} & set(seq), f"avatar {k} never showed the turn: {seq}"
-            assert seq[-1] not in ("thinking", "using_tool"), (k, seq)
+            # AI-N60: the end of the turn is read from the latest pass, not from the sequence, which skips a state
+            # already among its last two ("idle -> thinking -> idle" ended at "thinking").
+            assert not (last.get(k, set()) & {"thinking", "using_tool"}), (k, seq, last.get(k))
     finally:
         app.terminate()
         app.wait(timeout=30)
