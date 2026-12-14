@@ -748,3 +748,15 @@ Everything SPADE produces is simulated. The full account, with each beta criteri
 | 2026-12-03 | AI-N48 mitigated, AI-N50 corrected, the GUI-ticket record; pre-release `v0.3.0b1-rc1` | [`audit/release/v0.3.0b1-rc1_gates.md`](audit/release/v0.3.0b1-rc1_gates.md) |
 | 2026-12-04/05 | β12 agent-operated (real Claude Code TUI); AI-N51 and AI-N52 corrected; pre-release `v0.3.0b1`; β5/β6 CI proxy (Windows, macOS Apple Silicon) and β11 local proxy (no key); AI-N53 and AI-N54 found and corrected | [`audit/release/v0.3.0b1_gates.md`](audit/release/v0.3.0b1_gates.md), [`audit/release/beta_install_proxy_2026-12-05.md`](audit/release/beta_install_proxy_2026-12-05.md), [`audit/assistant/b11_local_proxy.md`](audit/assistant/b11_local_proxy.md), [`audit/assistant/b12_recheck_2026-12-05.md`](audit/assistant/b12_recheck_2026-12-05.md) |
 | 2026-12-06 | Pre-release `v0.3.0b2` (AI-N53, AI-N54); stable `v0.3.0` closes stage 1. **D3:** β5 and β6 count by their CI proxy and do not block; **D4:** β11 "not executed: no API key" (cloud "not benchmarked") and β12 "met (agent-operated); human pass pending" do not block. All four move to stage 2 | [`BETA_CHECKLIST.md`](BETA_CHECKLIST.md), [`audit/release/v0.3.0b2_gates.md`](audit/release/v0.3.0b2_gates.md), [`audit/release/v0.3.0_gates.md`](audit/release/v0.3.0_gates.md) |
+
+## 16. Findings of 2026-12-13 → 2026-12-14 (rounds 2026-12-10 and 2026-12-14)
+
+Everything SPADE produces is simulated. Details and evidence: `AI_TECHNICAL_AUDIT.md` §13.32–13.34.
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| AI-N59 | Medium | After `git pull` from v0.3.0, a leftover `viz/pages/__pycache__/` makes `/assistant`, opened as the first URL, show "Page not found" with the chat inert. G4's fresh clone does not see it | Open (2026-12-14); correction before v0.3.1 (Luciano's D2) |
+| AI-N60 | Low | G5's avatar test can record a turn as ending in "thinking" although the avatar returned to rest (a test defect) | Open (2026-12-14); correction before v0.3.1, test only |
+| AI-N61 | Low | Turns answered without a model call are marked invalid by the AI-N48 residency check | Open (2026-12-14); its own validity rule in the v8 |
+
+**Next free IDs: S-25 and AI-N62.**
