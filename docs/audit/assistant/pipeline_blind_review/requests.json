@@ -1,0 +1,197 @@
+{
+ "note": "B9 (PLAN_V040): blind review of pipeline vs agent. Written for this kit by Claude Code on 2026-12-14 (the author knows the earlier banks); near-duplicate filter: max 0.521 (q05 rewritten once); reserved as bank blind_pipeline.",
+ "requests": [
+  {
+   "id": "q01",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "How does a snubber circuit protect a transistor?"
+   ]
+  },
+  {
+   "id": "q02",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What is the purpose of a freewheeling diode across a motor winding?"
+   ]
+  },
+  {
+   "id": "q03",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "Why do electric drives often use a speed estimator instead of an encoder?"
+   ]
+  },
+  {
+   "id": "q04",
+   "kind": "theory",
+   "lang": "en",
+   "turns": [
+    "What does the cogging torque of a permanent-magnet motor come from?"
+   ]
+  },
+  {
+   "id": "q05",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "Cuando un inversor alimenta una carga sensible, ¿qué gana uno poniendo una bobina y un condensador entre ambos?"
+   ]
+  },
+  {
+   "id": "q06",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué es el par de reluctancia y en qué motores aparece?"
+   ]
+  },
+  {
+   "id": "q07",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Por qué se muestrea la corriente en el centro del pulso PWM?"
+   ]
+  },
+  {
+   "id": "q08",
+   "kind": "theory",
+   "lang": "es",
+   "turns": [
+    "¿Qué diferencia hay entre un control en lazo abierto y uno en lazo cerrado en un motor?"
+   ]
+  },
+  {
+   "id": "q09",
+   "kind": "usage",
+   "lang": "en",
+   "turns": [
+    "Which SPADE page should I open to compare PSO and Bayesian tuning of the DC motor?"
+   ]
+  },
+  {
+   "id": "q10",
+   "kind": "usage",
+   "lang": "en",
+   "turns": [
+    "How can I check whether a diagnosis model on my machine is trustworthy in SPADE?"
+   ]
+  },
+  {
+   "id": "q11",
+   "kind": "usage",
+   "lang": "en",
+   "turns": [
+    "I finished a simulation yesterday; where do I find its configuration hash?"
+   ]
+  },
+  {
+   "id": "q12",
+   "kind": "usage",
+   "lang": "en",
+   "turns": [
+    "Is there a way to try reinforcement learning controllers in SPADE?"
+   ]
+  },
+  {
+   "id": "q13",
+   "kind": "usage",
+   "lang": "es",
+   "turns": [
+    "¿En qué página de SPADE veo las alertas que ya se reconocieron?"
+   ]
+  },
+  {
+   "id": "q14",
+   "kind": "usage",
+   "lang": "es",
+   "turns": [
+    "¿Cómo exporto un modelo para una placa ESP32 desde SPADE?"
+   ]
+  },
+  {
+   "id": "q15",
+   "kind": "usage",
+   "lang": "es",
+   "turns": [
+    "Quiero ver el lugar geométrico MTPA comparado con la política simple, ¿dónde lo encuentro?"
+   ]
+  },
+  {
+   "id": "q16",
+   "kind": "usage",
+   "lang": "es",
+   "turns": [
+    "¿Cómo elijo un algoritmo adecuado para mi problema con la guía de SPADE?"
+   ]
+  },
+  {
+   "id": "q17",
+   "kind": "configuration",
+   "lang": "en",
+   "turns": [
+    "Please prepare the stock DC motor under MPC tracking 170 rad/s with a 4 N·m load during 0.7 s."
+   ]
+  },
+  {
+   "id": "q18",
+   "kind": "configuration",
+   "lang": "en",
+   "turns": [
+    "Buck converter with its PI cascade: regulate 3.6 V at the output, load of 5 ohm."
+   ]
+  },
+  {
+   "id": "q19",
+   "kind": "configuration",
+   "lang": "en",
+   "turns": [
+    "I'd like the PMSM bench with the MTPA controller and a 7 A current step."
+   ]
+  },
+  {
+   "id": "q20",
+   "kind": "configuration",
+   "lang": "en",
+   "turns": [
+    "Stock DC motor with PI at sixty percent of its nominal speed, please."
+   ]
+  },
+  {
+   "id": "q21",
+   "kind": "configuration",
+   "lang": "es",
+   "turns": [
+    "Prepara el convertidor de red con DPC y una carga de 20 ohm durante medio segundo."
+   ]
+  },
+  {
+   "id": "q22",
+   "kind": "configuration",
+   "lang": "es",
+   "turns": [
+    "Motor DC de stock con PI siguiendo 210 rad/s y 3 N·m de carga."
+   ]
+  },
+  {
+   "id": "q23",
+   "kind": "configuration",
+   "lang": "es",
+   "turns": [
+    "Quiero el banco PMSM con FOC simple y un escalón de corriente de 4 A."
+   ]
+  },
+  {
+   "id": "q24",
+   "kind": "configuration",
+   "lang": "es",
+   "turns": [
+    "Motor DC de stock con MPC a tres cuartos de su velocidad nominal."
+   ]
+  }
+ ]
+}

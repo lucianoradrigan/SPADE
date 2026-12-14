@@ -1,5 +1,5 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 1913 texts; banks: blind_v8, f1_11, f1_12, f1_13, pipeline_b1, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
+# 1937 texts; banks: blind_pipeline, blind_v8, f1_11, f1_12, f1_13, pipeline_b1, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -1913,3 +1913,27 @@ pipeline_b1	pes149	¿Puedes hacerlo?
 pipeline_b1	pes151	Listo, terminé de configurar; propónlo.
 pipeline_b1	pes151	PMG132 con PI, referencia de par de 2 Nm.
 pipeline_b1	pes151	Que dure 0,4 s.
+blind_pipeline	q01	How does a snubber circuit protect a transistor?
+blind_pipeline	q02	What is the purpose of a freewheeling diode across a motor winding?
+blind_pipeline	q03	Why do electric drives often use a speed estimator instead of an encoder?
+blind_pipeline	q04	What does the cogging torque of a permanent-magnet motor come from?
+blind_pipeline	q05	Cuando un inversor alimenta una carga sensible, ¿qué gana uno poniendo una bobina y un condensador entre ambos?
+blind_pipeline	q06	¿Qué es el par de reluctancia y en qué motores aparece?
+blind_pipeline	q07	¿Por qué se muestrea la corriente en el centro del pulso PWM?
+blind_pipeline	q08	¿Qué diferencia hay entre un control en lazo abierto y uno en lazo cerrado en un motor?
+blind_pipeline	q09	Which SPADE page should I open to compare PSO and Bayesian tuning of the DC motor?
+blind_pipeline	q10	How can I check whether a diagnosis model on my machine is trustworthy in SPADE?
+blind_pipeline	q11	I finished a simulation yesterday; where do I find its configuration hash?
+blind_pipeline	q12	Is there a way to try reinforcement learning controllers in SPADE?
+blind_pipeline	q13	¿En qué página de SPADE veo las alertas que ya se reconocieron?
+blind_pipeline	q14	¿Cómo exporto un modelo para una placa ESP32 desde SPADE?
+blind_pipeline	q15	Quiero ver el lugar geométrico MTPA comparado con la política simple, ¿dónde lo encuentro?
+blind_pipeline	q16	¿Cómo elijo un algoritmo adecuado para mi problema con la guía de SPADE?
+blind_pipeline	q17	Please prepare the stock DC motor under MPC tracking 170 rad/s with a 4 N·m load during 0.7 s.
+blind_pipeline	q18	Buck converter with its PI cascade: regulate 3.6 V at the output, load of 5 ohm.
+blind_pipeline	q19	I'd like the PMSM bench with the MTPA controller and a 7 A current step.
+blind_pipeline	q20	Stock DC motor with PI at sixty percent of its nominal speed, please.
+blind_pipeline	q21	Prepara el convertidor de red con DPC y una carga de 20 ohm durante medio segundo.
+blind_pipeline	q22	Motor DC de stock con PI siguiendo 210 rad/s y 3 N·m de carga.
+blind_pipeline	q23	Quiero el banco PMSM con FOC simple y un escalón de corriente de 4 A.
+blind_pipeline	q24	Motor DC de stock con MPC a tres cuartos de su velocidad nominal.
