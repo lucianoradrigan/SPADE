@@ -56,8 +56,7 @@ def test_general_theory_labelled_as_such_is_kept_whole():
     shown = a.user_turn("¿Qué es el control por orientación de campo (field-oriented control)?").text
     assert "El FOC transforma las corrientes a ejes dq. Así el par depende de iq y el flujo de id, y se controlan por separado." in shown
     assert shown.startswith(("Esto es contexto general", THEORY_LABEL["es"]))
-    b = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="field-oriented control")), reply(text), reply(text), theory_answers=False,
-              spade_answer_sentences=1)  # the pre-v8 card answer (one sentence), to show what the theory guard keeps
+    b = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="field-oriented control")), reply(text), reply(text), theory_answers=False)
     assert "El FOC transforma" not in b.user_turn("¿Qué es el control por orientación de campo (field-oriented control)?").text
 
 

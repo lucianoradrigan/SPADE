@@ -110,7 +110,6 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True,
-                  "spade_answer_sentences": 5,
                   "glossary_marks": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
@@ -120,10 +119,9 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False,
-              "spade_answer_sentences": 1,
               "glossary_marks": False}
-#: AI-N55 v8: the tests written before the v8 keep the earlier flow with these off (change 3 was removed, ai_n55_v8_criteria.md "Removed")
-PRE_V8_FLOW = {"spade_answer_sentences": 1, "glossary_marks": False}
+#: AI-N55 v8: the tests written before the v8 keep the earlier flow with these off (changes 2, 2b and 3 were removed, ai_n55_v8_criteria.md "Removed")
+PRE_V8_FLOW = {"glossary_marks": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -859,7 +857,7 @@ class Agent:
         if theory:  # AI-N55: general background labelled as such is kept whole (the user did not ask about SPADE itself)
             self.trace.add("postprocess", what="theory_answer", raw=raw)
         elif self.guards.get("spade_answer_cards") and asks_spade and doc_cards and spade_mode:
-            res.text, kept = answer.spade_answer(raw, doc_cards, lang, int(self.guards.get("spade_answer_sentences") or 1))
+            res.text, kept = answer.spade_answer(raw, doc_cards, lang)
             self.trace.add("postprocess", what="spade_answer", raw=raw, kept_sentence=kept)
         elif self.guards.get("strip_draft_numbers") and self.state.mode in ("configuration", "objective"):
             text, removed = answer.strip_draft_numbers(raw, self.state.draft)

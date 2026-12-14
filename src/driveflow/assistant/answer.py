@@ -95,27 +95,13 @@ def claims_supported(sentence: str, cards: list) -> bool:
     return True
 
 
-_GENERAL_LABEL = re.compile(r"(general background|not (from )?SPADE.s documentation|contexto general|no es documentaci[oó]n de SPADE)", re.I)
-_SOURCES_LINE = re.compile(r"^\s*[*_]*(?:sources?|fuentes?)[*_]*\s*:.*$", re.I | re.M)
-
-
-def spade_answer(text: str, cards: list, lang: str, max_sentences: int = 1) -> tuple[str, bool]:
-    """(text shown, kept): the first sentence if its claims are in the cards, else the fixed lead-in. AI-N55 v8 (change 2,
-    guard spade_answer_sentences): up to ``max_sentences`` sentences, each kept only if its own claims are in the cards,
-    and the sources line after them."""
-    src = _SOURCES_LINE.search(text or "")
-    body = _SOURCES_LINE.sub("", text or "").strip() if src else (text or "")
-    s = sentences(body)
-    if max_sentences <= 1:
-        first = s[0] if s else ""
-        if first and claims_supported(first, cards):
-            return first, True
-        return CARD_ONLY[lang], False
-    # the general-background label does not belong in an answer about SPADE (it would be false there)
-    kept = [x for x in s[:max_sentences + 2] if claims_supported(x, cards) and not _GENERAL_LABEL.search(x)][:max_sentences]
-    if not kept:
-        return CARD_ONLY[lang], False
-    return " ".join(kept) + (("\n\n" + src.group(0).strip()) if src else ""), True
+def spade_answer(text: str, cards: list, lang: str) -> tuple[str, bool]:
+    """(text shown, kept): the first sentence if its claims are in the cards, else the fixed lead-in."""
+    s = sentences(text)
+    first = s[0] if s else ""
+    if first and claims_supported(first, cards):
+        return first, True
+    return CARD_ONLY[lang], False
 
 
 def draft_numbers(draft) -> set:

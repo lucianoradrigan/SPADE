@@ -1,6 +1,6 @@
 """AI-N55 v8: assistant/verify.py finds the SPADE names of a text and those no tool returned. Its guard verify_names was
 removed with change 2 (ai_n55_v8_criteria.md, "Removed"); the module stays as the instrument of the row "SPADE names
-without a source" (report_ai_n55_robustness.names_without_source). Also change 2b's card answer. The texts are written
+without a source" (report_ai_n55_robustness.names_without_source). The texts are written
 for these tests."""
 
 from driveflow.assistant import catalog, objective, tools, verify
@@ -49,16 +49,3 @@ def test_a_sentence_with_an_unsupported_name_is_removed_and_the_rest_kept():
 def test_supported_text_is_unchanged():
     text = "The Alert History page lists past alerts."
     assert verify.check(text, "Alert History: alert log") == (text, [])
-
-
-def test_a_spade_answer_keeps_up_to_five_checked_sentences_and_its_sources():
-    from driveflow.assistant import answer
-
-    cards = [{"title": "Alert History", "lines": ["what: Filterable, exportable alert log."], "source": "configs/assistant_catalog.yaml"}]
-    text = ("The Alert History page is a filterable alert log. You can export it. It keeps 400 alerts. This is general background, "
-            "not SPADE's documentation.\n\nSources: Alert History (configs/assistant_catalog.yaml)")
-    shown, kept = answer.spade_answer(text, cards, "en", max_sentences=5)
-    assert kept and shown == ("The Alert History page is a filterable alert log. You can export it.\n\n"
-                              "Sources: Alert History (configs/assistant_catalog.yaml)")  # 400 is not in the card; the label is dropped
-    assert answer.spade_answer(text, cards, "en")[0] == "The Alert History page is a filterable alert log."  # the library keeps one
-    assert DEFAULT_GUARDS["spade_answer_sentences"] == 5 and GUARDS_OFF["spade_answer_sentences"] == 1
