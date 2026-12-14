@@ -373,13 +373,14 @@ def test_unused_values_are_named_at_the_end_of_a_configuration_turn_without_a_pr
     text = "Simulate the standard DC motor with PI at 120 rad/s and 50 % of rated load."
     ops = DC_OPS + [{"op": "set", "field": "omega_ref_rad_s", "value": 120, "unit": "rad/s", "origin": "user"}]
     a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)),
-              reply("The PI controller is a speed PI over a current PI."), reply("x"), reply("x"), auto_propose=False)
+              reply("The PI controller is a speed PI over a current PI."), reply("x"), reply("x"), auto_propose=False,
+              draft_prefill=False)  # the scripted model makes its own calls (before the prefill of v8 / A3)
     res = a.user_turn(text)  # u01: no proposal attempted, the 50 % was dropped without a word
     assert a.state.proposal is None
     assert "50 %" in res.text and "?" in res.text
     b = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)),
               reply("The PI controller is a speed PI over a current PI."), reply("x"), reply("x"), unused_values_end=False,
-              auto_propose=False)
+              auto_propose=False, draft_prefill=False)
     assert "50 %" not in b.user_turn(text).text
 
 

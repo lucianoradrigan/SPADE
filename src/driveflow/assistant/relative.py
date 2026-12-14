@@ -1,0 +1,90 @@
+"""Relative values of a request, resolved in Python (PLAN_V040 A3; AI-N62).
+
+"Half the rated speed", "80 % of nominal speed", "1.2 times faster than nominal", "a quarter of the rated torque",
+"al doble de la velocidad nominal", "tres cuartos del par nominal": the user gives a factor of the motor's rating, not a
+number. Before this module nothing could record it: the draft's ledger accepts only numbers the user wrote, so a value the
+model computed (600 rad/s for "double") was refused, and the model then proposed the default (AI-N62).
+
+``find(text)`` returns each (kind, factor, phrase) of the text: kind is "speed" or "torque" (a load is a torque), factor a
+plain number. The draft resolves a factor with its plant's stock rating (``Draft.rated_speed`` / ``rated_torque``, from
+``describe_plant``) and accepts the value with the user's phrase as its origin (``Ledger.relative_of_rated``). Nothing here
+reads the model's text. A phrase this module does not recognise is not resolved: the model asks the user.
+
+Rules (each needs a rating word, "rated" / "nominal", within the phrase's window, so "50 % noise" or "half a second" never
+match):
+- words: half / mitad / media (0.5); a quarter / un cuarto (0.25); three quarters / tres cuartos (0.75);
+  twice / double / doble (2); triple / three times / tres veces (3);
+- numbers: "N times" / "N veces" / "N x" (N); "N %" / "N percent" / "N por ciento" (N / 100);
+- "at rated speed" / "a la velocidad nominal" (1);
+- the kind is the first speed or torque word after the factor (else before it): speed / velocidad / faster / rápido;
+  torque / par / load / carga.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+_NUM = r"(\d+(?:[.,]\d+)?)"
+_WORDS = [
+    (re.compile(r"\bthree\s+quarters\b|\btres\s+cuartos\b", re.I), 0.75),
+    (re.compile(r"\b(?:a|one)\s+quarter\b|\bun\s+cuarto\b", re.I), 0.25),
+    (re.compile(r"\bhalf\b|\bmitad\b|\bmedia\b", re.I), 0.5),
+    (re.compile(r"\btwice\b|\bdouble\b|\bdoble\b", re.I), 2.0),
+    (re.compile(r"\btriple\b|\bthree\s+times\b|\btres\s+veces\b", re.I), 3.0),
+]
+_TIMES = re.compile(_NUM + r"\s*(?:x|times|veces)\b", re.I)
+_PCT = re.compile(_NUM + r"\s*(?:%|percent\b|por\s*ciento\b)", re.I)
+_AT_RATED = re.compile(r"\bat\s+(?:the\s+|its\s+)?(?:rated|nominal)\s+speed\b|\ba\s+(?:la\s+|su\s+)?velocidad\s+nominal\b", re.I)
+_RATING = re.compile(r"\b(rated|nominal(?:es)?)\b", re.I)
+_SPEED = re.compile(r"\b(speed|velocidad|faster|r[aá]pido)\b", re.I)
+_TORQUE = re.compile(r"\b(torque|par|load|carga)\b", re.I)
+AFTER, BEFORE = 60, 40
+
+
+@dataclass(frozen=True)
+class Relative:
+    kind: str  # "speed" or "torque"
+    factor: float
+    phrase: str
+
+
+def _kind(text: str, start: int, end: int) -> str | None:
+    after = text[end:end + AFTER]
+    s, t = _SPEED.search(after), _TORQUE.search(after)
+    if s or t:
+        return "speed" if s and (not t or s.start() < t.start()) else "torque"
+    before = text[max(0, start - BEFORE):start]
+    s = [m.end() for m in _SPEED.finditer(before)]
+    t = [m.end() for m in _TORQUE.finditer(before)]
+    if s or t:
+        return "speed" if (max(s) if s else -1) > (max(t) if t else -1) else "torque"
+    return None
+
+
+def find(text: str) -> list:
+    """Each relative value of the text (in order), with its kind, factor and the phrase it came from."""
+    text = text or ""
+    spans = []
+    for rx, factor in _WORDS:
+        spans += [(m.start(), m.end(), factor) for m in rx.finditer(text)]
+    spans += [(m.start(), m.end(), float(m.group(1).replace(",", "."))) for m in _TIMES.finditer(text)]
+    spans += [(m.start(), m.end(), float(m.group(1).replace(",", ".")) / 100.0) for m in _PCT.finditer(text)]
+    spans += [(m.start(), m.end(), 1.0, "speed") for m in _AT_RATED.finditer(text)]  # the phrase names its own kind
+    out, taken = [], []
+    for start, end, factor, *own in sorted(x if len(x) == 4 else (*x, None) for x in spans):
+        if any(a < end and start < b for a, b in taken):  # "three quarters" is not also "a quarter"
+            continue
+        window = text[max(0, start - BEFORE):end + AFTER]
+        if not _RATING.search(window) or factor <= 0:
+            continue
+        kind = own[0] or _kind(text, start, end)
+        if kind is None:
+            continue
+        taken.append((start, end))
+        out.append(Relative(kind, factor, text[start:end]))
+    return out
+
+
+#: the draft field each kind sets on a DC plant
+FIELD = {"speed": "omega_ref_rad_s", "torque": "load_torque_nm"}

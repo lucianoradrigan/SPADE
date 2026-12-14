@@ -143,6 +143,20 @@ class Ledger:
                     return q.value, f"{ev.source}: '{q.text}'"
         return None
 
+    def relative_of_rated(self, si_value: float, rated: float, kind: str) -> str | None:
+        """PLAN_V040 A3 (AI-N62): the source of a user's relative value ("half the rated speed", "al doble de la velocidad
+        nominal", "a quarter of the rated torque") equal to si_value with this rated value; None when no phrase of the user
+        gives it (relative.find). The factor comes from the user's words, the rating from the plant; nothing from the model."""
+        from driveflow.assistant import relative
+
+        for ev in reversed(self.items):
+            if ev.kind != "user":
+                continue
+            for r in relative.find(ev.text):
+                if r.kind == kind and nb.same(r.factor * rated, si_value, rel_tol=CONVERSION_REL_TOL):
+                    return f"{ev.source}: '{r.phrase}' x rated {kind} {rated:g}"
+        return None
+
     @staticmethod
     def _disambiguated(ev, q, value, unit, field_unit, target, field_range) -> str | None:
         if field_range is None or target is None or q.thousands_reading is None:
@@ -463,6 +477,17 @@ class Draft:
                 pct = ledger.percent_of_rated(nb.to_si(value, unit, field_unit), rated[0]) if rated else None
                 if pct is not None:
                     return Value(pct[0], "%", "user", pct[1], "percent of the rated torque; SPADE converts it with the motor's rated torque")
+            if src is None and path in ("omega_ref_rad_s", LOAD_FIELD) and unit not in (None, "%"):
+                # PLAN_V040 A3 (AI-N62): a value the user gave relative to the motor's rating, resolved with the plant's rating
+                kind = "speed" if path == "omega_ref_rad_s" else "torque"
+                rated = self.rated_speed() if kind == "speed" else self.rated_torque()
+                rel = ledger.relative_of_rated(nb.to_si(value, unit, field_unit), rated[0], kind) if rated else None
+                if rel is not None:
+                    limit = self.rating_limit(kind)
+                    if limit and nb.to_si(value, unit, field_unit) > limit[0] * (1 + CONVERSION_REL_TOL):
+                        raise PatchError(f"{path} = {value} {unit}: the user's relative value is above the motor's {kind} limit "
+                                         f"{limit[0]:g} ({limit[1]}): do not propose it; tell the user the limit and ask")
+                    return Value(value, unit, "user", rel, f"relative to the motor's rated {kind}; SPADE computed it from the rating ({rated[1]})")
             if src is None:
                 raise PatchError(f"{path} = {value} {unit or ''}: the user did not write this quantity (an ambiguous number like '1.500' does not count): ask the user".replace("  ", " "))
             if percent_of_rated:
@@ -509,6 +534,28 @@ class Draft:
         return out
 
     # --- rated torque and expansion ---------------------------------------------------------
+    def rated_speed(self) -> tuple[float, str] | None:
+        """Rated speed (rad/s) of the motor of this draft, with its provenance; None when unknown (PLAN_V040 A3)."""
+        v = self.preset.get("dc_nominal_overrides.omega")
+        if v is not None:
+            return nb.to_si(v.value, v.unit, "rad/s"), f"dc_nominal_overrides.omega ({v.origin}: {v.source})"
+        if any(p.startswith("motor_parameter_overrides.") for p in self.preset):
+            return None  # another motor: the plant's stock rating does not apply (0b-D1 rule)
+        stock = _catalog(self.plant).get("stock_motor")
+        if stock is None:
+            return None
+        return float(stock["nominal_values"]["omega"]), f"rated speed of the {self.plant} stock motor (default: describe_plant)"
+
+    def rating_limit(self, kind: str) -> tuple[float, str] | None:
+        """The stock motor's limit for a relative value (speed in rad/s, torque in N*m), with its provenance (PLAN_V040 A3)."""
+        if any(p.startswith(("motor_parameter_overrides.", "dc_limit_overrides.")) for p in self.preset):
+            return None
+        stock = _catalog(self.plant).get("stock_motor")
+        key = {"speed": "omega", "torque": "torque"}[kind]
+        if stock is None or key not in (stock.get("limits") or {}):
+            return None
+        return float(stock["limits"][key]), f"{key} limit of the {self.plant} stock motor (describe_plant)"
+
     def rated_torque(self) -> tuple[float, str] | None:
         """Rated torque of the motor of this draft, with its provenance; None when unknown."""
         v = self.preset.get("dc_nominal_overrides.torque")
