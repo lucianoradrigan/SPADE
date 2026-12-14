@@ -32,8 +32,34 @@ def gui_command(port: int, host: str, browser: bool) -> list[str]:
             "--server.headless", "false" if browser else "true", "--browser.gatherUsageStats", "false"]
 
 
+def stale_pages_warning(viz_dir: Path = APP.parent, windows: bool | None = None) -> str | None:
+    """AI-N59: a checkout updated with ``git pull`` from v0.3.0 keeps ``viz/pages/__pycache__/`` (git does not remove
+    untracked, ignored files). With that folder next to app.py, Streamlit falls back to its old multipage mode and a page
+    opened as the first URL shows "Page not found". Returns a warning with the command to remove it, or None. Nothing is
+    deleted here: the user decides."""
+    pages = viz_dir / "pages"
+    if not pages.is_dir():
+        return None
+    entries = [e for e in pages.iterdir()]
+    if any(e.name != "__pycache__" for e in entries):
+        return None  # a real page script there is another problem (tests/test_app_pages_folder.py)
+    if windows is None:
+        windows = sys.platform.startswith("win")
+    cmd = f'Remove-Item -Recurse -Force "{pages}"' if windows else f'rm -rf "{pages}"'
+    return ("WARNING (AI-N59): the folder\n"
+            f"  {pages}\n"
+            "is left over from SPADE v0.3.0 (it only holds Python's __pycache__; the pages moved to app_pages/).\n"
+            "With it, a page opened by its URL right after the start (for example /assistant) shows \"Page not found\".\n"
+            "SPADE does not delete it for you. Remove it, then start `spade gui` again:\n"
+            f"  {cmd}\n"
+            "(see docs/INSTALL.md, \"Updating with git pull\").")
+
+
 def _gui(args) -> int:
     cmd = gui_command(args.port, args.host, args.browser)
+    warning = stale_pages_warning()
+    if warning:
+        print(warning, file=sys.stderr, flush=True)
     print(f"SPADE {_version()}: starting the interface at http://{args.host}:{args.port} (Ctrl+C to stop). Everything SPADE shows is simulated.", flush=True)
     try:
         return subprocess.call(cmd)
