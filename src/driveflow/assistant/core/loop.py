@@ -899,6 +899,12 @@ class Agent:
         self.messages.append({"role": "assistant", "content": "", "tool_calls": [c.to_message() for c, _r in done]})
         for call, result in done:
             self._tool_message(call, result)
+        if self.guards.get("language_note") and getattr(self, "lang", None):
+            # PLAN_V040 A3 (AI-N62: d17 and u01 were answered in Spanish after the prefill): the language rule (D4 of
+            # 2026-12-09: the last message, or the conversation's when it is too short) is repeated after the tool results
+            role = "system" if self.guards.get("harness_v2") else "user"
+            self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["language"].format(lang={"es": "Spanish", "en": "English"}[self.lang])})
+            self.trace.add("note", key="language_after_prefill", lang=self.lang)
 
     def _postprocess(self, res: TurnResult, asks_spade: bool, user_text: str) -> None:
         """F1.9: what the user reads (answer.py). The model's own text stays in the trace."""

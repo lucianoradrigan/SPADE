@@ -27,7 +27,8 @@ def test_every_turn_tells_the_model_the_conversations_language():
     a.user_turn("Run the buck converter with PI.")
     a.user_turn("ok")
     notes = [m["content"] for m in a.messages if m["role"] == "system" and "The user writes in" in m["content"]]
-    assert len(notes) == 2 and all("English" in n for n in notes)
+    # one note per turn; PLAN_V040 A3 repeats it after the prefill's tool results, so a configuration turn may have two
+    assert len(notes) >= 2 and all("English" in n for n in notes)
 
 
 def test_the_run_button_keeps_spanish():
