@@ -37,7 +37,9 @@ def run(provider):
     from driveflow.assistant.config import load_config
 
     cfg = load_config()  # the contract checks the provider plumbing, including a final text reply: the fixed sentence stays off here
-    cfg["guards"] = {**cfg["guards"], "proposal_fixed_text": False}
+    from driveflow.assistant.core.loop import PRE_V8_FLOW
+
+    cfg["guards"] = {**cfg["guards"], "proposal_fixed_text": False, **PRE_V8_FLOW}  # the scripted calls predate the v8 prefill
     agent = build_agent(client=provider, config=cfg)
     res = agent.user_turn(USER)
     return agent, res

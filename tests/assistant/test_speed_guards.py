@@ -5,7 +5,7 @@ model replies: proposal_fixed_text, empty_fixed_text and think_policy "selective
 from driveflow.assistant import catalog, objective, tools
 from driveflow.assistant.config import load_config
 from driveflow.assistant.core import llm
-from driveflow.assistant.core.loop import DEFAULT_GUARDS, FIXED_TEXT, GUARDS_OFF, Agent
+from driveflow.assistant.core.loop import DEFAULT_GUARDS, FIXED_TEXT, GUARDS_OFF, PRE_V8_FLOW, Agent
 
 ALL = tools.CONFIG_TOOLS + objective.OBJECTIVE_TOOLS + catalog.CATALOG_TOOLS
 OPS = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set_controller", "controller_type": "PI"},
@@ -35,7 +35,7 @@ class Recording(llm.ReplayClient):
 def agent(*replies, **guards):
     client = Recording(*replies)
     # the defining-values sentence (AI-N55 v2) would follow the fixed sentence; these tests check the fixed sentence alone
-    return Agent(client, ALL, guards={**DEFAULT_GUARDS, "defining_values_text": False, "auto_propose": False, **guards}), client
+    return Agent(client, ALL, guards={**DEFAULT_GUARDS, "defining_values_text": False, "auto_propose": False, **PRE_V8_FLOW, **guards}), client
 
 
 def test_only_the_fixed_proposal_sentence_is_on_and_only_in_the_config():

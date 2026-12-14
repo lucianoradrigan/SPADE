@@ -4,7 +4,7 @@ F1.12 is the independent test). Scripted model replies, no Ollama."""
 from driveflow.assistant import catalog, guardrails, objective, tools
 from driveflow.assistant.catalog import search_docs
 from driveflow.assistant.core import llm
-from driveflow.assistant.core.loop import DEFAULT_GUARDS, NOTE_PREFIX, Agent
+from driveflow.assistant.core.loop import DEFAULT_GUARDS, NOTE_PREFIX, PRE_V8_FLOW, Agent
 from driveflow.assistant.core.policy import SessionState
 
 ALL = tools.CONFIG_TOOLS + objective.OBJECTIVE_TOOLS + catalog.CATALOG_TOOLS
@@ -21,7 +21,7 @@ def reply(content="", *calls):
 
 def agent(*replies, **guards):
     c = llm.ReplayClient({"format": 1, "exchanges": list(replies)}, strict=False)
-    return Agent(c, ALL, guards={**DEFAULT_GUARDS, **guards})
+    return Agent(c, ALL, guards={**DEFAULT_GUARDS, **PRE_V8_FLOW, **guards})
 
 
 # ----------------------------------------------------------------------------- "not documented" (search)
