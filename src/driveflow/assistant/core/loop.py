@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True, "verify_names": True,
-                  "draft_prefill": True, "draft_no_think": True, "spade_answer_sentences": 5,
+                  "spade_answer_sentences": 5,
                   "glossary_marks": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
@@ -120,11 +120,10 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False, "verify_names": False,
-              "draft_prefill": False, "draft_no_think": False, "spade_answer_sentences": 1,
+              "spade_answer_sentences": 1,
               "glossary_marks": False}
-#: AI-N55 v8, change 3: the tests written before the v8 script the model's own set_mode / describe_plant / update_draft calls
-#: and a thinking final call; they keep the earlier flow with these off (the v8 flow has its own tests)
-PRE_V8_FLOW = {"draft_prefill": False, "draft_no_think": False, "spade_answer_sentences": 1, "glossary_marks": False}
+#: AI-N55 v8: the tests written before the v8 keep the earlier flow with these off (change 3 was removed, ai_n55_v8_criteria.md "Removed")
+PRE_V8_FLOW = {"spade_answer_sentences": 1, "glossary_marks": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -467,10 +466,6 @@ class Agent:
             if ctx:  # AI-N55 v7: a glossary match adds context, it does not reclassify the question
                 self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory_context"].format(ids=", ".join(ctx))})
                 self.trace.add("note", key="theory_context", findings=ctx)
-        # AI-N55 v8, change 3: the text a deterministic prefill of the draft may read (prefill.py); never on a confirmation,
-        # a blocked request, a theory or a usage question
-        self._prefill_text = (text if confirmed_how is None and not self._turn_block and not self._theory_q and not self._usage_q
-                              else None)
         self.trace.draft_events.append({"role": "user", "seq": seq, "text": text})
         if confirmed_how is not None:
             ok = self.state.confirm(seq, confirmed_how)
@@ -489,8 +484,6 @@ class Agent:
     # --- the loop ------------------------------------------------------------------------------
     def _spade_reference(self, text: str) -> bool:
         if _SPADE_REF.search(text or ""):
-            return True
-        if self.guards.get("usage_cards") and _names_spade_concept(text or ""):  # v8: "What does the PLECS Plant Studio do?"
             return True
         if self.guards.get("glossary_marks"):
             from driveflow.assistant import glossary
@@ -526,8 +519,6 @@ class Agent:
         user_text = next((m["content"] for m in reversed(self.messages) if m["role"] == "user"), "")
         asks_spade = self.guards["nudge_docs"] and self._spade_reference(user_text)
         nudged: set = set()
-        if self.guards.get("draft_prefill") and getattr(self, "_prefill_text", None):
-            self._prefill(res)
         if getattr(self, "_usage_cards", None):  # v8: the usage card is the source; no look-up or citation nudge
             res.cards.extend(self._usage_cards)
             asks_spade = False
@@ -540,16 +531,7 @@ class Agent:
             names = visible_tools(self.state)
             schemas = [self.tools[n].schema() for n in names if n in self.tools]
             self._emit(ev.LlmCall(phase="start"))
-            drafting = bool(self.guards.get("draft_no_think") and "draft_no_think" not in nudged and self._sources_ready(res))
-            if drafting:
-                # AI-N55 v8, change 3: the call that only writes the answer from sources already retrieved (a usage card, or a
-                # search_docs / explain_spade result of this turn in question mode) runs once without thinking and without tools.
-                # Unlike the selective thinking of 2026-12-06, every call that chooses tools keeps thinking.
-                nudged.add("draft_no_think")
-                names, schemas = [], []
-                self.trace.add("note", key="draft_no_think")
-                reply = self.client.chat(self.messages, [], seed=self.seed, think=False)
-            elif self.guards.get("think_policy") == "selective" and self.state.mode in ("undetermined", "question"):
+            if self.guards.get("think_policy") == "selective" and self.state.mode in ("undetermined", "question"):
                 reply = self.client.chat(self.messages, schemas, seed=self.seed, think=False)
             else:
                 reply = self.client.chat(self.messages, schemas, seed=self.seed)
@@ -877,65 +859,6 @@ class Agent:
         else:
             self._plant_cards(res)
         return res
-
-    def _sources_ready(self, res: TurnResult) -> bool:
-        """The next call only has to write the answer: a usage card before any model call, or, in question mode, the last
-        message is a non-empty search_docs / explain_spade result of this turn, in question or undetermined mode (v8, change 3)."""
-        if getattr(self, "_usage_cards", None) and res.model_calls == 0:
-            return True
-        if self.state.mode not in ("question", "undetermined") or not self.messages or self.messages[-1].get("role") != "tool":
-            return False
-        events = self.trace.events[getattr(self, "_turn_event_start", 0):]
-        for e in events:
-            if e["kind"] == "tool_result" and e.get("name") in ("search_docs", "explain_spade") and isinstance(e.get("result"), dict):
-                r = e["result"]
-                if r.get("hits") or r.get("entries") or r.get("documented"):
-                    return True
-        return False
-
-    def _prefill(self, res: TurnResult) -> None:
-        """AI-N55 v8, change 3 (Luciano's D4 of 2026-12-14): set_mode, describe_plant and update_draft made by SPADE from the
-        user's own words, through the same tools and checks as the model's calls (prefill.py). Nothing is proposed here."""
-        from driveflow.assistant import prefill
-        from driveflow.assistant.core.llm import ToolCall
-
-        text = self._prefill_text
-        if not prefill.applies(self.state, text):
-            return
-        plant = prefill.plant_for(text)
-        if not plant:
-            return
-        done: list = []
-
-        def run(name: str, args: dict) -> tuple[dict, bool]:
-            call = ToolCall(name=name, arguments=args, id=f"spade-prefill-{len(done) + 1}")
-            self._emit(ev.ToolCallEvent(phase="start", tool=name))
-            result, failed = self._execute(call)
-            self._emit(ev.ToolCallEvent(phase="end", tool=name, ok=not failed))
-            self._emit_outcome(name, result, failed)
-            res.tool_calls += 1
-            done.append((call, result))
-            return result, failed
-
-        if self.state.mode != "configuration":
-            if run("set_mode", {"mode": "configuration"})[1]:
-                return self._prefill_messages(done)
-        described, failed = run("describe_plant", {"plant": plant})
-        if failed:
-            return self._prefill_messages(done)
-        ops, left = prefill.ops_for(text, described)
-        result, failed = run("update_draft", {"ops": ops})
-        if failed and len(ops) > 1:  # all or none: keep at least the plant and the controller, the model handles the values
-            run("update_draft", {"ops": [o for o in ops if o["op"] != "set"]})
-        self.trace.add("prefill", plant=plant, ops=ops, left_to_model=left)
-        self._prefill_messages(done)
-
-    def _prefill_messages(self, done: list) -> None:
-        if not done:
-            return
-        self.messages.append({"role": "assistant", "content": "", "tool_calls": [c.to_message() for c, _r in done]})
-        for call, result in done:
-            self._tool_message(call, result)
 
     def _verify(self, text: str, res: TurnResult) -> tuple[str, list]:
         from driveflow.assistant import verify

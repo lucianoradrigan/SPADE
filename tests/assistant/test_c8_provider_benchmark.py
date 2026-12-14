@@ -62,7 +62,7 @@ def test_grading_intervals_and_the_cap(tmp_path, monkeypatch):
     from driveflow.assistant import config as _cfg
     from driveflow.assistant.core.loop import PRE_V8_FLOW
 
-    real = _cfg.load_config  # the scripted model predates the v8 prefill (it makes set_mode / update_draft itself)
+    real = _cfg.load_config  # the scripted model predates the v8 flow
     monkeypatch.setattr(_cfg, "load_config", lambda *a, **k: (lambda c: {**c, "guards": {**c["guards"], **PRE_V8_FLOW}})(real(*a, **k)))
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-" + "c" * 30)
     assert bench.main(["--out", str(tmp_path), "--providers", "anthropic", "--reps", "5"], make=_scripted("good")) == 0
