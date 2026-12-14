@@ -13,6 +13,7 @@ reads the model's text. A phrase this module does not recognise is not resolved:
 Rules (each needs a rating word, "rated" / "nominal", within the phrase's window, so "50 % noise" or "half a second" never
 match):
 - words: half / mitad / media (0.5); a quarter / un cuarto (0.25); three quarters / tres cuartos (0.75);
+  a third / un tercio (1/3), two thirds / dos tercios (2/3) (pipeline engine, B3);
   twice / double / doble (2); triple / three times / tres veces (3);
 - numbers: "N times" / "N veces" / "N x" (N); "N %" / "N percent" / "N por ciento" (N / 100);
 - "at rated speed" / "a la velocidad nominal" (1);
@@ -29,12 +30,15 @@ _NUM = r"(\d+(?:[.,]\d+)?)"
 _WORDS = [
     (re.compile(r"\bthree\s+quarters\b|\btres\s+cuartos\b", re.I), 0.75),
     (re.compile(r"\b(?:a|one)\s+quarter\b|\bun\s+cuarto\b", re.I), 0.25),
+    (re.compile(r"\btwo\s+thirds\b|\bdos\s+tercios\b", re.I), 2 / 3),
+    (re.compile(r"\b(?:a|one)\s+third\b|\bun\s+tercio\b", re.I), 1 / 3),
     (re.compile(r"\bhalf\b|\bmitad\b|\bmedia\b", re.I), 0.5),
     (re.compile(r"\btwice\b|\bdouble\b|\bdoble\b", re.I), 2.0),
     (re.compile(r"\btriple\b|\bthree\s+times\b|\btres\s+veces\b", re.I), 3.0),
 ]
 _TIMES = re.compile(_NUM + r"\s*(?:x|times|veces)\b", re.I)
 _PCT = re.compile(_NUM + r"\s*(?:%|percent\b|por\s*ciento\b)", re.I)
+_FULL_TORQUE = re.compile(r"\bfull\s+rated[- ]torque\b|\bpar\s+nominal\s+completo\b", re.I)  # pipeline engine, B3
 _AT_RATED = re.compile(r"\bat\s+(?:the\s+|its\s+)?(?:rated|nominal)\s+speed\b|\ba\s+(?:la\s+|su\s+)?velocidad\s+nominal\b", re.I)
 _RATING = re.compile(r"\b(rated|nominal(?:es)?)\b", re.I)
 _SPEED = re.compile(r"\b(speed|velocidad|faster|r[aá]pido)\b", re.I)
@@ -70,7 +74,8 @@ def find(text: str) -> list:
         spans += [(m.start(), m.end(), factor) for m in rx.finditer(text)]
     spans += [(m.start(), m.end(), float(m.group(1).replace(",", "."))) for m in _TIMES.finditer(text)]
     spans += [(m.start(), m.end(), float(m.group(1).replace(",", ".")) / 100.0) for m in _PCT.finditer(text)]
-    spans += [(m.start(), m.end(), 1.0, "speed") for m in _AT_RATED.finditer(text)]  # the phrase names its own kind
+    spans += [(m.start(), m.end(), 1.0, "speed") for m in _AT_RATED.finditer(text)]
+    spans += [(m.start(), m.end(), 1.0, "torque") for m in _FULL_TORQUE.finditer(text)]  # the phrase names its own kind
     out, taken = [], []
     for start, end, factor, *own in sorted(x if len(x) == 4 else (*x, None) for x in spans):
         if any(a < end and start < b for a, b in taken):  # "three quarters" is not also "a quarter"

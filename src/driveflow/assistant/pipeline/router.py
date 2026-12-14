@@ -85,14 +85,34 @@ _NEGATIVE_TIME = re.compile(r"\b(minus|negative|menos|negativ[oa]s?)\s+\w+\s+(se
 
 
 #: words for the plants beyond tools._KEYWORDS (the router only; recommend_plant is unchanged)
-_MORE_PLANT_WORDS = {"vsc_dpc_v1": ("grid converter", "grid-tied", "grid tied", "grid inverter", "convertidor de red", "conectado a red",
+_MORE_PLANT_WORDS = {"dc_perm_ex_v2": ("dc machine", "máquina dc", "maquina dc", "dc drive", "accionamiento dc", "dc de fábrica",
+                                       "dc de fabrica", "factory dc", "stock dc", "dc de stock"),
+                     "vsc_dpc_v1": ("grid converter", "grid-tied", "grid tied", "grid inverter", "convertidor de red", "conectado a red",
                                     "conectado a la red", "convertidor conectado")}
+
+
+#: words whose misspellings the router and the extractor read (difflib ratio >= 0.8, words of 4+ letters)
+_VOCAB = ("motor", "stock", "buck", "converter", "convertidor", "conversor", "simulate", "simula", "reductor", "inverter", "inversor",
+          "current", "corriente", "machine", "máquina")
+
+
+def _fix_typos(t: str) -> str:
+    import difflib
+
+    def fix(m):
+        w = m.group(0)
+        if len(w) < 4 or w in _VOCAB:
+            return w
+        best = difflib.get_close_matches(w, _VOCAB, n=1, cutoff=0.8)
+        return best[0] if best else w
+    t = re.sub(r"[a-záéíóúñ]+", fix, t)
+    return re.sub(r"\b(buk|bck)\b", "buck", t)
 
 
 def _plant_matches(text: str) -> list:
     from driveflow.assistant import tools
 
-    t = text.lower()
+    t = _fix_typos(text.lower())
     out = [plant for kws, plant, _ in tools._KEYWORDS if any(k in t for k in kws)]
     out += [plant for plant, kws in _MORE_PLANT_WORDS.items() if plant not in out and any(k in t for k in kws)]
     return out
