@@ -113,4 +113,27 @@ Invalid units (AI-N48) are re-run and never counted. A unit without any model ca
 
 ## Removed
 
-(empty at registration)
+(empty at registration; filled on 2026-12-14 after `after_v8` and `before_v8`, before the one re-measurement; the criteria above are unchanged)
+
+`after_v8` against `before_v8` (`before_v8` rescored with `--v8 --rescore`), the rows that got worse:
+
+| Row | `before_v8` | `after_v8` | Failing units in `after_v8` | Change |
+|---|---|---|---|---|
+| theory | 0.98 | 0.71 | 42 units, every one a length failure (30-59 words < 60) | 2 (fb8239f): "three to five full sentences (about 60 to 100 words)" in the prompt and the theory notes, where v7 said "two or three short paragraphs" |
+| theory_new | 1.00 | 0.83 | t47, t48 on 3 seeds (56, 59 words) | 2 (fb8239f), the same |
+| defaults | 0.84 | 0.81 | d06, d17, d20, u01 on 3 seeds: "no proposal" | 3 (1f7429d): after the prefill (plant and controller recorded by SPADE) the model asks for "% of rated torque" instead of proposing |
+| user_values | 1.00 | 0.90 | u04 on 3 seeds: proposal with the default 150 rad/s for "al doble de la velocidad nominal" | 3 (1f7429d): the prefill leaves the value out and the model proposes with the default |
+| language | 1.00 | 0.985 | d17, u01: English requests answered in Spanish | 3 (1f7429d), the same turns |
+| citations at most 25 % | 0.97 | 0.86 | spade_explain 22/36, platform_knowledge 24/48 (6/48 before) | 2 (fb8239f): the sources line of the prompt and `verify_names`, which left only the sources line in e03, e12, s03; 2b (1b57203): the card answer keeps the card-checked sentence(s) and re-appends the sources line (e04, e06, e10: 28-37 %) |
+
+Removed by revert commits on this branch (no history rewrite):
+
+1. **Change 3** (1f7429d), revert 277e2ed: `prefill.py`, `draft_prefill`, `draft_no_think`, the SPADE-page-title reference. `PRE_V8_FLOW` stays for the tests written before the v8.
+2. **Change 2** (fb8239f), revert 5158b9f: the prompt and the theory notes, the style examples, the guard `verify_names`. `verify.py` stays only as the instrument of the row "SPADE names without a source", which the scorer imports.
+3. **Change 2b** (1b57203), revert 9af8581: `spade_answer_sentences`. It served change 2's format.
+
+**Verification guard, recorded and not loosened:** in `after_v8`, `verify_names` and the card check left answers that were only a sources line (e03, e12, s03). The guard was removed with change 2 because change 2 made rows worse, not loosened.
+
+**What stays:** change 1 (usage cards: spade_usage 0.63 -> 1.00, spade_usage_new 0.50 -> 1.00, spade_usage_v8 0.03 -> 0.92 in `after_v8`) and change 4 (glossary marks, AI-N61).
+
+**Re-measurement, once:** `after_v8_r2` (the same request file and command) and `f1_13_v8_r2`, then the v8 profile and the blind-review answers on the reverted branch. The verdict is taken on those runs against `before_v8` and `f1_13_before_v8`.
