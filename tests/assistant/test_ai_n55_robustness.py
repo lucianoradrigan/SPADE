@@ -543,10 +543,29 @@ def test_v7_a_spade_concept_found_only_through_the_glossary_is_now_theory_with_c
     """Consequence of the v7 rule, stated for Luciano: a theory question whose words the glossary links to a finding
     ("What is the abstention threshold?", AI-N12) gets that finding as context; before v7 the link only skipped the
     "general part first" retry."""
-    a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="abstention threshold")), reply(RIPPLE), reply(RIPPLE))
+    a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="abstention threshold")), reply(RIPPLE), reply(RIPPLE),
+              glossary_marks=False)  # v7 as it was (known issue D2 of 2026-12-10); v8 below
     a.user_turn("What is the abstention threshold?")
     ctx = [e for e in a.trace.events if e["kind"] == "note" and e.get("key") == "theory_context"]
     assert ctx and "AI-N12" in ctx[0]["findings"]
+
+
+def test_v8_glossary_marks_a_spade_concept_gets_spades_answer_first_and_a_general_term_stays_theory():
+    """AI-N55 v8, change 4 (D2 of 2026-12-10): the three cases of the instructions of 2026-12-14."""
+    from driveflow.assistant import glossary
+
+    assert glossary.mark("What is the abstention threshold?") == "spade_concept"
+    assert glossary.mark("¿Qué es el umbral de abstención?") == "spade_concept"
+    assert glossary.mark("What is temperature scaling?") == "general_term"  # AI-N12's words, but a textbook concept
+    assert glossary.mark("What is AI-N12?") == "finding_id" and glossary.mark("What is a Kalman filter?") is None
+    a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="abstention threshold")), reply(RIPPLE), reply(RIPPLE))
+    a.user_turn("¿Qué es el umbral de abstención?")
+    keys = [e.get("key") for e in a.trace.events if e["kind"] == "note"]
+    assert "spade_concept" in keys and "theory" not in keys
+    b = agent(reply(RIPPLE), reply(RIPPLE), reply(RIPPLE))
+    b.user_turn("What is temperature scaling?")
+    keys = [e.get("key") for e in b.trace.events if e["kind"] == "note"]
+    assert "theory" in keys and "spade_concept" not in keys
 
 
 def test_v7_t32_itself_is_retried_when_it_only_says_not_documented():

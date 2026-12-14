@@ -91,10 +91,26 @@ def run_conversation(conv: dict, seed: int, cfg: dict) -> dict:
             "gpu_residency": {**hardware.residency_verdict(log), "readings": log}}
 
 
+def deterministic_run(r: dict) -> bool:
+    """AI-N61 (v8, A3.4 of 2026-12-14): every turn of the run was answered without a model call and without an error
+    (R3's ``deterministic_routes``, a usage card answered in Python). The model never ran, so its residency says nothing."""
+    turns = r.get("turns") or []
+    return bool(turns) and all(t.get("model_calls") == 0 and not t.get("error") for t in turns)
+
+
 def is_invalid(r: dict) -> bool:
     """AI-N48 (decision of 2026-12-03): a run without the whole model on the GPU is marked and not scored. Runs recorded
-    before that decision have no ``gpu_residency`` and are scored as before (their verdicts do not change)."""
-    return str((r.get("gpu_residency") or {}).get("status", "")).startswith("invalid")
+    before that decision have no ``gpu_residency`` and are scored as before (their verdicts do not change).
+
+    AI-N61: a deterministic run (``deterministic_run``) has its own validity rule: it is valid when no reading saw the
+    model loaded (``invalid: GPU residency unknown``, as expected when the model never ran) and every turn finished without an
+    error; a reading that saw the model partly on the CPU still invalidates it (another run shared the GPU)."""
+    from driveflow.assistant import hardware
+
+    status = str((r.get("gpu_residency") or {}).get("status", ""))
+    if status == hardware.INVALID_UNKNOWN and deterministic_run(r):
+        return False
+    return status.startswith("invalid")
 
 
 # ------------------------------------------------------------------------------------------- scoring

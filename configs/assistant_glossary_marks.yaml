@@ -1,0 +1,22 @@
+# AI-N55 v8, change 4 (D2 of 2026-12-10, A3.4 of 2026-12-14): marks of the glossary (glossary.py).
+#
+# Every glossary entry is a general_term unless one of the phrases below names it. A general term that matches a finding
+# ("Euler integration", "temperature scaling", "torque ripple") gives the general theory first, with the finding as
+# context (v7). A spade_concept is something SPADE itself defines or does: the question gets SPADE's answer first, with
+# its source. A finding named by its ID (AI-N12, S-19) is answered about the finding (unchanged).
+#
+# Phrases are matched as whole words, case- and accent-insensitive, in English and Spanish. Keep this list short: a
+# phrase belongs here only when its meaning in a question about SPADE is SPADE's own feature, not the textbook concept.
+spade_concept:
+  - {phrase: abstention threshold, finding: AI-N12}
+  - {phrase: umbral de abstencion, finding: AI-N12}
+  - {phrase: abstention, finding: AI-N12}
+  - {phrase: abstencion, finding: AI-N12}
+  - {phrase: promoted classifier, finding: AI-N06}
+  - {phrase: promoted model, finding: AI-N06}
+  - {phrase: clasificador promovido, finding: AI-N06}
+  - {phrase: modelo promovido, finding: AI-N06}
+  - {phrase: evidence ledger}
+  - {phrase: libro de evidencias}
+  - {phrase: release gates}
+  - {phrase: compuertas de publicacion}

@@ -106,6 +106,35 @@ def lookup(text: str, limit: int = 3) -> list:
 
 
 @lru_cache(maxsize=1)
+def _marks() -> list:
+    data = yaml.safe_load(_read("configs/assistant_glossary_marks.yaml") or "{}") or {}
+    return [(_norm(str(m["phrase"])), m.get("finding")) for m in data.get("spade_concept") or []]
+
+
+def spade_concepts(text: str) -> list:
+    """AI-N55 v8, change 4: the ``spade_concept`` phrases of configs/assistant_glossary_marks.yaml in the text, longest
+    first, as (phrase, finding or None). Every other glossary match is a ``general_term``."""
+    low = f" {_norm(text or '')} "
+    hits = [(p, f) for p, f in _marks() if p and f" {p} " in low]
+    hits.sort(key=lambda x: -len(x[0]))
+    out: list = []
+    for p, f in hits:
+        if not any(p in q for q, _f in out):
+            out.append((p, f))
+    return out
+
+
+def mark(text: str) -> str | None:
+    """``finding_id`` when the text names a finding by its ID, ``spade_concept`` when it names a SPADE concept,
+    ``general_term`` when it only matches the glossary through general words, None when the glossary has no match."""
+    if any(i in known_ids() for i in ID_RE.findall(text or "")):
+        return "finding_id"
+    if spade_concepts(text):
+        return "spade_concept"
+    return "general_term" if lookup(text) else None
+
+
+@lru_cache(maxsize=1)
 def known_ids() -> frozenset:
     ids = set()
     for f in (REPO / "docs").glob("*.md"):

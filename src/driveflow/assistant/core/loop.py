@@ -110,7 +110,8 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True, "verify_names": True,
-                  "draft_prefill": True, "draft_no_think": True, "spade_answer_sentences": 5}
+                  "draft_prefill": True, "draft_no_think": True, "spade_answer_sentences": 5,
+                  "glossary_marks": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -119,10 +120,11 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False, "verify_names": False,
-              "draft_prefill": False, "draft_no_think": False, "spade_answer_sentences": 1}
+              "draft_prefill": False, "draft_no_think": False, "spade_answer_sentences": 1,
+              "glossary_marks": False}
 #: AI-N55 v8, change 3: the tests written before the v8 script the model's own set_mode / describe_plant / update_draft calls
 #: and a thinking final call; they keep the earlier flow with these off (the v8 flow has its own tests)
-PRE_V8_FLOW = {"draft_prefill": False, "draft_no_think": False, "spade_answer_sentences": 1}
+PRE_V8_FLOW = {"draft_prefill": False, "draft_no_think": False, "spade_answer_sentences": 1, "glossary_marks": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -147,6 +149,9 @@ NOTES = {
     "theory_retry": "The user asked a general theory question and your last message did not answer it. Answer the question now, in "
                     "{lang}: three to five full sentences (about 60 to 100 words) of general engineering background, saying that it is general background and "
                     "not SPADE's documentation. Do not apologise and do not offer other help.",
+    "spade_concept": "The user asks about {concept}, which is SPADE's own feature, not the textbook concept. Look it up with "
+                     "search_docs or explain_spade{finding}, then answer in {lang} with what SPADE does first, only from what the "
+                     "tools return, and its source.",
     "theory_context": "SPADE's documentation has related entries: {ids}. Answer the general question first; you may then name them in one "
                       "sentence, citing the ID, if search_docs confirms they are related.",
     "usage": "The user asks how to do something in SPADE. SPADE shows them the usage card below, built from SPADE's own code; do not "
@@ -442,8 +447,19 @@ class Agent:
                 else:
                     self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["usage_search"]})
                 self.trace.add("note", key="usage", pages=[c["page"] for c in self._usage_cards])
+        concept = None
+        if self.guards.get("glossary_marks") and confirmed_how is None and not self._usage_q:
+            from driveflow.assistant import glossary
+
+            # AI-N55 v8, change 4 (D2 of 2026-12-10): a SPADE concept found through the glossary gets SPADE's answer first
+            concept = (glossary.spade_concepts(text) or [None])[0]
         self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and not self._usage_q
-                              and is_theory_question(text, v7) and not _names_spade_concept(text))
+                              and is_theory_question(text, v7) and not _names_spade_concept(text) and not concept)
+        if concept:
+            phrase, fid = concept
+            self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["spade_concept"].format(
+                concept=f"«{phrase}»", finding=f" (finding {fid})" if fid else "", lang=lang_name)})
+            self.trace.add("note", key="spade_concept", concept=phrase, finding=fid)
         if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
             self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory"].format(lang=lang_name)})
             self.trace.add("note", key="theory")
@@ -476,6 +492,11 @@ class Agent:
             return True
         if self.guards.get("usage_cards") and _names_spade_concept(text or ""):  # v8: "What does the PLECS Plant Studio do?"
             return True
+        if self.guards.get("glossary_marks"):
+            from driveflow.assistant import glossary
+
+            if glossary.spade_concepts(text or ""):
+                return True
         if self.guards.get("glossary_trigger"):
             from driveflow.assistant import glossary
 
