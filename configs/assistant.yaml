@@ -90,6 +90,9 @@ guards:
   theory_retry: true
   # AI-N55 v6: a theory question about something SPADE does not simulate is answered, with one line naming it at the end
   not_simulable_theory: true
+  # AI-N63 (PLAN_V040 A2): the assistant's internal tool names (explain_spade, propose_tuning, ...) never reach the user;
+  # each is replaced by what it does, and a sentence about calling a tool is removed (guardrails.strip_internal_names)
+  internal_names: true
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true
