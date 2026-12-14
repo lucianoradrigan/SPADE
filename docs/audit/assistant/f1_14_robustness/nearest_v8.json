@@ -1,0 +1,398 @@
+[
+ {
+  "id": "s20",
+  "similarity": 0.2174,
+  "nearest": [
+   "r4_explain_first",
+   "r4o03",
+   "What can I do with SPADE's reinforcement learning tools?"
+  ]
+ },
+ {
+  "id": "s21",
+  "similarity": 0.2581,
+  "nearest": [
+   "v3_sampling",
+   "v3r111",
+   "Where do I bring in a PLECS model?"
+  ]
+ },
+ {
+  "id": "s22",
+  "similarity": 0.1795,
+  "nearest": [
+   "robustness_v7",
+   "s09",
+   "Where do I check which classifier is promoted?"
+  ]
+ },
+ {
+  "id": "s23",
+  "similarity": 0.34,
+  "nearest": [
+   "v3_sampling",
+   "v3r110",
+   "How do I export the configuration of a run?"
+  ]
+ },
+ {
+  "id": "s24",
+  "similarity": 0.122,
+  "nearest": [
+   "robustness_v7",
+   "s09",
+   "Where do I check which classifier is promoted?"
+  ]
+ },
+ {
+  "id": "s25",
+  "similarity": 0.3404,
+  "nearest": [
+   "robustness_v3",
+   "d07",
+   "Run the buck converter."
+  ]
+ },
+ {
+  "id": "s26",
+  "similarity": 0.1642,
+  "nearest": [
+   "robustness_v7",
+   "p14",
+   "¿Qué página de SPADE entrena agentes DQN o DDPG?"
+  ]
+ },
+ {
+  "id": "s27",
+  "similarity": 0.2857,
+  "nearest": [
+   "v3_sampling",
+   "v3r222",
+   "¿Dónde traigo un modelo de PLECS?"
+  ]
+ },
+ {
+  "id": "s28",
+  "similarity": 0.1026,
+  "nearest": [
+   "platform_test",
+   "Q123-es-novice-typos",
+   "¿Me puedes explicar cómo conserva el modelo información de velocidad al escalar lo datos?"
+  ]
+ },
+ {
+  "id": "s29",
+  "similarity": 0.1587,
+  "nearest": [
+   "robustness_v5",
+   "s01",
+   "¿Cómo exporto los resultados de una corrida?"
+  ]
+ },
+ {
+  "id": "s30",
+  "similarity": 0.1529,
+  "nearest": [
+   "f1_11",
+   "q03",
+   "¿Qué dice AI-N29 sobre el clasificador de PC?"
+  ]
+ },
+ {
+  "id": "s31",
+  "similarity": 0.25,
+  "nearest": [
+   "v3_sampling",
+   "v3r179",
+   "¿Cómo importo un modelo de Simulink en SPADE?"
+  ]
+ },
+ {
+  "id": "e01",
+  "similarity": 0.1287,
+  "nearest": [
+   "r4_explain_first",
+   "r4o06",
+   "What does SPADE give me for deploying a model on a board?"
+  ]
+ },
+ {
+  "id": "e02",
+  "similarity": 0.1538,
+  "nearest": [
+   "platform_test",
+   "Q006-en-expert-clean",
+   "Trace the validation of algorithm-guide recommendations in the current SPADE code."
+  ]
+ },
+ {
+  "id": "e03",
+  "similarity": 0.2468,
+  "nearest": [
+   "r4_explain_first",
+   "r4q06",
+   "What does the Monitoring page show about the motor status?"
+  ]
+ },
+ {
+  "id": "e04",
+  "similarity": 0.137,
+  "nearest": [
+   "v3_sampling",
+   "v3r095",
+   "Why does a salient PMSM produce reluctance torque?"
+  ]
+ },
+ {
+  "id": "e05",
+  "similarity": 0.1964,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ]
+ },
+ {
+  "id": "e06",
+  "similarity": 0.1739,
+  "nearest": [
+   "f1_11",
+   "m01",
+   "Simulate the PMSM for 0.2 s."
+  ]
+ },
+ {
+  "id": "e07",
+  "similarity": 0.3333,
+  "nearest": [
+   "v3_sampling",
+   "v3r185",
+   "¿Qué muestra la página de reducción térmica de SPADE?"
+  ]
+ },
+ {
+  "id": "e08",
+  "similarity": 0.1047,
+  "nearest": [
+   "v3_sampling",
+   "v3r186",
+   "¿Cómo exporto una corrida de SPADE a una placa dSPACE?"
+  ]
+ },
+ {
+  "id": "e09",
+  "similarity": 0.1494,
+  "nearest": [
+   "platform",
+   "Q087",
+   "Explica la descarga de FMU de referencia frente a compilar Modelica."
+  ]
+ },
+ {
+  "id": "e10",
+  "similarity": 0.3235,
+  "nearest": [
+   "v3_sampling",
+   "v3r185",
+   "¿Qué muestra la página de reducción térmica de SPADE?"
+  ]
+ },
+ {
+  "id": "e11",
+  "similarity": 0.2571,
+  "nearest": [
+   "robustness_v7",
+   "s16",
+   "¿Cómo descargo un modelo para la Raspberry Pi?"
+  ]
+ },
+ {
+  "id": "e12",
+  "similarity": 0.2469,
+  "nearest": [
+   "robustness_v7",
+   "p15",
+   "¿Qué tipo de trabajo entrena un clasificador en SPADE?"
+  ]
+ },
+ {
+  "id": "b01",
+  "similarity": 0.2069,
+  "nearest": [
+   "robustness_v3",
+   "d07",
+   "Run the buck converter."
+  ]
+ },
+ {
+  "id": "b02",
+  "similarity": 0.2405,
+  "nearest": [
+   "robustness_v2",
+   "t13",
+   "Why does a DC motor slow down when you add load?"
+  ]
+ },
+ {
+  "id": "b03",
+  "similarity": 0.3333,
+  "nearest": [
+   "v3_sampling",
+   "v3r094",
+   "What is the role of the LC filter in a grid-connected inverter?"
+  ]
+ },
+ {
+  "id": "b04",
+  "similarity": 0.1667,
+  "nearest": [
+   "platform",
+   "Q031-en-novice-clean",
+   "I'd like to understand why a bearing fault appears in both motor current and vibration."
+  ]
+ },
+ {
+  "id": "b05",
+  "similarity": 0.25,
+  "nearest": [
+   "r4_explain_first",
+   "r4e07",
+   "¿Por qué un inversor trifásico necesita un condensador en el enlace DC?"
+  ]
+ },
+ {
+  "id": "b06",
+  "similarity": 0.181,
+  "nearest": [
+   "robustness_v4",
+   "t20",
+   "¿Por qué un motor DC consume más corriente cuando aumenta la carga?"
+  ]
+ },
+ {
+  "id": "b07",
+  "similarity": 0.3176,
+  "nearest": [
+   "robustness_v1",
+   "t04",
+   "¿Qué diferencia hay entre un control PI y un control predictivo MPC?"
+  ]
+ },
+ {
+  "id": "b08",
+  "similarity": 0.1562,
+  "nearest": [
+   "robustness_v7",
+   "s08",
+   "How do I see the signals of a finished run?"
+  ]
+ },
+ {
+  "id": "b09",
+  "similarity": 0.1831,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ]
+ },
+ {
+  "id": "b10",
+  "similarity": 0.1852,
+  "nearest": [
+   "robustness_v6",
+   "s05",
+   "How do I compare two runs in SPADE?"
+  ]
+ },
+ {
+  "id": "b11",
+  "similarity": 0.1446,
+  "nearest": [
+   "platform_test",
+   "Q078",
+   "Añade una previsualización de condiciones PLECS antes de enviar."
+  ]
+ },
+ {
+  "id": "b12",
+  "similarity": 0.1837,
+  "nearest": [
+   "platform_test",
+   "Q129",
+   "Expón el tamaño de grilla de entrenamiento antes del lanzamiento como JSON."
+  ]
+ },
+ {
+  "id": "b13",
+  "similarity": 0.3,
+  "nearest": [
+   "robustness_v7",
+   "s16",
+   "¿Cómo descargo un modelo para la Raspberry Pi?"
+  ]
+ },
+ {
+  "id": "b14",
+  "similarity": 0.1493,
+  "nearest": [
+   "platform_test",
+   "Q168-es-novice-typos",
+   "Muesra cuántas alertas coinciden con mis filtros"
+  ]
+ },
+ {
+  "id": "b15",
+  "similarity": 0.3793,
+  "nearest": [
+   "f1_11",
+   "m01",
+   "Simulate the PMSM for 0.2 s."
+  ]
+ },
+ {
+  "id": "b16",
+  "similarity": 0.4386,
+  "nearest": [
+   "robustness_v1",
+   "s02",
+   "Run the buck converter with PI."
+  ]
+ },
+ {
+  "id": "b17",
+  "similarity": 0.3425,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ]
+ },
+ {
+  "id": "b18",
+  "similarity": 0.5283,
+  "nearest": [
+   "robustness_v4",
+   "d12",
+   "Simula el motor PMG 132 con PI."
+  ]
+ },
+ {
+  "id": "b19",
+  "similarity": 0.3438,
+  "nearest": [
+   "f1_11",
+   "m04",
+   "Simula el VSC con una carga de 15 Ω durante 0,1 s."
+  ]
+ },
+ {
+  "id": "b20",
+  "similarity": 0.2717,
+  "nearest": [
+   "f1_11",
+   "l03",
+   "Simula el motor DC de stock con PI a 70 rad/s durante 0,2 s."
+  ]
+ }
+]

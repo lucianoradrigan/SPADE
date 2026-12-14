@@ -1,0 +1,165 @@
+{
+ "note": "A4 of 2026-12-14: the 20 requests of Luciano's blind review of v8 against dev (7 theory, 7 how-do-I, 6 configuration; 10 en, 10 es), written before any run of v8, never part of a benchmark; reserved (bank blind_v8).",
+ "requests": [
+  {
+   "id": "b01",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why does a synchronous buck converter need dead time?"
+   ]
+  },
+  {
+   "id": "b02",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why does a DC motor draw a large current when it starts?"
+   ]
+  },
+  {
+   "id": "b03",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "What is the role of the DC-link capacitor in an inverter?"
+   ]
+  },
+  {
+   "id": "b04",
+   "lang": "en",
+   "kind": "theory",
+   "turns": [
+    "Why do bearing faults show up in the stator current?"
+   ]
+  },
+  {
+   "id": "b05",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué un inversor necesita diodos de rueda libre?"
+   ]
+  },
+  {
+   "id": "b06",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Por qué un motor se calienta más cuando trabaja a baja velocidad con par alto?"
+   ]
+  },
+  {
+   "id": "b07",
+   "lang": "es",
+   "kind": "theory",
+   "turns": [
+    "¿Qué diferencia hay entre un sensor Hall y un encoder óptico?"
+   ]
+  },
+  {
+   "id": "b08",
+   "lang": "en",
+   "kind": "how_do_i",
+   "turns": [
+    "How do I see which of my runs failed?"
+   ]
+  },
+  {
+   "id": "b09",
+   "lang": "en",
+   "kind": "how_do_i",
+   "turns": [
+    "How do I check the SHA-256 of a model file?"
+   ]
+  },
+  {
+   "id": "b10",
+   "lang": "en",
+   "kind": "how_do_i",
+   "turns": [
+    "How do I compare the classical controller with a trained RL policy?"
+   ]
+  },
+  {
+   "id": "b11",
+   "lang": "es",
+   "kind": "how_do_i",
+   "turns": [
+    "¿Cómo lanzo un barrido de condiciones?"
+   ]
+  },
+  {
+   "id": "b12",
+   "lang": "es",
+   "kind": "how_do_i",
+   "turns": [
+    "¿Cómo veo la curva de entrenamiento de un agente RL?"
+   ]
+  },
+  {
+   "id": "b13",
+   "lang": "es",
+   "kind": "how_do_i",
+   "turns": [
+    "¿Dónde descargo el modelo para la ESP32?"
+   ]
+  },
+  {
+   "id": "b14",
+   "lang": "es",
+   "kind": "how_do_i",
+   "turns": [
+    "¿Cómo filtro las alertas por fecha?"
+   ]
+  },
+  {
+   "id": "b15",
+   "lang": "en",
+   "kind": "configuration",
+   "turns": [
+    "Simulate the PMSM with MTPA control at 50 rad/s for 0.2 s."
+   ]
+  },
+  {
+   "id": "b16",
+   "lang": "en",
+   "kind": "configuration",
+   "turns": [
+    "Run the buck converter with its PI controller for 0.05 s."
+   ]
+  },
+  {
+   "id": "b17",
+   "lang": "en",
+   "kind": "configuration",
+   "turns": [
+    "Set up the stock DC motor with MPC at 160 rad/s and a 0.2 N·m load."
+   ]
+  },
+  {
+   "id": "b18",
+   "lang": "es",
+   "kind": "configuration",
+   "turns": [
+    "Simula el motor PMG 132 con PI a 1000 rpm durante 0,3 s."
+   ]
+  },
+  {
+   "id": "b19",
+   "lang": "es",
+   "kind": "configuration",
+   "turns": [
+    "Quiero simular el VSC con DPC durante 0,1 s."
+   ]
+  },
+  {
+   "id": "b20",
+   "lang": "es",
+   "kind": "configuration",
+   "turns": [
+    "Prepara una simulación del motor DC de serie con PI a 90 rad/s."
+   ]
+  }
+ ]
+}

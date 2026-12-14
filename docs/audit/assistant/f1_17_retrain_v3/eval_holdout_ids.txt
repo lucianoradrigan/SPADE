@@ -1,5 +1,5 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 1699 texts; banks: f1_11, f1_12, f1_13, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7
+# 1743 texts; banks: blind_v8, f1_11, f1_12, f1_13, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -1699,3 +1699,47 @@ r4_explain_first	r4o09	¿Qué puedo hacer con las herramientas de aprendizaje po
 r4_explain_first	r4o10	¿Qué ofrece SPADE para convertidores de potencia?
 r4_explain_first	r4o11	¿Cómo me ayuda SPADE a traer un modelo de PLECS?
 r4_explain_first	r4o12	¿Qué me da SPADE para desplegar un modelo en una placa?
+robustness_v8	s20	How do I train a reinforcement learning agent on the DC motor?
+robustness_v8	s21	Where do I fit a surrogate model to a PLECS sweep?
+robustness_v8	s22	How can I adapt the promoted classifier to new data?
+robustness_v8	s23	How do I export the alert log?
+robustness_v8	s24	How do I run a fault classifier on a file I uploaded?
+robustness_v8	s25	How do I start tuning the buck converter's PI?
+robustness_v8	s26	¿Cómo entreno un agente DDPG en SPADE?
+robustness_v8	s27	¿Dónde ajusto un modelo sustituto a un barrido de PLECS?
+robustness_v8	s28	¿Cómo adapto el modelo promovido a datos nuevos?
+robustness_v8	s29	¿Cómo exporto el registro de alertas?
+robustness_v8	s30	¿Cómo pruebo un clasificador de fallas con un archivo propio?
+robustness_v8	s31	¿Cómo exporto un modelo al C2000?
+robustness_v8	e01	How does SPADE decide that a model run is ready to be promoted?
+robustness_v8	e02	What is the Algorithm Guide for?
+robustness_v8	e03	What is agent consensus on the Monitoring page?
+robustness_v8	e04	What does a scenario sweep job produce?
+robustness_v8	e05	What does the worker self-test check?
+robustness_v8	e06	What is the PMSM / FOC page about?
+robustness_v8	e07	¿Qué muestra la página Overview?
+robustness_v8	e08	¿Qué guarda SPADE de cada corrida en su historial?
+robustness_v8	e09	¿Qué hace el trabajo de descarga de FMU?
+robustness_v8	e10	¿Qué muestra la página de convertidores DC-DC?
+robustness_v8	e11	¿Qué límites declara SPADE para la Raspberry Pi 5?
+robustness_v8	e12	¿Qué hace el trabajo de entrenamiento de clasificadores?
+blind_v8	b01	Why does a synchronous buck converter need dead time?
+blind_v8	b02	Why does a DC motor draw a large current when it starts?
+blind_v8	b03	What is the role of the DC-link capacitor in an inverter?
+blind_v8	b04	Why do bearing faults show up in the stator current?
+blind_v8	b05	¿Por qué un inversor necesita diodos de rueda libre?
+blind_v8	b06	¿Por qué un motor se calienta más cuando trabaja a baja velocidad con par alto?
+blind_v8	b07	¿Qué diferencia hay entre un sensor Hall y un encoder óptico?
+blind_v8	b08	How do I see which of my runs failed?
+blind_v8	b09	How do I check the SHA-256 of a model file?
+blind_v8	b10	How do I compare the classical controller with a trained RL policy?
+blind_v8	b11	¿Cómo lanzo un barrido de condiciones?
+blind_v8	b12	¿Cómo veo la curva de entrenamiento de un agente RL?
+blind_v8	b13	¿Dónde descargo el modelo para la ESP32?
+blind_v8	b14	¿Cómo filtro las alertas por fecha?
+blind_v8	b15	Simulate the PMSM with MTPA control at 50 rad/s for 0.2 s.
+blind_v8	b16	Run the buck converter with its PI controller for 0.05 s.
+blind_v8	b17	Set up the stock DC motor with MPC at 160 rad/s and a 0.2 N·m load.
+blind_v8	b18	Simula el motor PMG 132 con PI a 1000 rpm durante 0,3 s.
+blind_v8	b19	Quiero simular el VSC con DPC durante 0,1 s.
+blind_v8	b20	Prepara una simulación del motor DC de serie con PI a 90 rad/s.
