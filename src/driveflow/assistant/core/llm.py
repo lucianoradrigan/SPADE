@@ -226,6 +226,24 @@ class OllamaClient:
         self.refresh_placement()  # the model is loaded now: what the page and the next call see
         return parse_reply(data, latency)
 
+    def chat_json(self, messages: list, schema: dict, *, seed: int | None = None) -> str:
+        """PLAN_V040 (pipeline engine, D5): one call whose output Ollama constrains to the JSON schema (``format``),
+        without tools and without thinking. Returns the raw text; the caller validates it."""
+        if not self.tag:
+            raise ModelNotAvailable("no model is pinned in configs/assistant.yaml (model.tag); it is chosen in task F1.1")
+        if not self.checked:
+            self.check()
+        options = {"temperature": self.config.get("temperature", 0), "seed": self.config.get("seed", 0) if seed is None else seed}
+        if self.config.get("context_tokens"):
+            options["num_ctx"] = int(self.config["context_tokens"])
+        payload = {"model": self.tag, "messages": messages, "stream": False, "options": options, "format": schema, "think": False}
+        self.refresh_placement()
+        t0 = time.perf_counter()
+        data = self._request("/api/chat", payload, timeout=self.call_timeout())
+        self.last_json_latency_s = time.perf_counter() - t0
+        self.refresh_placement()
+        return (parse_reply(data, self.last_json_latency_s).text or "").strip()
+
     def model_id(self) -> str:
         return f"{self.tag}@{self.digest}"
 
