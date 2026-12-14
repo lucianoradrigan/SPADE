@@ -1,0 +1,88 @@
+{
+ "code": "/home/seven/post_doc/plataform_proposed/SPADE-dev/src/driveflow/assistant/cli.py",
+ "rows": [
+  {
+   "lang": "en",
+   "request": "What does the Alert History page let me do?",
+   "text": "The Alert History page lets you review past alerts in a filterable and exportable log.",
+   "cards": [
+    "Alert History"
+   ]
+  },
+  {
+   "lang": "es",
+   "request": "¿Para qué sirve la página Alert History?",
+   "text": "Según la documentación de SPADE, la página **Alert History** (Historial de alertas) se utiliza para mostrar una tabla con el historial de alertas del sistema.",
+   "cards": [
+    "No documentation found for: Alert History page purpose function"
+   ]
+  },
+  {
+   "lang": "en",
+   "request": "How does SPADE keep a run reproducible?",
+   "text": "SPADE ensures reproducibility by simulating every result without real hardware.",
+   "cards": [
+    "SPADE"
+   ]
+  },
+  {
+   "lang": "es",
+   "request": "¿Cómo hace SPADE para que una corrida sea reproducible?",
+   "text": "No encontré documentación específica sobre cómo SPADE garantiza la reproducibilidad de las corridas en los resultados de búsqueda.",
+   "cards": [
+    "No documentation found for: reproducibilidad corrida simulación reproducible",
+    "No documentation found for: seed random reproducibility simulation setup"
+   ]
+  },
+  {
+   "lang": "en",
+   "request": "Why does a PI controller need an anti-windup clamp?",
+   "text": "General background (not SPADE's documentation):\n\nA PI controller needs an anti-windup clamp because of integral windup: when the controller output saturates (e.g., hits actuator limits), the error persists and keeps integrating, causing the internal state to grow far beyond what's needed. When the error finally reverses sign, that accumulated integral term must be discharged before the controller can respond correctly, which creates a delay and overshoot. The anti-windup clamp prevents this by limiting or resetting the integral term when saturation is detected, ensuring faster recovery and better transient performance.\n\nSPADE offers tuning for PI controllers with anti-windup options in its controller configuration tools.",
+   "cards": []
+  },
+  {
+   "lang": "es",
+   "request": "¿Por qué un controlador PI necesita anti-windup?",
+   "text": "Contexto general (no es documentación de SPADE):\n\nUn controlador PI (Proporcional-Integral) necesita anti-windup porque la acción integral acumula el error durante periodos donde la señal de salida está saturada (por ejemplo, cuando el actuador alcanza su límite físico). Sin protección, esta acumulación continúa incluso cuando la salida ya no puede aumentar más, lo que genera un \"windup\" o rebote excesivo al salir de la saturación, causando respuestas lentas y oscilaciones.\n\nEl anti-windup previene esto deteniendo o reduciendo la integración del error cuando la señal está en límites, permitiendo que el controlador recupere rápidamente su comportamiento normal una vez que el sistema vuelve a operar dentro de los rangos normales. Esto mejora significativamente la estabilidad y el rendimiento del sistema de control.\n\nEn cuanto a lo que ofrece SPADE sobre este tema, consultaré su documentación específica para ver si hay información adicional disponible.",
+   "cards": []
+  },
+  {
+   "lang": "en",
+   "request": "What can the RL Lab benchmark against?",
+   "text": "From SPADE's documentation (see the card):",
+   "cards": [
+    "6. Summary",
+    "State index",
+    "6. Summary"
+   ]
+  },
+  {
+   "lang": "es",
+   "request": "¿Contra qué compara el RL Lab a sus agentes?",
+   "text": "Si te interesa aprender sobre aprendizaje por refuerzo (RL) en general o cómo se implementa en plataformas de control, puedo explicarte los conceptos básicos y qué ofrece SPADE en ese ámbito. ¿Te gustaría saber más sobre eso?",
+   "cards": [
+    "No documentation found for: RL Lab agentes comparación",
+    "No documentation found for: RL aprendizaje por refuerzo agente"
+   ]
+  },
+  {
+   "lang": "en",
+   "request": "Explain what a surrogate plant is in SPADE.",
+   "text": "In SPADE, a **surrogate plant** is a learned model that approximates the behavior of a native (real) plant, typically for simulation purposes when PLECS or other high-fidelity models are unavailable or too slow.",
+   "cards": [
+    "Not in SPADE's catalog: surrogate plant",
+    "What was built",
+    "E5: buck surrogate and the native-vs-surrogate comparison",
+    "Acceptance"
+   ]
+  },
+  {
+   "lang": "es",
+   "request": "Explica qué es una planta sustituta en SPADE.",
+   "text": "No tengo documentado el concepto de \"planta sustituta\" en el catálogo de SPADE.",
+   "cards": [
+    "Not in SPADE's catalog: planta sustituta"
+   ]
+  }
+ ]
+}

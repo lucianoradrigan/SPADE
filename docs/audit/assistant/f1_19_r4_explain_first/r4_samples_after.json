@@ -1,0 +1,97 @@
+{
+ "code": "/mnt/datos/spade/r1207/r4/src/driveflow/assistant/cli.py",
+ "rows": [
+  {
+   "lang": "en",
+   "request": "What does the Alert History page let me do?",
+   "text": "The Alert History page (or component) in SPADE allows you to view and manage alerts generated during simulation runs. Specifically, it provides: 1. **Alert tracking**: Shows active alerts with their severity levels (e.g., CRITICAL, WARNING) 2. **Acknowledgement capability**: You can acknowledge alerts by operators without resolving them",
+   "cards": [
+    "Results",
+    "Simulation-based agents & Monitoring",
+    "Scenario D — Monitoring and alerts: detection, acknowledgement, resolution"
+   ]
+  },
+  {
+   "lang": "es",
+   "request": "¿Para qué sirve la página Alert History?",
+   "text": "La página **Alert History** (Historial de alertas) en SPADE sirve para mostrar una tabla con el historial de alertas activas y pasadas del sistema. Según la documentación, esta tabla (`ServerAgent.alert_history`) registra eventos de monitoreo como detección de anomalías, confirmación por parte del operador y resolución de alertas. En particular: - Permite ver el estado de cada alerta (activa, reconocida, resuelta). - Ayuda a rastrear la evolución de los eventos críticos durante una simulación. Esta información es clave para el diagnóstico y la gestión del estado del sistema en tiempo real dentro de SPADE.",
+   "cards": [
+    "Results",
+    "Simulation-based agents & Monitoring",
+    "Scenario D — Monitoring and alerts: detection, acknowledgement, resolution"
+   ]
+  },
+  {
+   "lang": "en",
+   "request": "How does SPADE keep a run reproducible?",
+   "text": "Each run is recorded in a durable job queue with its exact command line and environment state, so it can be re-executed identically. The system uses frozen dataclasses with strict schema validation to prevent accidental changes between runs.",
+   "cards": [
+    "What's inside",
+    "2.1 `src/driveflow/runs/`",
+    "The five tasks (about 20 minutes)"
+   ]
+  },
+  {
+   "lang": "es",
+   "request": "¿Cómo hace SPADE para que una corrida sea reproducible?",
+   "text": "SPADE no tiene documentación explícita sobre los mecanismos específicos que utiliza para garantizar la reproducibilidad de las corridas de simulación (como semillas aleatorias o seeds). En general, para lograr reproducibilidad en simulaciones electrónicas, se suelen fijar parámetros como: - Semillas aleatorias (random seeds) para procesos estocásticos - Parámetros de simulación fijos (paso de tiempo, tolerancias) - Configuraciones deterministas de los controladores Si necesitas simular algo concreto con SPADE, puedo ayudarte a configurar la planta y los parámetros.",
+   "cards": [
+    "No documentation found for: reproducibilidad corrida simulación random seed"
+   ]
+  },
+  {
+   "lang": "en",
+   "request": "Why does a PI controller need an anti-windup clamp?",
+   "text": "General background (not SPADE's documentation):\n\nA PI (Proportional-Integral) controller needs an anti-windup clamp to prevent the integral term from accumulating excessive error when the actuator saturates. When a system output hits its physical limit—such as a motor reaching maximum voltage or current—the controller continues integrating the error, causing the internal state to \"wind up.\" This stored excess is then released slowly once saturation ends, leading to large overshoots and slow recovery.\nAnti-windup mechanisms stop this by clamping the integral term when saturation occurs, either by back-calculation (feeding back the difference between commanded and actual output) or by limiting the integrator's range. This keeps the controller responsive and stable during transients and prevents prolonged oscillations after disturbances.",
+   "cards": [
+    "Not in SPADE's catalog: PI controller anti-windup"
+   ]
+  },
+  {
+   "lang": "es",
+   "request": "¿Por qué un controlador PI necesita anti-windup?",
+   "text": "Contexto general (no es documentación de SPADE):\n\nUn controlador PI necesita anti-windup porque cuando la señal de salida del controlador alcanza el límite físico del actuador (como un motor que no puede girar más rápido), la integral del error sigue acumulándose aunque ya no esté afectando la salida real. Esto causa que, cuando el error cambie de signo, el controlador tarde mucho tiempo en corregirse porque debe \"desacumular\" esa integral excedente antes de poder responder adecuadamente al nuevo error.\nEl anti-windup previene esta acumulación excesiva limitando la señal de entrada a la integral cuando el actuador está saturado, o bien desviando parte del error hacia una variable interna que no afecta la salida real. Esto permite que el controlador recupere su respuesta más rápido cuando las condiciones cambian y evita picos repentinos en la salida al salir de la saturación.",
+   "cards": [
+    "Not in SPADE's catalog: PI controller anti-windup"
+   ]
+  },
+  {
+   "lang": "en",
+   "request": "What can the RL Lab benchmark against?",
+   "text": "From SPADE's documentation (see the card):",
+   "cards": [
+    "6. Summary",
+    "State index",
+    "6. Summary"
+   ]
+  },
+  {
+   "lang": "es",
+   "request": "¿Contra qué compara el RL Lab a sus agentes?",
+   "text": "Los límites de SPADE para este pedido están en la tarjeta (texto de las herramientas).",
+   "cards": [
+    "No documentation found for: RL Lab agentes comparación",
+    "No documentation found for: RL Lab benchmark comparar",
+    "What SPADE says about this request"
+   ]
+  },
+  {
+   "lang": "en",
+   "request": "Explain what a surrogate plant is in SPADE.",
+   "text": "In SPADE, a **surrogate plant** is a simplified mathematical model used to approximate the behavior of a real physical system (the actual plant) during controller design and tuning. It allows engineers to test control strategies without needing access to the full, complex, or computationally expensive real-world model. The surrogate plant captures the essential dynamics relevant to the control objectives while ignoring less critical details, making simulations faster and more manageable. This approach is particularly useful when the exact parameters of the physical system are uncertain or when the real system is too complex to model directly. According to SPADE's documentation, this concept is part of its modeling philosophy for efficient controller development.",
+   "cards": [
+    "What was built",
+    "E5: buck surrogate and the native-vs-surrogate comparison",
+    "Acceptance"
+   ]
+  },
+  {
+   "lang": "es",
+   "request": "Explica qué es una planta sustituta en SPADE.",
+   "text": "No he encontrado documentación específica sobre \"planta sustituta\" en los archivos de SPADE después de dos búsquedas diferentes. Por lo tanto, no puedo confirmar qué es una planta sustituta según la documentación oficial de SPADE.",
+   "cards": [
+    "No documentation found for: planta sustituta substitute plant"
+   ]
+  }
+ ]
+}
