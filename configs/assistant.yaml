@@ -99,6 +99,7 @@ guards:
   verify_names: true          # AI-N55 v8 change 2: a sentence naming a SPADE name no tool returned is removed (verify.py); one retry if none is left
   draft_prefill: true         # AI-N55 v8 change 3: set_mode, describe_plant and update_draft from the user's own words, in Python (prefill.py)
   draft_no_think: true        # AI-N55 v8 change 3: the call that only writes the answer from sources already retrieved runs once without thinking and tools
+  spade_answer_sentences: 5   # AI-N55 v8 change 2: a SPADE answer keeps up to five card-checked sentences (F1.9 kept one), then its sources line
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true

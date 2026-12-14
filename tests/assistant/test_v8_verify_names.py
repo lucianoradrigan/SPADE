@@ -79,3 +79,16 @@ def test_a_name_the_user_wrote_may_be_repeated():
               reply("", call("search_docs", query="frobnicate widget function")), nodoc, nodoc, nodoc)
     res = a.user_turn("What does frobnicate_widget do in SPADE?")
     assert "frobnicate_widget" in res.text
+
+
+def test_a_spade_answer_keeps_up_to_five_checked_sentences_and_its_sources():
+    from driveflow.assistant import answer
+
+    cards = [{"title": "Alert History", "lines": ["what: Filterable, exportable alert log."], "source": "configs/assistant_catalog.yaml"}]
+    text = ("The Alert History page is a filterable alert log. You can export it. It keeps 400 alerts. This is general background, "
+            "not SPADE's documentation.\n\nSources: Alert History (configs/assistant_catalog.yaml)")
+    shown, kept = answer.spade_answer(text, cards, "en", max_sentences=5)
+    assert kept and shown == ("The Alert History page is a filterable alert log. You can export it.\n\n"
+                              "Sources: Alert History (configs/assistant_catalog.yaml)")  # 400 is not in the card; the label is dropped
+    assert answer.spade_answer(text, cards, "en")[0] == "The Alert History page is a filterable alert log."  # the library keeps one
+    assert DEFAULT_GUARDS["spade_answer_sentences"] == 5 and GUARDS_OFF["spade_answer_sentences"] == 1
