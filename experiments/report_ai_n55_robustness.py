@@ -272,7 +272,7 @@ def score(convs: list, runs: list, v2: bool = False, v3: bool = False, v4: bool 
         if v8 and c.get("set", "").startswith("v8 new"):
             continue
         kind = "not_documented_new" if c["kind"] == "not_documented" else c["kind"]
-        units[kind].append(u)
+        units.setdefault(kind, []).append(u)  # a kind of a later set scored with an earlier flag is kept, not judged
         if v7 and c["kind"] == "spade_usage" and c.get("set", "").startswith(new_tag):
             units["spade_usage_new"].append({"unit": f"{r['id']}/s{r['seed']}", "ok": ok, "why": why})
         if c["kind"] == "platform_knowledge":
