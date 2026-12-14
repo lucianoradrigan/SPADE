@@ -278,6 +278,8 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N59 | Medium | A checkout updated with `git pull` from v0.3.0 keeps an untracked `src/driveflow/viz/pages/__pycache__/`; Streamlit then falls back to its old multipage mode, and a page opened as the first URL (`/assistant`) shows "Page not found" with the chat input inert | **Open, documented (2026-12-14)** (§13.32): correction on `fix/AI-N59-stale-pages` (warning in `spade gui`, nothing deleted) |
 | AI-N60 | Low | G5's avatar browser test records a state only if it is not among the last two, so a turn "idle → thinking → idle" is recorded as ending in "thinking" and the gate fails although the page returned to rest | **Open, documented (2026-12-14)** (§13.33): correction on `fix/AI-N60-g5-avatar-states` (test only) |
 | AI-N61 | Low | A turn answered without any model call (R3's `deterministic_routes`) is marked invalid by the AI-N48 residency check (latency 0.0): R3 could not score not_simulable and impossible | **Open, documented (2026-12-14)** (§13.34): a deterministic turn needs its own validity rule (v8, A3.4) |
+| AI-N62 | Medium | When SPADE records the plant and the controller itself (v8's prefill), the model proposes with the defaults although the request gives a relative value ("al doble de la velocidad nominal", "25 % of rated torque"), and sometimes answers in another language | **Open, documented (2026-12-14)** (§13.35): v8 not merged; correction on `feat/fast-config` (relative values resolved in Python, no prefill of a field that cannot be resolved) |
+| AI-N63 | Low | Internal tool names (`explain_spade`, `propose_tuning`, `describe_tunable`) appear in answers to the user, and the instrument "SPADE names without a source" does not count SPADE's runtime notes as a source | **Open, documented (2026-12-14)** (§13.36): a deterministic filter of internal names on `feat/AI-N63-internal-names`; the instrument is fixed in the pipeline's writer (B5) |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1311,3 +1313,22 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - 30 runs were affected, and the rows not_simulable and impossible were left unscored.
 - **What it means:** a turn without a model call needs its own validity rule. The validity check must not depend on residency when the model did not run.
 - R3 did not pass for other reasons (latency), so no verdict depends on it.
+
+### 13.35 AI-N62 — the prefill makes the model propose defaults for relative values · **Medium** · **Open, documented (2026-12-14)**
+
+- **Found:** 2026-12-14, in the first measurement of AI-N55 v8 (`feat/assistant-v8`, `docs/audit/assistant/f1_14_robustness/after_v8_raw.json`, `docs/audit/assistant/ai_n55_v8_results.md`).
+- **What happened:** v8's change 3 (prefill) records the plant and the controller through the same tools before the model runs. After it, the model went straight to a proposal:
+  - u04 "Simula el motor DC estándar con PI al doble de la velocidad nominal": a proposal with the default 150 rad/s, on 3 of 3 seeds (user_values 1.00 → 0.90);
+  - d17, u01 ("… 25 % / 50 % of rated torque/load"): asked instead of proposing and answered in Spanish to an English request (defaults 0.84 → 0.81, language 1.00 → 0.985).
+- **What it means:** a relative value ("double", "half", "N % of nominal") is neither recorded by the prefill nor resolved by the model; the faster flow loses fidelity to the request. The same commit made F1.13 faster (median 13.26 → 9.01 s, configuration calls 5 → 2).
+- **Status:** change 3 was removed from v8 (revert 277e2ed), and v8 was closed without merging (Luciano's D2 of 2026-12-14). Correction planned in `feat/fast-config` (A3 of the PLAN_V040 round): Python resolves relative values with the catalog's nominal values; a value that cannot be resolved is not prefilled and the model asks.
+
+### 13.36 AI-N63 — internal tool names in answers; notes not counted as a source · **Low** · **Open, documented (2026-12-14)**
+
+- **Found:** 2026-12-14, in v8's re-measurement (`docs/audit/assistant/f1_14_robustness/after_v8_r2.json`, field `names_without_source`).
+- **What happened:** of 9 SPADE names without a source in 6 units:
+  - 5 are internal tool names written by the model in theory answers (`explain_spade` in t25 and t43, `describe_tunable` and `propose_tuning` in t05);
+  - 2 are `S-19` (t32, t41), most likely from SPADE's runtime note `theory_context`, which the instrument does not count as a source;
+  - 2 are `calidad_onda` (t43).
+- **What it means:** the user can see internal names that mean nothing to them, and the instrument counts as unsourced a name that SPADE itself put in the conversation.
+- **Status:** a deterministic filter of internal names before the text reaches the user (`feat/AI-N63-internal-names`); in the pipeline's writer, the notes count as a source for the instrument (B5).
