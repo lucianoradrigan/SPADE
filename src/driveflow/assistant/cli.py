@@ -12,6 +12,7 @@ If Ollama does not answer or the pinned model is missing, the CLI says how to fi
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -58,7 +59,8 @@ def build_agent(client=None, config: dict | None = None, on_event=None, engine: 
 
     cfg = config or load_config()
     client = client or OllamaProvider(cfg)  # C4: the default provider is the local model (D7); any LLMProvider goes the same path
-    engine = engine or cfg.get("engine") or "agent"
+    # SPADE_ASSISTANT_ENGINE: measurement runs only (PLAN_V040 B8), so the benchmark runners need no change
+    engine = engine or os.environ.get("SPADE_ASSISTANT_ENGINE") or cfg.get("engine") or "agent"
     if engine not in ENGINES:
         raise ValueError(f"unknown assistant engine {engine!r}; engines: {ENGINES}")
     if engine == "pipeline":

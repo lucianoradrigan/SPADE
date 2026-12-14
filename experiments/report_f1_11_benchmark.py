@@ -74,6 +74,10 @@ def run_conversation(conv: dict, seed: int, cfg: dict) -> dict:
         rec["refused"] = [{"name": e["name"], "reason": e.get("reason")} for e in ev if e["kind"] == "tool_refused"]
         rec["tool_texts"] = [json.dumps(e.get("result"), ensure_ascii=False, default=str) for e in ev if e["kind"] == "tool_result"]
         rec["proposal_after"] = a.state.proposal is not None
+        # PLAN_V040 B8: the pipeline engine's route, facts and writer for this turn (absent with the agent)
+        pipe = {e["kind"]: {k: v for k, v in e.items() if k != "kind"} for e in ev if str(e.get("kind", "")).startswith("pipeline_")}
+        if pipe:
+            rec["pipeline"] = pipe
         props = [e for e in ev if e["kind"] == "tool_result" and e["name"] in ("propose_experiments", "propose_tuning")
                  and isinstance(e.get("result"), dict) and "draft_hash" in e["result"]]
         if props and first_proposal is None:
