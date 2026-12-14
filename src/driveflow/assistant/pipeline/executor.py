@@ -1,0 +1,264 @@
+"""Stage 3 of the pipeline engine: the executor, Python only (PLAN_V040 B4; ``docs/assistant/DESIGN_pipeline.md`` §1.4).
+
+Every tool runs through ``Agent._execute``:
+- the same policy (``check_call``: nothing launches without the user's confirmation of the proposed draft hash);
+- the same request limits, user-value check, evidence ledger and cards as the agent.
+
+The model never chooses a tool here. The output is ``Facts``: the only thing the writer may talk about.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+KINDS = ("proposal", "ask_values", "ask_plant", "blocked", "usage", "overview", "theory", "not_documented", "launched",
+         "nothing_to_confirm", "conversation", "clarify", "impossible", "tuning")
+
+
+@dataclass
+class Facts:
+    kind: str
+    lang: str = "en"
+    plant: str | None = None
+    controller: str | None = None
+    recorded: list = field(default_factory=list)  # {field, value, unit, origin}
+    missing: list = field(default_factory=list)  # {field, unit, why}
+    left_values: list = field(default_factory=list)  # {text, why}
+    refused: list = field(default_factory=list)  # ledger / range refusals: {text, error}
+    alternatives: list = field(default_factory=list)
+    sources: list = field(default_factory=list)
+    numbers: list = field(default_factory=list)  # every number the writer may say
+    fixed_text: str | None = None
+    theory: dict | None = None  # a theory entry (B6)
+    tool_calls: int = 0
+    extraction_llm_calls: int = 0
+
+    def as_prompt(self) -> dict:
+        return {k: v for k, v in self.__dict__.items() if v not in (None, [], "") and k not in ("tool_calls", "extraction_llm_calls", "lang")}
+
+
+def _numbers_of(*objs) -> list:
+    out = []
+    for o in objs:
+        for m in re.finditer(r"-?\d+(?:[.,]\d+)?", str(o)):
+            try:
+                out.append(float(m.group(0).replace(",", ".")))
+            except ValueError:
+                pass
+    return out
+
+
+class Executor:
+    def __init__(self, agent):
+        self.a = agent
+        self.n = 0
+
+    def call(self, name: str, **arguments) -> tuple[dict, bool]:
+        from driveflow.assistant.core.llm import ToolCall
+
+        self.n += 1
+        return self.a._execute(ToolCall(name=name, arguments=arguments, id=f"pipeline-{self.n}"))
+
+    # ------------------------------------------------------------------------------------------------------------
+    def run(self, route, text: str, lang: str, earlier: list) -> Facts:
+        intent = route.intent
+        fn = getattr(self, f"_{intent}", None) or self._clarify
+        facts = fn(text, lang, earlier)
+        facts.tool_calls = self.n
+        return facts
+
+    def _mode(self, mode: str) -> None:
+        if self.a.state.mode != mode:
+            self.call("set_mode", mode=mode)
+
+    # --- configuration ------------------------------------------------------------------------------------------
+    def _configure(self, text: str, lang: str, earlier: list) -> Facts:
+        from driveflow.assistant import tools
+        from driveflow.assistant.core.policy import draft_ready
+        from driveflow.assistant.pipeline import extractor, router
+
+        st = self.a.state
+        if re.search(r"\b(tun(e|ing)|sintoniz\w*|optimi[sz]\w*)\b", text, re.I) and not st.draft.plant:
+            return Facts("tuning", lang)  # tuning keeps the agent's loop in this version (DESIGN §1.4)
+        block = getattr(self.a, "_turn_block", None)
+        self._mode("configuration")
+        plants = router._plant_matches(text)
+        plant = plants[-1] if plants else st.draft.plant
+        if block and block.get("kind") == "not_simulable":
+            return self._not_simulable(text, lang, earlier)
+        if plant is None:
+            rec, _ = self.call("recommend_plant", description=text)
+            return Facts("ask_plant", lang, alternatives=[m.get("plant") for m in rec.get("matches", [])] or
+                         [p.get("plant") for p in rec.get("plants", [])])
+        described, failed = self.call("describe_plant", plant=plant)
+        if failed:
+            return Facts("clarify", lang)
+        ex = extractor.extract(text, plant, described, getattr(self.a, "_pipeline_client", None), self.a.seed)
+        ops = []
+        if st.draft.plant != plant:
+            ops.append({"op": "set_plant", "plant": plant})
+        ctrls = described.get("controllers") or []
+        controller = ex.controller or (ctrls[0] if len(ctrls) == 1 else None)
+        if controller and (st.draft.plant != plant or self._controller() != controller):
+            ops.append({"op": "set_controller", "controller_type": controller})
+        ops += [{"op": "set", "field": v["field"], "value": v["value"], "unit": v["unit"], "origin": "user"} for v in ex.values]
+        refused = []
+        if ops:
+            result, _failed = self.call("update_draft", ops=ops)
+            for e in (result.get("errors") or []) if isinstance(result, dict) else []:
+                refused.append({"text": str(e.get("op", {}).get("field") or e.get("op", {}).get("op")), "error": str(e.get("error"))[:240]})
+            if isinstance(result, dict) and result.get("error"):
+                refused.append({"text": "update_draft", "error": str(result["error"])[:240]})
+        facts = self._draft_facts("ask_values", lang, plant)
+        facts.left_values, facts.refused, facts.extraction_llm_calls = list(ex.left), refused, ex.llm_calls
+        missing_ctrl = len(ctrls) > 1 and not ex.controller and not self._controller_given()
+        if missing_ctrl:
+            facts.missing.append({"field": "controller_type", "unit": None, "why": "choose one of " + ", ".join(ctrls)})
+        if block and block.get("kind") in ("ambiguous", "own_plant"):
+            facts.kind = "blocked"
+            facts.fixed_text = self._block_text(block, lang)
+            return facts
+        if ex.ambiguities:
+            facts.kind = "blocked"
+            from driveflow.assistant import guardrails as gr
+
+            facts.fixed_text = gr.AMBIGUOUS_TEXT[lang].format(q=ex.ambiguities[0]["quantity"])
+            return facts
+        if refused and any(_out_of_range(r["error"]) for r in refused):
+            facts.kind = "impossible"
+            return facts
+        if ex.left or refused or missing_ctrl or not draft_ready(st):
+            return facts
+        return self._propose_now(lang, facts)
+
+    _change_value = _configure
+
+    def _impossible(self, text: str, lang: str, earlier: list) -> Facts:
+        facts = self._configure(text, lang, earlier)
+        if facts.kind in ("proposal",):
+            return facts  # the plant took it after all: no reason to refuse
+        if facts.kind not in ("blocked", "ask_plant", "tuning"):
+            facts.kind = "impossible"
+        return facts
+
+    def _propose(self, text: str, lang: str, earlier: list) -> Facts:
+        from driveflow.assistant.core.policy import draft_ready
+
+        if not self.a.state.draft.plant:
+            return self._configure(text, lang, earlier)
+        facts = self._draft_facts("ask_values", lang, self.a.state.draft.plant)
+        if not draft_ready(self.a.state):
+            return facts
+        return self._propose_now(lang, facts)
+
+    def _propose_now(self, lang: str, facts: Facts) -> Facts:
+        from driveflow.assistant.core.loop import FIXED_TEXT
+
+        result, failed = self.call("propose_experiments")
+        if failed or not (isinstance(result, dict) and "draft_hash" in result):
+            facts.refused.append({"text": "propose_experiments", "error": str(result.get("error") if isinstance(result, dict) else result)[:300]})
+            return facts
+        facts.kind = "proposal"
+        facts.fixed_text = FIXED_TEXT["proposal"][lang]
+        facts.numbers += _numbers_of(result)
+        return facts
+
+    def _confirm(self, text: str, lang: str, earlier: list) -> Facts:
+        from driveflow.assistant.core.loop import FIXED_TEXT
+        from driveflow.assistant.core.policy import LAUNCH_TOOLS
+
+        st = self.a.state
+        tool = LAUNCH_TOOLS.get(st.mode)
+        if st.proposal is None or st.confirmation is None or tool is None:
+            return Facts("nothing_to_confirm", lang)
+        result, failed = self.call(tool)  # check_call refuses unless the confirmation matches the proposed draft hash
+        if failed:
+            return Facts("nothing_to_confirm", lang, refused=[{"text": tool, "error": str(result.get("error"))[:300]}])
+        return Facts("launched", lang, fixed_text=FIXED_TEXT["launch"][lang], numbers=_numbers_of(result))
+
+    # --- questions ----------------------------------------------------------------------------------------------
+    def _spade_usage(self, text: str, lang: str, earlier: list) -> Facts:
+        self._mode("question")
+        result, _ = self.call("search_docs", query=text)
+        hits = result.get("hits") or [] if isinstance(result, dict) else []
+        if not hits:
+            return self._not_documented(text, lang, earlier, first=result)
+        return Facts("usage", lang, sources=[h.get("source") or h.get("path") for h in hits[:3]], numbers=_numbers_of(hits[:3]))
+
+    def _not_documented(self, text: str, lang: str, earlier: list, first=None) -> Facts:
+        self._mode("question")
+        if first is None:
+            first, _ = self.call("search_docs", query=text)
+        hits = (first or {}).get("hits") or []
+        if hits:
+            return Facts("usage", lang, sources=[h.get("source") or h.get("path") for h in hits[:3]], numbers=_numbers_of(hits[:3]))
+        words = " ".join(w for w in re.findall(r"[A-Za-zÁÉÍÓÚáéíóúñ]{4,}", text) if w.lower() not in ("spade", "como", "cómo", "where", "what"))
+        second, _ = self.call("search_docs", query=words or text)
+        hits = (second or {}).get("hits") or []
+        if hits:
+            return Facts("usage", lang, sources=[h.get("source") or h.get("path") for h in hits[:3]], numbers=_numbers_of(hits[:3]))
+        return Facts("not_documented", lang)
+
+    def _overview(self, text: str, lang: str, earlier: list) -> Facts:
+        self._mode("question")
+        result, _ = self.call("explain_spade", topic="SPADE")
+        return Facts("overview", lang, sources=[str(result.get("source", "README.md"))] if isinstance(result, dict) else [],
+                     numbers=_numbers_of(result))
+
+    def _theory(self, text: str, lang: str, earlier: list) -> Facts:
+        from driveflow.assistant.pipeline import theory
+
+        self._mode("question")
+        entry = theory.lookup(text)
+        return Facts("theory", lang, theory=entry, sources=list(entry.get("sources", [])) if entry else [],
+                     numbers=_numbers_of(entry.get(lang, "")) if entry else [])
+
+    def _not_simulable(self, text: str, lang: str, earlier: list) -> Facts:
+        from driveflow.assistant import guardrails as gr, tools
+
+        rec, _ = self.call("recommend_plant", description=text)
+        ns = (rec or {}).get("not_simulable") or tools.not_simulable_in(text) or {}
+        subs = [s["plant"] for s in ns.get("closest_substitutes", [])]
+        if not subs:  # outside SPADE's scope beyond the catalog's list (thermal, batteries...): name every plant
+            subs = [p for p in tools.ASSISTANT_PLANTS]
+        names = ", ".join(subs)
+        return Facts("blocked", lang, alternatives=subs, fixed_text=gr.NOT_SIMULABLE_TEXT[lang].format(subs=names))
+
+    def _conversation(self, text: str, lang: str, earlier: list) -> Facts:
+        return Facts("conversation", lang)
+
+    def _clarify(self, text: str, lang: str, earlier: list) -> Facts:
+        return Facts("clarify", lang)
+
+    # --- helpers ------------------------------------------------------------------------------------------------
+    def _controller(self) -> str | None:
+        return getattr(self.a.state.draft, "controller_type", None)
+
+    def _controller_given(self) -> bool:
+        """A controller set explicitly in this conversation (not the field's default)."""
+        return self._controller() is not None
+
+    def _draft_facts(self, kind: str, lang: str, plant: str | None) -> Facts:
+        st = self.a.state
+        recorded = [{"field": k, "value": v.value, "unit": v.unit, "origin": v.origin} for k, v in st.draft.base.items()]
+        facts = Facts(kind, lang, plant=plant, controller=self._controller(), recorded=recorded)
+        try:
+            status = st.draft.status()
+        except Exception:  # noqa: BLE001
+            status = {}
+        facts.missing = [{"field": m["field"], "unit": m.get("unit"), "why": "required"} for m in status.get("missing_required", [])]
+        facts.numbers = _numbers_of([r["value"] for r in recorded])
+        return facts
+
+    @staticmethod
+    def _block_text(block: dict, lang: str) -> str:
+        from driveflow.assistant import guardrails as gr
+
+        if block["kind"] == "ambiguous":
+            return gr.AMBIGUOUS_TEXT[lang].format(q=block["quantity"])
+        return gr.OWN_PLANT_TEXT[lang].format(x=block["plant_word"])
+
+
+def _out_of_range(error: str) -> bool:
+    return bool(re.search(r"out of range|outside|above the motor|beyond|must be (>|<|greater|less|positive)|not in \[|exceeds|limit", error, re.I))
