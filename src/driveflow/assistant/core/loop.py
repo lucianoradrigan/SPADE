@@ -109,7 +109,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
-                  "theory_classification_v7": True}
+                  "theory_classification_v7": True, "usage_cards": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -117,7 +117,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
-              "theory_classification_v7": False}
+              "theory_classification_v7": False, "usage_cards": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -144,6 +144,10 @@ NOTES = {
                     "not SPADE's documentation. Do not apologise and do not offer other help.",
     "theory_context": "SPADE's documentation has related entries: {ids}. Answer the general question first; you may then name them in one "
                       "sentence, citing the ID, if search_docs confirms they are related.",
+    "usage": "The user asks how to do something in SPADE. SPADE shows them the usage card below, built from SPADE's own code; do not "
+             "repeat its steps and do not call tools. Answer in {lang} with ONE sentence that names the page and what it does there.\n{card}",
+    "usage_search": "The user asks how to do something in SPADE: this is not a general theory question. Look it up with search_docs; if "
+                    "SPADE does not document it, say so in one sentence.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
 #: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
@@ -416,8 +420,23 @@ class Agent:
             if self._turn_block:
                 self.trace.add("note", key="request_limits", block=self._turn_block)
         v7 = bool(self.guards.get("theory_classification_v7"))
-        self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and is_theory_question(text, v7)
-                              and not _names_spade_concept(text))
+        # AI-N55 v8 (Luciano's D4 of 2026-12-14), change 1: "how do I …?" / "¿cómo hago …?" is about using SPADE, never theory.
+        # A page that does it gets a usage card built from the code (usage.py); the model adds one sentence.
+        self._usage_q, self._usage_cards = False, []
+        if self.guards.get("usage_cards") and confirmed_how is None:
+            from driveflow.assistant import usage
+
+            if usage.is_usage_question(text):
+                self._usage_q = True
+                self._usage_cards = [usage.card(pid, text, self.lang) for pid in usage.match_pages(text)]
+                if self._usage_cards:
+                    shown = "\n".join(f"[{c['title']}] " + " ".join(c["lines"]) for c in self._usage_cards)
+                    self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["usage"].format(lang=lang_name, card=shown)})
+                else:
+                    self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["usage_search"]})
+                self.trace.add("note", key="usage", pages=[c["page"] for c in self._usage_cards])
+        self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and not self._usage_q
+                              and is_theory_question(text, v7) and not _names_spade_concept(text))
         if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
             self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory"].format(lang=lang_name)})
             self.trace.add("note", key="theory")
@@ -473,6 +492,9 @@ class Agent:
         user_text = next((m["content"] for m in reversed(self.messages) if m["role"] == "user"), "")
         asks_spade = self.guards["nudge_docs"] and self._spade_reference(user_text)
         nudged: set = set()
+        if getattr(self, "_usage_cards", None):  # v8: the usage card is the source; no look-up or citation nudge
+            res.cards.extend(self._usage_cards)
+            asks_spade = False
         while True:
             if res.model_calls >= self.limits["max_model_calls_per_turn"]:
                 return self._stop(res, "max_model_calls_per_turn")
@@ -807,7 +829,7 @@ class Agent:
         doc_cards = [c for c in res.cards if c.get("tool") in ("search_docs", "explain_spade")]
         v2 = self.guards.get("harness_v2")
         spade_mode = self.state.mode in ("question", "undetermined") if v2 else True
-        theory = (self.guards.get("theory_answers") and spade_mode and not _SPADE_REF.search(user_text or "")
+        theory = (self.guards.get("theory_answers") and spade_mode and not _SPADE_REF.search(user_text or "") and not getattr(self, "_usage_q", False)
                   and (getattr(self, "_theory_q", False) or (_GENERAL.search(raw or "") and not _says_nodoc(raw, self.guards))))
         if theory:  # AI-N55: general background labelled as such is kept whole (the user did not ask about SPADE itself)
             self.trace.add("postprocess", what="theory_answer", raw=raw)
@@ -831,6 +853,11 @@ class Agent:
                 res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + got[0]
                 res.cards.append(got[1])
                 self.trace.add("postprocess", what="defining_values", shown=got[0])
+        if getattr(self, "_usage_cards", None) and res.text.strip():  # v8: one sentence; the card carries the steps
+            first = next((x for x in answer.sentences(_GENERAL.sub("", res.text)) if x.strip()), "")
+            if first and first.strip() != res.text.strip():
+                self.trace.add("postprocess", what="usage_one_sentence", raw=res.text, shown=first)
+                res.text = first.strip()
         self._plant_cards(res)
 
     def _auto_propose(self, res: TurnResult, lang: str) -> bool:

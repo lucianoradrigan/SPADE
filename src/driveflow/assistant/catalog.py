@@ -218,7 +218,7 @@ def search_docs(state: SessionState, query: str) -> dict:
         for q in extra:  # the map's own entry first: it is generated from the code
             ranked = sorted(_ranked(distinctive_terms(q), None), key=lambda h: h["file"] != spade_map.MAP_MD_REL)
             more += [h for h in ranked if h not in hits and h not in more]
-        more = more[:EXPANSION_HITS]
+        more = [h for h in more if expansion_related(query, h)][:EXPANSION_HITS]
         hits = hits[:MAX_HITS - len(more)] + more
     out = {"query": query, "hits": hits, "note": "cite file and section (a docs/ path) or the finding ID; if nothing relevant is here, run one more, different query before saying SPADE does not document it"}
     if matches:
@@ -227,6 +227,26 @@ def search_docs(state: SessionState, query: str) -> dict:
     if extra:
         out["expanded_with"] = extra
     return out
+
+
+#: AI-N55 v8 (F1.13 n01 of the v7: "¿Qué vida útil de escobillas estima SPADE para el motor DC?" got the map's Pages and
+#: Plants paragraphs because it names "motor DC"): an expansion hit is kept only when it covers at least this share of the
+#: query's own words besides the entry's name (Spanish words bridged to English, usage.words). A query that is only the
+#: name ("historial de experimentos") keeps its hits.
+EXPANSION_MIN_COVER = 0.5
+
+
+def expansion_related(query: str, hit: dict) -> bool:
+    from driveflow.assistant import spade_map, usage
+
+    named = set()
+    for alias in spade_map.matched_aliases(query):
+        named |= usage.words(alias)
+    rest = usage.words(query) - named - {"spade"}
+    if not rest:
+        return True
+    have = usage.words(" ".join(str(hit.get(k, "")) for k in ("file", "section", "snippet")))
+    return len(rest & have) / len(rest) >= EXPANSION_MIN_COVER
 
 
 def _schema(props: dict, required: list) -> dict:
