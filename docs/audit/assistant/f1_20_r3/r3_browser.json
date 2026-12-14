@@ -1,0 +1,74 @@
+{
+ "units": [
+  {
+   "kind": "theory",
+   "lang": "en",
+   "text": "Why does a current loop need to be faster than the speed loop?",
+   "first_text_s": 11.135796857008245,
+   "done_s": 11.358292616001563
+  },
+  {
+   "kind": "theory",
+   "lang": "es",
+   "text": "¿Por qué el lazo de corriente debe ser más rápido que el de velocidad?",
+   "first_text_s": 15.3853700789914,
+   "done_s": 15.59895428699383
+  },
+  {
+   "kind": "overview",
+   "lang": "en",
+   "text": "Give me a short tour of what SPADE offers.",
+   "first_text_s": 7.815540327996132,
+   "done_s": 7.840062788993237
+  },
+  {
+   "kind": "overview",
+   "lang": "es",
+   "text": "Cuéntame brevemente qué ofrece SPADE.",
+   "first_text_s": 8.33731804699346,
+   "done_s": 8.567715790995862
+  },
+  {
+   "kind": "configuration",
+   "lang": "en",
+   "text": "I want to simulate the stock DC motor with a PI controller.",
+   "first_text_s": 10.647998157990514,
+   "done_s": 10.64923697199265
+  },
+  {
+   "kind": "configuration",
+   "lang": "es",
+   "text": "Quiero simular el motor DC de serie con un controlador PI.",
+   "first_text_s": 14.34611681100796,
+   "done_s": 14.347466874998645
+  },
+  {
+   "kind": "proposal",
+   "lang": "en",
+   "text": "Please set up a 0.3-second run: stock DC motor, PI control, speed target of 110 rad/s.",
+   "first_text_s": 12.715884709992679,
+   "done_s": 12.717099514993606
+  },
+  {
+   "kind": "proposal",
+   "lang": "es",
+   "text": "Prepara una corrida de 0,3 segundos: motor DC de serie, control PI, velocidad objetivo de 115 rad/s.",
+   "first_text_s": 13.965330589999212,
+   "done_s": 13.969232212999486
+  },
+  {
+   "kind": "not_documented",
+   "lang": "en",
+   "text": "Does SPADE include a Profibus gateway page?",
+   "first_text_s": 6.824930336006219,
+   "done_s": 6.83338476800418
+  },
+  {
+   "kind": "not_documented",
+   "lang": "es",
+   "text": "¿SPADE trae una página de pasarela Profibus?",
+   "first_text_s": 6.343453269000747,
+   "done_s": 6.350024970000959
+  }
+ ]
+}
