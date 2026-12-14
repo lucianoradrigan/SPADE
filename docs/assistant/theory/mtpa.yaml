@@ -1,0 +1,18 @@
+id: mtpa
+title: Maximum torque per ampere (MTPA)
+kind: general_term
+synonyms:
+- mtpa
+- maximum torque per ampere
+- max torque per amp
+- maximo par por amperio
+- máximo par por amperio
+en: Maximum torque per ampere is a way to choose the d- and q-axis currents of a synchronous machine. For a given torque it picks the current vector with the smallest magnitude, which reduces copper losses.
+  In a salient machine the reluctance torque makes a negative d-axis current useful. In a non-salient machine MTPA reduces to keeping the d-axis current at zero. The resulting locus of optimal currents
+  is usually stored as a table or a formula in the controller.
+es: El máximo par por amperio es una forma de elegir las corrientes de eje d y eje q de una máquina síncrona. Para un par dado elige el vector de corriente de menor magnitud, lo que reduce las pérdidas
+  en el cobre. En una máquina con saliencia el par de reluctancia hace útil una corriente de eje d negativa. En una máquina sin saliencia el MTPA se reduce a mantener la corriente de eje d en cero. El lugar
+  geométrico de corrientes óptimas suele guardarse en el controlador como tabla o fórmula.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

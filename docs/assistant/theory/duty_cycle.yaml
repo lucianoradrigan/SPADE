@@ -1,0 +1,16 @@
+id: duty_cycle
+title: Duty cycle
+kind: general_term
+synonyms:
+- duty cycle
+- ciclo de trabajo
+- duty ratio
+en: The duty cycle is the fraction of each switching period during which a switch is on. In an ideal buck converter in continuous conduction, the output voltage equals the duty cycle times the input voltage.
+  Changing the duty cycle is therefore how the controller adjusts the average output. It is limited in practice by minimum on and off times of the switches. Control loops usually compute the duty cycle
+  every switching period.
+es: El ciclo de trabajo es la fracción de cada período de conmutación en que un interruptor está cerrado. En un convertidor reductor ideal en conducción continua, la tensión de salida es igual al ciclo
+  de trabajo por la tensión de entrada. Por eso cambiar el ciclo de trabajo es la forma en que el controlador ajusta el valor medio de salida. En la práctica lo limitan los tiempos mínimos de encendido
+  y apagado de los interruptores. Los lazos de control suelen calcularlo en cada período de conmutación.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

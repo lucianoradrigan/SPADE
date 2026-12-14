@@ -1,0 +1,19 @@
+id: back_emf
+title: Back-EMF
+kind: general_term
+synonyms:
+- back emf
+- back-emf
+- counter electromotive force
+- fuerza contraelectromotriz
+- contraelectromotriz
+- fcem
+en: Back-EMF is the voltage a rotating electric machine induces in its own winding. In a DC machine it is proportional to the speed and to the flux, so it grows as the motor accelerates. It opposes the
+  supply voltage, which is why the armature current falls as the speed rises. At steady state the supply voltage equals the back-EMF plus the resistive drop. Measuring or estimating it is a common way to
+  infer the speed without a sensor.
+es: La fuerza contraelectromotriz es la tensión que una máquina eléctrica en giro induce en su propio devanado. En una máquina DC es proporcional a la velocidad y al flujo, de modo que crece a medida que
+  el motor acelera. Se opone a la tensión de alimentación, por eso la corriente de armadura baja cuando sube la velocidad. En régimen permanente la tensión aplicada iguala a la contraelectromotriz más la
+  caída resistiva. Medirla o estimarla es una forma habitual de conocer la velocidad sin sensor.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

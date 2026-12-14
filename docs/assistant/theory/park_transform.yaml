@@ -1,0 +1,18 @@
+id: park_transform
+title: Park transformation
+kind: general_term
+synonyms:
+- park transformation
+- park transform
+- transformada de park
+- dq transform
+- transformacion dq
+en: The Park transformation rotates two-axis stationary quantities into a frame that turns with an angle, usually the rotor angle. Applied after the Clarke transformation, it turns balanced three-phase
+  sinusoids into nearly constant d and q values. Constant values are easier to regulate with PI controllers than sinusoids. The inverse transformation brings the voltage references back to the stationary
+  frame for modulation. It is the core of field-oriented control and of most grid-converter controllers.
+es: La transformada de Park rota magnitudes de dos ejes fijos hacia un marco que gira con un ángulo, normalmente el del rotor. Aplicada después de la transformada de Clarke, convierte sinusoides trifásicas
+  equilibradas en valores d y q casi constantes. Los valores constantes son más fáciles de regular con controladores PI que las sinusoides. La transformada inversa devuelve las referencias de tensión al
+  marco fijo para la modulación. Es el núcleo del control orientado al campo y de la mayoría de los controladores de convertidores de red.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

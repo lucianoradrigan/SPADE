@@ -1,0 +1,19 @@
+id: spade_pmg132
+title: PMG 132 plant
+kind: spade_concept
+synonyms:
+- pmg132
+- pmg 132
+- dc_pmg132_v2
+- perm-motor
+en: The PMG 132 plant, dc_pmg132_v2, is a permanently excited DC motor with the Perm-Motor PMG 132 datasheet values at 60 V. It uses the same one-quadrant converter in discontinuous conduction as the stock
+  DC motor. Its controllers are PI and MPC. It is not used by the diagnosis datasets or the Gym environments, and it runs as batch simulation only. Its frozen v1 version is kept only to reproduce earlier
+  results.
+es: La planta PMG 132, dc_pmg132_v2, es un motor DC de excitación permanente con los valores de la hoja de datos del Perm-Motor PMG 132 a 60 V. Usa el mismo convertidor de un cuadrante en conducción discontinua
+  que el motor DC de stock. Sus controladores son PI y MPC. No la usan los conjuntos de datos de diagnóstico ni los entornos Gym, y corre solo como simulación por lotes. Su versión v1 congelada se mantiene
+  solo para reproducir resultados anteriores.
+sources:
+- configs/assistant_catalog.yaml
+- configs/plant_catalog.yaml
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

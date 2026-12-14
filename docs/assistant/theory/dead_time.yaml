@@ -1,0 +1,15 @@
+id: dead_time
+title: Dead time
+kind: general_term
+synonyms:
+- dead time
+- tiempo muerto
+- blanking time
+en: Dead time is a short interval in which both switches of an inverter leg are kept off. It prevents a shoot-through, where both switches conduct and short-circuit the DC link. The interval covers the
+  turn-off delay of the semiconductor devices. Its side effect is a voltage error that depends on the current direction. Many drives compensate this error to reduce current distortion at low speed.
+es: El tiempo muerto es un intervalo corto en que ambos interruptores de una rama del inversor se mantienen apagados. Evita un cortocircuito de rama, en que ambos interruptores conducen y cortocircuitan
+  el bus DC. El intervalo cubre el retardo de apagado de los semiconductores. Su efecto secundario es un error de tensión que depende del sentido de la corriente. Muchos accionamientos compensan ese error
+  para reducir la distorsión de corriente a baja velocidad.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

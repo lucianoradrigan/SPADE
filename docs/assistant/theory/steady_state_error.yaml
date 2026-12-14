@@ -1,0 +1,18 @@
+id: steady_state_error
+title: Steady-state error
+kind: general_term
+synonyms:
+- steady-state error
+- steady state error
+- error en regimen permanente
+- error estacionario
+- error en estado estacionario
+en: The steady-state error is the difference between the reference and the output once the transients have died out. A purely proportional controller usually leaves some error, because a nonzero error is
+  needed to produce a nonzero control action. Adding an integrator drives that error to zero for constant references and disturbances. For ramps or sinusoids, more integrators or a resonant term are needed.
+  It is one of the basic performance figures of a control loop, together with rise time and overshoot.
+es: El error en régimen permanente es la diferencia entre la referencia y la salida una vez que terminan los transitorios. Un controlador solo proporcional suele dejar algo de error, porque necesita un
+  error distinto de cero para producir una acción de control. Agregar un integrador lleva ese error a cero ante referencias y perturbaciones constantes. Para rampas o señales sinusoidales se necesitan más
+  integradores o un término resonante. Es una de las medidas básicas de un lazo de control, junto con el tiempo de subida y el sobrepaso.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)
