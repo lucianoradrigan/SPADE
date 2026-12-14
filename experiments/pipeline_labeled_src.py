@@ -477,7 +477,7 @@ def check(rows: list) -> list:
     sys.path.insert(0, str(ROOT / "experiments"))
     import holdout
 
-    flt = holdout.NearDuplicateFilter(holdout.load_holdout())
+    flt = holdout.NearDuplicateFilter([h for h in holdout.load_holdout() if h[0] != "pipeline_b1"])  # not against itself
     bad = []
     for r in rows:
         for t in [r["text"], *r.get("context", [])]:
@@ -493,10 +493,20 @@ def check(rows: list) -> list:
     return bad
 
 
+#: Label corrections made on 2026-12-14 after reading README.md "What's inside", BEFORE any measurement and without
+#: changing the dev/test split (it is computed from the original labels, then these are applied): SPADE does inject
+#: faults (DC Motor and AI Diagnostics pages) and does export C (Edge Deployment, C2000 kits), so these are usage questions.
+LABEL_FIXES = {"pen093": "spade_usage", "pes093": "spade_usage", "pen095": "spade_usage", "pes095": "spade_usage"}
+
+
 def main() -> int:
     import yaml
 
     rows = split(items())
+    for r in rows:
+        if r["id"] in LABEL_FIXES:
+            r["label_fix"] = f"{r['intent']} -> {LABEL_FIXES[r['id']]} (README.md, before any measurement)"
+            r["intent"] = LABEL_FIXES[r["id"]]
     bad = check(rows)
     if bad:
         for b in bad:

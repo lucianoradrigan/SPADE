@@ -777,9 +777,10 @@ items:
   part: test
 - id: pen093
   lang: en
-  intent: not_documented
+  intent: spade_usage
   text: How do I enable SPADE's fault injection module?
   part: dev
+  label_fix: not_documented -> spade_usage (README.md, before any measurement)
 - id: pen094
   lang: en
   intent: not_documented
@@ -787,9 +788,10 @@ items:
   part: test
 - id: pen095
   lang: en
-  intent: not_documented
+  intent: spade_usage
   text: Can SPADE generate C code for my microcontroller?
   part: dev
+  label_fix: not_documented -> spade_usage (README.md, before any measurement)
 - id: pen096
   lang: en
   intent: not_documented
@@ -1990,9 +1992,10 @@ items:
   part: test
 - id: pes093
   lang: es
-  intent: not_documented
+  intent: spade_usage
   text: ¿Cómo activo el módulo de inyección de fallas de SPADE?
   part: dev
+  label_fix: not_documented -> spade_usage (README.md, before any measurement)
 - id: pes094
   lang: es
   intent: not_documented
@@ -2000,9 +2003,10 @@ items:
   part: test
 - id: pes095
   lang: es
-  intent: not_documented
+  intent: spade_usage
   text: ¿SPADE genera código C para mi microcontrolador?
   part: dev
+  label_fix: not_documented -> spade_usage (README.md, before any measurement)
 - id: pes096
   lang: es
   intent: not_documented
