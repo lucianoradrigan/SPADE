@@ -16,7 +16,7 @@ from streamlit.testing.v1 import AppTest
 
 from driveflow.assistant import answer, cards, catalog, objective, tools
 from driveflow.assistant.core import llm, policy
-from driveflow.assistant.core.loop import DEFAULT_GUARDS, Agent
+from driveflow.assistant.core.loop import DEFAULT_GUARDS, PRE_V8_FLOW, Agent
 from driveflow.assistant.draft import Draft
 from driveflow.viz.adapters.assistant_adapter import avatar_state
 
@@ -47,7 +47,7 @@ class Recording(llm.ReplayClient):
 
 def agent(*replies):
     client = Recording(*replies)
-    return Agent(client, ALL, guards=DEFAULT_GUARDS), client
+    return Agent(client, ALL, guards={**DEFAULT_GUARDS, **PRE_V8_FLOW}), client
 
 
 def worker():
