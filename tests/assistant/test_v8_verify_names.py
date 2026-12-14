@@ -1,5 +1,6 @@
-"""AI-N55 v8, change 2 (Luciano's D4 of 2026-12-14; the lesson of R4): every SPADE name in an answer must appear in what
-the tools returned (assistant/verify.py, guard verify_names). Scripted model replies, no Ollama. The texts are written
+"""AI-N55 v8: assistant/verify.py finds the SPADE names of a text and those no tool returned. Its guard verify_names was
+removed with change 2 (ai_n55_v8_criteria.md, "Removed"); the module stays as the instrument of the row "SPADE names
+without a source" (report_ai_n55_robustness.names_without_source). Also change 2b's card answer. The texts are written
 for these tests."""
 
 from driveflow.assistant import catalog, objective, tools, verify
@@ -48,37 +49,6 @@ def test_a_sentence_with_an_unsupported_name_is_removed_and_the_rest_kept():
 def test_supported_text_is_unchanged():
     text = "The Alert History page lists past alerts."
     assert verify.check(text, "Alert History: alert log") == (text, [])
-
-
-def test_the_guard_is_on_in_the_config_and_off_in_the_library():
-    assert DEFAULT_GUARDS["verify_names"] and not GUARDS_OFF["verify_names"]
-
-
-def test_in_the_loop_an_invented_name_is_removed():
-    look = reply("", call("set_mode", mode="question"), call("explain_spade", topic="Alert History"))
-    a = agent(look, reply("The Alert History page is a filterable, exportable alert log. Its rows come from the "
-                          "alert_store_v2 table.\n\nSources: Alert History (configs/assistant_catalog.yaml)"))
-    res = a.user_turn("What is on the Alert History page?")
-    assert "alert_store_v2" not in res.text and res.text.startswith("The Alert History page is a filterable")
-    ev = [e for e in a.trace.events if e["kind"] == "postprocess" and e.get("what") == "verify_names"]
-    assert ev and ev[0]["removed"] == ["alert_store_v2"]
-
-
-def test_when_nothing_is_left_the_model_is_asked_once_more():
-    look = reply("", call("set_mode", mode="question"), call("explain_spade", topic="Alert History"))
-    a = agent(look, reply("It is driven by the AlertEngine.dispatch_v3() hook."),
-              reply("The Alert History page is a filterable, exportable alert log."))
-    res = a.user_turn("What is on the Alert History page?")
-    assert res.text.startswith("The Alert History page is a filterable")
-    assert any("which no tool result contains" in m.get("content", "") for m in a.messages)
-
-
-def test_a_name_the_user_wrote_may_be_repeated():
-    nodoc = reply("SPADE does not document frobnicate_widget.")
-    a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="frobnicate_widget")),
-              reply("", call("search_docs", query="frobnicate widget function")), nodoc, nodoc, nodoc)
-    res = a.user_turn("What does frobnicate_widget do in SPADE?")
-    assert "frobnicate_widget" in res.text
 
 
 def test_a_spade_answer_keeps_up_to_five_checked_sentences_and_its_sources():

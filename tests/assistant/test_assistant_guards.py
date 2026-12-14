@@ -41,7 +41,7 @@ class Recording(llm.ReplayClient):
 # threshold?", which the v6 classification sends there through the glossary; under the v7 classification (Luciano 2026-12-10)
 # that glossary match is context for a theory answer instead (test_ai_n55_robustness.py, test_v7_*), so they keep v6's
 BASE_GUARDS = {**DEFAULT_GUARDS, "defining_values_text": False, "auto_propose": False, "theory_classification_v7": False,
-               "verify_names": False, **PRE_V8_FLOW}  # the v8 checks and flow have their own tests (test_v8_*.py)
+               **PRE_V8_FLOW}  # the v8 checks have their own tests (test_v8_*.py)
 
 
 def agent(*replies, guards=BASE_GUARDS, mode=None):
@@ -110,7 +110,7 @@ def test_text_only_answer_without_recording_gets_one_note():
 
 
 ROUND3 = {**DEFAULT_GUARDS, "spade_answer_cards": False, "strip_draft_numbers": False, "theory_classification_v7": False,
-          "verify_names": False, **PRE_V8_FLOW}  # round-3 behaviour, before F1.9 (and before the v8 name check, tested in test_v8_verify_names.py)
+          **PRE_V8_FLOW}  # round-3 behaviour, before F1.9
 
 
 def test_question_about_spade_requires_a_lookup_and_a_verified_citation():

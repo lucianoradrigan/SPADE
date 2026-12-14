@@ -109,7 +109,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
-                  "theory_classification_v7": True, "usage_cards": True, "verify_names": True,
+                  "theory_classification_v7": True, "usage_cards": True,
                   "spade_answer_sentences": 5,
                   "glossary_marks": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
@@ -119,7 +119,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
-              "theory_classification_v7": False, "usage_cards": False, "verify_names": False,
+              "theory_classification_v7": False, "usage_cards": False,
               "spade_answer_sentences": 1,
               "glossary_marks": False}
 #: AI-N55 v8: the tests written before the v8 keep the earlier flow with these off (change 3 was removed, ai_n55_v8_criteria.md "Removed")
@@ -139,14 +139,14 @@ NOTES = {
     "nodoc": "You said it is not documented, but search_docs returned results (or you ran fewer than two different queries). Answer from those results and cite them, "
              "or run one more, different search_docs query first.",
     "language": "The user writes in {lang}. Write every message of this turn in {lang}.",
-    "theory": "This is a general theory question. Answer it in {lang}: explain it in three to five full sentences (about 60 to 100 words) "
-              "from general engineering knowledge, saying that it is general background and not SPADE's documentation, with no numbers "
-              "about SPADE; then, in one sentence, what SPADE offers on the topic if explain_spade finds it.",
+    "theory": "This is a general theory question. Answer it in {lang}: explain it in two or three short paragraphs from general engineering "
+              "knowledge, saying that it is general background and not SPADE's documentation, with no numbers about SPADE; then, in one "
+              "sentence, what SPADE offers on the topic if explain_spade finds it.",
     "theory_general": "The user asked a general theory question, and your answer starts with what SPADE offers. Answer the question "
-                      "itself first, in {lang}: three to five full sentences of general engineering background; then at most one "
-                      "sentence on SPADE.",
+                      "itself first, in {lang}: two or three short paragraphs of general engineering background; then at most one sentence "
+                      "on SPADE.",
     "theory_retry": "The user asked a general theory question and your last message did not answer it. Answer the question now, in "
-                    "{lang}: three to five full sentences (about 60 to 100 words) of general engineering background, saying that it is general background and "
+                    "{lang}: two or three short paragraphs of general engineering background, saying that it is general background and "
                     "not SPADE's documentation. Do not apologise and do not offer other help.",
     "spade_concept": "The user asks about {concept}, which is SPADE's own feature, not the textbook concept. Look it up with "
                      "search_docs or explain_spade{finding}, then answer in {lang} with what SPADE does first, only from what the "
@@ -157,8 +157,6 @@ NOTES = {
              "repeat its steps and do not call tools. Answer in {lang} with ONE sentence that names the page and what it does there.\n{card}",
     "usage_search": "The user asks how to do something in SPADE: this is not a general theory question. Look it up with search_docs; if "
                     "SPADE does not document it, say so in one sentence.",
-    "verify": "Your answer named {names}, which no tool result contains. Answer again in {lang}, naming only pages, files, "
-              "modules and findings that appear in the tool results; if they do not cover the question, say what is missing.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
 #: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
@@ -589,23 +587,11 @@ class Agent:
                         nudged.add("cite")
                         self._note("cite", res)
                         continue
-                text = reply.text
-                if self.guards.get("verify_names") and text.strip():
-                    # AI-N55 v8, change 2 (Luciano's D4 of 2026-12-14; the lesson of R4): every SPADE name in the answer must be
-                    # in what the tools returned; a sentence that names one that is not is removed, and one retry when none is left
-                    text, bad = self._verify(text, res)
-                    if bad and not text.strip() and "verify" not in nudged:
-                        nudged.add("verify")
-                        role = "system" if self.guards.get("harness_v2") else "user"
-                        lang_name = {"es": "Spanish", "en": "English"}[getattr(self, "lang", None) or "en"]
-                        self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["verify"].format(names=", ".join(bad[:5]), lang=lang_name)})
-                        self.trace.add("note", key="verify", names=bad)
-                        continue
-                if not text.strip() and self.guards["final_answer"]:
+                if not reply.text.strip() and self.guards["final_answer"]:
                     if self.guards.get("empty_fixed_text") and (changed or res.cards):
                         return self._fixed_answer(res, "empty", asks_spade, user_text)
                     return self._final_answer(res, "empty", stopped=None)
-                res.text = text if text.strip() or not self.guards["final_answer"] else EMPTY_FALLBACK
+                res.text = reply.text if reply.text.strip() or not self.guards["final_answer"] else EMPTY_FALLBACK
                 self._postprocess(res, asks_spade, user_text)
                 return res
             done_kind = None
@@ -849,8 +835,6 @@ class Agent:
         self.trace.add("model", visible_tools=[], text=reply.text, tool_calls=[], prompt_tokens=reply.prompt_tokens,
                        completion_tokens=reply.completion_tokens, latency_s=reply.latency_s, final=True)
         text = reply.text.strip() if not reply.tool_calls else ""
-        if self.guards.get("verify_names") and text:  # v8, change 2: no retry here, this is already the last call
-            text = self._verify(text, res)[0].strip()
         res.text = text or (STOP_MESSAGES[stopped] if stopped else EMPTY_FALLBACK)
         self.messages.append({"role": "assistant", "content": res.text})
         if text:
@@ -859,14 +843,6 @@ class Agent:
         else:
             self._plant_cards(res)
         return res
-
-    def _verify(self, text: str, res: TurnResult) -> tuple[str, list]:
-        from driveflow.assistant import verify
-
-        cleaned, bad = verify.check(text, verify.sources_text(self.messages[:-1], res.cards))
-        if bad:
-            self.trace.add("postprocess", what="verify_names", raw=text, removed=bad, shown=cleaned)
-        return cleaned, bad
 
     def _postprocess(self, res: TurnResult, asks_spade: bool, user_text: str) -> None:
         """F1.9: what the user reads (answer.py). The model's own text stays in the trace."""

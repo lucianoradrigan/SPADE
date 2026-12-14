@@ -2,7 +2,7 @@
 
 Every proper name of SPADE in the model's answer must appear in what SPADE gave the model in this conversation: tool
 results, usage cards, or the user's own messages. A sentence that names one that does not appear is removed; the loop
-retries once when nothing is left (guard ``verify_names``). No LLM is used.
+retries once when nothing is left (guard ``verify_names``, removed with v8 change 2; the module is now only the scorer's instrument). No LLM is used.
 
 **What counts as a SPADE name** (``spade_names``):
 - a finding ID: ``S-21``, ``AI-N12``;

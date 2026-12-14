@@ -96,7 +96,6 @@ guards:
   # reclassifies the question only when the question names the finding's ID
   theory_classification_v7: true
   usage_cards: true            # AI-N55 v8 change 1: "how do I …?" gets a usage card built from the code (usage.py)
-  verify_names: true          # AI-N55 v8 change 2: a sentence naming a SPADE name no tool returned is removed (verify.py); one retry if none is left
   spade_answer_sentences: 5   # AI-N55 v8 change 2: a SPADE answer keeps up to five card-checked sentences (F1.9 kept one), then its sources line
   glossary_marks: true        # AI-N55 v8 change 4: a SPADE concept of configs/assistant_glossary_marks.yaml gets SPADE's answer first; general terms stay theory
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
