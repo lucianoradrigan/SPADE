@@ -9,9 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_no_pages_folder_next_to_the_main_script():
-    # A checkout updated with git pull keeps an untracked pages/__pycache__/ (git does not remove it). Checked on a
-    # fresh server on 2026-12-08: with no page script in it, Streamlit falls back to app.py and the pages open
-    # correctly, so only a page script there is an error.
+    # A checkout updated with git pull keeps an untracked pages/__pycache__/ (git does not remove it). The note of
+    # 2026-12-08 said Streamlit then falls back to app.py; AI-N59 (2026-12-14) showed it does not: the first URL gets
+    # "Page not found". `spade gui` warns about it (tests/test_ai_n59_stale_pages.py); here only a tracked page script
+    # is checked.
     assert not list((ROOT / "src/driveflow/viz/pages").glob("*.py"))
     assert len(list((ROOT / "src/driveflow/viz/app_pages").glob("*.py"))) == 18
 

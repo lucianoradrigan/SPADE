@@ -222,6 +222,24 @@ On Windows (PowerShell): `$env:ANTHROPIC_API_KEY = "..."`. You can also type the
 
 ---
 
+## Updating with git pull
+
+To update a copy of SPADE that you cloned before: `git pull`, then `uv pip install -e ".[viz]"` again, with the environment active.
+
+**From v0.3.0 to a later version (AI-N59).** Git does not remove the folder `src/driveflow/viz/pages/`, because it only holds Python's cache (`__pycache__`). The pages moved to `app_pages/`. With that folder left over, a page opened by its URL right after the start (for example `http://localhost:8501/assistant`) shows "Page not found". `spade gui` warns about it and prints the command; it never deletes anything itself. Remove the folder once:
+
+```bash
+rm -rf src/driveflow/viz/pages                                   # Linux and macOS, from the SPADE folder
+```
+
+```powershell
+Remove-Item -Recurse -Force src\driveflow\viz\pages            # Windows (PowerShell), from the SPADE folder
+```
+
+A fresh clone does not have this folder.
+
+---
+
 ## If something goes wrong
 
 - Run `spade doctor`: each problem comes with the action to take.
