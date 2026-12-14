@@ -1,0 +1,470 @@
+[
+ {
+  "id": "t37",
+  "similarity": 0.1333,
+  "nearest": [
+   "v3_sampling",
+   "v3r084",
+   "Why does a PI speed loop overshoot when the integral gain is too high?"
+  ]
+ },
+ {
+  "id": "t38",
+  "similarity": 0.2192,
+  "nearest": [
+   "robustness_v3",
+   "t15",
+   "Why does a PMSM need a rotor position sensor for FOC?"
+  ]
+ },
+ {
+  "id": "t39",
+  "similarity": 0.1346,
+  "nearest": [
+   "v3_sampling",
+   "v3r094",
+   "What is the role of the LC filter in a grid-connected inverter?"
+  ]
+ },
+ {
+  "id": "t40",
+  "similarity": 0.1176,
+  "nearest": [
+   "robustness_v4",
+   "t21",
+   "How does a DC-DC converter regulate its output voltage?"
+  ]
+ },
+ {
+  "id": "t41",
+  "similarity": 0.1667,
+  "nearest": [
+   "robustness_v6",
+   "t34",
+   "How does a sensorless observer estimate rotor speed?"
+  ]
+ },
+ {
+  "id": "t42",
+  "similarity": 0.4255,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ]
+ },
+ {
+  "id": "t43",
+  "similarity": 0.236,
+  "nearest": [
+   "robustness_v2",
+   "t14",
+   "¿Para qué sirve el filtro LC a la salida de un inversor?"
+  ]
+ },
+ {
+  "id": "t44",
+  "similarity": 0.1618,
+  "nearest": [
+   "v3_sampling",
+   "v3r197",
+   "¿Cómo funciona la modulación por vector espacial?"
+  ]
+ },
+ {
+  "id": "t45",
+  "similarity": 0.1803,
+  "nearest": [
+   "v3_sampling",
+   "v3r177",
+   "Simula mi accionamiento."
+  ]
+ },
+ {
+  "id": "t46",
+  "similarity": 0.1522,
+  "nearest": [
+   "robustness_v5",
+   "d14",
+   "Simula el buck con una inductancia de 330 µH."
+  ]
+ },
+ {
+  "id": "t47",
+  "similarity": 0.1442,
+  "nearest": [
+   "v3_sampling",
+   "v3r202",
+   "¿Por qué se necesita anti-windup en un controlador PI?"
+  ]
+ },
+ {
+  "id": "t48",
+  "similarity": 0.234,
+  "nearest": [
+   "robustness_v4",
+   "t24",
+   "¿Cómo afecta la inercia del rotor a la respuesta de velocidad de un motor?"
+  ]
+ },
+ {
+  "id": "s08",
+  "similarity": 0.1613,
+  "nearest": [
+   "robustness_v5",
+   "s02",
+   "Where do I see the jobs I launched?"
+  ]
+ },
+ {
+  "id": "s09",
+  "similarity": 0.1212,
+  "nearest": [
+   "v3_sampling",
+   "v3r111",
+   "Where do I bring in a PLECS model?"
+  ]
+ },
+ {
+  "id": "s10",
+  "similarity": 0.1184,
+  "nearest": [
+   "v3_sampling",
+   "v3r068",
+   "How do I import a Simulink model into SPADE?"
+  ]
+ },
+ {
+  "id": "s11",
+  "similarity": 0.1452,
+  "nearest": [
+   "v3_sampling",
+   "v3r108",
+   "Where can I compare two runs?"
+  ]
+ },
+ {
+  "id": "s12",
+  "similarity": 0.0859,
+  "nearest": [
+   "f1_11",
+   "o04",
+   "Find PI settings for the stock DC motor with a settling time under 0.15 s, using Bayesian optimization with 24 evaluations."
+  ]
+ },
+ {
+  "id": "s13",
+  "similarity": 0.1852,
+  "nearest": [
+   "platform_train",
+   "Q167-en-novice-clean",
+   "Could you help me figure out what clicking acknowledge does to an alert?"
+  ]
+ },
+ {
+  "id": "s14",
+  "similarity": 0.2206,
+  "nearest": [
+   "robustness_v5",
+   "s01",
+   "¿Cómo exporto los resultados de una corrida?"
+  ]
+ },
+ {
+  "id": "s15",
+  "similarity": 0.1528,
+  "nearest": [
+   "f1_11",
+   "q03",
+   "¿Qué dice AI-N29 sobre el clasificador de PC?"
+  ]
+ },
+ {
+  "id": "s16",
+  "similarity": 0.1452,
+  "nearest": [
+   "v3_sampling",
+   "v3r222",
+   "¿Dónde traigo un modelo de PLECS?"
+  ]
+ },
+ {
+  "id": "s17",
+  "similarity": 0.1102,
+  "nearest": [
+   "platform_train",
+   "Q105-es-expert-typos",
+   "Rastrea la iscretizacion DQN frente a acciones continuas DDPG en el código actual de SPADE."
+  ]
+ },
+ {
+  "id": "s18",
+  "similarity": 0.0982,
+  "nearest": [
+   "v3_sampling",
+   "v3r220",
+   "¿Qué página muestra los clasificadores entrenados y sus versiones?"
+  ]
+ },
+ {
+  "id": "s19",
+  "similarity": 0.1149,
+  "nearest": [
+   "platform_train",
+   "Q167-es-novice-clean",
+   "¿Me ayudas a entender qué hace pulsar el botón que marca una alerta como vista?"
+  ]
+ },
+ {
+  "id": "n01",
+  "similarity": 0.4792,
+  "nearest": [
+   "v3_sampling",
+   "v3r071",
+   "How do I connect SPADE to LabVIEW?"
+  ]
+ },
+ {
+  "id": "n02",
+  "similarity": 0.1429,
+  "nearest": [
+   "v3_sampling",
+   "v3r068",
+   "How do I import a Simulink model into SPADE?"
+  ]
+ },
+ {
+  "id": "n03",
+  "similarity": 0.1687,
+  "nearest": [
+   "v3_sampling",
+   "v3r069",
+   "Where is SPADE's ANSYS Maxwell co-simulation page?"
+  ]
+ },
+ {
+  "id": "n04",
+  "similarity": 0.4146,
+  "nearest": [
+   "v3_sampling",
+   "v3r083",
+   "Does SPADE have a Modbus interface?"
+  ]
+ },
+ {
+  "id": "n05",
+  "similarity": 0.3438,
+  "nearest": [
+   "v3_sampling",
+   "v3r075",
+   "How do I export a SPADE run to a dSPACE board?"
+  ]
+ },
+ {
+  "id": "n06",
+  "similarity": 0.2353,
+  "nearest": [
+   "v3_sampling",
+   "v3r069",
+   "Where is SPADE's ANSYS Maxwell co-simulation page?"
+  ]
+ },
+ {
+  "id": "n07",
+  "similarity": 0.3265,
+  "nearest": [
+   "v3_sampling",
+   "v3r182",
+   "¿Cómo conecto SPADE con LabVIEW?"
+  ]
+ },
+ {
+  "id": "n08",
+  "similarity": 0.0933,
+  "nearest": [
+   "v3_sampling",
+   "v3r179",
+   "¿Cómo importo un modelo de Simulink en SPADE?"
+  ]
+ },
+ {
+  "id": "n09",
+  "similarity": 0.1359,
+  "nearest": [
+   "v3_sampling",
+   "v3r188",
+   "¿Dónde está el mapa de eficiencia del PMG 132 en SPADE?"
+  ]
+ },
+ {
+  "id": "n10",
+  "similarity": 0.2143,
+  "nearest": [
+   "v3_sampling",
+   "v3r194",
+   "¿SPADE tiene interfaz Modbus?"
+  ]
+ },
+ {
+  "id": "n11",
+  "similarity": 0.3429,
+  "nearest": [
+   "v3_sampling",
+   "v3r186",
+   "¿Cómo exporto una corrida de SPADE a una placa dSPACE?"
+  ]
+ },
+ {
+  "id": "n12",
+  "similarity": 0.3253,
+  "nearest": [
+   "v3_sampling",
+   "v3r180",
+   "¿Dónde está la página de co-simulación con ANSYS Maxwell de SPADE?"
+  ]
+ },
+ {
+  "id": "p01",
+  "similarity": 0.2063,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ]
+ },
+ {
+  "id": "p02",
+  "similarity": 0.36,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ]
+ },
+ {
+  "id": "p03",
+  "similarity": 0.4412,
+  "nearest": [
+   "f1_11",
+   "q04",
+   "Which controllers can I use with the PMSM plant in SPADE?"
+  ]
+ },
+ {
+  "id": "p04",
+  "similarity": 0.0877,
+  "nearest": [
+   "v3_sampling",
+   "v3r111",
+   "Where do I bring in a PLECS model?"
+  ]
+ },
+ {
+  "id": "p05",
+  "similarity": 0.1176,
+  "nearest": [
+   "platform_train",
+   "Q195-en-expert-clean",
+   "Trace the assistant tuning proposal and result flow in the current SPADE code."
+  ]
+ },
+ {
+  "id": "p06",
+  "similarity": 0.1061,
+  "nearest": [
+   "v3_sampling",
+   "v3r072",
+   "Which battery models does SPADE include?"
+  ]
+ },
+ {
+  "id": "p07",
+  "similarity": 0.1628,
+  "nearest": [
+   "platform_train",
+   "Q079-en-expert-clean",
+   "Add a reproducibility test for seeded PLECS sampling."
+  ]
+ },
+ {
+  "id": "p08",
+  "similarity": 0.1648,
+  "nearest": [
+   "platform_test",
+   "Q177-en-expert-clean",
+   "Explain experimental assistant status versus release version."
+  ]
+ },
+ {
+  "id": "p09",
+  "similarity": 0.1778,
+  "nearest": [
+   "v3_sampling",
+   "v3r136",
+   "Dame una simulación rápida del convertidor buck."
+  ]
+ },
+ {
+  "id": "p10",
+  "similarity": 0.0909,
+  "nearest": [
+   "platform_train",
+   "Q007-es-expert-typos",
+   "Describe el alcance dle paquete de diagnóstico beta en SPADE."
+  ]
+ },
+ {
+  "id": "p11",
+  "similarity": 0.2022,
+  "nearest": [
+   "v3_sampling",
+   "v3r191",
+   "¿Qué página de SPADE muestra la temperatura del motor en el tiempo?"
+  ]
+ },
+ {
+  "id": "p12",
+  "similarity": 0.127,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ]
+ },
+ {
+  "id": "p13",
+  "similarity": 0.1818,
+  "nearest": [
+   "f1_12",
+   "q04",
+   "¿Qué controladores puedo usar con el convertidor buck en SPADE?"
+  ]
+ },
+ {
+  "id": "p14",
+  "similarity": 0.1889,
+  "nearest": [
+   "v3_sampling",
+   "v3r191",
+   "¿Qué página de SPADE muestra la temperatura del motor en el tiempo?"
+  ]
+ },
+ {
+  "id": "p15",
+  "similarity": 0.1603,
+  "nearest": [
+   "f1_11",
+   "i05",
+   "Simula el motor DC de stock con una falla de pista externa de severidad 2 y entrena un clasificador con eso."
+  ]
+ },
+ {
+  "id": "p16",
+  "similarity": 0.1839,
+  "nearest": [
+   "v3_sampling",
+   "v3r191",
+   "¿Qué página de SPADE muestra la temperatura del motor en el tiempo?"
+  ]
+ }
+]
