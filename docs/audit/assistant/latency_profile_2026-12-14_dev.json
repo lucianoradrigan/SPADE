@@ -1,0 +1,341 @@
+{
+ "units": 30,
+ "invalid_ai_n48": 0,
+ "per_kind": {
+  "theory": {
+   "turn_s": 12.41,
+   "model_calls": 2.5,
+   "prefill_tokens": 3873.5,
+   "prefill_s": 0.64,
+   "gen_tokens": 717.0,
+   "thinking_s": null,
+   "output_s": null,
+   "tools_s": 0.0,
+   "rest_s": 0.0,
+   "turn_p95_s": 15.02,
+   "n": 6,
+   "browser_first_text_median_s": 11.61,
+   "browser_done_median_s": 11.73
+  },
+  "overview": {
+   "turn_s": 7.69,
+   "model_calls": 2.5,
+   "prefill_tokens": 4006.0,
+   "prefill_s": 0.77,
+   "gen_tokens": 462.0,
+   "thinking_s": null,
+   "output_s": null,
+   "tools_s": 0.0,
+   "rest_s": 0.0,
+   "turn_p95_s": 7.99,
+   "n": 6,
+   "browser_first_text_median_s": 8.1,
+   "browser_done_median_s": 8.12
+  },
+  "configuration": {
+   "turn_s": 12.12,
+   "model_calls": 5.0,
+   "prefill_tokens": 16935.0,
+   "prefill_s": 3.27,
+   "gen_tokens": 528.0,
+   "thinking_s": null,
+   "output_s": null,
+   "tools_s": 0.0,
+   "rest_s": 0.0,
+   "turn_p95_s": 21.42,
+   "n": 6,
+   "browser_first_text_median_s": 16.02,
+   "browser_done_median_s": 16.03
+  },
+  "proposal": {
+   "turn_s": 12.85,
+   "model_calls": 4.5,
+   "prefill_tokens": 15006.5,
+   "prefill_s": 2.92,
+   "gen_tokens": 630.5,
+   "thinking_s": null,
+   "output_s": null,
+   "tools_s": 0.0,
+   "rest_s": 0.0,
+   "turn_p95_s": 13.53,
+   "n": 6,
+   "browser_first_text_median_s": 13.36,
+   "browser_done_median_s": 13.36
+  },
+  "not_documented": {
+   "turn_s": 6.08,
+   "model_calls": 4.5,
+   "prefill_tokens": 7298.5,
+   "prefill_s": 0.79,
+   "gen_tokens": 324.0,
+   "thinking_s": null,
+   "output_s": null,
+   "tools_s": 0.36,
+   "rest_s": 0.0,
+   "turn_p95_s": 6.38,
+   "n": 6,
+   "browser_first_text_median_s": 6.46,
+   "browser_done_median_s": 6.68
+  }
+ },
+ "share_of_turn_time": {
+  "load_s": 0.009,
+  "prefill_s": 0.161,
+  "thinking_s": null,
+  "output_s": null,
+  "gen_s": 0.781,
+  "http_overhead_s": 0.041,
+  "tools_s": 0.008,
+  "rest_s": 0.0
+ },
+ "model_calls_median": 4.0,
+ "turn_median_s": 9.9,
+ "turn_p95_s": 21.0,
+ "prompt_tokens": null,
+ "browser": {
+  "first_text_median_s": 9.49,
+  "done_median_s": 9.6,
+  "units": [
+   {
+    "kind": "theory",
+    "lang": "en",
+    "text": "Why does a current loop need to be faster than the speed loop?",
+    "rep": 0,
+    "first_text_s": 8.599679931008723,
+    "done_s": 8.821004389988957
+   },
+   {
+    "kind": "theory",
+    "lang": "es",
+    "text": "¿Por qué el lazo de corriente debe ser más rápido que el de velocidad?",
+    "rep": 0,
+    "first_text_s": 14.64449979699566,
+    "done_s": 14.866209843981778
+   },
+   {
+    "kind": "overview",
+    "lang": "en",
+    "text": "Give me a short tour of what SPADE offers.",
+    "rep": 0,
+    "first_text_s": 7.909467356017558,
+    "done_s": 7.911213826999301
+   },
+   {
+    "kind": "overview",
+    "lang": "es",
+    "text": "Cuéntame brevemente qué ofrece SPADE.",
+    "rep": 0,
+    "first_text_s": 8.19391828798689,
+    "done_s": 8.195221681991825
+   },
+   {
+    "kind": "configuration",
+    "lang": "en",
+    "text": "I want to simulate the stock DC motor with a PI controller.",
+    "rep": 0,
+    "first_text_s": 10.456295592011884,
+    "done_s": 10.457629025011556
+   },
+   {
+    "kind": "configuration",
+    "lang": "es",
+    "text": "Quiero simular el motor DC de serie con un controlador PI.",
+    "rep": 0,
+    "first_text_s": 22.016283551987726,
+    "done_s": 22.018623490002938
+   },
+   {
+    "kind": "proposal",
+    "lang": "en",
+    "text": "Please set up a 0.3-second run: stock DC motor, PI control, speed target of 110 rad/s.",
+    "rep": 0,
+    "first_text_s": 12.796228435006924,
+    "done_s": 12.797522117994959
+   },
+   {
+    "kind": "proposal",
+    "lang": "es",
+    "text": "Prepara una corrida de 0,3 segundos: motor DC de serie, control PI, velocidad objetivo de 115 rad/s.",
+    "rep": 0,
+    "first_text_s": 14.047803812019993,
+    "done_s": 14.049493464000989
+   },
+   {
+    "kind": "not_documented",
+    "lang": "en",
+    "text": "Does SPADE include a Profibus gateway page?",
+    "rep": 0,
+    "first_text_s": 6.775832246989012,
+    "done_s": 7.006072060990846
+   },
+   {
+    "kind": "not_documented",
+    "lang": "es",
+    "text": "¿SPADE trae una página de pasarela Profibus?",
+    "rep": 0,
+    "first_text_s": 6.282173064013477,
+    "done_s": 6.283424118009862
+   },
+   {
+    "kind": "theory",
+    "lang": "en",
+    "text": "Why does a current loop need to be faster than the speed loop?",
+    "rep": 1,
+    "first_text_s": 8.348420991998864,
+    "done_s": 8.34974816601607
+   },
+   {
+    "kind": "theory",
+    "lang": "es",
+    "text": "¿Por qué el lazo de corriente debe ser más rápido que el de velocidad?",
+    "rep": 1,
+    "first_text_s": 14.616311188001418,
+    "done_s": 14.631776321009966
+   },
+   {
+    "kind": "overview",
+    "lang": "en",
+    "text": "Give me a short tour of what SPADE offers.",
+    "rep": 1,
+    "first_text_s": 8.031868941994617,
+    "done_s": 8.033518442971399
+   },
+   {
+    "kind": "overview",
+    "lang": "es",
+    "text": "Cuéntame brevemente qué ofrece SPADE.",
+    "rep": 1,
+    "first_text_s": 8.250260414002696,
+    "done_s": 8.251802106999094
+   },
+   {
+    "kind": "configuration",
+    "lang": "en",
+    "text": "I want to simulate the stock DC motor with a PI controller.",
+    "rep": 1,
+    "first_text_s": 10.454496119986288,
+    "done_s": 10.455741254001623
+   },
+   {
+    "kind": "configuration",
+    "lang": "es",
+    "text": "Quiero simular el motor DC de serie con un controlador PI.",
+    "rep": 1,
+    "first_text_s": 21.747571380983572,
+    "done_s": 21.748969513981137
+   },
+   {
+    "kind": "proposal",
+    "lang": "en",
+    "text": "Please set up a 0.3-second run: stock DC motor, PI control, speed target of 110 rad/s.",
+    "rep": 1,
+    "first_text_s": 12.697077353019267,
+    "done_s": 12.703829909005435
+   },
+   {
+    "kind": "proposal",
+    "lang": "es",
+    "text": "Prepara una corrida de 0,3 segundos: motor DC de serie, control PI, velocidad objetivo de 115 rad/s.",
+    "rep": 1,
+    "first_text_s": 14.01624551101122,
+    "done_s": 14.031013366999105
+   },
+   {
+    "kind": "not_documented",
+    "lang": "en",
+    "text": "Does SPADE include a Profibus gateway page?",
+    "rep": 1,
+    "first_text_s": 6.598727406002581,
+    "done_s": 6.8271524089796
+   },
+   {
+    "kind": "not_documented",
+    "lang": "es",
+    "text": "¿SPADE trae una página de pasarela Profibus?",
+    "rep": 1,
+    "first_text_s": 6.326812440995127,
+    "done_s": 6.535289963998366
+   },
+   {
+    "kind": "theory",
+    "lang": "en",
+    "text": "Why does a current loop need to be faster than the speed loop?",
+    "rep": 2,
+    "first_text_s": 8.348754260980058,
+    "done_s": 8.350017605000176
+   },
+   {
+    "kind": "theory",
+    "lang": "es",
+    "text": "¿Por qué el lazo de corriente debe ser más rápido que el de velocidad?",
+    "rep": 2,
+    "first_text_s": 14.68277855499764,
+    "done_s": 14.690664896013914
+   },
+   {
+    "kind": "overview",
+    "lang": "en",
+    "text": "Give me a short tour of what SPADE offers.",
+    "rep": 2,
+    "first_text_s": 7.846383533003973,
+    "done_s": 8.071162623993587
+   },
+   {
+    "kind": "overview",
+    "lang": "es",
+    "text": "Cuéntame brevemente qué ofrece SPADE.",
+    "rep": 2,
+    "first_text_s": 8.158670175005682,
+    "done_s": 8.159903647989267
+   },
+   {
+    "kind": "configuration",
+    "lang": "en",
+    "text": "I want to simulate the stock DC motor with a PI controller.",
+    "rep": 2,
+    "first_text_s": 10.386487441981444,
+    "done_s": 10.387789784988854
+   },
+   {
+    "kind": "configuration",
+    "lang": "es",
+    "text": "Quiero simular el motor DC de serie con un controlador PI.",
+    "rep": 2,
+    "first_text_s": 21.591162085998803,
+    "done_s": 21.593649043003097
+   },
+   {
+    "kind": "proposal",
+    "lang": "en",
+    "text": "Please set up a 0.3-second run: stock DC motor, PI control, speed target of 110 rad/s.",
+    "rep": 2,
+    "first_text_s": 12.705718219018308,
+    "done_s": 12.708716644003289
+   },
+   {
+    "kind": "proposal",
+    "lang": "es",
+    "text": "Prepara una corrida de 0,3 segundos: motor DC de serie, control PI, velocidad objetivo de 115 rad/s.",
+    "rep": 2,
+    "first_text_s": 13.921619105996797,
+    "done_s": 13.92289076000452
+   },
+   {
+    "kind": "not_documented",
+    "lang": "en",
+    "text": "Does SPADE include a Profibus gateway page?",
+    "rep": 2,
+    "first_text_s": 6.629174622998107,
+    "done_s": 6.857665746007115
+   },
+   {
+    "kind": "not_documented",
+    "lang": "es",
+    "text": "¿SPADE trae una página de pasarela Profibus?",
+    "rep": 2,
+    "first_text_s": 6.264049014018383,
+    "done_s": 6.265270388015779
+   }
+  ]
+ }
+}
