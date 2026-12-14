@@ -7,6 +7,10 @@
 # The model is pinned by tag AND digest (B3). Both stay null until Luciano chooses the model after
 # the comparison of task F1.1; until then the OllamaClient refuses to chat.
 
+# PLAN_V040 D4 (block B): which engine answers. agent = the tool loop (default); pipeline = router, extractor, Python
+# executor and writer (docs/assistant/DESIGN_pipeline.md), experimental, v0.4.0 candidate. The default changes only with
+# Luciano's OK after the B8 comparison and the blind review.
+engine: agent
 runtime: ollama
 # Which language model answers (round 2026-12-02, decisions D7-D10). DEFAULT: ollama (the local model below; nothing
 # leaves the computer). A cloud provider (anthropic, openai, gemini, openai_compatible; configs/assistant_providers.yaml)

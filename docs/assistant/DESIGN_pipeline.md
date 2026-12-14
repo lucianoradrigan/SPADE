@@ -183,7 +183,7 @@ Tuning (`propose_tuning`, objectives) keeps the agent's loop in a first version:
 - **Cloud mode (C5):**
   - Cloud providers have no Ollama `format`. The router and extractor LLM calls ask for JSON in the prompt; Python validates it; one retry; then `clarify`.
   - The writer is plain text. Tested with cassettes.
-- **MCP:** the MCP server's tools are unchanged; `assistant.engine` selects which engine answers the MCP chat tool.
+- **MCP:** unchanged. SPADE's MCP server exposes SPADE's tools to an MCP client, whose own model plays the role of the chat; there is no SPADE chat loop behind MCP, so the engine switch does not apply there. Its confirmation (elicitation or GUI ticket) is unchanged and its tests run as before.
 - **Events:** the same `events.py` events (LlmCall, ToolCallEvent, TurnEnded), so the avatar and the page work unchanged.
 
 ## 4. State machine of the conversation
@@ -207,7 +207,7 @@ Tuning (`propose_tuning`, objectives) keeps the agent's loop in a first version:
 - `configs/assistant.yaml`: `assistant.engine: agent | pipeline`. The default is **`agent`**.
 - `cli.build_agent` returns `PipelineAgent` when the engine is `pipeline`.
   - `PipelineAgent` is a subclass of `Agent`. It keeps `user_turn` (language, `request_limits`, usage cards, theory classification) and overrides `_run`.
-  - The CLI (`spade assistant --engine pipeline`), the page (Advanced) and MCP read the same setting.
+  - The CLI (`python -m driveflow.assistant --engine pipeline`) and the page (Advanced: assistant engine) read the same setting; MCP is unaffected (§3).
 - **Measurement before any change of default:** B8 (`pipeline_vs_agent_criteria.md`), committed before measuring, and Luciano's blind review (B9).
 
 ## 6. Golden rules (tests enforce them)

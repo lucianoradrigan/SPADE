@@ -289,6 +289,44 @@ def test_a_whole_assistant_turn_in_the_browser(browser, replay_gui):
         page.context.close()
 
 
+@pytest.fixture(scope="module")
+def pipeline_gui(env, tmp_path_factory):
+    """PLAN_V040 B7: the pipeline engine in the browser. A complete configuration request needs no model call (the router's
+    rules, the extractor and SPADE's executor), so the cassette is empty: any model call would fail the turn."""
+    cas = tmp_path_factory.mktemp("cassette_pipeline") / "turn.json"
+    cas.write_text(json.dumps({"format": 1, "exchanges": []}), encoding="utf-8")
+    proc, base = _start([sys.executable, str(ROOT / "tests" / "browser" / "replay_server.py"), str(cas), str(_free_port())],
+                        {**env, "SPADE_TEST_ENGINE": "pipeline"})
+    yield base
+    _stop(proc)
+
+
+def test_the_pipeline_engine_proposes_and_launches_only_after_run_in_the_browser(browser, pipeline_gui):
+    page = _open(browser, pipeline_gui, "assistant")
+    try:
+        page.wait_for_selector(".rad-root", state="attached", timeout=120000)
+        box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
+        box.fill("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.1 s.")
+        box.press("Enter")
+        t0 = time.time()
+        while time.time() - t0 < 180 and "Proposal: 1 experiment(s)" not in _main_text(page):
+            page.wait_for_timeout(1000)
+        _settle(page)
+        text = _main_text(page)
+        assert "Proposal: 1 experiment(s) on dc_perm_ex_v2 (PI)" in text, "the pipeline turn did not propose in the browser"
+        assert "Advanced: assistant engine (pipeline)" in text
+        assert not re.search(r"Job job-\S+ submitted", text), "a job was launched before Run"
+        _button(page, "Run").click()  # the confirmation comes from the interface only, as with the agent
+        t0 = time.time()
+        while time.time() - t0 < 180 and not re.search(r"Job job-\S+ submitted", _main_text(page)):
+            page.wait_for_timeout(1000)
+        _settle(page)
+        assert re.search(r"Job job-\S+ submitted", _main_text(page)), "the pipeline did not launch after Run"
+        assert not _exceptions(page)
+    finally:
+        page.context.close()
+
+
 STOCK = ["motor_parameter_overrides", "load_torque_nm", "dc_supply_v", "dc_limit_overrides"]
 
 

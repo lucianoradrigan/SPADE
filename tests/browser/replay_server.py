@@ -7,6 +7,7 @@ Same app and same command line as `spade gui` (driveflow.spade_cli.gui_command);
 Assistant page builds, set in this process before Streamlit starts (the page's CLIENT_FACTORY hook, used by the
 AppTest tests too). Nothing in SPADE's code is changed for this."""
 
+import os
 import sys
 from pathlib import Path
 
@@ -19,6 +20,7 @@ import driveflow.viz.views.assistant as page  # noqa: E402
 
 cassette, port = sys.argv[1], int(sys.argv[2])
 page.CLIENT_FACTORY = lambda: llm.ReplayClient(cassette, strict=False)
+page.ENGINE_OVERRIDE = os.environ.get("SPADE_TEST_ENGINE") or None  # PLAN_V040 B7: the pipeline engine on a cassette
 page.STREAM_DELAY_S = 0
 
 from streamlit.web import cli as stcli  # noqa: E402

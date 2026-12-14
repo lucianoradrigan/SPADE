@@ -44,7 +44,12 @@ def system_prompt(client=None) -> str:
     return text
 
 
-def build_agent(client=None, config: dict | None = None, on_event=None):
+ENGINES = ("agent", "pipeline")
+
+
+def build_agent(client=None, config: dict | None = None, on_event=None, engine: str | None = None):
+    """The assistant. ``engine`` (else configs/assistant.yaml ``engine``, default ``agent``): ``agent`` = the tool loop;
+    ``pipeline`` = PLAN_V040 block B (docs/assistant/DESIGN_pipeline.md). Same tools, policy, ledger, cards and texts."""
     from driveflow.assistant import catalog, objective, tools
     from driveflow.assistant.config import load_config
     from driveflow.assistant.core.loop import Agent
@@ -53,6 +58,11 @@ def build_agent(client=None, config: dict | None = None, on_event=None):
 
     cfg = config or load_config()
     client = client or OllamaProvider(cfg)  # C4: the default provider is the local model (D7); any LLMProvider goes the same path
+    engine = engine or cfg.get("engine") or "agent"
+    if engine not in ENGINES:
+        raise ValueError(f"unknown assistant engine {engine!r}; engines: {ENGINES}")
+    if engine == "pipeline":
+        from driveflow.assistant.pipeline.engine import PipelineAgent as Agent  # noqa: N806
     return Agent(client, tools.CONFIG_TOOLS + objective.OBJECTIVE_TOOLS + catalog.CATALOG_TOOLS, system_prompt=system_prompt(client),
                  limits=cfg.get("limits"), seed=int(cfg.get("seed", 0)), guards=cfg.get("guards"), on_event=on_event)
 
@@ -78,12 +88,12 @@ def render_turn(agent, res) -> str:
     return "\n".join(out)
 
 
-def run(lines, out=print, client=None, config: dict | None = None) -> object:
+def run(lines, out=print, client=None, config: dict | None = None, engine: str | None = None) -> object:
     """Process user lines (an iterable); returns the agent. Used by main() and the tests."""
     from driveflow.assistant.config import load_config
 
     cfg = config or load_config()
-    agent = build_agent(client=client, config=cfg)
+    agent = build_agent(client=client, config=cfg, engine=engine)
     status = (cfg.get("model") or {}).get("status")
     out(FIRST_MESSAGE + (f" [model {cfg['model']['tag']}: {status}]" if status else ""))
     for line in lines:
@@ -122,6 +132,7 @@ def run(lines, out=print, client=None, config: dict | None = None) -> object:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--replay", type=Path, default=None, help="run on a recorded cassette (ReplayClient) instead of Ollama")
+    ap.add_argument("--engine", choices=ENGINES, default=None, help="assistant engine (default: configs/assistant.yaml engine, 'agent')")
     args = ap.parse_args(argv)
     client = llm.ReplayClient(args.replay, strict=False) if args.replay else None
 
@@ -132,7 +143,7 @@ def main(argv=None) -> None:
             except (EOFError, KeyboardInterrupt):
                 return
 
-    run(lines(), out=lambda s: print(s, flush=True), client=client)
+    run(lines(), out=lambda s: print(s, flush=True), client=client, engine=args.engine)
 
 
 if __name__ == "__main__":

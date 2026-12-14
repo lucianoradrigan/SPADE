@@ -86,6 +86,27 @@ NARROW_CSS = """
 """
 
 
+#: PLAN_V040 B7: test hook like CLIENT_FACTORY (tests/browser/replay_server.py); None = the user's choice or the config
+ENGINE_OVERRIDE = None
+ENGINE_LABELS = {"agent": "agent: tool loop (default)", "pipeline": "pipeline: router, extractor, SPADE executes, writer (experimental, v0.4.0 candidate)"}
+
+
+def engine_chooser() -> None:
+    """PLAN_V040 B7: the assistant engine, under Advanced. Same confirmation, cards and texts; changing it starts a new
+    conversation. The default is the configuration's (agent)."""
+    from driveflow.assistant.cli import ENGINES
+
+    ss = st.session_state
+    current = ENGINE_OVERRIDE or ss.get("assistant_engine") or _config().get("engine") or "agent"
+    with st.expander(f"Advanced: assistant engine ({current})", expanded=False):
+        choice = st.radio("Engine", list(ENGINES), index=list(ENGINES).index(current), format_func=lambda e: ENGINE_LABELS[e],
+                          key="assistant_engine_choice")
+        st.caption("Both engines use the same tools, confirmation, cards and safety texts. Everything SPADE produces is simulated.")
+        if choice != current and st.button("Use this engine (starts a new conversation)", key="assistant_engine_apply"):
+            ss["assistant_engine"] = choice
+            _reset_session(cloud=cloud_active())
+
+
 def _config() -> dict:
     from driveflow.assistant.config import load_config
 
@@ -103,7 +124,8 @@ def _session():
         if cloud and client is None:  # C7: confirmed cloud mode of this session
             make = CLOUD_FACTORY or __import__("driveflow.assistant.providers.cloud", fromlist=["make"]).make
             client = make(cloud["provider"], cloud["model"], session_key=ss.get("assistant_cloud_key"), base_url=cloud.get("base_url"))
-        ss.assistant_agent = build_agent(client=client, config=_config(), on_event=ss.assistant_events.append)
+        ss.assistant_agent = build_agent(client=client, config=_config(), on_event=ss.assistant_events.append,
+                                         engine=ENGINE_OVERRIDE or ss.get("assistant_engine"))
         if cloud:
             ss.assistant_agent.state.planner = f"cloud: {cloud['provider']}/{cloud['model']}"
         if isinstance(ss.assistant_agent.client, llm.OllamaClient):
@@ -440,6 +462,7 @@ def render() -> None:
         st.caption(f"Local model `{model.get('tag')}` via Ollama" + (f" · status: {status}" if status else ""),
                    help=f"Model {model.get('tag')} · digest {model.get('digest') or 'not pinned'} · runs on this machine; no data leave it.")
     model_chooser()
+    engine_chooser()
     cloud = cloud_active()
     if cloud:  # C7: a permanent badge while cloud mode lasts
         st.markdown(f'<div class="st-key-cloud-badge" style="border:2px solid #b45309;background:#fef3c7;color:#78350f;padding:6px 10px;'
