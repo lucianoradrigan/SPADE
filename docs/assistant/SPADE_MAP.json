@@ -28,7 +28,10 @@
    "what": "Landing page: workspace checks, the engineering workflow, this session's runs, motor status (UNKNOWN until monitored) and a clickable system diagram.",
    "section": "Workspace",
    "url": "/",
-   "file": "src/driveflow/viz/app_pages/overview.py"
+   "file": "src/driveflow/viz/app_pages/overview.py",
+   "steps": [
+    "Open the Overview page (menu, or the URL /)."
+   ]
   },
   {
    "id": "experiment_runs",
@@ -52,7 +55,12 @@
    "what": "Durable job queue and run history.",
    "section": "Workspace",
    "url": "/experiment_runs",
-   "file": "src/driveflow/viz/app_pages/experiment_runs.py"
+   "file": "src/driveflow/viz/app_pages/experiment_runs.py",
+   "steps": [
+    "Open the Experiment Runs page (menu, or the URL /experiment_runs).",
+    "Press «Start local worker».",
+    "See the result in «Config», «Metrics», «Artifacts» and «Logs»."
+   ]
   },
   {
    "id": "dc_motor",
@@ -70,7 +78,13 @@
    "what": "Permanently excited DC motor with a PI or MPC speed controller, bearing-fault injection (current signature and synthetic vibration), KPIs, time…",
    "section": "Simulation",
    "url": "/dc_motor",
-   "file": "src/driveflow/viz/app_pages/dc_motor.py"
+   "file": "src/driveflow/viz/app_pages/dc_motor.py",
+   "steps": [
+    "Open the DC Motor page (menu, or the URL /dc_motor).",
+    "Choose «Controller» and «Fault condition».",
+    "Press «Run simulation».",
+    "See the result in «Time signals», «Spectrum (FFT)», «AI diagnosis» and «Operating envelope»."
+   ]
   },
   {
    "id": "pmsm",
@@ -88,7 +102,11 @@
    "what": "Salient PMSM with field-oriented current control near standstill: MTPA versus the naive i_d = 0 policy.",
    "section": "Simulation",
    "url": "/pmsm",
-   "file": "src/driveflow/viz/app_pages/pmsm.py"
+   "file": "src/driveflow/viz/app_pages/pmsm.py",
+   "steps": [
+    "Open the PMSM / FOC page (menu, or the URL /pmsm).",
+    "Press «Generate PMSM cloud»."
+   ]
   },
   {
    "id": "vsc_dpc",
@@ -108,7 +126,12 @@
    "what": "Voltage source converter with an L-C filter under a trained DPC neural controller: tracking, complex plane and a dataset-upload evaluator.",
    "section": "Simulation",
    "url": "/vsc_dpc",
-   "file": "src/driveflow/viz/app_pages/vsc_dpc.py"
+   "file": "src/driveflow/viz/app_pages/vsc_dpc.py",
+   "steps": [
+    "Open the VSC / DPC page (menu, or the URL /vsc_dpc).",
+    "Press «Download full template (CSV)».",
+    "See the result in «Tracking (time)», «Complex voltage plane», «Evaluate your dataset» and «Parameter Identification»."
+   ]
   },
   {
    "id": "dcdc_converters",
@@ -127,7 +150,12 @@
    "what": "Averaged synchronous buck under a PI cascade, and a DAB modulation selector whose simulation needs PLECS.",
    "section": "Simulation",
    "url": "/dcdc_converters",
-   "file": "src/driveflow/viz/app_pages/dcdc_converters.py"
+   "file": "src/driveflow/viz/app_pages/dcdc_converters.py",
+   "steps": [
+    "Open the DC-DC Converters page (menu, or the URL /dcdc_converters).",
+    "Press «Generate Buck scenario».",
+    "See the result in «Buck» and «DAB»."
+   ]
   },
   {
    "id": "plecs_plant_studio",
@@ -147,7 +175,13 @@
    "what": "Datasets from PLECS Standalone RPC sweeps (needs a local PLECS licence), surrogate plants fitted to them, and FMUs from OpenModelica or PLECS…",
    "section": "Simulation",
    "url": "/plecs_plant_studio",
-   "file": "src/driveflow/viz/app_pages/plecs_plant_studio.py"
+   "file": "src/driveflow/viz/app_pages/plecs_plant_studio.py",
+   "steps": [
+    "Open the PLECS Plant Studio page (menu, or the URL /plecs_plant_studio).",
+    "Choose «Plant».",
+    "Press «Open log in Experiment Runs».",
+    "See the result in «My Plants», «Create Plant», «Compare with SPADE» and «Connection & Diagnostics»."
+   ]
   },
   {
    "id": "tuning_studio",
@@ -167,7 +201,12 @@
    "what": "PSO, Bayesian and NSGA-II tuning of the DC-motor speed PI, and PSO / Bayesian tuning of the buck PI, on a tuning grid, compared with the baseline on…",
    "section": "Design & Control",
    "url": "/tuning_studio",
-   "file": "src/driveflow/viz/app_pages/tuning_studio.py"
+   "file": "src/driveflow/viz/app_pages/tuning_studio.py",
+   "steps": [
+    "Open the Tuning Studio page (menu, or the URL /tuning_studio).",
+    "Choose «Plant and controller» and «Method».",
+    "Press «Start tuning»."
+   ]
   },
   {
    "id": "rl_lab",
@@ -184,7 +223,13 @@
    "what": "DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid.",
    "section": "Design & Control",
    "url": "/rl_lab",
-   "file": "src/driveflow/viz/app_pages/rl_lab.py"
+   "file": "src/driveflow/viz/app_pages/rl_lab.py",
+   "steps": [
+    "Open the RL Lab page (menu, or the URL /rl_lab).",
+    "Choose «Environment (registered Gymnasium ID)» and «Algorithm».",
+    "Press «Preview on baseline episode».",
+    "See the result in «Environment», «Reward», «Training» and «Benchmark»."
+   ]
   },
   {
    "id": "ai_diagnostics",
@@ -203,7 +248,13 @@
    "what": "Evaluate a fault classifier (the promoted one or another on this machine) on a sample run or an uploaded file, or train a classifier on a custom…",
    "section": "Intelligence",
    "url": "/ai_diagnostics",
-   "file": "src/driveflow/viz/app_pages/ai_diagnostics.py"
+   "file": "src/driveflow/viz/app_pages/ai_diagnostics.py",
+   "steps": [
+    "Open the AI Diagnostics page (menu, or the URL /ai_diagnostics).",
+    "Choose «Controller» and «Fault condition».",
+    "Press «Example (CSV)».",
+    "See the result in «Evaluate a model» and «Train a model»."
+   ]
   },
   {
    "id": "edge_deployment",
@@ -224,7 +275,12 @@
    "what": "One tab per board (ESP32, Raspberry Pi 5, TI C2000): scope and limits, model download, C2000 export, inference code generated from the run and a…",
    "section": "Intelligence",
    "url": "/edge_deployment",
-   "file": "src/driveflow/viz/app_pages/edge_deployment.py"
+   "file": "src/driveflow/viz/app_pages/edge_deployment.py",
+   "steps": [
+    "Open the Edge Deployment page (menu, or the URL /edge_deployment).",
+    "Press «Export to C2000».",
+    "See the result in «Python», «C++», «ESP32» and «Raspberry Pi 5»."
+   ]
   },
   {
    "id": "transfer_learning",
@@ -241,7 +297,12 @@
    "what": "Four-step gated wizard (data, setup, validate, promote) that adapts the promoted model, another local model or an imported Keras model, by full or…",
    "section": "Intelligence",
    "url": "/transfer_learning",
-   "file": "src/driveflow/viz/app_pages/transfer_learning.py"
+   "file": "src/driveflow/viz/app_pages/transfer_learning.py",
+   "steps": [
+    "Open the Transfer Learning page (menu, or the URL /transfer_learning).",
+    "Choose «Model file (.keras / .h5)» and «Input channels, in the model's input order».",
+    "Press «Import model»."
+   ]
   },
   {
    "id": "model_registry",
@@ -261,7 +322,13 @@
    "what": "Every model run on disk: status from evidence, lineage, gate, artifacts with SHA-256, audit findings, edge-export lifecycle and rollback.",
    "section": "Intelligence",
    "url": "/model_registry",
-   "file": "src/driveflow/viz/app_pages/model_registry.py"
+   "file": "src/driveflow/viz/app_pages/model_registry.py",
+   "steps": [
+    "Open the Model Registry page (menu, or the URL /model_registry).",
+    "Choose «Domain» and «Platform / tier».",
+    "Press «Download C2000 kit (.zip)».",
+    "See the result in «Overview», «Artifacts», «Metrics» and «Lineage»."
+   ]
   },
   {
    "id": "assistant",
@@ -279,7 +346,11 @@
    "what": "Chat with SPADE's local assistant (Ollama): it configures and launches simulations and controller tuning after your confirmation (Run button or a yes…",
    "section": "Intelligence",
    "url": "/assistant",
-   "file": "src/driveflow/viz/app_pages/assistant.py"
+   "file": "src/driveflow/viz/app_pages/assistant.py",
+   "steps": [
+    "Open the Assistant page (menu, or the URL /assistant).",
+    "Press «Run»."
+   ]
   },
   {
    "id": "monitoring",
@@ -297,7 +368,12 @@
    "what": "SIMULATED monitoring: agent consensus, status from all active alerts, motor status and acknowledgement.",
    "section": "Operations",
    "url": "/monitoring",
-   "file": "src/driveflow/viz/app_pages/monitoring.py"
+   "file": "src/driveflow/viz/app_pages/monitoring.py",
+   "steps": [
+    "Open the Monitoring page (menu, or the URL /monitoring).",
+    "Choose «Fault condition» and «Domain».",
+    "Press «Run monitoring»."
+   ]
   },
   {
    "id": "alert_history",
@@ -314,7 +390,12 @@
    "what": "Filterable, exportable alert log.",
    "section": "Operations",
    "url": "/alert_history",
-   "file": "src/driveflow/viz/app_pages/alert_history.py"
+   "file": "src/driveflow/viz/app_pages/alert_history.py",
+   "steps": [
+    "Open the Alert History page (menu, or the URL /alert_history).",
+    "Choose «Domain» and «Severity».",
+    "Press «Export CSV»."
+   ]
   },
   {
    "id": "documentation",
@@ -333,7 +414,11 @@
    "what": "Status semantics, data formats and known limitations.",
    "section": "Help",
    "url": "/documentation",
-   "file": "src/driveflow/viz/app_pages/documentation.py"
+   "file": "src/driveflow/viz/app_pages/documentation.py",
+   "steps": [
+    "Open the Documentation page (menu, or the URL /documentation).",
+    "See the result in «Status & sources», «Data formats», «Known limitations» and «Platform»."
+   ]
   },
   {
    "id": "algorithm_guide",
@@ -350,7 +435,11 @@
    "what": "Three questions lead to an algorithm family, its assumptions and limits, and the SPADE page that implements it.",
    "section": "Help",
    "url": "/algorithm_guide",
-   "file": "src/driveflow/viz/app_pages/algorithm_guide.py"
+   "file": "src/driveflow/viz/app_pages/algorithm_guide.py",
+   "steps": [
+    "Open the Algorithm Guide page (menu, or the URL /algorithm_guide).",
+    "Choose «1 · Life-cycle phase» and «2 · Task»."
+   ]
   },
   {
    "id": "module:agents",

@@ -109,8 +109,10 @@ def build() -> list:
     for section, path, title in _pages():
         k = by_page.get(path, f"page:{Path(path).stem}")
         url = "/" if Path(path).stem == "overview" else "/" + Path(path).stem
+        from driveflow.assistant import usage  # AI-N55 v8: every page carries its usage steps, read from its controls
+
         add(k, "page", title, _first_sentence((cat.get(k) or {}).get("what", "")), section=section, url=url,
-            file=f"src/driveflow/viz/{path}")
+            file=f"src/driveflow/viz/{path}", steps=usage.steps(k, "", "en") if k in usage.pages() else [])
     for name, doc in _modules():
         add(f"module:{name}", "module", f"driveflow.{name}", doc, file=f"src/driveflow/{name}/")
     for p in NATIVE_PLANTS:
@@ -156,7 +158,8 @@ def render_md(entries: list) -> str:
             where = " · ".join(x for x in (e.get("url") and f"URL {e['url']}", e.get("file"), e.get("controllers") and f"controllers {e['controllers']}",
                                            e.get("plants") and f"plants {e['plants']}") if x)
             # one paragraph per entry, so that search_docs returns the entry itself as a snippet
-            lines += [f"- **{e['name']}** (es: {es}){' — ' + where if where else ''}. {e['what']}".rstrip(), ""]
+            steps = (" Steps: " + " ".join(e["steps"])) if e.get("steps") else ""
+            lines += [f"- **{e['name']}** (es: {es}){' — ' + where if where else ''}. {e['what']}{steps}".rstrip(), ""]
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -196,3 +199,9 @@ def expansions(text: str, limit: int = 3) -> list:
         if len(out) >= limit:
             break
     return out[:limit]
+
+
+def matched_aliases(text: str) -> list:
+    """The aliases of map entries that the text names (normalised), longest first."""
+    t = f" {norm(text)} "
+    return [alias for alias, _eid, _en in _alias_index() if f" {alias} " in t]

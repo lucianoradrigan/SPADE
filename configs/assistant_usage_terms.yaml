@@ -1,0 +1,111 @@
+# Spanish -> English interface vocabulary for "how do I…?" questions (AI-N55 v8, Luciano's D4 of 2026-12-14).
+#
+# A fixed table, written and reviewed by hand from the labels of SPADE's own controls (buttons, selectors, tabs:
+# src/driveflow/viz/views). It is never produced by the LLM, and it was written before the v8 request set. It only
+# bridges the user's Spanish words to the English words of the interface, so that assistant/usage.py can find the page
+# whose controls a question names. Page names and their Spanish names stay in assistant_synonyms.yaml.
+#
+# Keys are Spanish word stems (the first letters of the word, accents removed); values are English words of the
+# interface. A Spanish word matches a key of five or more letters when it starts with it, and a shorter key only when it
+# is the whole word ("red" is the grid, not "reducir"). The longest matching key wins.
+
+version: 1
+terms:
+  export: export
+  descarg: download
+  bajar: download
+  subo: upload
+  subir: upload
+  sube: upload
+  cargar: upload
+  cargo: upload
+  import: import
+  compar: compare
+  reconoc: acknowledge
+  reconoz: acknowledge
+  confirm: acknowledge
+  alert: alert
+  alarm: alert
+  filtr: filter
+  busc: search
+  encuentr: search
+  senal: signals
+  grafic: plot
+  espectr: spectrum
+  corrid: run
+  ejecucion: run
+  experiment: experiment
+  trabaj: job
+  cola: queue
+  registr: log
+  histori: history
+  model: model
+  clasific: classifier
+  promov: promoted
+  promocion: promoted
+  revert: roll back
+  versio: version
+  entren: training
+  sintoniz: tuning
+  ajust: tuning
+  ganan: gains
+  candidat: candidate
+  guard: save
+  polit: policy
+  limitac: limitations
+  limit: limitations
+  conocid: known
+  termin: finished
+  finaliz: finished
+  promovid: promoted
+  documentac: documentation
+  formato: formats
+  dato: data
+  datos: data
+  cita: cite
+  algoritm: algorithm
+  elegir: choose
+  elijo: choose
+  escog: choose
+  falla: fault
+  diagnost: diagnosis
+  ruid: noise
+  semill: seed
+  placa: board
+  microcontrol: microcontroller
+  despleg: deployment
+  codig: code
+  tutorial: tutorial
+  plant: plant
+  circuit: circuit
+  verific: check
+  monitor: monitoring
+  supervis: monitoring
+  estado: status
+  motor: motor
+  parametr: parameters
+  identific: identify
+  estim: estimator
+  convertidor: converter
+  carga: load
+  escalon: step
+  tension: voltage
+  voltaje: voltage
+  velocidad: speed
+  corriente: current
+  inversor: inverter
+  red: grid
+  agente: agent
+  episodi: episodes
+  refuerz: reinforcement
+  transfer: transfer
+  adapt: transfer
+  asistent: assistant
+  chat: chat
+  idioma: language
+  color: colour
+  tema: theme
+  inicio: overview
+  resumen: overview
+  diagrama: diagram
+  espacio: workspace
