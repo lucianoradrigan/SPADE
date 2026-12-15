@@ -109,7 +109,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
-                  "theory_classification_v7": True, "usage_cards": True}
+                  "theory_classification_v7": True, "usage_cards": True, "internal_names": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -117,7 +117,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
-              "theory_classification_v7": False, "usage_cards": False}
+              "theory_classification_v7": False, "usage_cards": False, "internal_names": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -858,6 +858,14 @@ class Agent:
             if first and first.strip() != res.text.strip():
                 self.trace.add("postprocess", what="usage_one_sentence", raw=res.text, shown=first)
                 res.text = first.strip()
+        if self.guards.get("internal_names") and res.text:  # AI-N63: internal tool names never reach the user
+            from driveflow.assistant import guardrails as gr
+
+            before = res.text
+            text, found = gr.strip_internal_names(res.text, lang)
+            if found:
+                res.text = text.strip() or EMPTY_FALLBACK
+                self.trace.add("postprocess", what="internal_names", raw=before, removed=found, shown=res.text)
         self._plant_cards(res)
 
     def _auto_propose(self, res: TurnResult, lang: str) -> bool:
