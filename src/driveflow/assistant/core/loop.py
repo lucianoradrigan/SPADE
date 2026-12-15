@@ -1017,7 +1017,10 @@ class Agent:
             missing = gr.unaccounted_values(self._turn_user_text, self.state.draft)
             self._unaccounted = missing
         uv_tail = ""
-        if missing and not self._proposed_this_turn() and not any(q.split()[0] in res.text for q in missing):
+        if missing and gr.asks_user(res.text or ""):
+            # A3 iteration 2: an unresolved relative phrase the answer already asks about is not named again
+            missing = [q for q in missing if not q.startswith("«")]
+        if missing and not self._proposed_this_turn() and not any(q.strip("«»").split()[0] in res.text for q in missing):
             before = res.text
             uv_tail = gr.USER_VALUES_TEXT[lang].format(vals=", ".join(missing), pl="n" if len(missing) > 1 else "")
             res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + uv_tail

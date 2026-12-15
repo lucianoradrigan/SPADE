@@ -229,18 +229,52 @@ def user_quantities(text: str) -> list:
     return [(float(m.group(1).replace(",", ".")), m.group(1), m.group(2)) for m in _USER_QTY.finditer(text or "") if not _NOT_UNIT.match(m.group(2))]
 
 
+def unaccounted_relatives(text: str, draft) -> list:
+    """PLAN_V040 A3, iteration 2 (Luciano 2026-12-15; the rest of AI-N62): the user's relative phrases ("al doble de la
+    velocidad nominal") whose value, factor x the motor's rating, no value of the draft equals. A phrase beyond the motor's
+    limit, or without a rating to resolve it, stays here: it blocks a proposal like an unused number."""
+    from driveflow.assistant import relative
+
+    vals = draft_numbers(draft)
+    out = []
+    for r in relative.find(text):
+        rated = None
+        try:
+            rated = draft.rated_speed() if r.kind == "speed" else draft.rated_torque()
+        except Exception:  # noqa: BLE001  no plant yet: the phrase cannot be resolved
+            rated = None
+        if rated is not None and any(math.isclose(v, r.factor * rated[0], rel_tol=1e-3) for v in vals):
+            continue
+        # a percentage of the rating kept as the user's own percentage (AI-N55: "50 % of rated load" stored as 50 %)
+        if any(math.isclose(v, x * sc, rel_tol=1e-3) for x, _raw, _u in user_quantities(r.phrase) for v in vals for sc in (1.0, 1e-2)):
+            continue
+        if r.phrase not in out:
+            out.append(r.phrase)
+    return out
+
+
+def _inside_relative(text: str, raw: str) -> bool:
+    """A quantity that is part of a relative phrase ("80 % of the rated speed") is judged as that phrase, not as a number."""
+    from driveflow.assistant import relative
+
+    return any(raw in r.phrase for r in relative.find(text))
+
+
 def unaccounted_values(text: str, draft) -> list:
-    """The user's quantities that no value of the draft equals (to 1e-3, after the scalings above)."""
+    """The user's quantities that no value of the draft equals (to 1e-3, after the scalings above), then (A3, iteration 2)
+    the user's relative phrases the draft does not hold (unaccounted_relatives)."""
     vals = draft_numbers(draft)
     out = []
     for x, raw, unit in user_quantities(text):
+        if _inside_relative(text, raw):
+            continue
         scales = (*_SCALES, 1e-2) if unit == "%" else _SCALES  # a percentage may be stored as a fraction
         if any((x == 0 and v == 0) or (x != 0 and math.isclose(v, x * s, rel_tol=1e-3)) for v in vals for s in scales):
             continue
         q = f"{raw} {unit}"
         if q not in out:
             out.append(q)
-    return out
+    return out + [f"«{p}»" for p in unaccounted_relatives(text, draft)]
 
 
 USER_VALUES_TEXT = {"es": "No usé {vals} de tu pedido. ¿A qué corresponde{pl} o qué valor prefieres?",
