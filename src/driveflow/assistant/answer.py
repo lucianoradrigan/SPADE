@@ -18,6 +18,7 @@ their values are shown by the proposal card (cards.py), not by the model's text.
 
 from __future__ import annotations
 
+import math
 import re
 
 from driveflow.assistant.glossary import ID_RE
@@ -173,11 +174,34 @@ def strip_draft_numbers(text: str, draft) -> tuple[str, int]:
     nums = draft_numbers(draft)
     if not nums:
         return text, 0
+    return _drop_units(text, lambda found: bool(found & nums))
+
+
+#: A3 iteration 3: a numbered-list marker ("2. ", "3) ") is layout, not a value; it becomes a bullet before the check
+_LIST_NUMBER = re.compile(r"^(\s*)\d+[.)]\s+", re.M)
+
+
+def _sourced(n: float, known: list) -> bool:
+    return any(math.isclose(n, k, rel_tol=1e-9, abs_tol=1e-12) for k in known)
+
+
+def strip_unsourced_numbers(text: str, known) -> tuple[str, int]:
+    """A3 iteration 3 (Luciano 2026-12-15): drop the whole sentences / lines with a number that is not among ``known`` (the
+    turn's facts, ``Ledger.known_numbers`` plus the cards and the draft), and the headers left without content. Numbered
+    list markers become bullets first. Returns (text, units removed); a kept unit is never shortened."""
+    known = list(known)
+    text = _LIST_NUMBER.sub(lambda m: m.group(1) + "- ", text or "")
+    return _drop_units(text, lambda found: any(not _sourced(n, known) for n in found))
+
+
+def _drop_units(text: str, bad) -> tuple[str, int]:
+    """Drop the units (sentences / lines) whose set of numbers makes ``bad`` true, the tables left without body rows and
+    the headers left without content (strip_draft_numbers' rules)."""
     us = units(text)
     keep = []
     for u, _sep in us:
         found = {n for n in (_num(x) for x in NUMBER_RE.findall(u)) if n is not None}
-        keep.append(not (found & nums))
+        keep.append(not (found and bad(found)))
     if all(keep):
         return text, 0
     # a markdown table whose body rows were all removed goes whole (its header row and |---| line too)

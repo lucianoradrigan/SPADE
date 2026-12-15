@@ -110,7 +110,8 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True,
-                  "draft_prefill": True, "draft_no_think": True, "unaccounted_retry": True, "internal_names": True}
+                  "draft_prefill": True, "draft_no_think": True, "unaccounted_retry": True, "internal_names": True,
+                  "ledger_numbers": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -119,7 +120,8 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False,
-              "draft_prefill": False, "draft_no_think": False, "unaccounted_retry": False, "internal_names": False}
+              "draft_prefill": False, "draft_no_think": False, "unaccounted_retry": False, "internal_names": False,
+              "ledger_numbers": False}
 #: AI-N55 v8, change 3: the tests written before the v8 script the model's own set_mode / describe_plant / update_draft calls
 #: and a thinking final call; they keep the earlier flow with these off (the v8 flow has its own tests)
 PRE_V8_FLOW = {"draft_prefill": False, "draft_no_think": False, "unaccounted_retry": False}
@@ -940,6 +942,19 @@ class Agent:
             if removed:
                 res.text = text or answer.SEE_PANEL[lang]
                 self.trace.add("postprocess", what="strip_draft_numbers", raw=raw, removed=removed, shown=res.text)
+        if self.guards.get("ledger_numbers") and not theory and res.text.strip():
+            # A3 iteration 3 (Luciano 2026-12-15, D2): every number of the text the user reads is in the turn's facts (the
+            # user's messages, the tool results: defaults, limits, draft values; the cards; the draft). A sentence with a
+            # number from nowhere is removed; an emptied answer gets the fixed text. Thinking stays off (draft_no_think).
+            # A theory answer, labelled as general background, is not SPADE's facts and is left whole.
+            card_text = json.dumps(res.cards, ensure_ascii=False, default=str)
+            known = self.state.ledger.known_numbers() + [n for n in (answer._num(x) for x in answer.NUMBER_RE.findall(card_text)) if n is not None]
+            known += list(answer.draft_numbers(self.state.draft))
+            before = res.text
+            text, removed = answer.strip_unsourced_numbers(res.text, known)
+            if removed:
+                res.text = text or (answer.SEE_PANEL[lang] if self.state.mode in ("configuration", "objective") else EMPTY_FALLBACK)
+                self.trace.add("postprocess", what="ledger_numbers", raw=before, removed=removed, shown=res.text)
         if v2:
             self._harness_v2(res, user_text, lang)
         if theory and res.text.strip() and not _GENERAL.search(res.text):

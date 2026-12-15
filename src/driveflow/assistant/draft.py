@@ -133,6 +133,23 @@ class Ledger:
                     continue
         return None
 
+    def known_numbers(self) -> list:
+        """A3 iteration 3 (Luciano 2026-12-15): every number the turn's facts hold: the user's messages (as written and as
+        quantities) and every tool result (defaults, limits, draft values, search hits). A number of SPADE's text that is
+        not here has no source."""
+        from driveflow.assistant import answer
+
+        out: list = []
+        for ev in self.items:
+            if ev.kind == "user":
+                out.extend(n for n in (answer._num(x) for x in answer.NUMBER_RE.findall(ev.text)) if n is not None)
+                out.extend(q.value for q in ev.quantities)
+            else:
+                out.extend(ev.numbers)
+                out.extend(n for n in (answer._num(x) for x in answer.NUMBER_RE.findall(json.dumps(ev.result, ensure_ascii=False, default=str)))
+                           if n is not None)
+        return out
+
     def percent_of_rated(self, si_value: float, rated: float) -> tuple[float, str] | None:
         """AI-N55 v6: (percentage, source) of a user's "N % of rated / del nominal" equal to si_value with this rated value."""
         for ev in reversed(self.items):
