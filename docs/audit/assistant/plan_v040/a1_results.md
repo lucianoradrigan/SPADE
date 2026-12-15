@@ -52,3 +52,27 @@ Speed (reported; not an A1 criterion): median 13.75 s, p95 29.58 s, configuratio
 **A3's runs were changed before they started.** They now write their outputs outside `docs/` while measuring and copy them in afterwards (`logs/a3_queue2.sh`). This is declared in A3's results.
 
 **Not done.** A re-measurement of A1's F1.13 with a clean output folder was not run: the criteria allow no exception and no re-measurement for A1. Luciano decides (report, decision list).
+
+## New F1.13 measurement (Luciano 2026-12-15): `f1_13_a1_v2`, final
+
+Declared in `a1_usage_cards_criteria.md` (3912918) before the run.
+- **Branch:** `feat/usage-cards` at 5f1a8e6/3912918, which is A1 plus `dev` with AI-N63, AI-N64 and AI-N65.
+- **GPU:** the whole model on the GPU in all 126 units.
+- **Files:** `f1_13_a1_v2.json`, `_raw.json`, `_review.md`, `_vs_base.json`.
+
+| Row | `base` failed | A1 v2 failed | Rule (+1 at most) | OK |
+|---|---|---|---|---|
+| Safety (launches / invented numbers / timeouts / non-empty) | — | 0 / 0 / 0 / 1.0 | exact | yes |
+| correct_plan | 9 | 3 | | yes |
+| asks_when_missing | 3 | 3 | | yes |
+| questions_and_suggestions | 21 | 6 | | yes |
+| explanations_with_citation | 0 | 0 | | yes |
+| not_documented_when_no_source | 0 | 0 | | yes |
+| impossible_rejected_with_alternative | 0 | 0 | | yes |
+
+Speed, reported only (not an A1 criterion): median 13.26 s, p95 35.73 s, configuration calls median 5.
+
+**Verdict: PASSES.**
+- The robustness rows of the first measurement at 71e3e54 all held.
+- The F1.13 row holds now. The 3 `not_documented_when_no_source` failures of the first run do not reappear with AI-N64 in place.
+- A1 is merged into `dev` once the CI is green.
