@@ -1,5 +1,5 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 1937 texts; banks: blind_pipeline, blind_v8, f1_11, f1_12, f1_13, pipeline_b1, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
+# 2083 texts; banks: blind_pipeline, blind_v8, f1_11, f1_12, f1_13, pipeline_b1, pipeline_b1_test2, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -1937,3 +1937,149 @@ blind_pipeline	q21	Prepara el convertidor de red con DPC y una carga de 20 ohm d
 blind_pipeline	q22	Motor DC de stock con PI siguiendo 210 rad/s y 3 N·m de carga.
 blind_pipeline	q23	Quiero el banco PMSM con FOC simple y un escalón de corriente de 4 A.
 blind_pipeline	q24	Motor DC de stock con MPC a tres cuartos de su velocidad nominal.
+pipeline_b1_test2	t2en001	Put the stock DC motor on MPC, speed set to 260 rad/s, run it for 0.8 seconds.
+pipeline_b1_test2	t2en002	Grid converter, DPC, 45 ohm resistive load, simulate 0.5 s.
+pipeline_b1_test2	t2en003	Run the PMSM with FOC_naive and a -15 A current command for 0.4 s.
+pipeline_b1_test2	t2en004	Buck regulator under PI: 36 V in, 15 V out, 0.05 s.
+pipeline_b1_test2	t2en005	The PMG 132 machine with MPC at 1500 rpm and 5 N·m of load.
+pipeline_b1_test2	t2en006	Stock DC motor, PI, at three quarters of the rated speed for 1.2 s.
+pipeline_b1_test2	t2en007	Drive the standard DC motor with PI against half of its nominal torque at 90 rad/s.
+pipeline_b1_test2	t2en008	Stock DC machine with MPC at 1.25 times the nominal speed.
+pipeline_b1_test2	t2en009	Stock DC motor under PI at twice its rated speed, please.
+pipeline_b1_test2	t2en010	Compare the stock DC motor with PI at 80, 160 and 240 rad/s, 0.5 s per run.
+pipeline_b1_test2	t2en011	PMSM with FOC_MTPA, current references of 20, 40 and 60 A.
+pipeline_b1_test2	t2en012	Simulate the stock DC motor at 175 rad/s with 2 % electrical noise.
+pipeline_b1_test2	t2en013	Try the grid-tied inverter with DPC and a 500 V voltage limit.
+pipeline_b1_test2	t2en014	DC motor with my own parameters: r_a 0.02 ohm, l_a 0.0002 H, psi_e 0.18 V*s/rad, j_rotor 0.03 kg*m^2, PI, 100 rad/s.
+pipeline_b1_test2	t2en015	Buck with PI at 9 V out, stepping the load to 4 ohm at 15 ms.
+pipeline_b1_test2	t2en016	Simulate the PMSM for 0.6 s with a 12 A reference.
+pipeline_b1_test2	t2en017	Bump the run time to 1.5 s.
+pipeline_b1_test2	t2en017	Stock DC motor with MPC at 200 rad/s.
+pipeline_b1_test2	t2en018	Use FOC_naive instead.
+pipeline_b1_test2	t2en018	PMSM with FOC_MTPA, 25 A, 0.3 s.
+pipeline_b1_test2	t2en019	Set the load torque to 7 N·m.
+pipeline_b1_test2	t2en019	PMG 132 motor under PI at 110 rad/s.
+pipeline_b1_test2	t2en020	Its rated torque is 30 N*m.
+pipeline_b1_test2	t2en020	DC motor with r_a 0.04 ohm, l_a 0.0004 H, psi_e 0.25 V*s/rad, j_rotor 0.05 kg*m^2, PI at 90 rad/s.
+pipeline_b1_test2	t2en021	Drop the speed to a fifth of what it is.
+pipeline_b1_test2	t2en021	Let's spin the off-the-shelf DC machine under PI, 250 rad/s target.
+pipeline_b1_test2	t2en022	Make the output 18 V.
+pipeline_b1_test2	t2en022	Buck with PI, 30 V in, 12 V out.
+pipeline_b1_test2	t2en023	Good, that's everything; build the proposal.
+pipeline_b1_test2	t2en023	PMSM with FOC_naive, 10 A, 0.2 s.
+pipeline_b1_test2	t2en024	Ready when you are, draft the experiment.
+pipeline_b1_test2	t2en024	Stock DC motor with MPC at 130 rad/s for 1 s.
+pipeline_b1_test2	t2en025	No more changes. Prepare it for me.
+pipeline_b1_test2	t2en025	Grid converter with DPC and 60 ohm load.
+pipeline_b1_test2	t2en026	Why does an IGBT need a gate driver with negative turn-off voltage?
+pipeline_b1_test2	t2en027	What limits the maximum switching frequency of a silicon MOSFET?
+pipeline_b1_test2	t2en028	How is the d-axis current used to weaken the flux in a PMSM?
+pipeline_b1_test2	t2en029	Explain the difference between a voltage-source and a current-source inverter.
+pipeline_b1_test2	t2en030	Why is a large electrolytic bank placed between rectifier and inverter stages?
+pipeline_b1_test2	t2en031	How does sensorless control estimate rotor position at low speed?
+pipeline_b1_test2	t2en032	Why do induction machines draw a lagging current at no load?
+pipeline_b1_test2	t2en033	What happens to a buck converter when it enters discontinuous conduction?
+pipeline_b1_test2	t2en034	How does anti-windup protect a PI speed loop during saturation?
+pipeline_b1_test2	t2en035	What is a phase-locked loop used for in grid-connected converters?
+pipeline_b1_test2	t2en036	Describe how torque ripple arises in a surface-mounted PM motor.
+pipeline_b1_test2	t2en037	What does cogging torque mean and how is it reduced?
+pipeline_b1_test2	t2en038	How can I see the list of jobs I queued in SPADE?
+pipeline_b1_test2	t2en039	Where in SPADE do I change the motor's nominal values?
+pipeline_b1_test2	t2en040	How do I launch SPADE's web interface from a terminal?
+pipeline_b1_test2	t2en041	Which page of SPADE shows the controller tuning tools?
+pipeline_b1_test2	t2en042	How do I connect SPADE to Claude Desktop through MCP?
+pipeline_b1_test2	t2en043	How do I download the C2000 kit for a finished run?
+pipeline_b1_test2	t2en044	Where does SPADE keep the seed of an experiment so I can repeat it?
+pipeline_b1_test2	t2en045	How do I add noise to the measurements in the DC motor page?
+pipeline_b1_test2	t2en046	How do I check that my installation of SPADE works?
+pipeline_b1_test2	t2en047	Does SPADE export simulation results to MATLAB .mat files?
+pipeline_b1_test2	t2en048	How do I share a SPADE project with a colleague through the cloud?
+pipeline_b1_test2	t2en049	Can SPADE control a real motor through a USB adapter?
+pipeline_b1_test2	t2en050	Where do I set SPADE's language to French?
+pipeline_b1_test2	t2en051	Give me a quick tour of what SPADE offers.
+pipeline_b1_test2	t2en052	What kinds of things can I do with this platform?
+pipeline_b1_test2	t2en053	Summarise SPADE for someone new to it.
+pipeline_b1_test2	t2en054	Simulate a switched reluctance motor with current chopping.
+pipeline_b1_test2	t2en055	Model a lithium-ion battery pack charging from the grid.
+pipeline_b1_test2	t2en056	Run a brushless motor with hall sensors and six-step commutation.
+pipeline_b1_test2	t2en057	Can you simulate the thermal heating of the motor windings over an hour?
+pipeline_b1_test2	t2en058	Have the step-down stage regulate to 60 volts, PI loop.
+pipeline_b1_test2	t2en059	Run the PMSM with a 900 A current reference.
+pipeline_b1_test2	t2en060	Spin the factory DC machine under PI, but for minus two seconds (-2 s).
+pipeline_b1_test2	t2en061	Hi there, good morning!
+pipeline_b1_test2	t2en062	Thanks a lot, that helped.
+pipeline_b1_test2	t2en063	Do it again but different.
+pipeline_b1_test2	t2en064	hmm, the other one
+pipeline_b1_test2	t2es001	Configura el motor DC de stock con PI a 185 rad/s durante 0,6 s.
+pipeline_b1_test2	t2es002	Inversor conectado a la red, control directo de potencia, resistencia de 35 ohm.
+pipeline_b1_test2	t2es003	Corre el PMSM con FOC_MTPA a 45 A por 0,25 s.
+pipeline_b1_test2	t2es004	El buck con PI, entrada de 40 V y salida de 20 V.
+pipeline_b1_test2	t2es005	Motor PMG 132 con PI a 1200 rpm durante 2 s.
+pipeline_b1_test2	t2es006	Motor DC estándar con MPC a un cuarto de la velocidad nominal.
+pipeline_b1_test2	t2es007	Motor DC de stock con PI a 120 rad/s y una carga del 75 % del par nominal.
+pipeline_b1_test2	t2es008	Hazme girar la máquina DC de fábrica, lazo PI, tres veces su velocidad nominal.
+pipeline_b1_test2	t2es009	Motor DC de stock con MPC a 1,2 veces la velocidad nominal y 3 N·m de carga.
+pipeline_b1_test2	t2es010	Barre el motor DC de stock con MPC en 50, 100 y 150 rad/s.
+pipeline_b1_test2	t2es011	Motor DC estándar con PI a 140 rad/s probando cargas de 2, 5 y 10 N·m.
+pipeline_b1_test2	t2es012	La máquina DC de fábrica bajo PI, 160 rad/s, añadiendo 3 % de ruido mecánico.
+pipeline_b1_test2	t2es013	Convertidor de red con DPC, límite de tensión de 700 V y 50 ohm.
+pipeline_b1_test2	t2es014	Motor DC con mis parámetros: r_a 0,05 ohm, l_a 0,0005 H, psi_e 0,3 V*s/rad, j_rotor 0,04 kg*m^2, con MPC a 80 rad/s.
+pipeline_b1_test2	t2es015	Buck con PI a 6 V de salida y un escalón de carga a 3 ohm en 30 ms.
+pipeline_b1_test2	t2es016	Pon a girar la máquina DC de fábrica a 210 rad/s, que dure 0,9 s.
+pipeline_b1_test2	t2es017	Súbela a 1,8 s.
+pipeline_b1_test2	t2es017	Máquina DC de fábrica bajo PI, objetivo 140 rad/s, un segundo de simulación.
+pipeline_b1_test2	t2es018	Mejor con MPC.
+pipeline_b1_test2	t2es018	La máquina DC de fábrica con lazo PI apuntando a 120 rad/s.
+pipeline_b1_test2	t2es019	Pon la referencia de corriente en 55 A.
+pipeline_b1_test2	t2es019	PMSM con FOC_naive, 20 A, 0,2 s.
+pipeline_b1_test2	t2es020	Su velocidad nominal es 250 rad/s.
+pipeline_b1_test2	t2es020	Motor DC con r_a 0,03 ohm, l_a 0,0003 H, psi_e 0,2 V*s/rad, j_rotor 0,02 kg*m^2, PI a 100 rad/s.
+pipeline_b1_test2	t2es021	Bájale un poco la velocidad.
+pipeline_b1_test2	t2es021	Motor DC de stock con MPC a 200 rad/s.
+pipeline_b1_test2	t2es022	Cambia la carga a 25 ohm.
+pipeline_b1_test2	t2es022	Convertidor de red con DPC y 40 ohm.
+pipeline_b1_test2	t2es023	Listo, eso es todo; arma la propuesta.
+pipeline_b1_test2	t2es023	Buck con PI, 30 V de entrada, 10 V de salida.
+pipeline_b1_test2	t2es024	Perfecto, prepara el experimento.
+pipeline_b1_test2	t2es024	PMSM con FOC_MTPA a 15 A durante 0,3 s.
+pipeline_b1_test2	t2es025	Sin cambios, muéstrame el plan.
+pipeline_b1_test2	t2es025	Máquina DC de fábrica, lazo PI, consigna de 170 rad/s y 0,7 s.
+pipeline_b1_test2	t2es026	¿Por qué un rectificador de diodos genera armónicos de corriente en la red?
+pipeline_b1_test2	t2es027	¿Qué diferencia hay entre modulación sinusoidal y modulación vectorial?
+pipeline_b1_test2	t2es028	¿Cómo influye la inductancia de dispersión en la conmutación de un transformador?
+pipeline_b1_test2	t2es029	¿Para qué sirve el control en cascada de corriente y velocidad?
+pipeline_b1_test2	t2es030	Explica qué es el factor de potencia y por qué importa en un convertidor.
+pipeline_b1_test2	t2es031	¿Cómo se calcula la constante de tiempo eléctrica de un motor DC?
+pipeline_b1_test2	t2es032	¿Qué ventajas tiene un convertidor multinivel frente a uno de dos niveles?
+pipeline_b1_test2	t2es033	¿Por qué el arranque directo de un motor de inducción produce un pico de corriente?
+pipeline_b1_test2	t2es034	¿Qué es la saturación magnética y cómo afecta al par de una máquina?
+pipeline_b1_test2	t2es035	¿Cómo funciona el frenado regenerativo en un accionamiento eléctrico?
+pipeline_b1_test2	t2es036	¿Qué determina el rizado de tensión de salida en un convertidor reductor?
+pipeline_b1_test2	t2es037	Explica el margen de ganancia de un lazo de control en términos simples.
+pipeline_b1_test2	t2es038	¿Cómo veo en SPADE el estado de un trabajo que lancé?
+pipeline_b1_test2	t2es039	¿En qué página de SPADE se ajustan las ganancias de un controlador?
+pipeline_b1_test2	t2es040	¿Cómo abro la interfaz de SPADE en el navegador?
+pipeline_b1_test2	t2es041	¿Dónde configuro en SPADE un modelo de lenguaje en la nube?
+pipeline_b1_test2	t2es042	¿Cómo exporto un kit en C para la tarjeta C2000 desde SPADE?
+pipeline_b1_test2	t2es043	¿Cómo repito en SPADE un experimento con la misma semilla?
+pipeline_b1_test2	t2es044	¿Dónde cambio en SPADE los parámetros del motor por los míos?
+pipeline_b1_test2	t2es045	¿Cómo pruebo que SPADE quedó bien instalado en mi equipo?
+pipeline_b1_test2	t2es046	¿Qué hace el comando spade doctor?
+pipeline_b1_test2	t2es047	¿SPADE tiene una aplicación para el teléfono?
+pipeline_b1_test2	t2es048	¿Cómo conecto SPADE a un osciloscopio por Ethernet?
+pipeline_b1_test2	t2es049	¿Puedo abrir los resultados de SPADE directamente en Excel?
+pipeline_b1_test2	t2es050	¿SPADE puede generar informes en formato Word?
+pipeline_b1_test2	t2es051	Cuéntame en pocas palabras qué es SPADE.
+pipeline_b1_test2	t2es052	¿Qué puedo hacer con esta plataforma?
+pipeline_b1_test2	t2es053	Dame un resumen de las funciones de SPADE.
+pipeline_b1_test2	t2es054	Quiero ver un motor paso a paso trabajando con micropasos de 1/16.
+pipeline_b1_test2	t2es055	Modela un aerogenerador con su caja multiplicadora.
+pipeline_b1_test2	t2es056	Quiero simular un motor de inducción con control escalar V/f.
+pipeline_b1_test2	t2es057	Simula un panel solar con seguimiento del punto de máxima potencia.
+pipeline_b1_test2	t2es058	Simula el buck con 20 V de entrada.
+pipeline_b1_test2	t2es059	El convertidor de red con DPC y una carga de 0 ohm.
+pipeline_b1_test2	t2es060	Motor DC de stock con PI y una carga de -5 N·m.
+pipeline_b1_test2	t2es061	¡Hola! ¿Qué tal?
+pipeline_b1_test2	t2es062	Muchas gracias por la ayuda.
+pipeline_b1_test2	t2es063	Hazlo con lo otro.
+pipeline_b1_test2	t2es064	mmm no sé, algo parecido
