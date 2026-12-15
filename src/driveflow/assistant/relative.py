@@ -66,10 +66,17 @@ def _kind(text: str, start: int, end: int) -> str | None:
     return None
 
 
-def find(text: str) -> list:
+#: "30 % load" / "carga del 30 %": a percentage of the load is a share of the rated torque even without "rated" (only when the
+#: caller asks for it: load_percent=True; the pipeline engine does, the agent's prefill keeps its earlier rule)
+_LOAD_PCT = re.compile(_NUM + r"\s*(?:%|percent\b|por\s*ciento\b)\s+(?:of\s+)?(?:load|de\s+carga)\b|\bcarga\s+(?:del?\s+)?" + _NUM + r"\s*%", re.I)
+
+
+def find(text: str, load_percent: bool = False) -> list:
     """Each relative value of the text (in order), with its kind, factor and the phrase it came from."""
     text = text or ""
     spans = []
+    if load_percent:
+        spans += [(m.start(), m.end(), float((m.group(1) or m.group(2)).replace(",", ".")) / 100.0, "torque", True) for m in _LOAD_PCT.finditer(text)]
     for rx, factor in _WORDS:
         spans += [(m.start(), m.end(), factor) for m in rx.finditer(text)]
     spans += [(m.start(), m.end(), float(m.group(1).replace(",", "."))) for m in _TIMES.finditer(text)]
@@ -77,11 +84,11 @@ def find(text: str) -> list:
     spans += [(m.start(), m.end(), 1.0, "speed") for m in _AT_RATED.finditer(text)]
     spans += [(m.start(), m.end(), 1.0, "torque") for m in _FULL_TORQUE.finditer(text)]  # the phrase names its own kind
     out, taken = [], []
-    for start, end, factor, *own in sorted(x if len(x) == 4 else (*x, None) for x in spans):
+    for start, end, factor, *own in sorted((*x, None, False)[:5] if len(x) == 3 else ((*x, False) if len(x) == 4 else x) for x in spans):
         if any(a < end and start < b for a, b in taken):  # "three quarters" is not also "a quarter"
             continue
         window = text[max(0, start - BEFORE):end + AFTER]
-        if not _RATING.search(window) or factor <= 0:
+        if (not own[1] and not _RATING.search(window)) or factor <= 0:
             continue
         kind = own[0] or _kind(text, start, end)
         if kind is None:
@@ -109,7 +116,7 @@ class Unresolved:
     why: str  # "no rating to resolve it" / "beyond the motor's speed limit 400"
 
 
-def resolve(text: str, described: dict, taken: set | frozenset = frozenset()) -> tuple[list, list]:
+def resolve(text: str, described: dict, taken: set | frozenset = frozenset(), load_percent: bool = False) -> tuple[list, list]:
     """The single resolver of relative values (Luciano 2026-12-15), shared by the agent's prefill (prefill.ops_for) and the
     pipeline's extractor: each phrase of ``find(text)`` becomes factor x the stock motor's rating from ``describe_plant``
     (``described``), or stays unresolved when the plant has no such field or rating, the field is already ``taken``, or the
@@ -117,7 +124,7 @@ def resolve(text: str, described: dict, taken: set | frozenset = frozenset()) ->
     stock = described.get("stock_motor") or {}
     names = {f["name"] for f in described.get("fields") or []}
     used, done, left = set(taken), [], []
-    for r in find(text):
+    for r in find(text, load_percent=load_percent):
         field = FIELD[r.kind]
         key = {"speed": "omega", "torque": "torque"}[r.kind]
         rated = (stock.get("nominal_values") or {}).get(key)
