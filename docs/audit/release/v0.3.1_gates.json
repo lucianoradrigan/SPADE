@@ -1,0 +1,118 @@
+{
+  "label": "v0.3.1",
+  "commit": "722b065d1394985aee3876efcf7aedd6fb1aea5c",
+  "branch": "release/v0.3.1",
+  "previous_tag": "v0.3.0",
+  "started": "2026-12-15T09:00:26-03:00",
+  "finished": "2026-12-15T09:40:10-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.3.1 --branch release/v0.3.1 --out /mnt/datos/spade/r1207/logs/gates_v031 --work /mnt/datos/spade/r1207/logs/gates_v031/raw",
+  "gates": [
+    {
+      "gate": "G1",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider -rx",
+      "summary": "2423 passed, 84 skipped, 9 xfailed, 519 warnings in 1908.48s (0:31:48)",
+      "time": "2026-12-15T09:32:20-03:00",
+      "exit_code": 0,
+      "xfail_without_finding": []
+    },
+    {
+      "gate": "G2",
+      "status": "pass",
+      "command": "scripts/smoke_test.py --launch",
+      "summary": "2026-12-15 09:32:23.737 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.",
+      "time": "2026-12-15T09:32:27-03:00",
+      "exit_code": 0
+    },
+    {
+      "gate": "G3",
+      "status": "pass",
+      "command": "gh run list --workflow tests.yml --commit 722b065d1394985aee3876efcf7aedd6fb1aea5c --limit 5 --json databaseId,status,conclusion",
+      "summary": "run 49416938179: 8/8 jobs success",
+      "time": "2026-12-15T09:32:31-03:00",
+      "run": 49416938179,
+      "jobs": {
+        "smoke (macos-latest, 3.12)": "success",
+        "pytest (3.11)": "success",
+        "gui-browser (windows-latest, 3.12)": "success",
+        "pytest (3.12)": "success",
+        "gui-browser (macos-latest, 3.12)": "success",
+        "smoke (windows-latest, 3.12)": "success",
+        "smoke (ubuntu-latest, 3.12)": "success",
+        "gui-browser (ubuntu-latest, 3.12)": "success"
+      }
+    },
+    {
+      "gate": "G4",
+      "status": "pass",
+      "command": "fresh clone; smoke --launch; every page in Chrome (Playwright)",
+      "summary": "commit 722b065: smoke ok; 18/18 pages without exception",
+      "time": "2026-12-15T09:34:45-03:00",
+      "fresh": {
+        "commit": "722b065",
+        "data_absent": true,
+        "workspace_absent": true,
+        "smoke": "external/xla/xla/stream_executor/cuda/cuda_status.cc:50"
+      },
+      "failing_pages": []
+    },
+    {
+      "gate": "G5",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider --run-llm -m llm tests/ + one real turn in Chrome (Playwright)",
+      "summary": "LLM tests: 2 passed, 2514 deselected in 28.92s; browser turn: messages=3 after 14 s; avatar svg=1 idle=1 wave=1 thinking=1 counter=1 talk=1; reduced-motion still=1 counter=1; model on the GPU in all 14 readings with it loaded (/api/ps every 5 s)",
+      "time": "2026-12-15T09:35:57-03:00",
+      "residency": {
+        "before": {
+          "waited_s": 2.4,
+          "attempts": [
+            {
+              "t_s": 2.4,
+              "placement": "gpu",
+              "gpu_fraction": 1.0
+            }
+          ]
+        },
+        "n_readings": 14,
+        "placements": {
+          "gpu": 14
+        },
+        "min_gpu_fraction": 1.0,
+        "status": "valid",
+        "valid": true
+      }
+    },
+    {
+      "gate": "G6",
+      "status": "pass",
+      "command": "AppTest: every selectable classifier x (80.0, 150.0, 220.0, 300.0, 350.0) rad/s (healthy, defaults) + default sample in Chrome",
+      "summary": "60/60 cases as expected; browser: default prediction=True box=False; 350 rad/s box=True prediction=False",
+      "time": "2026-12-15T09:40:10-03:00",
+      "failing": []
+    },
+    {
+      "gate": "G7",
+      "status": "pass",
+      "command": "git diff --stat v0.3.0 722b065d1394985aee3876efcf7aedd6fb1aea5c -- tests/test_datagen.py tests/test_scml_system_regression.py tests/test_patch3_regression.py tests/test_r2_sensitivity_regression.py tests/data",
+      "summary": "unchanged since v0.3.0",
+      "time": "2026-12-15T09:40:10-03:00"
+    },
+    {
+      "gate": "G8",
+      "status": "pass",
+      "command": "git grep -l /home/ 722b065d1394985aee3876efcf7aedd6fb1aea5c -- *.py *.yaml *.toml *.sh",
+      "summary": "none outside the documented files",
+      "time": "2026-12-15T09:40:10-03:00",
+      "allowed": {
+        "scripts/fmu/om.sh": "documents where OpenModelica is found on the author's machine (comment)",
+        "scripts/release_gates.py": "this list and the G8 pattern",
+        "tests/compat/test_smoke.py": "asserts that no home path leaks into the output",
+        "tests/runs/test_store.py": "asserts that a home path is rejected"
+      },
+      "offending": []
+    }
+  ],
+  "all_pass": true
+}
