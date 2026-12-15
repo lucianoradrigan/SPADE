@@ -366,3 +366,46 @@ def asks_user(text: str) -> bool:
     """A question mark, or a request to the user in the imperative (AI-N58)."""
     t = text or ""
     return "?" in t or "¿" in t or bool(ASKS_IMPERATIVE.search(t))
+
+
+#: AI-N63 (PLAN_V040 A2): the assistant's internal tool names never reach the user. Each is replaced by what it does; a
+#: sentence that only makes sense with the name (it is the subject of a call, "call explain_spade(...)") is removed.
+INTERNAL_NAMES = {
+    "explain_spade": {"en": "SPADE's description", "es": "la descripción de SPADE"},
+    "search_docs": {"en": "SPADE's documentation", "es": "la documentación de SPADE"},
+    "recommend_plant": {"en": "SPADE's plant list", "es": "la lista de plantas de SPADE"},
+    "describe_plant": {"en": "the plant's description", "es": "la descripción de la planta"},
+    "describe_tunable": {"en": "the list of tunable controllers", "es": "la lista de controladores sintonizables"},
+    "suggest_value": {"en": "a suggested value", "es": "un valor sugerido"},
+    "update_draft": {"en": "the draft", "es": "el borrador"},
+    "validate_draft": {"en": "the draft check", "es": "la revisión del borrador"},
+    "estimate_cost": {"en": "the cost estimate", "es": "la estimación de costo"},
+    "propose_experiments": {"en": "the proposal", "es": "la propuesta"},
+    "propose_tuning": {"en": "the tuning proposal", "es": "la propuesta de sintonía"},
+    "run_experiments": {"en": "the Run button", "es": "el botón Run"},
+    "run_tuning": {"en": "the Run button", "es": "el botón Run"},
+    "get_job_status": {"en": "the job's status", "es": "el estado del trabajo"},
+    "summarize_results": {"en": "the results summary", "es": "el resumen de resultados"},
+    "update_objective": {"en": "the tuning objective", "es": "el objetivo de sintonía"},
+    "check_requirements": {"en": "the requirements check", "es": "la revisión de requisitos"},
+    "set_mode": {"en": "the conversation mode", "es": "el modo de la conversación"},
+}
+_INTERNAL = re.compile(r"`?\b(" + "|".join(sorted(map(re.escape, INTERNAL_NAMES), key=len, reverse=True)) + r")\b(\s*\([^)\n]{0,200}\))?`?")
+#: a sentence that tells the user to call a tool, or describes the assistant calling one
+_CALL_SENTENCE = re.compile(r"\b(call|calling|called|invoke|use the tool|tool call|llama(r|ndo)? a|invoca|herramienta)\b", re.I)
+
+
+def strip_internal_names(text: str, lang: str) -> tuple[str, list]:
+    """(text without internal tool names, the names found). A call written as code ("explain_spade(topic=...)") or a
+    sentence about calling a tool is removed; any other mention is replaced by what the tool does, in ``lang``."""
+    found = [m.group(1) for m in _INTERNAL.finditer(text or "")]
+    if not found:
+        return text, []
+    lang = lang if lang in ("en", "es") else "en"
+
+    def drop(u: str) -> bool:
+        return any(m.group(2) for m in _INTERNAL.finditer(u)) or bool(_INTERNAL.search(u) and _CALL_SENTENCE.search(u))
+
+    kept, _ = _filter_units(text, drop)
+    kept = _INTERNAL.sub(lambda m: INTERNAL_NAMES[m.group(1)][lang], kept)
+    return kept, found
