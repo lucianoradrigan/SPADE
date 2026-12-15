@@ -18,19 +18,19 @@ def test_confirm_comes_only_from_the_interface():
     assert router.route("yes", router.Context(has_proposal=True, confirmed_how="button")).intent == "confirm"
     # even a model that answers confirm cannot produce it
     bad = json.dumps({"intent": "confirm", "confidence": 1})
-    r = router.route("hmm, whatever you think", router.Context(), cassette(bad, bad))
+    r = router.route("whatever you think is best", router.Context(), cassette(bad, bad))
     assert r.intent == "clarify"
 
 
 def test_invalid_json_is_retried_once_then_clarify():
-    r = router.route("hmm, whatever you think", router.Context(), cassette("not json", "{\"intent\": \"theory\"}"))
+    r = router.route("whatever you think is best", router.Context(), cassette("not json", "{\"intent\": \"theory\"}"))
     assert r.intent == "clarify" and r.llm_calls == 2 and r.by == "llm_invalid"
-    r = router.route("hmm, whatever you think", router.Context(), cassette("not json", json.dumps({"intent": "theory", "confidence": 0.9})))
+    r = router.route("whatever you think is best", router.Context(), cassette("not json", json.dumps({"intent": "theory", "confidence": 0.9})))
     assert r.intent == "theory" and r.llm_calls == 2
 
 
 def test_low_confidence_is_clarify():
-    r = router.route("hmm, whatever you think", router.Context(), cassette(json.dumps({"intent": "configure", "confidence": 0.2})))
+    r = router.route("whatever you think is best", router.Context(), cassette(json.dumps({"intent": "configure", "confidence": 0.2})))
     assert r.intent == "clarify"
 
 

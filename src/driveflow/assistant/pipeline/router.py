@@ -80,6 +80,10 @@ _OUT_OF_SCOPE = re.compile(r"\b(thermal|t[eé]rmic\w*|batter\w*|bater[ií]\w*|dr
 _THEORY_START = re.compile(r"^\W*(what|why|how (does|do|is|are|can a|can an)|which|explain|describe|define|"
                            r"qu[eé]|q|por ?qu[eé]|c[oó]mo (se|funciona|elige|produce|desacopla|act[uú]a|influye|afecta)|cu[aá]l|de qu[eé]|para (qu[eé]|q)|explica|expl[ií]came)\b", re.I)
 _VAGUE = re.compile(r"^\W*(what about|and the other|y el otro|y la otra|the other one|lo de antes|do the thing|same as)\b", re.I)
+#: too vague to act on when nothing is being prepared: a pronoun with no referent, a hesitation, a bare comparative
+_NO_REFERENT = re.compile(r"\b(simulate it|run it|do it|do that|use it|sim[uú]lalo|c[oó]rrelo|hazlo|hacerlo|haz eso|eso)\b", re.I)
+_HESITATION = re.compile(r"^\W*(h+m+|m{2,}|not sure|no s[eé]|maybe|quiz[aá]s|i don'?t know|ni idea)\b", re.I)
+_BARE_COMPARATIVE = re.compile(r"^\W*(faster|slower|more|less|bigger|smaller|m[aá]s r[aá]pido|m[aá]s lento|m[aá]s|menos)\W*$", re.I)
 _YOU = _rx("you", "your", "t[uú]", "puedes", "usted")
 _NEGATIVE_TIME = re.compile(r"\b(minus|negative|menos|negativ[oa]s?)\s+\w+\s+(seconds?|segundos?|s|ms)\b", re.I)
 
@@ -169,6 +173,11 @@ def rules(text: str, ctx: Context) -> str | None:
         return "conversation"
     if _OVERVIEW.search(t):
         return "overview"
+    if not (ctx.has_draft or ctx.has_proposal or ctx.earlier) and not _plant_matches(t) and (
+            _HESITATION.search(t) or _BARE_COMPARATIVE.match(t) or (_NO_REFERENT.search(t) and len(t.split()) <= 6)):
+        return "clarify"
+    if _HESITATION.search(t) and len(t.split()) <= 4:
+        return "clarify"
     question = bool(_QUESTION.search(t))
     plants = _plant_matches(t)
     sim = bool(_SIM_VERB.search(t))
@@ -207,7 +216,8 @@ Intents:
 - not_documented: asks about a SPADE feature, setting or integration that may not exist;
 - conversation: greetings, thanks, goodbyes;
 SPADE's documented features (README.md): GUI pages (Overview, Experiment Runs with run history and export, DC Motor with fault injection, PMSM / FOC, VSC / DPC, DC-DC Converters, PLECS Plant Studio, Tuning Studio, RL Lab, AI Diagnostics, Transfer Learning, Edge Deployment with C export for C2000 boards, Model Registry, Assistant, Monitoring, Alert History, Documentation, Algorithm Guide); the `spade` command line; the MCP server for Claude Code; seeds; jobs; local and cloud models for the assistant. A question about one of these is spade_usage; a feature or integration not in this list is not_documented.
-- clarify: too vague to act on.
+- clarify: too vague to act on: it refers to "it" or "that" with nothing earlier to refer to, hesitates, or asks something
+  without saying what (a greeting or thanks is conversation, not clarify).
 confidence: how sure you are, 0 to 1."""
 
 
