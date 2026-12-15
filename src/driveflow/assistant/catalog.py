@@ -216,6 +216,20 @@ def search_docs(state: SessionState, query: str) -> dict:
                 if h not in first:
                     first.append(h)
     hits = (first + [h for h in hits if h not in first])[:MAX_HITS]
+    translated = None
+    if not hits and not extra:
+        # Round 2026-12-15, T3.2 (D4): when the query's own words find nothing, its words mapped through the pipeline's
+        # glossary (search_glossary.py; Spanish -> the documentation's English, paraphrases -> its own words) are searched.
+        # The relevance threshold is _ranked's own: a paragraph must hold COVERAGE of the translated query's terms. Only
+        # when a Spanish word was translated, and not when SPADE's map already expands the query.
+        from driveflow.assistant import search_glossary
+
+        for tq in search_glossary.translated(query):
+            if distinctive_terms(tq):
+                hits = _ranked(distinctive_terms(tq))
+                if hits:
+                    translated = tq
+                    break
     if extra:
         more = []
         for q in extra:  # the map's own entry first: it is generated from the code
@@ -229,6 +243,8 @@ def search_docs(state: SessionState, query: str) -> dict:
     out["distinctive_terms"] = terms
     if extra:
         out["expanded_with"] = extra
+    if translated:
+        out["translated_with"] = translated
     return out
 
 
