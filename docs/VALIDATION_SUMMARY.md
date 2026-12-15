@@ -758,5 +758,8 @@ Everything SPADE produces is simulated. Details and evidence: `AI_TECHNICAL_AUDI
 | AI-N59 | Medium | After `git pull` from v0.3.0, a leftover `viz/pages/__pycache__/` makes `/assistant`, opened as the first URL, show "Page not found" with the chat inert. G4's fresh clone does not see it | Open (2026-12-14); correction before v0.3.1 (Luciano's D2) |
 | AI-N60 | Low | G5's avatar test can record a turn as ending in "thinking" although the avatar returned to rest (a test defect) | Open (2026-12-14); correction before v0.3.1, test only |
 | AI-N61 | Low | Turns answered without a model call are marked invalid by the AI-N48 residency check | Open (2026-12-14); its own validity rule in the v8 |
+| AI-N62 | Medium | With v8's prefill, the model proposes defaults for relative values ("double the rated speed", "25 % of rated torque") and sometimes changes language | Open (2026-12-14, §13.35); v8 not merged; correction in `feat/fast-config` |
+| AI-N63 | Low | Internal tool names reach the answer text; the "names without a source" instrument ignores SPADE's runtime notes | Open (2026-12-14, §13.36); internal-name filter in `feat/AI-N63-internal-names` |
+| S-25 | Low | macOS CI jobs cancelled by GitHub's runner capacity (not a code defect); `SIMULATION_STABILITY_REPORT.md` §6 | Open (2026-12-14); workflow unchanged, cancelled jobs re-run before merging |
 
-**Next free IDs: S-25 and AI-N62.**
+**Next free IDs: S-26 and AI-N64.**

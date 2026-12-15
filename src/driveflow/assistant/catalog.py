@@ -32,9 +32,12 @@ MAX_HITS = 5
 #: AI-N30 (2026-11-08): the harness-fix evidence quotes F1.11's requests too.
 #: docs/archive/: superseded documents (decision C4, 2026-11-09) must not be cited as SPADE's current state.
 #: docs/planning/ (AI-N55, 2026-12-07): plans, not SPADE's current state; one of them quotes the assistant's system prompt.
-#: AI-N55 v7 (2026-12-09): the robustness, model-selection and retraining reports quote the evaluation requests and their
-#: expected answers (results_v6 names the page s06 asks for); searching them would leak the evaluation into the answers.
-EXCLUDED_DOCS = re.compile(r"docs/audit/assistant/(f1_1|ai_n30_|ai_n55_|model_selection_|platform_retrain)|docs/archive/|docs/planning/")
+#: AI-N64 (2026-12-15): every measurement (assistant benchmarks, release gates, simulation audits) writes under docs/audit/,
+#: and A1's F1.13 found the model's own earlier answers quoted in a review file written there by the previous run. The
+#: whole docs/audit/ tree is therefore outside the index: no measurement writes into a path search_docs reads
+#: (tests/assistant/test_ai_n64_index_pollution.py fails if one does).
+MEASUREMENT_DIR = "docs/audit/"
+EXCLUDED_DOCS = re.compile(r"docs/audit/|docs/archive/|docs/planning/")
 #: AI-N55: what the model is told when the catalog has no entry (general theory may be explained, labelled as such)
 NOT_IN_CATALOG_NOTE = ("not documented in SPADE's catalog. If the question is about SPADE itself (a feature, page, plant or result), say you do not have it "
                        "documented; search_docs may find a mention. If it is general engineering theory (e.g. how FOC or MPC works), you may explain "

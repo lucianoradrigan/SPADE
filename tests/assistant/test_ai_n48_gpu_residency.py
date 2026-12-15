@@ -165,7 +165,7 @@ def test_the_benchmark_leaves_invalid_runs_out_of_the_score():
 
 def test_the_benchmark_records_residency_and_waits_between_blocks():
     src = (ROOT / "experiments/report_f1_11_benchmark.py").read_text(encoding="utf-8")
-    assert '"gpu_residency": {**hardware.residency_verdict(log), "readings": log}' in src
+    assert '"gpu_residency": {**hardware.residency_verdict(log, model_calls_of(turns)), "readings": log}' in src  # AI-N65
     assert "hardware.wait_for_vram_release(" in src and '"vram_waits"' in src
     assert 'if not is_invalid(r)}' in src  # --resume runs the invalid conversations again
 

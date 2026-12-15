@@ -44,6 +44,9 @@ PARTIAL_GPU_WARNING = "Model partially on CPU: assistant quality degrades signif
 INVALID_PARTIAL_OFFLOAD = "invalid: partial GPU offload"
 INVALID_CPU = "invalid: model on the CPU"
 INVALID_UNKNOWN = "invalid: GPU residency unknown"
+#: AI-N65 (2026-12-15): a conversation that made no model call has nothing whose residency could matter (an engine that
+#: answers from rules, fixed texts or reviewed entries); it is neither valid-by-GPU nor invalid.
+NOT_APPLICABLE_NO_CALL = "not applicable: no model call"
 
 
 def cpu_only_detail() -> str:
@@ -120,14 +123,20 @@ def warning_for(info: dict) -> str | None:
 
 
 # ------------------------------------------------------------------------------------------- AI-N48: GPU residency
-def residency_verdict(samples: list[dict] | None) -> dict:
+def residency_verdict(samples: list[dict] | None, model_calls: int | None = None) -> dict:
     """Whether a run had the whole model on the GPU, from the ``/api/ps`` readings taken during it.
 
     Readings where the model was not loaded (``unknown``) are ignored. The run is ``valid`` only when at least one
     reading has the model loaded and every such reading is ``gpu``. ``samples`` None means the client is not a local
-    Ollama model (a cloud provider or a cassette): ``not applicable``."""
+    Ollama model (a cloud provider or a cassette): ``not applicable``.
+
+    AI-N65: ``model_calls == 0`` (the caller counted the model calls of the run and there were none) with no reading of
+    the model loaded gives :data:`NOT_APPLICABLE_NO_CALL`, counted as valid. ``model_calls`` None (not counted, e.g. the
+    G5 monitor) keeps the rule of AI-N48 unchanged: no loaded reading is invalid."""
     if samples is None:
         return {"status": "not applicable", "valid": True, "n_readings": 0, "placements": {}, "min_gpu_fraction": None}
+    if model_calls == 0 and not any(s.get("placement") in ("gpu", "partial", "cpu") for s in samples):
+        return {"status": NOT_APPLICABLE_NO_CALL, "valid": True, "n_readings": len(samples), "placements": {}, "min_gpu_fraction": None}
     counts: dict = {}
     for s in samples:
         k = s.get("placement", "unknown")
