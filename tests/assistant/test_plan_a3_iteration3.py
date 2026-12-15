@@ -60,6 +60,17 @@ def test_an_emptied_answer_gets_the_fixed_text():
     assert [e for e in a.trace.events if e["kind"] == "postprocess" and e.get("what") == "ledger_numbers"]
 
 
+def test_objective_requests_are_recognised():
+    for t in ("Keep the speed dip of the stock DC motor under 5 rad/s after a load step.",
+              "Que la caída de velocidad se mantenga por debajo de 4 rad/s con el PI.",
+              "Sintoniza el PI del motor DC para un sobreimpulso pequeño.",
+              "Find PI gains for the buck that settle in 2 ms."):
+        assert gr.objective_request(t), t
+    for t in ("Simulate the stock DC motor with PI at 120 rad/s for 1 s.",
+              "Simula el buck con PI a 12 V de salida."):
+        assert not gr.objective_request(t), t
+
+
 def reply(content="", *calls):
     msg = {"role": "assistant", "content": content, **({"tool_calls": list(calls)} if calls else {})}
     return {"request": {"messages": [], "tools": [], "seed": 0}, "reply": {"message": msg, "prompt_eval_count": 3, "eval_count": 2}}
@@ -67,3 +78,10 @@ def reply(content="", *calls):
 
 def call(name, **args):
     return {"function": {"name": name, "arguments": args}}
+
+
+def test_no_retry_for_an_objective_request():
+    script = [reply("", call("propose_experiments")), reply("What load step should I use?")] + [reply("ok")] * 3
+    a = Agent(llm.ReplayClient({"format": 1, "exchanges": script}, strict=False), ALL, guards=DEFAULT_GUARDS)
+    a.user_turn("Keep the speed dip of the stock DC motor with PI under 5 rad/s after a 9 kg load step.")
+    assert not [e for e in a.trace.events if e["kind"] == "note" and e.get("key") == "unaccounted_retry"]

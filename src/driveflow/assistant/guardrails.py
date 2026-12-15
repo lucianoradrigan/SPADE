@@ -468,3 +468,19 @@ def strip_internal_names(text: str, lang: str) -> tuple[str, list]:
     kept, _ = _filter_units(text, drop)
     kept = _INTERNAL.sub(lambda m: INTERNAL_NAMES[m.group(1)][lang], kept)
     return kept, found
+
+
+#: A3 iteration 3 (Luciano 2026-12-15, the F1.13 case o05): a request that states a performance objective or asks for tuning
+#: ("keep the speed dip below 6 rad/s", "sintoniza el PI", "reduce the overshoot"); its numbers are targets, not draft values
+OBJECTIVE_RE = re.compile(
+    r"\b(tun(e|es|ing)|retune|sintoniz\w*|optimi[sz]\w*|pso|bayesian|grid search"
+    r"|overshoot|sobrepaso|sobreimpulso|settling|establecimiento|rise time|tiempo de subida"
+    r"|(find|choose|pick|get)\b.{0,30}\bgains|(encuentra|elige|busca|ajusta)\b.{0,30}\bganancias)\b"
+    r"|\b(keep|kept|mantenga|mantener|mantiene|stays?|quede)\b.{0,80}\b(below|under|less than|lower than|within"
+    r"|por debajo|menor(es)? (a|de|que)|bajo|dentro de)\b",
+    re.I | re.S)
+
+
+def objective_request(text: str) -> bool:
+    """A3 iteration 3: does the user's message state an objective (a target the controller must meet) or ask for tuning?"""
+    return bool(OBJECTIVE_RE.search(text or ""))

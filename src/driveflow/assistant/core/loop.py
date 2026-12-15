@@ -128,6 +128,7 @@ PRE_V8_FLOW = {"draft_prefill": False, "draft_no_think": False, "unaccounted_ret
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
+from driveflow.assistant.guardrails import objective_request as gr_objective  # noqa: E402
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
     "final": "Stop calling tools. Answer the user now, in their language, with what you already have; say what is missing.",
@@ -548,8 +549,11 @@ class Agent:
                 worked = any(n not in ("set_mode", "explain_spade", "search_docs", "recommend_plant", "describe_plant", "describe_tunable", "suggest_value")
                              for n in self._turn_counts)
                 if (self.guards.get("unaccounted_retry") and "unaccounted_retry" not in nudged and getattr(self, "_unaccounted", None)
-                        and self.state.mode in ("configuration", "objective") and self.state.proposal is None
-                        and not all(q.startswith("«") for q in self._unaccounted)):
+                        and self.state.mode == "configuration" and self.state.proposal is None
+                        and not all(q.startswith("«") for q in self._unaccounted)
+                        and not gr_objective(getattr(self, "_turn_user_text", ""))):
+                    # A3 iteration 3 (o05): not in objective mode and not for a request that states an objective or asks
+                    # for tuning: its numbers are targets, and the retry pushed them into the configuration draft
                     # PLAN_V040 A3, iteration 2 (Luciano 2026-12-15): one more model call to record the user's numbers when a
                     # proposal was refused for them; unresolved relative phrases alone are asked, not retried
                     nudged.add("unaccounted_retry")
