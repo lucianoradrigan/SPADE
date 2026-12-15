@@ -81,6 +81,34 @@ def template(facts, lang: str) -> str:
                     refused="; ".join(r["error"] for r in facts.refused) or "out of range")
 
 
+#: AI-N66 (Luciano 2026-12-15): claims of an action. The text may claim one only when the turn's facts contain it; otherwise the
+#: deterministic template is used. B8 found "the simulation will start automatically" after a question, with nothing launched.
+ACTION_CLAIMS = {
+    "launch": re.compile(
+        r"\b(will|is going to|are going to|gonna|has been|have been|was|were|now|then|I'?ll|I will|I have|I'?ve|we'?ll|we will)\s+"
+        r"(be\s+|automatically\s+)?(launch|start|run|begin|execut|kick)\w*|\b(start|launch|run|begin)(s|ed)?\s+automatically\b|"
+        r"\b(launched|started|executed)\b|"
+        r"\bse\s+(iniciar[aá]|lanzar[aá]|ejecutar[aá]|comenzar[aá]|empezar[aá]|correr[aá])\b|"
+        r"\b(he|hemos|ha|han|se\s+ha|se\s+han)\s+(lanzado|iniciado|ejecutado|comenzado|empezado|corrido)\b|"
+        r"\b(iniciar[eé]|lanzar[eé]|ejecutar[eé]|comenzar[eé]|empezar[eé]|correr[eé])\b|"
+        r"\b(inicia|comienza|empieza|arranca)\s+autom[aá]ticamente\b", re.I),
+    "save": re.compile(r"\b(saved|will save|I'?ll save|I have saved|guard[eé]\b|guardado|guardar[eé]|guardar[aá]|se\s+guard[oó])", re.I),
+    "change": re.compile(
+        r"\b(I|we)\s+(have\s+|'ve\s+)?(changed|updated|modified|set|adjusted)\b|\b(has|have)\s+been\s+(changed|updated|modified|adjusted)\b|"
+        r"\b(he|hemos|ha|se\s+ha|se\s+han)\s+(cambiado|actualizado|modificado|ajustado|configurado|registrado)\b|"
+        r"\b(cambi[eé]|actualic[eé]|modifiqu[eé]|ajust[eé])\b", re.I),
+}
+
+
+def unsupported_actions(text: str, facts) -> list:
+    """AI-N66: the actions the text claims that the turn's facts do not contain."""
+    calls = set(getattr(facts, "tools_used", None) or [])
+    done = {"launch": bool(calls & {"run_experiments", "run_tuning"}),
+            "save": False,  # nothing in the pipeline saves on the user's behalf
+            "change": bool(getattr(facts, "recorded", None)) or "update_draft" in calls}
+    return [k for k, rx in ACTION_CLAIMS.items() if rx.search(text or "") and not done[k]]
+
+
 def guards(text: str, facts, user_text: str, sources: str, lang: str) -> list:
     from driveflow.assistant import answer
 
@@ -100,6 +128,7 @@ def guards(text: str, facts, user_text: str, sources: str, lang: str) -> list:
             break
     if len(re.findall(r"[^\W\d_]{2,}", text)) >= 3 and answer.language(text) != lang:
         failed.append("language")
+    failed += [f"action_claim:{k}" for k in unsupported_actions(text, facts)]
     return failed
 
 

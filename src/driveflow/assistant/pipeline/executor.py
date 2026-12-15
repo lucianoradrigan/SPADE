@@ -44,10 +44,11 @@ class Facts:
     fixed_text: str | None = None
     theory: dict | None = None  # a theory entry (B6)
     tool_calls: int = 0
+    tools_used: list = field(default_factory=list)  # AI-N66: the tools that succeeded this turn (what the text may claim)
     extraction_llm_calls: int = 0
 
     def as_prompt(self) -> dict:
-        return {k: v for k, v in self.__dict__.items() if v not in (None, [], "") and k not in ("tool_calls", "extraction_llm_calls", "lang")}
+        return {k: v for k, v in self.__dict__.items() if v not in (None, [], "") and k not in ("tool_calls", "tools_used", "extraction_llm_calls", "lang")}
 
 
 def _numbers_of(*objs) -> list:
@@ -65,12 +66,16 @@ class Executor:
     def __init__(self, agent):
         self.a = agent
         self.n = 0
+        self.used: list = []
 
     def call(self, name: str, **arguments) -> tuple[dict, bool]:
         from driveflow.assistant.core.llm import ToolCall
 
         self.n += 1
-        return self.a._execute(ToolCall(name=name, arguments=arguments, id=f"pipeline-{self.n}"))
+        result, failed = self.a._execute(ToolCall(name=name, arguments=arguments, id=f"pipeline-{self.n}"))
+        if not failed and not (isinstance(result, dict) and (result.get("error") or result.get("ok") is False and not result.get("applied"))):
+            self.used.append(name)
+        return result, failed
 
     # ------------------------------------------------------------------------------------------------------------
     def run(self, route, text: str, lang: str, earlier: list) -> Facts:
@@ -78,6 +83,7 @@ class Executor:
         fn = getattr(self, f"_{intent}", None) or self._clarify
         facts = fn(text, lang, earlier)
         facts.tool_calls = self.n
+        facts.tools_used = list(self.used)
         return facts
 
     def _mode(self, mode: str) -> None:
