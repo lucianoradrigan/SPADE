@@ -31,7 +31,10 @@ MAX_HITS = 5
 #: AI-N30 (2026-11-08): the harness-fix evidence quotes F1.11's requests too.
 #: docs/archive/: superseded documents (decision C4, 2026-11-09) must not be cited as SPADE's current state.
 #: docs/planning/ (AI-N55, 2026-12-07): plans, not SPADE's current state; one of them quotes the assistant's system prompt.
-EXCLUDED_DOCS = re.compile(r"docs/audit/assistant/(f1_1|ai_n30_)|docs/archive/|docs/planning/")
+#: PLAN_V040 (A1's F1.13, 2026-12-14): a robustness run wrote plan_v040/a1_review.md into docs/ and the next run's search
+#: returned the model's own answers quoted there; the round's measurement folders and every review file are excluded.
+EXCLUDED_DOCS = re.compile(r"docs/audit/assistant/(f1_1|ai_n30_|plan_v040/|pipeline_|v8_blind_review/)"
+                           r"|docs/audit/assistant/.*(_review\.md|REVIEW\.md)$|docs/archive/|docs/planning/")
 #: AI-N55: what the model is told when the catalog has no entry (general theory may be explained, labelled as such)
 NOT_IN_CATALOG_NOTE = ("not documented in SPADE's catalog. If the question is about SPADE itself (a feature, page, plant or result), say you do not have it "
                        "documented; search_docs may find a mention. If it is general engineering theory (e.g. how FOC or MPC works), you may explain "
