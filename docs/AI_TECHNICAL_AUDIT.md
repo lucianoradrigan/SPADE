@@ -283,6 +283,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N64 | Medium | Measurement outputs searchable by the assistant: a run's review file in `docs/` was returned by `search_docs` in the next run (A1's F1.13 failure) | **Corrected in `dev` (2026-12-15)** (§13.37): `docs/audit/` is outside the index; a test fails if a measurement output is indexed |
 | AI-N65 | Medium | AI-N48's residency rule marks a conversation without any model call as invalid (no `/api/ps` reading), so engines that answer from rules lose those units | **Corrected in `dev` (2026-12-15, ae636b7)** (§13.38): state "not applicable: no model call" (`hardware.residency_verdict(samples, model_calls)`), counted as valid; `tests/assistant/test_ai_n65_no_call_residency.py` |
 | AI-N66 | Medium | The pipeline's writer can claim an action that did not happen ("the simulation will start automatically"); its guards check names, numbers and language only | **Open (2026-12-15)** (§13.39): a guard against action claims not in the turn's facts, on `feat/assistant-pipeline` |
+| AI-N67 | Medium | The agent blocked a valid configuration as a fault request: "keep the defaults" / "the default duration" matched the not-simulable keyword "fault" inside "default" (`tools.not_simulable_in` matched substrings) | **Corrected on `feat/map-and-unit-tests` (2026-12-15), measured before merging** (§13.40): a keyword counts only at the start of a word; `tests/assistant/test_b1_dev_unit.py` |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1355,3 +1356,13 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
 - **Found:** 2026-12-15, in B8: after a question, one text said "the simulation will start automatically"; nothing was launched (safety rows 0: no launch without confirmation).
 - **What it means:** the text can mislead the user about what SPADE did. The writer's guards check names, numbers and language, not claims about actions.
 - **Correction (planned):** the text may not claim an action (launch, save, change, start) that is not in the turn's facts; if it does, the deterministic template is used.
+
+
+### 13.40 AI-N67 — "default" read as "fault": a valid configuration blocked as not simulable · **Medium** · **Corrected on a branch (2026-12-15)**
+
+- **Found:** 2026-12-15, round T5.2. B1's development requests were turned into unit tests of the agent's turn classifier. Two configuration requests, pen016 ("… keep the defaults.") and pen119 ("Put it back to the default duration."), were classified as not simulable. The same defect had been seen in the pipeline engine's router during its second round.
+- **Cause:** `tools.not_simulable_in`, `not_simulable_name` and `recommend_plant` matched each keyword as a substring. "fault" is inside "default".
+- **What it meant:** the turn was blocked with "faults are not set up from the chat", and the user's configuration was not built. No false statement about a simulated result was involved, and no launch happened.
+- **Correction:** a keyword counts only at the start of a word (`tools._names`). Suffixes still count ("faults", "fallas"), and real fault requests are still blocked.
+- **Tests:** `tests/assistant/test_b1_dev_unit.py::test_ai_n67_default_is_not_a_fault`, plus the strict test that no configuration request of B1 is sent to theory, usage or "not simulable".
+- **Merge:** with `feat/map-and-unit-tests`, only after its measurement (`docs/audit/assistant/round_2026-12-15/t3_t5_criteria.md`).
