@@ -12,7 +12,17 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from driveflow.assistant import numbers as nb, relative
 from driveflow.assistant.pipeline import glossary
+
+#: second round (F1.13 o03, o04): a request to tune or find gains for a controller goes to the agent's tuning loop
+_TUNING = re.compile(r"\b(tun(e|es|ing)|sintoniz\w*|optimi[sz]\w*|find\s+(the\s+)?(\w+\s+){0,2}gains|encuentr\w*\s+(las\s+)?ganancias|"
+                     r"ajust\w*\s+(el|la|los|las)\s+(pi|mpc|controlador|ganancias|lazo)\b[^.]*\b(para|so|que)\b|"
+                     r"(gains|ganancias)\s+(for|para|del?)\b|\b(pso|bayesian|bayesiana|grid\s+search)\b)", re.I)
+
+
+def is_tuning(text: str) -> bool:
+    return bool(_TUNING.search(text or ""))
 
 KINDS = ("proposal", "ask_values", "ask_plant", "blocked", "usage", "overview", "theory", "not_documented", "launched",
          "nothing_to_confirm", "conversation", "clarify", "impossible", "tuning")
@@ -81,7 +91,7 @@ class Executor:
         from driveflow.assistant.pipeline import extractor, router
 
         st = self.a.state
-        if re.search(r"\b(tun(e|ing)|sintoniz\w*|optimi[sz]\w*)\b", text, re.I) and not st.draft.plant:
+        if is_tuning(text) or st.mode == "objective":
             return Facts("tuning", lang)  # tuning keeps the agent's loop in this version (DESIGN §1.4)
         block = getattr(self.a, "_turn_block", None)
         self._mode("configuration")
@@ -96,7 +106,8 @@ class Executor:
         described, failed = self.call("describe_plant", plant=plant)
         if failed:
             return Facts("clarify", lang)
-        ex = extractor.extract(text, plant, described, getattr(self.a, "_pipeline_client", None), self.a.seed)
+        ratings = self._ratings(plant)
+        ex = extractor.extract(text, plant, described, getattr(self.a, "_pipeline_client", None), self.a.seed, ratings=ratings)
         ops = []
         if st.draft.plant != plant:
             ops.append({"op": "set_plant", "plant": plant})
@@ -104,12 +115,28 @@ class Executor:
         controller = ex.controller or (ctrls[0] if len(ctrls) == 1 else None)
         if controller and (st.draft.plant != plant or self._controller() != controller):
             ops.append({"op": "set_controller", "controller_type": controller})
-        ops += [{"op": "set", "field": v["field"], "value": v["value"], "unit": v["unit"], "origin": "user"} for v in ex.values]
+        ops += [({"op": "vary", "field": v["field"], "values": v["values"], "unit": v["unit"], "origin": "user"} if "values" in v else
+                 {"op": "set", "field": v["field"], "value": v["value"], "unit": v["unit"], "origin": "user"}) for v in ex.values]
+        # second round (F1.13 m03): a relative phrase of an earlier turn left for want of a rating is resolved once the
+        # user has given the rating (Ledger.relative_of_rated still checks it against the user's own words)
+        if any(v["field"].startswith("dc_nominal_overrides.") for v in ex.values) and earlier:
+            new_ratings = {**{k: v for k, v in ratings.items() if k in ("omega", "torque")},
+                           **{v["field"].split(".")[1]: nb.to_si(v["value"], v["unit"], "rad/s" if v["field"].endswith("omega") else "N*m")
+                              for v in ex.values if v["field"].startswith("dc_nominal_overrides.")}}
+            taken = set(st.draft.base) | {v["field"] for v in ex.values}
+            for old_text in earlier:
+                done, _left = relative.resolve(old_text, {**described, "stock_motor": {"nominal_values": new_ratings, "limits": {}}}, taken=taken,
+                                              load_percent=any(v["field"] == "dc_nominal_overrides.torque" for v in ex.values))
+                for d in done:
+                    taken.add(d.field)
+                    ops.append({"op": "set", "field": d.field, "value": d.value, "unit": d.unit, "origin": "user"})
         refused = []
         if ops:
             result, _failed = self.call("update_draft", ops=ops)
             for e in (result.get("errors") or []) if isinstance(result, dict) else []:
-                refused.append({"text": str(e.get("op", {}).get("field") or e.get("op", {}).get("op")), "error": str(e.get("error"))[:240]})
+                op = e.get("op")
+                op = ops[op] if isinstance(op, int) and 0 <= op < len(ops) else (op if isinstance(op, dict) else {})
+                refused.append({"text": str(op.get("field") or op.get("op")), "error": str(e.get("error"))[:240]})
             if isinstance(result, dict) and result.get("error"):
                 refused.append({"text": "update_draft", "error": str(result["error"])[:240]})
         facts = self._draft_facts("ask_values", lang, plant)
@@ -133,6 +160,23 @@ class Executor:
         if ex.left or refused or missing_ctrl or not draft_ready(st):
             return facts
         return self._propose_now(lang, facts)
+
+    def _ratings(self, plant: str) -> dict:
+        """The motor's ratings for relative values: the draft's (the user's nominal overrides or the stock motor's), and
+        whether the user's own motor is set (then the stock rating does not apply)."""
+        d = self.a.state.draft
+        if d.plant != plant:
+            return {}
+        own = any(p.startswith("motor_parameter_overrides.") for p in d.preset)
+        out = {"own_motor": own, "user_torque_rating": "dc_nominal_overrides.torque" in d.preset}
+        for key, fn in (("omega", d.rated_speed), ("torque", d.rated_torque)):
+            try:
+                r = fn()
+            except Exception:  # noqa: BLE001
+                r = None
+            if r is not None:
+                out[key] = r[0]
+        return out
 
     _change_value = _configure
 

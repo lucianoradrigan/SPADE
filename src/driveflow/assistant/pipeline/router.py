@@ -162,6 +162,16 @@ def _out_of_range(text: str, plants: list) -> bool:
     return False
 
 
+_CONTROLLER_NAME = re.compile(r"(?<![a-z0-9])(foc_mtpa|foc_naive|mtpa|naive\s+foc|foc\s+naive|mpc|dpc|pi)(?![a-z0-9])", re.I)
+_RATING_WORD = re.compile(r"\b(rated|nominal(?:es)?)\b", re.I)
+
+
+def _units_in(t: str) -> bool:
+    from driveflow.assistant import numbers as nb
+
+    return any(q.unit for q in nb.extract_quantities(t))
+
+
 def rules(text: str, ctx: Context) -> str | None:
     """The intent a rule decides, or None (then the LLM). Order matters; see DESIGN_pipeline.md §1.2."""
     from driveflow.assistant import tools
@@ -184,6 +194,11 @@ def rules(text: str, ctx: Context) -> str | None:
     if (ctx.has_draft or ctx.has_proposal) and _PROPOSE.search(t) and not plants:
         return "propose"
     if (ctx.has_draft or ctx.has_proposal) and _CHANGE.search(t):
+        return "change_value"
+    # second round (F1.13 m01, m03, m04): with an experiment being prepared, a short message that only names a controller,
+    # or gives ratings / values with units and no question, changes the draft
+    if (ctx.has_draft or ctx.has_proposal) and not question and not plants and (
+            _CONTROLLER_NAME.search(t) or (_RATING_WORD.search(t) and _units_in(t)) or (len(t.split()) <= 12 and _units_in(t))):
         return "change_value"
     if _SPADE.search(t) or (_UI.search(t) and _HOW_DO_I.search(t)):
         if _HOW_DO_I.search(t) or question:

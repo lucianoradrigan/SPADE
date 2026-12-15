@@ -143,7 +143,7 @@ class Ledger:
                     return q.value, f"{ev.source}: '{q.text}'"
         return None
 
-    def relative_of_rated(self, si_value: float, rated: float, kind: str) -> str | None:
+    def relative_of_rated(self, si_value: float, rated: float, kind: str, user_rating: bool = False) -> str | None:
         """PLAN_V040 A3 (AI-N62): the source of a user's relative value ("half the rated speed", "al doble de la velocidad
         nominal", "a quarter of the rated torque") equal to si_value with this rated value; None when no phrase of the user
         gives it (relative.find). The factor comes from the user's words, the rating from the plant; nothing from the model."""
@@ -152,7 +152,9 @@ class Ledger:
         for ev in reversed(self.items):
             if ev.kind != "user":
                 continue
-            for r in relative.find(ev.text):
+            # pipeline second round (F1.13 m03): "30 % load" is a share of the rated torque only when the user gave that rating;
+            # against the stock motor's rating it still needs "rated" / "nominal" (AI-N55 v6)
+            for r in relative.find(ev.text, load_percent=user_rating):
                 if r.kind == kind and nb.same(r.factor * rated, si_value, rel_tol=CONVERSION_REL_TOL):
                     return f"{ev.source}: '{r.phrase}' x rated {kind} {rated:g}"
         return None
@@ -481,7 +483,8 @@ class Draft:
                 # PLAN_V040 A3 (AI-N62): a value the user gave relative to the motor's rating, resolved with the plant's rating
                 kind = "speed" if path == "omega_ref_rad_s" else "torque"
                 rated = self.rated_speed() if kind == "speed" else self.rated_torque()
-                rel = ledger.relative_of_rated(nb.to_si(value, unit, field_unit), rated[0], kind) if rated else None
+                rel = (ledger.relative_of_rated(nb.to_si(value, unit, field_unit), rated[0], kind,
+                                                user_rating=str(rated[1]).startswith("dc_nominal_overrides")) if rated else None)
                 if rel is not None:
                     limit = self.rating_limit(kind)
                     if limit and nb.to_si(value, unit, field_unit) > limit[0] * (1 + CONVERSION_REL_TOL):

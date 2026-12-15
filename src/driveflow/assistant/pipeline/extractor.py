@@ -24,8 +24,9 @@ from dataclasses import dataclass, field
 
 #: controller words -> controller_type (every name the catalog uses, and their usual wordings)
 CONTROLLER_WORDS = [
-    (re.compile(r"\bmtpa\b|max(imum)?\s+torque\s+per\s+amp|m[aá]ximo\s+par\s+por\s+amp", re.I), "FOC_MTPA"),
-    (re.compile(r"\bnaive\b|\bfoc\s+simple\b|\bsimple\s+foc\b|\bi_?d\s*=\s*0\b|\bfoc\s+naive\b", re.I), "FOC_naive"),
+    # second round: (?<![a-z0-9]) instead of \b, so that "FOC_MTPA" and "FOC_naive" (underscore = word character) match
+    (re.compile(r"(?<![a-z0-9])mtpa(?![a-z0-9])|max(imum)?\s+torque\s+per\s+amp|m[aá]ximo\s+par\s+por\s+amp", re.I), "FOC_MTPA"),
+    (re.compile(r"(?<![a-z0-9])naive(?![a-z0-9])|\bfoc\s+simple\b|\bsimple\s+foc\b|\bi_?d\s*=\s*0\b", re.I), "FOC_naive"),
     (re.compile(r"\bmpc\b|model\s+predictive|predictiv[eo]", re.I), "MPC"),
     (re.compile(r"\bdpc\b|direct\s+power\s+control|control\s+directo\s+de\s+potencia", re.I), "DPC"),
     (re.compile(r"\bpi\b(?!\w)|\bpi[- ]controll?ed\b|\bpi\s+loop\b|lazo\s+pi\b", re.I), "PI"),
@@ -107,7 +108,29 @@ _NO_VALUE_CHANGE = re.compile(r"\b(faster|slower|quicker|more|less|higher|lower|
                               r"menos velocidad|m[aá]s alto|m[aá]s bajo)\b", re.I)
 
 
-def extract(text: str, plant: str | None, described: dict | None = None, client=None, seed: int = 0) -> Extraction:
+#: a list of values with one unit at the end: "70, 140 y 210 rad/s", "1, 3 and 9 N*m" (a sweep: update_draft's vary)
+_LIST = re.compile(r"(?<![\w.,])(\d+(?:[.,]\d+)?)((?:\s*,\s*\d+(?:[.,]\d+)?)*)\s*,?\s+(?:y|and|e|o|or)\s+(\d+(?:[.,]\d+)?)\s*"
+                   r"([A-Za-zµΩ°%][A-Za-z0-9µΩ°%·*/^.]*)")
+#: the user's own motor: its parameters by their catalog names ("r_a 0.025 ohm", "psi_e = 0.22 V*s/rad")
+_MOTOR_PARAM = re.compile(r"\b(r_a|l_a|psi_e|j_rotor)\s*[=:]?\s*(\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?)\s*([A-Za-zΩ][A-Za-z0-9Ω·*/^.]*)?", re.I)
+#: a rating, not a reference: "the rated speed 220 rad/s", "par nominal de 20 N*m"
+_RATED_BEFORE = {  # the rating word, the kind, then the number right after ("rated speed 220", "par nominal de 20")
+    "omega": re.compile(r"(\b(rated|nominal)\s+speed|\bvelocidad\s+nominal)\s*(is|of|=|:|es|de|en)?\s*(of\s+)?$", re.I),
+    "torque": re.compile(r"(\b(rated|nominal)\s+torque|\bpar\s+nominal)\s*(is|of|=|:|es|de|en)?\s*(of\s+)?$", re.I),
+}
+
+
+def _rating_field(kind_unit: str) -> str | None:
+    u = (kind_unit or "").lower().replace(" ", "")
+    if u in ("rad/s", "rpm", "1/min", "r/min"):
+        return "dc_nominal_overrides.omega"
+    if u in ("n*m", "n·m", "nm", "n.m"):
+        return "dc_nominal_overrides.torque"
+    return None
+
+
+def extract(text: str, plant: str | None, described: dict | None = None, client=None, seed: int = 0,
+            ratings: dict | None = None) -> Extraction:
     """Values of ``text`` for ``plant`` (``described`` = tools.describe_plant output). No draft change."""
     from driveflow.assistant import guardrails, numbers as nb, relative
 
@@ -120,9 +143,61 @@ def extract(text: str, plant: str | None, described: dict | None = None, client=
     stock = described.get("stock_motor") or {}
     used: set = set()
 
-    # 1. relative values: the single resolver shared with the agent's prefill (relative.resolve)
     spans = []
-    done, unresolved = relative.resolve(text, {**(described or {}), "fields": fields})
+    names_all = {f["name"] for f in described["fields"]}
+    # 0a. the user's own motor parameters (second round, F1.13 m03): set by their catalog names
+    own_motor = False
+    for m in _MOTOR_PARAM.finditer(text):
+        if "motor_parameter_overrides" not in names_all:
+            break
+        own_motor = True
+        spans.append(m.group(0))
+        ex.values.append({"field": f"motor_parameter_overrides.{m.group(1).lower()}", "value": float(m.group(2).replace(",", ".")),
+                          "unit": m.group(3) or "", "text": m.group(0), "form": "absolute", "source": "rule:motor_parameter"})
+    # 0b. ratings the user gives ("rated speed 220 rad/s"): the motor's nominal values, not a reference
+    user_ratings = {}
+    for q in nb.extract_quantities(text):
+        m = re.search(re.escape(q.text), text)
+        rf = _rating_field(q.unit) if q.unit else None
+        if not m or not rf or not _RATED_BEFORE[rf.split(".")[1]].search(text[max(0, m.start() - 40):m.start()]):
+            continue
+        if "dc_nominal_overrides" in names_all:
+            spans.append(q.text)
+            ex.values.append({"field": rf, "value": q.value, "unit": q.unit, "text": q.text, "form": "absolute", "source": "rule:rating"})
+            user_ratings[rf.split(".")[1]] = nb.to_si(q.value, q.unit, "rad/s" if rf.endswith("omega") else "N*m")
+    # 0c. lists of values with one unit: a sweep
+    for m in _LIST.finditer(text):
+        nums = [m.group(1), *re.findall(r"\d+(?:[.,]\d+)?", m.group(2) or ""), m.group(3)]
+        last = nb.extract_quantities(f"{m.group(3)} {m.group(4)}")
+        if len(nums) < 2 or not last or not last[0].unit:
+            continue
+        q = last[0]
+        cands = [(_score(text, m.start(), m.end(), f["name"]), f["name"], f["unit"]) for f in fields
+                 if f["name"] not in used and _fits(q, f) is not None]
+        if not cands:
+            continue
+        cands.sort(key=lambda c: -c[0])
+        if len(cands) > 1 and cands[0][0] == cands[1][0]:
+            continue  # the absolute step will leave it, and ask
+        _sc, fname, funit = cands[0]
+        scale = _fits(q, {"unit": funit}) / q.value if q.value else 1.0
+        used.add(fname)
+        spans.append(m.group(0))
+        ex.values.append({"field": fname, "values": [round(float(n.replace(",", ".")) * scale, 6) for n in nums], "unit": funit,
+                          "text": m.group(0), "form": "list", "source": "rule:list"})
+
+    # 1. relative values: the single resolver shared with the agent's prefill (relative.resolve), with the motor's rating:
+    # the user's own ratings (this turn or the draft's), none for the user's own motor without them, else the stock motor's
+    rate = dict((described.get("stock_motor") or {}).get("nominal_values") or {})
+    if own_motor or (ratings or {}).get("own_motor"):
+        rate = {}
+    rate.update({k: v for k, v in (ratings or {}).items() if k in ("omega", "torque") and v is not None})
+    rate.update(user_ratings)
+    stock_for = {**(described.get("stock_motor") or {}), "nominal_values": rate}
+    if own_motor or (ratings or {}).get("own_motor"):
+        stock_for["limits"] = {}  # the stock motor's limits do not apply to the user's motor
+    done, unresolved = relative.resolve(text, {**(described or {}), "fields": fields, "stock_motor": stock_for}, taken=used,
+                                         load_percent="torque" in user_ratings or bool((ratings or {}).get("user_torque_rating")))
     for v in done:
         spans.append(v.phrase)
         used.add(v.field)
