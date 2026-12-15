@@ -1,0 +1,18 @@
+id: spade_simulated_label
+title: The SIMULATED label
+kind: spade_concept
+synonyms:
+- simulated
+- simulado
+- ai-planned
+- simulated label
+- etiqueta simulated
+en: Every result SPADE produces comes from a simulation, and the interface labels it as such. Runs the assistant plans carry the label SIMULATED · AI-PLANNED. The monitoring pages are also labelled as simulated.
+  The label is fixed by SPADE's code, not written by a model. It reminds the reader that results describe a model, not a measured machine.
+es: Todo resultado que produce SPADE viene de una simulación, y la interfaz lo etiqueta así. Las corridas que planifica el asistente llevan la etiqueta SIMULATED · AI-PLANNED. Las páginas de monitoreo también
+  están etiquetadas como simuladas. La etiqueta la fija el código de SPADE, no la escribe un modelo. Recuerda a quien lee que los resultados describen un modelo, no una máquina medida.
+sources:
+- README.md
+- src/driveflow/assistant/tools.py
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

@@ -1,0 +1,22 @@
+id: spade_jobs_runs
+title: Jobs and Experiment Runs
+kind: spade_concept
+synonyms:
+- job
+- jobs
+- trabajo
+- experiment runs
+- corridas
+- run history
+- historial de corridas
+en: Long simulations in SPADE run as jobs in a durable queue, handled by a separate worker process. The Experiment Runs page lists the queue and the run history. Every run keeps the hash of its configuration,
+  so it can be traced and reproduced. A job moves through states such as queued, running and completed, and its results appear when it ends. The assistant reports the state of its jobs and shows their results
+  as cards.
+es: Las simulaciones largas en SPADE corren como trabajos en una cola durable, atendida por un proceso trabajador separado. La página Experiment Runs muestra la cola y el historial de corridas. Cada corrida
+  guarda el hash de su configuración, así que puede rastrearse y reproducirse. Un trabajo pasa por estados como en cola, en ejecución y terminado, y sus resultados aparecen al terminar. El asistente informa
+  el estado de sus trabajos y muestra sus resultados como tarjetas.
+sources:
+- README.md
+- src/driveflow/jobs/service.py
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

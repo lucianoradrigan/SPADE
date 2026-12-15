@@ -1,0 +1,18 @@
+id: pi_controller
+title: PI controller
+kind: general_term
+synonyms:
+- pi controller
+- proportional integral
+- controlador pi
+- control pi
+- proporcional integral
+en: 'A PI controller adds a term proportional to the error and a term proportional to its time integral. The proportional part reacts at once to the error; the integral part keeps growing while any error
+  remains. That integral action is what removes the steady-state error for a constant reference or disturbance. The two gains trade speed of response against overshoot and stability margin. In drives, PI
+  loops are often cascaded: an outer speed loop gives the reference of an inner current loop.'
+es: 'Un controlador PI suma un término proporcional al error y otro proporcional a su integral en el tiempo. La parte proporcional reacciona de inmediato al error; la parte integral sigue creciendo mientras
+  quede error. Esa acción integral es la que elimina el error en régimen permanente ante una referencia o perturbación constante. Las dos ganancias equilibran la rapidez de respuesta con el sobrepaso y
+  el margen de estabilidad. En accionamientos los lazos PI suelen ir en cascada: un lazo externo de velocidad da la referencia a un lazo interno de corriente.'
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

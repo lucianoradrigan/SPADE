@@ -1,0 +1,16 @@
+id: clarke_transform
+title: Clarke transformation
+kind: general_term
+synonyms:
+- clarke transformation
+- clarke transform
+- transformada de clarke
+- alpha beta
+- alfa beta
+en: The Clarke transformation maps three phase quantities onto two orthogonal stationary axes, alpha and beta. For a balanced system without a zero-sequence component, no information is lost. It reduces
+  the number of variables a controller has to handle. Combined with the Park transformation it gives the rotating d-q frame. It is also used directly by some modulation and power-control schemes.
+es: La transformada de Clarke proyecta tres magnitudes de fase sobre dos ejes fijos ortogonales, alfa y beta. Para un sistema equilibrado sin componente homopolar no se pierde información. Reduce la cantidad
+  de variables que debe manejar un controlador. Combinada con la transformada de Park da el marco giratorio d-q. También la usan directamente algunos esquemas de modulación y de control de potencia.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

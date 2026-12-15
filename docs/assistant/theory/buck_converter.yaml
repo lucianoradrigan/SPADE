@@ -1,0 +1,18 @@
+id: buck_converter
+title: Buck converter
+kind: general_term
+synonyms:
+- buck converter
+- step-down converter
+- convertidor reductor
+- convertidor buck
+- reductor
+en: A buck converter lowers a DC voltage using a switch, a diode or second switch, an inductor and a capacitor. The switch chops the input, and the LC filter averages the result into a lower, smooth output.
+  The output voltage is set by the duty cycle. A synchronous buck replaces the diode with a controlled switch to reduce losses. Its control usually combines an outer voltage loop with an inner inductor-current
+  loop.
+es: Un convertidor reductor baja una tensión continua usando un interruptor, un diodo o segundo interruptor, una bobina y un condensador. El interruptor trocea la entrada y el filtro LC promedia el resultado
+  en una salida menor y suave. La tensión de salida la fija el ciclo de trabajo. Un reductor síncrono reemplaza el diodo por un interruptor controlado para reducir pérdidas. Su control suele combinar un
+  lazo externo de tensión con un lazo interno de corriente de la bobina.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

@@ -1,0 +1,18 @@
+id: ripple
+title: Ripple
+kind: general_term
+synonyms:
+- ripple
+- rizado
+- current ripple
+- voltage ripple
+- rizado de corriente
+en: Ripple is the periodic variation left on a DC voltage or current after conversion. In switched converters it comes from charging and discharging the inductor and capacitor every switching period. Its
+  size falls with larger inductance or capacitance and with higher switching frequency. Too much current ripple raises losses and stress on components; too much voltage ripple disturbs the load. Designers
+  size the output filter to keep ripple within a specified limit.
+es: El rizado es la variación periódica que queda sobre una tensión o corriente continua después de la conversión. En los convertidores conmutados proviene de la carga y descarga de la bobina y del condensador
+  en cada período de conmutación. Su tamaño baja con mayor inductancia o capacidad y con mayor frecuencia de conmutación. Demasiado rizado de corriente aumenta las pérdidas y el esfuerzo de los componentes;
+  demasiado rizado de tensión perturba la carga. Los diseñadores dimensionan el filtro de salida para mantener el rizado dentro de un límite.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

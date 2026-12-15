@@ -1,0 +1,17 @@
+id: overshoot
+title: Overshoot
+kind: general_term
+synonyms:
+- overshoot
+- sobrepaso
+- sobreimpulso
+- sobreoscilacion
+en: Overshoot is how far a response goes past its final value after a step, usually given as a percentage of the step. It comes from a lightly damped loop, which reaches the target with too much momentum.
+  Higher controller gains often reduce rise time but increase overshoot. Saturation with integrator windup can add a large overshoot even in a well-tuned loop. Specifications usually limit overshoot together
+  with rise time and settling time.
+es: El sobrepaso es cuánto supera una respuesta su valor final después de un escalón, normalmente expresado como porcentaje del escalón. Proviene de un lazo poco amortiguado, que llega al objetivo con demasiado
+  impulso. Ganancias más altas del controlador suelen reducir el tiempo de subida pero aumentar el sobrepaso. La saturación con windup del integrador puede agregar un gran sobrepaso incluso en un lazo bien
+  ajustado. Las especificaciones suelen limitar el sobrepaso junto con el tiempo de subida y el de establecimiento.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

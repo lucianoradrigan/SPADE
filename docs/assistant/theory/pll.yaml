@@ -1,0 +1,18 @@
+id: pll
+title: Phase-locked loop
+kind: general_term
+synonyms:
+- phase-locked loop
+- phase locked loop
+- pll
+- lazo de enganche de fase
+- lazo de seguimiento de fase
+en: A phase-locked loop estimates the phase angle and frequency of a periodic signal, typically the grid voltage. It compares its own estimated angle with the measured signal and corrects the estimate with
+  a controller. In a common grid version, the q-axis voltage of the Park transformation is driven to zero. The estimated angle then lets the converter align its currents with the grid. Its bandwidth trades
+  fast tracking against rejection of noise and harmonics.
+es: Un lazo de enganche de fase estima el ángulo de fase y la frecuencia de una señal periódica, típicamente la tensión de red. Compara su propio ángulo estimado con la señal medida y corrige la estimación
+  con un controlador. En una versión común para red, se lleva a cero la tensión de eje q de la transformada de Park. El ángulo estimado permite luego al convertidor alinear sus corrientes con la red. Su
+  ancho de banda equilibra un seguimiento rápido con el rechazo de ruido y armónicos.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

@@ -1,0 +1,16 @@
+id: dpc
+title: Direct power control
+kind: general_term
+synonyms:
+- direct power control
+- dpc
+- control directo de potencia
+en: Direct power control regulates the active and reactive power of a grid-connected converter without inner current loops. It estimates the instantaneous powers from measured voltages and currents. It
+  then chooses the converter voltage that corrects the power errors, classically from a switching table. Variants use predictive or learned controllers instead of a table. It responds fast but can show
+  a variable switching frequency in its basic form.
+es: El control directo de potencia regula la potencia activa y reactiva de un convertidor conectado a red sin lazos internos de corriente. Estima las potencias instantáneas a partir de las tensiones y corrientes
+  medidas. Luego elige la tensión del convertidor que corrige los errores de potencia, clásicamente con una tabla de conmutación. Algunas variantes usan controladores predictivos o aprendidos en lugar de
+  la tabla. Responde rápido, pero en su forma básica puede tener una frecuencia de conmutación variable.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

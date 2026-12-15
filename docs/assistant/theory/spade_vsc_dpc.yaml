@@ -1,0 +1,20 @@
+id: spade_vsc_dpc
+title: SPADE's VSC with DPC
+kind: spade_concept
+synonyms:
+- vsc_dpc_v1
+- spade vsc
+- vsc de spade
+- dpc network
+- red dpc
+en: SPADE's grid plant, vsc_dpc_v1, is a voltage source converter with an L-C filter. It is driven by a trained Direct Power Control neural network, ported from an external DPC project. The network was
+  trained at specific operating conditions, so results far from them deserve caution. There is no rotating machine in this plant. Its page in the GUI shows the tracking in the complex plane and can evaluate
+  uploaded datasets.
+es: La planta de red de SPADE, vsc_dpc_v1, es un convertidor fuente de tensión con filtro L-C. La controla una red neuronal entrenada de Control Directo de Potencia, portada de un proyecto DPC externo.
+  La red se entrenó en condiciones de operación específicas, así que los resultados lejos de ellas merecen cautela. En esta planta no hay máquina rotatoria. Su página en la interfaz muestra el seguimiento
+  en el plano complejo y puede evaluar conjuntos de datos subidos.
+sources:
+- configs/assistant_catalog.yaml
+- README.md
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

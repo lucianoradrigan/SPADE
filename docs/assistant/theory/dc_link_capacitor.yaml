@@ -1,0 +1,19 @@
+id: dc_link_capacitor
+title: DC-link capacitor
+kind: general_term
+synonyms:
+- dc-link capacitor
+- dc link capacitor
+- bus capacitor
+- condensador del bus
+- capacitor del bus
+- condensador de enlace
+en: The DC-link capacitor sits between a rectifier or DC source and an inverter. It supplies the fast pulsed currents the inverter draws, which the source and its wiring cannot deliver. It keeps the DC
+  voltage nearly constant during switching and short load changes. It also absorbs energy returned by the motor during braking, within limits. Its size is chosen from the allowed voltage ripple, the ripple
+  current rating and the expected lifetime.
+es: El condensador del bus DC está entre un rectificador o fuente continua y un inversor. Entrega las corrientes pulsantes y rápidas que toma el inversor, que la fuente y su cableado no pueden suministrar.
+  Mantiene la tensión continua casi constante durante la conmutación y los cambios breves de carga. También absorbe, dentro de ciertos límites, la energía que devuelve el motor al frenar. Su tamaño se elige
+  por el rizado de tensión permitido, la corriente de rizado admisible y la vida útil esperada.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

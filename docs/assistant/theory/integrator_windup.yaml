@@ -1,0 +1,18 @@
+id: integrator_windup
+title: Integrator windup
+kind: general_term
+synonyms:
+- windup
+- integrator windup
+- anti-windup
+- antiwindup
+- windup del integrador
+en: Integrator windup happens when the actuator saturates but the integral term keeps accumulating error. When the error finally changes sign, the oversized integral takes a long time to unwind, producing
+  a large overshoot. It is common in drives, where the voltage or current limit is reached during large steps. Anti-windup schemes stop or correct the integration while the output is saturated. Typical
+  methods are conditional integration and back-calculation from the saturated output.
+es: El windup del integrador ocurre cuando el actuador se satura pero el término integral sigue acumulando error. Cuando el error por fin cambia de signo, la integral sobredimensionada tarda en descargarse
+  y produce un gran sobrepaso. Es común en accionamientos, donde se alcanza el límite de tensión o de corriente en escalones grandes. Los esquemas anti-windup detienen o corrigen la integración mientras
+  la salida está saturada. Los métodos típicos son la integración condicional y el recálculo a partir de la salida saturada.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

@@ -1,0 +1,17 @@
+id: mpc
+title: Model predictive control
+kind: general_term
+synonyms:
+- model predictive control
+- mpc
+- control predictivo
+- predictive control
+en: Model predictive control uses a model of the plant to predict its behaviour over a short future horizon. At each sample it chooses the inputs that minimise a cost, such as tracking error plus control
+  effort, while respecting limits. Only the first input is applied, and the optimisation is repeated at the next sample. Constraints on voltage or current are handled directly in the optimisation. Its cost
+  is the computation, which must finish within each sampling period.
+es: El control predictivo usa un modelo de la planta para predecir su comportamiento en un horizonte futuro corto. En cada muestra elige las entradas que minimizan un costo, como el error de seguimiento
+  más el esfuerzo de control, respetando los límites. Solo se aplica la primera entrada y la optimización se repite en la muestra siguiente. Las restricciones de tensión o corriente se manejan directamente
+  en la optimización. Su costo es el cálculo, que debe terminar dentro de cada período de muestreo.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

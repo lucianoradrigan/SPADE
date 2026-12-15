@@ -1,0 +1,17 @@
+id: phase_margin
+title: Phase margin
+kind: general_term
+synonyms:
+- phase margin
+- margen de fase
+- gain margin
+- margen de ganancia
+en: Phase margin measures how far a feedback loop is from instability. It is the extra phase lag the open loop can take, at the frequency where its gain equals one, before the closed loop becomes unstable.
+  A larger margin usually means less overshoot and a better damped response. Delays in measurement and computation reduce it directly. Designers often aim for a margin between about forty-five and sixty
+  degrees.
+es: El margen de fase mide qué tan lejos está un lazo realimentado de la inestabilidad. Es el atraso de fase adicional que admite el lazo abierto, en la frecuencia en que su ganancia vale uno, antes de
+  que el lazo cerrado se vuelva inestable. Un margen mayor suele significar menos sobrepaso y una respuesta mejor amortiguada. Los retardos de medición y de cálculo lo reducen directamente. Los diseñadores
+  suelen buscar un margen de entre unos cuarenta y cinco y sesenta grados.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

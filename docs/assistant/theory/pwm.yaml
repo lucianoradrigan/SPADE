@@ -1,0 +1,18 @@
+id: pwm
+title: Pulse-width modulation
+kind: general_term
+synonyms:
+- pulse-width modulation
+- pulse width modulation
+- pwm
+- modulacion por ancho de pulso
+- modulación por ancho de pulso
+en: Pulse-width modulation switches a voltage fully on and off at a fixed frequency and varies the width of the pulses. The average over a period equals the supply voltage times the fraction of time it
+  is on. The load's inductance or a filter smooths the pulses into a current or voltage close to that average. A higher switching frequency gives less ripple but more switching losses. Comparing a reference
+  with a carrier wave is the simplest way to generate the pulses.
+es: La modulación por ancho de pulso conmuta una tensión entre encendido y apagado a frecuencia fija y varía el ancho de los pulsos. El promedio en un período es la tensión de alimentación por la fracción
+  de tiempo en que está encendida. La inductancia de la carga o un filtro suavizan los pulsos hasta una corriente o tensión cercana a ese promedio. Una frecuencia de conmutación mayor da menos rizado pero
+  más pérdidas de conmutación. Comparar una referencia con una portadora es la forma más simple de generar los pulsos.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

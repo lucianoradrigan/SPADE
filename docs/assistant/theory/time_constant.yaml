@@ -1,0 +1,17 @@
+id: time_constant
+title: Time constant
+kind: general_term
+synonyms:
+- time constant
+- constante de tiempo
+- rl time constant
+- tau
+en: A time constant describes how fast a first-order system approaches its final value. For an RL circuit it is the inductance divided by the resistance. After one time constant the response has covered
+  about two thirds of its total change. After about five time constants it is considered settled. In motors the electrical time constant is usually much shorter than the mechanical one, which justifies
+  cascaded control.
+es: Una constante de tiempo describe qué tan rápido un sistema de primer orden se acerca a su valor final. En un circuito RL es la inductancia dividida por la resistencia. Después de una constante de tiempo
+  la respuesta ha recorrido cerca de dos tercios de su cambio total. Después de unas cinco constantes de tiempo se considera establecida. En los motores la constante de tiempo eléctrica suele ser mucho
+  menor que la mecánica, lo que justifica el control en cascada.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

@@ -1,0 +1,16 @@
+id: torque_constant
+title: Torque constant
+kind: general_term
+synonyms:
+- torque constant
+- constante de par
+- kt
+- motor constant
+en: The torque constant relates the torque of a motor to its current. In a permanent-magnet DC motor the torque is the torque constant times the armature current. In consistent SI units it has the same
+  value as the back-EMF constant, which links voltage to speed. It is set by the magnet flux and the winding. A drive uses it to turn a torque request into a current reference.
+es: La constante de par relaciona el par de un motor con su corriente. En un motor DC de imanes permanentes el par es la constante de par por la corriente de armadura. En unidades SI coherentes tiene el
+  mismo valor que la constante de fuerza contraelectromotriz, que relaciona tensión con velocidad. La fijan el flujo de los imanes y el devanado. Un accionamiento la usa para convertir un pedido de par
+  en una referencia de corriente.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

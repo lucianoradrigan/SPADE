@@ -1,0 +1,18 @@
+id: loop_bandwidth
+title: Control loop bandwidth
+kind: general_term
+synonyms:
+- bandwidth
+- ancho de banda
+- loop bandwidth
+- crossover frequency
+- frecuencia de cruce
+en: The bandwidth of a control loop is roughly the highest frequency at which it still follows its reference well. A wider bandwidth means a faster response to references and disturbances. In a current
+  loop it is limited by the switching and sampling frequency, by computation delays and by measurement filters. A common rule keeps the current-loop bandwidth well below the switching frequency. Outer loops,
+  such as speed, are then designed several times slower than the inner loop.
+es: El ancho de banda de un lazo de control es, a grandes rasgos, la frecuencia más alta a la que todavía sigue bien su referencia. Un ancho de banda mayor significa una respuesta más rápida a referencias
+  y perturbaciones. En un lazo de corriente lo limitan la frecuencia de conmutación y de muestreo, los retardos de cálculo y los filtros de medición. Una regla común mantiene el ancho de banda del lazo
+  de corriente muy por debajo de la frecuencia de conmutación. Los lazos externos, como el de velocidad, se diseñan entonces varias veces más lentos que el interno.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

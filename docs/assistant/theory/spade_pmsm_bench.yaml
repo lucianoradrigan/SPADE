@@ -1,0 +1,19 @@
+id: spade_pmsm_bench
+title: SPADE's PMSM bench
+kind: spade_concept
+synonyms:
+- pmsm_v1
+- pmsm bench
+- banco pmsm
+- spade pmsm
+- pmsm de spade
+en: SPADE's PMSM plant, pmsm_v1, is a salient permanent-magnet synchronous motor on a current-step bench. It runs dq current control near standstill with a large load inertia, so it is not a speed loop.
+  Its two controllers compare MTPA with the naive policy that keeps the d-axis current at zero. Its reference is the current reference in amperes. It has no fault model, so it produces datasets but no diagnosis.
+es: La planta PMSM de SPADE, pmsm_v1, es un motor síncrono de imanes permanentes con saliencia en un banco de escalones de corriente. Ejecuta control de corriente dq cerca de la detención con una gran inercia
+  de carga, así que no es un lazo de velocidad. Sus dos controladores comparan MTPA con la política simple que mantiene en cero la corriente de eje d. Su referencia es la corriente de referencia en amperios.
+  No tiene modelo de fallas, así que produce conjuntos de datos pero no diagnóstico.
+sources:
+- configs/assistant_catalog.yaml
+- README.md
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

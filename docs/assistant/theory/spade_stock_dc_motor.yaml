@@ -1,0 +1,20 @@
+id: spade_stock_dc_motor
+title: SPADE's stock DC motor
+kind: spade_concept
+synonyms:
+- stock dc motor
+- motor dc de stock
+- dc_perm_ex_v2
+- default dc plant
+- planta dc por defecto
+en: 'The stock DC motor is SPADE''s default DC plant, dc_perm_ex_v2: a permanently excited DC motor with the parameters of gym-electric-motor''s PMG 132 port. It is fed by a one-quadrant converter modelled
+  in discontinuous conduction, which corrects finding S-21. Its controllers are a speed PI and MPC. The catalog lists its rating and limits, which the assistant shows in a card. Its known limitation is
+  S-07: the one-quadrant converter cannot brake below the free-wheeling deceleration.'
+es: 'El motor DC de stock es la planta DC por defecto de SPADE, dc_perm_ex_v2: un motor DC de excitación permanente con los parámetros del port PMG 132 de gym-electric-motor. Lo alimenta un convertidor
+  de un cuadrante modelado en conducción discontinua, que corrige el hallazgo S-21. Sus controladores son un PI de velocidad y MPC. El catálogo lista su punto nominal y sus límites, que el asistente muestra
+  en una tarjeta. Su limitación conocida es S-07: el convertidor de un cuadrante no puede frenar más rápido que la desaceleración en rueda libre.'
+sources:
+- configs/assistant_catalog.yaml
+- configs/plant_catalog.yaml
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

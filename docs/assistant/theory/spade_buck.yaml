@@ -1,0 +1,19 @@
+id: spade_buck
+title: SPADE's buck converter
+kind: spade_concept
+synonyms:
+- buck_v1
+- spade buck
+- buck de spade
+- averaged buck
+- buck promediado
+en: SPADE's buck plant, buck_v1, is an averaged synchronous buck converter. It is controlled by a PI cascade, with an outer voltage loop and an inner current loop. Being averaged, it reproduces the mean
+  behaviour but not the switching ripple of each period. It is the only DC-DC converter SPADE simulates natively; boost and other topologies are not simulated. The Tuning Studio can tune its PI.
+es: La planta reductora de SPADE, buck_v1, es un convertidor reductor síncrono promediado. La controla una cascada PI, con un lazo externo de tensión y uno interno de corriente. Al ser promediado reproduce
+  el comportamiento medio pero no el rizado de conmutación de cada período. Es el único convertidor DC-DC que SPADE simula de forma nativa; el elevador y otras topologías no se simulan. El Tuning Studio
+  puede sintonizar su PI.
+sources:
+- configs/assistant_catalog.yaml
+- README.md
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

@@ -1,0 +1,20 @@
+id: sync_vs_induction
+title: Synchronous and induction machines
+kind: general_term
+synonyms:
+- synchronous and induction
+- synchronous and an induction
+- sincrona y una de induccion
+- síncrona y una de inducción
+- induction machine
+- maquina de induccion
+- maquina sincrona
+en: A synchronous machine turns at exactly the speed of its rotating stator field, because its rotor carries its own field from magnets or a winding. An induction machine turns slightly slower than the
+  field; that slip induces the rotor currents that produce torque. Synchronous machines with magnets reach higher efficiency and torque density. Induction machines are rugged and cheap, and need no magnets.
+  Both are usually driven by inverters with field-oriented control.
+es: Una máquina síncrona gira exactamente a la velocidad del campo giratorio del estator, porque su rotor tiene campo propio de imanes o de un devanado. Una máquina de inducción gira algo más lento que
+  el campo; ese deslizamiento induce las corrientes del rotor que producen par. Las máquinas síncronas de imanes logran mayor eficiencia y densidad de par. Las máquinas de inducción son robustas y baratas,
+  y no necesitan imanes. Ambas suelen accionarse con inversores y control orientado al campo.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

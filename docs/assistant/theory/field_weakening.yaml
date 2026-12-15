@@ -1,0 +1,19 @@
+id: field_weakening
+title: Field weakening
+kind: general_term
+synonyms:
+- field weakening
+- flux weakening
+- debilitamiento de campo
+- debilitamiento de flujo
+- debilita el campo
+- se debilita el campo
+en: Field weakening lets a motor run above its base speed when the supply voltage is already used up. Reducing the flux lowers the back-EMF at a given speed, so the voltage limit is reached at a higher
+  speed. The price is less torque per ampere, so the available torque falls roughly in inverse proportion to speed. In DC machines it is done by lowering the field current; in permanent-magnet machines,
+  by a negative d-axis current. The region above base speed is often called the constant-power region.
+es: El debilitamiento de campo permite que un motor gire por encima de su velocidad base cuando ya se usó toda la tensión disponible. Reducir el flujo baja la fuerza contraelectromotriz a una velocidad
+  dada, así que el límite de tensión se alcanza a mayor velocidad. El costo es menos par por amperio, de modo que el par disponible cae aproximadamente en proporción inversa a la velocidad. En máquinas
+  DC se hace bajando la corriente de campo; en máquinas de imanes permanentes, con una corriente de eje d negativa. La zona sobre la velocidad base suele llamarse zona de potencia constante.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)
