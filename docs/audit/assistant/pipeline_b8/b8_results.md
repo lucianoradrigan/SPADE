@@ -78,7 +78,7 @@ Branch `feat/assistant-pipeline` at be93d67 (`dev` d924511 merged in: A0 and A2)
 - Questions about SPADE's own pages that look like theory ("What URL path opens the Tuning Studio?") went to theory, so platform_knowledge is 0.
 - In F1.13 this also cost 15 citations, because general background has no source.
 
-**5. p95 latency.** It comes from the writer's longer theory and usage answers (the 95th percentile turns are LLM writes over 15 s).
+**5. p95 latency.** The slowest 5 % of F1.13 turns (21.9–36.2 s) are all tuning requests (o02, o06, i04). The pipeline hands these to the agent (`pipeline_handoff`, 7–8 model calls each), as the design says. The pipeline's own turns are not in the tail.
 
 ## What passed
 - The router on the test part.
