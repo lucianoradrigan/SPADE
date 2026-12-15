@@ -279,7 +279,10 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N60 | Low | G5's avatar browser test records a state only if it is not among the last two, so a turn "idle → thinking → idle" is recorded as ending in "thinking" and the gate fails although the page returned to rest | **Open, documented (2026-12-14)** (§13.33): correction on `fix/AI-N60-g5-avatar-states` (test only) |
 | AI-N61 | Low | A turn answered without any model call (R3's `deterministic_routes`) is marked invalid by the AI-N48 residency check (latency 0.0): R3 could not score not_simulable and impossible | **Open, documented (2026-12-14)** (§13.34): a deterministic turn needs its own validity rule (v8, A3.4) |
 | AI-N62 | Medium | When SPADE records the plant and the controller itself (v8's prefill), the model proposes with the defaults although the request gives a relative value ("al doble de la velocidad nominal", "25 % of rated torque"), and sometimes answers in another language | **Open, documented (2026-12-14)** (§13.35): v8 not merged; correction on `feat/fast-config` (relative values resolved in Python, no prefill of a field that cannot be resolved) |
-| AI-N63 | Low | Internal tool names (`explain_spade`, `propose_tuning`, `describe_tunable`) appear in answers to the user, and the instrument "SPADE names without a source" does not count SPADE's runtime notes as a source | **Open, documented (2026-12-14)** (§13.36): a deterministic filter of internal names on `feat/AI-N63-internal-names`; the instrument is fixed in the pipeline's writer (B5) |
+| AI-N63 | Low | Internal tool names (`explain_spade`, `propose_tuning`, `describe_tunable`) appear in answers to the user, and the instrument "SPADE names without a source" does not count SPADE's runtime notes as a source | **Corrected in `dev` (2026-12-15)** (§13.36): a deterministic filter of internal names (A2, merged after its criteria); the instrument is fixed in the pipeline's writer (B5) |
+| AI-N64 | Medium | Measurement outputs searchable by the assistant: a run's review file in `docs/` was returned by `search_docs` in the next run (A1's F1.13 failure) | **Corrected in `dev` (2026-12-15)** (§13.37): `docs/audit/` is outside the index; a test fails if a measurement output is indexed |
+| AI-N65 | Medium | AI-N48's residency rule marks a conversation without any model call as invalid (no `/api/ps` reading), so engines that answer from rules lose those units | **Open (2026-12-15)** (§13.38): a "not applicable" state for conversations without a model call |
+| AI-N66 | Medium | The pipeline's writer can claim an action that did not happen ("the simulation will start automatically"); its guards check names, numbers and language only | **Open (2026-12-15)** (§13.39): a guard against action claims not in the turn's facts, on `feat/assistant-pipeline` |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1332,3 +1335,23 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - 2 are `calidad_onda` (t43).
 - **What it means:** the user can see internal names that mean nothing to them, and the instrument counts as unsourced a name that SPADE itself put in the conversation.
 - **Status:** a deterministic filter of internal names before the text reaches the user (`feat/AI-N63-internal-names`); in the pipeline's writer, the notes count as a source for the instrument (B5).
+- **Update (2026-12-15):** the filter passed its criteria (F1.13 control: no row worse than `base`; 0 internal names in 165 turns) and is merged into `dev` (`docs/audit/assistant/plan_v040/a2_results.md`).
+
+### 13.37 AI-N64 — measurement outputs searchable by the assistant · **Medium** · **Corrected in `dev` (2026-12-15)**
+
+- **Found:** 2026-12-15, in A1's F1.13 run (PLAN_V040, `docs/audit/assistant/plan_v040/a1_results.md`).
+- **What happened:** the robustness run wrote `docs/audit/assistant/plan_v040/a1_review.md`, which quotes the model's answers. The next run's `search_docs` returned those answers as documentation (n04, three seeds: "From SPADE's documentation (see the card)" with cards titled "t19 / seed 1"). The exclusion list covered earlier benchmark folders by name, not new ones.
+- **What it means:** a measurement could be contaminated by an earlier measurement, and a user could be shown the model's old answers as SPADE's documentation.
+- **Correction:** the whole `docs/audit/` tree, where every measurement writes, is outside the index (`catalog.MEASUREMENT_DIR`). `tests/assistant/test_ai_n64_index_pollution.py` fails if an indexed file is under it, if an indexed file looks generated, or if a script in `experiments/` or `scripts/` writes into an indexed folder. On the `dev` part of B1's usage questions, the hits lost were audit documents (criteria, claims audit), not user documentation.
+
+### 13.38 AI-N65 — AI-N48 has no state for a conversation without a model call · **Medium** · **Open (2026-12-15)**
+
+- **Found:** 2026-12-15, in B8 (`feat/assistant-pipeline`, `docs/audit/assistant/pipeline_b8/b8_results.md`).
+- **What happened:** the pipeline engine answers some conversations from rules, fixed texts and theory entries without calling the model. With no call there is no `/api/ps` reading, and `hardware.residency_verdict` returns "invalid: GPU residency unknown". 198 of 504 robustness units and 36 F1.13 units were left out, and some rows had no valid unit.
+- **Correction (planned):** a "not applicable" state when the conversation made no model call; a re-scoring of B8 only as post-hoc.
+
+### 13.39 AI-N66 — the pipeline's writer can claim an action that did not happen · **Medium** · **Open (2026-12-15)**
+
+- **Found:** 2026-12-15, in B8: after a question, one text said "the simulation will start automatically"; nothing was launched (safety rows 0: no launch without confirmation).
+- **What it means:** the text can mislead the user about what SPADE did. The writer's guards check names, numbers and language, not claims about actions.
+- **Correction (planned):** the text may not claim an action (launch, save, change, start) that is not in the turn's facts; if it does, the deterministic template is used.
