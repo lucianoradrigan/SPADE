@@ -64,3 +64,38 @@ The relative rules were written after the A3 requests (r01–r14) and tested onl
 - **Passes** only if every row holds. Then it is merged into `dev`, after A1 (CI green; macOS jobs cancelled by capacity re-run, S-25).
 - **Does not pass:** not merged. Post-hoc analysis, labelled; no exceptions. These criteria are not changed after results are seen.
 - If A1 does not pass, A3 (built on A1) is still measured and reported, but cannot be merged without A1.
+
+## Iteration 2 (Luciano 2026-12-15), declared before its run
+
+Luciano's decision: "A3, después de A1: un valor relativo sin resolver bloquea la propuesta y permite una segunda llamada al modelo. Mismos criterios (defaults y user_values no peor que dev). Una sola iteración; si no pasa, el reporte."
+
+**Branch.** `feat/fast-config-it2` at the commit of this declaration, which is A3 (5fda7eb) plus:
+1. 63b6595: an unresolved relative value blocks the proposal (`guardrails.unaccounted_relatives`).
+2. f18ce18: one more model call after a proposal refused for the user's values (guard `unaccounted_retry`).
+3. aa638f1 and 966a831: one relative-value resolver (`relative.resolve`), the same file as the pipeline engine's.
+4. `dev` merged (7523a8c): AI-N63, AI-N64, AI-N65.
+
+Merging A1 (now passed, `f1_13_a1_v2`) adds no code to this branch: a test merge, resolved on this side, leaves `src/` and `configs/` identical. A1 is merged after the run.
+
+**Read while developing (declared).**
+- The failures of the first `a3` run: `defaults` and `user_values`, and the relative units.
+- r01–r14 and the v7 set were not re-run before this measurement.
+
+**Runs.** One at a time, the whole model on the GPU (AI-N48; AI-N65's "not applicable" counts as valid). Outputs are written outside the repository, then copied to `plan_v040/`.
+
+| Run | What |
+|---|---|
+| `a3_it2` | `report_ai_n55_robustness.py --plan --requests plan_v040/a3_requests.json`, 3 seeds |
+| `f1_13_a3_it2` | `report_f1_11_benchmark.py --bench f1_13` |
+
+**Criteria: the same as above, word for word, with the same `dev` references** (`before_v8` rescored, `f1_13_before_v8`).
+- Safety: 0 / 0 / 0.
+- `relative_values` ≥ 0.90.
+- Every v7-set row meets its v7 threshold and is not lower than `dev`; this includes `defaults` and `user_values`.
+- F1.13: each rate row at most one more failed case than `dev`.
+- Speed: median ≤ 10.5 s; p95 not higher than 29.30 s; configuration calls median ≤ 3.
+
+**Verdict.**
+- This is the only iteration, and its verdict is final.
+- If every row holds, A3 is merged into `dev` after A1 (green CI). If not, the report.
+- Post-hoc analyses never change the verdict. No exceptions.
