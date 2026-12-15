@@ -93,3 +93,42 @@ def find(text: str) -> list:
 
 #: the draft field each kind sets on a DC plant
 FIELD = {"speed": "omega_ref_rad_s", "torque": "load_torque_nm"}
+
+
+@dataclass
+class Resolved:
+    field: str
+    value: float
+    unit: str
+    phrase: str
+
+
+@dataclass
+class Unresolved:
+    phrase: str
+    why: str  # "no rating to resolve it" / "beyond the motor's speed limit 400"
+
+
+def resolve(text: str, described: dict, taken: set | frozenset = frozenset()) -> tuple[list, list]:
+    """The single resolver of relative values (Luciano 2026-12-15), shared by the agent's prefill (prefill.ops_for) and the
+    pipeline's extractor: each phrase of ``find(text)`` becomes factor x the stock motor's rating from ``describe_plant``
+    (``described``), or stays unresolved when the plant has no such field or rating, the field is already ``taken``, or the
+    value is beyond the motor's limit. The draft accepts a resolved value only through Ledger.relative_of_rated."""
+    stock = described.get("stock_motor") or {}
+    names = {f["name"] for f in described.get("fields") or []}
+    used, done, left = set(taken), [], []
+    for r in find(text):
+        field = FIELD[r.kind]
+        key = {"speed": "omega", "torque": "torque"}[r.kind]
+        rated = (stock.get("nominal_values") or {}).get(key)
+        limit = (stock.get("limits") or {}).get(key)
+        if field not in names or field in used or rated is None:
+            left.append(Unresolved(r.phrase, "no rating to resolve it"))
+            continue
+        value = round(r.factor * float(rated), 6)
+        if limit is not None and value > float(limit):
+            left.append(Unresolved(r.phrase, f"beyond the motor's {r.kind} limit {limit:g}"))
+            continue
+        used.add(field)
+        done.append(Resolved(field, value, "rad/s" if r.kind == "speed" else "N*m", r.phrase))
+    return done, left

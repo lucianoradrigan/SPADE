@@ -120,24 +120,16 @@ def extract(text: str, plant: str | None, described: dict | None = None, client=
     stock = described.get("stock_motor") or {}
     used: set = set()
 
-    # 1. relative values (A3): resolved with the stock motor's rating, refused beyond its limits
+    # 1. relative values: the single resolver shared with the agent's prefill (relative.resolve)
     spans = []
-    for r in relative.find(text):
-        spans.append(r.phrase)
-        fname = relative.FIELD[r.kind]
-        key = {"speed": "omega", "torque": "torque"}[r.kind]
-        rated = (stock.get("nominal_values") or {}).get(key)
-        limit = (stock.get("limits") or {}).get(key)
-        if fname not in {f["name"] for f in fields} or rated is None:
-            ex.left.append({"text": r.phrase, "why": "no rating to resolve it"})
-            continue
-        value = round(r.factor * float(rated), 6)
-        if limit is not None and value > float(limit):
-            ex.left.append({"text": r.phrase, "why": f"beyond the motor's {r.kind} limit {limit}"})
-            continue
-        used.add(fname)
-        ex.values.append({"field": fname, "value": value, "unit": "rad/s" if r.kind == "speed" else "N*m", "text": r.phrase,
-                          "form": "relative", "source": "rule:relative"})
+    done, unresolved = relative.resolve(text, {**(described or {}), "fields": fields})
+    for v in done:
+        spans.append(v.phrase)
+        used.add(v.field)
+        ex.values.append({"field": v.field, "value": v.value, "unit": v.unit, "text": v.phrase, "form": "relative", "source": "rule:relative"})
+    for u in unresolved:
+        spans.append(u.phrase)
+        ex.left.append({"text": u.phrase, "why": u.why})
     # relative phrases the module does not resolve ("half its rated current"): asked, never guessed
     for m in re.finditer(r"\b(half|twice|double|a quarter|a third|\d+(?:[.,]\d+)?\s*%|mitad|doble|triple|un cuarto|un tercio)\b[^.,;]{0,30}"
                          r"\b(rated|nominal)\b", text, re.I):
