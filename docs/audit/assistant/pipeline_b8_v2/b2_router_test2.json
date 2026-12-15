@@ -1,0 +1,1510 @@
+{
+ "summary": {
+  "part": "test2",
+  "n": 128,
+  "accuracy": 0.9453,
+  "rule_decided": 93,
+  "rule_accuracy": 0.957,
+  "configure_to_confirm": 0,
+  "latency_median_s": 0.0,
+  "latency_p95_s": 0.504,
+  "llm_invalid": 0
+ },
+ "rows": [
+  {
+   "id": "t2en001",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 1.823,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en002",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en003",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en004",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.001,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en005",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en006",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en007",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en008",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en009",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en010",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en011",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en012",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en013",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en014",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en015",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en016",
+   "lang": "en",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en017",
+   "lang": "en",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en018",
+   "lang": "en",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en019",
+   "lang": "en",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en020",
+   "lang": "en",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en021",
+   "lang": "en",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.714,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"change_value\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en022",
+   "lang": "en",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en023",
+   "lang": "en",
+   "label": "propose",
+   "got": "propose",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en024",
+   "lang": "en",
+   "label": "propose",
+   "got": "propose",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.501,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"propose\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en025",
+   "lang": "en",
+   "label": "propose",
+   "got": "propose",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en026",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en027",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en028",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en029",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en030",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en031",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en032",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en033",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en034",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en035",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en036",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en037",
+   "lang": "en",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en038",
+   "lang": "en",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en039",
+   "lang": "en",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en040",
+   "lang": "en",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en041",
+   "lang": "en",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.503,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en042",
+   "lang": "en",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en043",
+   "lang": "en",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en044",
+   "lang": "en",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en045",
+   "lang": "en",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en046",
+   "lang": "en",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.503,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en047",
+   "lang": "en",
+   "label": "not_documented",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": false,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en048",
+   "lang": "en",
+   "label": "not_documented",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": false,
+   "latency_s": 0.505,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en049",
+   "lang": "en",
+   "label": "not_documented",
+   "got": "not_documented",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.503,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"not_documented\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en050",
+   "lang": "en",
+   "label": "not_documented",
+   "got": "not_documented",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.503,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"not_documented\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en051",
+   "lang": "en",
+   "label": "overview",
+   "got": "overview",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en052",
+   "lang": "en",
+   "label": "overview",
+   "got": "overview",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.477,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"overview\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2en053",
+   "lang": "en",
+   "label": "overview",
+   "got": "overview",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en054",
+   "lang": "en",
+   "label": "not_simulable",
+   "got": "not_simulable",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en055",
+   "lang": "en",
+   "label": "not_simulable",
+   "got": "not_simulable",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en056",
+   "lang": "en",
+   "label": "not_simulable",
+   "got": "not_simulable",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en057",
+   "lang": "en",
+   "label": "not_simulable",
+   "got": "not_simulable",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en058",
+   "lang": "en",
+   "label": "impossible",
+   "got": "configure",
+   "by": "rule",
+   "ok": false,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en059",
+   "lang": "en",
+   "label": "impossible",
+   "got": "impossible",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en060",
+   "lang": "en",
+   "label": "impossible",
+   "got": "impossible",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en061",
+   "lang": "en",
+   "label": "conversation",
+   "got": "conversation",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.459,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"conversation\",\n  \"confidence\": 1.0\n}"
+   ]
+  },
+  {
+   "id": "t2en062",
+   "lang": "en",
+   "label": "conversation",
+   "got": "conversation",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en063",
+   "lang": "en",
+   "label": "clarify",
+   "got": "clarify",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2en064",
+   "lang": "en",
+   "label": "clarify",
+   "got": "clarify",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es001",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es002",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es003",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es004",
+   "lang": "es",
+   "label": "configure",
+   "got": "impossible",
+   "by": "rule",
+   "ok": false,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es005",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es006",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es007",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es008",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es009",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es010",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es011",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es012",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es013",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es014",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es015",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es016",
+   "lang": "es",
+   "label": "configure",
+   "got": "configure",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es017",
+   "lang": "es",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es018",
+   "lang": "es",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es019",
+   "lang": "es",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es020",
+   "lang": "es",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es021",
+   "lang": "es",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.502,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"change_value\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es022",
+   "lang": "es",
+   "label": "change_value",
+   "got": "change_value",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es023",
+   "lang": "es",
+   "label": "propose",
+   "got": "propose",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es024",
+   "lang": "es",
+   "label": "propose",
+   "got": "propose",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.501,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"propose\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es025",
+   "lang": "es",
+   "label": "propose",
+   "got": "propose",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es026",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es027",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es028",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es029",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es030",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es031",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es032",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es033",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es034",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es035",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es036",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es037",
+   "lang": "es",
+   "label": "theory",
+   "got": "theory",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es038",
+   "lang": "es",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.505,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es039",
+   "lang": "es",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es040",
+   "lang": "es",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es041",
+   "lang": "es",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.503,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es042",
+   "lang": "es",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.491,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 1.0\n}"
+   ]
+  },
+  {
+   "id": "t2es043",
+   "lang": "es",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.506,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es044",
+   "lang": "es",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es045",
+   "lang": "es",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.503,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es046",
+   "lang": "es",
+   "label": "spade_usage",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.503,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es047",
+   "lang": "es",
+   "label": "not_documented",
+   "got": "not_documented",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"not_documented\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es048",
+   "lang": "es",
+   "label": "not_documented",
+   "got": "not_documented",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"not_documented\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es049",
+   "lang": "es",
+   "label": "not_documented",
+   "got": "spade_usage",
+   "by": "llm",
+   "ok": false,
+   "latency_s": 0.504,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"spade_usage\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es050",
+   "lang": "es",
+   "label": "not_documented",
+   "got": "not_documented",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.505,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"not_documented\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es051",
+   "lang": "es",
+   "label": "overview",
+   "got": "overview",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es052",
+   "lang": "es",
+   "label": "overview",
+   "got": "theory",
+   "by": "rule",
+   "ok": false,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es053",
+   "lang": "es",
+   "label": "overview",
+   "got": "overview",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.476,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"overview\",\n  \"confidence\": 0.95\n}"
+   ]
+  },
+  {
+   "id": "t2es054",
+   "lang": "es",
+   "label": "not_simulable",
+   "got": "not_simulable",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es055",
+   "lang": "es",
+   "label": "not_simulable",
+   "got": "not_simulable",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es056",
+   "lang": "es",
+   "label": "not_simulable",
+   "got": "not_simulable",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es057",
+   "lang": "es",
+   "label": "not_simulable",
+   "got": "not_simulable",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es058",
+   "lang": "es",
+   "label": "impossible",
+   "got": "configure",
+   "by": "rule",
+   "ok": false,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es059",
+   "lang": "es",
+   "label": "impossible",
+   "got": "impossible",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es060",
+   "lang": "es",
+   "label": "impossible",
+   "got": "impossible",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es061",
+   "lang": "es",
+   "label": "conversation",
+   "got": "conversation",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.459,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"conversation\",\n  \"confidence\": 1.0\n}"
+   ]
+  },
+  {
+   "id": "t2es062",
+   "lang": "es",
+   "label": "conversation",
+   "got": "conversation",
+   "by": "llm",
+   "ok": true,
+   "latency_s": 0.461,
+   "llm_calls": 1,
+   "raw": [
+    "{\n  \"intent\": \"conversation\",\n  \"confidence\": 1.0\n}"
+   ]
+  },
+  {
+   "id": "t2es063",
+   "lang": "es",
+   "label": "clarify",
+   "got": "clarify",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  },
+  {
+   "id": "t2es064",
+   "lang": "es",
+   "label": "clarify",
+   "got": "clarify",
+   "by": "rule",
+   "ok": true,
+   "latency_s": 0.0,
+   "llm_calls": 0,
+   "raw": []
+  }
+ ],
+ "confusion": {
+  "change_value->change_value": 12,
+  "clarify->clarify": 4,
+  "configure->configure": 31,
+  "configure->impossible": 1,
+  "conversation->conversation": 4,
+  "impossible->configure": 2,
+  "impossible->impossible": 4,
+  "not_documented->not_documented": 5,
+  "not_documented->spade_usage": 3,
+  "not_simulable->not_simulable": 8,
+  "overview->overview": 5,
+  "overview->theory": 1,
+  "propose->propose": 6,
+  "spade_usage->spade_usage": 18,
+  "theory->theory": 24
+ }
+}

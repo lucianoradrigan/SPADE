@@ -1,0 +1,11 @@
+{
+ "pipeline_turns": 138,
+ "median_s": 0.0,
+ "p95_s": 2.63,
+ "median_ok": true,
+ "p95_ok": true,
+ "handoff_turns": 27,
+ "handoff_median_s": 21.88,
+ "handoff_p95_s": 47.51,
+ "handoff_calls_median": 6
+}

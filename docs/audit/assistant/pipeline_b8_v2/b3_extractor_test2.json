@@ -1,0 +1,985 @@
+{
+ "summary": {
+  "part": "test2",
+  "items": 44,
+  "field_accuracy": 0.9577,
+  "values": 71,
+  "per_field": {
+   "buck_load_step_ohm": 0.5,
+   "buck_load_step_time_s": 1.0,
+   "buck_vin_v": 0.5,
+   "buck_vout_ref_v": 0.8,
+   "dc_nominal_overrides.omega": 1.0,
+   "dc_nominal_overrides.torque": 1.0,
+   "duration_s": 1.0,
+   "electrical_noise_pct": 1.0,
+   "load_resistance_ohm": 1.0,
+   "load_torque_nm": 1.0,
+   "mechanical_noise_pct": 1.0,
+   "motor_parameter_overrides.j_rotor": 1.0,
+   "motor_parameter_overrides.l_a": 1.0,
+   "motor_parameter_overrides.psi_e": 1.0,
+   "motor_parameter_overrides.r_a": 1.0,
+   "omega_ref_rad_s": 1.0,
+   "pmsm_current_ref_a": 1.0,
+   "vsc_voltage_limit_v": 1.0
+  },
+  "relative_fidelity": 1.0,
+  "relative_n": 8,
+  "invented_values": 0,
+  "ambiguities_asked": 0.6,
+  "ask_n": 5
+ },
+ "rows": [
+  {
+   "id": "t2en001",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 0.8,
+     "unit": "s",
+     "text": "0.8 seconds",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 260.0,
+     "unit": "rad/s",
+     "text": "260 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en002",
+   "values": [
+    {
+     "field": "load_resistance_ohm",
+     "value": 45.0,
+     "unit": "ohm",
+     "text": "45 ohm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "duration_s",
+     "value": 0.5,
+     "unit": "s",
+     "text": "0.5 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en003",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 0.4,
+     "unit": "s",
+     "text": "0.4 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "pmsm_current_ref_a",
+     "value": -15.0,
+     "unit": "A",
+     "text": "-15 A",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en004",
+   "values": [
+    {
+     "field": "buck_vin_v",
+     "value": 36.0,
+     "unit": "V",
+     "text": "36 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_vout_ref_v",
+     "value": 15.0,
+     "unit": "V",
+     "text": "15 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "duration_s",
+     "value": 0.05,
+     "unit": "s",
+     "text": "0.05 s",
+     "form": "absolute",
+     "source": "llm"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 1
+  },
+  {
+   "id": "t2en005",
+   "values": [
+    {
+     "field": "load_torque_nm",
+     "value": 5.0,
+     "unit": "N*m",
+     "text": "5 N·m",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 157.079633,
+     "unit": "rad/s",
+     "text": "1500 rpm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [
+    {
+     "text": "132",
+     "why": "no unit: which field?"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 1
+  },
+  {
+   "id": "t2en006",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 225.0,
+     "unit": "rad/s",
+     "text": "three quarters",
+     "form": "relative",
+     "source": "rule:relative"
+    },
+    {
+     "field": "duration_s",
+     "value": 1.2,
+     "unit": "s",
+     "text": "1.2 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en007",
+   "values": [
+    {
+     "field": "load_torque_nm",
+     "value": 8.0,
+     "unit": "N*m",
+     "text": "half",
+     "form": "relative",
+     "source": "rule:relative"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 90.0,
+     "unit": "rad/s",
+     "text": "90 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en008",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 375.0,
+     "unit": "rad/s",
+     "text": "1.25 times",
+     "form": "relative",
+     "source": "rule:relative"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en009",
+   "values": [],
+   "left": [
+    {
+     "text": "twice",
+     "why": "beyond the motor's speed limit 400"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en010",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "values": [
+      80.0,
+      160.0,
+      240.0
+     ],
+     "unit": "rad/s",
+     "text": "80, 160 and 240 rad/s",
+     "form": "list",
+     "source": "rule:list"
+    },
+    {
+     "field": "duration_s",
+     "value": 0.5,
+     "unit": "s",
+     "text": "0.5 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en011",
+   "values": [
+    {
+     "field": "pmsm_current_ref_a",
+     "values": [
+      20.0,
+      40.0,
+      60.0
+     ],
+     "unit": "A",
+     "text": "20, 40 and 60 A.",
+     "form": "list",
+     "source": "rule:list"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en012",
+   "values": [
+    {
+     "field": "electrical_noise_pct",
+     "value": 2.0,
+     "unit": "%",
+     "text": "2 %",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 175.0,
+     "unit": "rad/s",
+     "text": "175 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en013",
+   "values": [
+    {
+     "field": "vsc_voltage_limit_v",
+     "value": 500.0,
+     "unit": "V",
+     "text": "500 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en014",
+   "values": [
+    {
+     "field": "motor_parameter_overrides.r_a",
+     "value": 0.02,
+     "unit": "ohm",
+     "text": "r_a 0.02 ohm",
+     "form": "absolute",
+     "source": "rule:motor_parameter"
+    },
+    {
+     "field": "motor_parameter_overrides.l_a",
+     "value": 0.0002,
+     "unit": "H",
+     "text": "l_a 0.0002 H",
+     "form": "absolute",
+     "source": "rule:motor_parameter"
+    },
+    {
+     "field": "motor_parameter_overrides.psi_e",
+     "value": 0.18,
+     "unit": "V*s/rad",
+     "text": "psi_e 0.18 V*s/rad",
+     "form": "absolute",
+     "source": "rule:motor_parameter"
+    },
+    {
+     "field": "motor_parameter_overrides.j_rotor",
+     "value": 0.03,
+     "unit": "kg*m^2",
+     "text": "j_rotor 0.03 kg*m^2",
+     "form": "absolute",
+     "source": "rule:motor_parameter"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 100.0,
+     "unit": "rad/s",
+     "text": "100 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en015",
+   "values": [
+    {
+     "field": "buck_vout_ref_v",
+     "value": 9.0,
+     "unit": "V",
+     "text": "9 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "load_resistance_ohm",
+     "value": 4.0,
+     "unit": "ohm",
+     "text": "4 ohm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_load_step_time_s",
+     "value": 0.015,
+     "unit": "s",
+     "text": "15 ms",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en016",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 0.6,
+     "unit": "s",
+     "text": "0.6 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "pmsm_current_ref_a",
+     "value": 12.0,
+     "unit": "A",
+     "text": "12 A",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en017",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 1.5,
+     "unit": "s",
+     "text": "1.5 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en018",
+   "values": [],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en019",
+   "values": [
+    {
+     "field": "load_torque_nm",
+     "value": 7.0,
+     "unit": "N*m",
+     "text": "7 N·m",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en020",
+   "values": [
+    {
+     "field": "dc_nominal_overrides.torque",
+     "value": 30.0,
+     "unit": "N*m",
+     "text": "30 N*m",
+     "form": "absolute",
+     "source": "rule:rating"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en021",
+   "values": [],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2en022",
+   "values": [
+    {
+     "field": "buck_vout_ref_v",
+     "value": 18.0,
+     "unit": "V",
+     "text": "18 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es001",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 0.6,
+     "unit": "s",
+     "text": "0,6 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 185.0,
+     "unit": "rad/s",
+     "text": "185 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es002",
+   "values": [
+    {
+     "field": "load_resistance_ohm",
+     "value": 35.0,
+     "unit": "ohm",
+     "text": "35 ohm",
+     "form": "absolute",
+     "source": "llm"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 1
+  },
+  {
+   "id": "t2es003",
+   "values": [
+    {
+     "field": "pmsm_current_ref_a",
+     "value": 45.0,
+     "unit": "A",
+     "text": "45 A",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "duration_s",
+     "value": 0.25,
+     "unit": "s",
+     "text": "0,25 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es004",
+   "values": [
+    {
+     "field": "buck_vout_ref_v",
+     "value": 40.0,
+     "unit": "V",
+     "text": "40 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_vin_v",
+     "value": 20.0,
+     "unit": "V",
+     "text": "20 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es005",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 2.0,
+     "unit": "s",
+     "text": "2 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 125.663706,
+     "unit": "rad/s",
+     "text": "1200 rpm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [
+    {
+     "text": "132",
+     "why": "no unit: which field?"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 1
+  },
+  {
+   "id": "t2es006",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 75.0,
+     "unit": "rad/s",
+     "text": "un cuarto",
+     "form": "relative",
+     "source": "rule:relative"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es007",
+   "values": [
+    {
+     "field": "load_torque_nm",
+     "value": 12.0,
+     "unit": "N*m",
+     "text": "75 %",
+     "form": "relative",
+     "source": "rule:relative"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 120.0,
+     "unit": "rad/s",
+     "text": "120 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es008",
+   "values": [],
+   "left": [
+    {
+     "text": "tres veces",
+     "why": "beyond the motor's speed limit 400"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es009",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 360.0,
+     "unit": "rad/s",
+     "text": "1,2 veces",
+     "form": "relative",
+     "source": "rule:relative"
+    },
+    {
+     "field": "load_torque_nm",
+     "value": 3.0,
+     "unit": "N*m",
+     "text": "3 N·m",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es010",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "values": [
+      50.0,
+      100.0,
+      150.0
+     ],
+     "unit": "rad/s",
+     "text": "50, 100 y 150 rad/s.",
+     "form": "list",
+     "source": "rule:list"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es011",
+   "values": [
+    {
+     "field": "load_torque_nm",
+     "values": [
+      2.0,
+      5.0,
+      10.0
+     ],
+     "unit": "N*m",
+     "text": "2, 5 y 10 N·m.",
+     "form": "list",
+     "source": "rule:list"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 140.0,
+     "unit": "rad/s",
+     "text": "140 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es012",
+   "values": [
+    {
+     "field": "mechanical_noise_pct",
+     "value": 3.0,
+     "unit": "%",
+     "text": "3 %",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 160.0,
+     "unit": "rad/s",
+     "text": "160 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es013",
+   "values": [
+    {
+     "field": "vsc_voltage_limit_v",
+     "value": 700.0,
+     "unit": "V",
+     "text": "700 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "load_resistance_ohm",
+     "value": 50.0,
+     "unit": "ohm",
+     "text": "50 ohm",
+     "form": "absolute",
+     "source": "llm"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 1
+  },
+  {
+   "id": "t2es014",
+   "values": [
+    {
+     "field": "motor_parameter_overrides.r_a",
+     "value": 0.05,
+     "unit": "ohm",
+     "text": "r_a 0,05 ohm",
+     "form": "absolute",
+     "source": "rule:motor_parameter"
+    },
+    {
+     "field": "motor_parameter_overrides.l_a",
+     "value": 0.0005,
+     "unit": "H",
+     "text": "l_a 0,0005 H",
+     "form": "absolute",
+     "source": "rule:motor_parameter"
+    },
+    {
+     "field": "motor_parameter_overrides.psi_e",
+     "value": 0.3,
+     "unit": "V*s/rad",
+     "text": "psi_e 0,3 V*s/rad",
+     "form": "absolute",
+     "source": "rule:motor_parameter"
+    },
+    {
+     "field": "motor_parameter_overrides.j_rotor",
+     "value": 0.04,
+     "unit": "kg*m^2",
+     "text": "j_rotor 0,04 kg*m^2",
+     "form": "absolute",
+     "source": "rule:motor_parameter"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 80.0,
+     "unit": "rad/s",
+     "text": "80 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es015",
+   "values": [
+    {
+     "field": "buck_vout_ref_v",
+     "value": 6.0,
+     "unit": "V",
+     "text": "6 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_load_step_ohm",
+     "value": 3.0,
+     "unit": "ohm",
+     "text": "3 ohm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_load_step_time_s",
+     "value": 0.03,
+     "unit": "s",
+     "text": "30 ms",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es016",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 0.9,
+     "unit": "s",
+     "text": "0,9 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 210.0,
+     "unit": "rad/s",
+     "text": "210 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es017",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 1.8,
+     "unit": "s",
+     "text": "1,8 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es018",
+   "values": [],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es019",
+   "values": [
+    {
+     "field": "pmsm_current_ref_a",
+     "value": 55.0,
+     "unit": "A",
+     "text": "55 A",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es020",
+   "values": [
+    {
+     "field": "dc_nominal_overrides.omega",
+     "value": 250.0,
+     "unit": "rad/s",
+     "text": "250 rad/s",
+     "form": "absolute",
+     "source": "rule:rating"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es021",
+   "values": [],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "t2es022",
+   "values": [
+    {
+     "field": "load_resistance_ohm",
+     "value": 25.0,
+     "unit": "ohm",
+     "text": "25 ohm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  }
+ ]
+}
