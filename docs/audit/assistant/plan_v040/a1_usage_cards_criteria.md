@@ -59,3 +59,25 @@ Not included: v8's changes 2, 2b, 3 and 4.
 - **Does not pass:** not merged. The failing units are analysed post-hoc, labelled, and the analysis changes no verdict. There are no exceptions.
 - **LLM variability:** 3 seeds at temperature 0. A difference against `dev` on one row is reported as it is.
 - These criteria are not changed after results are seen.
+
+## New F1.13 measurement (Luciano 2026-12-15), declared before the run
+
+Luciano's decision: "con AI-N64 en dev, vuelve a medir F1.13 de feat/usage-cards como medición nueva, declarada en sus criterios. Si pasa todo, fusiónala."
+
+**Why.** In the first `f1_13_a1`, the three `not_documented_when_no_source` failures came from AI-N64. `plan_v040/a1_review.md` had been written into `docs/` by the robustness run, and `search_docs` returned the model's own earlier answers quoted there. That is a defect of the measurement, not of A1. It is now corrected in `dev`: the whole `docs/audit/` tree is outside the index, and a test fails if a measurement writes into an indexed path.
+
+**What is measured.**
+- The branch: `feat/usage-cards` at 5f1a8e6, i.e. A1 plus `dev` merged (AI-N63 internal names, A2; AI-N64; AI-N65). This criteria commit adds no code.
+- A2 is already measured and merged on its own; it is declared here because it is now part of what runs.
+
+**Run.**
+- `f1_13_a1_v2`: `report_f1_11_benchmark.py --bench f1_13 --label f1_13_a1_v2`, 3 seeds, the whole model on the GPU (AI-N48; AI-N65's "not applicable" counts as valid).
+- Outputs are written outside the repository while measuring, then copied to `plan_v040/`.
+- It is compared with `base` by `experiments/v8_f1_13_compare.py`, under the same rule as above: criteria 1 and 2 of `speed_2026-12-06_criteria.md`, word for word.
+- The first `f1_13_a1` stays in the record and is not overwritten.
+
+**Verdict.**
+- The robustness rows keep the earlier `a1` measurement at 71e3e54, which passed every row. They are not re-run.
+- The row "F1.13 against `base`" is decided by `f1_13_a1_v2` alone. It is a single measurement and it is final.
+- If it holds, every row holds and A1 is merged into `dev` with green CI. If not, A1 is not merged.
+- Post-hoc analyses never change the verdict. No exceptions.
