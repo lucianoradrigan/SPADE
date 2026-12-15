@@ -98,6 +98,7 @@ guards:
   usage_cards: true            # AI-N55 v8 change 1: "how do I …?" gets a usage card built from the code (usage.py)
   draft_prefill: true         # AI-N55 v8 change 3: set_mode, describe_plant and update_draft from the user's own words, in Python (prefill.py)
   draft_no_think: true        # AI-N55 v8 change 3: the call that only writes the answer from sources already retrieved runs once without thinking and tools
+  unaccounted_retry: true     # PLAN_V040 A3 it. 2: one more model call to record the user's values after a proposal refused for them
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true

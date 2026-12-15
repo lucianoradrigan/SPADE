@@ -50,6 +50,18 @@ def call(name, **args):
     return {"function": {"name": name, "arguments": args}}
 
 
+def test_one_more_model_call_after_a_proposal_refused_for_the_users_numbers():
+    from driveflow.assistant import catalog, objective
+
+    ALL = tools.CONFIG_TOOLS + objective.OBJECTIVE_TOOLS + catalog.CATALOG_TOOLS
+    script = [reply("", call("propose_experiments")), reply("Which field is 9 kg?"), reply("What should 9 kg set?")] + [reply("ok")] * 3
+    a = Agent(llm.ReplayClient({"format": 1, "exchanges": script}, strict=False), ALL, guards=DEFAULT_GUARDS)
+    res = a.user_turn("Simulate the stock DC motor with PI at 120 rad/s and 9 kg.")
+    notes = [e for e in a.trace.events if e["kind"] == "note" and e.get("key") == "unaccounted_retry"]
+    assert len(notes) == 1 and res.model_calls == 3
+    assert a.state.proposal is None
+
+
 def test_an_unresolved_relative_alone_is_asked_not_retried():
     from driveflow.assistant import catalog, objective
 

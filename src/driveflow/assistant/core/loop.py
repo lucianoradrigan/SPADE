@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True,
-                  "draft_prefill": True, "draft_no_think": True}
+                  "draft_prefill": True, "draft_no_think": True, "unaccounted_retry": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -119,10 +119,10 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False,
-              "draft_prefill": False, "draft_no_think": False}
+              "draft_prefill": False, "draft_no_think": False, "unaccounted_retry": False}
 #: AI-N55 v8, change 3: the tests written before the v8 script the model's own set_mode / describe_plant / update_draft calls
 #: and a thinking final call; they keep the earlier flow with these off (the v8 flow has its own tests)
-PRE_V8_FLOW = {"draft_prefill": False, "draft_no_think": False}
+PRE_V8_FLOW = {"draft_prefill": False, "draft_no_think": False, "unaccounted_retry": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -138,6 +138,10 @@ NOTES = {
     "nodoc": "You said it is not documented, but search_docs returned results (or you ran fewer than two different queries). Answer from those results and cite them, "
              "or run one more, different search_docs query first.",
     "language": "The user writes in {lang}. Write every message of this turn in {lang}.",
+    # PLAN_V040 A3, iteration 2 (Luciano 2026-12-15): after a proposal refused because the user's values are not in the draft
+    "unaccounted_retry": "SPADE did not propose: some of the user's values are not in the draft (see the refusal above). Record each one that "
+                         "maps to a field with update_draft now, then call propose_experiments. Only a value that cannot be used (beyond a limit, "
+                         "or unclear what it refers to) is explained to the user, with the reason, and asked about.",
     "theory": "This is a general theory question. Answer it in {lang}: explain it in two or three short paragraphs from general engineering "
               "knowledge, saying that it is general background and not SPADE's documentation, with no numbers about SPADE; then, in one "
               "sentence, what SPADE offers on the topic if explain_spade finds it.",
@@ -541,6 +545,14 @@ class Agent:
                 changed = self.state.draft.hash() != start_hash or json.dumps(self.state.draft.objective, sort_keys=True, default=str) != start_obj
                 worked = any(n not in ("set_mode", "explain_spade", "search_docs", "recommend_plant", "describe_plant", "describe_tunable", "suggest_value")
                              for n in self._turn_counts)
+                if (self.guards.get("unaccounted_retry") and "unaccounted_retry" not in nudged and getattr(self, "_unaccounted", None)
+                        and self.state.mode in ("configuration", "objective") and self.state.proposal is None
+                        and not all(q.startswith("«") for q in self._unaccounted)):
+                    # PLAN_V040 A3, iteration 2 (Luciano 2026-12-15): one more model call to record the user's numbers when a
+                    # proposal was refused for them; unresolved relative phrases alone are asked, not retried
+                    nudged.add("unaccounted_retry")
+                    self._note("unaccounted_retry", res)
+                    continue
                 if (self.guards["nudge_draft"] and "draft" not in nudged and self.state.mode in ("configuration", "objective") and not changed
                         and not worked and self.state.proposal is None and not self.state.jobs):
                     nudged.add("draft")
