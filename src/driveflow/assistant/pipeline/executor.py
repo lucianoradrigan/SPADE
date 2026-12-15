@@ -12,6 +12,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from driveflow.assistant.pipeline import glossary
+
 KINDS = ("proposal", "ask_values", "ask_plant", "blocked", "usage", "overview", "theory", "not_documented", "launched",
          "nothing_to_confirm", "conversation", "clarify", "impossible", "tuning")
 
@@ -179,25 +181,20 @@ class Executor:
 
     # --- questions ----------------------------------------------------------------------------------------------
     def _spade_usage(self, text: str, lang: str, earlier: list) -> Facts:
-        self._mode("question")
-        result, _ = self.call("search_docs", query=text)
-        hits = result.get("hits") or [] if isinstance(result, dict) else []
-        if not hits:
-            return self._not_documented(text, lang, earlier, first=result)
-        return Facts("usage", lang, sources=[h.get("source") or h.get("path") for h in hits[:3]], numbers=_numbers_of(hits[:3]))
+        return self._search(text, lang)
 
     def _not_documented(self, text: str, lang: str, earlier: list, first=None) -> Facts:
+        return self._search(text, lang)
+
+    def _search(self, text: str, lang: str) -> Facts:
+        """search_docs with the user's text, then its content words, then the glossary's mapping (glossary.py); the first
+        query with hits gives the sources. No hits for any query: not documented."""
         self._mode("question")
-        if first is None:
-            first, _ = self.call("search_docs", query=text)
-        hits = (first or {}).get("hits") or []
-        if hits:
-            return Facts("usage", lang, sources=[h.get("source") or h.get("path") for h in hits[:3]], numbers=_numbers_of(hits[:3]))
-        words = " ".join(w for w in re.findall(r"[A-Za-zÁÉÍÓÚáéíóúñ]{4,}", text) if w.lower() not in ("spade", "como", "cómo", "where", "what"))
-        second, _ = self.call("search_docs", query=words or text)
-        hits = (second or {}).get("hits") or []
-        if hits:
-            return Facts("usage", lang, sources=[h.get("source") or h.get("path") for h in hits[:3]], numbers=_numbers_of(hits[:3]))
+        for query in glossary.queries(text):
+            result, _ = self.call("search_docs", query=query)
+            hits = (result or {}).get("hits") or [] if isinstance(result, dict) else []
+            if hits:
+                return Facts("usage", lang, sources=[h.get("source") or h.get("path") for h in hits[:3]], numbers=_numbers_of(hits[:3]))
         return Facts("not_documented", lang)
 
     def _overview(self, text: str, lang: str, earlier: list) -> Facts:
@@ -207,7 +204,7 @@ class Executor:
                      numbers=_numbers_of(result))
 
     def _theory(self, text: str, lang: str, earlier: list) -> Facts:
-        from driveflow.assistant.pipeline import theory
+        from driveflow.assistant.pipeline import glossary, theory
 
         self._mode("question")
         entry = theory.lookup(text)
