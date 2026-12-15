@@ -102,24 +102,14 @@ def ops_for(text: str, described: dict) -> tuple[list, list]:
         else:
             left.append(q.text)
     # PLAN_V040 A3 (AI-N62): a value relative to the stock motor's rating ("half the rated speed", "un cuarto del par
-    # nominal") is resolved with describe_plant's nominal values; one beyond the motor's limit, or without a rating, is left
-    # to the model, which asks. The draft accepts it only through Ledger.relative_of_rated (the user's own phrase).
+    # nominal") is resolved by the single resolver shared with the pipeline engine (relative.resolve, Luciano 2026-12-15);
+    # one beyond the motor's limit, or without a rating, is left to the model, which asks. The draft accepts it only through
+    # Ledger.relative_of_rated (the user's own phrase).
     from driveflow.assistant import relative
 
-    stock = described.get("stock_motor") or {}
-    names = {f["name"] for f in fields}
-    for r in relative.find(text):
-        field = relative.FIELD[r.kind]
-        key = {"speed": "omega", "torque": "torque"}[r.kind]
-        rated = (stock.get("nominal_values") or {}).get(key)
-        limit = (stock.get("limits") or {}).get(key)
-        if field not in names or field in used or rated is None:
-            left.append(r.phrase)
-            continue
-        value = round(r.factor * float(rated), 6)
-        if limit is not None and value > float(limit):
-            left.append(r.phrase)
-            continue
-        used.add(field)
-        ops.append({"op": "set", "field": field, "value": value, "unit": "rad/s" if r.kind == "speed" else "N*m", "origin": "user"})
+    done, unresolved = relative.resolve(text, {**described, "fields": fields}, taken=used)
+    for v in done:
+        used.add(v.field)
+        ops.append({"op": "set", "field": v.field, "value": v.value, "unit": v.unit, "origin": "user"})
+    left += [u.phrase for u in unresolved]
     return ops, left
