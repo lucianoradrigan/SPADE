@@ -205,7 +205,8 @@ def rules(text: str, ctx: Context) -> str | None:
             return None  # usage or not documented: the LLM decides (SPADE's features are not a closed word list)
     theory_q = (bool(_THEORY_START.search(t)) and len(t.split()) >= 4 and not _VAGUE.search(t) and not _YOU.search(t)
                 and ("?" in t or not re.match(r"^\W*(que|q)\b", t, re.I)))  # "Que el PMSM tenga ..." is a wish, not a question
-    if (tools.not_simulable_in(t) or _OUT_OF_SCOPE.search(t)) and not theory_q:
+    # second round (pen016): tools.not_simulable_in matches substrings, and "fault" is inside "default(s)"
+    if (tools.not_simulable_in(re.sub(r"\bdefaults?\b", "", t, flags=re.I)) or _OUT_OF_SCOPE.search(t)) and not theory_q:
         return "not_simulable"
     if theory_q and not _SPADE.search(t) and not _HOW_DO_I.search(t):
         return "theory"

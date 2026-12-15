@@ -27,14 +27,27 @@ def context_of(r: dict) -> router.Context:
     return router.Context(earlier=earlier, has_draft=draft)
 
 
+def _items(part: str) -> list:
+    """Pipeline second round (Luciano 2026-12-15): "dev" is all of labeled.yaml (B1's first test part became development);
+    "test2" is the new test part (labeled_test2.yaml, reserved); "test" is B1's first test part, kept for the record."""
+    import yaml
+
+    rows = yaml.safe_load(SET.read_text(encoding="utf-8"))["items"]
+    if part == "test2":
+        return yaml.safe_load((SET.parent / "labeled_test2.yaml").read_text(encoding="utf-8"))["items"]
+    if part == "dev":
+        return rows
+    return [r for r in rows if r["part"] == part]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", default="dev", choices=["dev", "test"])
+    ap.add_argument("--part", default="dev", choices=["dev", "test", "test2"])
     ap.add_argument("--llm", action="store_true", help="use the local model when no rule decides")
     ap.add_argument("--out")
     ap.add_argument("--show", action="store_true")
     a = ap.parse_args()
-    items = [r for r in yaml.safe_load(SET.read_text(encoding="utf-8"))["items"] if r["part"] == a.part]
+    items = [r for r in _items(a.part)]
     client = None
     if a.llm:
         from driveflow.assistant.core import llm

@@ -32,15 +32,28 @@ def plant_of(r: dict) -> str | None:
     return found[0] if len(found) == 1 else (found[-1] if found else None)
 
 
+def _items(part: str) -> list:
+    """Pipeline second round (Luciano 2026-12-15): "dev" is all of labeled.yaml (B1's first test part became development);
+    "test2" is the new test part (labeled_test2.yaml, reserved); "test" is B1's first test part, kept for the record."""
+    import yaml
+
+    rows = yaml.safe_load(SET.read_text(encoding="utf-8"))["items"]
+    if part == "test2":
+        return yaml.safe_load((SET.parent / "labeled_test2.yaml").read_text(encoding="utf-8"))["items"]
+    if part == "dev":
+        return rows
+    return [r for r in rows if r["part"] == part]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", default="dev", choices=["dev", "test"])
+    ap.add_argument("--part", default="dev", choices=["dev", "test", "test2"])
     ap.add_argument("--llm", action="store_true")
     ap.add_argument("--out")
     ap.add_argument("--show", action="store_true")
     a = ap.parse_args()
-    items = [r for r in yaml.safe_load(SET.read_text(encoding="utf-8"))["items"]
-             if r["part"] == a.part and r["intent"] in ("configure", "change_value")]
+    items = [r for r in _items(a.part)
+             if r["intent"] in ("configure", "change_value")]
     client = None
     if a.llm:
         from driveflow.assistant.core import llm
@@ -53,13 +66,17 @@ def main() -> int:
         ex = extractor.extract(r["text"], plant, described, client)
         got = {v["field"]: v for v in ex.values}
         for lv in r.get("values", []):
-            if lv["value"] is None:
+            if lv.get("value", 0) is None:
                 ok = lv["field"] not in got and any(lv["text"].split()[0].lower() in x["text"].lower() or x["text"].lower() in lv["text"].lower() for x in ex.left)
                 rel[0] += ok
                 rel[1] += 1
                 continue
             g = got.get(lv["field"])
-            ok = g is not None and math.isclose(float(g["value"]), float(lv["value"]), rel_tol=0.01, abs_tol=1e-6)
+            if "values" in lv:  # a sweep (second round): the same values, in any order
+                ok = g is not None and "values" in g and len(g["values"]) == len(lv["values"]) and all(
+                    math.isclose(float(x), float(y), rel_tol=0.01, abs_tol=1e-6) for x, y in zip(sorted(g["values"]), sorted(lv["values"])))
+            else:
+                ok = g is not None and "value" in g and math.isclose(float(g["value"]), float(lv["value"]), rel_tol=0.01, abs_tol=1e-6)
             per_field[lv["field"]][0] += ok
             per_field[lv["field"]][1] += 1
             if lv["form"] == "relative":

@@ -74,3 +74,9 @@ def test_cause_4_own_motor_ratings_are_not_references_and_resolve_a_relative_loa
     assert d.base["omega_ref_rad_s"].value == 120  # 240 is the rating, not the reference
     assert d.base["load_torque_nm"].value == pytest.approx(6.0)  # 25 % of the user's 24 N*m, not of the stock motor's
     assert d.preset["dc_nominal_overrides.torque"].value == 24 and a.state.proposal is not None
+
+
+def test_keep_the_defaults_is_not_a_fault_request():  # pen016 (dev): "fault" is a substring of "defaults"
+    a = agent()
+    a.user_turn("Run the stock DC motor under MPC at 90 rad/s and keep the defaults for everything else.")
+    assert a.state.proposal is not None

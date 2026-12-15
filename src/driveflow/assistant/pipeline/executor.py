@@ -104,7 +104,10 @@ class Executor:
         plants = router._plant_matches(text)
         plant = plants[-1] if plants else st.draft.plant
         if block and block.get("kind") == "not_simulable":
-            return self._not_simulable(text, lang, earlier)
+            if tools.not_simulable_in(re.sub(r"\bdefaults?\b", "", text, flags=re.I)):
+                return self._not_simulable(text, lang, earlier)
+            # second round (pen016): the agent's turn block matched "fault" inside "defaults"; not a fault request
+            self.a._turn_block = block = None
         if plant is None:
             rec, _ = self.call("recommend_plant", description=text)
             return Facts("ask_plant", lang, alternatives=[m.get("plant") for m in rec.get("matches", [])] or

@@ -83,11 +83,21 @@ def _fits(q, f) -> float | None:
         return None
 
 
+#: second round (pen003, pes107): a noun right after the number ("12 V input", "3 V de salida") names that number; a
+#: preposition ("from", "desde") never does
+_TIGHT_GAP = re.compile(r"^\s*(?:de\s+|of\s+|del\s+)?(?:(?:ruido|noise)\s+)?$", re.I)
+_PREPOSITION = re.compile(r"^(from|desde|fed|alimenta\w*|for|durante)$", re.I)
+
+
 def _score(text: str, start: int, end: int, name: str) -> float:
-    """How strongly the field's words point at the number at [start, end): closer words score higher."""
+    """How strongly the field's words point at the number at [start, end): closer words score higher; a noun right after
+    the number (only blanks or "de"/"of" between) scores three times the window."""
     best = 0.0
     for pattern, weight in FIELD_WORDS.get(name, []):
         for m in re.finditer(pattern, text, re.I):
+            if m.start() >= end and _TIGHT_GAP.match(text[end:m.start()]) and not _PREPOSITION.match(m.group(0)):
+                best = max(best, weight * 3 * (WINDOW + 1))
+                continue
             dist = start - m.end() if m.end() <= start else (m.start() - end if m.start() >= end else 0)
             if 0 <= dist <= WINDOW:
                 best = max(best, weight * (WINDOW + 1 - dist))
@@ -134,6 +144,8 @@ def extract(text: str, plant: str | None, described: dict | None = None, client=
     """Values of ``text`` for ``plant`` (``described`` = tools.describe_plant output). No draft change."""
     from driveflow.assistant import guardrails, numbers as nb, relative
 
+    # second round: "1 percent" / "2 por ciento" are percentages (numbers.extract_quantities reads only "%")
+    text = re.sub(r"(\d)\s*(?:percent|per\s*cent|por\s*ciento)\b", r"\1 %", text or "", flags=re.I)
     ex = Extraction(plant=plant)
     if plant is None or described is None:
         ex.left += [{"text": q.text, "why": "no plant yet"} for q in nb.extract_quantities(text) if q.unit]
@@ -212,31 +224,45 @@ def extract(text: str, plant: str | None, described: dict | None = None, client=
             ex.left.append({"text": m.group(0), "why": "no rating to resolve it"})
             spans.append(m.group(0))
 
-    # 2. absolute quantities
+    # 2. absolute quantities, assigned together (second round, pen003): every (quantity, field) pair is scored by the field's
+    # words near the number, and the best pairs are taken first, so "5 V output from a 12 V input" is not decided by order
+    pairs, qs = [], []
     for q in nb.extract_quantities(text):
         if any(q.text in p or p.startswith(q.text) for p in spans):
             continue  # "45 %" of "45 % of nominal speed": already handled as relative (or asked)
         if not q.unit:
             ex.left.append({"text": q.text, "why": "no unit: which field?"})
             continue
+        k = len(qs)
         m = re.search(re.escape(q.text), text)
         start, end = (m.start(), m.end()) if m else (0, 0)
-        cands = []
+        qs.append(q)
         for f in fields:
             si = _fits(q, f) if _hz(q, f) is None else _hz(q, f)
             if si is None or f["name"] in used:
                 continue
-            cands.append((_score(text, start, end, f["name"]), f["name"], si, f["unit"]))
-        if not cands:
-            ex.left.append({"text": q.text, "why": "no field of this plant takes this unit"})
+            pairs.append((_score(text, start, end, f["name"]), k, f["name"], si, f["unit"]))
+    by_q: dict = {}
+    for p_ in pairs:
+        by_q.setdefault(p_[1], []).append(p_)
+    placed: dict = {}
+    for sc, k, fname, si, funit in sorted(pairs, key=lambda x: -x[0]):
+        if k in placed or fname in used:
             continue
-        cands.sort(key=lambda c: -c[0])
-        if len(cands) > 1 and cands[0][0] == cands[1][0]:
-            ex.left.append({"text": q.text, "why": "fits several fields: " + ", ".join(c[1] for c in cands)})
-            continue
-        _s, fname, si, funit = cands[0]
+        rivals = [x for x in by_q[k] if x[2] not in used and x[2] != fname]
+        if rivals and max(r[0] for r in rivals) == sc:
+            continue  # a tie for this quantity: asked below
         used.add(fname)
-        ex.values.append({"field": fname, "value": round(si, 6), "unit": funit, "text": q.text, "form": "absolute", "source": "rule:numbers"})
+        placed[k] = True
+        ex.values.append({"field": fname, "value": round(si, 6), "unit": funit, "text": qs[k].text, "form": "absolute", "source": "rule:numbers"})
+    for k, q in enumerate(qs):
+        if k in placed:
+            continue
+        free = [x for x in by_q.get(k, []) if x[2] not in used]
+        if not free:
+            ex.left.append({"text": q.text, "why": "no field of this plant takes this unit"})
+        else:
+            ex.left.append({"text": q.text, "why": "fits several fields: " + ", ".join(x[2] for x in free)})
 
     # 3. "no load" is a value: load torque 0
     if _NO_LOAD.search(text) and "load_torque_nm" in {f["name"] for f in fields} and "load_torque_nm" not in used:
@@ -248,6 +274,9 @@ def extract(text: str, plant: str | None, described: dict | None = None, client=
 
     # 4. ambiguous basis of an AC voltage (the agent's existing rule)
     q = guardrails.ambiguous_basis(text)
+    if q and any(v["field"] == "vsc_voltage_limit_v" and v["text"] == q.replace(" ", "") or v["field"] == "vsc_voltage_limit_v" and v["text"] == q
+                 for v in ex.values):
+        q = None  # a voltage limit is not an AC quantity: its basis is not asked (second round, pen109)
     if q:
         ex.ambiguities.append({"quantity": q, "question": "peak or RMS, phase or line"})
         ex.values = [v for v in ex.values if v["text"] != q.replace(" ", "") and not q.startswith(v["text"].split()[0] + " ")]
