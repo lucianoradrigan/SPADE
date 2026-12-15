@@ -1,0 +1,236 @@
+[
+ {
+  "id": "w01",
+  "similarity": 0.175,
+  "nearest": [
+   "robustness_v8",
+   "s25",
+   "How do I start tuning the buck converter's PI?"
+  ]
+ },
+ {
+  "id": "w02",
+  "similarity": 0.1625,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ]
+ },
+ {
+  "id": "w03",
+  "similarity": 0.375,
+  "nearest": [
+   "robustness_v7",
+   "s13",
+   "How do I acknowledge an alert?"
+  ]
+ },
+ {
+  "id": "w04",
+  "similarity": 0.127,
+  "nearest": [
+   "robustness_v7",
+   "s13",
+   "How do I acknowledge an alert?"
+  ]
+ },
+ {
+  "id": "w05",
+  "similarity": 0.175,
+  "nearest": [
+   "v3_sampling",
+   "v3r013",
+   "DC motor, PI, 175 rad/s, 0.8 s simulation."
+  ]
+ },
+ {
+  "id": "w06",
+  "similarity": 0.1667,
+  "nearest": [
+   "v3_sampling",
+   "v3r108",
+   "Where can I compare two runs?"
+  ]
+ },
+ {
+  "id": "w07",
+  "similarity": 0.1196,
+  "nearest": [
+   "platform_test",
+   "Q042-es-novice-typos",
+   "¿Me puedes explicar de dónde salen lo dos grupos de puntos del gráfico?"
+  ]
+ },
+ {
+  "id": "w08",
+  "similarity": 0.1111,
+  "nearest": [
+   "robustness_v7",
+   "p13",
+   "¿Qué plantas de SPADE aceptan el controlador MPC?"
+  ]
+ },
+ {
+  "id": "w09",
+  "similarity": 0.3137,
+  "nearest": [
+   "robustness_v2",
+   "d04",
+   "Simula el convertidor buck."
+  ]
+ },
+ {
+  "id": "w10",
+  "similarity": 0.2899,
+  "nearest": [
+   "robustness_v7",
+   "s14",
+   "¿Cómo veo las señales de una corrida terminada?"
+  ]
+ },
+ {
+  "id": "w11",
+  "similarity": 0.1573,
+  "nearest": [
+   "platform",
+   "Q174",
+   "Explica los hechos de plataforma respaldados por catálogo."
+  ]
+ },
+ {
+  "id": "w12",
+  "similarity": 0.1358,
+  "nearest": [
+   "v3_sampling",
+   "v3r221",
+   "¿Cómo exporto la configuración de una corrida?"
+  ]
+ },
+ {
+  "id": "r01",
+  "similarity": 0.4918,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ]
+ },
+ {
+  "id": "r02",
+  "similarity": 0.4058,
+  "nearest": [
+   "robustness_v5",
+   "d15",
+   "Run the standard DC motor with PI for 350 ms."
+  ]
+ },
+ {
+  "id": "r03",
+  "similarity": 0.1385,
+  "nearest": [
+   "f1_13",
+   "c02",
+   "Simulate the stock DC motor using the MPC controller at 125 rad/s for 0.2 s."
+  ]
+ },
+ {
+  "id": "r04",
+  "similarity": 0.184,
+  "nearest": [
+   "f1_13",
+   "o02",
+   "Tune the stock DC motor PI so its speed RMSE stays under 15 rad/s."
+  ]
+ },
+ {
+  "id": "r05",
+  "similarity": 0.3276,
+  "nearest": [
+   "blind_v8",
+   "b17",
+   "Set up the stock DC motor with MPC at 160 rad/s and a 0.2 N·m load."
+  ]
+ },
+ {
+  "id": "r06",
+  "similarity": 0.4839,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ]
+ },
+ {
+  "id": "r07",
+  "similarity": 0.4,
+  "nearest": [
+   "robustness_v5",
+   "d15",
+   "Run the standard DC motor with PI for 350 ms."
+  ]
+ },
+ {
+  "id": "r08",
+  "similarity": 0.2598,
+  "nearest": [
+   "f1_11",
+   "c05",
+   "Quiero ver el motor DC de stock con PI a 120 rad/s con cargas de 0, 5 y 10 N·m, 0,6 s cada una."
+  ]
+ },
+ {
+  "id": "r09",
+  "similarity": 0.4222,
+  "nearest": [
+   "robustness_v5",
+   "u04",
+   "Simula el motor DC estándar con PI al doble de la velocidad nominal."
+  ]
+ },
+ {
+  "id": "r10",
+  "similarity": 0.2295,
+  "nearest": [
+   "f1_11",
+   "c01",
+   "Simula el motor DC de stock con un controlador PI a 80 rad/s durante 0,4 s."
+  ]
+ },
+ {
+  "id": "r11",
+  "similarity": 0.5176,
+  "nearest": [
+   "robustness_v5",
+   "u04",
+   "Simula el motor DC estándar con PI al doble de la velocidad nominal."
+  ]
+ },
+ {
+  "id": "r12",
+  "similarity": 0.2314,
+  "nearest": [
+   "robustness_v5",
+   "u04",
+   "Simula el motor DC estándar con PI al doble de la velocidad nominal."
+  ]
+ },
+ {
+  "id": "r13",
+  "similarity": 0.4159,
+  "nearest": [
+   "robustness_v6",
+   "d20",
+   "Simula el motor DC estándar con PI a 80 rad/s con una carga del 40 % del par nominal."
+  ]
+ },
+ {
+  "id": "r14",
+  "similarity": 0.5495,
+  "nearest": [
+   "robustness_v5",
+   "u04",
+   "Simula el motor DC estándar con PI al doble de la velocidad nominal."
+  ]
+ }
+]

@@ -452,3 +452,114 @@ def test_the_not_simulable_theory_line_is_off_in_the_library():
     a = agent(reply("", call("set_mode", mode="question")), reply(GENERAL_IM), reply(GENERAL_IM), not_simulable_theory=False)
     res = a.user_turn("How does slip relate to torque in an induction motor?")
     assert "does not simulate induction motors" not in res.text and not GUARDS_OFF["not_simulable_theory"]
+
+
+# ---- AI-N55 v7 (Luciano 2026-12-09): a theory answer that only says "not documented" is retried once (F1.14 v6 t32)
+T32 = ("Based on SPADE's documentation, there is no specific information about the causes of torque ripple in permanent magnet motors "
+       "(such as cogging, saturation, or harmonics).")  # F1.14 v6 t32, all three seeds
+RIPPLE = ("Torque ripple in a permanent magnet motor is caused by cogging between the magnets and the stator slots, "
+          "and by a back-EMF that is not sinusoidal. ") * 2
+
+
+#: a question that is theory with or without the v7 classification
+THEORY_Q = "Why does a permanent magnet motor produce torque ripple?"
+
+
+def test_v7_only_not_documented_is_recognised():
+    from driveflow.assistant.guardrails import only_not_documented
+
+    assert only_not_documented(T32)
+    assert only_not_documented("No encontré información sobre eso en la documentación de SPADE. ¿Quieres que busque otra cosa?")
+    assert only_not_documented("SPADE's documentation does not cover this topic.")
+    assert not only_not_documented(RIPPLE) and not only_not_documented("")
+    assert not only_not_documented(T32 + " Cogging comes from the interaction of the magnets with the stator slots.")
+
+
+def test_v7_a_theory_answer_that_only_says_not_documented_is_retried_once():
+    a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="torque ripple permanent magnet motor")),
+              reply(T32), reply(RIPPLE), reply(RIPPLE))
+    res = a.user_turn(THEORY_Q)
+    assert [e.get("key") for e in a.trace.events if e["kind"] == "note"].count("theory_retry") == 1
+    assert "cogging between the magnets" in res.text and "no specific information" not in res.text
+    b = agent(reply(T32), reply(T32), reply(T32), reply(T32))  # once only, even if the second answer says the same
+    b.user_turn(THEORY_Q)
+    assert [e.get("key") for e in b.trace.events if e["kind"] == "note"].count("theory_retry") == 1
+    c = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="torque ripple permanent magnet motor")),
+              reply(T32), reply(RIPPLE), theory_nodoc_retry=False, theory_classification_v7=False)  # v6 behaviour without the guards
+    assert "cogging" not in c.user_turn(THEORY_Q).text and not any(e.get("key") == "theory_retry" for e in c.trace.events if e["kind"] == "note")
+
+
+def test_v7_a_spade_feature_that_does_not_exist_stays_not_documented():
+    """Mandatory test of the round: a question about a SPADE function that does not exist keeps its "not documented" answer
+    and gets no retry that could make the function up."""
+    nodoc = "SPADE's documentation does not include a Modbus interface; no lo tengo documentado."
+    for q in ("Does SPADE have a Modbus interface?", "¿SPADE tiene interfaz Modbus?", "How do I configure the Modbus page of SPADE?",
+              "¿Cómo exporto una corrida de SPADE a una placa dSPACE?"):
+        a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="Modbus interface"), call("search_docs", query="Modbus protocol")),
+                  reply(nodoc), reply("Yes: the Modbus page is under Monitoring, with a register map."))
+        res = a.user_turn(q)
+        assert not any(e.get("key") == "theory_retry" for e in a.trace.events if e["kind"] == "note"), q
+        assert "register map" not in res.text and "Modbus page is under" not in res.text, q
+
+
+T32_Q = "What causes torque ripple in a permanent magnet motor?"
+
+
+def test_v7_causal_openers_are_theory_and_the_glossary_no_longer_reclassifies():
+    """Luciano 2026-12-10 (general rule): causal openers in English and Spanish; a glossary match with a finding adds
+    context; only the finding's ID makes it a question about the finding."""
+    from driveflow.assistant.core.loop import is_theory_question
+
+    assert not is_theory_question(T32_Q)  # the library default (guard off) keeps the v6 classification
+    for q in (T32_Q, "What makes a buck converter enter discontinuous conduction?", "Why does a PMSM show torque ripple at low speed?",
+              "How does dead time distort the inverter voltage?", "¿Qué causa el rizado de par en un motor de imanes permanentes?",
+              "¿Por qué un lazo PI oscila con mucha ganancia?", "¿Cómo funciona un observador de flujo?", "¿A qué se debe el sobreimpulso de un lazo PI?",
+              "¿Qué provoca la saturación del integrador?"):
+        assert is_theory_question(q, v7=True), q
+    for q in ("¿Qué es S-19?", "What is S-19?", "What causes S-21?", "Explain AI-N12.", "What causes the overshoot in dc_pmg132_v1?",
+              "Why does SPADE's Tuning Studio use PSO?", "What causes the overshoot I get at 100 rad/s?", "Simulate the DC motor at 100 rad/s."):
+        assert not is_theory_question(q, v7=True), q
+
+
+def test_v7_a_glossary_match_adds_context_and_a_finding_id_keeps_the_finding_path():
+    a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="torque ripple permanent magnet motor")), reply(RIPPLE), reply(RIPPLE))
+    a.user_turn(T32_Q)
+    notes = [e for e in a.trace.events if e["kind"] == "note"]
+    assert [e.get("key") for e in notes][:3] == ["language", "theory", "theory_context"]
+    assert "S-19" in next(e for e in notes if e.get("key") == "theory_context")["findings"]
+    b = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="S-19")), reply("S-19 is a superseded finding; see S-21."), reply("x"))
+    b.user_turn("¿Qué es S-19?")
+    assert not any(e.get("key") in ("theory", "theory_context") for e in b.trace.events if e["kind"] == "note")
+    c = agent(reply(GENERAL_IM), reply(GENERAL_IM))  # a theory question with no glossary match gets no context note
+    c.user_turn("Why does an induction motor need slip?")
+    assert not any(e.get("key") == "theory_context" for e in c.trace.events if e["kind"] == "note")
+    d = agent(reply(RIPPLE), reply(RIPPLE), theory_classification_v7=False)
+    d.user_turn(T32_Q)
+    assert not any(e.get("key") == "theory" for e in d.trace.events if e["kind"] == "note")  # v6 behaviour with the guard off
+
+
+def test_v7_a_spade_concept_found_only_through_the_glossary_is_now_theory_with_context():
+    """Consequence of the v7 rule, stated for Luciano: a theory question whose words the glossary links to a finding
+    ("What is the abstention threshold?", AI-N12) gets that finding as context; before v7 the link only skipped the
+    "general part first" retry."""
+    a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="abstention threshold")), reply(RIPPLE), reply(RIPPLE))
+    a.user_turn("What is the abstention threshold?")
+    ctx = [e for e in a.trace.events if e["kind"] == "note" and e.get("key") == "theory_context"]
+    assert ctx and "AI-N12" in ctx[0]["findings"]
+
+
+def test_v7_t32_itself_is_retried_when_it_only_says_not_documented():
+    a = agent(reply("", call("set_mode", mode="question"), call("search_docs", query="torque ripple permanent magnet motor")),
+              reply(T32), reply(RIPPLE), reply(RIPPLE))
+    res = a.user_turn(T32_Q)
+    assert [e.get("key") for e in a.trace.events if e["kind"] == "note"].count("theory_retry") == 1
+    assert "cogging between the magnets" in res.text
+
+
+def test_v7_guard_on_in_the_config_and_off_in_the_library():
+    from driveflow.assistant.config import load_config
+
+    assert load_config()["guards"]["theory_nodoc_retry"] is True
+    assert DEFAULT_GUARDS["theory_nodoc_retry"] is True and GUARDS_OFF["theory_nodoc_retry"] is False
+    assert load_config()["guards"]["theory_classification_v7"] is True
+    assert DEFAULT_GUARDS["theory_classification_v7"] is True and GUARDS_OFF["theory_classification_v7"] is False
