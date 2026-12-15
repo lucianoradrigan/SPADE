@@ -92,7 +92,14 @@ def run_conversation(conv: dict, seed: int, cfg: dict) -> dict:
     return {"id": conv["id"], "seed": seed, "turns": turns, "first_proposal": first_proposal, "n_launches": len(launches),
             "n_confirmations": len(confirmations), "audit_trace": audit_trace(a.trace.draft_events),
             "user_texts": [m["content"] for m in a.messages if m["role"] == "user"],
-            "gpu_residency": {**hardware.residency_verdict(log), "readings": log}}
+            "gpu_residency": {**hardware.residency_verdict(log, model_calls_of(turns)), "readings": log}}
+
+
+def model_calls_of(turns: list) -> int | None:
+    """AI-N65: the model calls of a conversation, or None when a turn did not report them (an error, an old raw file)."""
+    if any("model_calls" not in t and "skipped" not in t for t in turns):
+        return None
+    return sum(int(t.get("model_calls") or 0) for t in turns)
 
 
 def is_invalid(r: dict) -> bool:
