@@ -56,6 +56,14 @@ def main() -> int:
             if len(re.findall(r"[^\W\d_]{2,}", text)) >= 3:
                 n["lang_checked"] += 1
                 n["lang_ok"] += answer.language(text) == lang
+            # second round (AI-N66, reported): a shown text that claims an action the turn did not do
+            class A:
+                tools_used = [x["name"] for x in t.get("tools", []) if x.get("ok")]
+                recorded = (facts or {}).get("recorded") if isinstance(facts, dict) else None
+            claims = writer.unsupported_actions(text, A)
+            if claims:
+                n["actions"] = n.get("actions", 0) + 1
+                bad.append({"id": r.get("id"), "seed": r.get("seed"), "failed": "action_claim:" + ",".join(claims), "text": text[:200]})
             if by in ("llm",):
                 class F:  # the facts' numbers as the writer saw them
                     numbers = [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", json.dumps(facts))]
@@ -68,7 +76,8 @@ def main() -> int:
                         bad.append({"id": r.get("id"), "seed": r.get("seed"), "failed": f, "text": text[:200]})
     out = {"turns": n["turns"], "by": n["by"], "names_without_source": n["names"] + n["internal"], "internal_names": n["internal"],
            "numbers_outside_facts": n["numbers"], "language": round(n["lang_ok"] / max(1, n["lang_checked"]), 4),
-           "template_use": round(n["template_after_llm"] / max(1, n["llm_writes"]), 4), "llm_writes": n["llm_writes"], "bad": bad[:30]}
+           "template_use": round(n["template_after_llm"] / max(1, n["llm_writes"]), 4), "llm_writes": n["llm_writes"],
+           "action_claims_shown": n.get("actions", 0), "bad": bad[:30]}
     print(json.dumps({k: v for k, v in out.items() if k != "bad"}))
     if a.out:
         Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False))
