@@ -37,7 +37,7 @@ sys.path.insert(0, str(ROOT / "src"))
 KIT = ROOT / "docs/audit/assistant/pipeline_blind_review"
 
 
-def collect(label: str) -> None:
+def collect(label: str, key_dir: str) -> None:
     from driveflow.assistant import cli, hardware
     from driveflow.assistant.config import load_config
 
@@ -59,7 +59,9 @@ def collect(label: str) -> None:
                     "cards": [{"title": c.get("title"), "lines": [str(x) for x in c.get("lines", [])][:8]} for c in res.cards],
                     "model_calls": res.model_calls, "turn_s": round(wall, 2), "gpu": gpu["status"]})
         print(r["id"], label, round(wall, 1), "s", res.model_calls, "calls", gpu["status"], flush=True)
-    (KIT / f"answers_{label}.json").write_text(json.dumps({"label": label, "model": cfg["model"], "answers": out}, ensure_ascii=False, indent=1) + "\n",
+    Path(key_dir).mkdir(parents=True, exist_ok=True)
+    # outside the repo, next to the key: a file named after the engine would reveal the key
+    (Path(key_dir) / f"answers_{label}.json").write_text(json.dumps({"label": label, "model": cfg["model"], "answers": out}, ensure_ascii=False, indent=1) + "\n",
                                               encoding="utf-8")
 
 
@@ -73,8 +75,8 @@ def _side(a: dict) -> list:
 
 
 def build(key_dir: str) -> None:
-    v8 = {a["id"]: a for a in json.loads((KIT / "answers_pipeline.json").read_text(encoding="utf-8"))["answers"]}  # "v8" = the candidate
-    dev = {a["id"]: a for a in json.loads((KIT / "answers_agent.json").read_text(encoding="utf-8"))["answers"]}
+    v8 = {a["id"]: a for a in json.loads((Path(key_dir) / "answers_pipeline.json").read_text(encoding="utf-8"))["answers"]}  # "v8" = the candidate
+    dev = {a["id"]: a for a in json.loads((Path(key_dir) / "answers_agent.json").read_text(encoding="utf-8"))["answers"]}
     key, md = {}, ["# Revisión a ciegas: motor `pipeline` contra `agent` (B9, ronda PLAN_V040)", "",
                    "Veinticuatro pedidos nuevos (8 de teoría, 8 de uso de SPADE, 8 de configuración; mitad en inglés y mitad en español); "
                    "para cada uno, dos respuestas del asistente: **A** y **B**. Una es el motor `pipeline` y la otra el motor `agent`; el "
@@ -126,7 +128,7 @@ if __name__ == "__main__":
     ap.add_argument("--key-dir", default=str(Path.home() / "post_doc/plataform_proposed/proposed_agent/pipeline_blind_key"))
     a = ap.parse_args()
     if a.cmd == "collect":
-        collect(a.label)
+        collect(a.label, a.key_dir)
     elif a.cmd == "build":
         build(a.key_dir)
     else:
