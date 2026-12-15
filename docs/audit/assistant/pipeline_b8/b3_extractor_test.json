@@ -1,0 +1,815 @@
+{
+ "summary": {
+  "part": "test",
+  "items": 44,
+  "field_accuracy": 0.8679,
+  "values": 53,
+  "per_field": {
+   "buck_load_step_ohm": 1.0,
+   "buck_load_step_time_s": 1.0,
+   "buck_vin_v": 0.833,
+   "buck_vout_ref_v": 0.667,
+   "dc_supply_v": 1.0,
+   "duration_s": 1.0,
+   "electrical_noise_pct": 0.5,
+   "load_resistance_ohm": 1.0,
+   "load_torque_nm": 1.0,
+   "mechanical_noise_pct": 1.0,
+   "omega_ref_rad_s": 1.0,
+   "pmsm_current_ref_a": 1.0,
+   "reference_magnitude_v": 1.0,
+   "reference_omega_rad_s": 1.0,
+   "torque_ref_nm": 1.0,
+   "vsc_voltage_limit_v": 0.0
+  },
+  "relative_fidelity": 1.0,
+  "relative_n": 9,
+  "invented_values": 0,
+  "ambiguities_asked": 1.0,
+  "ask_n": 9
+ },
+ "rows": [
+  {
+   "id": "pen001",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 220.0,
+     "unit": "rad/s",
+     "text": "220 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "duration_s",
+     "value": 2.0,
+     "unit": "s",
+     "text": "2 seconds",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen003",
+   "values": [
+    {
+     "field": "buck_vin_v",
+     "value": 5.0,
+     "unit": "V",
+     "text": "5 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_vout_ref_v",
+     "value": 12.0,
+     "unit": "V",
+     "text": "12 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen008",
+   "values": [
+    {
+     "field": "torque_ref_nm",
+     "value": 4.0,
+     "unit": "N*m",
+     "text": "4 Nm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen010",
+   "values": [
+    {
+     "field": "reference_magnitude_v",
+     "value": 230.0,
+     "unit": "V",
+     "text": "230 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "reference_omega_rad_s",
+     "value": 314.159265,
+     "unit": "rad/s",
+     "text": "50 Hz",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen011",
+   "values": [
+    {
+     "field": "electrical_noise_pct",
+     "value": 2.0,
+     "unit": "%",
+     "text": "2 %",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 100.0,
+     "unit": "rad/s",
+     "text": "100 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen015",
+   "values": [],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen016",
+   "values": [],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen021",
+   "values": [],
+   "left": [
+    {
+     "text": "double",
+     "why": "beyond the motor's speed limit 400"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen027",
+   "values": [],
+   "left": [
+    {
+     "text": "0.2",
+     "why": "no unit: which field?"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 1
+  },
+  {
+   "id": "pen028",
+   "values": [],
+   "left": [],
+   "ambiguities": [
+    {
+     "quantity": "400 V",
+     "question": "peak or RMS, phase or line"
+    }
+   ],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen039",
+   "values": [
+    {
+     "field": "pmsm_current_ref_a",
+     "value": 8.0,
+     "unit": "A",
+     "text": "8 A",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen040",
+   "values": [],
+   "left": [
+    {
+     "text": "1",
+     "why": "no unit: which field?"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 1
+  },
+  {
+   "id": "pen041",
+   "values": [
+    {
+     "field": "buck_vin_v",
+     "value": 24.0,
+     "unit": "V",
+     "text": "24 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen042",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 0.3,
+     "unit": "s",
+     "text": "300 ms",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen107",
+   "values": [
+    {
+     "field": "buck_vout_ref_v",
+     "value": 2.5,
+     "unit": "V",
+     "text": "2.5 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_vin_v",
+     "value": 5.0,
+     "unit": "V",
+     "text": "5 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "load_resistance_ohm",
+     "value": 4.0,
+     "unit": "ohm",
+     "text": "4 ohm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen109",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 1.0,
+     "unit": "s",
+     "text": "1 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [
+    {
+     "quantity": "600 V",
+     "question": "peak or RMS, phase or line"
+    }
+   ],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen111",
+   "values": [
+    {
+     "field": "torque_ref_nm",
+     "value": 7.0,
+     "unit": "N*m",
+     "text": "7 N·m",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen112",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 300.0,
+     "unit": "rad/s",
+     "text": "at its rated speed",
+     "form": "relative",
+     "source": "rule:relative"
+    },
+    {
+     "field": "load_torque_nm",
+     "value": 9.6,
+     "unit": "N*m",
+     "text": "60 percent",
+     "form": "relative",
+     "source": "rule:relative"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen113",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 270.0,
+     "unit": "rad/s",
+     "text": "0.9 times",
+     "form": "relative",
+     "source": "rule:relative"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen116",
+   "values": [],
+   "left": [
+    {
+     "text": "5 V",
+     "why": "no plant yet"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen118",
+   "values": [
+    {
+     "field": "load_torque_nm",
+     "value": 2.0,
+     "unit": "N*m",
+     "text": "2 N·m",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pen120",
+   "values": [],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes001",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 260.0,
+     "unit": "rad/s",
+     "text": "260 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "duration_s",
+     "value": 1.5,
+     "unit": "s",
+     "text": "1,5 segundos",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes003",
+   "values": [
+    {
+     "field": "buck_vout_ref_v",
+     "value": 12.0,
+     "unit": "V",
+     "text": "12 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_vin_v",
+     "value": 24.0,
+     "unit": "V",
+     "text": "24 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes005",
+   "values": [
+    {
+     "field": "load_resistance_ohm",
+     "value": 40.0,
+     "unit": "ohm",
+     "text": "40 ohm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes007",
+   "values": [
+    {
+     "field": "buck_vout_ref_v",
+     "value": 1.8,
+     "unit": "V",
+     "text": "1,8 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_load_step_ohm",
+     "value": 4.0,
+     "unit": "ohm",
+     "text": "4 ohm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_load_step_time_s",
+     "value": 0.01,
+     "unit": "s",
+     "text": "10 ms",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes009",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 0.4,
+     "unit": "s",
+     "text": "0,4 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes011",
+   "values": [
+    {
+     "field": "electrical_noise_pct",
+     "value": 3.0,
+     "unit": "%",
+     "text": "3 %",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "omega_ref_rad_s",
+     "value": 110.0,
+     "unit": "rad/s",
+     "text": "110 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes012",
+   "values": [
+    {
+     "field": "dc_supply_v",
+     "value": 36.0,
+     "unit": "V",
+     "text": "36 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes018",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 165.0,
+     "unit": "rad/s",
+     "text": "55 %",
+     "form": "relative",
+     "source": "rule:relative"
+    },
+    {
+     "field": "load_torque_nm",
+     "value": 0.0,
+     "unit": "N*m",
+     "text": "en vacío",
+     "form": "absolute",
+     "source": "rule:no_load"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes019",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 390.0,
+     "unit": "rad/s",
+     "text": "1,3 veces",
+     "form": "relative",
+     "source": "rule:relative"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes021",
+   "values": [],
+   "left": [
+    {
+     "text": "triple",
+     "why": "beyond the motor's speed limit 400"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes022",
+   "values": [],
+   "left": [
+    {
+     "text": "mitad de su corriente nominal",
+     "why": "no rating to resolve it"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes025",
+   "values": [
+    {
+     "field": "pmsm_current_ref_a",
+     "value": 2.0,
+     "unit": "A",
+     "text": "2 amperes",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes035",
+   "values": [
+    {
+     "field": "load_resistance_ohm",
+     "value": 12.0,
+     "unit": "ohm",
+     "text": "12 ohm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes036",
+   "values": [
+    {
+     "field": "load_torque_nm",
+     "value": 8.0,
+     "unit": "N*m",
+     "text": "mitad",
+     "form": "relative",
+     "source": "rule:relative"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes037",
+   "values": [],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes038",
+   "values": [],
+   "left": [
+    {
+     "text": "más velocidad",
+     "why": "no value given"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes040",
+   "values": [],
+   "left": [
+    {
+     "text": "2",
+     "why": "no unit: which field?"
+    },
+    {
+     "text": "ciento",
+     "why": "no unit: which field?"
+    }
+   ],
+   "ambiguities": [],
+   "llm_calls": 1
+  },
+  {
+   "id": "pes041",
+   "values": [
+    {
+     "field": "buck_vin_v",
+     "value": 30.0,
+     "unit": "V",
+     "text": "30 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes106",
+   "values": [
+    {
+     "field": "omega_ref_rad_s",
+     "value": 230.0,
+     "unit": "rad/s",
+     "text": "230 rad/s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "load_torque_nm",
+     "value": 2.0,
+     "unit": "N*m",
+     "text": "2 N·m",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "duration_s",
+     "value": 0.7,
+     "unit": "s",
+     "text": "700 ms",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes107",
+   "values": [
+    {
+     "field": "buck_vout_ref_v",
+     "value": 3.0,
+     "unit": "V",
+     "text": "3 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "buck_vin_v",
+     "value": 9.0,
+     "unit": "V",
+     "text": "9 V",
+     "form": "absolute",
+     "source": "rule:numbers"
+    },
+    {
+     "field": "load_resistance_ohm",
+     "value": 6.0,
+     "unit": "ohm",
+     "text": "6 ohm",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes109",
+   "values": [
+    {
+     "field": "duration_s",
+     "value": 1.0,
+     "unit": "s",
+     "text": "1 s",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [
+    {
+     "quantity": "650 V",
+     "question": "peak or RMS, phase or line"
+    }
+   ],
+   "llm_calls": 0
+  },
+  {
+   "id": "pes110",
+   "values": [
+    {
+     "field": "mechanical_noise_pct",
+     "value": 2.0,
+     "unit": "%",
+     "text": "2 %",
+     "form": "absolute",
+     "source": "rule:numbers"
+    }
+   ],
+   "left": [],
+   "ambiguities": [],
+   "llm_calls": 0
+  }
+ ]
+}

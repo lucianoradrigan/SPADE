@@ -1,0 +1,17 @@
+{
+ "turns": 702,
+ "by": {
+  "llm": 381,
+  "theory_entry": 81,
+  "fixed": 201,
+  "?": 21,
+  "template": 18
+ },
+ "names_without_source": 0,
+ "internal_names": 0,
+ "numbers_outside_facts": 0,
+ "language": 1.0,
+ "template_use": 0.0451,
+ "llm_writes": 399,
+ "bad": []
+}
