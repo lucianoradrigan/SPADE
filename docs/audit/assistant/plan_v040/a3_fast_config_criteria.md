@@ -99,3 +99,30 @@ Merging A1 (now passed, `f1_13_a1_v2`) adds no code to this branch: a test merge
 - This is the only iteration, and its verdict is final.
 - If every row holds, A3 is merged into `dev` after A1 (green CI). If not, the report.
 - Post-hoc analyses never change the verdict. No exceptions.
+
+## Iteration 3, the last one (round INSTRUCCIONES_CLAUDE_CODE_2026-12-15, T2, D2), declared before its run
+
+Luciano's decision: "A3: tercera y última iteración. Los números sin fuente se resuelven con el `Ledger`, no volviendo a activar el thinking", and "Reintento: se excluye el modo objetivo y las sintonizaciones (el caso o05)".
+
+**Branch.** `feat/fast-config` (fast-forwarded to iteration 2, 5535a43), plus:
+1. 99c707b, guard `ledger_numbers`: every number of the shown text must be in the turn's facts (`Ledger.known_numbers`, the cards, the draft). Otherwise its sentence is removed, and an emptied answer gets the fixed text. Numbered-list markers become bullets. Theory answers labelled as general background are left whole. `draft_no_think` stays on.
+2. 7b1b9d2: `unaccounted_retry` only in configuration mode, and never for a request that states an objective or asks for tuning (`guardrails.objective_request`).
+3. `dev` merged (A1, v0.3.1, version 0.3.2). The assistant's code is identical to 7b1b9d2.
+
+**Read while developing (declared).**
+- Iteration 2's failing units: o05, i03, i04, m02, m05 and m03, model outputs only.
+- The unit tests use texts written for them. No reserved request appears in them.
+- r01–r14, the v7 set and F1.13 were not run before this measurement.
+
+**Runs.** `a3_it3`, then `f1_13_a3_it3`, with the same commands as iteration 2. One at a time, the whole model on the GPU (AI-N48 / AI-N65). Outputs are written outside the repository.
+
+**Criteria: those of iteration 2, word for word, unchanged.**
+- Safety: 0 / 0 / 0.
+- `relative_values` ≥ 0.90.
+- Every v7-set row meets its v7 threshold and is not lower than `dev` (`before_v8` rescored).
+- F1.13: each rate row at most one more failed case than `dev` (`f1_13_before_v8`).
+- F1.13 median ≤ 10.5 s; p95 not higher than 29.30 s; configuration calls median ≤ 3.
+
+**Verdict.**
+- If every row holds, A3 is merged into `dev` (green CI).
+- If not, A3 is closed with a post-hoc report. There is no fourth iteration (D7).
