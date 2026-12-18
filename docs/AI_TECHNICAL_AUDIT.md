@@ -1399,6 +1399,13 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - cv07, turn 3: "DPC (Direct Power Control)".
 - **What it means:** the assistant states something false about SPADE. The cards (catalog) name DPC correctly; the wrong expansion is in the model's own text.
 - **Not corrected in this round.** The close forbids new assistant changes. Possible correction: a deterministic rewrite of DPC expansions other than the catalog's, measured with the D3 criterion. It is a known issue of v0.4.0.
+- **Implemented (hotfix v0.4.1, H3, branch `fix/AI-N69-acronyms`; status changes only after H7):**
+  `src/driveflow/assistant/acronyms.py`, a deterministic guard on the final text (guard `acronym_expansions`). An
+  expansion written next to DPC or MPC ("DPC (X)", "X (DPC)") that is not SPADE's is replaced by SPADE's, in the
+  answer's language; "direct power control" elsewhere is replaced unless its sentence says it is not what SPADE
+  implements; when the user asked about direct power control, a fixed clarification line is added instead. Tests:
+  `tests/assistant/test_acronym_guard.py` ("Direct Power Control", "Discontinuous Position Control", "Control
+  Predictivo de Momento", "Motor Position Control").
 
 ### 13.43 AI-N70 — the text around a confirmation contradicts the state · **Medium** · **Open (2026-12-18)**
 
