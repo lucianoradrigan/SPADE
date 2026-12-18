@@ -1,0 +1,863 @@
+{
+ "note": "Hotfix v0.4.1, H6: the coverage matrix (tests/assistant/coverage, criteria committed in 65e9df1 before measuring) run as routing unit tests on integration/v0.4.1. r0 = dev + H1-H5 before any H6 fix; r1-r3 = after each H6 iteration (map, synonyms, cards only). Iterations used only questions outside the sample and near_sample.",
+ "command": "PYTHONPATH=src:. python <scratchpad>/cov_run.py <out.json> (same routing and judging as tests/assistant/coverage/router.py; test: tests/assistant/coverage/test_coverage_matrix.py)",
+ "summary": {
+  "r0": {
+   "ok": 721,
+   "n": 914,
+   "silent": 36,
+   "below_0_90": 38
+  },
+  "r1": {
+   "ok": 856,
+   "n": 914,
+   "silent": 19,
+   "below_0_90": 13
+  },
+  "r2": {
+   "ok": 879,
+   "n": 914,
+   "silent": 7,
+   "below_0_90": 5
+  },
+  "r3": {
+   "ok": 881,
+   "n": 914,
+   "silent": 5,
+   "below_0_90": 4
+  }
+ },
+ "rows_r0": {
+  "overview": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 2,
+   "n_dev": 16,
+   "ok_dev": 13
+  },
+  "experiment_runs": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "dc_motor": {
+   "n": 17,
+   "ok": 16,
+   "rate": 0.941,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "pmsm": {
+   "n": 17,
+   "ok": 13,
+   "rate": 0.765,
+   "silent": 0,
+   "n_dev": 13,
+   "ok_dev": 11
+  },
+  "vsc_dpc": {
+   "n": 18,
+   "ok": 15,
+   "rate": 0.833,
+   "silent": 1,
+   "n_dev": 16,
+   "ok_dev": 14
+  },
+  "dcdc_converters": {
+   "n": 16,
+   "ok": 12,
+   "rate": 0.75,
+   "silent": 0,
+   "n_dev": 14,
+   "ok_dev": 11
+  },
+  "plecs_plant_studio": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 1,
+   "n_dev": 16,
+   "ok_dev": 12
+  },
+  "tuning_studio": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 2,
+   "n_dev": 16,
+   "ok_dev": 12
+  },
+  "rl_lab": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 2,
+   "n_dev": 15,
+   "ok_dev": 12
+  },
+  "ai_diagnostics": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 13
+  },
+  "edge_deployment": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 2,
+   "n_dev": 16,
+   "ok_dev": 12
+  },
+  "transfer_learning": {
+   "n": 18,
+   "ok": 15,
+   "rate": 0.833,
+   "silent": 1,
+   "n_dev": 15,
+   "ok_dev": 12
+  },
+  "assistant": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 13
+  },
+  "model_registry": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "monitoring": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 1,
+   "n_dev": 17,
+   "ok_dev": 13
+  },
+  "alert_history": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 14
+  },
+  "documentation": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 13
+  },
+  "algorithm_guide": {
+   "n": 17,
+   "ok": 13,
+   "rate": 0.765,
+   "silent": 3,
+   "n_dev": 15,
+   "ok_dev": 11
+  },
+  "plant_dc_perm_ex_v1": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "plant_dc_perm_ex_v2": {
+   "n": 17,
+   "ok": 17,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "plant_dc_pmg132_v1": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 4,
+   "n_dev": 15,
+   "ok_dev": 11
+  },
+  "plant_dc_pmg132_v2": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 15
+  },
+  "plant_pmsm_v1": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "plant_vsc_dpc_v1": {
+   "n": 18,
+   "ok": 15,
+   "rate": 0.833,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 13
+  },
+  "plant_buck_v1": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 1,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "controller_PI": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "controller_MPC": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 2,
+   "n_dev": 14,
+   "ok_dev": 11
+  },
+  "controller_DPC": {
+   "n": 18,
+   "ok": 15,
+   "rate": 0.833,
+   "silent": 1,
+   "n_dev": 15,
+   "ok_dev": 12
+  },
+  "controller_FOC_MTPA": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "controller_FOC_naive": {
+   "n": 18,
+   "ok": 15,
+   "rate": 0.833,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 14
+  },
+  "job_scenario_sweep": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 1,
+   "n_dev": 17,
+   "ok_dev": 13
+  },
+  "job_plecs_sweep": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 14
+  },
+  "job_controller_tuning": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 13
+  },
+  "job_rl_training": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 14
+  },
+  "job_surrogate_fit": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 2,
+   "n_dev": 16,
+   "ok_dev": 13
+  },
+  "job_classifier_training": {
+   "n": 18,
+   "ok": 15,
+   "rate": 0.833,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 12
+  },
+  "job_fmu_fetch": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 16
+  },
+  "job_fmu_verification": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 16
+  },
+  "job_selftest": {
+   "n": 18,
+   "ok": 13,
+   "rate": 0.722,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 13
+  },
+  "feature:plecs": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 14,
+   "ok_dev": 12
+  },
+  "feature:openmodelica_fmu": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "feature:fault_diagnosis": {
+   "n": 18,
+   "ok": 2,
+   "rate": 0.111,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 2
+  },
+  "feature:export_esp32": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 13
+  },
+  "feature:export_rpi5": {
+   "n": 18,
+   "ok": 14,
+   "rate": 0.778,
+   "silent": 1,
+   "n_dev": 17,
+   "ok_dev": 13
+  },
+  "feature:export_c2000": {
+   "n": 18,
+   "ok": 13,
+   "rate": 0.722,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 10
+  },
+  "feature:assistant_cloud": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 16
+  },
+  "feature:mcp": {
+   "n": 18,
+   "ok": 2,
+   "rate": 0.111,
+   "silent": 1,
+   "n_dev": 17,
+   "ok_dev": 2
+  },
+  "feature:spade_doctor": {
+   "n": 18,
+   "ok": 0,
+   "rate": 0.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 0
+  },
+  "feature:spade_gui": {
+   "n": 18,
+   "ok": 0,
+   "rate": 0.0,
+   "silent": 2,
+   "n_dev": 16,
+   "ok_dev": 0
+  },
+  "feature:gym_envs": {
+   "n": 18,
+   "ok": 6,
+   "rate": 0.333,
+   "silent": 6,
+   "n_dev": 17,
+   "ok_dev": 6
+  },
+  "none": {
+   "n": 20,
+   "ok": 20,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 19,
+   "ok_dev": 19
+  }
+ },
+ "rows_final": {
+  "overview": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "experiment_runs": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "dc_motor": {
+   "n": 17,
+   "ok": 16,
+   "rate": 0.941,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "pmsm": {
+   "n": 17,
+   "ok": 13,
+   "rate": 0.765,
+   "silent": 0,
+   "n_dev": 13,
+   "ok_dev": 11
+  },
+  "vsc_dpc": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 1,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "dcdc_converters": {
+   "n": 16,
+   "ok": 15,
+   "rate": 0.938,
+   "silent": 0,
+   "n_dev": 14,
+   "ok_dev": 14
+  },
+  "plecs_plant_studio": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "tuning_studio": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "rl_lab": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "ai_diagnostics": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "edge_deployment": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "transfer_learning": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "assistant": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "model_registry": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "monitoring": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "alert_history": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "documentation": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "algorithm_guide": {
+   "n": 17,
+   "ok": 17,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "plant_dc_perm_ex_v1": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "plant_dc_perm_ex_v2": {
+   "n": 17,
+   "ok": 17,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "plant_dc_pmg132_v1": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 1,
+   "n_dev": 15,
+   "ok_dev": 14
+  },
+  "plant_dc_pmg132_v2": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "plant_pmsm_v1": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "plant_vsc_dpc_v1": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "plant_buck_v1": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 1,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "controller_PI": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "controller_MPC": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 14,
+   "ok_dev": 14
+  },
+  "controller_DPC": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "controller_FOC_MTPA": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "controller_FOC_naive": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "job_scenario_sweep": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "job_plecs_sweep": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "job_controller_tuning": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "job_rl_training": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "job_surrogate_fit": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "job_classifier_training": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 14
+  },
+  "job_fmu_fetch": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "job_fmu_verification": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "job_selftest": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "feature:plecs": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 14,
+   "ok_dev": 14
+  },
+  "feature:openmodelica_fmu": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "feature:fault_diagnosis": {
+   "n": 18,
+   "ok": 4,
+   "rate": 0.222,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 4
+  },
+  "feature:export_esp32": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "feature:export_rpi5": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 1,
+   "n_dev": 17,
+   "ok_dev": 15
+  },
+  "feature:export_c2000": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "feature:assistant_cloud": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "feature:mcp": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 1,
+   "n_dev": 17,
+   "ok_dev": 16
+  },
+  "feature:spade_doctor": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "feature:spade_gui": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "feature:gym_envs": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "none": {
+   "n": 20,
+   "ok": 19,
+   "rate": 0.95,
+   "silent": 0,
+   "n_dev": 19,
+   "ok_dev": 18
+  }
+ },
+ "known_silent": {
+  "cm-0087": "como uso la pagina VCS DPC -> controller_DPC",
+  "cm-0375": "no se como usar la planta pmg132 v1 congeldaa me ayudas -> plant_dc_pmg132_v2",
+  "cm-0447": "como uso el buk sincrono -> pmsm",
+  "cm-0789": "no se como usar exportar a raspbery pi 5 me ayudas -> controller_PI",
+  "cm-0843": "no se como usar el servidor MPC de spade me ayudas -> controller_MPC"
+ },
+ "known_below": [
+  "feature:fault_diagnosis",
+  "pmsm",
+  "vsc_dpc",
+  "feature:export_rpi5"
+ ]
+}
