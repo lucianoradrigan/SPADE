@@ -110,7 +110,7 @@ def features() -> dict:
         if e["kind"] not in KINDS:
             continue
         aliases = []
-        for a in [e["name"], *e.get("es", []), *e.get("en", [])]:
+        for a in [e["name"], *e.get("es", []), *e.get("en", []), *e.get("match", [])]:  # match: descriptive phrases (H6)
             w = _words(a)
             if w and w not in aliases:
                 aliases.append(w)
