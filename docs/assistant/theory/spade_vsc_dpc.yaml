@@ -7,14 +7,15 @@ synonyms:
 - vsc de spade
 - dpc network
 - red dpc
-en: SPADE's grid plant, vsc_dpc_v1, is a voltage source converter with an L-C filter. It is driven by a trained Direct Power Control neural network, ported from an external DPC project. The network was
-  trained at specific operating conditions, so results far from them deserve caution. There is no rotating machine in this plant. Its page in the GUI shows the tracking in the complex plane and can evaluate
-  uploaded datasets.
-es: La planta de red de SPADE, vsc_dpc_v1, es un convertidor fuente de tensión con filtro L-C. La controla una red neuronal entrenada de Control Directo de Potencia, portada de un proyecto DPC externo.
-  La red se entrenó en condiciones de operación específicas, así que los resultados lejos de ellas merecen cautela. En esta planta no hay máquina rotatoria. Su página en la interfaz muestra el seguimiento
-  en el plano complejo y puede evaluar conjuntos de datos subidos.
+en: SPADE's converter plant, vsc_dpc_v1, is a voltage source converter with an L-C filter. It is driven by a neural network trained by differentiable predictive control (DPC), ported from DPC4PowerElectronics;
+  it is not direct power control, which shares the acronym. The network was trained at 50 V, 50 Hz and an 8 ohm load, so results far from those conditions deserve caution. There is no rotating machine in
+  this plant. Its page in the GUI shows the tracking in the complex plane and can evaluate uploaded datasets.
+es: La planta de convertidor de SPADE, vsc_dpc_v1, es un convertidor fuente de tensión con filtro L-C. La controla una red neuronal entrenada por control predictivo diferenciable (DPC), portada de DPC4PowerElectronics;
+  no es control directo de potencia, que comparte la sigla. La red se entrenó a 50 V, 50 Hz y con una carga de 8 ohm, así que los resultados lejos de esas condiciones merecen cautela. En esta planta no
+  hay máquina rotatoria. Su página en la interfaz muestra el seguimiento en el plano complejo y puede evaluar conjuntos de datos subidos.
 sources:
 - configs/assistant_catalog.yaml
 - README.md
+- src/driveflow/assistant/tools.py
 reviewed: false
-author: Claude Code, 2026-12-14 (PLAN_V040 B6)
+author: Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 (AI-N68)

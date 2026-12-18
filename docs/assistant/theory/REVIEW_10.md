@@ -63,13 +63,13 @@ Física general, sin afirmaciones sobre SPADE. **Contexto SPADE:** `buck_v1` es 
 
 ## 4. `dpc` (general_term), **revisar con cuidado**
 
-La entrada describe el **Direct Power Control clásico**: P y Q de un convertidor conectado a red, tabla de conmutación y frecuencia variable.
+La entrada describe el **Direct Power Control clásico**: P y Q de un convertidor conectado a red, tabla de conmutación y frecuencia variable. *(colisión de siglas, AI-N68)*
 
 - 🔎 **Posible desajuste con lo que SPADE simula.**
   - `vsc_dpc_v1` es un VSC con filtro LC y un **controlador neuronal entrenado** (`configs/plant_catalog.yaml:24`).
   - Está entrenado a 50 V, 50 Hz y **8 Ω de carga** (`src/driveflow/assistant/tools.py:62-63`), lo que sugiere un convertidor en isla que regula tensión, no uno conectado a red que regula P/Q.
   - El repo se contradice sobre la sigla:
-    - `README.md:44` dice "Direct Power Control (DPC) neural network, ported from DPC4PowerElectronics";
+    - `README.md:44` dice "Direct Power Control (DPC) neural network, ported from DPC4PowerElectronics"; *(colisión de siglas, AI-N68)*
     - `docs/design_ai_layer_transversal.md:28` dice "VSC + DPC (control predictivo diferenciable)".
   - Si el DPC de SPADE es *differentiable predictive control*, esta entrada explica otro controlador con la misma sigla. No lo verifiqué contra el repositorio original. Si se confirma, es un hallazgo nuevo (el siguiente ID libre es AI-N68).
 - 🔎 "Sin lazos internos de corriente": correcto para el DPC clásico.
@@ -202,7 +202,7 @@ Las tablas de arriba son la verificación **anterior** a estos cambios; las lín
 | | — checkpoints v3 (cerca de 8 Ω) y v4 (resto) | `src/driveflow/control/dpc/controller.py:42-49` |
 | | — divergencia con R de 1 a 3 Ω | `docs/design_ai_layer_transversal.md:145` |
 | | — cita: Li, Zhao, Novak, Wang y Blaabjerg, IEEE TPEL 2025 | decisión de Luciano |
-| | — última línea: no es direct power control | |
+| | — última línea: no es direct power control | | *(colisión de siglas, AI-N68)*
 | | — sinónimos: "differentiable predictive control", "control predictivo diferenciable", "dpc4powerelectronics" | |
 | `foc` | Distingue la PMSM (dq alineado con el flujo del imán; θe = p·θm) de la inducción (flujo del rotor; difiere del ángulo del rotor por el deslizamiento; FOC indirecto y directo). Menciona el desacople de los términos cruzados | `src/driveflow/sim/motors/permanent_magnet_synchronous_motor.py:115` (dε/dt = p·ω) |
 | `buck_converter` | Vout = D·Vin solo en conducción continua; en discontinua depende de la carga. **Corrección a la instrucción:** el buck de SPADE (`buck_v1`) **no** modela la conducción discontinua. La entrada lo dice así | `src/driveflow/sim/buck_system.py:3-9` ("synchronous … never enters discontinuous conduction mode"); `configs/plant_catalog.yaml:25` |
@@ -234,3 +234,5 @@ Las tablas de arriba son la verificación **anterior** a estos cambios; las lín
 - "PMG 132" a secas sigue llevando a `spade_pmg132`, cuya última línea aclara la diferencia.
 
 **AI-N68** (sigla DPC en el resto del repo) se corrigió en la rama `fix/AI-N68-dpc-name`, aparte de esta.
+
+**También corregida por AI-N68 (fuera de las 10):** `spade_vsc_dpc` decía "Direct Power Control" (colisión de siglas); ahora dice control predictivo diferenciable y agrega 50 V, 50 Hz, 8 Ω (`src/driveflow/assistant/tools.py:63`). También quité "grid plant", porque la planta alimenta una carga resistiva.
