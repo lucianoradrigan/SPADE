@@ -98,6 +98,7 @@ def test_nothing_is_launched_or_proposed_by_the_prefill():
 def test_the_drafting_call_after_a_search_has_no_thinking_and_no_tools():
     a, c = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="Alert History")),
                  reply("The Alert History page is a filterable, exportable alert log."))
+    a.guards["think_objective_only"] = False  # the policy before A3's last change (tested in test_plan_a3_iteration3.py)
     a.user_turn("What is on the Alert History page?")
     assert c.think[0] is None and c.offered[0]  # the call that chose the tools kept thinking and its tools
     assert c.think[1] is False and c.offered[1] == []
@@ -107,3 +108,17 @@ def test_a_usage_card_is_drafted_at_once_without_thinking():
     a, c = agent(reply("Use the Tuning Studio page to start a tuning run."))
     a.user_turn("How do I start a tuning run?")
     assert c.think == [False] and c.offered == [[]]
+
+
+def test_think_objective_only_no_thinking_outside_objective_turns():
+    """A3, the last time (Luciano 2026-12-18): a turn without an objective runs every call without thinking."""
+    a, c = agent(reply("", call("set_mode", mode="question"), call("explain_spade", topic="Alert History")),
+                 reply("The Alert History page is a filterable, exportable alert log."))
+    a.user_turn("What is on the Alert History page?")
+    assert c.think and all(t is False for t in c.think)
+
+
+def test_think_objective_only_thinks_on_every_call_of_an_objective_turn():
+    a, c = agent(reply("", call("set_mode", mode="objective")), *[reply("Which plant and controller should I tune?")] * 4)
+    a.user_turn("Tune the controller so the overshoot stays below 5 %")
+    assert c.think and all(t is True for t in c.think)

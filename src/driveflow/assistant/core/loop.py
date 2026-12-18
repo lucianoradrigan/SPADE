@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True,
-                  "draft_prefill": True, "draft_no_think": True, "unaccounted_retry": True, "internal_names": True,
+                  "draft_prefill": True, "draft_no_think": True, "unaccounted_retry": True, "internal_names": True, "think_objective_only": True,
                   "ledger_numbers": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
@@ -120,7 +120,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False,
-              "draft_prefill": False, "draft_no_think": False, "unaccounted_retry": False, "internal_names": False,
+              "draft_prefill": False, "draft_no_think": False, "unaccounted_retry": False, "internal_names": False, "think_objective_only": False,
               "ledger_numbers": False}
 #: AI-N55 v8, change 3: the tests written before the v8 script the model's own set_mode / describe_plant / update_draft calls
 #: and a thinking final call; they keep the earlier flow with these off (the v8 flow has its own tests)
@@ -524,7 +524,11 @@ class Agent:
             names = visible_tools(self.state)
             schemas = [self.tools[n].schema() for n in names if n in self.tools]
             self._emit(ev.LlmCall(phase="start"))
-            drafting = bool(self.guards.get("draft_no_think") and "draft_no_think" not in nudged and self._sources_ready(res))
+            # A3, the last time (Luciano 2026-12-18): with think_objective_only, thinking is on only in turns that state an
+            # objective or ask for tuning (or in objective mode), on every call; every other turn runs without thinking.
+            tobj = self.guards.get("think_objective_only")
+            objective_turn = bool(tobj and self._objective_turn())
+            drafting = bool(self.guards.get("draft_no_think") and "draft_no_think" not in nudged and self._sources_ready(res) and not objective_turn)
             if drafting:
                 # AI-N55 v8, change 3: the call that only writes the answer from sources already retrieved (a usage card, or a
                 # search_docs / explain_spade result of this turn in question mode) runs once without thinking and without tools.
@@ -533,6 +537,8 @@ class Agent:
                 names, schemas = [], []
                 self.trace.add("note", key="draft_no_think")
                 reply = self.client.chat(self.messages, [], seed=self.seed, think=False)
+            elif tobj:
+                reply = self.client.chat(self.messages, schemas, seed=self.seed, think=objective_turn)
             elif self.guards.get("think_policy") == "selective" and self.state.mode in ("undetermined", "question"):
                 reply = self.client.chat(self.messages, schemas, seed=self.seed, think=False)
             else:
@@ -843,6 +849,8 @@ class Agent:
         self._note(note, res)
         self._emit(ev.LlmCall(phase="start"))
         think = self.guards.get("final_think")
+        if self.guards.get("think_objective_only"):
+            think = self._objective_turn()
         reply = self.client.chat(self.messages, [], seed=self.seed, **({"think": think} if think is not None else {}))
         res.model_calls += 1
         res.tokens += (reply.prompt_tokens or 0) + (reply.completion_tokens or 0)
@@ -858,6 +866,14 @@ class Agent:
         else:
             self._plant_cards(res)
         return res
+
+    def _objective_turn(self) -> bool:
+        """A3, the last time: the user's message of this turn states an objective or asks for tuning, or the session is in
+        objective mode (a confirmation of a tuning proposal included)."""
+        if self.state.mode == "objective":
+            return True
+        # a usage question about tuning ("how do I start a tuning run?") is answered from its usage card: not an objective
+        return not getattr(self, "_usage_q", False) and gr_objective(getattr(self, "_turn_user_text", "") or "")
 
     def _sources_ready(self, res: TurnResult) -> bool:
         """The next call only has to write the answer: a usage card before any model call, or, in question mode, the last

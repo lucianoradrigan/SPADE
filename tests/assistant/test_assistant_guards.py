@@ -207,6 +207,7 @@ def test_update_draft_retries_are_capped_then_the_user_is_asked():
 
 def test_final_answer_without_tools_has_thinking_off():
     a, client = agent(reply("", call("nope"), call("nope2"), call("nope3")), reply("No pude; dime la planta."))
+    a.guards["think_objective_only"] = False  # the policy before A3's last change (tested in test_plan_a3_iteration3.py)
     a.user_turn("algo")
     assert client.offered[-1] == [] and client.thinks[-1] is False and client.thinks[0] is None
 

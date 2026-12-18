@@ -99,7 +99,8 @@ guards:
   draft_prefill: true         # AI-N55 v8 change 3: set_mode, describe_plant and update_draft from the user's own words, in Python (prefill.py)
   draft_no_think: true        # AI-N55 v8 change 3: the call that only writes the answer from sources already retrieved runs once without thinking and tools
   unaccounted_retry: true     # PLAN_V040 A3 it. 2: one more model call to record the user's values after a proposal refused for them
-  ledger_numbers: true        # A3 it. 3 (Luciano 2026-12-15, D2): every number of the shown text is in the turn's facts (Ledger); else its sentence is removed
+  ledger_numbers: true         # A3 it. 3 (Luciano 2026-12-15, D2): every number of the shown text is in the turn's facts (Ledger); else its sentence is removed
+  think_objective_only: true  # A3, the last time (Luciano 2026-12-18): thinking only in turns that state an objective or ask for tuning
   # AI-N63 (PLAN_V040 A2): the assistant's internal tool names (explain_spade, propose_tuning, ...) never reach the user;
   # each is replaced by what it does, and a sentence about calling a tool is removed (guardrails.strip_internal_names)
   internal_names: true

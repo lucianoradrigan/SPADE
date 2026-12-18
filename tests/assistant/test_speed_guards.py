@@ -100,11 +100,13 @@ def test_empty_reply_without_any_change_keeps_the_final_call():
 def test_selective_thinking_is_off_only_in_undetermined_and_question_mode():
     a, client = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")),
                       reply("¿Lanzo?"), think_policy="selective")
+    a.guards["think_objective_only"] = False  # the policy before A3's last change (tested in test_plan_a3_iteration3.py)
     a.user_turn(USER)
     # call 1 starts in undetermined mode -> off; calls 2 (configuration) -> as configured (None); the final call keeps final_think
     assert client.thinks[0] is False and client.thinks[1] is None
     b, client_b = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")),
                         reply("¿Lanzo?"))
+    b.guards["think_objective_only"] = False
     b.user_turn(USER)
     assert client_b.thinks[0] is None
 

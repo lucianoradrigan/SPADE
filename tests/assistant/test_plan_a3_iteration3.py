@@ -85,3 +85,25 @@ def test_no_retry_for_an_objective_request():
     a = Agent(llm.ReplayClient({"format": 1, "exchanges": script}, strict=False), ALL, guards=DEFAULT_GUARDS)
     a.user_turn("Keep the speed dip of the stock DC motor with PI under 5 rad/s after a 9 kg load step.")
     assert not [e for e in a.trace.events if e["kind"] == "note" and e.get("key") == "unaccounted_retry"]
+
+
+def test_think_objective_only_thinks_only_in_objective_turns():
+    """A3, the last time (Luciano 2026-12-18): thinking on every call of a turn that states an objective or asks for
+    tuning (or in objective mode); off in every other turn."""
+    from driveflow.assistant.core.loop import Agent
+
+    class _A:  # the method only reads state.mode and _turn_user_text
+        _objective_turn = Agent._objective_turn
+
+    class _S:
+        mode = "configuration"
+
+    a = _A()
+    a.state = _S()
+    a._turn_user_text = "Tune the PI so the overshoot stays below 5 %"
+    assert a._objective_turn()
+    a._turn_user_text = "Simulate the stock DC motor at 200 rad/s"
+    assert not a._objective_turn()
+    a.state.mode = "objective"
+    a._turn_user_text = ""
+    assert a._objective_turn()
