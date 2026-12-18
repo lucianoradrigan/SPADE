@@ -991,6 +991,8 @@ class Agent:
             res.text = ct.TEXT[kind][lang]
         self.messages.append({"role": "assistant", "content": res.text})
         self.trace.add("fixed_answer", what=f"confirmation_{kind}", text=res.text)
+        return res
+
     def _feature_guards(self, res: TurnResult, user_text: str, lang: str) -> None:
         """AI-N72 (hotfix v0.4.1, H1), deterministic rules on the text the user reads:
         1. an answer about a feature the user did not name is replaced (never a silent substitution);
@@ -1021,6 +1023,7 @@ class Agent:
             before = res.text
             res.text = res.text.rstrip() + "\n\n" + fm.PLECS_NOTE[lang]
             self.trace.add("postprocess", what="plecs_note", raw=before, shown=res.text)
+
     def _capability_answer(self, res: TurnResult, user_text: str) -> TurnResult:
         """AI-N71 (hotfix v0.4.1, H2): a fixed sentence and a card from configs/assistant_catalog.yaml and the code. When
         the question also names something SPADE does not simulate (not a fault), one fixed line says so."""
