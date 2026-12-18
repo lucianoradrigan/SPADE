@@ -106,6 +106,10 @@ guards:
   # a doubtful match is asked about with options, never replaced by another feature; answers about PLECS state what the
   # code requires and that real PLECS has never been run in SPADE
   feature_match: true
+  # AI-N71 (hotfix v0.4.1, H2): "¿qué fallas detecta SPADE?", "which controllers…?", "what plants can I simulate?" are
+  # answered from the catalog and the code (capability.py), not by the not-simulable guard, which still applies to
+  # requests to simulate what SPADE lacks
+  capability_answers: true
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true
