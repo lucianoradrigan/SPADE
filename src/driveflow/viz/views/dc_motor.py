@@ -180,7 +180,8 @@ def _single() -> None:
     unchanged = current is not None and current["run"]["config_hash"] == config_hash(params)
     with params_col:
         clicked = st.button("Run simulation", type="primary", key="dc_run_button", width="stretch", disabled=unchanged, icon=":material/play_arrow:", help="Disabled: this exact configuration produced the result shown." if unchanged else None)
-        st.caption("All parameters apply to the next run only.")
+        # usability 2026-12 (U5): the load, supply and plant mode live in the Parameters tab, which the scripted first-simulation journey had to search for
+        st.caption("All parameters apply to the next run only. Load torque, supply voltage and plant mode: **Parameters** tab → **Advanced**.")
     if clicked:
         with params_col, st.spinner("Simulating…"):
             try:

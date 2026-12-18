@@ -437,8 +437,10 @@ def render() -> None:
         st.caption(f"Cloud model `{cloud['model']}` from {cloud['label']}, with your API key · not benchmarked with SPADE",
                    help="Your chat messages, SPADE configurations and simulated results are sent to the provider; no files from your computer.")
     else:
-        st.caption(f"Local model `{model.get('tag')}` via Ollama" + (f" · status: {status}" if status else ""),
-                   help=f"Model {model.get('tag')} · digest {model.get('digest') or 'not pinned'} · runs on this machine; no data leave it.")
+        # usability 2026-12 (U2): the user reads "experimental"; the internal benchmark status stays in the help text
+        st.caption(f"Local model `{model.get('tag')}` via Ollama · experimental: it does not meet its own benchmarks yet",
+                   help=f"Model {model.get('tag')} · digest {model.get('digest') or 'not pinned'} · runs on this machine; no data leave it."
+                        + (f" Benchmark status: {status}." if status else ""))
     model_chooser()
     cloud = cloud_active()
     if cloud:  # C7: a permanent badge while cloud mode lasts

@@ -20,6 +20,7 @@ Numbers in results are SI, with the unit next to them.
 from __future__ import annotations
 
 import math
+import re
 
 import numpy as np
 
@@ -96,11 +97,18 @@ _FAULT_NAME = ("faults set up from the chat (the DC Motor and AI Diagnostics pag
                "fallas configuradas desde el chat (las inyectan las páginas DC Motor y AI Diagnostics)")
 
 
+def _names(keyword: str, low_text: str) -> bool:
+    """AI-N67 (2026-12-15): a keyword of _NOT_SIMULABLE counts only at the start of a word, so "fault" is not found in
+    "default(s)" ("keep the defaults", "the default duration" were blocked as fault requests); suffixes still count
+    ("faults", "fallas", "steppers")."""
+    return re.search(rf"(?<![a-z0-9áéíóúñ]){re.escape(keyword)}", low_text) is not None
+
+
 def not_simulable_name(text: str) -> dict | None:
     """{"en", "es"}: what SPADE does not simulate, as named in the user's text; None when nothing not simulable is named."""
     t = (text or "").lower()
     for kws, why, _ in _NOT_SIMULABLE:
-        found = sorted((k for k in kws if k in t), key=len, reverse=True)
+        found = sorted((k for k in kws if _names(k, t)), key=len, reverse=True)
         if found:
             en, es = NOT_SIMULABLE_NAMES.get(found[0], _FAULT_NAME if "fault" in why else (why, why))
             return {"en": en, "es": es}
@@ -111,14 +119,14 @@ def not_simulable_in(text: str) -> dict | None:
     """AI-N55 v3: the not-simulable entry the user's own words name, if any (the model may not pass them to recommend_plant)."""
     t = (text or "").lower()
     for kws, why, alts in _NOT_SIMULABLE:
-        if any(k in t for k in kws):
+        if any(_names(k, t) for k in kws):
             return {"reason": why, "closest_substitutes": [{"plant": p, "title": _catalog(p)["title"]} for p in alts]}
     return None
 
 
 def recommend_plant(state: SessionState, description: str) -> dict:
     text = description.lower()
-    blocked = [(why, alts) for kws, why, alts in _NOT_SIMULABLE if any(k in text for k in kws)]
+    blocked = [(why, alts) for kws, why, alts in _NOT_SIMULABLE if any(_names(k, text) for k in kws)]
     matches, seen = [], set()
     for kws, plant, note in _KEYWORDS:
         if plant not in seen and any(k in text for k in kws):
