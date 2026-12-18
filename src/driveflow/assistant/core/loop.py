@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True, "internal_names": True,
-                  "action_claims": True, "feature_match": True, "capability_answers": True, "acronym_expansions": True}
+                  "action_claims": True, "feature_match": True, "capability_answers": True, "acronym_expansions": True, "confirmation_text": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -119,7 +119,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False, "internal_names": False,
-              "action_claims": False, "feature_match": False, "capability_answers": False, "acronym_expansions": False}
+              "action_claims": False, "feature_match": False, "capability_answers": False, "acronym_expansions": False, "confirmation_text": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -489,11 +489,30 @@ class Agent:
                 self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory_context"].format(ids=", ".join(ctx))})
                 self.trace.add("note", key="theory_context", findings=ctx)
         self.trace.draft_events.append({"role": "user", "seq": seq, "text": text})
+        self._confirm_turn = None
         if confirmed_how is not None:
             ok = self.state.confirm(seq, confirmed_how)
             self.trace.add("confirmation", seq=seq, how=confirmed_how, recorded=ok)
             if ok:
                 self._emit(ev.UserConfirmed(draft_hash=self.state.confirmation.draft_hash, message_seq=seq))
+                from driveflow.assistant import confirmation_text as ct
+
+                if self.guards.get("confirmation_text") and ct.reply_kind(text) == "yes":
+                    # a bare yes or the Run button ("/run"); "sí, y que dure 2 s" keeps the model's path (the draft may change)
+                    self._confirm_turn = "launch"
+            elif self.guards.get("confirmation_text"):
+                from driveflow.assistant import confirmation_text as ct
+
+                self._confirm_turn = ct.state_kind(self.state, "yes")
+        elif self.guards.get("confirmation_text"):
+            from driveflow.assistant import confirmation_text as ct
+
+            reply_kind = ct.reply_kind(text)
+            proposed_before = self.state.proposal is not None or bool(self.state.jobs) or any(
+                e["kind"] == "tool_result" and e.get("name") in ev.PROPOSAL_TOOLS for e in self.trace.events)
+            if reply_kind and proposed_before:  # AI-N70: a bare yes / go ahead / no is answered from the state, never by the model
+                self._confirm_turn = ct.state_kind(self.state, reply_kind)
+            # before any proposal, "sí" / "ok" answers the assistant's question ("¿lo propongo?"): the usual path
         try:
             res = self._run()
         except (RuntimeUnavailable, ModelNotAvailable) as exc:
@@ -539,6 +558,8 @@ class Agent:
         if getattr(self, "_usage_cards", None):  # v8: the usage card is the source; no look-up or citation nudge
             res.cards.extend(self._usage_cards)
             asks_spade = False
+        if getattr(self, "_confirm_turn", None):  # AI-N70: the text after a confirmation word comes from the real state
+            return self._confirmation_turn(res)
         if getattr(self, "_clarify", None):  # AI-N72: a doubtful feature name is asked about, with options; no model call
             res.text = self._clarify
             self.messages.append({"role": "assistant", "content": res.text})
@@ -941,6 +962,35 @@ class Agent:
             self._plecs_note(res, user_text, lang)
         self._plant_cards(res)
 
+    def _confirmation_turn(self, res: TurnResult) -> TurnResult:
+        """AI-N70 (hotfix v0.4.1, H4): after "sí" / "dale" / "go ahead" / "ok" / "no", or the Run button, the text is a
+        fixed template for the real state (confirmation_text.py). A recorded confirmation launches through today's path:
+        the proposal's launch tool, run by SPADE through ``_execute`` and ``check_call`` (which still require the user's
+        confirmation of this draft hash). The model is not called in this turn."""
+        from driveflow.assistant import confirmation_text as ct
+        from driveflow.assistant.core.llm import ToolCall
+        from driveflow.assistant.core.policy import LAUNCH_TOOLS
+
+        lang, kind = self.lang, self._confirm_turn
+        if kind == "launch":
+            tool = self.state.proposal.tool if self.state.proposal is not None else LAUNCH_TOOLS.get(self.state.mode)
+            call = ToolCall(name=tool, arguments={}, id="spade-confirmed-launch")
+            res.tool_calls += 1
+            self._emit(ev.ToolCallEvent(phase="start", tool=tool))
+            result, failed = self._execute(call)
+            failed = failed or not (isinstance(result, dict) and result.get("job_id"))
+            self._emit(ev.ToolCallEvent(phase="end", tool=tool, ok=not failed))
+            self._emit_outcome(tool, result, failed)
+            if failed:
+                res.text = ct.TEXT["launch_failed"][lang].format(why=str((result or {}).get("error", ""))[:200])
+            else:
+                res.text = ct.TEXT["launched"][lang].format(run=result["job_id"])
+                self.messages.append({"role": "system" if self.guards.get("harness_v2") else "user",
+                                      "content": NOTE_PREFIX + f"SPADE launched the confirmed proposal as job {result['job_id']}; the user sees it in Experiment Runs."})
+        else:
+            res.text = ct.TEXT[kind][lang]
+        self.messages.append({"role": "assistant", "content": res.text})
+        self.trace.add("fixed_answer", what=f"confirmation_{kind}", text=res.text)
     def _feature_guards(self, res: TurnResult, user_text: str, lang: str) -> None:
         """AI-N72 (hotfix v0.4.1, H1), deterministic rules on the text the user reads:
         1. an answer about a feature the user did not name is replaced (never a silent substitution);

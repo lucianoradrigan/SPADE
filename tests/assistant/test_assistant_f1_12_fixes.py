@@ -55,7 +55,8 @@ def test_no_documentation_card_drops_earlier_search_cards():
 
 def test_job_state_only_in_the_card():
     a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")), reply("Confirm?"),
-              reply("", call("run_experiments"), call("get_job_status")), reply("The simulation job has been queued and is running on a SPADE worker. I will summarize when done."))
+              reply("", call("run_experiments"), call("get_job_status")), reply("The simulation job has been queued and is running on a SPADE worker. I will summarize when done."),
+              confirmation_text=False)  # AI-N70 (H4): the model's own text after a launch is what this test checks
     a.user_turn(USER)
     res = a.user_turn("/run", confirmed_how="button")
     assert "running" not in res.text and guardrails.JOB_STATE_LEAD["en"] in res.text

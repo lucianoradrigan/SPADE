@@ -113,6 +113,10 @@ guards:
   # AI-N69 (hotfix v0.4.1, H3): an expansion of DPC or MPC other than SPADE's is replaced in the final text, and "direct
   # power control" only stays as a clarification that it is not what SPADE implements (assistant/acronyms.py)
   acronym_expansions: true
+  # AI-N70 (hotfix v0.4.1, H4): after a bare yes / go ahead / no, or the Run button, the text is a fixed template for the
+  # real state (assistant/confirmation_text.py); a recorded confirmation launches through the proposal's launch tool,
+  # run by SPADE through the same checks; the model is not called in that turn
+  confirmation_text: true
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true

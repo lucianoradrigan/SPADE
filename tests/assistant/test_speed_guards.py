@@ -68,7 +68,8 @@ def test_on_a_proposal_ends_the_turn_with_the_fixed_sentence_and_no_more_calls()
 
 def test_on_a_launch_ends_the_turn_with_the_fixed_sentence():
     a, client = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")),
-                      reply("", call("run_experiments")), reply("never requested"), proposal_fixed_text=True)
+                      reply("", call("run_experiments")), reply("never requested"), proposal_fixed_text=True,
+                      confirmation_text=False)  # AI-N70 (H4) on: the template of test_confirmation_text.py, no model call
     a.user_turn(USER)
     res = a.user_turn("/run", confirmed_how="button")
     # AI-N56: the Run button keeps the conversation's language (Spanish here); before, "/run" was read as English
