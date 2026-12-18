@@ -50,3 +50,18 @@ def test_u4_spade_gui_hides_streamlits_deploy_button():
 
     cmd = gui_command(8501, "127.0.0.1", False)
     assert cmd[cmd.index("--client.toolbarMode") + 1] == "minimal"
+
+
+def test_u5_the_dc_motor_page_says_where_the_load_torque_is():
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    app = Path(__file__).resolve().parents[1] / "src/driveflow/viz/app.py"
+    at = AppTest.from_file(str(app), default_timeout=300)
+    at.run()
+    at.switch_page("app_pages/dc_motor.py").run()
+    assert not at.exception
+    captions = " ".join(c.value for c in at.caption)
+    assert "Load torque" in captions and "Parameters" in captions and "Advanced" in captions
+    assert any(n.label == "Extra load torque (N·m)" for n in at.number_input)
