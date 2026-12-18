@@ -1,21 +1,21 @@
 """AI-N69 (hotfix v0.4.1, H3): a deterministic guard on the final text for the expansions of SPADE's acronyms.
 
-The model wrote "DPC (Direct Power Control)" and "Discontinuous Position Control (DPC)" (T2.5, cv01, cv04, cv07). In
-SPADE, DPC is differentiable predictive control (configs/assistant_catalog.yaml, ``controller_DPC``), and MPC is model
-predictive control (``controller_MPC``). Direct power control has the same acronym but is not implemented in SPADE
-(catalog entry ``acronym_direct_power_control``).
+The model wrote "Discontinuous Position Control (DPC)" and the acronym collision "DPC (Direct Power Control)" (T2.5,
+cv01, cv04, cv07). In SPADE, DPC is differentiable predictive control (configs/assistant_catalog.yaml,
+``controller_DPC``), and MPC is model predictive control (``controller_MPC``). Direct power control has the same
+acronym but is not implemented in SPADE (catalog entry ``acronym_direct_power_control``).
 
 Rules, applied to the text the user reads (no LLM):
 1. an expansion written next to the acronym, "X (DPC)" or "DPC (X)", that is not SPADE's expansion is replaced by it,
    in the answer's language; the same for MPC;
-2. "direct power control" (also "control directo de potencia") elsewhere is replaced by SPADE's DPC expansion, unless
-   its sentence says that it is not what SPADE implements (a clarification);
-3. when the user asked about direct power control, the text is not rewritten by rule 2 (they asked about the other
-   method); the clarification line ``CLARIFY`` is appended once instead.
+2. the acronym collision "direct power control" (also "control directo de potencia") elsewhere is replaced by SPADE's
+   DPC expansion, unless its sentence says that it is not what SPADE implements (a clarification);
+3. when the user asked about the acronym collision (direct power control), the text is not rewritten by rule 2 (they
+   asked about the other method); the clarification line ``CLARIFY`` is appended once instead.
 
 How the expansion next to "(DPC)" is found: among the 4 words before it, an English form ends with "control" and starts
-at the first word with the acronym's initial (3 letters or more: "Direct Power Control"); a Spanish form starts at the
-first "control" ("Control Predictivo de Momento").
+at the first word with the acronym's initial (3 letters or more: "Direct Power Control", the collision); a Spanish
+form starts at the first "control" ("Control Predictivo de Momento").
 """
 
 from __future__ import annotations
@@ -30,8 +30,8 @@ ACCEPTED = {"DPC": {"differentiable predictive control", "control predictivo dif
             "MPC": {"model predictive control", "model based predictive control", "control predictivo basado en modelo",
                     "control predictivo basado en modelos", "control predictivo por modelo", "control predictivo de modelo",
                     "control predictivo con modelo", "linear model predictive control", "control predictivo lineal"}}
-CLARIFY = {"es": "En SPADE, DPC es control predictivo diferenciable; el direct power control (control directo de potencia) no está implementado en SPADE.",
-           "en": "In SPADE, DPC is differentiable predictive control; direct power control is not implemented in SPADE."}
+CLARIFY = {"es": "En SPADE, DPC es control predictivo diferenciable; el direct power control (control directo de potencia) no está implementado en SPADE.",  # acronym collision
+           "en": "In SPADE, DPC is differentiable predictive control; direct power control is not implemented in SPADE."}  # acronym collision
 _DIRECT = re.compile(r"\b(direct\s+power\s+control|control\s+directo\s+de\s+potencia)\b", re.I)
 _NEGATION = re.compile(r"\b(not|isn'?t|is\s+not|no\s+es|no\s+est[aá]|no\s+corresponde|no\s+se\s+refiere|no\s+implementa|distint[oa]|different|"
                        r"no\s+confundir|not\s+to\s+be\s+confused|doesn'?t|does\s+not|no\s+lo\s+implementa|ni\b)\b", re.I)
