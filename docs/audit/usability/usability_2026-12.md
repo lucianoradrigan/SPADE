@@ -28,7 +28,7 @@ Scripted review in a real browser (Playwright + Chromium) of SPADE on `dev` (d82
 | U1 | Assistant | Without Ollama: the raw urllib error, and `systemctl` on every system | H9 recover from errors | 3 | **fixed** (a34de09) |
 | U2 | Assistant | Status "internal-demo; F1.1 round-3 rule not met" (internal jargon) | H2 real-world language | 3 | **fixed** (a34de09): "experimental: it does not meet its own benchmarks yet" |
 | U3 | sidebar | v0.3.0 shown on a 0.3.2 checkout (stale editable-install metadata) | H1 system status | 2 | **fixed** (2c733d8) |
-| U4 | toolbar | Streamlit's "Deploy" button (Streamlit's cloud) next to SPADE's own deploy step | H4 consistency | 3 | **fixed** (2c733d8): `--client.toolbarMode minimal` |
+| U4 | toolbar | Streamlit's "Deploy" button (Streamlit's cloud) next to SPADE's own deploy step | H4 consistency | 3 | backlog B9. Fix 2c733d8 (`--client.toolbarMode minimal`) **reverted**: it also hid Streamlit's "Running…" indicator (seen in 0 of 40 samples during a Monitoring pass vs 37 of 40 by default) and failed the Ubuntu browser job of CI run 50212935533 |
 | U5 | DC Motor | The load torque is in Parameters tab → collapsed Advanced | H6 recognition | 3 | **mitigated** (b151d2b): a caption says where; moving it is backlog B1 |
 | U6 | DC Motor | No settling time / overshoot shown after a run | H1 | 3 | backlog B2 (feature) |
 | U7 | Experiment Runs | Two identical runs: "Candidate did not improve" + NEGATIVE RESULT | H2 | 2 | backlog B3 |

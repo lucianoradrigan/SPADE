@@ -14,6 +14,7 @@ Items that need a redesign or a new feature. Decision D4 of 2026-12-18 keeps the
 | B6 | Faster first render of the pages (lazy imports, caching) | U12 | 2 |
 | B7 | A unit or "(fraction)" / "(count)" on the remaining numeric labels | U14 | 1 |
 | B8 | One read of the job state per render in Experiment Runs | U15 | 1 |
+| B9 | Hide only Streamlit's "Deploy" button, keeping its "Running…" indicator | U4 | 3 |
 
 ## Outside usability (carried from the stage 2 record)
 

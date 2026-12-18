@@ -247,9 +247,9 @@
    "page": "all (toolbar)",
    "heuristic": "H4 consistency and standards",
    "severity": 3,
-   "status": "fixed",
-   "commit": "2c733d8",
-   "problem": "Streamlit's 'Deploy' button (Streamlit's cloud) sits next to SPADE's own 'Deploy' workflow step and Edge Deployment page; spade gui now starts with --client.toolbarMode minimal.",
+   "status": "backlog",
+   "commit": "2c733d8 (reverted)",
+   "problem": "Streamlit's 'Deploy' button (Streamlit's cloud) sits next to SPADE's own 'Deploy' workflow step and Edge Deployment page; spade gui now starts with --client.toolbarMode minimal. REVERTED: --client.toolbarMode minimal also hides Streamlit's 'Running…' status indicator (seen in 0 of 40 samples during a Monitoring pass, 37 of 40 with the default) and broke the Ubuntu browser CI job (run 50212935533); hiding only Deploy is backlog B9.",
    "screenshot": "sweep__page_overview_1440.webp"
   },
   {

@@ -45,11 +45,12 @@ def test_u3_the_sidebar_version_is_the_checkout_version():
     assert workspace_status()["version"] == expected
 
 
-def test_u4_spade_gui_hides_streamlits_deploy_button():
+def test_u4_spade_gui_keeps_streamlits_running_indicator():
+    """U4 reverted: toolbarMode=minimal hid the "Running…" status widget (measured: seen in 0 of 40 samples during a
+    Monitoring pass, 37 of 40 with the default)."""
     from driveflow.spade_cli import gui_command
 
-    cmd = gui_command(8501, "127.0.0.1", False)
-    assert cmd[cmd.index("--client.toolbarMode") + 1] == "minimal"
+    assert "--client.toolbarMode" not in gui_command(8501, "127.0.0.1", False)
 
 
 def test_u5_the_dc_motor_page_says_where_the_load_torque_is():
