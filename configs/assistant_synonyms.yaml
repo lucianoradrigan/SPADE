@@ -25,7 +25,7 @@ entries:
   dcdc_converters: {es: [Convertidores DC-DC, convertidor reductor, convertidor buck, buck], en: [buck converter, step-down converter, DAB, buck], match: [tensión de salida de un reductor, output voltage of a step-down]}
   plecs_plant_studio: {es: [Estudio de plantas PLECS, importar modelo PLECS, plantas PLECS, FMU, PLECS, OpenModelica, importar FMU], en: [PLECS, PLECS import, PLECS model, surrogate plants, OpenModelica, OpenModelica FMU, FMU import], match: [modelo hecho en otro simulador, otro simulador, circuitos de otro programa, model made in another simulator, another simulator, circuits made in another tool]}
   tuning_studio: {es: [Estudio de sintonía, sintonizar controlador, ajuste de ganancias, sintonía], en: [controller tuning, gain tuning, tune controller], match: [mejores ganancias, optimizar ganancias, better controller gains, optimise the gains, searches better gains, PSO, NSGA-II, optimización bayesiana, Bayesian optimization]}
-  rl_lab: {es: [Laboratorio de RL, aprendizaje por refuerzo], en: [reinforcement learning, RL training], match: [agente que aprende por prueba y error, agent learns by trial and error, agente DQN, agente DDPG, DQN agent, DDPG agent]}
+  rl_lab: {es: [Laboratorio de RL, aprendizaje por refuerzo], en: [reinforcement learning, RL training], match: [agente que aprende por prueba y error, agent learns by trial and error, agente DQN, agente DDPG, DQN agent, DDPG agent, prueba y error, trial and error]}
   ai_diagnostics: {es: [Diagnóstico con IA, clasificador de fallas], en: [fault classifier, bearing diagnosis], match: [rodamiento dañado, probar el clasificador, bearing is damaged, test the classifier]}
   edge_deployment: {es: [Despliegue en el borde, exportar a microcontrolador], en: [edge export, TFLite export, microcontroller export], match: [modelo para un microcontrolador, placa pequeña, model for a microcontroller, small board]}
   transfer_learning: {es: [Aprendizaje por transferencia, transferir modelo], en: [model transfer, fine-tune classifier], match: [adaptar un clasificador, reentrenar el clasificador para otra máquina, adapt a trained classifier, retrain the classifier for another machine]}
@@ -50,7 +50,7 @@ entries:
   # ---------------------------------------------------------------- plants
   plant_dc_perm_ex_v1: {es: [motor DC de imanes permanentes v1 (congelado)], en: [stock DC motor v1]}
   plant_dc_perm_ex_v2: {es: [motor DC de imanes permanentes v2, motor DC de serie], en: [stock DC motor, permanent magnet DC motor]}
-  plant_dc_pmg132_v1: {es: [motor PMG 132 v1 (congelado), PMG 132 v1, PMG 132 congelado], en: [PMG 132 v1, frozen PMG 132], match: [versión congelada del PMG 132, v1 congelada, versión congelada, frozen version]}
+  plant_dc_pmg132_v1: {es: [motor PMG 132 v1 (congelado), PMG 132 v1, PMG 132 congelado], en: [PMG 132 v1, frozen PMG 132], match: [versión congelada del PMG 132, v1 congelada, versión congelada, frozen version, versión congelada del motor, frozen version of the motor]}
   plant_dc_pmg132_v2: {es: [motor PMG 132 v2, motor PMG 132], en: [PMG 132, PMG132], match: [valores de catálogo del fabricante, hoja de datos del fabricante, maker's catalogue values, manufacturer's datasheet values]}
   plant_pmsm_v1: {es: [PMSM con saliencia], en: [salient PMSM]}
   plant_vsc_dpc_v1: {es: [VSC con filtro L-C], en: [VSC with LC filter], match: [inyecta potencia a la red, potencia de referencia del VSC, feeds power to the grid, VSC power reference]}
