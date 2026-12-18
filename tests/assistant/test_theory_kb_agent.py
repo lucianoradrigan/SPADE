@@ -43,3 +43,17 @@ def test_the_real_base_has_no_reviewed_entry_yet():
     assert len(es) == 42 and not any(theory_kb.is_reviewed(e) for e in es)
     r = catalog.search_docs(SessionState(), "how does field weakening work in a PMSM")
     assert not any(h.get("reviewed") for h in r["hits"])
+
+
+def test_each_dc_plant_leads_to_its_own_entry():
+    """REVIEW_10 (Luciano 2026-12-17): both DC plants carry PMG 132 parameters; each name leads to its own entry."""
+    cases = {"what is dc_perm_ex_v2": "spade_stock_dc_motor", "the Heinzmann PMG 132 parameters of GEM": "spade_stock_dc_motor",
+             "what is dc_pmg132_v2": "spade_pmg132", "the Perm-Motor PMG 132 datasheet": "spade_pmg132", "what is the PMG 132 plant": "spade_pmg132"}
+    for q, eid in cases.items():
+        assert theory_kb.lookup(q)["id"] == eid, q
+
+
+def test_spade_dpc_is_differentiable_predictive_control():
+    e = theory_kb.lookup("what is DPC")
+    assert e["id"] == "dpc" and "differentiable predictive control" in e["en"].lower()
+    assert "not direct power control" in e["en"].lower()

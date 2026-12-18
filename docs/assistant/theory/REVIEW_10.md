@@ -182,3 +182,55 @@ Sin afirmaciones sobre SPADE. **Contexto:** MPC es controlador de las plantas DC
   - `foc` mezcla el ángulo del rotor con el del flujo;
   - `buck` no aclara que Vout = D·Vin vale en conducción continua.
 - **Ambigüedad de recuperación:** "PMG 132" (entradas 1 y 9).
+
+---
+
+# Cambios aplicados el 2026-12-17 (decisiones de Luciano)
+
+**Estado de las entradas:** ninguna está marcada `reviewed: true`. En el campo `author` de cada una consta la corrección.
+
+Las tablas de arriba son la verificación **anterior** a estos cambios; las líneas citadas son del árbol 4733ddb.
+
+| Entrada | Cambio | Fuente |
+|---|---|---|
+| `dpc` | **Reescrita** como control predictivo diferenciable, con estos datos: | |
+| | — política neuronal entrenada offline derivando a través del modelo diferenciable; el objetivo es al estilo MPC; no hay acciones etiquetadas | `src/driveflow/control/dpc/loss.py:1-11` |
+| | — modelo del filtro: L 5,02 mH, R_f 2 Ω, C 15 µF, Ts 100 µs | `loss.py:9-11` |
+| | — horizonte 5 | `loss.py:32` |
+| | — 50 Hz | `loss.py:51` |
+| | — entrenada a 50 V, 50 Hz y 8 Ω | `src/driveflow/assistant/tools.py:63` |
+| | — checkpoints v3 (cerca de 8 Ω) y v4 (resto) | `src/driveflow/control/dpc/controller.py:42-49` |
+| | — divergencia con R de 1 a 3 Ω | `docs/design_ai_layer_transversal.md:145` |
+| | — cita: Li, Zhao, Novak, Wang y Blaabjerg, IEEE TPEL 2025 | decisión de Luciano |
+| | — última línea: no es direct power control | |
+| | — sinónimos: "differentiable predictive control", "control predictivo diferenciable", "dpc4powerelectronics" | |
+| `foc` | Distingue la PMSM (dq alineado con el flujo del imán; θe = p·θm) de la inducción (flujo del rotor; difiere del ángulo del rotor por el deslizamiento; FOC indirecto y directo). Menciona el desacople de los términos cruzados | `src/driveflow/sim/motors/permanent_magnet_synchronous_motor.py:115` (dε/dt = p·ω) |
+| `buck_converter` | Vout = D·Vin solo en conducción continua; en discontinua depende de la carga. **Corrección a la instrucción:** el buck de SPADE (`buck_v1`) **no** modela la conducción discontinua. La entrada lo dice así | `src/driveflow/sim/buck_system.py:3-9` ("synchronous … never enters discontinuous conduction mode"); `configs/plant_catalog.yaml:25` |
+| `mpc` | Distingue FCS-MPC y MPC de conjunto continuo. SPADE implementa **solo conjunto continuo**: | |
+| | — MPC lineal del motor DC (QP, horizonte 20, tensión entre 0 y la alimentación) | `src/driveflow/control/mpc/controller.py:1-13`, `:51`, `:227` |
+| | — CCS-MPC del VSC como referencia del DPC (QP sin restricciones en forma cerrada, recorte opcional de ±134 V) | `src/driveflow/control/mpc/vsc_ccs_mpc.py:1-18` |
+| | — no hay FCS-MPC en `src/` ni en `configs/` | búsqueda `git grep -i "fcs\|finite control set"`, sin resultados en código |
+| `mtpa` | Precisa Lq > Ld (IPMSM). Agrega que la PMSM de SPADE tiene saliencia, compara MTPA con i_d = 0 y supone Lq ≥ Ld | `configs/plant_catalog.yaml:23`, `:337`; `permanent_magnet_synchronous_motor.py:138` |
+| `spade_stock_dc_motor` | Default en la GUI, el asistente y los scripts de datos DC, no en `Scenario` | `src/driveflow/viz/views/dc_motor.py:5`; `configs/assistant_catalog.yaml:215`; `experiments/generate_first_dataset.py:69`; `src/driveflow/datagen/scenario.py:209` |
+| | S-07 completo: sin tensión negativa, las referencias negativas no se siguen y satura sobre ≈ 394 rad/s en 65 V | `docs/SIMULATION_STABILITY_REPORT.md:302` |
+| | Solo lotes, sin Gymnasium | `configs/assistant_catalog.yaml:216` |
+| | "Parámetros por defecto de GEM (Heinzmann PMG 132)" | `configs/plant_catalog.yaml:21`, `:99` |
+| | Nueva línea: no es `dc_pmg132_v2` | |
+| `spade_pmg132` | Nueva línea: no es el motor de stock (parámetros Heinzmann de GEM) | `configs/plant_catalog.yaml:21-22` |
+| `spade_draft_and_confirmation` | La propuesta la pide el **modelo** y SPADE fija el hash | `src/driveflow/assistant/core/policy.py:92-93`, `:111-113` |
+| | Si el borrador cambia, el lanzamiento se rechaza y se le indica al modelo que proponga de nuevo | `policy.py:115`, `:146-147` |
+| | Confirmación por elicitation vía MCP | `src/driveflow/assistant/mcp_server.py:15-18` |
+| `spade_jobs_runs` | Cola SQLite | `src/driveflow/jobs/persistence.py:1` |
+| | Un trabajo no avanza sin worker | `src/driveflow/assistant/cards.py:85`; `README.md:131` |
+| | Estados completos | `src/driveflow/jobs/schemas.py:21-38` |
+| | Semilla, versiones, registros y comando reproducible | `README.md:63` |
+| `spade_simulated_label` | Variantes de la etiqueta (SURROGATE, PLECS, OPENMODELICA) | `src/driveflow/viz/theme/tokens.py:124-129` |
+| | "SIMULATED MONITORING" | `src/driveflow/viz/views/monitoring.py:57` |
+| | Se quitó el "la interfaz etiqueta así todo resultado", que no está verificado página por página | |
+
+**"PMG 132", cada planta a su entrada** (prueba `tests/assistant/test_theory_kb_agent.py::test_each_dc_plant_leads_to_its_own_entry`):
+- stock: "heinzmann pmg 132", "gem pmg 132", "pmg 132 de gem";
+- `spade_pmg132`: "perm-motor pmg 132", "pmg 132 datasheet", "hoja de datos pmg 132";
+- "PMG 132" a secas sigue llevando a `spade_pmg132`, cuya última línea aclara la diferencia.
+
+**AI-N68** (sigla DPC en el resto del repo) se corrigió en la rama `fix/AI-N68-dpc-name`, aparte de esta.
