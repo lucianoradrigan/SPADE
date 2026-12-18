@@ -4,6 +4,9 @@
 when the committed files differ from what the code gives today (tests/assistant/test_spade_map.py and the CI).
 
 **Sources**, read from the code and never written by hand:
+- **features:** the catalog entries of kind ``feature`` (hotfix v0.4.1, H6): what has no page of its own (PLECS,
+  OpenModelica FMUs, fault diagnosis, the edge exports, the assistant's cloud mode, MCP, ``spade doctor``, ``spade gui``,
+  the Gymnasium environments).
 - **pages:** ``PAGES`` of viz/app.py, read with ``ast`` because importing the app starts Streamlit. The URL is ``/`` +
   the file name, as ``app.py`` sets ``url_path``.
 - **modules:** the packages of src/driveflow and the first sentence of each package docstring (``ast``).
@@ -36,7 +39,7 @@ SYNONYMS = REPO / "configs/assistant_synonyms.yaml"
 MAP_MD = REPO / "docs/assistant/SPADE_MAP.md"
 MAP_JSON = REPO / "docs/assistant/SPADE_MAP.json"
 MAP_MD_REL = "docs/assistant/SPADE_MAP.md"
-KINDS = ("page", "module", "plant", "controller", "job", "tool")
+KINDS = ("page", "feature", "module", "plant", "controller", "job", "tool")
 
 
 def norm(s: str) -> str:
@@ -104,7 +107,7 @@ def build() -> list:
     def add(eid, kind, name, what, **where):
         s = syn.get(eid) or {}
         out.append({"id": eid, "kind": kind, "name": name, "es": list(s.get("es") or []), "en": list(s.get("en") or []),
-                    "what": what, **{k: v for k, v in where.items() if v}})
+                    **({"match": list(s["match"])} if s.get("match") else {}), "what": what, **{k: v for k, v in where.items() if v}})
 
     for section, path, title in _pages():
         k = by_page.get(path, f"page:{Path(path).stem}")
@@ -113,6 +116,10 @@ def build() -> list:
 
         add(k, "page", title, _first_sentence((cat.get(k) or {}).get("what", "")), section=section, url=url,
             file=f"src/driveflow/viz/{path}", steps=usage.steps(k, "", "en") if k in usage.pages() else [])
+    for k, e in cat.items():  # hotfix v0.4.1 (H6): features without a page of their own, from the catalog (kind feature)
+        if e.get("kind") == "feature":
+            host = cat.get(e.get("host_page") or "", {})
+            add(k, "feature", e["title"], _first_sentence(e.get("what", ""), 90), where_page=host.get("title"))
     for name, doc in _modules():
         add(f"module:{name}", "module", f"driveflow.{name}", doc, file=f"src/driveflow/{name}/")
     for p in NATIVE_PLANTS:
@@ -142,7 +149,7 @@ def render_json(entries: list) -> str:
                        "counts": counts, "entries": entries}, ensure_ascii=False, indent=1) + "\n"
 
 
-_TITLES = {"page": "Pages", "module": "Modules (src/driveflow)", "plant": "Plants", "controller": "Controllers", "job": "Job kinds",
+_TITLES = {"page": "Pages", "feature": "Features without a page of their own", "module": "Modules (src/driveflow)", "plant": "Plants", "controller": "Controllers", "job": "Job kinds",
            "tool": "Assistant tools"}
 
 
@@ -155,7 +162,7 @@ def render_md(entries: list) -> str:
         lines += [f"## {_TITLES[kind]}", ""]
         for e in rows:
             es = "; ".join(e["es"]) or "-"
-            where = " · ".join(x for x in (e.get("url") and f"URL {e['url']}", e.get("file"), e.get("controllers") and f"controllers {e['controllers']}",
+            where = " · ".join(x for x in (e.get("url") and f"URL {e['url']}", e.get("where_page") and f"page {e['where_page']}", e.get("file"), e.get("controllers") and f"controllers {e['controllers']}",
                                            e.get("plants") and f"plants {e['plants']}") if x)
             # one paragraph per entry, so that search_docs returns the entry itself as a snippet
             steps = (" Steps: " + " ".join(e["steps"])) if e.get("steps") else ""
