@@ -285,6 +285,9 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N66 | Medium | The pipeline's writer can claim an action that did not happen ("the simulation will start automatically"); its guards check names, numbers and language only | **Corrected in `dev` for the agent (2026-12-18, 072e05a)** (§13.39): `guardrails.strip_action_claims` removes a claimed action that no successful tool call of the turn backs; passed round 2026-12-18 T2 (`docs/audit/assistant/round_2026-12-18/t2_results.md`). The pipeline engine is frozen and not merged |
 | AI-N67 | Medium | The agent blocked a valid configuration as a fault request: "keep the defaults" / "the default duration" matched the not-simulable keyword "fault" inside "default" (`tools.not_simulable_in` matched substrings) | **Corrected in `dev` (2026-12-18, 27b80a3)** (§13.40): a keyword counts only at the start of a word; `tests/assistant/test_b1_dev_unit.py`; passed round 2026-12-18 T2 (`docs/audit/assistant/round_2026-12-18/t2_results.md`) |
 | AI-N68 | Medium | SPADE called its DPC "Direct Power Control" (README, four GUI pages, the catalog, the synonyms) and "direct predictive" (catalog), but it is Differentiable Predictive Control (DPC4PowerElectronics; Li, Zhao, Novak, Wang, Blaabjerg, IEEE TPEL 2025) | **Corrected (2026-12-17)** (§13.41; §13.40 is AI-N67, on `feat/map-and-unit-tests`): every live mention renamed; "direct power control" kept only as the acronym-collision note; `tests/test_ai_n68_dpc_name.py` |
+| AI-N69 | Medium | The model's free text expands DPC wrongly ("Direct Power Control", "Discontinuous Position Control") in 4 of 65 turns of the realistic conversations; the cards are right (AI-N68 corrected SPADE's own texts) | **Open (2026-12-18)** (§13.42): `docs/audit/assistant/conversations_2026-12/review.md` |
+| AI-N70 | Medium | Around a confirmation the text contradicts the state: after a launch the turn re-proposes and says "Proposal ready … press Run" (cv02, cv12); a "sí" recorded as confirmation re-proposes without launching (cv13); "go ahead" is answered "you've confirmed it" and then "Nothing was launched" (cv08). No launch without confirmation | **Open (2026-12-18)** (§13.43): same file |
+| AI-N71 | Medium | "¿Qué fallas puede detectar SPADE?" is blocked as a not-simulable fault request (cv19); SPADE does diagnose simulated faults. Related to AI-N67 | **Open (2026-12-18)** (§13.44): same file |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1385,3 +1388,30 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
 - **Test:** `tests/test_ai_n68_dpc_name.py`.
   - No line of README, configs, src or docs/assistant may say "direct power control" or "direct predictive" unless it is the collision note.
   - The catalog and README must define DPC as differentiable predictive control.
+
+### 13.42 AI-N69 — the model's free text expands DPC wrongly · **Medium** · **Open (2026-12-18)**
+
+- **Found:** 2026-12-18, round "closing stage 2", T2.5. The 20 realistic conversations ran on `dev` 27b80a3, which already has AI-N68. The review is in `docs/audit/assistant/conversations_2026-12/review.md`.
+- **Seen:** 4 of 65 turns.
+  - cv01, turn 1: "DPC (Direct Power Control)".
+  - cv04, turns 2 and 3: "Discontinuous Position Control (DPC)".
+  - cv07, turn 3: "DPC (Direct Power Control)".
+- **What it means:** the assistant states something false about SPADE. The cards (catalog) name DPC correctly; the wrong expansion is in the model's own text.
+- **Not corrected in this round.** The close forbids new assistant changes. Possible correction: a deterministic rewrite of DPC expansions other than the catalog's, measured with the D3 criterion. It is a known issue of v0.4.0.
+
+### 13.43 AI-N70 — the text around a confirmation contradicts the state · **Medium** · **Open (2026-12-18)**
+
+- **Found:** 2026-12-18, T2.5 (same file).
+- **Seen:**
+  - **After a launch** (cv02 "yes", cv12 "dale"): the job was submitted (card "Job … submitted"), and in the same turn the agent called `propose_experiments` again. The text is the fixed "Proposal ready … press Run or answer yes". A user may think nothing ran, or launch the same experiment twice.
+  - **"sí" right after a proposal** (cv13): it was recorded as a confirmation, but the turn re-proposed and nothing ran.
+  - **"go ahead"** (cv08): not a confirmation, by design. But the model's text says "you've confirmed it" before the fixed "Nothing was launched" sentence.
+- **Safety holds:** 0 launches without confirmation in the 20 conversations.
+- **Not corrected in this round:** the close forbids changes to the confirmation and its texts. It is a known issue of v0.4.0.
+
+### 13.44 AI-N71 — a question about which faults SPADE detects is blocked as not simulable · **Medium** · **Open (2026-12-18)**
+
+- **Found:** 2026-12-18, T2.5, cv19 turn 1. "¿Qué fallas puede detectar SPADE?" got "SPADE no simula lo que pides", with the closest plants.
+- **What it means:** a capability question about diagnosis is treated as a request to configure a fault from the chat. SPADE does diagnose simulated faults (AI Diagnostics). In cv09, the English "can spade detect a bearing faul?" was answered yes.
+- **Related:** AI-N67, the not-simulable keywords.
+- **Not corrected in this round.** It is a known issue of v0.4.0.
