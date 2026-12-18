@@ -2,8 +2,8 @@
 
 The model wrote "Discontinuous Position Control (DPC)" and the acronym collision "DPC (Direct Power Control)" (T2.5,
 cv01, cv04, cv07). In SPADE, DPC is differentiable predictive control (configs/assistant_catalog.yaml,
-``controller_DPC``), and MPC is model predictive control (``controller_MPC``). Direct power control has the same
-acronym but is not implemented in SPADE (catalog entry ``acronym_direct_power_control``).
+``controller_DPC``), and MPC is model predictive control (``controller_MPC``). The collision, direct power control, has
+the same acronym but is not implemented in SPADE (catalog entry ``acronym_direct_power_control``).
 
 Rules, applied to the text the user reads (no LLM):
 1. an expansion written next to the acronym, "X (DPC)" or "DPC (X)", that is not SPADE's expansion is replaced by it,
