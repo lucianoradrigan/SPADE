@@ -262,7 +262,9 @@
     "agente DQN",
     "agente DDPG",
     "DQN agent",
-    "DDPG agent"
+    "DDPG agent",
+    "prueba y error",
+    "trial and error"
    ],
    "what": "DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid.",
    "section": "Design & Control",
@@ -1001,7 +1003,9 @@
     "versión congelada del PMG 132",
     "v1 congelada",
     "versión congelada",
-    "frozen version"
+    "frozen version",
+    "versión congelada del motor",
+    "frozen version of the motor"
    ],
    "what": "The same plant structure with the Perm-Motor PMG 132 datasheet values at 60 V (S-20): psi_e 0.181, rated 110 A, 20 N*m, 2870 min^-1.",
    "controllers": "MPC, PI"
