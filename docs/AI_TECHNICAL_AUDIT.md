@@ -1430,3 +1430,22 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - a deterministic tolerant match of the request's terms against SPADE's map (names and synonyms);
   - on a doubtful match, a question with options;
   - never an answer about a different feature without asking.
+- **Implemented (branch `fix/AI-N72-fuzzy-feature-names`, 2026-12-18; status changes only after H7):**
+  - `src/driveflow/assistant/feature_match.py`, deterministic, no LLM. Features: every page, plant, controller and job of
+    `docs/assistant/SPADE_MAP.json` with its es/en aliases (`configs/assistant_synonyms.yaml`; PLECS and OpenModelica
+    added as aliases of PLECS Plant Studio).
+  - Method: words normalised, stop words dropped; adjacent words also compared joined ("open modelika"); word similarity
+    1 − edit distance / longer length (Levenshtein with adjacent transposition), words of ≤ 3 letters must be equal,
+    pair kept if ≥ 0.75; alias score = IDF-weighted share of its words found; feature score = best alias.
+  - Thresholds: clear ≥ 0.80 and no other feature within 0.15; doubtful ≥ 0.55 or two within 0.15 (up to 3 options);
+    vague (no feature ≥ 0.55, a request word in 2–3 page names, e.g. "studio") is doubtful too; otherwise none. Chosen
+    on the H1.5 examples, before the coverage matrix (H5) existed.
+  - Use in `core/loop.py` (guard `feature_match`): only for feature questions without a quantity; a clear match with a
+    typo routes to that feature (its usage card, replacing a card the usual path took from the misspelled words); a
+    doubtful one with a typo, or vague, is answered with a fixed question with options and no model call. Names written
+    correctly keep the usual path.
+  - Post-processing: an answer that names a page the user did not name is replaced (`feature_substitution`), and a turn
+    with "No documentation found" may not describe one (`feature_nodoc`); every answer about PLECS ends with a fixed note
+    (needs PLECS Standalone with RPC and a licence on this computer for datasets; an FMU exported from PLECS, Model
+    Exchange without PLECS, Co-Simulation with PLECS and its licence; real PLECS has never been run in SPADE).
+  - Tests: `tests/assistant/test_feature_match.py`.

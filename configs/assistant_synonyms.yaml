@@ -21,7 +21,7 @@ entries:
   pmsm: {es: [PMSM / FOC, motor síncrono de imanes permanentes, control por orientación de campo], en: [permanent magnet synchronous motor, field oriented control]}
   vsc_dpc: {es: [VSC / DPC, convertidor fuente de tensión, inversor de red, control predictivo diferenciable], en: [voltage source converter, grid inverter, differentiable predictive control]}
   dcdc_converters: {es: [Convertidores DC-DC, convertidor reductor, convertidor buck], en: [buck converter, step-down converter, DAB]}
-  plecs_plant_studio: {es: [Estudio de plantas PLECS, importar modelo PLECS, plantas PLECS, FMU], en: [PLECS import, PLECS model, surrogate plants]}
+  plecs_plant_studio: {es: [Estudio de plantas PLECS, importar modelo PLECS, plantas PLECS, FMU, PLECS, OpenModelica, importar FMU], en: [PLECS, PLECS import, PLECS model, surrogate plants, OpenModelica, OpenModelica FMU, FMU import]}
   tuning_studio: {es: [Estudio de sintonía, sintonizar controlador, ajuste de ganancias, sintonía], en: [controller tuning, gain tuning, tune controller]}
   rl_lab: {es: [Laboratorio de RL, aprendizaje por refuerzo], en: [reinforcement learning, RL training]}
   ai_diagnostics: {es: [Diagnóstico con IA, diagnóstico de fallas, clasificador de fallas], en: [fault diagnosis, fault classifier, bearing diagnosis]}

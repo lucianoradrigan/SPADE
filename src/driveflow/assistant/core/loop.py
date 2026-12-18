@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True, "internal_names": True,
-                  "action_claims": True}
+                  "action_claims": True, "feature_match": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -119,7 +119,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False, "internal_names": False,
-              "action_claims": False}
+              "action_claims": False, "feature_match": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -150,6 +150,8 @@ NOTES = {
              "repeat its steps and do not call tools. Answer in {lang} with ONE sentence that names the page and what it does there.\n{card}",
     "usage_search": "The user asks how to do something in SPADE: this is not a general theory question. Look it up with search_docs; if "
                     "SPADE does not document it, say so in one sentence.",
+    "feature": "The user means SPADE's {kind} \"{name}\" (their words had a typo). Answer about it, and only about it, from "
+               "explain_spade or search_docs; do not describe another feature.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
 #: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
@@ -437,6 +439,37 @@ class Agent:
                 else:
                     self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["usage_search"]})
                 self.trace.add("note", key="usage", pages=[c["page"] for c in self._usage_cards])
+        # AI-N72 (hotfix v0.4.1, H1): a feature named with a typo ("PLCS plan estudio") is matched tolerantly against SPADE's
+        # map (feature_match.py, deterministic). Doubtful (with a typo, or vague) and no usage card: SPADE asks with the options,
+        # without a model call. Clear with a typo: the answer is about that feature (its usage card for a page), replacing a
+        # card the usual path took from the misspelled words. Names written correctly keep the usual path.
+        self._feature, self._clarify = None, None
+        if self.guards.get("feature_match") and confirmed_how is None:
+            from driveflow.assistant import feature_match as fm
+
+            had = [c["page"] for c in self._usage_cards]
+            if fm.is_feature_question(text):
+                m = fm.resolve(text)
+                kinds = {fm.features()[f]["kind"] for f, _s in m.options} or ({fm.features()[m.best]["kind"]} if m.best else set())
+                concept = is_theory_question(text, v7) and kinds <= {"plant", "controller"}  # a theory question about a concept
+                if m.verdict == "doubtful" and (m.typo or m.vague) and not concept and not had:
+                    self._clarify = fm.clarify_text(m, self.lang)
+                    self.trace.add("note", key="feature_clarify", options=[f for f, _s in m.options])
+                elif m.verdict == "clear" and m.typo and not concept and had != [m.best]:
+                    f, self._feature = fm.features()[m.best], m.best
+                    self.trace.add("note", key="feature_match", feature=m.best, score=round(m.score, 3), words=m.words)
+                    if had:  # the usual path picked another page from the misspelled words: its note is withdrawn
+                        self.messages.pop()
+                        self._usage_cards = []
+                        self.trace.add("note", key="feature_match_replaces_usage", pages=had)
+                    if f["kind"] == "page" and self.guards.get("usage_cards"):
+                        from driveflow.assistant import usage
+
+                        self._usage_q, self._usage_cards = True, [usage.card(m.best, text, self.lang)]
+                        shown = "\n".join(f"[{c['title']}] " + " ".join(c["lines"]) for c in self._usage_cards)
+                        self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["usage"].format(lang=lang_name, card=shown)})
+                    else:
+                        self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["feature"].format(name=f["name"], kind=f["kind"])})
         self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and not self._usage_q
                               and is_theory_question(text, v7) and not _names_spade_concept(text))
         if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
@@ -497,6 +530,11 @@ class Agent:
         if getattr(self, "_usage_cards", None):  # v8: the usage card is the source; no look-up or citation nudge
             res.cards.extend(self._usage_cards)
             asks_spade = False
+        if getattr(self, "_clarify", None):  # AI-N72: a doubtful feature name is asked about, with options; no model call
+            res.text = self._clarify
+            self.messages.append({"role": "assistant", "content": res.text})
+            self.trace.add("fixed_answer", what="feature_clarify", text=res.text)
+            return res
         while True:
             if res.model_calls >= self.limits["max_model_calls_per_turn"]:
                 return self._stop(res, "max_model_calls_per_turn")
@@ -860,6 +898,8 @@ class Agent:
             if first and first.strip() != res.text.strip():
                 self.trace.add("postprocess", what="usage_one_sentence", raw=res.text, shown=first)
                 res.text = first.strip()
+        if self.guards.get("feature_match") and res.text:
+            self._feature_guards(res, user_text, lang)
         if self.guards.get("action_claims") and res.text:  # AI-N66: no claim of an action this turn did not do
             from driveflow.assistant import guardrails as gr
 
@@ -879,7 +919,40 @@ class Agent:
             if found:
                 res.text = text.strip() or EMPTY_FALLBACK
                 self.trace.add("postprocess", what="internal_names", raw=before, removed=found, shown=res.text)
+        if self.guards.get("feature_match"):
+            self._plecs_note(res, user_text, lang)
         self._plant_cards(res)
+
+    def _feature_guards(self, res: TurnResult, user_text: str, lang: str) -> None:
+        """AI-N72 (hotfix v0.4.1, H1), deterministic rules on the text the user reads:
+        1. an answer about a feature the user did not name is replaced (never a silent substitution);
+        2. a turn that shows "No documentation found" may not describe a feature the user did not name;
+        Rule 3 (every answer about PLECS ends with what the code requires and that real PLECS has never been run in SPADE)
+        is ``_plecs_note``, applied after every other guard so that none of them trims it."""
+        from driveflow.assistant import feature_match as fm
+
+        intended = getattr(self, "_feature", None)
+        if self.state.mode in ("question", "undetermined") or not self.guards.get("harness_v2"):
+            others = fm.other_pages_named(res.text, user_text, intended)
+            nodoc = any(c.get("title", "").startswith("No documentation found") for c in res.cards)
+            if others and intended:
+                before = res.text
+                res.text = fm.ABOUT[lang].format(name=fm.features()[intended]["name"])
+                self.trace.add("postprocess", what="feature_substitution", raw=before, others=others, shown=res.text)
+            elif others and nodoc and not _GENERAL.search(res.text):
+                before = res.text
+                res.text = fm.NODOC[lang]
+                self.trace.add("postprocess", what="feature_nodoc", raw=before, others=others, shown=res.text)
+
+    def _plecs_note(self, res: TurnResult, user_text: str, lang: str) -> None:
+        """AI-N72 rule 3: an answer about PLECS ends with FEATURE_MATCH.PLECS_NOTE (fixed text from the code's facts)."""
+        from driveflow.assistant import feature_match as fm
+
+        if (getattr(self, "_feature", None) in fm.PLECS_FEATURES or fm.names_plecs(user_text) or fm.names_plecs(res.text)) \
+                and fm.PLECS_NOTE[lang] not in res.text:
+            before = res.text
+            res.text = res.text.rstrip() + "\n\n" + fm.PLECS_NOTE[lang]
+            self.trace.add("postprocess", what="plecs_note", raw=before, shown=res.text)
 
     def _auto_propose(self, res: TurnResult, lang: str) -> bool:
         """AI-N55 v3 (Luciano 2026-12-07, decision 4): the draft is complete with coherent defaults but the model only asked;

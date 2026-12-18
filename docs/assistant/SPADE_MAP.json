@@ -165,12 +165,19 @@
     "Estudio de plantas PLECS",
     "importar modelo PLECS",
     "plantas PLECS",
-    "FMU"
+    "FMU",
+    "PLECS",
+    "OpenModelica",
+    "importar FMU"
    ],
    "en": [
+    "PLECS",
     "PLECS import",
     "PLECS model",
-    "surrogate plants"
+    "surrogate plants",
+    "OpenModelica",
+    "OpenModelica FMU",
+    "FMU import"
    ],
    "what": "Datasets from PLECS Standalone RPC sweeps (needs a local PLECS licence), surrogate plants fitted to them, and FMUs from OpenModelica or PLECS…",
    "section": "Simulation",
