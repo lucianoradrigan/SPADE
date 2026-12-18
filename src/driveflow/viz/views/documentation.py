@@ -68,7 +68,7 @@ def render() -> None:
     with t4:
         st.markdown(
             "**Systems.** (1) DC motor — permanently-excited DC motor (GEM parameters) under PI or MPC, bearing-fault injection on an electrical (MCSA torque-ripple) path and a synthetic vibration path. "
-            "(2) PMSM — FOC with MTPA vs. i_d = 0. (3) VSC — trained Direct Power Control network on an identified converter plant (ported from DPC4PowerElectronics).\n\n"
+            "(2) PMSM — FOC with MTPA vs. i_d = 0. (3) VSC — trained Differentiable Predictive Control (DPC) network on an identified converter plant (ported from DPC4PowerElectronics).\n\n"
             "**AI layer.** Config-driven classifiers (dc_motor) and forecasters (vsc_dpc) per domain and tier (PC / Raspberry Pi 5 / ESP32), a registry with audited promotion and rollback, "
             "fail-closed transfer learning, and monitoring agents (rule-based gateway, simulation-based detector, confidence-drift server).\n\n"
             "**Macro-phase map.** A → DC Motor + PMSM · B → VSC / DPC · IA → AI Diagnostics + Model Registry · TL → Transfer Learning · LM → Monitoring + Alert History."

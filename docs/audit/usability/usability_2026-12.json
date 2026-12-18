@@ -1,0 +1,603 @@
+{
+ "round": "2026-12-18 T3",
+ "base": "dev d829f43 (fixes on feat/usability-2026-12)",
+ "tool": "experiments/usability_audit_2026_12.py (Playwright + Chromium, already installed in the venv; not a SPADE dependency)",
+ "journeys": {
+  "clean_install": {
+   "seconds_clone": 7,
+   "seconds_install": 7,
+   "note": "uv cache warm: not representative of a first download",
+   "spade_doctor": "15 OK, 0 WARN, 0 FAIL",
+   "version": "v0.3.2 tag, driveflow 0.3.2"
+  },
+  "first_simulation": {
+   "seconds": 37.3,
+   "clicks": 5,
+   "errors": [],
+   "steps": [
+    {
+     "step": "DC Motor page opened",
+     "t_s": 12.2,
+     "screenshot": "j_first_simulation_00.png",
+     "exceptions": []
+    },
+    {
+     "step": "speed and load set",
+     "t_s": 26.0,
+     "screenshot": "j_first_simulation_01.png",
+     "exceptions": []
+    },
+    {
+     "step": "simulation run, result shown",
+     "t_s": 37.2,
+     "screenshot": "j_first_simulation_02.png",
+     "exceptions": []
+    }
+   ],
+   "controls": {
+    "speed_control": "Speed setpoint ω_ref (rad/s)",
+    "load_control": "Extra load torque (N·m)",
+    "speed_set": true,
+    "load_set": true,
+    "result_mentions_settling": false
+   },
+   "numeric_labels": [
+    "Speed setpoint ω_ref (rad/s)",
+    "Electrical severity (N·m, MCSA path)",
+    "Duration (s)",
+    "Random seed",
+    "Armature resistance r_a (Ω)",
+    "Rotor inertia j_rotor (kg·m²)",
+    "Armature inductance l_a (H)",
+    "Magnetic flux ψ_e (Wb)",
+    "Extra load torque (N·m)",
+    "Supply voltage (V)",
+    "Current i (A)",
+    "Voltage u (V)",
+    "Speed ω (rad/s)",
+    "Torque (N·m)",
+    "Current i (A)",
+    "Voltage u (V)",
+    "Speed ω (rad/s)",
+    "Torque (N·m)",
+    "Manual order"
+   ],
+   "load_visible_without_opening_advanced": true
+  },
+  "diagnosis": {
+   "seconds": 41.3,
+   "clicks": 6,
+   "errors": [],
+   "steps": [
+    {
+     "step": "AI Diagnostics opened",
+     "t_s": 14.1,
+     "screenshot": "j_diagnosis_00.png",
+     "exceptions": []
+    },
+    {
+     "step": "fault chosen",
+     "t_s": 19.8,
+     "screenshot": "j_diagnosis_01.png",
+     "exceptions": []
+    },
+    {
+     "step": "suggestion shown",
+     "t_s": 28.7,
+     "screenshot": "j_diagnosis_02.png",
+     "exceptions": []
+    },
+    {
+     "step": "350 rad/s: out-of-envelope box",
+     "t_s": 41.2,
+     "screenshot": "j_diagnosis_03.png",
+     "exceptions": []
+    }
+   ],
+   "fault_options": [
+    "healthy",
+    "outer_race",
+    "inner_race",
+    "ball",
+    "cage"
+   ],
+   "ai_label": true,
+   "outside_box_default": false,
+   "speed_350_set": true,
+   "outside_box_at_350": true,
+   "prediction_hidden_at_350": true
+  },
+  "compare_runs": {
+   "seconds": 55.4,
+   "clicks": 6,
+   "errors": [],
+   "steps": [
+    {
+     "step": "Experiment Runs opened",
+     "t_s": 13.2,
+     "screenshot": "j_compare_runs_00.png",
+     "exceptions": []
+    },
+    {
+     "step": "2 jobs queued",
+     "t_s": 21.9,
+     "screenshot": "j_compare_runs_01.png",
+     "exceptions": []
+    },
+    {
+     "step": "jobs finished (or timed out)",
+     "t_s": 41.8,
+     "screenshot": "j_compare_runs_02.png",
+     "exceptions": []
+    },
+    {
+     "step": "comparison",
+     "t_s": 55.2,
+     "screenshot": "j_compare_runs_03.png",
+     "exceptions": []
+    },
+    {
+     "step": "two runs selected for comparison",
+     "t_s": 55.3,
+     "screenshot": "j_compare_runs_04.png",
+     "exceptions": []
+    }
+   ],
+   "worker_button": "Start local worker",
+   "compared": true,
+   "all_done": true,
+   "comparison_shown": true
+  },
+  "pmsm_simulation": {
+   "seconds": 18.3,
+   "clicks": 1,
+   "errors": [],
+   "steps": [
+    {
+     "step": "pmsm opened",
+     "t_s": 9.7,
+     "screenshot": "j_pmsm_simulation_00.png",
+     "exceptions": []
+    },
+    {
+     "step": "result shown",
+     "t_s": 18.2,
+     "screenshot": "j_pmsm_simulation_01.png",
+     "exceptions": []
+    }
+   ],
+   "simulated": true
+  },
+  "dcdc_converters_simulation": {
+   "seconds": 12.3,
+   "clicks": 1,
+   "errors": [],
+   "steps": [
+    {
+     "step": "dcdc_converters opened",
+     "t_s": 8.2,
+     "screenshot": "j_dcdc_converters_simulation_00.png",
+     "exceptions": []
+    },
+    {
+     "step": "result shown",
+     "t_s": 12.2,
+     "screenshot": "j_dcdc_converters_simulation_01.png",
+     "exceptions": []
+    }
+   ],
+   "simulated": true
+  },
+  "assistant_without_ollama": {
+   "seconds": 35.8,
+   "clicks": 1,
+   "errors": [],
+   "steps": [
+    {
+     "step": "Assistant opened with Ollama unreachable",
+     "t_s": 9.0,
+     "screenshot": "j_assistant_without_ollama_00.png",
+     "exceptions": []
+    },
+    {
+     "step": "a simulation still runs",
+     "t_s": 35.6,
+     "screenshot": "j_assistant_without_ollama_01.png",
+     "exceptions": []
+    }
+   ],
+   "warns": true,
+   "warning_excerpt": "Local model qwen3.5:9b via Ollama · status: internal-demo; F1.1 round-3 rule not met ",
+   "rest_works": true
+  }
+ },
+ "findings": [
+  {
+   "id": "U1",
+   "page": "assistant",
+   "heuristic": "H9 help users recover from errors",
+   "severity": 3,
+   "status": "fixed",
+   "commit": "a34de09",
+   "problem": "Without Ollama the message showed the raw urllib error ('<urlopen error [Errno 111] Connection refused>') and 'systemctl' on every system, which does not exist on macOS/Windows.",
+   "screenshot": "sweep__page_assistant_1440.webp"
+  },
+  {
+   "id": "U2",
+   "page": "assistant",
+   "heuristic": "H2 match between system and the real world",
+   "severity": 3,
+   "status": "fixed",
+   "commit": "a34de09",
+   "problem": "The status line read 'internal-demo; F1.1 round-3 rule not met', internal jargon; now 'experimental: it does not meet its own benchmarks yet' (the internal status stays in the help).",
+   "screenshot": "sweep__page_assistant_1440.webp"
+  },
+  {
+   "id": "U3",
+   "page": "all (sidebar)",
+   "heuristic": "H1 visibility of system status",
+   "severity": 2,
+   "status": "fixed",
+   "commit": "2c733d8",
+   "problem": "The sidebar showed v0.3.0 on a 0.3.2 checkout (stale editable-install metadata); it now reads the version like spade doctor.",
+   "screenshot": "sweep__page_overview_1440.webp"
+  },
+  {
+   "id": "U4",
+   "page": "all (toolbar)",
+   "heuristic": "H4 consistency and standards",
+   "severity": 3,
+   "status": "backlog",
+   "commit": "2c733d8 (reverted)",
+   "problem": "Streamlit's 'Deploy' button (Streamlit's cloud) sits next to SPADE's own 'Deploy' workflow step and Edge Deployment page; spade gui now starts with --client.toolbarMode minimal. REVERTED: --client.toolbarMode minimal also hides Streamlit's 'Running…' status indicator (seen in 0 of 40 samples during a Monitoring pass, 37 of 40 with the default) and broke the Ubuntu browser CI job (run 50212935533); hiding only Deploy is backlog B9.",
+   "screenshot": "sweep__page_overview_1440.webp"
+  },
+  {
+   "id": "U5",
+   "page": "dc_motor",
+   "heuristic": "H6 recognition rather than recall",
+   "severity": 3,
+   "status": "mitigated",
+   "commit": "b151d2b",
+   "problem": "The load torque (task: 'change the load') is not in the run panel: it is in the Parameters tab of the results area, inside the collapsed 'Advanced: plant, load, supply, limits' expander. A caption now says where; moving the control is a layout change (backlog B1).",
+   "screenshot": "journey_fixed__j_first_simulation_01.webp"
+  },
+  {
+   "id": "U6",
+   "page": "dc_motor",
+   "heuristic": "H1 visibility of system status",
+   "severity": 3,
+   "status": "backlog",
+   "problem": "No settling time or overshoot is shown after a run; the user must read it off the speed plot (LUCIANO_SESSION task 1). A new metric is a feature (backlog B2).",
+   "screenshot": "probe__dc_motor_after.webp"
+  },
+  {
+   "id": "U7",
+   "page": "experiment_runs",
+   "heuristic": "H2 match with the real world",
+   "severity": 2,
+   "status": "backlog",
+   "problem": "Comparing two identical runs shows 'Candidate did not improve' with a NEGATIVE RESULT badge; 'no difference' is what happened.",
+   "screenshot": "journey_fixed__j_compare_runs_03.webp"
+  },
+  {
+   "id": "U8",
+   "page": "experiment_runs",
+   "heuristic": "H5 error prevention",
+   "severity": 2,
+   "status": "backlog",
+   "problem": "The comparison's default metric is mean_rpm_second_half with 'lower is better', which is meaningless for a speed.",
+   "screenshot": "journey_fixed__j_compare_runs_03.webp"
+  },
+  {
+   "id": "U9",
+   "page": "experiment_runs",
+   "heuristic": "H8 aesthetic and minimalist design",
+   "severity": 2,
+   "status": "backlog",
+   "problem": "The comparison table's Condition column shows a raw Python dict.",
+   "screenshot": "journey_fixed__j_compare_runs_03.webp"
+  },
+  {
+   "id": "U10",
+   "page": "tuning_studio",
+   "heuristic": "H8",
+   "severity": 2,
+   "status": "backlog",
+   "problem": "The evaluation grid's 'Operating speed' column is cut off at 1440 px; its values are not visible without scrolling the table.",
+   "screenshot": "sweep__page_tuning_studio_1440.webp"
+  },
+  {
+   "id": "U11",
+   "page": "all (dataframes)",
+   "heuristic": "Accessibility: visible focus",
+   "severity": 2,
+   "status": "backlog",
+   "problem": "Keyboard focus on Streamlit's dataframe toolbar (show/hide columns, CSV, search, fullscreen) and on table cells has no visible indicator (Streamlit internals).",
+   "screenshot": "focus__tab3.webp"
+  },
+  {
+   "id": "U12",
+   "page": "all",
+   "heuristic": "H1 visibility of system status",
+   "severity": 2,
+   "status": "backlog",
+   "problem": "Each page takes 7.5–11.1 s to render on first open (median 9.0 s, headless Chromium, machine also running the GPU benchmark queue); Monitoring's pass takes 22 s.",
+   "screenshot": null
+  },
+  {
+   "id": "U13",
+   "page": "vsc_dpc",
+   "heuristic": "H9",
+   "severity": 2,
+   "status": "not confirmed",
+   "problem": "In the first sweep the VSC/DPC page showed 'TypeError: Failed to fetch dynamically imported module' boxes in place of widgets; two later openings rendered correctly. Probably the GUI server restarting under load; not reproduced.",
+   "screenshot": "sweep__page_vsc_dpc_1440.webp"
+  },
+  {
+   "id": "U14",
+   "page": "pmsm, ai_diagnostics, transfer_learning, dc_motor",
+   "heuristic": "Truthfulness: units",
+   "severity": 1,
+   "status": "backlog",
+   "problem": "Numeric controls without a unit in the label: 'Trajectory sample density', 'Simulation processes', 'Validation' / 'Test' (fractions), 'Manual order' (custom fault order). ψ_e factor and J factor are dimensionless multipliers.",
+   "screenshot": null
+  },
+  {
+   "id": "U15",
+   "page": "experiment_runs",
+   "heuristic": "H1",
+   "severity": 1,
+   "status": "backlog",
+   "problem": "Right after starting the worker the jobs table can say 'queued' while the selected job's card says 'Running' (two reads within one render).",
+   "screenshot": "journey__j_compare_runs_03.webp"
+  },
+  {
+   "id": "U16",
+   "page": "overview, monitoring, assistant",
+   "heuristic": "Accessibility: alt text",
+   "severity": 0,
+   "status": "no change",
+   "problem": "The motor render and the chat avatar have alt=\"\"; both are decorative with adjacent text ('Illustrative render, not a measurement'), which WCAG allows.",
+   "screenshot": null
+  }
+ ],
+ "truthfulness": {
+  "simulated_label_on_18_pages": true,
+  "ai_label_on_prediction_pages": "dc_motor (AI diagnosis tab), ai_diagnostics, monitoring: yes",
+  "forbidden_words": "0 real: 'live' on Edge Deployment is a C variable in the generated inference code; 'LIVE' on Documentation is the sentence saying LIVE is not implemented",
+  "pages": [
+   {
+    "page": "overview",
+    "render_s": 11.089367151260376,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [
+     "data:image/webp;base64,UklGRmq6AABXRUJQVlA4WAoAAAAQAAAALwIALwIAQUxQSLouAAABFMZt2"
+    ],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "experiment_runs",
+    "render_s": 8.309755563735962,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [
+     "",
+     ""
+    ],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "dc_motor",
+    "render_s": 8.015010118484497,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [
+     "",
+     "",
+     "",
+     "Manual order"
+    ],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "pmsm",
+    "render_s": 9.499529838562012,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [
+     "Trajectory sample density"
+    ],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "vsc_dpc",
+    "render_s": 9.545306921005249,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "dcdc_converters",
+    "render_s": 8.418447971343994,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "plecs_plant_studio",
+    "render_s": 9.427080631256104,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "tuning_studio",
+    "render_s": 8.963085174560547,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "rl_lab",
+    "render_s": 7.84896183013916,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "ai_diagnostics",
+    "render_s": 8.635349035263062,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "ψ_e factor",
+     "J factor",
+     "Simulation processes"
+    ],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "edge_deployment",
+    "render_s": 8.063720464706421,
+    "simulated_label": true,
+    "forbidden": [
+     "live"
+    ],
+    "numeric_without_unit": [],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "transfer_learning",
+    "render_s": 9.007571697235107,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [
+     "Validation",
+     "Test"
+    ],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "model_registry",
+    "render_s": 8.954476594924927,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "assistant",
+    "render_s": 9.111927509307861,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [
+     "http://127.0.0.1:60355/media/bd857295f721d985cd936048bcc5ff88.png"
+    ],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "monitoring",
+    "render_s": 10.280531644821167,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [
+     "data:image/webp;base64,UklGRmq6AABXRUJQVlA4WAoAAAAQAAAALwIALwIAQUxQSLouAAABFMZt2"
+    ],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "alert_history",
+    "render_s": 9.412712335586548,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "documentation",
+    "render_s": 9.685115098953247,
+    "simulated_label": true,
+    "forbidden": [
+     "LIVE"
+    ],
+    "numeric_without_unit": [],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   },
+   {
+    "page": "algorithm_guide",
+    "render_s": 8.637172937393188,
+    "simulated_label": true,
+    "forbidden": [],
+    "numeric_without_unit": [],
+    "images_without_alt": [],
+    "exceptions": [],
+    "overflow_x_390": false
+   }
+  ]
+ },
+ "accessibility": {
+  "contrast": "tests/test_contrast.py: 20 passed (WCAG AA for the light and dark tokens)",
+  "keyboard": "Tab reaches the page's controls; SPADE's own buttons and inputs show a focus ring; Streamlit's dataframe toolbar does not (U11)",
+  "view_390": "no horizontal overflow on any of the 18 pages",
+  "reduced_motion": "prefers-reduced-motion rules in theme/css.py, motor_status.py and the avatar (css+js)",
+  "alt": "U16"
+ },
+ "not_executed": {
+  "assistant_journey_with_ollama": "pending: the GPU runs the T2 queue; done after it (natural-language simulation, how-do-I, theory, confirm and see the run in Experiment Runs)",
+  "windows_macos": "not run on a real computer (β5, β6)",
+  "real_users": "none: LUCIANO_SESSION.md is the kit"
+ }
+}

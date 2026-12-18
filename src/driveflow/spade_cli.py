@@ -30,6 +30,9 @@ def gui_command(port: int, host: str, browser: bool) -> list[str]:
     """The Streamlit command `spade gui` runs (a list: no shell, no quoting problems)."""
     return [sys.executable, "-m", "streamlit", "run", str(APP), "--server.port", str(port), "--server.address", host,
             "--server.headless", "false" if browser else "true", "--browser.gatherUsageStats", "false"]
+    # usability 2026-12 (U4, reverted): "--client.toolbarMode minimal" hides Streamlit's "Deploy" button but also its
+    # "Running…" status indicator, the user's only sign that a long simulation is still working (and the browser
+    # tests' settle signal); Deploy stays until a way to hide only it exists (docs/BACKLOG_STAGE3.md B9)
 
 
 def stale_pages_warning(viz_dir: Path = APP.parent, windows: bool | None = None) -> str | None:

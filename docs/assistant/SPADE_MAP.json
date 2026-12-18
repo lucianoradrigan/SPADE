@@ -116,12 +116,12 @@
     "VSC / DPC",
     "convertidor fuente de tensión",
     "inversor de red",
-    "control directo de potencia"
+    "control predictivo diferenciable"
    ],
    "en": [
     "voltage source converter",
     "grid inverter",
-    "direct power control"
+    "differentiable predictive control"
    ],
    "what": "Voltage source converter with an L-C filter under a trained DPC neural controller: tracking, complex plane and a dataset-upload evaluator.",
    "section": "Simulation",
@@ -770,13 +770,15 @@
    "kind": "controller",
    "name": "DPC",
    "es": [
-    "control directo de potencia neuronal",
+    "control predictivo diferenciable",
+    "control predictivo neuronal",
     "DPC"
    ],
    "en": [
-    "neural direct power control"
+    "differentiable predictive control",
+    "neural DPC controller"
    ],
-   "what": "Neural network trained through a model of the VSC to track a rotating voltage reference.",
+   "what": "Differentiable predictive control (DPC): a neural network trained offline through a differentiable model of the VSC to track a rotating voltage…",
    "plants": "vsc_dpc_v1"
   },
   {

@@ -13,7 +13,7 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 
 - **PMSM / FOC** (es: PMSM / FOC; motor síncrono de imanes permanentes; control por orientación de campo) — URL /pmsm · src/driveflow/viz/app_pages/pmsm.py. Salient PMSM with field-oriented current control near standstill: MTPA versus the naive i_d = 0 policy. Steps: Open the PMSM / FOC page (menu, or the URL /pmsm). Press «Generate PMSM cloud».
 
-- **VSC / DPC** (es: VSC / DPC; convertidor fuente de tensión; inversor de red; control directo de potencia) — URL /vsc_dpc · src/driveflow/viz/app_pages/vsc_dpc.py. Voltage source converter with an L-C filter under a trained DPC neural controller: tracking, complex plane and a dataset-upload evaluator. Steps: Open the VSC / DPC page (menu, or the URL /vsc_dpc). Press «Download full template (CSV)». See the result in «Tracking (time)», «Complex voltage plane», «Evaluate your dataset» and «Parameter Identification».
+- **VSC / DPC** (es: VSC / DPC; convertidor fuente de tensión; inversor de red; control predictivo diferenciable) — URL /vsc_dpc · src/driveflow/viz/app_pages/vsc_dpc.py. Voltage source converter with an L-C filter under a trained DPC neural controller: tracking, complex plane and a dataset-upload evaluator. Steps: Open the VSC / DPC page (menu, or the URL /vsc_dpc). Press «Download full template (CSV)». See the result in «Tracking (time)», «Complex voltage plane», «Evaluate your dataset» and «Parameter Identification».
 
 - **DC-DC Converters** (es: Convertidores DC-DC; convertidor reductor; convertidor buck) — URL /dcdc_converters · src/driveflow/viz/app_pages/dcdc_converters.py. Averaged synchronous buck under a PI cascade, and a DAB modulation selector whose simulation needs PLECS. Steps: Open the DC-DC Converters page (menu, or the URL /dcdc_converters). Press «Generate Buck scenario». See the result in «Buck» and «DAB».
 
@@ -95,7 +95,7 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 
 ## Controllers
 
-- **DPC** (es: control directo de potencia neuronal; DPC) — plants vsc_dpc_v1. Neural network trained through a model of the VSC to track a rotating voltage reference.
+- **DPC** (es: control predictivo diferenciable; control predictivo neuronal; DPC) — plants vsc_dpc_v1. Differentiable predictive control (DPC): a neural network trained offline through a differentiable model of the VSC to track a rotating voltage…
 
 - **FOC_MTPA** (es: FOC con máximo par por amperio; MTPA) — plants pmsm_v1. Splits the current magnitude into i_d and i_q on the maximum-torque-per-ampere locus.
 

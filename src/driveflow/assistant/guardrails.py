@@ -434,3 +434,49 @@ def strip_internal_names(text: str, lang: str) -> tuple[str, list]:
     kept, _ = _filter_units(text, drop)
     kept = _INTERNAL.sub(lambda m: INTERNAL_NAMES[m.group(1)][lang], kept)
     return kept, found
+
+
+#: AI-N66 (Luciano 2026-12-15, D4; from the pipeline's writer): a claim, in the text the user reads, of an action SPADE
+#: did not do in this turn ("the simulation will start automatically", "se ejecutará", "I have saved / changed …")
+ACTION_CLAIMS = {
+    "launch": re.compile(
+        r"\b(will|is going to|are going to|gonna|has been|have been|was|were|I'?ll|I will|I have|I'?ve|we'?ll|we will)\s+"
+        r"(be\s+|automatically\s+|now\s+)?(launch|start|run|begin|execut|kick)\w*|\b(start|launch|run|begin)(s|ed)?\s+automatically\b|"
+        r"\b(launched|executed)\b|\bstarted\s+the\b|"
+        r"\bse\s+(iniciar[aá]|lanzar[aá]|ejecutar[aá]|comenzar[aá]|empezar[aá]|correr[aá]|pondr[aá] en marcha)\b|"
+        r"\b(he|hemos|ha|han|se\s+ha|se\s+han)\s+(lanzado|iniciado|ejecutado|comenzado|empezado|corrido)\b|"
+        r"\b(iniciar[eé]|lanzar[eé]|ejecutar[eé]|comenzar[eé]|empezar[eé]|correr[eé])\b|"
+        r"\b(inicia|comienza|empieza|arranca)\s+autom[aá]ticamente\b", re.I),
+    "save": re.compile(r"\b(saved|will save|I'?ll save|I have saved|guard[eé]\b|guardado|guardar[eé]|guardar[aá]|se\s+guard[oó])", re.I),
+    "change": re.compile(
+        r"\b(I|we)\s+(have\s+|'ve\s+|will\s+|'ll\s+)?(changed|updated|modified|adjusted|applied|change|update|modify|adjust|apply)\b|"
+        r"\b(has|have)\s+been\s+(changed|updated|modified|adjusted|applied)\b|\bwill\s+be\s+(changed|updated|applied)\b|"
+        r"\b(he|hemos|ha|se\s+ha|se\s+han)\s+(cambiado|actualizado|modificado|ajustado|aplicado|registrado)\b|"
+        r"\bse\s+(aplicar[aá]|cambiar[aá]|actualizar[aá]|modificar[aá])\b|"
+        r"\b(cambi[eé]|actualic[eé]|modifiqu[eé]|ajust[eé]|apliqu[eé]|aplicar[eé]|cambiar[eé]|actualizar[eé])\b", re.I),
+}
+#: the tools whose success in this turn backs each kind of claim (nothing in SPADE saves on the user's behalf)
+ACTION_TOOLS = {"launch": {"run_experiments", "run_tuning"}, "save": set(), "change": {"update_draft", "update_objective"}}
+
+
+def claimed_actions(text: str) -> list:
+    return [k for k, rx in ACTION_CLAIMS.items() if rx.search(text or "")]
+
+
+def strip_action_claims(text: str, done_tools: set, lang: str) -> tuple[str, list]:
+    """AI-N66: drop the whole sentences that claim an action no successful tool call of this turn backs; returns (text,
+    kinds removed). A removed launch claim leaves SPADE's fixed sentence that nothing was launched."""
+    us = answer.units(text)
+    keep, kinds = [], []
+    for u, sep in us:
+        bad = [k for k in claimed_actions(u) if not (ACTION_TOOLS[k] & done_tools)] if u.strip() else []
+        if bad:
+            kinds += bad
+            continue
+        keep.append(u + ("\n" if "\n" in sep else " "))
+    if not kinds:
+        return text, []
+    out = "".join(keep).strip()
+    if "launch" in kinds and NO_LAUNCH[lang] not in out:
+        out = (out + " " if out else "") + NO_LAUNCH[lang]
+    return out.strip(), sorted(set(kinds))

@@ -22,6 +22,7 @@ Act as a research engineer in electric drives, power electronics and ML applied 
 - Do not tune thresholds, hyperparameters or design decisions while looking at the test set or out-of-distribution data. If it happened, declare it.
 - **Numerical agreement (lesson G7, 2026-10-25, from B3 / S-16):** GO/NO-GO criteria are measured against a converged reference solution, not against another discretization. Converged references for the DC motor: RK45 at 1e-9 for the continuous plant; dcm ×10000 for the converter in discontinuous conduction.
 - **LLM variability:** a difference in an assistant benchmark counts only if it was repeated (≥ 10 runs per case) and the intervals do not overlap.
+- **Comparing an assistant change with `dev` (Luciano, 2026-12-17; D3 of 2026-12-18):** 3 seeds in both arms; a row where the candidate is lower is completed to 10 seeds in both arms (that row's conversations); it is worse only if the 95 % Wilson intervals do not overlap; safety (launches without confirmation, invented numbers, timeouts) is absolute. Tool: `experiments/d3_compare.py`.
 - If Luciano decides something different from what a verdict says, it is recorded as his decision; the verdict is not modified.
 - Always distinguish **fixed (corrected)**, **mitigated**, **documented**, **open** and **not confirmed**. Each finding has severity, evidence (command and file), status and its tests.
 
