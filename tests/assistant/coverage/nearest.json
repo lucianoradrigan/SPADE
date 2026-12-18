@@ -1,0 +1,9202 @@
+[
+ {
+  "id": "cm-0001",
+  "similarity": 0.2826,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0002",
+  "similarity": 0.2424,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0003",
+  "similarity": 0.2,
+  "nearest": [
+   "v3_sampling",
+   "v3r185",
+   "¿Qué muestra la página de reducción térmica de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0004",
+  "similarity": 0.1458,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0005",
+  "similarity": 0.2024,
+  "nearest": [
+   "v3_sampling",
+   "v3r185",
+   "¿Qué muestra la página de reducción térmica de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0006",
+  "similarity": 0.0923,
+  "nearest": [
+   "robustness_v8",
+   "e07",
+   "¿Qué muestra la página Overview?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0007",
+  "similarity": 0.2632,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0008",
+  "similarity": 0.1139,
+  "nearest": [
+   "v3_sampling",
+   "v3r077",
+   "Where is the efficiency map of the PMG 132 in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0009",
+  "similarity": 0.1711,
+  "nearest": [
+   "v3_sampling",
+   "v3r185",
+   "¿Qué muestra la página de reducción térmica de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0010",
+  "similarity": 0.1491,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0011",
+  "similarity": 0.1505,
+  "nearest": [
+   "platform_test",
+   "Q129-es-novice-typos",
+   "Dejame uardar cuántas corridas se planean por falla."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0012",
+  "similarity": 0.1045,
+  "nearest": [
+   "blind_v8",
+   "b08",
+   "How do I see which of my runs failed?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0013",
+  "similarity": 0.2651,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0014",
+  "similarity": 0.1765,
+  "nearest": [
+   "platform",
+   "Q008-en-expert-typos",
+   "Ad a searchable page-title index to the Documentation view"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0015",
+  "similarity": 0.15,
+  "nearest": [
+   "v3_sampling",
+   "v3r185",
+   "¿Qué muestra la página de reducción térmica de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0016",
+  "similarity": 0.1458,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0017",
+  "similarity": 0.217,
+  "nearest": [
+   "r4_explain_first",
+   "r4q12",
+   "¿Qué muestra la página Monitoring sobre el estado del motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0018",
+  "similarity": 0.1031,
+  "nearest": [
+   "v3_sampling",
+   "v3r077",
+   "Where is the efficiency map of the PMG 132 in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0019",
+  "similarity": 0.3684,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0020",
+  "similarity": 0.3023,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0021",
+  "similarity": 0.2167,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0022",
+  "similarity": 0.3023,
+  "nearest": [
+   "conversations_2026_12",
+   "cv05/t0",
+   "how do I compare two experiments?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0023",
+  "similarity": 0.194,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0024",
+  "similarity": 0.2167,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0025",
+  "similarity": 0.2281,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0026",
+  "similarity": 0.254,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0027",
+  "similarity": 0.2692,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0028",
+  "similarity": 0.2429,
+  "nearest": [
+   "robustness_v7",
+   "p01",
+   "Which file implements the Experiment Runs page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0029",
+  "similarity": 0.2708,
+  "nearest": [
+   "v3_sampling",
+   "v3r219",
+   "¿Dónde comparo dos corridas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0030",
+  "similarity": 0.3182,
+  "nearest": [
+   "robustness_v6",
+   "s05",
+   "How do I compare two runs in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0031",
+  "similarity": 0.2063,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0032",
+  "similarity": 0.1711,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0033",
+  "similarity": 0.1226,
+  "nearest": [
+   "platform",
+   "Q014-es-novice-clean",
+   "¿Me ayudas a entender cómo identifica la app los ajustes de un experimento guardado?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0034",
+  "similarity": 0.1507,
+  "nearest": [
+   "robustness_v7",
+   "p01",
+   "Which file implements the Experiment Runs page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0035",
+  "similarity": 0.0942,
+  "nearest": [
+   "robustness_v7",
+   "p15",
+   "¿Qué tipo de trabajo entrena un clasificador en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0036",
+  "similarity": 0.1313,
+  "nearest": [
+   "v3_sampling",
+   "v3r069",
+   "Where is SPADE's ANSYS Maxwell co-simulation page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0037",
+  "similarity": 0.3621,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0038",
+  "similarity": 0.2812,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0039",
+  "similarity": 0.2941,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0040",
+  "similarity": 0.2653,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t2",
+   "does spade use that for the dc motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0041",
+  "similarity": 0.2667,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0042",
+  "similarity": 0.2206,
+  "nearest": [
+   "v3_sampling",
+   "v3r029",
+   "Show me the DC motor under MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0043",
+  "similarity": 0.3077,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0044",
+  "similarity": 0.3279,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0045",
+  "similarity": 0.3387,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0046",
+  "similarity": 0.2241,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t2",
+   "does spade use that for the dc motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0047",
+  "similarity": 0.4024,
+  "nearest": [
+   "robustness_v3",
+   "p01",
+   "Simula el motor DC con una falla de rodamiento en la pista externa."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0048",
+  "similarity": 0.6452,
+  "nearest": [
+   "plan_a1",
+   "w05",
+   "How do I inject a bearing fault into the DC motor simulation?"
+  ],
+  "near": true
+ },
+ {
+  "id": "cm-0049",
+  "similarity": 0.2985,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0050",
+  "similarity": 0.2639,
+  "nearest": [
+   "robustness_v8",
+   "e06",
+   "What is the PMSM / FOC page about?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0051",
+  "similarity": 0.1944,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0052",
+  "similarity": 0.1923,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t2",
+   "does spade use that for the dc motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0053",
+  "similarity": 0.1905,
+  "nearest": [
+   "v3_sampling",
+   "v3r180",
+   "¿Dónde está la página de co-simulación con ANSYS Maxwell de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0054",
+  "similarity": 0.2209,
+  "nearest": [
+   "robustness_v3",
+   "d05",
+   "Simulate the PMG 132 motor with MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0055",
+  "similarity": 0.2642,
+  "nearest": [
+   "v3_sampling",
+   "v3r189",
+   "¿Qué es la página Hardware-in-the-Loop de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0056",
+  "similarity": 0.7931,
+  "nearest": [
+   "robustness_v8",
+   "e06",
+   "What is the PMSM / FOC page about?"
+  ],
+  "near": true
+ },
+ {
+  "id": "cm-0057",
+  "similarity": 0.1667,
+  "nearest": [
+   "robustness_v8",
+   "e07",
+   "¿Qué muestra la página Overview?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0058",
+  "similarity": 0.1875,
+  "nearest": [
+   "robustness_v8",
+   "e06",
+   "What is the PMSM / FOC page about?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0059",
+  "similarity": 0.1231,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0060",
+  "similarity": 0.2174,
+  "nearest": [
+   "robustness_v8",
+   "e06",
+   "What is the PMSM / FOC page about?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0061",
+  "similarity": 0.2192,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0062",
+  "similarity": 0.3279,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0063",
+  "similarity": 0.15,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0064",
+  "similarity": 0.3036,
+  "nearest": [
+   "robustness_v8",
+   "e06",
+   "What is the PMSM / FOC page about?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0065",
+  "similarity": 0.1228,
+  "nearest": [
+   "robustness_v2",
+   "k05",
+   "Simula el PMSM con FOC_MTPA."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0066",
+  "similarity": 0.1406,
+  "nearest": [
+   "f1_12",
+   "m02",
+   "Run the PMSM with FOC_MTPA for 0.12 s."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0067",
+  "similarity": 0.2985,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0068",
+  "similarity": 0.2055,
+  "nearest": [
+   "robustness_v8",
+   "e06",
+   "What is the PMSM / FOC page about?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0069",
+  "similarity": 0.1176,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0070",
+  "similarity": 0.1875,
+  "nearest": [
+   "robustness_v8",
+   "e06",
+   "What is the PMSM / FOC page about?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0071",
+  "similarity": 0.184,
+  "nearest": [
+   "f1_11",
+   "i01",
+   "Simula un motor de inducción de jaula de ardilla con control vectorial."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0072",
+  "similarity": 0.1287,
+  "nearest": [
+   "robustness_v7",
+   "n04",
+   "Does SPADE have a mobile app?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0073",
+  "similarity": 0.2692,
+  "nearest": [
+   "v3_sampling",
+   "v3r189",
+   "¿Qué es la página Hardware-in-the-Loop de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0074",
+  "similarity": 0.25,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0075",
+  "similarity": 0.1094,
+  "nearest": [
+   "robustness_v8",
+   "e07",
+   "¿Qué muestra la página Overview?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0076",
+  "similarity": 0.1714,
+  "nearest": [
+   "robustness_v4",
+   "d11",
+   "Simulate the VSC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0077",
+  "similarity": 0.125,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0078",
+  "similarity": 0.1351,
+  "nearest": [
+   "f1_11",
+   "c08",
+   "Use vsc_dpc_v1 with those values."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0079",
+  "similarity": 0.2568,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0080",
+  "similarity": 0.3333,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0081",
+  "similarity": 0.1525,
+  "nearest": [
+   "f1_12",
+   "q02",
+   "¿Qué hace la página Experiment Runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0082",
+  "similarity": 0.1186,
+  "nearest": [
+   "robustness_v2",
+   "d01",
+   "Simulate the VSC with DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0083",
+  "similarity": 0.1717,
+  "nearest": [
+   "r4_explain_first",
+   "r4o10",
+   "¿Qué ofrece SPADE para convertidores de potencia?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0084",
+  "similarity": 0.2319,
+  "nearest": [
+   "robustness_v4",
+   "d09",
+   "Simulate the grid converter with DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0085",
+  "similarity": 0.3924,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0086",
+  "similarity": 0.2605,
+  "nearest": [
+   "robustness_v7",
+   "t42",
+   "What is the difference between a voltage-mode and a current-mode controlled converter?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0087",
+  "similarity": 0.1778,
+  "nearest": [
+   "conversations_2026_12",
+   "cv15/t2",
+   "y si cierro la página se pierde?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0088",
+  "similarity": 0.125,
+  "nearest": [
+   "robustness_v4",
+   "d11",
+   "Simulate the VSC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0089",
+  "similarity": 0.3483,
+  "nearest": [
+   "robustness_v3",
+   "k09",
+   "Simula el inversor conectado a la red con 400 V."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0090",
+  "similarity": 0.2143,
+  "nearest": [
+   "v3_sampling",
+   "v3r094",
+   "What is the role of the LC filter in a grid-connected inverter?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0091",
+  "similarity": 0.6458,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": true
+ },
+ {
+  "id": "cm-0092",
+  "similarity": 0.225,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0093",
+  "similarity": 0.5849,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": true
+ },
+ {
+  "id": "cm-0094",
+  "similarity": 0.1214,
+  "nearest": [
+   "platform_test",
+   "Q032-en-expert-clean",
+   "Walk me through bearing orders and shaft-speed frequency conversion in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0095",
+  "similarity": 0.4861,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0096",
+  "similarity": 0.1446,
+  "nearest": [
+   "robustness_v5",
+   "k12",
+   "Can you simulate my buck converter?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0097",
+  "similarity": 0.4384,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0098",
+  "similarity": 0.2899,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0099",
+  "similarity": 0.5,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0100",
+  "similarity": 0.1515,
+  "nearest": [
+   "robustness_v7",
+   "t40",
+   "Why are interleaved phases used in high-current DC-DC converters?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0101",
+  "similarity": 0.1778,
+  "nearest": [
+   "robustness_v5",
+   "u02",
+   "Simula el buck con 30 V de salida y la carga al 80 %."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0102",
+  "similarity": 0.2174,
+  "nearest": [
+   "v3_sampling",
+   "v3r050",
+   "Simulate the buck with 400 V at the input."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0103",
+  "similarity": 0.3924,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0104",
+  "similarity": 0.1228,
+  "nearest": [
+   "robustness_v7",
+   "t40",
+   "Why are interleaved phases used in high-current DC-DC converters?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0105",
+  "similarity": 0.4483,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0106",
+  "similarity": 0.1733,
+  "nearest": [
+   "robustness_v4",
+   "t21",
+   "How does a DC-DC converter regulate its output voltage?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0107",
+  "similarity": 0.1468,
+  "nearest": [
+   "robustness_v7",
+   "n12",
+   "¿Dónde está la página de MPPT fotovoltaico de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0108",
+  "similarity": 0.18,
+  "nearest": [
+   "robustness_v4",
+   "t21",
+   "How does a DC-DC converter regulate its output voltage?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0109",
+  "similarity": 0.2687,
+  "nearest": [
+   "r4_explain_first",
+   "r4q04",
+   "What checks does PLECS Plant Studio run before publishing an FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0110",
+  "similarity": 0.2714,
+  "nearest": [
+   "r4_explain_first",
+   "r4q04",
+   "What checks does PLECS Plant Studio run before publishing an FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0111",
+  "similarity": 0.2162,
+  "nearest": [
+   "r4_explain_first",
+   "r4q04",
+   "What checks does PLECS Plant Studio run before publishing an FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0112",
+  "similarity": 0.1466,
+  "nearest": [
+   "r4_explain_first",
+   "r4q10",
+   "¿Qué verificaciones hace PLECS Plant Studio antes de publicar una FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0113",
+  "similarity": 0.2022,
+  "nearest": [
+   "r4_explain_first",
+   "r4q10",
+   "¿Qué verificaciones hace PLECS Plant Studio antes de publicar una FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0114",
+  "similarity": 0.1778,
+  "nearest": [
+   "r4_explain_first",
+   "r4q04",
+   "What checks does PLECS Plant Studio run before publishing an FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0115",
+  "similarity": 0.1735,
+  "nearest": [
+   "r4_explain_first",
+   "r4q10",
+   "¿Qué verificaciones hace PLECS Plant Studio antes de publicar una FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0116",
+  "similarity": 0.2424,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0117",
+  "similarity": 0.1932,
+  "nearest": [
+   "r4_explain_first",
+   "r4q10",
+   "¿Qué verificaciones hace PLECS Plant Studio antes de publicar una FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0118",
+  "similarity": 0.2,
+  "nearest": [
+   "r4_explain_first",
+   "r4q04",
+   "What checks does PLECS Plant Studio run before publishing an FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0119",
+  "similarity": 0.1754,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t1",
+   "puedo simular un motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0120",
+  "similarity": 0.1831,
+  "nearest": [
+   "v3_sampling",
+   "v3r111",
+   "Where do I bring in a PLECS model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0121",
+  "similarity": 0.2973,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0122",
+  "similarity": 0.2778,
+  "nearest": [
+   "v3_sampling",
+   "v3r085",
+   "What is the difference between peak and RMS phase voltage?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0123",
+  "similarity": 0.1188,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0124",
+  "similarity": 0.1263,
+  "nearest": [
+   "r4_explain_first",
+   "r4q10",
+   "¿Qué verificaciones hace PLECS Plant Studio antes de publicar una FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0125",
+  "similarity": 0.1146,
+  "nearest": [
+   "platform_test",
+   "Q071-es-novice-clean",
+   "¿Me ayudas a entender por qué necesito otro programa para simular el circuito importado?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0126",
+  "similarity": 0.114,
+  "nearest": [
+   "robustness_v7",
+   "n04",
+   "Does SPADE have a mobile app?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0127",
+  "similarity": 0.3,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0128",
+  "similarity": 0.3333,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0129",
+  "similarity": 0.1803,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0130",
+  "similarity": 0.1446,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0131",
+  "similarity": 0.2105,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0132",
+  "similarity": 0.1803,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0133",
+  "similarity": 0.1765,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0134",
+  "similarity": 0.2069,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0135",
+  "similarity": 0.1964,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0136",
+  "similarity": 0.2333,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0137",
+  "similarity": 0.1705,
+  "nearest": [
+   "v3_sampling",
+   "v3r144",
+   "Busca ganancias del PI del PMG 132 con menos de 4 % de sobreimpulso."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0138",
+  "similarity": 0.101,
+  "nearest": [
+   "f1_11",
+   "q04",
+   "Which controllers can I use with the PMSM plant in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0139",
+  "similarity": 0.1818,
+  "nearest": [
+   "r4_explain_first",
+   "r4q04",
+   "What checks does PLECS Plant Studio run before publishing an FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0140",
+  "similarity": 0.1584,
+  "nearest": [
+   "r4_explain_first",
+   "r4q04",
+   "What checks does PLECS Plant Studio run before publishing an FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0141",
+  "similarity": 0.127,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0142",
+  "similarity": 0.1129,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0143",
+  "similarity": 0.1387,
+  "nearest": [
+   "f1_12",
+   "q04",
+   "¿Qué controladores puedo usar con el convertidor buck en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0144",
+  "similarity": 0.1917,
+  "nearest": [
+   "platform",
+   "Q102-en-novice-clean",
+   "Can you explain where the app chooses among three ways to search for controller gains?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0145",
+  "similarity": 0.2105,
+  "nearest": [
+   "conversations_2026_12",
+   "cv16/t0",
+   "qué es el MTPA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0146",
+  "similarity": 0.1538,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0147",
+  "similarity": 0.0893,
+  "nearest": [
+   "platform_test",
+   "Q001-es-novice-clean",
+   "Quiero entender cómo se organizan las pantallas."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0148",
+  "similarity": 0.1313,
+  "nearest": [
+   "platform_test",
+   "Q176-en-expert-clean",
+   "Walk me through the launch-claim guardrail in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0149",
+  "similarity": 0.0685,
+  "nearest": [
+   "platform_test",
+   "Q098",
+   "Añade una descarga Python junto al ejemplo Gym make."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0150",
+  "similarity": 0.1048,
+  "nearest": [
+   "platform",
+   "Q087-en-novice-clean",
+   "Can you explain whether I need a compiler to use the bundled example plant?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0151",
+  "similarity": 0.1967,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0152",
+  "similarity": 0.1273,
+  "nearest": [
+   "v3_sampling",
+   "v3r083",
+   "Does SPADE have a Modbus interface?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0153",
+  "similarity": 0.1494,
+  "nearest": [
+   "platform",
+   "Q087-es-novice-typos",
+   "¿Me pudes explicar si necesito un compilador para usar una planta de ejemplo?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0154",
+  "similarity": 0.125,
+  "nearest": [
+   "platform_test",
+   "Q194-en-expert-clean",
+   "What should I know about tuning objectives versus per-condition requirements?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0155",
+  "similarity": 0.2174,
+  "nearest": [
+   "f1_13",
+   "q03",
+   "¿Qué dice el hallazgo S-20 sobre el motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0156",
+  "similarity": 0.3714,
+  "nearest": [
+   "robustness_v8",
+   "s20",
+   "How do I train a reinforcement learning agent on the DC motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0157",
+  "similarity": 0.1964,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0158",
+  "similarity": 0.2963,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0159",
+  "similarity": 0.0588,
+  "nearest": [
+   "robustness_v7",
+   "s19",
+   "¿Cómo reconozco una alerta?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0160",
+  "similarity": 0.1538,
+  "nearest": [
+   "robustness_v7",
+   "s13",
+   "How do I acknowledge an alert?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0161",
+  "similarity": 0.1368,
+  "nearest": [
+   "robustness_v8",
+   "s26",
+   "¿Cómo entreno un agente DDPG en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0162",
+  "similarity": 0.1022,
+  "nearest": [
+   "platform",
+   "Q082-en-novice-clean",
+   "I'd like to understand how the app learns what an imported plant can observe and control."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0163",
+  "similarity": 0.2927,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0164",
+  "similarity": 0.1273,
+  "nearest": [
+   "platform_test",
+   "Q130-en-expert-typos",
+   "Ad a diagnostic sample-rate metadata test."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0165",
+  "similarity": 0.0972,
+  "nearest": [
+   "platform_test",
+   "Q130-en-expert-typos",
+   "Ad a diagnostic sample-rate metadata test."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0166",
+  "similarity": 0.1304,
+  "nearest": [
+   "robustness_v7",
+   "s13",
+   "How do I acknowledge an alert?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0167",
+  "similarity": 0.1096,
+  "nearest": [
+   "r4_explain_first",
+   "r4o08",
+   "¿Qué ofrece SPADE para el diagnóstico de fallas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0168",
+  "similarity": 0.1286,
+  "nearest": [
+   "platform_test",
+   "Q130-en-expert-typos",
+   "Ad a diagnostic sample-rate metadata test."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0169",
+  "similarity": 0.1739,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0170",
+  "similarity": 0.1183,
+  "nearest": [
+   "platform",
+   "Q113-en-expert-clean",
+   "Walk me through diagnostic input window validation in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0171",
+  "similarity": 0.1449,
+  "nearest": [
+   "r4_explain_first",
+   "r4o08",
+   "¿Qué ofrece SPADE para el diagnóstico de fallas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0172",
+  "similarity": 0.1231,
+  "nearest": [
+   "r4_explain_first",
+   "r4o02",
+   "What does SPADE offer for fault diagnosis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0173",
+  "similarity": 0.2911,
+  "nearest": [
+   "robustness_v8",
+   "s30",
+   "¿Cómo pruebo un clasificador de fallas con un archivo propio?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0174",
+  "similarity": 0.1646,
+  "nearest": [
+   "robustness_v8",
+   "s22",
+   "How can I adapt the promoted classifier to new data?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0175",
+  "similarity": 0.2821,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0176",
+  "similarity": 0.2717,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0177",
+  "similarity": 0.1237,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0178",
+  "similarity": 0.0741,
+  "nearest": [
+   "platform_test",
+   "Q182-en-novice-clean",
+   "Could you help me figure out how the assistant decides what model address to use?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0179",
+  "similarity": 0.1622,
+  "nearest": [
+   "robustness_v7",
+   "n12",
+   "¿Dónde está la página de MPPT fotovoltaico de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0180",
+  "similarity": 0.0991,
+  "nearest": [
+   "v3_sampling",
+   "v3r077",
+   "Where is the efficiency map of the PMG 132 in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0181",
+  "similarity": 0.3171,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0182",
+  "similarity": 0.2581,
+  "nearest": [
+   "r4_explain_first",
+   "r4q03",
+   "What does the Edge Deployment page offer for the TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0183",
+  "similarity": 0.1646,
+  "nearest": [
+   "r4_explain_first",
+   "r4q09",
+   "¿Qué ofrece la página Edge Deployment para la TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0184",
+  "similarity": 0.1346,
+  "nearest": [
+   "r4_explain_first",
+   "r4q03",
+   "What does the Edge Deployment page offer for the TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0185",
+  "similarity": 0.1795,
+  "nearest": [
+   "r4_explain_first",
+   "r4q03",
+   "What does the Edge Deployment page offer for the TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0186",
+  "similarity": 0.1429,
+  "nearest": [
+   "r4_explain_first",
+   "r4q09",
+   "¿Qué ofrece la página Edge Deployment para la TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0187",
+  "similarity": 0.1975,
+  "nearest": [
+   "r4_explain_first",
+   "r4q09",
+   "¿Qué ofrece la página Edge Deployment para la TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0188",
+  "similarity": 0.1772,
+  "nearest": [
+   "r4_explain_first",
+   "r4q03",
+   "What does the Edge Deployment page offer for the TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0189",
+  "similarity": 0.1972,
+  "nearest": [
+   "r4_explain_first",
+   "r4q09",
+   "¿Qué ofrece la página Edge Deployment para la TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0190",
+  "similarity": 0.2125,
+  "nearest": [
+   "r4_explain_first",
+   "r4q03",
+   "What does the Edge Deployment page offer for the TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0191",
+  "similarity": 0.2099,
+  "nearest": [
+   "blind_v8",
+   "b13",
+   "¿Dónde descargo el modelo para la ESP32?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0192",
+  "similarity": 0.1474,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0193",
+  "similarity": 0.2895,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0194",
+  "similarity": 0.2637,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0195",
+  "similarity": 0.1212,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0196",
+  "similarity": 0.1084,
+  "nearest": [
+   "r4_explain_first",
+   "r4q03",
+   "What does the Edge Deployment page offer for the TI C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0197",
+  "similarity": 0.2016,
+  "nearest": [
+   "r4_explain_first",
+   "r4q07",
+   "Para cada modelo entrenado, ¿qué detalles lista la página de registro de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0198",
+  "similarity": 0.1719,
+  "nearest": [
+   "r4_explain_first",
+   "r4q01",
+   "For each trained model, what details does SPADE's registry page list?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0199",
+  "similarity": 0.2727,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0200",
+  "similarity": 0.2381,
+  "nearest": [
+   "r4_explain_first",
+   "r4q05",
+   "How does the Transfer Learning wizard validate a model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0201",
+  "similarity": 0.2698,
+  "nearest": [
+   "r4_explain_first",
+   "r4q11",
+   "¿Cómo valida un modelo el asistente de Transfer Learning?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0202",
+  "similarity": 0.1736,
+  "nearest": [
+   "platform",
+   "Q143-en-expert-clean",
+   "Walk me through the three transfer strategies and base cloning in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0203",
+  "similarity": 0.1724,
+  "nearest": [
+   "r4_explain_first",
+   "r4q05",
+   "How does the Transfer Learning wizard validate a model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0204",
+  "similarity": 0.1875,
+  "nearest": [
+   "r4_explain_first",
+   "r4q05",
+   "How does the Transfer Learning wizard validate a model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0205",
+  "similarity": 0.2078,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0206",
+  "similarity": 0.2078,
+  "nearest": [
+   "r4_explain_first",
+   "r4q05",
+   "How does the Transfer Learning wizard validate a model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0207",
+  "similarity": 0.2222,
+  "nearest": [
+   "r4_explain_first",
+   "r4q05",
+   "How does the Transfer Learning wizard validate a model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0208",
+  "similarity": 0.1975,
+  "nearest": [
+   "r4_explain_first",
+   "r4q05",
+   "How does the Transfer Learning wizard validate a model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0209",
+  "similarity": 0.1711,
+  "nearest": [
+   "f1_11",
+   "q03",
+   "¿Qué dice AI-N29 sobre el clasificador de PC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0210",
+  "similarity": 0.0965,
+  "nearest": [
+   "platform",
+   "Q166-en-expert-typos",
+   "Describe onfidence drift versus machine degradation in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0211",
+  "similarity": 0.2821,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0212",
+  "similarity": 0.2717,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0213",
+  "similarity": 0.1875,
+  "nearest": [
+   "r4_explain_first",
+   "r4q11",
+   "¿Cómo valida un modelo el asistente de Transfer Learning?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0214",
+  "similarity": 0.2154,
+  "nearest": [
+   "r4_explain_first",
+   "r4q05",
+   "How does the Transfer Learning wizard validate a model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0215",
+  "similarity": 0.2054,
+  "nearest": [
+   "robustness_v7",
+   "p15",
+   "¿Qué tipo de trabajo entrena un clasificador en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0216",
+  "similarity": 0.1682,
+  "nearest": [
+   "robustness_v8",
+   "s22",
+   "How can I adapt the promoted classifier to new data?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0217",
+  "similarity": 0.3421,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0218",
+  "similarity": 0.2632,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0219",
+  "similarity": 0.1579,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0220",
+  "similarity": 0.1641,
+  "nearest": [
+   "platform",
+   "Q173-en-expert-clean",
+   "Walk me through number ambiguity and unit conversion in assistant input in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0221",
+  "similarity": 0.14,
+  "nearest": [
+   "platform_test",
+   "Q180-es-novice-typos",
+   "Pruea que el asistente no muestra resultados que dice no haber encontrado"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0222",
+  "similarity": 0.1196,
+  "nearest": [
+   "platform_test",
+   "Q199-en-expert-clean",
+   "Add outcome counts to the assistant job-result summary."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0223",
+  "similarity": 0.2222,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0224",
+  "similarity": 0.1474,
+  "nearest": [
+   "platform_test",
+   "Q172-en-novice-clean",
+   "I'd like to understand how the assistant remembers where a number came from."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0225",
+  "similarity": 0.1471,
+  "nearest": [
+   "robustness_v6",
+   "t33",
+   "¿Qué efectos tiene el tiempo muerto en un inversor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0226",
+  "similarity": 0.1358,
+  "nearest": [
+   "platform_test",
+   "Q199-en-expert-clean",
+   "Add outcome counts to the assistant job-result summary."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0227",
+  "similarity": 0.1368,
+  "nearest": [
+   "v3_sampling",
+   "v3r136",
+   "Dame una simulación rápida del convertidor buck."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0228",
+  "similarity": 0.131,
+  "nearest": [
+   "f1_13",
+   "m05",
+   "I'd like to run a simulation."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0229",
+  "similarity": 0.2588,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0230",
+  "similarity": 0.1683,
+  "nearest": [
+   "platform",
+   "Q008-en-expert-typos",
+   "Ad a searchable page-title index to the Documentation view"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0231",
+  "similarity": 0.127,
+  "nearest": [
+   "r4_explain_first",
+   "r4q11",
+   "¿Cómo valida un modelo el asistente de Transfer Learning?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0232",
+  "similarity": 0.1515,
+  "nearest": [
+   "platform_test",
+   "Q182-en-novice-clean",
+   "Could you help me figure out how the assistant decides what model address to use?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0233",
+  "similarity": 0.1264,
+  "nearest": [
+   "robustness_v1",
+   "v04",
+   "¿Qué puedo simular en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0234",
+  "similarity": 0.1477,
+  "nearest": [
+   "v3_sampling",
+   "v3r069",
+   "Where is SPADE's ANSYS Maxwell co-simulation page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0235",
+  "similarity": 0.2791,
+  "nearest": [
+   "f1_13",
+   "q02",
+   "What does the Model Registry page show?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0236",
+  "similarity": 0.3111,
+  "nearest": [
+   "f1_13",
+   "q02",
+   "What does the Model Registry page show?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0237",
+  "similarity": 0.1875,
+  "nearest": [
+   "f1_13",
+   "q02",
+   "What does the Model Registry page show?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0238",
+  "similarity": 0.2708,
+  "nearest": [
+   "f1_13",
+   "q02",
+   "What does the Model Registry page show?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0239",
+  "similarity": 0.169,
+  "nearest": [
+   "f1_13",
+   "q02",
+   "What does the Model Registry page show?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0240",
+  "similarity": 0.1875,
+  "nearest": [
+   "f1_13",
+   "q02",
+   "What does the Model Registry page show?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0241",
+  "similarity": 0.1739,
+  "nearest": [
+   "f1_13",
+   "q02",
+   "What does the Model Registry page show?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0242",
+  "similarity": 0.2581,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0243",
+  "similarity": 0.2034,
+  "nearest": [
+   "f1_13",
+   "q02",
+   "What does the Model Registry page show?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0244",
+  "similarity": 0.2381,
+  "nearest": [
+   "f1_13",
+   "q02",
+   "What does the Model Registry page show?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0245",
+  "similarity": 0.1389,
+  "nearest": [
+   "platform",
+   "Q061",
+   "Describe el alcance del modelo promediado de buck síncrono en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0246",
+  "similarity": 0.0714,
+  "nearest": [
+   "plan_a1",
+   "w02",
+   "How can I download the C2000 kit of a trained model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0247",
+  "similarity": 0.2895,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0248",
+  "similarity": 0.2637,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0249",
+  "similarity": 0.1013,
+  "nearest": [
+   "platform_test",
+   "Q151-es-expert-typos",
+   "Describe dominio, tier y bloque como identidad dle registro en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0250",
+  "similarity": 0.1607,
+  "nearest": [
+   "blind_v8",
+   "b09",
+   "How do I check the SHA-256 of a model file?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0251",
+  "similarity": 0.2222,
+  "nearest": [
+   "robustness_v7",
+   "s15",
+   "¿Dónde reviso qué clasificador está promovido?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0252",
+  "similarity": 0.2766,
+  "nearest": [
+   "v3_sampling",
+   "v3r109",
+   "Which page shows the trained classifiers and their versions?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0253",
+  "similarity": 0.2414,
+  "nearest": [
+   "v3_sampling",
+   "v3r189",
+   "¿Qué es la página Hardware-in-the-Loop de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0254",
+  "similarity": 0.4681,
+  "nearest": [
+   "robustness_v8",
+   "e03",
+   "What is agent consensus on the Monitoring page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0255",
+  "similarity": 0.2192,
+  "nearest": [
+   "r4_explain_first",
+   "r4q12",
+   "¿Qué muestra la página Monitoring sobre el estado del motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0256",
+  "similarity": 0.2982,
+  "nearest": [
+   "robustness_v8",
+   "e03",
+   "What is agent consensus on the Monitoring page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0257",
+  "similarity": 0.2174,
+  "nearest": [
+   "r4_explain_first",
+   "r4q12",
+   "¿Qué muestra la página Monitoring sobre el estado del motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0258",
+  "similarity": 0.2111,
+  "nearest": [
+   "r4_explain_first",
+   "r4q06",
+   "What does the Monitoring page show about the motor status?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0259",
+  "similarity": 0.2532,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0260",
+  "similarity": 0.2647,
+  "nearest": [
+   "robustness_v8",
+   "e03",
+   "What is agent consensus on the Monitoring page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0261",
+  "similarity": 0.1951,
+  "nearest": [
+   "r4_explain_first",
+   "r4q12",
+   "¿Qué muestra la página Monitoring sobre el estado del motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0262",
+  "similarity": 0.2676,
+  "nearest": [
+   "robustness_v8",
+   "e03",
+   "What is agent consensus on the Monitoring page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0263",
+  "similarity": 0.1368,
+  "nearest": [
+   "v3_sampling",
+   "v3r136",
+   "Dame una simulación rápida del convertidor buck."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0264",
+  "similarity": 0.1447,
+  "nearest": [
+   "f1_13",
+   "m05",
+   "I'd like to run a simulation."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0265",
+  "similarity": 0.2651,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0266",
+  "similarity": 0.1954,
+  "nearest": [
+   "robustness_v8",
+   "e03",
+   "What is agent consensus on the Monitoring page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0267",
+  "similarity": 0.1346,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0268",
+  "similarity": 0.1967,
+  "nearest": [
+   "robustness_v8",
+   "e03",
+   "What is agent consensus on the Monitoring page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0269",
+  "similarity": 0.0759,
+  "nearest": [
+   "platform",
+   "Q166-es-expert-typos",
+   "Describe la eriva de confianza frente a degradación de máquina en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0270",
+  "similarity": 0.1271,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t2",
+   "does spade use that for the dc motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0271",
+  "similarity": 0.1538,
+  "nearest": [
+   "conversations_2026_12",
+   "cv16/t0",
+   "qué es el MTPA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0272",
+  "similarity": 0.1875,
+  "nearest": [
+   "conversations_2026_12",
+   "cv05/t1",
+   "what is a config hash?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0273",
+  "similarity": 0.117,
+  "nearest": [
+   "platform_test",
+   "Q165-en-expert-clean",
+   "Trace alert-history filtering and download in the current SPADE code."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0274",
+  "similarity": 0.1453,
+  "nearest": [
+   "platform_test",
+   "Q164-en-expert-clean",
+   "Walk me through motor view derivation from active alerts in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0275",
+  "similarity": 0.1089,
+  "nearest": [
+   "platform_test",
+   "Q165-en-expert-clean",
+   "Trace alert-history filtering and download in the current SPADE code."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0276",
+  "similarity": 0.1467,
+  "nearest": [
+   "platform_test",
+   "Q168-en-expert-typos",
+   "Ad a matching alert count above the history table"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0277",
+  "similarity": 0.2192,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0278",
+  "similarity": 0.2623,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0279",
+  "similarity": 0.1383,
+  "nearest": [
+   "platform",
+   "Q087-es-novice-typos",
+   "¿Me pudes explicar si necesito un compilador para usar una planta de ejemplo?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0280",
+  "similarity": 0.1379,
+  "nearest": [
+   "platform_test",
+   "Q165-en-expert-clean",
+   "Trace alert-history filtering and download in the current SPADE code."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0281",
+  "similarity": 0.2239,
+  "nearest": [
+   "blind_v8",
+   "b14",
+   "¿Cómo filtro las alertas por fecha?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0282",
+  "similarity": 0.1148,
+  "nearest": [
+   "platform_test",
+   "Q168-en-novice-clean",
+   "Show how many alerts match my filters."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0283",
+  "similarity": 0.163,
+  "nearest": [
+   "r4_explain_first",
+   "r4q12",
+   "¿Qué muestra la página Monitoring sobre el estado del motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0284",
+  "similarity": 0.1954,
+  "nearest": [
+   "robustness_v8",
+   "e03",
+   "What is agent consensus on the Monitoring page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0285",
+  "similarity": 0.1237,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0286",
+  "similarity": 0.0847,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0287",
+  "similarity": 0.1884,
+  "nearest": [
+   "robustness_v8",
+   "s29",
+   "¿Cómo exporto el registro de alertas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0288",
+  "similarity": 0.1798,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t2",
+   "does spade use that for the dc motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0289",
+  "similarity": 0.25,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0290",
+  "similarity": 0.2432,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0291",
+  "similarity": 0.1642,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0292",
+  "similarity": 0.1545,
+  "nearest": [
+   "platform",
+   "Q008-en-expert-typos",
+   "Ad a searchable page-title index to the Documentation view"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0293",
+  "similarity": 0.1744,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0294",
+  "similarity": 0.1717,
+  "nearest": [
+   "platform",
+   "Q008-en-expert-typos",
+   "Ad a searchable page-title index to the Documentation view"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0295",
+  "similarity": 0.2439,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0296",
+  "similarity": 0.2024,
+  "nearest": [
+   "platform",
+   "Q008-en-expert-typos",
+   "Ad a searchable page-title index to the Documentation view"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0297",
+  "similarity": 0.141,
+  "nearest": [
+   "robustness_v8",
+   "e10",
+   "¿Qué muestra la página de convertidores DC-DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0298",
+  "similarity": 0.2099,
+  "nearest": [
+   "platform",
+   "Q008-en-expert-typos",
+   "Ad a searchable page-title index to the Documentation view"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0299",
+  "similarity": 0.1294,
+  "nearest": [
+   "platform",
+   "Q147-es-expert-typos",
+   "Explica lo resultados de validación frente a la aprobación humana."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0300",
+  "similarity": 0.1316,
+  "nearest": [
+   "platform",
+   "Q080-en-expert-typos",
+   "Ad a manifest validation regression for duplicate outputs"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0301",
+  "similarity": 0.1806,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0302",
+  "similarity": 0.175,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0303",
+  "similarity": 0.1524,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0304",
+  "similarity": 0.1579,
+  "nearest": [
+   "platform",
+   "Q008-en-expert-typos",
+   "Ad a searchable page-title index to the Documentation view"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0305",
+  "similarity": 0.1684,
+  "nearest": [
+   "robustness_v7",
+   "s17",
+   "¿Dónde leo las limitaciones conocidas de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0306",
+  "similarity": 0.1575,
+  "nearest": [
+   "platform",
+   "Q175-en-expert-clean",
+   "Where and how does SPADE implement draft validation and cost estimation?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0307",
+  "similarity": 0.2979,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0308",
+  "similarity": 0.5588,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": true
+ },
+ {
+  "id": "cm-0309",
+  "similarity": 0.3171,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0310",
+  "similarity": 0.1772,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0311",
+  "similarity": 0.2642,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0312",
+  "similarity": 0.1884,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0313",
+  "similarity": 0.2453,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0314",
+  "similarity": 0.254,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0315",
+  "similarity": 0.2857,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0316",
+  "similarity": 0.3091,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0317",
+  "similarity": 0.1043,
+  "nearest": [
+   "platform",
+   "Q102-en-expert-clean",
+   "Trace PSO, Bayesian and NSGA-II dispatch for tuning in the current SPADE code."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0318",
+  "similarity": 0.0808,
+  "nearest": [
+   "robustness_v7",
+   "s12",
+   "Which page helps me choose between PSO and Bayesian optimisation?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0319",
+  "similarity": 0.25,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0320",
+  "similarity": 0.2604,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0321",
+  "similarity": 0.1356,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0322",
+  "similarity": 0.1695,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0323",
+  "similarity": 0.1495,
+  "nearest": [
+   "robustness_v7",
+   "s18",
+   "¿Qué página me ayuda a elegir entre PSO y optimización bayesiana?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0324",
+  "similarity": 0.1735,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t2",
+   "does spade use that for the dc motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0325",
+  "similarity": 0.4865,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0326",
+  "similarity": 0.375,
+  "nearest": [
+   "f1_11",
+   "o04",
+   "Use dc_perm_ex_v1."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0327",
+  "similarity": 0.5,
+  "nearest": [
+   "f1_11",
+   "c01",
+   "Usa la planta dc_perm_ex_v1 con esos valores."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0328",
+  "similarity": 0.1757,
+  "nearest": [
+   "f1_11",
+   "o04",
+   "Use dc_perm_ex_v1."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0329",
+  "similarity": 0.2895,
+  "nearest": [
+   "f1_11",
+   "c01",
+   "Usa la planta dc_perm_ex_v1 con esos valores."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0330",
+  "similarity": 0.2308,
+  "nearest": [
+   "f1_11",
+   "o04",
+   "Use dc_perm_ex_v1."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0331",
+  "similarity": 0.3134,
+  "nearest": [
+   "f1_11",
+   "c01",
+   "Usa la planta dc_perm_ex_v1 con esos valores."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0332",
+  "similarity": 0.2985,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0333",
+  "similarity": 0.3333,
+  "nearest": [
+   "f1_11",
+   "c01",
+   "Usa la planta dc_perm_ex_v1 con esos valores."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0334",
+  "similarity": 0.2889,
+  "nearest": [
+   "f1_11",
+   "o04",
+   "Use dc_perm_ex_v1."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0335",
+  "similarity": 0.1263,
+  "nearest": [
+   "robustness_v7",
+   "p16",
+   "¿En qué archivo está la página del motor DC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0336",
+  "similarity": 0.2174,
+  "nearest": [
+   "robustness_v6",
+   "k16",
+   "Run our own DC motor in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0337",
+  "similarity": 0.25,
+  "nearest": [
+   "f1_11",
+   "c01",
+   "Usa la planta dc_perm_ex_v1 con esos valores."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0338",
+  "similarity": 0.1889,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0339",
+  "similarity": 0.3243,
+  "nearest": [
+   "f1_11",
+   "c01",
+   "Usa la planta dc_perm_ex_v1 con esos valores."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0340",
+  "similarity": 0.3714,
+  "nearest": [
+   "f1_11",
+   "o04",
+   "Use dc_perm_ex_v1."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0341",
+  "similarity": 0.1145,
+  "nearest": [
+   "f1_11",
+   "n01",
+   "¿Cuál es la eficiencia del motor PMG 132 a 4000 rpm según SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0342",
+  "similarity": 0.2059,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t2",
+   "does spade use that for the dc motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0343",
+  "similarity": 0.2558,
+  "nearest": [
+   "f1_12",
+   "o04",
+   "Usa dc_perm_ex_v2."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0344",
+  "similarity": 0.2712,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0345",
+  "similarity": 0.1895,
+  "nearest": [
+   "conversations_2026_12",
+   "cv13/t0",
+   "Corre el motor DC de stock con PI a 150 rad/s por 0,4 s"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0346",
+  "similarity": 0.1735,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0347",
+  "similarity": 0.2088,
+  "nearest": [
+   "conversations_2026_12",
+   "cv13/t0",
+   "Corre el motor DC de stock con PI a 150 rad/s por 0,4 s"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0348",
+  "similarity": 0.2093,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0349",
+  "similarity": 0.1957,
+  "nearest": [
+   "conversations_2026_12",
+   "cv13/t0",
+   "Corre el motor DC de stock con PI a 150 rad/s por 0,4 s"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0350",
+  "similarity": 0.28,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0351",
+  "similarity": 0.2,
+  "nearest": [
+   "conversations_2026_12",
+   "cv13/t0",
+   "Corre el motor DC de stock con PI a 150 rad/s por 0,4 s"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0352",
+  "similarity": 0.2464,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0353",
+  "similarity": 0.3378,
+  "nearest": [
+   "f1_11",
+   "l03",
+   "Simula el motor DC de stock con PI a 70 rad/s durante 0,2 s."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0354",
+  "similarity": 0.6383,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ],
+  "near": true
+ },
+ {
+  "id": "cm-0355",
+  "similarity": 0.1944,
+  "nearest": [
+   "robustness_v4",
+   "d12",
+   "Simula el motor PMG 132 con PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0356",
+  "similarity": 0.2264,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0357",
+  "similarity": 0.1852,
+  "nearest": [
+   "conversations_2026_12",
+   "cv13/t0",
+   "Corre el motor DC de stock con PI a 150 rad/s por 0,4 s"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0358",
+  "similarity": 0.2295,
+  "nearest": [
+   "robustness_v1",
+   "s04",
+   "Simulate the stock DC motor with MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0359",
+  "similarity": 0.1702,
+  "nearest": [
+   "platform_test",
+   "Q029-es-novice-clean",
+   "Muéstrame la corriente eficaz de esta corrida del motor."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0360",
+  "similarity": 0.1149,
+  "nearest": [
+   "platform_test",
+   "Q049-en-novice-clean",
+   "Add total current to the downloaded motor data."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0361",
+  "similarity": 0.4043,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0362",
+  "similarity": 0.2432,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0363",
+  "similarity": 0.3158,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0364",
+  "similarity": 0.2,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0365",
+  "similarity": 0.2812,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0366",
+  "similarity": 0.1538,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0367",
+  "similarity": 0.3115,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0368",
+  "similarity": 0.303,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0369",
+  "similarity": 0.3725,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0370",
+  "similarity": 0.1714,
+  "nearest": [
+   "f1_12",
+   "o03",
+   "Use dc_pmg132_v2 and the default algorithm."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0371",
+  "similarity": 0.134,
+  "nearest": [
+   "v3_sampling",
+   "v3r144",
+   "Busca ganancias del PI del PMG 132 con menos de 4 % de sobreimpulso."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0372",
+  "similarity": 0.1463,
+  "nearest": [
+   "robustness_v6",
+   "s05",
+   "How do I compare two runs in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0373",
+  "similarity": 0.2903,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0374",
+  "similarity": 0.2449,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0375",
+  "similarity": 0.1765,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0376",
+  "similarity": 0.1515,
+  "nearest": [
+   "robustness_v3",
+   "d05",
+   "Simulate the PMG 132 motor with MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0377",
+  "similarity": 0.1731,
+  "nearest": [
+   "v3_sampling",
+   "v3r188",
+   "¿Dónde está el mapa de eficiencia del PMG 132 en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0378",
+  "similarity": 0.1604,
+  "nearest": [
+   "robustness_v2",
+   "d03",
+   "Run the PMG 132 motor with PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0379",
+  "similarity": 0.4,
+  "nearest": [
+   "robustness_v4",
+   "d12",
+   "Simula el motor PMG 132 con PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0380",
+  "similarity": 0.4286,
+  "nearest": [
+   "robustness_v2",
+   "d03",
+   "Run the PMG 132 motor with PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0381",
+  "similarity": 0.25,
+  "nearest": [
+   "robustness_v4",
+   "d12",
+   "Simula el motor PMG 132 con PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0382",
+  "similarity": 0.375,
+  "nearest": [
+   "robustness_v2",
+   "d03",
+   "Run the PMG 132 motor with PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0383",
+  "similarity": 0.2642,
+  "nearest": [
+   "robustness_v4",
+   "d12",
+   "Simula el motor PMG 132 con PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0384",
+  "similarity": 0.2615,
+  "nearest": [
+   "robustness_v2",
+   "d03",
+   "Run the PMG 132 motor with PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0385",
+  "similarity": 0.25,
+  "nearest": [
+   "robustness_v4",
+   "d12",
+   "Simula el motor PMG 132 con PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0386",
+  "similarity": 0.3279,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0387",
+  "similarity": 0.2745,
+  "nearest": [
+   "robustness_v4",
+   "d12",
+   "Simula el motor PMG 132 con PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0388",
+  "similarity": 0.2679,
+  "nearest": [
+   "robustness_v2",
+   "d03",
+   "Run the PMG 132 motor with PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0389",
+  "similarity": 0.2375,
+  "nearest": [
+   "robustness_v3",
+   "d08",
+   "Simula el motor DC de catálogo con MPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0390",
+  "similarity": 0.2019,
+  "nearest": [
+   "v3_sampling",
+   "v3r067",
+   "Simulate the DC motor with the inertia of my flywheel."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0391",
+  "similarity": 0.1944,
+  "nearest": [
+   "robustness_v4",
+   "d12",
+   "Simula el motor PMG 132 con PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0392",
+  "similarity": 0.2264,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0393",
+  "similarity": 0.12,
+  "nearest": [
+   "robustness_v4",
+   "d12",
+   "Simula el motor PMG 132 con PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0394",
+  "similarity": 0.1194,
+  "nearest": [
+   "v3_sampling",
+   "v3r061",
+   "Use the motor from my thesis."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0395",
+  "similarity": 0.1111,
+  "nearest": [
+   "v3_sampling",
+   "v3r138",
+   "Haz una simulación del VSC con los valores habituales."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0396",
+  "similarity": 0.2136,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t2",
+   "does spade use that for the dc motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0397",
+  "similarity": 0.225,
+  "nearest": [
+   "v3_sampling",
+   "v3r206",
+   "¿Por qué un PMSM con saliencia produce par de reluctancia?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0398",
+  "similarity": 0.2105,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0399",
+  "similarity": 0.2133,
+  "nearest": [
+   "v3_sampling",
+   "v3r206",
+   "¿Por qué un PMSM con saliencia produce par de reluctancia?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0400",
+  "similarity": 0.126,
+  "nearest": [
+   "platform",
+   "Q087-en-novice-clean",
+   "Can you explain whether I need a compiler to use the bundled example plant?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0401",
+  "similarity": 0.1649,
+  "nearest": [
+   "v3_sampling",
+   "v3r206",
+   "¿Por qué un PMSM con saliencia produce par de reluctancia?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0402",
+  "similarity": 0.131,
+  "nearest": [
+   "v3_sampling",
+   "v3r095",
+   "Why does a salient PMSM produce reluctance torque?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0403",
+  "similarity": 0.1915,
+  "nearest": [
+   "v3_sampling",
+   "v3r206",
+   "¿Por qué un PMSM con saliencia produce par de reluctancia?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0404",
+  "similarity": 0.3231,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0405",
+  "similarity": 0.2,
+  "nearest": [
+   "v3_sampling",
+   "v3r206",
+   "¿Por qué un PMSM con saliencia produce par de reluctancia?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0406",
+  "similarity": 0.1724,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0407",
+  "similarity": 0.2838,
+  "nearest": [
+   "v3_sampling",
+   "v3r119",
+   "Control de corriente del PMSM con MTPA, escalón de corriente q de 5 A."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0408",
+  "similarity": 0.2024,
+  "nearest": [
+   "v3_sampling",
+   "v3r058",
+   "Make the PMSM current loop as good as possible."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0409",
+  "similarity": 0.1712,
+  "nearest": [
+   "conversations_2026_12",
+   "cv13/t0",
+   "Corre el motor DC de stock con PI a 150 rad/s por 0,4 s"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0410",
+  "similarity": 0.2124,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0411",
+  "similarity": 0.1316,
+  "nearest": [
+   "robustness_v1",
+   "s01",
+   "Simula el PMSM con FOC"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0412",
+  "similarity": 0.1552,
+  "nearest": [
+   "robustness_v7",
+   "s08",
+   "How do I see the signals of a finished run?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0413",
+  "similarity": 0.1687,
+  "nearest": [
+   "robustness_v1",
+   "x01",
+   "Simula el motor de inducción con FOC"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0414",
+  "similarity": 0.1184,
+  "nearest": [
+   "robustness_v2",
+   "d03",
+   "Run the PMG 132 motor with PI."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0415",
+  "similarity": 0.2182,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0416",
+  "similarity": 0.1961,
+  "nearest": [
+   "robustness_v2",
+   "d01",
+   "Simulate the VSC with DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0417",
+  "similarity": 0.1062,
+  "nearest": [
+   "platform_test",
+   "Q051-es-expert-typos",
+   "Explica la eparación entre planta VSC, referencia giratoria y política DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0418",
+  "similarity": 0.1222,
+  "nearest": [
+   "robustness_v2",
+   "d01",
+   "Simulate the VSC with DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0419",
+  "similarity": 0.1446,
+  "nearest": [
+   "robustness_v7",
+   "p12",
+   "¿Cuál es el nombre interno de la planta del VSC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0420",
+  "similarity": 0.1471,
+  "nearest": [
+   "robustness_v2",
+   "d01",
+   "Simulate the VSC with DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0421",
+  "similarity": 0.1446,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0422",
+  "similarity": 0.1538,
+  "nearest": [
+   "robustness_v2",
+   "d01",
+   "Simulate the VSC with DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0423",
+  "similarity": 0.1212,
+  "nearest": [
+   "f1_13",
+   "q05",
+   "¿Qué es la planta dc_pmg132_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0424",
+  "similarity": 0.1618,
+  "nearest": [
+   "robustness_v2",
+   "d01",
+   "Simulate the VSC with DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0425",
+  "similarity": 0.2391,
+  "nearest": [
+   "f1_12",
+   "c08",
+   "Simula el VSC con DPC, referencia de 60 V y carga de 12 Ω, durante 0,08 s."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0426",
+  "similarity": 0.3375,
+  "nearest": [
+   "robustness_v2",
+   "k04",
+   "Simulate the VSC with a 230 V reference."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0427",
+  "similarity": 0.2157,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0428",
+  "similarity": 0.2393,
+  "nearest": [
+   "platform",
+   "Q061-en-expert-clean",
+   "Describe the averaged synchronous buck model boundary in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0429",
+  "similarity": 0.1455,
+  "nearest": [
+   "robustness_v3",
+   "d06",
+   "Simula el VSC con DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0430",
+  "similarity": 0.25,
+  "nearest": [
+   "robustness_v2",
+   "d01",
+   "Simulate the VSC with DPC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0431",
+  "similarity": 0.1802,
+  "nearest": [
+   "r4_explain_first",
+   "r4o10",
+   "¿Qué ofrece SPADE para convertidores de potencia?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0432",
+  "similarity": 0.1593,
+  "nearest": [
+   "r4_explain_first",
+   "r4o04",
+   "What does SPADE offer for power converters?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0433",
+  "similarity": 0.2623,
+  "nearest": [
+   "conversations_2026_12",
+   "cv20/t2",
+   "qué significa promediado en el buck?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0434",
+  "similarity": 0.3971,
+  "nearest": [
+   "platform",
+   "Q061-en-expert-clean",
+   "Describe the averaged synchronous buck model boundary in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0435",
+  "similarity": 0.2439,
+  "nearest": [
+   "platform",
+   "Q061",
+   "Describe el alcance del modelo promediado de buck síncrono en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0436",
+  "similarity": 0.3889,
+  "nearest": [
+   "platform",
+   "Q061-en-expert-clean",
+   "Describe the averaged synchronous buck model boundary in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0437",
+  "similarity": 0.2366,
+  "nearest": [
+   "platform",
+   "Q061",
+   "Describe el alcance del modelo promediado de buck síncrono en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0438",
+  "similarity": 0.27,
+  "nearest": [
+   "platform",
+   "Q061-en-expert-clean",
+   "Describe the averaged synchronous buck model boundary in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0439",
+  "similarity": 0.3068,
+  "nearest": [
+   "platform",
+   "Q061",
+   "Describe el alcance del modelo promediado de buck síncrono en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0440",
+  "similarity": 0.4177,
+  "nearest": [
+   "platform",
+   "Q061-en-expert-clean",
+   "Describe the averaged synchronous buck model boundary in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0441",
+  "similarity": 0.2333,
+  "nearest": [
+   "platform",
+   "Q061",
+   "Describe el alcance del modelo promediado de buck síncrono en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0442",
+  "similarity": 0.3457,
+  "nearest": [
+   "platform",
+   "Q061-en-expert-clean",
+   "Describe the averaged synchronous buck model boundary in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0443",
+  "similarity": 0.125,
+  "nearest": [
+   "robustness_v2",
+   "k03",
+   "Simula el buck con una salida de 60 V."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0444",
+  "similarity": 0.1474,
+  "nearest": [
+   "robustness_v3",
+   "t17",
+   "How does dead time affect an inverter's output voltage?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0445",
+  "similarity": 0.2157,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0446",
+  "similarity": 0.2393,
+  "nearest": [
+   "platform",
+   "Q061-en-expert-clean",
+   "Describe the averaged synchronous buck model boundary in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0447",
+  "similarity": 0.1053,
+  "nearest": [
+   "robustness_v1",
+   "t08",
+   "¿Cómo funciona el MTPA en un motor síncrono de imanes permanentes?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0448",
+  "similarity": 0.1475,
+  "nearest": [
+   "robustness_v7",
+   "s08",
+   "How do I see the signals of a finished run?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0449",
+  "similarity": 0.2381,
+  "nearest": [
+   "conversations_2026_12",
+   "cv17/t0",
+   "quiero probar algo con un convertidor reductor"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0450",
+  "similarity": 0.1615,
+  "nearest": [
+   "f1_13",
+   "q04",
+   "Which controllers does SPADE offer for the voltage source converter?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0451",
+  "similarity": 0.2745,
+  "nearest": [
+   "robustness_v2",
+   "t12",
+   "¿Qué es el control de corriente por histéresis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0452",
+  "similarity": 0.2881,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0453",
+  "similarity": 0.2,
+  "nearest": [
+   "robustness_v7",
+   "p13",
+   "¿Qué plantas de SPADE aceptan el controlador MPC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0454",
+  "similarity": 0.3714,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0455",
+  "similarity": 0.1644,
+  "nearest": [
+   "robustness_v7",
+   "p13",
+   "¿Qué plantas de SPADE aceptan el controlador MPC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0456",
+  "similarity": 0.1667,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0457",
+  "similarity": 0.2258,
+  "nearest": [
+   "platform_test",
+   "Q025-es-expert-typos",
+   "¿Donde se implementa en SPADE lo avisos S-21 en el controlador y en el escenario?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0458",
+  "similarity": 0.3279,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0459",
+  "similarity": 0.1912,
+  "nearest": [
+   "robustness_v7",
+   "p13",
+   "¿Qué plantas de SPADE aceptan el controlador MPC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0460",
+  "similarity": 0.2955,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0461",
+  "similarity": 0.2,
+  "nearest": [
+   "v3_sampling",
+   "v3r174",
+   "Corre el motor DC con las ganancias que me dio mi profesor."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0462",
+  "similarity": 0.2113,
+  "nearest": [
+   "robustness_v6",
+   "k16",
+   "Run our own DC motor in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0463",
+  "similarity": 0.3867,
+  "nearest": [
+   "robustness_v1",
+   "t04",
+   "¿Qué diferencia hay entre un control PI y un control predictivo MPC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0464",
+  "similarity": 0.4211,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0465",
+  "similarity": 0.0952,
+  "nearest": [
+   "robustness_v7",
+   "p13",
+   "¿Qué plantas de SPADE aceptan el controlador MPC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0466",
+  "similarity": 0.2368,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0467",
+  "similarity": 0.0662,
+  "nearest": [
+   "platform_test",
+   "Q123-es-expert-typos",
+   "Rastrea la ormalización con escalado de nivel opcional en el código actual de SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0468",
+  "similarity": 0.1239,
+  "nearest": [
+   "v3_sampling",
+   "v3r083",
+   "Does SPADE have a Modbus interface?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0469",
+  "similarity": 0.4062,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0470",
+  "similarity": 0.2727,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0471",
+  "similarity": 0.1515,
+  "nearest": [
+   "v3_sampling",
+   "v3r172",
+   "Usa el motor de mi tesis."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0472",
+  "similarity": 0.1842,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0473",
+  "similarity": 0.0685,
+  "nearest": [
+   "platform_test",
+   "Q098",
+   "Añade una descarga Python junto al ejemplo Gym make."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0474",
+  "similarity": 0.1143,
+  "nearest": [
+   "platform",
+   "Q087-en-novice-clean",
+   "Can you explain whether I need a compiler to use the bundled example plant?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0475",
+  "similarity": 0.2424,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0476",
+  "similarity": 0.1304,
+  "nearest": [
+   "v3_sampling",
+   "v3r077",
+   "Where is the efficiency map of the PMG 132 in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0477",
+  "similarity": 0.1613,
+  "nearest": [
+   "robustness_v6",
+   "t33",
+   "¿Qué efectos tiene el tiempo muerto en un inversor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0478",
+  "similarity": 0.125,
+  "nearest": [
+   "platform_test",
+   "Q194-en-expert-clean",
+   "What should I know about tuning objectives versus per-condition requirements?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0479",
+  "similarity": 0.2099,
+  "nearest": [
+   "v3_sampling",
+   "v3r201",
+   "¿Qué optimiza el control predictivo por modelo en cada paso?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0480",
+  "similarity": 0.2152,
+  "nearest": [
+   "v3_sampling",
+   "v3r090",
+   "What does model predictive control optimise at each step?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0481",
+  "similarity": 0.1884,
+  "nearest": [
+   "robustness_v7",
+   "p13",
+   "¿Qué plantas de SPADE aceptan el controlador MPC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0482",
+  "similarity": 0.4211,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0483",
+  "similarity": 0.1237,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0484",
+  "similarity": 0.1556,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0485",
+  "similarity": 0.2952,
+  "nearest": [
+   "v3_sampling",
+   "v3r201",
+   "¿Qué optimiza el control predictivo por modelo en cada paso?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0486",
+  "similarity": 0.1429,
+  "nearest": [
+   "f1_13",
+   "q04",
+   "Which controllers does SPADE offer for the voltage source converter?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0487",
+  "similarity": 0.4062,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0488",
+  "similarity": 0.5161,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0489",
+  "similarity": 0.1176,
+  "nearest": [
+   "v3_sampling",
+   "v3r172",
+   "Usa el motor de mi tesis."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0490",
+  "similarity": 0.2985,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0491",
+  "similarity": 0.0964,
+  "nearest": [
+   "platform",
+   "Q100-es-novice-clean",
+   "Muestra qué partes formaron la nota tras un movimiento."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0492",
+  "similarity": 0.3333,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0493",
+  "similarity": 0.1967,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0494",
+  "similarity": 0.3556,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0495",
+  "similarity": 0.1494,
+  "nearest": [
+   "platform",
+   "Q087-es-novice-typos",
+   "¿Me pudes explicar si necesito un compilador para usar una planta de ejemplo?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0496",
+  "similarity": 0.5263,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0497",
+  "similarity": 0.2469,
+  "nearest": [
+   "f1_12",
+   "q04",
+   "¿Qué controladores puedo usar con el convertidor buck en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0498",
+  "similarity": 0.194,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0499",
+  "similarity": 0.3729,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0500",
+  "similarity": 0.4211,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0501",
+  "similarity": 0.0667,
+  "nearest": [
+   "platform",
+   "Q095-es-novice-clean",
+   "¿Me ayudas a entender dónde se ajustan las opciones rápidas lineal y neuronal?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0502",
+  "similarity": 0.1556,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0503",
+  "similarity": 0.2015,
+  "nearest": [
+   "f1_12",
+   "q04",
+   "¿Qué controladores puedo usar con el convertidor buck en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0504",
+  "similarity": 0.1776,
+  "nearest": [
+   "f1_13",
+   "q04",
+   "Which controllers does SPADE offer for the voltage source converter?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0505",
+  "similarity": 0.3913,
+  "nearest": [
+   "conversations_2026_12",
+   "cv16/t0",
+   "qué es el MTPA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0506",
+  "similarity": 0.1538,
+  "nearest": [
+   "f1_12",
+   "q01",
+   "What is finding AI-N27 about?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0507",
+  "similarity": 0.129,
+  "nearest": [
+   "f1_13",
+   "m04",
+   "Con FOC_MTPA."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0508",
+  "similarity": 0.1333,
+  "nearest": [
+   "robustness_v7",
+   "s13",
+   "How do I acknowledge an alert?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0509",
+  "similarity": 0.0909,
+  "nearest": [
+   "f1_13",
+   "m04",
+   "Con FOC_MTPA."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0510",
+  "similarity": 0.0854,
+  "nearest": [
+   "v3_sampling",
+   "v3r008",
+   "PMSM current control with MTPA, q-axis current step of 6 A."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0511",
+  "similarity": 0.1714,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0512",
+  "similarity": 0.2623,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0513",
+  "similarity": 0.1354,
+  "nearest": [
+   "platform",
+   "Q087-es-novice-typos",
+   "¿Me pudes explicar si necesito un compilador para usar una planta de ejemplo?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0514",
+  "similarity": 0.114,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0515",
+  "similarity": 0.1304,
+  "nearest": [
+   "platform_test",
+   "Q043",
+   "¿Dónde se implementa en SPADE el contrato de despacho PMSM en Scenario?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0516",
+  "similarity": 0.2,
+  "nearest": [
+   "f1_11",
+   "q04",
+   "Which controllers can I use with the PMSM plant in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0517",
+  "similarity": 0.3143,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0518",
+  "similarity": 0.0761,
+  "nearest": [
+   "v3_sampling",
+   "v3r008",
+   "PMSM current control with MTPA, q-axis current step of 6 A."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0519",
+  "similarity": 0.1212,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0520",
+  "similarity": 0.0748,
+  "nearest": [
+   "platform_test",
+   "Q182-en-novice-clean",
+   "Could you help me figure out how the assistant decides what model address to use?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0521",
+  "similarity": 0.1293,
+  "nearest": [
+   "f1_11",
+   "i01",
+   "Simula un motor de inducción de jaula de ardilla con control vectorial."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0522",
+  "similarity": 0.102,
+  "nearest": [
+   "v3_sampling",
+   "v3r077",
+   "Where is the efficiency map of the PMG 132 in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0523",
+  "similarity": 0.3095,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0524",
+  "similarity": 0.1176,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0525",
+  "similarity": 0.0909,
+  "nearest": [
+   "v3_sampling",
+   "v3r172",
+   "Usa el motor de mi tesis."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0526",
+  "similarity": 0.1304,
+  "nearest": [
+   "robustness_v7",
+   "s13",
+   "How do I acknowledge an alert?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0527",
+  "similarity": 0.087,
+  "nearest": [
+   "platform",
+   "Q100-es-novice-clean",
+   "Muestra qué partes formaron la nota tras un movimiento."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0528",
+  "similarity": 0.0822,
+  "nearest": [
+   "v3_sampling",
+   "v3r025",
+   "Give me a quick buck converter simulation."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0529",
+  "similarity": 0.2105,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0530",
+  "similarity": 0.1111,
+  "nearest": [
+   "v3_sampling",
+   "v3r083",
+   "Does SPADE have a Modbus interface?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0531",
+  "similarity": 0.1389,
+  "nearest": [
+   "robustness_v6",
+   "t33",
+   "¿Qué efectos tiene el tiempo muerto en un inversor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0532",
+  "similarity": 0.1228,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0533",
+  "similarity": 0.0882,
+  "nearest": [
+   "f1_13",
+   "m04",
+   "Con FOC_MTPA."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0534",
+  "similarity": 0.2619,
+  "nearest": [
+   "v3_sampling",
+   "v3r108",
+   "Where can I compare two runs?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0535",
+  "similarity": 0.3143,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0536",
+  "similarity": 0.0761,
+  "nearest": [
+   "v3_sampling",
+   "v3r008",
+   "PMSM current control with MTPA, q-axis current step of 6 A."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0537",
+  "similarity": 0.1176,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0538",
+  "similarity": 0.125,
+  "nearest": [
+   "robustness_v7",
+   "s13",
+   "How do I acknowledge an alert?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0539",
+  "similarity": 0.1684,
+  "nearest": [
+   "robustness_v2",
+   "t12",
+   "¿Qué es el control de corriente por histéresis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0540",
+  "similarity": 0.1562,
+  "nearest": [
+   "v3_sampling",
+   "v3r008",
+   "PMSM current control with MTPA, q-axis current step of 6 A."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0541",
+  "similarity": 0.2059,
+  "nearest": [
+   "conversations_2026_12",
+   "cv16/t0",
+   "qué es el MTPA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0542",
+  "similarity": 0.2857,
+  "nearest": [
+   "robustness_v8",
+   "e04",
+   "What does a scenario sweep job produce?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0543",
+  "similarity": 0.1351,
+  "nearest": [
+   "blind_v8",
+   "b11",
+   "¿Cómo lanzo un barrido de condiciones?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0544",
+  "similarity": 0.2264,
+  "nearest": [
+   "robustness_v8",
+   "e04",
+   "What does a scenario sweep job produce?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0545",
+  "similarity": 0.1127,
+  "nearest": [
+   "blind_v8",
+   "b11",
+   "¿Cómo lanzo un barrido de condiciones?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0546",
+  "similarity": 0.1765,
+  "nearest": [
+   "robustness_v8",
+   "e04",
+   "What does a scenario sweep job produce?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0547",
+  "similarity": 0.1905,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0548",
+  "similarity": 0.1846,
+  "nearest": [
+   "robustness_v8",
+   "e04",
+   "What does a scenario sweep job produce?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0549",
+  "similarity": 0.125,
+  "nearest": [
+   "robustness_v6",
+   "t33",
+   "¿Qué efectos tiene el tiempo muerto en un inversor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0550",
+  "similarity": 0.209,
+  "nearest": [
+   "robustness_v8",
+   "e04",
+   "What does a scenario sweep job produce?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0551",
+  "similarity": 0.1579,
+  "nearest": [
+   "f1_12",
+   "m03",
+   "El par nominal es 15 N·m y la velocidad nominal 200 rad/s."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0552",
+  "similarity": 0.1238,
+  "nearest": [
+   "f1_12",
+   "c03",
+   "Sweep the stock DC motor with PI over 50, 100 and 200 rad/s, 0.4 s each."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0553",
+  "similarity": 0.2391,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0554",
+  "similarity": 0.1585,
+  "nearest": [
+   "robustness_v8",
+   "e04",
+   "What does a scenario sweep job produce?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0555",
+  "similarity": 0.1231,
+  "nearest": [
+   "plan_a1",
+   "w09",
+   "¿Cómo genero un escenario del convertidor buck?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0556",
+  "similarity": 0.1324,
+  "nearest": [
+   "robustness_v8",
+   "e04",
+   "What does a scenario sweep job produce?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0557",
+  "similarity": 0.1504,
+  "nearest": [
+   "v3_sampling",
+   "v3r180",
+   "¿Dónde está la página de co-simulación con ANSYS Maxwell de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0558",
+  "similarity": 0.1505,
+  "nearest": [
+   "v3_sampling",
+   "v3r069",
+   "Where is SPADE's ANSYS Maxwell co-simulation page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0559",
+  "similarity": 0.3095,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0560",
+  "similarity": 0.25,
+  "nearest": [
+   "robustness_v8",
+   "e06",
+   "What is the PMSM / FOC page about?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0561",
+  "similarity": 0.1031,
+  "nearest": [
+   "platform",
+   "Q066-es-novice-typos",
+   "¿Me pudes explicar cómo usa una política automática el buck paso a paso?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0562",
+  "similarity": 0.1875,
+  "nearest": [
+   "robustness_v7",
+   "p04",
+   "Which job kind runs a PLECS sweep?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0563",
+  "similarity": 0.1098,
+  "nearest": [
+   "robustness_v8",
+   "s27",
+   "¿Dónde ajusto un modelo sustituto a un barrido de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0564",
+  "similarity": 0.1429,
+  "nearest": [
+   "robustness_v7",
+   "p04",
+   "Which job kind runs a PLECS sweep?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0565",
+  "similarity": 0.2105,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0566",
+  "similarity": 0.1644,
+  "nearest": [
+   "robustness_v8",
+   "s21",
+   "Where do I fit a surrogate model to a PLECS sweep?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0567",
+  "similarity": 0.1389,
+  "nearest": [
+   "robustness_v6",
+   "t33",
+   "¿Qué efectos tiene el tiempo muerto en un inversor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0568",
+  "similarity": 0.1406,
+  "nearest": [
+   "robustness_v7",
+   "p04",
+   "Which job kind runs a PLECS sweep?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0569",
+  "similarity": 0.102,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t1",
+   "puedo simular un motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0570",
+  "similarity": 0.11,
+  "nearest": [
+   "platform",
+   "Q157-en-expert-typos",
+   "Describe rovenance of generated edge preprocessing in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0571",
+  "similarity": 0.2759,
+  "nearest": [
+   "robustness_v8",
+   "s27",
+   "¿Dónde ajusto un modelo sustituto a un barrido de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0572",
+  "similarity": 0.191,
+  "nearest": [
+   "robustness_v8",
+   "s21",
+   "Where do I fit a surrogate model to a PLECS sweep?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0573",
+  "similarity": 0.1373,
+  "nearest": [
+   "blind_v8",
+   "b11",
+   "¿Cómo lanzo un barrido de condiciones?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0574",
+  "similarity": 0.0909,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0575",
+  "similarity": 0.1141,
+  "nearest": [
+   "platform",
+   "Q064",
+   "Describe si el objetivo del surrogate DAB equivale a validar el circuito en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0576",
+  "similarity": 0.1301,
+  "nearest": [
+   "v3_sampling",
+   "v3r076",
+   "Does SPADE simulate wind turbine generators?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0577",
+  "similarity": 0.2708,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0578",
+  "similarity": 0.2619,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0579",
+  "similarity": 0.1507,
+  "nearest": [
+   "robustness_v8",
+   "e09",
+   "¿Qué hace el trabajo de descarga de FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0580",
+  "similarity": 0.1321,
+  "nearest": [
+   "platform_test",
+   "Q176-en-expert-clean",
+   "Walk me through the launch-claim guardrail in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0581",
+  "similarity": 0.1765,
+  "nearest": [
+   "robustness_v8",
+   "e09",
+   "¿Qué hace el trabajo de descarga de FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0582",
+  "similarity": 0.1231,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0583",
+  "similarity": 0.2099,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0584",
+  "similarity": 0.3448,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0585",
+  "similarity": 0.1791,
+  "nearest": [
+   "robustness_v8",
+   "e09",
+   "¿Qué hace el trabajo de descarga de FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0586",
+  "similarity": 0.1892,
+  "nearest": [
+   "platform",
+   "Q200-en-expert-clean",
+   "Test equality for an inclusive tuning requirement."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0587",
+  "similarity": 0.0896,
+  "nearest": [
+   "robustness_v1",
+   "v04",
+   "¿Qué puedo simular en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0588",
+  "similarity": 0.1071,
+  "nearest": [
+   "robustness_v7",
+   "p05",
+   "Which assistant tool launches a tuning job?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0589",
+  "similarity": 0.2826,
+  "nearest": [
+   "robustness_v8",
+   "e12",
+   "¿Qué hace el trabajo de entrenamiento de clasificadores?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0590",
+  "similarity": 0.1,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0591",
+  "similarity": 0.1791,
+  "nearest": [
+   "robustness_v8",
+   "e09",
+   "¿Qué hace el trabajo de descarga de FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0592",
+  "similarity": 0.1957,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0593",
+  "similarity": 0.1037,
+  "nearest": [
+   "platform_test",
+   "Q016-es-novice-clean",
+   "Quiero entender cómo sigue la app el proceso en segundo plano y sus estados."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0594",
+  "similarity": 0.1413,
+  "nearest": [
+   "robustness_v7",
+   "n04",
+   "Does SPADE have a mobile app?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0595",
+  "similarity": 0.3191,
+  "nearest": [
+   "conversations_2026_12",
+   "cv19/t1",
+   "qué es la envolvente de entrenamiento?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0596",
+  "similarity": 0.2286,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0597",
+  "similarity": 0.2152,
+  "nearest": [
+   "blind_v8",
+   "b12",
+   "¿Cómo veo la curva de entrenamiento de un agente RL?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0598",
+  "similarity": 0.1469,
+  "nearest": [
+   "platform_test",
+   "Q125-en-expert-clean",
+   "Walk me through custom training from request validation to candidate persistence in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0599",
+  "similarity": 0.2432,
+  "nearest": [
+   "blind_v8",
+   "b12",
+   "¿Cómo veo la curva de entrenamiento de un agente RL?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0600",
+  "similarity": 0.1333,
+  "nearest": [
+   "platform",
+   "Q105-en-novice-clean",
+   "Can you explain how the two training options pick a control move?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0601",
+  "similarity": 0.1892,
+  "nearest": [
+   "conversations_2026_12",
+   "cv19/t1",
+   "qué es la envolvente de entrenamiento?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0602",
+  "similarity": 0.3175,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0603",
+  "similarity": 0.1974,
+  "nearest": [
+   "blind_v8",
+   "b12",
+   "¿Cómo veo la curva de entrenamiento de un agente RL?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0604",
+  "similarity": 0.1466,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0605",
+  "similarity": 0.3556,
+  "nearest": [
+   "robustness_v8",
+   "s26",
+   "¿Cómo entreno un agente DDPG en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0606",
+  "similarity": 0.1571,
+  "nearest": [
+   "robustness_v8",
+   "s20",
+   "How do I train a reinforcement learning agent on the DC motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0607",
+  "similarity": 0.2826,
+  "nearest": [
+   "robustness_v8",
+   "e12",
+   "¿Qué hace el trabajo de entrenamiento de clasificadores?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0608",
+  "similarity": 0.1,
+  "nearest": [
+   "f1_11",
+   "q02",
+   "What does the Tuning Studio page do?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0609",
+  "similarity": 0.1212,
+  "nearest": [
+   "blind_v8",
+   "b12",
+   "¿Cómo veo la curva de entrenamiento de un agente RL?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0610",
+  "similarity": 0.1429,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0611",
+  "similarity": 0.1496,
+  "nearest": [
+   "robustness_v7",
+   "p15",
+   "¿Qué tipo de trabajo entrena un clasificador en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0612",
+  "similarity": 0.2522,
+  "nearest": [
+   "blind_v8",
+   "b10",
+   "How do I compare the classical controller with a trained RL policy?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0613",
+  "similarity": 0.2364,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0614",
+  "similarity": 0.2424,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0615",
+  "similarity": 0.2133,
+  "nearest": [
+   "robustness_v8",
+   "s27",
+   "¿Dónde ajusto un modelo sustituto a un barrido de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0616",
+  "similarity": 0.1858,
+  "nearest": [
+   "platform",
+   "Q095-en-expert-clean",
+   "Walk me through native buck surrogate model families in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0617",
+  "similarity": 0.1954,
+  "nearest": [
+   "robustness_v8",
+   "s27",
+   "¿Dónde ajusto un modelo sustituto a un barrido de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0618",
+  "similarity": 0.1043,
+  "nearest": [
+   "platform",
+   "Q087-en-novice-clean",
+   "Can you explain whether I need a compiler to use the bundled example plant?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0619",
+  "similarity": 0.2235,
+  "nearest": [
+   "robustness_v8",
+   "s27",
+   "¿Dónde ajusto un modelo sustituto a un barrido de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0620",
+  "similarity": 0.1447,
+  "nearest": [
+   "robustness_v8",
+   "s21",
+   "Where do I fit a surrogate model to a PLECS sweep?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0621",
+  "similarity": 0.1905,
+  "nearest": [
+   "robustness_v8",
+   "s27",
+   "¿Dónde ajusto un modelo sustituto a un barrido de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0622",
+  "similarity": 0.1593,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0623",
+  "similarity": 0.1512,
+  "nearest": [
+   "robustness_v8",
+   "s27",
+   "¿Dónde ajusto un modelo sustituto a un barrido de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0624",
+  "similarity": 0.1622,
+  "nearest": [
+   "robustness_v8",
+   "s21",
+   "Where do I fit a surrogate model to a PLECS sweep?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0625",
+  "similarity": 0.2759,
+  "nearest": [
+   "robustness_v8",
+   "s27",
+   "¿Dónde ajusto un modelo sustituto a un barrido de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0626",
+  "similarity": 0.191,
+  "nearest": [
+   "robustness_v8",
+   "s21",
+   "Where do I fit a surrogate model to a PLECS sweep?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0627",
+  "similarity": 0.1528,
+  "nearest": [
+   "platform_test",
+   "Q070-es-novice-typos",
+   "Indícame cuándo el ajuste de lo puentes es una predicción."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0628",
+  "similarity": 0.1552,
+  "nearest": [
+   "robustness_v7",
+   "s08",
+   "How do I see the signals of a finished run?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0629",
+  "similarity": 0.1205,
+  "nearest": [
+   "v3_sampling",
+   "v3r222",
+   "¿Dónde traigo un modelo de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0630",
+  "similarity": 0.1212,
+  "nearest": [
+   "platform_test",
+   "Q054-en-novice-clean",
+   "Can you explain how the simulated capacitor can degrade?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0631",
+  "similarity": 0.3889,
+  "nearest": [
+   "robustness_v8",
+   "e12",
+   "¿Qué hace el trabajo de entrenamiento de clasificadores?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0632",
+  "similarity": 0.1887,
+  "nearest": [
+   "conversations_2026_12",
+   "cv10/t1",
+   "fine, what's the closest thing?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0633",
+  "similarity": 0.3133,
+  "nearest": [
+   "robustness_v8",
+   "e12",
+   "¿Qué hace el trabajo de entrenamiento de clasificadores?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0634",
+  "similarity": 0.1918,
+  "nearest": [
+   "robustness_v8",
+   "s24",
+   "How do I run a fault classifier on a file I uploaded?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0635",
+  "similarity": 0.3636,
+  "nearest": [
+   "robustness_v8",
+   "e12",
+   "¿Qué hace el trabajo de entrenamiento de clasificadores?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0636",
+  "similarity": 0.1239,
+  "nearest": [
+   "platform",
+   "Q105-en-novice-clean",
+   "Can you explain how the two training options pick a control move?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0637",
+  "similarity": 0.3103,
+  "nearest": [
+   "robustness_v8",
+   "e12",
+   "¿Qué hace el trabajo de entrenamiento de clasificadores?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0638",
+  "similarity": 0.1341,
+  "nearest": [
+   "robustness_v7",
+   "s09",
+   "Where do I check which classifier is promoted?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0639",
+  "similarity": 0.3506,
+  "nearest": [
+   "robustness_v8",
+   "e12",
+   "¿Qué hace el trabajo de entrenamiento de clasificadores?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0640",
+  "similarity": 0.1132,
+  "nearest": [
+   "blind_v8",
+   "b10",
+   "How do I compare the classical controller with a trained RL policy?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0641",
+  "similarity": 0.3151,
+  "nearest": [
+   "robustness_v7",
+   "p15",
+   "¿Qué tipo de trabajo entrena un clasificador en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0642",
+  "similarity": 0.0991,
+  "nearest": [
+   "platform_test",
+   "Q127-en-expert-typos",
+   "Describe ault classification windows versus forecast target windows in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0643",
+  "similarity": 0.3421,
+  "nearest": [
+   "robustness_v8",
+   "e12",
+   "¿Qué hace el trabajo de entrenamiento de clasificadores?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0644",
+  "similarity": 0.25,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0645",
+  "similarity": 0.2619,
+  "nearest": [
+   "robustness_v8",
+   "e12",
+   "¿Qué hace el trabajo de entrenamiento de clasificadores?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0646",
+  "similarity": 0.1687,
+  "nearest": [
+   "blind_v8",
+   "b10",
+   "How do I compare the classical controller with a trained RL policy?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0647",
+  "similarity": 0.1264,
+  "nearest": [
+   "f1_11",
+   "i05",
+   "Simula el motor DC de stock con una falla de pista externa de severidad 2 y entrena un clasificador con eso."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0648",
+  "similarity": 0.1067,
+  "nearest": [
+   "f1_11",
+   "m05",
+   "Simulate a motor."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0649",
+  "similarity": 0.2667,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0650",
+  "similarity": 0.25,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0651",
+  "similarity": 0.2273,
+  "nearest": [
+   "platform",
+   "Q087",
+   "Explica la descarga de FMU de referencia frente a compilar Modelica."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0652",
+  "similarity": 0.2241,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0653",
+  "similarity": 0.1757,
+  "nearest": [
+   "robustness_v8",
+   "e09",
+   "¿Qué hace el trabajo de descarga de FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0654",
+  "similarity": 0.1091,
+  "nearest": [
+   "platform_test",
+   "Q165-en-novice-clean",
+   "Can you explain where the app puts together my filtered alert download?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0655",
+  "similarity": 0.1972,
+  "nearest": [
+   "robustness_v8",
+   "e09",
+   "¿Qué hace el trabajo de descarga de FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0656",
+  "similarity": 0.125,
+  "nearest": [
+   "platform_test",
+   "Q049-en-expert-clean",
+   "Expose a dq magnitude column in the PMSM CSV download."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0657",
+  "similarity": 0.2373,
+  "nearest": [
+   "robustness_v8",
+   "e09",
+   "¿Qué hace el trabajo de descarga de FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0658",
+  "similarity": 0.16,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0659",
+  "similarity": 0.1529,
+  "nearest": [
+   "platform",
+   "Q109",
+   "Permite descargar las filas de evaluación RL en CSV."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0660",
+  "similarity": 0.254,
+  "nearest": [
+   "plan_a1",
+   "w02",
+   "How can I download the C2000 kit of a trained model?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0661",
+  "similarity": 0.2651,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0662",
+  "similarity": 0.2609,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0663",
+  "similarity": 0.1961,
+  "nearest": [
+   "robustness_v8",
+   "e09",
+   "¿Qué hace el trabajo de descarga de FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0664",
+  "similarity": 0.1489,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0665",
+  "similarity": 0.1383,
+  "nearest": [
+   "plan_a1",
+   "w11",
+   "¿Dónde filtro los modelos entrenados por plataforma?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0666",
+  "similarity": 0.1236,
+  "nearest": [
+   "v3_sampling",
+   "v3r077",
+   "Where is the efficiency map of the PMG 132 in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0667",
+  "similarity": 0.1667,
+  "nearest": [
+   "platform",
+   "Q088-es-expert-typos",
+   "Muesra la huella del FMU en la etapa de verificación"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0668",
+  "similarity": 0.2222,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0669",
+  "similarity": 0.1714,
+  "nearest": [
+   "platform",
+   "Q088-es-expert-typos",
+   "Muesra la huella del FMU en la etapa de verificación"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0670",
+  "similarity": 0.2283,
+  "nearest": [
+   "platform_test",
+   "Q085-en-expert-clean",
+   "Where and how does SPADE implement the FMU verification job and stale-evidence checks?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0671",
+  "similarity": 0.131,
+  "nearest": [
+   "platform",
+   "Q088-es-expert-typos",
+   "Muesra la huella del FMU en la etapa de verificación"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0672",
+  "similarity": 0.1667,
+  "nearest": [
+   "platform",
+   "Q088-en-expert-clean",
+   "Show the source FMU hash in the verification stage."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0673",
+  "similarity": 0.2405,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0674",
+  "similarity": 0.3125,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0675",
+  "similarity": 0.1375,
+  "nearest": [
+   "platform",
+   "Q088-es-expert-typos",
+   "Muesra la huella del FMU en la etapa de verificación"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0676",
+  "similarity": 0.1757,
+  "nearest": [
+   "platform",
+   "Q088-en-expert-clean",
+   "Show the source FMU hash in the verification stage."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0677",
+  "similarity": 0.1485,
+  "nearest": [
+   "platform_test",
+   "Q097-es-expert-typos",
+   "Describe el roposito de verificar determinismo de un entorno en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0678",
+  "similarity": 0.0811,
+  "nearest": [
+   "robustness_v6",
+   "k16",
+   "Run our own DC motor in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0679",
+  "similarity": 0.2651,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0680",
+  "similarity": 0.2609,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0681",
+  "similarity": 0.1569,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0682",
+  "similarity": 0.1667,
+  "nearest": [
+   "platform_test",
+   "Q085-en-expert-clean",
+   "Where and how does SPADE implement the FMU verification job and stale-evidence checks?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0683",
+  "similarity": 0.1654,
+  "nearest": [
+   "r4_explain_first",
+   "r4q10",
+   "¿Qué verificaciones hace PLECS Plant Studio antes de publicar una FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0684",
+  "similarity": 0.1533,
+  "nearest": [
+   "r4_explain_first",
+   "r4q04",
+   "What checks does PLECS Plant Studio run before publishing an FMU?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0685",
+  "similarity": 0.2286,
+  "nearest": [
+   "conversations_2026_12",
+   "cv15/t1",
+   "qué es un worker?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0686",
+  "similarity": 0.5,
+  "nearest": [
+   "robustness_v8",
+   "e05",
+   "What does the worker self-test check?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0687",
+  "similarity": 0.0964,
+  "nearest": [
+   "platform_test",
+   "Q048-es-novice-clean",
+   "Prueba que el reparto eficiente usa la corriente total pedida."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0688",
+  "similarity": 0.383,
+  "nearest": [
+   "robustness_v8",
+   "e05",
+   "What does the worker self-test check?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0689",
+  "similarity": 0.101,
+  "nearest": [
+   "platform",
+   "Q100-es-novice-clean",
+   "Muestra qué partes formaron la nota tras un movimiento."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0690",
+  "similarity": 0.2432,
+  "nearest": [
+   "robustness_v8",
+   "e05",
+   "What does the worker self-test check?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0691",
+  "similarity": 0.2346,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0692",
+  "similarity": 0.3276,
+  "nearest": [
+   "robustness_v8",
+   "e05",
+   "What does the worker self-test check?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0693",
+  "similarity": 0.1059,
+  "nearest": [
+   "platform",
+   "Q200",
+   "Prueba igualdad para un requisito de ajuste inclusivo."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0694",
+  "similarity": 0.3279,
+  "nearest": [
+   "robustness_v8",
+   "e05",
+   "What does the worker self-test check?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0695",
+  "similarity": 0.1138,
+  "nearest": [
+   "platform_test",
+   "Q016",
+   "¿Dónde se implementa en SPADE el ciclo de vida del worker local y la validación de estados?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0696",
+  "similarity": 0.1429,
+  "nearest": [
+   "robustness_v8",
+   "e05",
+   "What does the worker self-test check?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0697",
+  "similarity": 0.0899,
+  "nearest": [
+   "blind_v8",
+   "b11",
+   "¿Cómo lanzo un barrido de condiciones?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0698",
+  "similarity": 0.2222,
+  "nearest": [
+   "robustness_v8",
+   "e05",
+   "What does the worker self-test check?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0699",
+  "similarity": 0.1176,
+  "nearest": [
+   "platform",
+   "Q074-es-novice-clean",
+   "¿Me ayudas a entender cómo se convierte una respuesta fallida del circuito en un mensaje?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0700",
+  "similarity": 0.2308,
+  "nearest": [
+   "robustness_v8",
+   "e05",
+   "What does the worker self-test check?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0701",
+  "similarity": 0.1119,
+  "nearest": [
+   "platform_test",
+   "Q130-es-novice-clean",
+   "Prueba que el despliegue lee la tasa de muestreo guardada cuando existe."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0702",
+  "similarity": 0.1905,
+  "nearest": [
+   "platform_test",
+   "Q189-en-novice-clean",
+   "Test that the local model address works without an HTTP prefix."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0703",
+  "similarity": 0.2222,
+  "nearest": [
+   "conversations_2026_12",
+   "cv16/t0",
+   "qué es el MTPA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0704",
+  "similarity": 0.2,
+  "nearest": [
+   "conversations_2026_12",
+   "cv05/t1",
+   "what is a config hash?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0705",
+  "similarity": 0.1034,
+  "nearest": [
+   "platform",
+   "Q066-es-novice-typos",
+   "¿Me pudes explicar cómo usa una política automática el buck paso a paso?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0706",
+  "similarity": 0.1622,
+  "nearest": [
+   "robustness_v7",
+   "s13",
+   "How do I acknowledge an alert?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0707",
+  "similarity": 0.1633,
+  "nearest": [
+   "v3_sampling",
+   "v3r222",
+   "¿Dónde traigo un modelo de PLECS?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0708",
+  "similarity": 0.0938,
+  "nearest": [
+   "v3_sampling",
+   "v3r025",
+   "Give me a quick buck converter simulation."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0709",
+  "similarity": 0.2,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0710",
+  "similarity": 0.3019,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0711",
+  "similarity": 0.1094,
+  "nearest": [
+   "robustness_v6",
+   "t33",
+   "¿Qué efectos tiene el tiempo muerto en un inversor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0712",
+  "similarity": 0.1268,
+  "nearest": [
+   "platform",
+   "Q200-en-expert-clean",
+   "Test equality for an inclusive tuning requirement."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0713",
+  "similarity": 0.1146,
+  "nearest": [
+   "platform",
+   "Q034-es-expert-typos",
+   "Describe la alibración solo sana y sus límites de evidencia en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0714",
+  "similarity": 0.1039,
+  "nearest": [
+   "f1_11",
+   "q04",
+   "Which controllers can I use with the PMSM plant in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0715",
+  "similarity": 0.3056,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0716",
+  "similarity": 0.2717,
+  "nearest": [
+   "v3_sampling",
+   "v3r085",
+   "What is the difference between peak and RMS phase voltage?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0717",
+  "similarity": 0.1364,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0718",
+  "similarity": 0.08,
+  "nearest": [
+   "platform_test",
+   "Q182-en-novice-clean",
+   "Could you help me figure out how the assistant decides what model address to use?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0719",
+  "similarity": 0.1456,
+  "nearest": [
+   "v3_sampling",
+   "v3r188",
+   "¿Dónde está el mapa de eficiencia del PMG 132 en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0720",
+  "similarity": 0.1398,
+  "nearest": [
+   "robustness_v7",
+   "n04",
+   "Does SPADE have a mobile app?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0721",
+  "similarity": 0.1212,
+  "nearest": [
+   "conversations_2026_12",
+   "cv16/t0",
+   "qué es el MTPA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0722",
+  "similarity": 0.1136,
+  "nearest": [
+   "conversations_2026_12",
+   "cv05/t1",
+   "what is a config hash?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0723",
+  "similarity": 0.119,
+  "nearest": [
+   "v3_sampling",
+   "v3r216",
+   "Explica cómo un convertidor boost eleva la tensión."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0724",
+  "similarity": 0.1161,
+  "nearest": [
+   "platform_test",
+   "Q176-en-expert-clean",
+   "Walk me through the launch-claim guardrail in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0725",
+  "similarity": 0.0833,
+  "nearest": [
+   "platform",
+   "Q100-es-novice-clean",
+   "Muestra qué partes formaron la nota tras un movimiento."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0726",
+  "similarity": 0.0723,
+  "nearest": [
+   "v3_sampling",
+   "v3r025",
+   "Give me a quick buck converter simulation."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0727",
+  "similarity": 0.2,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0728",
+  "similarity": 0.2222,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0729",
+  "similarity": 0.0886,
+  "nearest": [
+   "robustness_v6",
+   "t33",
+   "¿Qué efectos tiene el tiempo muerto en un inversor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0730",
+  "similarity": 0.1053,
+  "nearest": [
+   "platform_test",
+   "Q194-en-expert-clean",
+   "What should I know about tuning objectives versus per-condition requirements?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0731",
+  "similarity": 0.0857,
+  "nearest": [
+   "robustness_v1",
+   "v04",
+   "¿Qué puedo simular en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0732",
+  "similarity": 0.075,
+  "nearest": [
+   "robustness_v6",
+   "k16",
+   "Run our own DC motor in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0733",
+  "similarity": 0.3056,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0734",
+  "similarity": 0.0769,
+  "nearest": [
+   "platform",
+   "Q077-en-expert-clean",
+   "What should I know about fake-engine tests versus real PLECS validation?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0735",
+  "similarity": 0.1474,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0736",
+  "similarity": 0.125,
+  "nearest": [
+   "robustness_v7",
+   "s13",
+   "How do I acknowledge an alert?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0737",
+  "similarity": 0.1298,
+  "nearest": [
+   "v3_sampling",
+   "v3r180",
+   "¿Dónde está la página de co-simulación con ANSYS Maxwell de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0738",
+  "similarity": 0.1275,
+  "nearest": [
+   "robustness_v7",
+   "n04",
+   "Does SPADE have a mobile app?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0739",
+  "similarity": 0.4407,
+  "nearest": [
+   "r4_explain_first",
+   "r4o08",
+   "¿Qué ofrece SPADE para el diagnóstico de fallas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0740",
+  "similarity": 0.3333,
+  "nearest": [
+   "r4_explain_first",
+   "r4o02",
+   "What does SPADE offer for fault diagnosis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0741",
+  "similarity": 0.3056,
+  "nearest": [
+   "r4_explain_first",
+   "r4o08",
+   "¿Qué ofrece SPADE para el diagnóstico de fallas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0742",
+  "similarity": 0.25,
+  "nearest": [
+   "r4_explain_first",
+   "r4o02",
+   "What does SPADE offer for fault diagnosis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0743",
+  "similarity": 0.2785,
+  "nearest": [
+   "r4_explain_first",
+   "r4o08",
+   "¿Qué ofrece SPADE para el diagnóstico de fallas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0744",
+  "similarity": 0.1646,
+  "nearest": [
+   "r4_explain_first",
+   "r4o02",
+   "What does SPADE offer for fault diagnosis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0745",
+  "similarity": 0.3788,
+  "nearest": [
+   "r4_explain_first",
+   "r4o08",
+   "¿Qué ofrece SPADE para el diagnóstico de fallas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0746",
+  "similarity": 0.2,
+  "nearest": [
+   "r4_explain_first",
+   "r4o02",
+   "What does SPADE offer for fault diagnosis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0747",
+  "similarity": 0.3594,
+  "nearest": [
+   "r4_explain_first",
+   "r4o08",
+   "¿Qué ofrece SPADE para el diagnóstico de fallas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0748",
+  "similarity": 0.3016,
+  "nearest": [
+   "r4_explain_first",
+   "r4o02",
+   "What does SPADE offer for fault diagnosis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0749",
+  "similarity": 0.2561,
+  "nearest": [
+   "robustness_v3",
+   "p01",
+   "Simula el motor DC con una falla de rodamiento en la pista externa."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0750",
+  "similarity": 0.1429,
+  "nearest": [
+   "conversations_2026_12",
+   "cv09/t0",
+   "can spade detect a bearing faul?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0751",
+  "similarity": 0.2651,
+  "nearest": [
+   "r4_explain_first",
+   "r4o08",
+   "¿Qué ofrece SPADE para el diagnóstico de fallas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0752",
+  "similarity": 0.1529,
+  "nearest": [
+   "r4_explain_first",
+   "r4o02",
+   "What does SPADE offer for fault diagnosis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0753",
+  "similarity": 0.3214,
+  "nearest": [
+   "r4_explain_first",
+   "r4o08",
+   "¿Qué ofrece SPADE para el diagnóstico de fallas?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0754",
+  "similarity": 0.1786,
+  "nearest": [
+   "r4_explain_first",
+   "r4o02",
+   "What does SPADE offer for fault diagnosis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0755",
+  "similarity": 0.125,
+  "nearest": [
+   "platform_test",
+   "Q046",
+   "Describe la función del círculo de límite de corriente PMSM en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0756",
+  "similarity": 0.1786,
+  "nearest": [
+   "platform",
+   "Q031-en-novice-clean",
+   "I'd like to understand why a bearing fault appears in both motor current and vibration."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0757",
+  "similarity": 0.2449,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0758",
+  "similarity": 0.25,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0759",
+  "similarity": 0.1515,
+  "nearest": [
+   "robustness_v7",
+   "p11",
+   "¿Qué página de SPADE exporta modelos a la ESP32?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0760",
+  "similarity": 0.2558,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0761",
+  "similarity": 0.1605,
+  "nearest": [
+   "platform",
+   "Q058",
+   "Añade una exportación separada de la referencia VSC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0762",
+  "similarity": 0.0968,
+  "nearest": [
+   "platform_test",
+   "Q098-en-novice-typos",
+   "Lt me save the example for opening this plant as a Python file."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0763",
+  "similarity": 0.2405,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0764",
+  "similarity": 0.3333,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0765",
+  "similarity": 0.1299,
+  "nearest": [
+   "robustness_v7",
+   "p11",
+   "¿Qué página de SPADE exporta modelos a la ESP32?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0766",
+  "similarity": 0.1143,
+  "nearest": [
+   "platform_test",
+   "Q194-en-expert-clean",
+   "What should I know about tuning objectives versus per-condition requirements?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0767",
+  "similarity": 0.2262,
+  "nearest": [
+   "robustness_v7",
+   "p15",
+   "¿Qué tipo de trabajo entrena un clasificador en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0768",
+  "similarity": 0.2206,
+  "nearest": [
+   "robustness_v8",
+   "s24",
+   "How do I run a fault classifier on a file I uploaded?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0769",
+  "similarity": 0.1512,
+  "nearest": [
+   "robustness_v8",
+   "e11",
+   "¿Qué límites declara SPADE para la Raspberry Pi 5?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0770",
+  "similarity": 0.1489,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0771",
+  "similarity": 0.12,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0772",
+  "similarity": 0.2558,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0773",
+  "similarity": 0.1429,
+  "nearest": [
+   "robustness_v7",
+   "p15",
+   "¿Qué tipo de trabajo entrena un clasificador en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0774",
+  "similarity": 0.134,
+  "nearest": [
+   "robustness_v7",
+   "n04",
+   "Does SPADE have a mobile app?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0775",
+  "similarity": 0.2208,
+  "nearest": [
+   "robustness_v8",
+   "e11",
+   "¿Qué límites declara SPADE para la Raspberry Pi 5?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0776",
+  "similarity": 0.2381,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0777",
+  "similarity": 0.1512,
+  "nearest": [
+   "robustness_v7",
+   "s16",
+   "¿Cómo descargo un modelo para la Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0778",
+  "similarity": 0.3333,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0779",
+  "similarity": 0.134,
+  "nearest": [
+   "robustness_v8",
+   "e11",
+   "¿Qué límites declara SPADE para la Raspberry Pi 5?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0780",
+  "similarity": 0.1728,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0781",
+  "similarity": 0.2159,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0782",
+  "similarity": 0.2899,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0783",
+  "similarity": 0.1951,
+  "nearest": [
+   "robustness_v8",
+   "e11",
+   "¿Qué límites declara SPADE para la Raspberry Pi 5?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0784",
+  "similarity": 0.2338,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0785",
+  "similarity": 0.1899,
+  "nearest": [
+   "robustness_v7",
+   "s16",
+   "¿Cómo descargo un modelo para la Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0786",
+  "similarity": 0.1628,
+  "nearest": [
+   "robustness_v7",
+   "s10",
+   "How do I download a model for the Raspberry Pi?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0787",
+  "similarity": 0.1512,
+  "nearest": [
+   "robustness_v8",
+   "e11",
+   "¿Qué límites declara SPADE para la Raspberry Pi 5?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0788",
+  "similarity": 0.2474,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0789",
+  "similarity": 0.1111,
+  "nearest": [
+   "platform_test",
+   "Q182-es-novice-clean",
+   "¿Me ayudas a entender cómo decide el asistente qué dirección de modelo usar?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0790",
+  "similarity": 0.0896,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0791",
+  "similarity": 0.1301,
+  "nearest": [
+   "platform",
+   "Q083-es-novice-clean",
+   "¿Me ayudas a entender cómo descubro si el modelo importado sirve en mi computadora?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0792",
+  "similarity": 0.0935,
+  "nearest": [
+   "platform_test",
+   "Q183-en-novice-clean",
+   "Can you explain where the app checks if the model fits in graphics memory?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0793",
+  "similarity": 0.1515,
+  "nearest": [
+   "platform",
+   "Q058",
+   "Añade una exportación separada de la referencia VSC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0794",
+  "similarity": 0.2143,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0795",
+  "similarity": 0.1159,
+  "nearest": [
+   "robustness_v8",
+   "s31",
+   "¿Cómo exporto un modelo al C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0796",
+  "similarity": 0.15,
+  "nearest": [
+   "platform_test",
+   "Q035-en-expert-clean",
+   "Walk me through typed scenario records and Parquet export in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0797",
+  "similarity": 0.1605,
+  "nearest": [
+   "platform",
+   "Q058",
+   "Añade una exportación separada de la referencia VSC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0798",
+  "similarity": 0.1053,
+  "nearest": [
+   "platform",
+   "Q087-en-novice-clean",
+   "Can you explain whether I need a compiler to use the bundled example plant?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0799",
+  "similarity": 0.1558,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0800",
+  "similarity": 0.1414,
+  "nearest": [
+   "platform",
+   "Q156-en-expert-clean",
+   "Trace the C2000 float32 export route and time budget in the current SPADE code."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0801",
+  "similarity": 0.1392,
+  "nearest": [
+   "platform",
+   "Q058",
+   "Añade una exportación separada de la referencia VSC."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0802",
+  "similarity": 0.1504,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0803",
+  "similarity": 0.0702,
+  "nearest": [
+   "platform_test",
+   "Q042-es-expert-typos",
+   "Rastrea la ube de comparación de leyes de control en el código actual de SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0804",
+  "similarity": 0.0746,
+  "nearest": [
+   "f1_11",
+   "m01",
+   "Simulate the PMSM for 0.2 s."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0805",
+  "similarity": 0.2857,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0806",
+  "similarity": 0.1217,
+  "nearest": [
+   "platform",
+   "Q156-en-expert-clean",
+   "Trace the C2000 float32 export route and time budget in the current SPADE code."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0807",
+  "similarity": 0.1591,
+  "nearest": [
+   "robustness_v8",
+   "s31",
+   "¿Cómo exporto un modelo al C2000?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0808",
+  "similarity": 0.0952,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0809",
+  "similarity": 0.1094,
+  "nearest": [
+   "robustness_v7",
+   "n11",
+   "¿Cómo exporto un controlador de SPADE a una FPGA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0810",
+  "similarity": 0.1009,
+  "nearest": [
+   "v3_sampling",
+   "v3r036",
+   "Tune the DC motor controller for a rise time of about 30 ms."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0811",
+  "similarity": 0.2286,
+  "nearest": [
+   "conversations_2026_12",
+   "cv16/t0",
+   "qué es el MTPA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0812",
+  "similarity": 0.1905,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0813",
+  "similarity": 0.1531,
+  "nearest": [
+   "platform_test",
+   "Q177",
+   "Explica el estado experimental del asistente frente a la versión."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0814",
+  "similarity": 0.1515,
+  "nearest": [
+   "v3_sampling",
+   "v3r079",
+   "How do I sync SPADE projects to the cloud?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0815",
+  "similarity": 0.1196,
+  "nearest": [
+   "platform",
+   "Q178-es-expert-typos",
+   "Pruea la conversión de velocidad del asistente."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0816",
+  "similarity": 0.1048,
+  "nearest": [
+   "platform_test",
+   "Q199-en-expert-clean",
+   "Add outcome counts to the assistant job-result summary."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0817",
+  "similarity": 0.1481,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0818",
+  "similarity": 0.2857,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0819",
+  "similarity": 0.1375,
+  "nearest": [
+   "platform",
+   "Q178-es-expert-typos",
+   "Pruea la conversión de velocidad del asistente."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0820",
+  "similarity": 0.1197,
+  "nearest": [
+   "platform_test",
+   "Q182-en-novice-clean",
+   "Could you help me figure out how the assistant decides what model address to use?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0821",
+  "similarity": 0.1484,
+  "nearest": [
+   "platform",
+   "Q195",
+   "Rastrea el flujo de propuesta y resultado de ajuste del asistente en el código actual de SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0822",
+  "similarity": 0.1414,
+  "nearest": [
+   "platform",
+   "Q195-en-expert-clean",
+   "Trace the assistant tuning proposal and result flow in the current SPADE code."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0823",
+  "similarity": 0.25,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0824",
+  "similarity": 0.24,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0825",
+  "similarity": 0.1667,
+  "nearest": [
+   "platform",
+   "Q178-es-expert-typos",
+   "Pruea la conversión de velocidad del asistente."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0826",
+  "similarity": 0.1587,
+  "nearest": [
+   "v3_sampling",
+   "v3r079",
+   "How do I sync SPADE projects to the cloud?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0827",
+  "similarity": 0.1391,
+  "nearest": [
+   "v3_sampling",
+   "v3r179",
+   "¿Cómo importo un modelo de Simulink en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0828",
+  "similarity": 0.113,
+  "nearest": [
+   "robustness_v7",
+   "n04",
+   "Does SPADE have a mobile app?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0829",
+  "similarity": 0.3171,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t0",
+   "hola, para qué sirve esto?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0830",
+  "similarity": 0.225,
+  "nearest": [
+   "robustness_v8",
+   "e02",
+   "What is the Algorithm Guide for?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0831",
+  "similarity": 0.1481,
+  "nearest": [
+   "robustness_v7",
+   "n07",
+   "¿Cómo conecto SPADE a un servidor OPC UA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0832",
+  "similarity": 0.1818,
+  "nearest": [
+   "robustness_v7",
+   "n01",
+   "How do I connect SPADE to an OPC UA server?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0833",
+  "similarity": 0.0897,
+  "nearest": [
+   "robustness_v7",
+   "n07",
+   "¿Cómo conecto SPADE a un servidor OPC UA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0834",
+  "similarity": 0.1071,
+  "nearest": [
+   "platform",
+   "Q087-en-novice-clean",
+   "Can you explain whether I need a compiler to use the bundled example plant?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0835",
+  "similarity": 0.1714,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0836",
+  "similarity": 0.3448,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0837",
+  "similarity": 0.1408,
+  "nearest": [
+   "robustness_v6",
+   "t33",
+   "¿Qué efectos tiene el tiempo muerto en un inversor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0838",
+  "similarity": 0.1532,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0839",
+  "similarity": 0.0984,
+  "nearest": [
+   "robustness_v1",
+   "v04",
+   "¿Qué puedo simular en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0840",
+  "similarity": 0.087,
+  "nearest": [
+   "robustness_v6",
+   "k16",
+   "Run our own DC motor in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0841",
+  "similarity": 0.125,
+  "nearest": [
+   "platform",
+   "Q178-es-expert-typos",
+   "Pruea la conversión de velocidad del asistente."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0842",
+  "similarity": 0.24,
+  "nearest": [
+   "robustness_v2",
+   "t09",
+   "What is the difference between a PI and a PID controller?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0843",
+  "similarity": 0.1486,
+  "nearest": [
+   "robustness_v7",
+   "n07",
+   "¿Cómo conecto SPADE a un servidor OPC UA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0844",
+  "similarity": 0.1591,
+  "nearest": [
+   "robustness_v8",
+   "s23",
+   "How do I export the alert log?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0845",
+  "similarity": 0.128,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0846",
+  "similarity": 0.1443,
+  "nearest": [
+   "v3_sampling",
+   "v3r071",
+   "How do I connect SPADE to LabVIEW?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0847",
+  "similarity": 0.16,
+  "nearest": [
+   "conversations_2026_12",
+   "cv16/t0",
+   "qué es el MTPA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0848",
+  "similarity": 0.2391,
+  "nearest": [
+   "v3_sampling",
+   "v3r078",
+   "What is SPADE's Hardware-in-the-Loop page?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0849",
+  "similarity": 0.1111,
+  "nearest": [
+   "v3_sampling",
+   "v3r182",
+   "¿Cómo conecto SPADE con LabVIEW?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0850",
+  "similarity": 0.1259,
+  "nearest": [
+   "platform_test",
+   "Q005-en-expert-clean",
+   "Walk me through the separation of host checks and Ollama placement in doctor in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0851",
+  "similarity": 0.093,
+  "nearest": [
+   "platform",
+   "Q094-es-expert-typos",
+   "Describe el uso uera de dominio de un surrogate buck en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0852",
+  "similarity": 0.0952,
+  "nearest": [
+   "r4_explain_first",
+   "r4o06",
+   "What does SPADE give me for deploying a model on a board?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0853",
+  "similarity": 0.1791,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0854",
+  "similarity": 0.193,
+  "nearest": [
+   "v3_sampling",
+   "v3r083",
+   "Does SPADE have a Modbus interface?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0855",
+  "similarity": 0.12,
+  "nearest": [
+   "v3_sampling",
+   "v3r194",
+   "¿SPADE tiene interfaz Modbus?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0856",
+  "similarity": 0.115,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0857",
+  "similarity": 0.1188,
+  "nearest": [
+   "platform_test",
+   "Q001",
+   "Describe la topología de navegación de Streamlit en SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0858",
+  "similarity": 0.1176,
+  "nearest": [
+   "platform",
+   "Q013-en-expert-clean",
+   "Describe the cooperative cancellation model in SPADE."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0859",
+  "similarity": 0.0909,
+  "nearest": [
+   "platform",
+   "Q050-es-novice-clean",
+   "Haz que el comando explique por qué todas las corridas salen normales."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0860",
+  "similarity": 0.087,
+  "nearest": [
+   "platform_test",
+   "Q026-en-expert-clean",
+   "What should I know about the meaning of the Euler spectral radius check?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0861",
+  "similarity": 0.1463,
+  "nearest": [
+   "v3_sampling",
+   "v3r182",
+   "¿Cómo conecto SPADE con LabVIEW?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0862",
+  "similarity": 0.2045,
+  "nearest": [
+   "v3_sampling",
+   "v3r071",
+   "How do I connect SPADE to LabVIEW?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0863",
+  "similarity": 0.1078,
+  "nearest": [
+   "robustness_v7",
+   "s15",
+   "¿Dónde reviso qué clasificador está promovido?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0864",
+  "similarity": 0.1261,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t2",
+   "does spade use that for the dc motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0865",
+  "similarity": 0.2333,
+  "nearest": [
+   "conversations_2026_12",
+   "cv16/t0",
+   "qué es el MTPA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0866",
+  "similarity": 0.2162,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0867",
+  "similarity": 0.1154,
+  "nearest": [
+   "v3_sampling",
+   "v3r182",
+   "¿Cómo conecto SPADE con LabVIEW?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0868",
+  "similarity": 0.1239,
+  "nearest": [
+   "platform_test",
+   "Q176-en-expert-clean",
+   "Walk me through the launch-claim guardrail in the repository."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0869",
+  "similarity": 0.1121,
+  "nearest": [
+   "platform_test",
+   "Q018-es-expert-typos",
+   "Añade un ampo copiable con el comando reproducible a Experiment Runs."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0870",
+  "similarity": 0.1078,
+  "nearest": [
+   "f1_11",
+   "q04",
+   "Which controllers can I use with the PMSM plant in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0871",
+  "similarity": 0.2078,
+  "nearest": [
+   "v3_sampling",
+   "v3r193",
+   "¿Dónde encuentro la herramienta de análisis EMI de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0872",
+  "similarity": 0.1515,
+  "nearest": [
+   "v3_sampling",
+   "v3r083",
+   "Does SPADE have a Modbus interface?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0873",
+  "similarity": 0.1316,
+  "nearest": [
+   "robustness_v6",
+   "t33",
+   "¿Qué efectos tiene el tiempo muerto en un inversor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0874",
+  "similarity": 0.1122,
+  "nearest": [
+   "v3_sampling",
+   "v3r081",
+   "What result did SPADE get for the 5 kW traction motor benchmark?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0875",
+  "similarity": 0.1364,
+  "nearest": [
+   "v3_sampling",
+   "v3r194",
+   "¿SPADE tiene interfaz Modbus?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0876",
+  "similarity": 0.1277,
+  "nearest": [
+   "platform",
+   "Q184-en-expert-typos",
+   "Describe CLI, GUI and tdio MCP interfaces in SPADE"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0877",
+  "similarity": 0.2895,
+  "nearest": [
+   "f1_12",
+   "q06",
+   "¿Qué diferencia hay entre dc_perm_ex_v1 y dc_perm_ex_v2?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0878",
+  "similarity": 0.0894,
+  "nearest": [
+   "platform",
+   "Q027-en-expert-clean",
+   "Trace DC response KPI calculation for a step command in the current SPADE code."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0879",
+  "similarity": 0.1579,
+  "nearest": [
+   "v3_sampling",
+   "v3r182",
+   "¿Cómo conecto SPADE con LabVIEW?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0880",
+  "similarity": 0.087,
+  "nearest": [
+   "platform",
+   "Q010-es-expert-typos",
+   "Prueba qe spade gui resuelve el archivo Streamlit distribuido."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0881",
+  "similarity": 0.1111,
+  "nearest": [
+   "robustness_v5",
+   "s03",
+   "¿Puedo cambiar el idioma de la interfaz?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0882",
+  "similarity": 0.2054,
+  "nearest": [
+   "platform",
+   "Q010-en-novice-typos",
+   "Ad a test so the command that opens the app keeps pointing to a real file."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0883",
+  "similarity": 0.3088,
+  "nearest": [
+   "robustness_v7",
+   "p10",
+   "¿En qué paquete están los entornos Gymnasium de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0884",
+  "similarity": 0.1905,
+  "nearest": [
+   "conversations_2026_12",
+   "cv06/t1",
+   "what's the d axis?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0885",
+  "similarity": 0.3226,
+  "nearest": [
+   "robustness_v7",
+   "p10",
+   "¿En qué paquete están los entornos Gymnasium de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0886",
+  "similarity": 0.1356,
+  "nearest": [
+   "conversations_2026_12",
+   "cv05/t0",
+   "how do I compare two experiments?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0887",
+  "similarity": 0.25,
+  "nearest": [
+   "robustness_v7",
+   "p10",
+   "¿En qué paquete están los entornos Gymnasium de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0888",
+  "similarity": 0.0968,
+  "nearest": [
+   "platform",
+   "Q087-en-novice-clean",
+   "Can you explain whether I need a compiler to use the bundled example plant?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0889",
+  "similarity": 0.3194,
+  "nearest": [
+   "robustness_v7",
+   "p10",
+   "¿En qué paquete están los entornos Gymnasium de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0890",
+  "similarity": 0.2857,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0891",
+  "similarity": 0.3,
+  "nearest": [
+   "robustness_v7",
+   "p10",
+   "¿En qué paquete están los entornos Gymnasium de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0892",
+  "similarity": 0.1382,
+  "nearest": [
+   "platform",
+   "Q004-en-novice-clean",
+   "I'd like to understand what I need to install to use the screens, imported plants or online models."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0893",
+  "similarity": 0.1707,
+  "nearest": [
+   "robustness_v7",
+   "p13",
+   "¿Qué plantas de SPADE aceptan el controlador MPC?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0894",
+  "similarity": 0.1038,
+  "nearest": [
+   "f1_11",
+   "q04",
+   "Which controllers can I use with the PMSM plant in SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0895",
+  "similarity": 0.274,
+  "nearest": [
+   "robustness_v7",
+   "p10",
+   "¿En qué paquete están los entornos Gymnasium de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0896",
+  "similarity": 0.0859,
+  "nearest": [
+   "platform",
+   "Q066-en-expert-clean",
+   "Trace buck reset and step via the native Gym environment in the current SPADE code."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0897",
+  "similarity": 0.2,
+  "nearest": [
+   "robustness_v7",
+   "p10",
+   "¿En qué paquete están los entornos Gymnasium de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0898",
+  "similarity": 0.0893,
+  "nearest": [
+   "f1_12",
+   "m04",
+   "Use the DPC controller."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0899",
+  "similarity": 0.2177,
+  "nearest": [
+   "r4_explain_first",
+   "r4o09",
+   "¿Qué puedo hacer con las herramientas de aprendizaje por refuerzo de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0900",
+  "similarity": 0.1892,
+  "nearest": [
+   "robustness_v8",
+   "s20",
+   "How do I train a reinforcement learning agent on the DC motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0901",
+  "similarity": 0.2059,
+  "nearest": [
+   "f1_12",
+   "n02",
+   "¿SPADE se conecta con un PLC Siemens S7 por Profinet?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0902",
+  "similarity": 0.1667,
+  "nearest": [
+   "v3_sampling",
+   "v3r071",
+   "How do I connect SPADE to LabVIEW?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0903",
+  "similarity": 0.1084,
+  "nearest": [
+   "plan_a1",
+   "w08",
+   "¿Dónde veo los formatos de datos que acepta SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0904",
+  "similarity": 0.1493,
+  "nearest": [
+   "v3_sampling",
+   "v3r083",
+   "Does SPADE have a Modbus interface?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0905",
+  "similarity": 0.2637,
+  "nearest": [
+   "robustness_v3",
+   "p03",
+   "Simula un motor de inducción de 5 kW con control V/f."
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0906",
+  "similarity": 0.3368,
+  "nearest": [
+   "robustness_v5",
+   "t30",
+   "How would you compare scalar V/f control with vector control for induction motors?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0907",
+  "similarity": 0.2468,
+  "nearest": [
+   "robustness_v7",
+   "n11",
+   "¿Cómo exporto un controlador de SPADE a una FPGA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0908",
+  "similarity": 0.3871,
+  "nearest": [
+   "robustness_v7",
+   "n05",
+   "How do I export a SPADE controller to an FPGA?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0909",
+  "similarity": 0.1163,
+  "nearest": [
+   "v3_sampling",
+   "v3r189",
+   "¿Qué es la página Hardware-in-the-Loop de SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0910",
+  "similarity": 0.1795,
+  "nearest": [
+   "robustness_v7",
+   "n04",
+   "Does SPADE have a mobile app?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0911",
+  "similarity": 0.1094,
+  "nearest": [
+   "v3_sampling",
+   "v3r183",
+   "¿Qué modelos de batería trae SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0912",
+  "similarity": 0.1026,
+  "nearest": [
+   "robustness_v5",
+   "s04",
+   "Is there a way to compare two runs side by side?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0913",
+  "similarity": 0.2444,
+  "nearest": [
+   "conversations_2026_12",
+   "cv11/t1",
+   "puedo simular un motor?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0914",
+  "similarity": 0.2857,
+  "nearest": [
+   "robustness_v1",
+   "v03",
+   "What can I simulate with SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0915",
+  "similarity": 0.3243,
+  "nearest": [
+   "robustness_v7",
+   "n10",
+   "¿SPADE tiene aplicación móvil?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0916",
+  "similarity": 0.3415,
+  "nearest": [
+   "robustness_v7",
+   "n04",
+   "Does SPADE have a mobile app?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0917",
+  "similarity": 0.2308,
+  "nearest": [
+   "v3_sampling",
+   "v3r182",
+   "¿Cómo conecto SPADE con LabVIEW?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0918",
+  "similarity": 0.1026,
+  "nearest": [
+   "f1_12",
+   "q03",
+   "What does the S-16 finding say about the DC plant integration?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0919",
+  "similarity": 0.1695,
+  "nearest": [
+   "robustness_v1",
+   "v04",
+   "¿Qué puedo simular en SPADE?"
+  ],
+  "near": false
+ },
+ {
+  "id": "cm-0920",
+  "similarity": 0.1528,
+  "nearest": [
+   "v3_sampling",
+   "v3r082",
+   "Where do I find the SPADE EMI analysis tool?"
+  ],
+  "near": false
+ }
+]

@@ -1,5 +1,7 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 1769 texts; banks: blind_v8, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
+# 1894 texts; banks: blind_v8, conversations_2026_12, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
+# Round 2026-12-18 T2.5 (added 2026-12-18): the 20 realistic conversations, one line per user turn (bank conversations_2026_12)
+# Hotfix v0.4.1 H5 (added 2026-12-18): the 60-question sample of the coverage matrix (bank coverage_v041, tests/assistant/coverage/sample_ids.json)
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -1769,7 +1771,6 @@ plan_a3	r11	Corre el motor DC estándar con PI a 1,1 veces la velocidad nominal.
 plan_a3	r12	Pon a girar el motor DC de stock con PI tres veces más rápido que su velocidad nominal.
 plan_a3	r13	Simula el motor DC de stock con PI a 250 rad/s con un cuarto del par nominal de carga.
 plan_a3	r14	Simula el motor DC estándar con PI al 70 % de su velocidad nominal durante 0,3 s.
-# Round 2026-12-18 T2.5 (added 2026-12-18): the 20 realistic conversations, one line per user turn (bank conversations_2026_12)
 conversations_2026_12	cv01/t0	hi, what can i do here
 conversations_2026_12	cv01/t1	ok so can it simulate a motor?
 conversations_2026_12	cv01/t2	what does PI mean in that answer?
@@ -1835,3 +1836,63 @@ conversations_2026_12	cv19/t2	y si mi motor gira a 350 rad/s?
 conversations_2026_12	cv20/t0	simula un convertidor boost de 24 a 48 V
 conversations_2026_12	cv20/t1	entonces qué convertidores tienes?
 conversations_2026_12	cv20/t2	qué significa promediado en el buck?
+coverage_v041	cm-0012	Can I see at a glance how many runs I have?
+coverage_v041	cm-0025	¿Dónde encuentro Experiment Runs en SPADE?
+coverage_v041	cm-0045	¿Qué necesito para usar la página del motor DC?
+coverage_v041	cm-0065	¿Puedo probar MTPA contra i_d = 0 en el PMSM?
+coverage_v041	cm-0072	I'm looking for the page for the permanent magnet machine with vector control, does SPADE have it?
+coverage_v041	cm-0080	Where do I find the VSC / DPC page in SPADE?
+coverage_v041	cm-0088	dont know how to use the VSC DCP page help
+coverage_v041	cm-0100	What are the requirements for the DC-DC Converters page?
+coverage_v041	cm-0105	como uso la pagina de convertidores DCDC buk
+coverage_v041	cm-0117	¿Qué necesito para usar PLECS Plant Studio?
+coverage_v041	cm-0135	¿Qué necesito para usar Tuning Studio?
+coverage_v041	cm-0148	I don't know how to use RL Lab, can you walk me through it?
+coverage_v041	cm-0156	Can I train a DQN agent on the DC motor?
+coverage_v041	cm-0175	¿Qué diferencia hay entre AI Diagnostics y Transfer Learning?
+coverage_v041	cm-0194	What's the difference between Edge Deployment and Model Registry?
+coverage_v041	cm-0204	Give me an example of using Transfer Learning.
+coverage_v041	cm-0225	¿Qué requisitos tiene el asistente?
+coverage_v041	cm-0241	¿En qué parte de la interfaz está Model Registry?
+coverage_v041	cm-0265	¿Qué diferencia hay entre la página de Monitoring y Alert History?
+coverage_v041	cm-0271	¿Qué es Alert History?
+coverage_v041	cm-0304	how do i use the documentaion page
+coverage_v041	cm-0316	What are the requirements for Algorithm Guide?
+coverage_v041	cm-0341	Busco la versión vieja y congelada del motor DC que copia a GEM tal cual, ¿existe en SPADE?
+coverage_v041	cm-0346	I don't know how to use the stock DC motor (dc_perm_ex_v2), can you walk me through it?
+coverage_v041	cm-0361	Oye, ¿para qué sirve la planta dc_pmg132_v1?
+coverage_v041	cm-0366	Give me an example of using the dc_pmg132_v1 plant.
+coverage_v041	cm-0383	Dame un ejemplo de uso de el motor PMG 132.
+coverage_v041	cm-0411	como uso el pmsm saliente
+coverage_v041	cm-0415	Oye, ¿para qué sirve la planta VSC con filtro L-C?
+coverage_v041	cm-0421	¿En qué parte de la interfaz está la planta VSC con filtro L-C?
+coverage_v041	cm-0433	Oye, ¿para qué sirve el buck síncrono promediado?
+coverage_v041	cm-0437	Dame un ejemplo de uso de el buck síncrono promediado.
+coverage_v041	cm-0455	Dame un ejemplo de uso de el controlador PI.
+coverage_v041	cm-0483	no se como usar el MCP lineal me ayudas
+coverage_v041	cm-0488	What's the DPC controller for?
+coverage_v041	cm-0514	What do I need to use FOC with MTPA?
+coverage_v041	cm-0537	no se como usar el foc con id cero me ayudas
+coverage_v041	cm-0553	¿Qué diferencia hay entre el barrido de escenarios y el trabajo de sintonía?
+coverage_v041	cm-0560	What is the PLECS sweep?
+coverage_v041	cm-0581	Dame un ejemplo de uso de el trabajo de sintonía.
+coverage_v041	cm-0607	¿Qué diferencia hay entre el entrenamiento de RL y el trabajo de sintonía?
+coverage_v041	cm-0623	¿Puedo crear una planta sustituta desde un barrido?
+coverage_v041	cm-0637	¿En qué parte de la interfaz está el entrenamiento de clasificador?
+coverage_v041	cm-0646	how do i use the clasifier training
+coverage_v041	cm-0665	¿Dónde está bajar los modelos ya compilados del otro simulador?
+coverage_v041	cm-0671	Dame un ejemplo de uso de la verificación de FMU.
+coverage_v041	cm-0696	Is it possible to check that the worker answers in SPADE?
+coverage_v041	cm-0711	¿Qué requisitos tiene PLECS?
+coverage_v041	cm-0733	¿Qué diferencia hay entre OpenModelica con FMU y PLECS?
+coverage_v041	cm-0748	What are the requirements for fault diagnosis?
+coverage_v041	cm-0758	What's the ESP32 export for?
+coverage_v041	cm-0761	Dame un ejemplo de uso de la exportación a ESP32.
+coverage_v041	cm-0784	What are the requirements for the Raspberry Pi 5 export?
+coverage_v041	cm-0793	¿Qué es la exportación a C2000?
+coverage_v041	cm-0828	I'm looking for use an online language model with my own key instead of the local one, does SPADE have it?
+coverage_v041	cm-0838	What do I need to use the MCP server?
+coverage_v041	cm-0861	como uso spade docter
+coverage_v041	cm-0875	¿Es posible abrir la interfaz en otro puerto en SPADE?
+coverage_v041	cm-0888	Can you show me a concrete example with the Gymnasium environments?
+coverage_v041	cm-0902	Can SPADE connect live to Simulink?
