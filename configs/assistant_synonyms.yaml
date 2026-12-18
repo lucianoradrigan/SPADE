@@ -19,7 +19,7 @@ entries:
                     en: [experiment history, run history, runs, job queue, compare runs]}
   dc_motor: {es: [Motor DC, motor de corriente continua, motor CC], en: [DC drive, direct current motor]}
   pmsm: {es: [PMSM / FOC, motor síncrono de imanes permanentes, control por orientación de campo], en: [permanent magnet synchronous motor, field oriented control]}
-  vsc_dpc: {es: [VSC / DPC, convertidor fuente de tensión, inversor de red, control directo de potencia], en: [voltage source converter, grid inverter, direct power control]}
+  vsc_dpc: {es: [VSC / DPC, convertidor fuente de tensión, inversor de red, control predictivo diferenciable], en: [voltage source converter, grid inverter, differentiable predictive control]}
   dcdc_converters: {es: [Convertidores DC-DC, convertidor reductor, convertidor buck], en: [buck converter, step-down converter, DAB]}
   plecs_plant_studio: {es: [Estudio de plantas PLECS, importar modelo PLECS, plantas PLECS, FMU], en: [PLECS import, PLECS model, surrogate plants]}
   tuning_studio: {es: [Estudio de sintonía, sintonizar controlador, ajuste de ganancias, sintonía], en: [controller tuning, gain tuning, tune controller]}
@@ -44,7 +44,7 @@ entries:
   # ---------------------------------------------------------------- controllers
   controller_PI: {es: [controlador PI, proporcional integral], en: [PI controller, proportional integral]}
   controller_MPC: {es: [control predictivo por modelo, MPC], en: [model predictive control]}
-  controller_DPC: {es: [control directo de potencia neuronal, DPC], en: [neural direct power control]}
+  controller_DPC: {es: [control predictivo diferenciable, control predictivo neuronal, DPC], en: [differentiable predictive control, neural DPC controller]}
   controller_FOC_MTPA: {es: [FOC con máximo par por amperio, MTPA], en: [maximum torque per ampere]}
   controller_FOC_naive: {es: [FOC con i_d = 0, FOC ingenuo], en: [zero d-axis current, i_d = 0]}
   # ---------------------------------------------------------------- job kinds
