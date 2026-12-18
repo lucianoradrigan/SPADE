@@ -29,7 +29,9 @@ def _version() -> str:
 def gui_command(port: int, host: str, browser: bool) -> list[str]:
     """The Streamlit command `spade gui` runs (a list: no shell, no quoting problems)."""
     return [sys.executable, "-m", "streamlit", "run", str(APP), "--server.port", str(port), "--server.address", host,
-            "--server.headless", "false" if browser else "true", "--browser.gatherUsageStats", "false"]
+            "--server.headless", "false" if browser else "true", "--browser.gatherUsageStats", "false",
+            # usability 2026-12 (U4): no Streamlit "Deploy" button (it offers Streamlit's cloud, not SPADE's edge deployment)
+            "--client.toolbarMode", "minimal"]
 
 
 def stale_pages_warning(viz_dir: Path = APP.parent, windows: bool | None = None) -> str | None:

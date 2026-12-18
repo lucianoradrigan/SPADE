@@ -32,3 +32,21 @@ def test_u2_the_assistant_status_is_in_plain_words():
     src = (Path(__file__).resolve().parents[1] / "src/driveflow/viz/views/assistant.py").read_text(encoding="utf-8")
     assert "experimental: it does not meet its own benchmarks yet" in src
     assert 'f" · status: {status}"' not in src  # the internal "F1.1 round-3 rule" wording is only in the help text
+
+
+def test_u3_the_sidebar_version_is_the_checkout_version():
+    import tomllib
+    from pathlib import Path
+
+    from driveflow.viz.adapters.workspace import workspace_status
+
+    root = Path(__file__).resolve().parents[1]
+    expected = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    assert workspace_status()["version"] == expected
+
+
+def test_u4_spade_gui_hides_streamlits_deploy_button():
+    from driveflow.spade_cli import gui_command
+
+    cmd = gui_command(8501, "127.0.0.1", False)
+    assert cmd[cmd.index("--client.toolbarMode") + 1] == "minimal"
