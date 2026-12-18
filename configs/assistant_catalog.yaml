@@ -389,6 +389,95 @@ entries:
     assistant_can_drive: false
     docs: [README.md]
 
+  # ------------------------------------------------------------------ features without a page of their own (hotfix v0.4.1, H6)
+  # The coverage matrix (tests/assistant/coverage) asks about them; they enter SPADE's map as kind "feature".
+  "feature:plecs":
+    kind: feature
+    title: "PLECS"
+    host_page: plecs_plant_studio
+    what: "PLECS Standalone (Plexim) as a source of external plants, in PLECS Plant Studio: RPC sweeps for datasets (needs PLECS installed, licensed and with RPC enabled on this computer) and FMUs exported from PLECS (Model Exchange runs without PLECS; Co-Simulation needs PLECS and its licence). Real PLECS has never been run in SPADE: these paths were tested only against a test double."
+    implemented_by: [driveflow.integrations.plecs, driveflow.viz.views.plecs_plant_studio]
+    assistant_can_drive: false
+    docs: [docs/VALIDATION_SUMMARY.md]
+  "feature:openmodelica_fmu":
+    kind: feature
+    title: "OpenModelica FMU plants"
+    host_page: plecs_plant_studio
+    what: "OpenModelica FMUs (FMI 2.0 Co-Simulation, run with fmpy, the [fmu] extra) published as Gymnasium plants after the verification checks, in PLECS Plant Studio; prebuilt FMUs come from the FMU download job or python -m driveflow.fmu fetch. Labelled SIMULATED · OPENMODELICA."
+    implemented_by: [driveflow.integrations.fmu, driveflow.viz.views.plecs_plant_studio]
+    assistant_can_drive: false
+    docs: [docs/VALIDATION_SUMMARY.md]
+  "feature:fault_diagnosis":
+    kind: feature
+    title: "Fault diagnosis"
+    host_page: ai_diagnostics
+    what: "Bearing-fault classifiers (healthy, outer race, inner race, ball, cage; ball and cage synthetic-only, uncalibrated amplitude) on simulated current and vibration windows sampled at 10 kHz, evaluated and trained on the AI Diagnostics page. Outside a classifier's trained speed envelope the GUI shows no diagnosis. Trained and evaluated on simulated data only."
+    implemented_by: [driveflow.models, driveflow.viz.views.ai_diagnostics]
+    assistant_can_drive: false
+    docs: [docs/AI_TECHNICAL_AUDIT.md]
+  "feature:export_esp32":
+    kind: feature
+    title: "Export to ESP32"
+    host_page: edge_deployment
+    what: "Edge Deployment exports a classifier for an ESP32 as an 8-bit quantized TFLite model with example code. No .tflite has run on an ESP32: the example is checked for syntax and normalisation only. The ESP32 model has 3 classes, not 5 (AI-N13)."
+    implemented_by: [driveflow.ai.edge_examples, driveflow.viz.views.edge_deployment]
+    assistant_can_drive: false
+    docs: [docs/AI_TECHNICAL_AUDIT.md]
+  "feature:export_rpi5":
+    kind: feature
+    title: "Export to Raspberry Pi 5"
+    host_page: edge_deployment
+    what: "Edge Deployment exports a float TFLite model with Python and C++ example code for a Raspberry Pi 5. No .tflite has run on a Raspberry Pi 5: the Python example matches Keras on a PC; the C++ one is checked for syntax and normalisation only."
+    implemented_by: [driveflow.ai.edge_examples, driveflow.viz.views.edge_deployment]
+    assistant_can_drive: false
+    docs: [docs/AI_TECHNICAL_AUDIT.md]
+  "feature:export_c2000":
+    kind: feature
+    title: "Export to TI C2000"
+    host_page: edge_deployment
+    what: "Edge Deployment (and experiments/export_c2000.py) generates plain float32 C for the TI C2000 LAUNCHXL-F28379D. The export was measured on the board on 2026-10-30 replaying simulated windows from flash: numerical parity and timing, not real accuracy."
+    implemented_by: [driveflow.ai.c2000_export, driveflow.viz.views.edge_deployment]
+    assistant_can_drive: false
+    docs: [docs/audit/c2000/report.md]
+  "feature:assistant_cloud":
+    kind: feature
+    title: "Assistant cloud mode"
+    host_page: assistant
+    what: "An option of the assistant, never the default: the user's own API key behind the [cloud] extra (or the user's own MCP client), with a per-session notice of what is sent (chat, configurations, simulated results and docs; never the user's files). The default is the local model through Ollama, with which no data leave the machine. Cloud providers are not benchmarked."
+    implemented_by: [driveflow.assistant.providers]
+    assistant_can_drive: false
+    docs: [README.md]
+  "feature:mcp":
+    kind: feature
+    title: "MCP server"
+    host_page: assistant
+    what: "spade mcp runs SPADE's MCP server over stdio, for MCP clients such as Claude Desktop or Claude Code. Launches need the user's confirmation, by elicitation or through a confirmation link in spade gui; without it nothing is launched."
+    implemented_by: [driveflow.assistant.mcp_server]
+    assistant_can_drive: false
+    docs: [README.md]
+  "feature:spade_doctor":
+    kind: feature
+    title: "spade doctor"
+    what: "spade doctor [--json] checks this computer: operating system, Python 3.11–3.12, the installed package and its version, the required packages, a writable workspace, a free GUI port, the local model runtime (Ollama) and the pinned model, RAM and GPU; each line says OK, WARN or FAIL with the suggested action."
+    implemented_by: [driveflow.doctor, driveflow.spade_cli]
+    assistant_can_drive: false
+    docs: [README.md]
+  "feature:spade_gui":
+    kind: feature
+    title: "spade gui"
+    what: "spade gui [--port 8501] [--host 127.0.0.1] [--browser] opens SPADE's graphical interface (Streamlit) on this computer."
+    implemented_by: [driveflow.spade_cli]
+    assistant_can_drive: false
+    docs: [README.md]
+  "feature:gym_envs":
+    kind: feature
+    title: "Gymnasium environments"
+    host_page: rl_lab
+    what: "SPADE's plants registered as Gymnasium environments (ids such as SPADE/DcMotor-v0, SPADE/Vsc-v0, SPADE/Buck-v0, after importing driveflow.envs), usable from your own reinforcement-learning code; RL Lab trains DQN or DDPG agents on them."
+    implemented_by: [driveflow.envs]
+    assistant_can_drive: false
+    docs: [README.md]
+
   # ------------------------------------------------------------------ SPADE as a whole (AI-N55, 2026-12-07)
   spade:
     kind: overview

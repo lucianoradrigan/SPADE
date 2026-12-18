@@ -23,9 +23,9 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 
 - **RL Lab** (es: Laboratorio de RL; aprendizaje por refuerzo) — URL /rl_lab · src/driveflow/viz/app_pages/rl_lab.py. DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. Steps: Open the RL Lab page (menu, or the URL /rl_lab). Choose «Environment (registered Gymnasium ID)» and «Algorithm». Press «Preview on baseline episode». See the result in «Environment», «Reward», «Training» and «Benchmark».
 
-- **AI Diagnostics** (es: Diagnóstico con IA; diagnóstico de fallas; clasificador de fallas) — URL /ai_diagnostics · src/driveflow/viz/app_pages/ai_diagnostics.py. Evaluate a fault classifier (the promoted one or another on this machine) on a sample run or an uploaded file, or train a classifier on a custom… Steps: Open the AI Diagnostics page (menu, or the URL /ai_diagnostics). Choose «Controller» and «Fault condition». Press «Example (CSV)». See the result in «Evaluate a model» and «Train a model».
+- **AI Diagnostics** (es: Diagnóstico con IA; clasificador de fallas) — URL /ai_diagnostics · src/driveflow/viz/app_pages/ai_diagnostics.py. Evaluate a fault classifier (the promoted one or another on this machine) on a sample run or an uploaded file, or train a classifier on a custom… Steps: Open the AI Diagnostics page (menu, or the URL /ai_diagnostics). Choose «Controller» and «Fault condition». Press «Example (CSV)». See the result in «Evaluate a model» and «Train a model».
 
-- **Edge Deployment** (es: Despliegue en el borde; exportar a microcontrolador; Raspberry Pi; ESP32; C2000) — URL /edge_deployment · src/driveflow/viz/app_pages/edge_deployment.py. One tab per board (ESP32, Raspberry Pi 5, TI C2000): scope and limits, model download, C2000 export, inference code generated from the run and a… Steps: Open the Edge Deployment page (menu, or the URL /edge_deployment). Press «Export to C2000». See the result in «Python», «C++», «ESP32» and «Raspberry Pi 5».
+- **Edge Deployment** (es: Despliegue en el borde; exportar a microcontrolador) — URL /edge_deployment · src/driveflow/viz/app_pages/edge_deployment.py. One tab per board (ESP32, Raspberry Pi 5, TI C2000): scope and limits, model download, C2000 export, inference code generated from the run and a… Steps: Open the Edge Deployment page (menu, or the URL /edge_deployment). Press «Export to C2000». See the result in «Python», «C++», «ESP32» and «Raspberry Pi 5».
 
 - **Transfer Learning** (es: Aprendizaje por transferencia; transferir modelo) — URL /transfer_learning · src/driveflow/viz/app_pages/transfer_learning.py. Four-step gated wizard (data, setup, validate, promote) that adapts the promoted model, another local model or an imported Keras model, by full or… Steps: Open the Transfer Learning page (menu, or the URL /transfer_learning). Choose «Model file (.keras / .h5)» and «Input channels, in the model's input order». Press «Import model».
 
@@ -40,6 +40,30 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 - **Documentation** (es: Documentación; ayuda; guías) — URL /documentation · src/driveflow/viz/app_pages/documentation.py. Status semantics, data formats and known limitations. Steps: Open the Documentation page (menu, or the URL /documentation). See the result in «Status & sources», «Data formats», «Known limitations» and «Platform».
 
 - **Algorithm Guide** (es: Guía de algoritmos; qué algoritmo usar) — URL /algorithm_guide · src/driveflow/viz/app_pages/algorithm_guide.py. Three questions lead to an algorithm family, its assumptions and limits, and the SPADE page that implements it. Steps: Open the Algorithm Guide page (menu, or the URL /algorithm_guide). Choose «1 · Life-cycle phase» and «2 · Task».
+
+## Features without a page of their own
+
+- **PLECS** (es: PLECS; PLECS de Plexim) — page PLECS Plant Studio. PLECS Standalone (Plexim) as a source of external plants, in PLECS Plant Studio: RPC…
+
+- **OpenModelica FMU plants** (es: OpenModelica; FMU de OpenModelica; Modelica) — page PLECS Plant Studio. OpenModelica FMUs (FMI 2.0 Co-Simulation, run with fmpy, the [fmu] extra) published as…
+
+- **Fault diagnosis** (es: diagnóstico de fallas) — page AI Diagnostics. Bearing-fault classifiers (healthy, outer race, inner race, ball, cage; ball and cage…
+
+- **Export to ESP32** (es: exportación a ESP32; ESP32) — page Edge Deployment. Edge Deployment exports a classifier for an ESP32 as an 8-bit quantized TFLite model with…
+
+- **Export to Raspberry Pi 5** (es: exportación a Raspberry Pi 5; Raspberry Pi; Raspberry Pi 5) — page Edge Deployment. Edge Deployment exports a float TFLite model with Python and C++ example code for a…
+
+- **Export to TI C2000** (es: exportación a C2000; C2000; TI C2000; LAUNCHXL-F28379D) — page Edge Deployment. Edge Deployment (and experiments/export_c2000.py) generates plain float32 C for the TI…
+
+- **Assistant cloud mode** (es: modo nube del asistente; modo nube) — page Assistant. An option of the assistant, never the default: the user's own API key behind the [cloud]…
+
+- **MCP server** (es: servidor MCP; MCP; spade mcp; Claude Desktop; Claude Code) — page Assistant. spade mcp runs SPADE's MCP server over stdio, for MCP clients such as Claude Desktop or…
+
+- **spade doctor** (es: spade doctor). spade doctor [--json] checks this computer: operating system, Python 3.11–3.12, the…
+
+- **spade gui** (es: spade gui; comando spade gui). spade gui [--port 8501] [--host 127.0.0.1] [--browser] opens SPADE's graphical interface…
+
+- **Gymnasium environments** (es: entornos Gymnasium; Gymnasium; entornos de gym; Stable-Baselines3) — page RL Lab. SPADE's plants registered as Gymnasium environments (ids such as SPADE/DcMotor-v0…
 
 ## Modules (src/driveflow)
 
@@ -81,7 +105,7 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 
 - **dc_perm_ex_v1** (es: motor DC de imanes permanentes v1 (congelado)) — controllers MPC, PI. Permanently excited DC motor from gym-electric-motor, one-quadrant converter on a 65 V supply, PI or MPC speed control; motor, supply, limits…
 
-- **dc_pmg132_v1** (es: motor PMG 132 v1 (congelado)) — controllers MPC, PI. The same plant structure with the Perm-Motor PMG 132 datasheet values at 60 V (S-20): psi_e 0.181, rated 110 A, 20 N*m, 2870 min^-1.
+- **dc_pmg132_v1** (es: motor PMG 132 v1 (congelado); PMG 132 v1; PMG 132 congelado) — controllers MPC, PI. The same plant structure with the Perm-Motor PMG 132 datasheet values at 60 V (S-20): psi_e 0.181, rated 110 A, 20 N*m, 2870 min^-1.
 
 - **dc_perm_ex_v2** (es: motor DC de imanes permanentes v2; motor DC de serie) — controllers MPC, PI. The dc_perm_ex_v1 motor, load, supply, controllers and fault / vibration models, with the one-quadrant converter in discontinuous conduction…
 
@@ -95,13 +119,13 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 
 ## Controllers
 
-- **DPC** (es: control predictivo diferenciable; control predictivo neuronal; DPC) — plants vsc_dpc_v1. Differentiable predictive control (DPC): a neural network trained offline through a differentiable model of the VSC to track a rotating voltage…
+- **DPC** (es: control predictivo diferenciable; control predictivo neuronal; DPC; DPC neuronal) — plants vsc_dpc_v1. Differentiable predictive control (DPC): a neural network trained offline through a differentiable model of the VSC to track a rotating voltage…
 
 - **FOC_MTPA** (es: FOC con máximo par por amperio; MTPA) — plants pmsm_v1. Splits the current magnitude into i_d and i_q on the maximum-torque-per-ampere locus.
 
-- **FOC_naive** (es: FOC con i_d = 0; FOC ingenuo) — plants pmsm_v1. All the current on the q axis (i_d = 0); the naive policy compared with MTPA.
+- **FOC_naive** (es: FOC con i_d = 0; FOC ingenuo; FOC con id cero) — plants pmsm_v1. All the current on the q axis (i_d = 0); the naive policy compared with MTPA.
 
-- **MPC** (es: control predictivo por modelo; MPC) — plants dc_perm_ex_v1, dc_perm_ex_v2, dc_pmg132_v1, dc_pmg132_v2. One QP per step with an exact solver, interchangeable with the PI on the same DC plant.
+- **MPC** (es: control predictivo por modelo; MPC; MPC lineal) — plants dc_perm_ex_v1, dc_perm_ex_v2, dc_pmg132_v1, dc_pmg132_v2. One QP per step with an exact solver, interchangeable with the PI on the same DC plant.
 
 - **PI** (es: controlador PI; proporcional integral) — plants buck_v1, dc_perm_ex_v1, dc_perm_ex_v2, dc_pmg132_v1, dc_pmg132_v2. Speed PI over a current PI for the DC motors, designed from the motor's parameters; voltage PI over a current PI for the buck.
 
@@ -115,7 +139,7 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 
 - **rl_training** (es: entrenamiento de RL). Trains a DQN or DDPG agent on a SPADE environment and benchmarks the final policy against the classical controllers.
 
-- **surrogate_fit** (es: ajuste de modelo sustituto). Fits surrogate models to a completed PLECS sweep and publishes a surrogate Gymnasium environment.
+- **surrogate_fit** (es: ajuste de modelo sustituto; ajuste de surrogado). Fits surrogate models to a completed PLECS sweep and publishes a surrogate Gymnasium environment.
 
 - **classifier_training** (es: entrenamiento de clasificador). Simulates a condition grid and trains a classifier on it; the model is written as a candidate, nothing is promoted.
 
@@ -123,7 +147,7 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 
 - **fmu_verification** (es: verificación de FMU). Runs the Plant Studio stage-6 checks of an OpenModelica FMU profile, one condition per check.
 
-- **selftest.steps** (es: autoprueba). Worker self-test without physics, used by the tests and by 'Check worker' in the GUI.
+- **selftest.steps** (es: autoprueba; autoprueba del worker). Worker self-test without physics, used by the tests and by 'Check worker' in the GUI.
 
 ## Assistant tools
 

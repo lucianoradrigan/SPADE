@@ -3,6 +3,7 @@
  "sources": "code; Spanish names from configs/assistant_synonyms.yaml",
  "counts": {
   "page": 18,
+  "feature": 11,
   "module": 17,
   "plant": 7,
   "controller": 5,
@@ -24,6 +25,10 @@
     "home page",
     "landing page",
     "workspace status"
+   ],
+   "match": [
+    "pantalla de inicio",
+    "start screen"
    ],
    "what": "Landing page: workspace checks, the engineering workflow, this session's runs, motor status (UNKNOWN until monitored) and a clickable system diagram.",
    "section": "Workspace",
@@ -147,6 +152,10 @@
     "step-down converter",
     "DAB"
    ],
+   "match": [
+    "tensión de salida de un reductor",
+    "output voltage of a step-down"
+   ],
    "what": "Averaged synchronous buck under a PI cascade, and a DAB modulation selector whose simulation needs PLECS.",
    "section": "Simulation",
    "url": "/dcdc_converters",
@@ -198,6 +207,13 @@
     "gain tuning",
     "tune controller"
    ],
+   "match": [
+    "mejores ganancias",
+    "optimizar ganancias",
+    "better controller gains",
+    "optimise the gains",
+    "searches better gains"
+   ],
    "what": "PSO, Bayesian and NSGA-II tuning of the DC-motor speed PI, and PSO / Bayesian tuning of the buck PI, on a tuning grid, compared with the baseline on…",
    "section": "Design & Control",
    "url": "/tuning_studio",
@@ -220,6 +236,10 @@
     "reinforcement learning",
     "RL training"
    ],
+   "match": [
+    "agente que aprende por prueba y error",
+    "agent learns by trial and error"
+   ],
    "what": "DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid.",
    "section": "Design & Control",
    "url": "/rl_lab",
@@ -237,13 +257,17 @@
    "name": "AI Diagnostics",
    "es": [
     "Diagnóstico con IA",
-    "diagnóstico de fallas",
     "clasificador de fallas"
    ],
    "en": [
-    "fault diagnosis",
     "fault classifier",
     "bearing diagnosis"
+   ],
+   "match": [
+    "rodamiento dañado",
+    "probar el clasificador",
+    "bearing is damaged",
+    "test the classifier"
    ],
    "what": "Evaluate a fault classifier (the promoted one or another on this machine) on a sample run or an uploaded file, or train a classifier on a custom…",
    "section": "Intelligence",
@@ -262,15 +286,18 @@
    "name": "Edge Deployment",
    "es": [
     "Despliegue en el borde",
-    "exportar a microcontrolador",
-    "Raspberry Pi",
-    "ESP32",
-    "C2000"
+    "exportar a microcontrolador"
    ],
    "en": [
     "edge export",
     "TFLite export",
     "microcontroller export"
+   ],
+   "match": [
+    "modelo para un microcontrolador",
+    "placa pequeña",
+    "model for a microcontroller",
+    "small board"
    ],
    "what": "One tab per board (ESP32, Raspberry Pi 5, TI C2000): scope and limits, model download, C2000 export, inference code generated from the run and a…",
    "section": "Intelligence",
@@ -293,6 +320,12 @@
    "en": [
     "model transfer",
     "fine-tune classifier"
+   ],
+   "match": [
+    "adaptar un clasificador",
+    "reentrenar el clasificador para otra máquina",
+    "adapt a trained classifier",
+    "retrain the classifier for another machine"
    ],
    "what": "Four-step gated wizard (data, setup, validate, promote) that adapts the promoted model, another local model or an imported Keras model, by full or…",
    "section": "Intelligence",
@@ -365,6 +398,12 @@
     "monitor",
     "supervision"
    ],
+   "match": [
+    "vigila la máquina",
+    "alarmas mientras corre",
+    "watches the machine",
+    "alarms while a simulation runs"
+   ],
    "what": "SIMULATED monitoring: agent consensus, status from all active alerts, motor status and acknowledgement.",
    "section": "Operations",
    "url": "/monitoring",
@@ -386,6 +425,10 @@
    "en": [
     "alerts",
     "alert log"
+   ],
+   "match": [
+    "registro de avisos",
+    "log of warnings"
    ],
    "what": "Filterable, exportable alert log.",
    "section": "Operations",
@@ -411,6 +454,10 @@
     "help",
     "guides"
    ],
+   "match": [
+    "informe de validación",
+    "validation report"
+   ],
    "what": "Status semantics, data formats and known limitations.",
    "section": "Help",
    "url": "/documentation",
@@ -432,6 +479,10 @@
     "algorithm choice",
     "which algorithm"
    ],
+   "match": [
+    "elegir qué método usar",
+    "pick which method to use"
+   ],
    "what": "Three questions lead to an algorithm family, its assumptions and limits, and the SPADE page that implements it.",
    "section": "Help",
    "url": "/algorithm_guide",
@@ -440,6 +491,224 @@
     "Open the Algorithm Guide page (menu, or the URL /algorithm_guide).",
     "Choose «1 · Life-cycle phase» and «2 · Task»."
    ]
+  },
+  {
+   "id": "feature:plecs",
+   "kind": "feature",
+   "name": "PLECS",
+   "es": [
+    "PLECS",
+    "PLECS de Plexim"
+   ],
+   "en": [
+    "PLECS",
+    "Plexim"
+   ],
+   "match": [
+    "simulador de Plexim",
+    "Plexim's simulator"
+   ],
+   "what": "PLECS Standalone (Plexim) as a source of external plants, in PLECS Plant Studio: RPC…",
+   "where_page": "PLECS Plant Studio"
+  },
+  {
+   "id": "feature:openmodelica_fmu",
+   "kind": "feature",
+   "name": "OpenModelica FMU plants",
+   "es": [
+    "OpenModelica",
+    "FMU de OpenModelica",
+    "Modelica"
+   ],
+   "en": [
+    "OpenModelica",
+    "OpenModelica FMU",
+    "Modelica"
+   ],
+   "match": [
+    "simulador libre de Modelica"
+   ],
+   "what": "OpenModelica FMUs (FMI 2.0 Co-Simulation, run with fmpy, the [fmu] extra) published as…",
+   "where_page": "PLECS Plant Studio"
+  },
+  {
+   "id": "feature:fault_diagnosis",
+   "kind": "feature",
+   "name": "Fault diagnosis",
+   "es": [
+    "diagnóstico de fallas"
+   ],
+   "en": [
+    "fault diagnosis"
+   ],
+   "match": [
+    "detectar fallas de rodamiento",
+    "daños en los rodamientos",
+    "detect bearing faults",
+    "bearing damage"
+   ],
+   "what": "Bearing-fault classifiers (healthy, outer race, inner race, ball, cage; ball and cage…",
+   "where_page": "AI Diagnostics"
+  },
+  {
+   "id": "feature:export_esp32",
+   "kind": "feature",
+   "name": "Export to ESP32",
+   "es": [
+    "exportación a ESP32",
+    "ESP32"
+   ],
+   "en": [
+    "ESP32 export",
+    "ESP32"
+   ],
+   "match": [
+    "microcontrolador con Wi-Fi",
+    "Wi-Fi microcontroller"
+   ],
+   "what": "Edge Deployment exports a classifier for an ESP32 as an 8-bit quantized TFLite model with…",
+   "where_page": "Edge Deployment"
+  },
+  {
+   "id": "feature:export_rpi5",
+   "kind": "feature",
+   "name": "Export to Raspberry Pi 5",
+   "es": [
+    "exportación a Raspberry Pi 5",
+    "Raspberry Pi",
+    "Raspberry Pi 5"
+   ],
+   "en": [
+    "Raspberry Pi 5 export",
+    "Raspberry Pi",
+    "Raspberry Pi 5"
+   ],
+   "match": [
+    "computadora pequeña con Linux",
+    "small Linux computer"
+   ],
+   "what": "Edge Deployment exports a float TFLite model with Python and C++ example code for a…",
+   "where_page": "Edge Deployment"
+  },
+  {
+   "id": "feature:export_c2000",
+   "kind": "feature",
+   "name": "Export to TI C2000",
+   "es": [
+    "exportación a C2000",
+    "C2000",
+    "TI C2000",
+    "LAUNCHXL-F28379D"
+   ],
+   "en": [
+    "C2000 export",
+    "C2000",
+    "TI C2000",
+    "LAUNCHXL-F28379D"
+   ],
+   "match": [
+    "microcontrolador de Texas Instruments",
+    "Texas Instruments chip"
+   ],
+   "what": "Edge Deployment (and experiments/export_c2000.py) generates plain float32 C for the TI…",
+   "where_page": "Edge Deployment"
+  },
+  {
+   "id": "feature:assistant_cloud",
+   "kind": "feature",
+   "name": "Assistant cloud mode",
+   "es": [
+    "modo nube del asistente",
+    "modo nube"
+   ],
+   "en": [
+    "assistant cloud mode",
+    "cloud mode"
+   ],
+   "match": [
+    "clave de API propia",
+    "modelo de lenguaje en línea",
+    "own API key",
+    "online language model"
+   ],
+   "what": "An option of the assistant, never the default: the user's own API key behind the [cloud]…",
+   "where_page": "Assistant"
+  },
+  {
+   "id": "feature:mcp",
+   "kind": "feature",
+   "name": "MCP server",
+   "es": [
+    "servidor MCP",
+    "MCP",
+    "spade mcp",
+    "Claude Desktop",
+    "Claude Code"
+   ],
+   "en": [
+    "MCP server",
+    "MCP",
+    "spade mcp",
+    "Claude Desktop",
+    "Claude Code"
+   ],
+   "what": "spade mcp runs SPADE's MCP server over stdio, for MCP clients such as Claude Desktop or…",
+   "where_page": "Assistant"
+  },
+  {
+   "id": "feature:spade_doctor",
+   "kind": "feature",
+   "name": "spade doctor",
+   "es": [
+    "spade doctor"
+   ],
+   "en": [
+    "spade doctor"
+   ],
+   "match": [
+    "revisar la instalación",
+    "revisar mi computador",
+    "check my installation",
+    "check my computer"
+   ],
+   "what": "spade doctor [--json] checks this computer: operating system, Python 3.11–3.12, the…"
+  },
+  {
+   "id": "feature:spade_gui",
+   "kind": "feature",
+   "name": "spade gui",
+   "es": [
+    "spade gui",
+    "comando spade gui"
+   ],
+   "en": [
+    "spade gui",
+    "spade gui command"
+   ],
+   "match": [
+    "abrir la interfaz gráfica",
+    "open the graphical interface"
+   ],
+   "what": "spade gui [--port 8501] [--host 127.0.0.1] [--browser] opens SPADE's graphical interface…"
+  },
+  {
+   "id": "feature:gym_envs",
+   "kind": "feature",
+   "name": "Gymnasium environments",
+   "es": [
+    "entornos Gymnasium",
+    "Gymnasium",
+    "entornos de gym",
+    "Stable-Baselines3"
+   ],
+   "en": [
+    "Gymnasium environments",
+    "Gymnasium",
+    "gym environments",
+    "Stable-Baselines3"
+   ],
+   "what": "SPADE's plants registered as Gymnasium environments (ids such as SPADE/DcMotor-v0…",
+   "where_page": "RL Lab"
   },
   {
    "id": "module:agents",
@@ -683,10 +952,16 @@
    "kind": "plant",
    "name": "dc_pmg132_v1",
    "es": [
-    "motor PMG 132 v1 (congelado)"
+    "motor PMG 132 v1 (congelado)",
+    "PMG 132 v1",
+    "PMG 132 congelado"
    ],
    "en": [
-    "PMG 132 v1"
+    "PMG 132 v1",
+    "frozen PMG 132"
+   ],
+   "match": [
+    "versión congelada del PMG 132"
    ],
    "what": "The same plant structure with the Perm-Motor PMG 132 datasheet values at 60 V (S-20): psi_e 0.181, rated 110 A, 20 N*m, 2870 min^-1.",
    "controllers": "MPC, PI"
@@ -719,6 +994,12 @@
     "PMG 132",
     "PMG132"
    ],
+   "match": [
+    "valores de catálogo del fabricante",
+    "hoja de datos del fabricante",
+    "maker's catalogue values",
+    "manufacturer's datasheet values"
+   ],
    "what": "The dc_pmg132_v1 motor (Perm-Motor PMG 132 datasheet at 60 V) with the one-quadrant converter in discontinuous conduction (dcm_exact; S-21 corrected).",
    "controllers": "MPC, PI",
    "assistant_can_drive": true
@@ -747,6 +1028,12 @@
    "en": [
     "VSC with LC filter"
    ],
+   "match": [
+    "inyecta potencia a la red",
+    "potencia de referencia del VSC",
+    "feeds power to the grid",
+    "VSC power reference"
+   ],
    "what": "Voltage source converter with an L-C filter driven by the trained DPC network.",
    "controllers": "DPC",
    "assistant_can_drive": true
@@ -772,11 +1059,17 @@
    "es": [
     "control predictivo diferenciable",
     "control predictivo neuronal",
-    "DPC"
+    "DPC",
+    "DPC neuronal"
    ],
    "en": [
     "differentiable predictive control",
-    "neural DPC controller"
+    "neural DPC controller",
+    "neural DPC"
+   ],
+   "match": [
+    "controlador neuronal del convertidor de red",
+    "neural controller of the grid converter"
    ],
    "what": "Differentiable predictive control (DPC): a neural network trained offline through a differentiable model of the VSC to track a rotating voltage…",
    "plants": "vsc_dpc_v1"
@@ -801,11 +1094,16 @@
    "name": "FOC_naive",
    "es": [
     "FOC con i_d = 0",
-    "FOC ingenuo"
+    "FOC ingenuo",
+    "FOC con id cero"
    ],
    "en": [
     "zero d-axis current",
-    "i_d = 0"
+    "i_d = 0",
+    "FOC with id zero"
+   ],
+   "match": [
+    "corriente de eje d en cero"
    ],
    "what": "All the current on the q axis (i_d = 0); the naive policy compared with MTPA.",
    "plants": "pmsm_v1"
@@ -816,10 +1114,12 @@
    "name": "MPC",
    "es": [
     "control predictivo por modelo",
-    "MPC"
+    "MPC",
+    "MPC lineal"
    ],
    "en": [
-    "model predictive control"
+    "model predictive control",
+    "linear MPC"
    ],
    "what": "One QP per step with an exact solver, interchangeable with the PI on the same DC plant.",
    "plants": "dc_perm_ex_v1, dc_perm_ex_v2, dc_pmg132_v1, dc_pmg132_v2"
@@ -851,6 +1151,12 @@
     "simulation sweep",
     "scenario sweep"
    ],
+   "match": [
+    "muchas simulaciones cambiando una condición",
+    "barrer la velocidad",
+    "many simulations changing one condition",
+    "sweep the speed"
+   ],
    "what": "Runs one simulation per condition and saves one Parquet file per successful condition."
   },
   {
@@ -863,6 +1169,10 @@
    "en": [
     "PLECS sweep"
    ],
+   "match": [
+    "generar datos corriendo el circuito",
+    "generate data by running the circuit"
+   ],
    "what": "One PLECS RPC simulation per condition on a PLECS batch profile; needs PLECS."
   },
   {
@@ -874,6 +1184,10 @@
    ],
    "en": [
     "tuning job"
+   ],
+   "match": [
+    "búsqueda de ganancias en segundo plano",
+    "gain search running in the background"
    ],
    "what": "Runs PSO, Bayesian optimization or NSGA-II on the tuning grid, then evaluates the baseline and the candidates on the separate evaluation grid."
   },
@@ -894,10 +1208,15 @@
    "kind": "job",
    "name": "surrogate_fit",
    "es": [
-    "ajuste de modelo sustituto"
+    "ajuste de modelo sustituto",
+    "ajuste de surrogado"
    ],
    "en": [
     "surrogate fit"
+   ],
+   "match": [
+    "modelo rápido que imita al circuito",
+    "fast model that imitates the circuit"
    ],
    "what": "Fits surrogate models to a completed PLECS sweep and publishes a surrogate Gymnasium environment."
   },
@@ -911,6 +1230,10 @@
    "en": [
     "classifier training"
    ],
+   "match": [
+    "entrenar un clasificador mío",
+    "train a classifier of my own"
+   ],
    "what": "Simulates a condition grid and trains a classifier on it; the model is written as a candidate, nothing is promoted."
   },
   {
@@ -922,6 +1245,10 @@
    ],
    "en": [
     "FMU download"
+   ],
+   "match": [
+    "modelos ya compilados",
+    "prebuilt models"
    ],
    "what": "Downloads prebuilt OpenModelica FMUs from a GitHub Release, verifying SHA-256 and the model version."
   },
@@ -935,6 +1262,9 @@
    "en": [
     "FMU check"
    ],
+   "match": [
+    "checks before an external model is published"
+   ],
    "what": "Runs the Plant Studio stage-6 checks of an OpenModelica FMU profile, one condition per check."
   },
   {
@@ -942,10 +1272,17 @@
    "kind": "job",
    "name": "selftest.steps",
    "es": [
-    "autoprueba"
+    "autoprueba",
+    "autoprueba del worker"
    ],
    "en": [
-    "self test"
+    "self test",
+    "worker self-test",
+    "worker selftest"
+   ],
+   "match": [
+    "comprobar que el worker responde",
+    "background process works"
    ],
    "what": "Worker self-test without physics, used by the tests and by 'Check worker' in the GUI."
   },
