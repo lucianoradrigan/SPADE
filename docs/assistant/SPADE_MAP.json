@@ -28,7 +28,9 @@
    ],
    "match": [
     "pantalla de inicio",
-    "start screen"
+    "start screen",
+    "ver de un vistazo",
+    "at a glance"
    ],
    "what": "Landing page: workspace checks, the engineering workflow, this session's runs, motor status (UNKNOWN until monitored) and a clickable system diagram.",
    "section": "Workspace",
@@ -128,6 +130,10 @@
     "grid inverter",
     "differentiable predictive control"
    ],
+   "match": [
+    "convertidor de red",
+    "grid converter"
+   ],
    "what": "Voltage source converter with an L-C filter under a trained DPC neural controller: tracking, complex plane and a dataset-upload evaluator.",
    "section": "Simulation",
    "url": "/vsc_dpc",
@@ -145,12 +151,14 @@
    "es": [
     "Convertidores DC-DC",
     "convertidor reductor",
-    "convertidor buck"
+    "convertidor buck",
+    "buck"
    ],
    "en": [
     "buck converter",
     "step-down converter",
-    "DAB"
+    "DAB",
+    "buck"
    ],
    "match": [
     "tensión de salida de un reductor",
@@ -180,6 +188,14 @@
     "PLECS import",
     "PLECS model",
     "surrogate plants"
+   ],
+   "match": [
+    "modelo hecho en otro simulador",
+    "otro simulador",
+    "circuitos de otro programa",
+    "model made in another simulator",
+    "another simulator",
+    "circuits made in another tool"
    ],
    "what": "Datasets from PLECS Standalone RPC sweeps (needs a local PLECS licence), surrogate plants fitted to them, and FMUs from OpenModelica or PLECS…",
    "section": "Simulation",
@@ -212,7 +228,11 @@
     "optimizar ganancias",
     "better controller gains",
     "optimise the gains",
-    "searches better gains"
+    "searches better gains",
+    "PSO",
+    "NSGA-II",
+    "optimización bayesiana",
+    "Bayesian optimization"
    ],
    "what": "PSO, Bayesian and NSGA-II tuning of the DC-motor speed PI, and PSO / Bayesian tuning of the buck PI, on a tuning grid, compared with the baseline on…",
    "section": "Design & Control",
@@ -238,7 +258,11 @@
    ],
    "match": [
     "agente que aprende por prueba y error",
-    "agent learns by trial and error"
+    "agent learns by trial and error",
+    "agente DQN",
+    "agente DDPG",
+    "DQN agent",
+    "DDPG agent"
    ],
    "what": "DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid.",
    "section": "Design & Control",
@@ -352,6 +376,11 @@
     "model versions",
     "promoted models"
    ],
+   "match": [
+    "cuál está promovido",
+    "which one is promoted",
+    "list of trained classifiers"
+   ],
    "what": "Every model run on disk: status from evidence, lineage, gate, artifacts with SHA-256, audit findings, edge-export lifecycle and rollback.",
    "section": "Intelligence",
    "url": "/model_registry",
@@ -375,6 +404,10 @@
    "en": [
     "chat",
     "conversational assistant"
+   ],
+   "match": [
+    "pedirle una simulación",
+    "ask for a simulation"
    ],
    "what": "Chat with SPADE's local assistant (Ollama): it configures and launches simulations and controller tuning after your confirmation (Run button or a yes…",
    "section": "Intelligence",
@@ -481,7 +514,11 @@
    ],
    "match": [
     "elegir qué método usar",
-    "pick which method to use"
+    "pick which method to use",
+    "PSO o Bayesian",
+    "me conviene",
+    "PSO or Bayesian",
+    "suits me"
    ],
    "what": "Three questions lead to an algorithm family, its assumptions and limits, and the SPADE page that implements it.",
    "section": "Help",
@@ -961,7 +998,10 @@
     "frozen PMG 132"
    ],
    "match": [
-    "versión congelada del PMG 132"
+    "versión congelada del PMG 132",
+    "v1 congelada",
+    "versión congelada",
+    "frozen version"
    ],
    "what": "The same plant structure with the Perm-Motor PMG 132 datasheet values at 60 V (S-20): psi_e 0.181, rated 110 A, 20 N*m, 2870 min^-1.",
    "controllers": "MPC, PI"
@@ -1121,6 +1161,12 @@
     "model predictive control",
     "linear MPC"
    ],
+   "match": [
+    "MCP lineal",
+    "linear MCP",
+    "optimización con el modelo en cada paso",
+    "optimisation with the model at every step"
+   ],
    "what": "One QP per step with an exact solver, interchangeable with the PI on the same DC plant.",
    "plants": "dc_perm_ex_v1, dc_perm_ex_v2, dc_pmg132_v1, dc_pmg132_v2"
   },
@@ -1200,6 +1246,10 @@
    ],
    "en": [
     "RL training job"
+   ],
+   "match": [
+    "entrena al agente",
+    "trains the agent"
    ],
    "what": "Trains a DQN or DDPG agent on a SPADE environment and benchmarks the final policy against the classical controllers."
   },
@@ -1282,7 +1332,10 @@
    ],
    "match": [
     "comprobar que el worker responde",
-    "background process works"
+    "background process works",
+    "proceso de fondo",
+    "sin física",
+    "without physics"
    ],
    "what": "Worker self-test without physics, used by the tests and by 'Check worker' in the GUI."
   },

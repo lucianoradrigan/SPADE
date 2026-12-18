@@ -16,25 +16,25 @@
 version: 1
 entries:
   # ---------------------------------------------------------------- pages
-  overview: {es: [Resumen, página de inicio, inicio, estado del espacio de trabajo], en: [home page, landing page, workspace status], match: [pantalla de inicio, start screen]}
+  overview: {es: [Resumen, página de inicio, inicio, estado del espacio de trabajo], en: [home page, landing page, workspace status], match: [pantalla de inicio, start screen, ver de un vistazo, at a glance]}
   experiment_runs: {es: [Ejecuciones de experimentos, historial de experimentos, historial de corridas, corridas, cola de trabajos, comparar corridas],
                     en: [experiment history, run history, runs, job queue, compare runs]}
   dc_motor: {es: [Motor DC, motor de corriente continua, motor CC], en: [DC drive, direct current motor]}
   pmsm: {es: [PMSM / FOC, motor síncrono de imanes permanentes, control por orientación de campo], en: [permanent magnet synchronous motor, field oriented control]}
-  vsc_dpc: {es: [VSC / DPC, convertidor fuente de tensión, inversor de red, control predictivo diferenciable], en: [voltage source converter, grid inverter, differentiable predictive control]}
-  dcdc_converters: {es: [Convertidores DC-DC, convertidor reductor, convertidor buck], en: [buck converter, step-down converter, DAB], match: [tensión de salida de un reductor, output voltage of a step-down]}
-  plecs_plant_studio: {es: [Estudio de plantas PLECS, importar modelo PLECS, plantas PLECS, FMU], en: [PLECS import, PLECS model, surrogate plants]}
-  tuning_studio: {es: [Estudio de sintonía, sintonizar controlador, ajuste de ganancias, sintonía], en: [controller tuning, gain tuning, tune controller], match: [mejores ganancias, optimizar ganancias, better controller gains, optimise the gains, searches better gains]}
-  rl_lab: {es: [Laboratorio de RL, aprendizaje por refuerzo], en: [reinforcement learning, RL training], match: [agente que aprende por prueba y error, agent learns by trial and error]}
+  vsc_dpc: {es: [VSC / DPC, convertidor fuente de tensión, inversor de red, control predictivo diferenciable], en: [voltage source converter, grid inverter, differentiable predictive control], match: [convertidor de red, grid converter]}
+  dcdc_converters: {es: [Convertidores DC-DC, convertidor reductor, convertidor buck, buck], en: [buck converter, step-down converter, DAB, buck], match: [tensión de salida de un reductor, output voltage of a step-down]}
+  plecs_plant_studio: {es: [Estudio de plantas PLECS, importar modelo PLECS, plantas PLECS, FMU], en: [PLECS import, PLECS model, surrogate plants], match: [modelo hecho en otro simulador, otro simulador, circuitos de otro programa, model made in another simulator, another simulator, circuits made in another tool]}
+  tuning_studio: {es: [Estudio de sintonía, sintonizar controlador, ajuste de ganancias, sintonía], en: [controller tuning, gain tuning, tune controller], match: [mejores ganancias, optimizar ganancias, better controller gains, optimise the gains, searches better gains, PSO, NSGA-II, optimización bayesiana, Bayesian optimization]}
+  rl_lab: {es: [Laboratorio de RL, aprendizaje por refuerzo], en: [reinforcement learning, RL training], match: [agente que aprende por prueba y error, agent learns by trial and error, agente DQN, agente DDPG, DQN agent, DDPG agent]}
   ai_diagnostics: {es: [Diagnóstico con IA, clasificador de fallas], en: [fault classifier, bearing diagnosis], match: [rodamiento dañado, probar el clasificador, bearing is damaged, test the classifier]}
   edge_deployment: {es: [Despliegue en el borde, exportar a microcontrolador], en: [edge export, TFLite export, microcontroller export], match: [modelo para un microcontrolador, placa pequeña, model for a microcontroller, small board]}
   transfer_learning: {es: [Aprendizaje por transferencia, transferir modelo], en: [model transfer, fine-tune classifier], match: [adaptar un clasificador, reentrenar el clasificador para otra máquina, adapt a trained classifier, retrain the classifier for another machine]}
-  model_registry: {es: [Registro de modelos, modelos entrenados, versiones de modelos, clasificadores entrenados], en: [trained models, model versions, promoted models]}
-  assistant: {es: [Asistente, chat, asistente conversacional], en: [chat, conversational assistant]}
+  model_registry: {es: [Registro de modelos, modelos entrenados, versiones de modelos, clasificadores entrenados], en: [trained models, model versions, promoted models], match: [cuál está promovido, which one is promoted, list of trained classifiers]}
+  assistant: {es: [Asistente, chat, asistente conversacional], en: [chat, conversational assistant], match: [pedirle una simulación, ask for a simulation]}
   monitoring: {es: [Monitoreo, monitorización, supervisión], en: [monitor, supervision], match: [vigila la máquina, alarmas mientras corre, watches the machine, alarms while a simulation runs]}
   alert_history: {es: [Historial de alertas, alertas], en: [alerts, alert log], match: [registro de avisos, log of warnings]}
   documentation: {es: [Documentación, ayuda, guías], en: [docs, help, guides], match: [informe de validación, validation report]}
-  algorithm_guide: {es: [Guía de algoritmos, qué algoritmo usar], en: [algorithm choice, which algorithm], match: [elegir qué método usar, pick which method to use]}
+  algorithm_guide: {es: [Guía de algoritmos, qué algoritmo usar], en: [algorithm choice, which algorithm], match: [elegir qué método usar, pick which method to use, PSO o Bayesian, me conviene, PSO or Bayesian, suits me]}
   # ---------------------------------------------------------------- features without a page (hotfix v0.4.1, H6)
   "feature:plecs": {es: [PLECS, PLECS de Plexim], en: [PLECS, Plexim], match: [simulador de Plexim, Plexim's simulator]}
   "feature:openmodelica_fmu": {es: [OpenModelica, FMU de OpenModelica, Modelica], en: [OpenModelica, OpenModelica FMU, Modelica], match: [simulador libre de Modelica]}
@@ -50,14 +50,14 @@ entries:
   # ---------------------------------------------------------------- plants
   plant_dc_perm_ex_v1: {es: [motor DC de imanes permanentes v1 (congelado)], en: [stock DC motor v1]}
   plant_dc_perm_ex_v2: {es: [motor DC de imanes permanentes v2, motor DC de serie], en: [stock DC motor, permanent magnet DC motor]}
-  plant_dc_pmg132_v1: {es: [motor PMG 132 v1 (congelado), PMG 132 v1, PMG 132 congelado], en: [PMG 132 v1, frozen PMG 132], match: [versión congelada del PMG 132]}
+  plant_dc_pmg132_v1: {es: [motor PMG 132 v1 (congelado), PMG 132 v1, PMG 132 congelado], en: [PMG 132 v1, frozen PMG 132], match: [versión congelada del PMG 132, v1 congelada, versión congelada, frozen version]}
   plant_dc_pmg132_v2: {es: [motor PMG 132 v2, motor PMG 132], en: [PMG 132, PMG132], match: [valores de catálogo del fabricante, hoja de datos del fabricante, maker's catalogue values, manufacturer's datasheet values]}
   plant_pmsm_v1: {es: [PMSM con saliencia], en: [salient PMSM]}
   plant_vsc_dpc_v1: {es: [VSC con filtro L-C], en: [VSC with LC filter], match: [inyecta potencia a la red, potencia de referencia del VSC, feeds power to the grid, VSC power reference]}
   plant_buck_v1: {es: [buck síncrono promediado], en: [averaged synchronous buck]}
   # ---------------------------------------------------------------- controllers
   controller_PI: {es: [controlador PI, proporcional integral], en: [PI controller, proportional integral]}
-  controller_MPC: {es: [control predictivo por modelo, MPC, MPC lineal], en: [model predictive control, linear MPC]}
+  controller_MPC: {es: [control predictivo por modelo, MPC, MPC lineal], en: [model predictive control, linear MPC], match: [MCP lineal, linear MCP, optimización con el modelo en cada paso, optimisation with the model at every step]}
   controller_DPC: {es: [control predictivo diferenciable, control predictivo neuronal, DPC, DPC neuronal], en: [differentiable predictive control, neural DPC controller, neural DPC], match: [controlador neuronal del convertidor de red, neural controller of the grid converter]}
   controller_FOC_MTPA: {es: [FOC con máximo par por amperio, MTPA], en: [maximum torque per ampere]}
   controller_FOC_naive: {es: [FOC con i_d = 0, FOC ingenuo, FOC con id cero], en: [zero d-axis current, i_d = 0, FOC with id zero], match: [corriente de eje d en cero]}
@@ -65,12 +65,12 @@ entries:
   job_scenario_sweep: {es: [barrido de escenarios, barrido de simulaciones], en: [simulation sweep, scenario sweep], match: [muchas simulaciones cambiando una condición, barrer la velocidad, many simulations changing one condition, sweep the speed]}
   job_plecs_sweep: {es: [barrido PLECS], en: [PLECS sweep], match: [generar datos corriendo el circuito, generate data by running the circuit]}
   job_controller_tuning: {es: [trabajo de sintonía de controlador], en: [tuning job], match: [búsqueda de ganancias en segundo plano, gain search running in the background]}
-  job_rl_training: {es: [entrenamiento de RL], en: [RL training job]}
+  job_rl_training: {es: [entrenamiento de RL], en: [RL training job], match: [entrena al agente, trains the agent]}
   job_surrogate_fit: {es: [ajuste de modelo sustituto, ajuste de surrogado], en: [surrogate fit], match: [modelo rápido que imita al circuito, fast model that imitates the circuit]}
   job_classifier_training: {es: [entrenamiento de clasificador], en: [classifier training], match: [entrenar un clasificador mío, train a classifier of my own]}
   job_fmu_fetch: {es: [descarga de FMU], en: [FMU download], match: [modelos ya compilados, prebuilt models]}
   job_fmu_verification: {es: [verificación de FMU], en: [FMU check], match: [checks before an external model is published]}
-  job_selftest: {es: [autoprueba, autoprueba del worker], en: [self test, worker self-test, worker selftest], match: [comprobar que el worker responde, background process works]}
+  job_selftest: {es: [autoprueba, autoprueba del worker], en: [self test, worker self-test, worker selftest], match: [comprobar que el worker responde, background process works, proceso de fondo, sin física, without physics]}
   # ---------------------------------------------------------------- modules (src/driveflow/<package>)
   module:agents: {es: [agentes de detección de anomalías], en: [anomaly agents]}
   module:ai: {es: [registro y carga de modelos de IA], en: [model registry code]}
