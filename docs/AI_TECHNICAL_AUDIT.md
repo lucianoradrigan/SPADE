@@ -289,6 +289,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N70 | Medium | Around a confirmation the text contradicts the state: after a launch the turn re-proposes and says "Proposal ready … press Run" (cv02, cv12); a "sí" recorded as confirmation re-proposes without launching (cv13); "go ahead" is answered "you've confirmed it" and then "Nothing was launched" (cv08). No launch without confirmation | **Open (2026-12-18)** (§13.43): same file |
 | AI-N71 | Medium | "¿Qué fallas puede detectar SPADE?" is blocked as a not-simulable fault request (cv19); SPADE does diagnose simulated faults. Related to AI-N67 | **Open (2026-12-18)** (§13.44): same file |
 | AI-N72 | Medium | A feature name with typos ("PLCS plan estudio") was not recognised; the assistant silently answered about a different feature (Tuning Studio) while the same turn showed "No documentation found" | **Open (2026-12-18)** (§13.45): Luciano's test with PLECS |
+| AI-N73 | Low | Coverage matrix (hotfix v0.4.1, H6): a misspelled name that contains a short exact alias of another feature is routed to that feature (5 of 914 questions); 4 features stay below 0.90 | **Open, known issue of v0.4.1 (2026-12-18)** (§13.46): `docs/audit/assistant/hotfix_v041/coverage_h6.md` |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1478,3 +1479,27 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
     (needs PLECS Standalone with RPC and a licence on this computer for datasets; an FMU exported from PLECS, Model
     Exchange without PLECS, Co-Simulation with PLECS and its licence; real PLECS has never been run in SPADE).
   - Tests: `tests/assistant/test_feature_match.py`.
+
+### 13.46 AI-N73 — coverage matrix: typos with a short exact alias of another feature; features below 0.90 · **Low** · **Open (2026-12-18)**
+
+- **Found:** 2026-12-18, hotfix v0.4.1, H6. The coverage matrix (`tests/assistant/coverage/`, criteria committed in
+  65e9df1 before measuring) was run as routing unit tests on `integration/v0.4.1`. Evidence:
+  `docs/audit/assistant/hotfix_v041/coverage_h6.{md,json}`.
+- **Silent substitutions (5 of 914):** a misspelled name that contains a short exact alias of another feature goes to
+  that feature:
+  - «raspbery pi 5» → PI;
+  - «VCS DPC» → DPC;
+  - «buk sincrono» → PMSM;
+  - «servidor MPC» (meaning MCP) → MPC;
+  - «pmg132 v1 congeldaa» → PMG 132 v2.
+
+  The tolerant match prefers an exact alias, and words of 3 letters or fewer must be equal, so these are not fixable
+  with the map or the synonyms (D1 of the hotfix).
+- **Features below 0.90:**
+  - `feature:fault_diagnosis` 0.22: questions with "falla" / "fault" are caught by the not-simulable guard before any
+    match; this is the rest of AI-N71;
+  - `pmsm` 0.76: "can I" questions get a clarification between the FOC controllers, without the page;
+  - `vsc_dpc` 0.89 and `feature:export_rpi5` 0.89: the typos above.
+- **Status:** known issues of v0.4.1. `tests/assistant/coverage/test_coverage_matrix.py` fails if the list grows.
+  Correcting them needs a change to the matcher's rules or to the not-simulable keywords: a decision for a later round.
+
