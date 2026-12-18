@@ -284,6 +284,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N65 | Medium | AI-N48's residency rule marks a conversation without any model call as invalid (no `/api/ps` reading), so engines that answer from rules lose those units | **Corrected in `dev` (2026-12-15, ae636b7)** (§13.38): state "not applicable: no model call" (`hardware.residency_verdict(samples, model_calls)`), counted as valid; `tests/assistant/test_ai_n65_no_call_residency.py` |
 | AI-N66 | Medium | The pipeline's writer can claim an action that did not happen ("the simulation will start automatically"); its guards check names, numbers and language only | **Open (2026-12-15)** (§13.39): a guard against action claims not in the turn's facts, on `feat/assistant-pipeline` |
 | AI-N67 | Medium | The agent blocked a valid configuration as a fault request: "keep the defaults" / "the default duration" matched the not-simulable keyword "fault" inside "default" (`tools.not_simulable_in` matched substrings) | **Corrected on `feat/map-and-unit-tests` (2026-12-15), measured before merging** (§13.40): a keyword counts only at the start of a word; `tests/assistant/test_b1_dev_unit.py` |
+| AI-N68 | Medium | SPADE called its DPC "Direct Power Control" (README, four GUI pages, the catalog, the synonyms) and "direct predictive" (catalog), but it is Differentiable Predictive Control (DPC4PowerElectronics; Li, Zhao, Novak, Wang, Blaabjerg, IEEE TPEL 2025) | **Corrected (2026-12-17)** (§13.41; §13.40 is AI-N67, on `feat/map-and-unit-tests`): every live mention renamed; "direct power control" kept only as the acronym-collision note; `tests/test_ai_n68_dpc_name.py` |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1366,3 +1367,20 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
 - **Correction:** a keyword counts only at the start of a word (`tools._names`). Suffixes still count ("faults", "fallas"), and real fault requests are still blocked.
 - **Tests:** `tests/assistant/test_b1_dev_unit.py::test_ai_n67_default_is_not_a_fault`, plus the strict test that no configuration request of B1 is sent to theory, usage or "not simulable".
 - **Merge:** with `feat/map-and-unit-tests`, only after its measurement (`docs/audit/assistant/round_2026-12-15/t3_t5_criteria.md`).
+
+### 13.41 AI-N68 — SPADE's DPC named "Direct Power Control" · **Medium** · **Corrected (2026-12-17)**
+
+- **Found:** 2026-12-17, preparing Luciano's review of the theory entries. `README.md:44` said "Direct Power Control (DPC) neural network", while `docs/design_ai_layer_transversal.md:28`, `configs/algorithm_guide.yaml:84` and `src/driveflow/control/dpc/__init__.py:1` say differentiable predictive control.
+- **Luciano's decision (2026-12-17):** in SPADE, DPC is Differentiable Predictive Control, the method of DPC4PowerElectronics (Aalborg: Li, Zhao, Novak, Wang, Blaabjerg, IEEE TPEL 2025).
+- **What it meant:**
+  - The GUI and the assistant's catalog named a different method than the one SPADE runs. That method is a neural controller trained offline through a differentiable model of the VSC, not a power-control switching table.
+  - The assistant's controller card was titled "Direct predictive neural controller".
+  - No numerical result was affected.
+- **Correction:**
+  - Renamed in `README.md` (table and credits), `configs/assistant_catalog.yaml` (controller card and the collision card), `configs/assistant_synonyms.yaml`, and the Overview, Documentation, System diagram and VSC / DPC pages.
+  - `docs/assistant/SPADE_MAP.*` regenerated.
+  - "Direct power control" stays only in the acronym-collision card (AI-N55 v2).
+  - Historical records (`docs/audit/`, `docs/archive/`, benchmark request files) are not rewritten.
+- **Test:** `tests/test_ai_n68_dpc_name.py`.
+  - No line of README, configs, src or docs/assistant may say "direct power control" or "direct predictive" unless it is the collision note.
+  - The catalog and README must define DPC as differentiable predictive control.

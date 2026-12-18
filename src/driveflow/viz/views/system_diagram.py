@@ -89,7 +89,7 @@ _DIAGRAM_COMPONENT_DETAILS = {
         "DC Motor and PMSM / FOC pages (Simulation section)."
     ),
     "VSC + DPC network": (
-        "Physics plus a separately pre-trained Direct Power Control network (ported from "
+        "Physics plus a separately pre-trained Differentiable Predictive Control (DPC) network (ported from "
         "DPC4PowerElectronics, not trained by this AI layer) tracking a rotating voltage reference. This is "
         "domain `vsc_dpc`'s data source -- see the VSC / DPC page."
     ),

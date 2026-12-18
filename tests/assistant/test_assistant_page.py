@@ -72,7 +72,10 @@ def test_complete_configuration_conversation_with_the_run_button(tmp_path):
 def test_ollama_down_page_keeps_working(tmp_path):
     at = page(tmp_path, url="http://127.0.0.1:9").run()
     assert not at.exception
-    assert "Assistant unavailable" in texts(at) and "systemctl start ollama" in texts(at)
+    from driveflow.assistant.cli import start_hint
+
+    assert "Assistant unavailable" in texts(at) and start_hint() in texts(at)
+    assert "urlopen error" not in texts(at) and "Errno" not in texts(at)  # usability 2026-12 (U1): no raw Python error
     at.chat_input[0].set_value("hola").run()
     assert not at.exception and "Assistant unavailable" in texts(at)
 

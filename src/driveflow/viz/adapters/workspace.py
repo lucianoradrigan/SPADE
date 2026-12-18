@@ -30,10 +30,16 @@ def workspace_status() -> dict:
         checks.append({"name": "Monitoring rules", "ok": bool(rulesets), "detail": f"rule sets for: {', '.join(sorted(rulesets)) or 'none'}"})
     except Exception as exc:
         checks.append({"name": "Monitoring rules", "ok": False, "detail": f"failed to load: {exc}"})
-    try:
-        version = metadata.version("driveflow")
-    except metadata.PackageNotFoundError:
-        version = "dev"
+    # usability 2026-12 (U3): the same source as `spade doctor` (pyproject first), so an editable install whose
+    # metadata is older than the checkout does not show a stale version in the sidebar
+    from driveflow.doctor import _source_version
+
+    version = _source_version()
+    if not version:
+        try:
+            version = metadata.version("driveflow")
+        except metadata.PackageNotFoundError:
+            version = "dev"
     return {
         "version": version,
         "checks": checks,

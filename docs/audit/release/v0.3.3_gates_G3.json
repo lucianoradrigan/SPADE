@@ -1,0 +1,32 @@
+{
+  "label": "v0.3.3",
+  "commit": "c123ba5021296b888a9bf271a7cc20634bc8db4c",
+  "branch": "dev",
+  "previous_tag": "v0.3.2",
+  "started": "2026-12-17T20:28:37-03:00",
+  "finished": "2026-12-17T20:28:40-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.3.3 --branch dev --only G3 --out /mnt/datos/spade/r1207/logs/gates_v033 --work /mnt/datos/spade/r1207/logs/gates_v033/raw",
+  "gates": [
+    {
+      "gate": "G3",
+      "status": "pass",
+      "command": "gh run list --workflow tests.yml --commit c123ba5021296b888a9bf271a7cc20634bc8db4c --limit 5 --json databaseId,status,conclusion",
+      "summary": "run 50177372297: 8/8 jobs success",
+      "time": "2026-12-17T20:28:40-03:00",
+      "run": 50177372297,
+      "jobs": {
+        "pytest (3.11)": "success",
+        "pytest (3.12)": "success",
+        "gui-browser (macos-latest, 3.12)": "success",
+        "gui-browser (windows-latest, 3.12)": "success",
+        "smoke (macos-latest, 3.12)": "success",
+        "gui-browser (ubuntu-latest, 3.12)": "success",
+        "smoke (ubuntu-latest, 3.12)": "success",
+        "smoke (windows-latest, 3.12)": "success"
+      }
+    }
+  ],
+  "all_pass": false
+}

@@ -65,7 +65,19 @@ def unavailable_message(exc: Exception, cfg: dict) -> str:
     tag = (cfg.get("model") or {}).get("tag")
     if isinstance(exc, llm.ModelNotAvailable):
         return f"Assistant unavailable: {exc}. Download the model with: ollama pull {tag}"
-    return f"Assistant unavailable: {exc}. Start the local runtime with: systemctl start ollama (or `ollama serve`)."
+    return f"Assistant unavailable: {exc}. {start_hint()}"
+
+
+def start_hint(system: str | None = None) -> str:
+    """Usability 2026-12 (U1): how to start Ollama on this system (systemctl exists only on Linux)."""
+    import platform
+
+    system = system or platform.system()
+    if system == "Linux":
+        return "Start the local runtime with: systemctl start ollama (or `ollama serve`)."
+    if system in ("Darwin", "Windows"):
+        return "Start the local runtime: open the Ollama app (or run `ollama serve` in a terminal)."
+    return "Start the local runtime with `ollama serve`."
 
 
 def render_turn(agent, res) -> str:
