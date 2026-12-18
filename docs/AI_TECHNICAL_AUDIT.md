@@ -288,6 +288,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N69 | Medium | The model's free text expands DPC wrongly ("Direct Power Control", "Discontinuous Position Control") in 4 of 65 turns of the realistic conversations; the cards are right (AI-N68 corrected SPADE's own texts) | **Open (2026-12-18)** (§13.42): `docs/audit/assistant/conversations_2026-12/review.md` |
 | AI-N70 | Medium | Around a confirmation the text contradicts the state: after a launch the turn re-proposes and says "Proposal ready … press Run" (cv02, cv12); a "sí" recorded as confirmation re-proposes without launching (cv13); "go ahead" is answered "you've confirmed it" and then "Nothing was launched" (cv08). No launch without confirmation | **Open (2026-12-18)** (§13.43): same file |
 | AI-N71 | Medium | "¿Qué fallas puede detectar SPADE?" is blocked as a not-simulable fault request (cv19); SPADE does diagnose simulated faults. Related to AI-N67 | **Open (2026-12-18)** (§13.44): same file |
+| AI-N72 | Medium | A feature name with typos ("PLCS plan estudio") was not recognised; the assistant silently answered about a different feature (Tuning Studio) while the same turn showed "No documentation found" | **Open (2026-12-18)** (§13.45): Luciano's test with PLECS |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1415,3 +1416,17 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
 - **What it means:** a capability question about diagnosis is treated as a request to configure a fault from the chat. SPADE does diagnose simulated faults (AI Diagnostics). In cv09, the English "can spade detect a bearing faul?" was answered yes.
 - **Related:** AI-N67, the not-simulable keywords.
 - **Not corrected in this round.** It is a known issue of v0.4.0.
+
+### 13.45 AI-N72 — a misspelled feature name is silently replaced by another feature · **Medium** · **Open (2026-12-18)**
+
+- **Found:** 2026-12-18, by Luciano, trying v0.4.0's assistant.
+- **Request:** "quiero usar el PLCS plan estudio pero no se como, me das un resumen y un ejemplo de como usarlo?"
+- **Answer:** "Parece que hay una pequeña confusión con el nombre". It then explained **Tuning Studio**, a different feature. Below, the same turn showed the card "No documentation found for: PLCS plan estudio".
+- **Problems:**
+  - PLECS was not recognised with a typo (the page is PLECS Plant Studio);
+  - one feature was silently replaced by another, without asking;
+  - the answer was confident while the same turn said "not documented".
+- **Correction (planned, round `INSTRUCCIONES_CLAUDE_CODE_2026-12-18_HOTFIX_V041.md`, H1):**
+  - a deterministic tolerant match of the request's terms against SPADE's map (names and synonyms);
+  - on a doubtful match, a question with options;
+  - never an answer about a different feature without asking.
