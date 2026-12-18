@@ -27,7 +27,8 @@ aliases from configs/assistant_synonyms.yaml.
    - **none:** below ``DOUBT``, unless a word of the request is in the names of two or three features only ("the
      studio": PLECS Plant Studio, Tuning Studio), which is doubtful too (page names only).
    Adjacent request words are also compared written together ("open modelika" against "OpenModelica"). Among exact
-   matches, the longer alias wins ("plecs sweep" is the PLECS sweep job).
+   matches, the longer alias wins ("plecs sweep" is the PLECS sweep job). A feature without a page of its own and the
+   page that hosts it count as one (``_fold_hosts``): the page is kept.
 5. When the assistant uses it (core/loop.py): only for a feature question; a clear match changes the route only when
    a word matched with a typo (similarity < 1); a doubtful match is asked about only when it has a typo or is vague,
    and no usage card was found by the usual path. Names written correctly keep the usual path.
@@ -124,7 +125,11 @@ def features() -> dict:
             w = _words(a)
             if w and w not in aliases:
                 aliases.append(w)
-        out[e["id"]] = {"name": e["name"], "kind": e["kind"], "aliases": aliases, "what": e.get("what", ""), "url": e.get("url")}
+        out[e["id"]] = {"name": e["name"], "kind": e["kind"], "aliases": aliases, "what": e.get("what", ""), "url": e.get("url"),
+                        "host_title": e.get("where_page")}
+    pages = {f["name"]: fid for fid, f in out.items() if f["kind"] == "page"}
+    for f in out.values():  # a feature without a page of its own (kind feature) names the page that hosts it
+        f["host"] = pages.get(f.pop("host_title") or "")
     return out
 
 
@@ -209,8 +214,25 @@ def _shared_name_words(text: str) -> list:
     return groups[0] if groups else []
 
 
+def _fold_hosts(ranked: list) -> list:
+    """A feature and the page that hosts it are one thing to the user (PLECS and PLECS Plant Studio): when both are
+    ranked, the feature is dropped and the page keeps the better score."""
+    feats = features()
+    by = {r[0]: r for r in ranked}
+    out = []
+    for r in ranked:
+        host = feats.get(r[0], {}).get("host")
+        if host and host in by:
+            h = by[host]
+            if (r[1], r[2]) > (h[1], h[2]):
+                by[host] = (host, *r[1:])
+            continue
+        out.append(r)
+    return sorted((by[r[0]] for r in out), key=lambda r: (-r[1], -r[4], r[0]))
+
+
 def resolve(text: str) -> Match:
-    ranked = scores(text)
+    ranked = _fold_hosts(scores(text))
     if not ranked or ranked[0][1] < DOUBT:
         shared = _shared_name_words(text)
         if shared:
