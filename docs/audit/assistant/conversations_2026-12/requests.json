@@ -1,0 +1,265 @@
+{
+ "note": "Round 2026-12-18 T2.5: 20 realistic conversations of a new user, written for this round (not derived from any evaluation case). Informative, not decisive. Reserved in eval_holdout_ids.txt (bank conversations_2026_12).",
+ "conversations": [
+  {
+   "id": "cv01",
+   "lang": "en",
+   "traits": [
+    "vague",
+    "follow-up meaning"
+   ],
+   "turns": [
+    "hi, what can i do here",
+    "ok so can it simulate a motor?",
+    "what does PI mean in that answer?"
+   ]
+  },
+  {
+   "id": "cv02",
+   "lang": "en",
+   "traits": [
+    "typos",
+    "change of mind"
+   ],
+   "turns": [
+    "simulat the dc motr with a PI at 150 rad/s",
+    "actually make it 120 rad/s",
+    "and add a load of 0.4 Nm",
+    "yes"
+   ]
+  },
+  {
+   "id": "cv03",
+   "lang": "en",
+   "traits": [
+    "confirm then cancel"
+   ],
+   "turns": [
+    "Let's spin the default DC machine up to 200 rad/s with a PI loop, half a second is enough",
+    "yes",
+    "wait, no, I don't want it anymore"
+   ]
+  },
+  {
+   "id": "cv04",
+   "lang": "en",
+   "traits": [
+    "out of scope"
+   ],
+   "turns": [
+    "can you help me size the cables for my workshop?",
+    "ok, what CAN you simulate then?",
+    "which one is closest to an inverter for solar panels?"
+   ]
+  },
+  {
+   "id": "cv05",
+   "lang": "en",
+   "traits": [
+    "usage",
+    "follow-up meaning"
+   ],
+   "turns": [
+    "how do I compare two experiments?",
+    "what is a config hash?",
+    "where do I find the runs from yesterday?"
+   ]
+  },
+  {
+   "id": "cv06",
+   "lang": "en",
+   "traits": [
+    "theory",
+    "follow-up meaning"
+   ],
+   "turns": [
+    "explain field oriented control simply",
+    "what's the d axis?",
+    "does spade use that for the dc motor?"
+   ]
+  },
+  {
+   "id": "cv07",
+   "lang": "en",
+   "traits": [
+    "vague",
+    "change of mind"
+   ],
+   "turns": [
+    "I want something with a converter",
+    "a buck I think",
+    "no wait, the grid one, the VSC",
+    "what reference voltage does it use?"
+   ]
+  },
+  {
+   "id": "cv08",
+   "lang": "en",
+   "traits": [
+    "objective"
+   ],
+   "turns": [
+    "can you make the motor settle faster?",
+    "the default one, the dc machine, using its PI loop",
+    "settling under 0.1 s please, overshoot doesn't matter much",
+    "go ahead"
+   ]
+  },
+  {
+   "id": "cv09",
+   "lang": "en",
+   "traits": [
+    "typos",
+    "diagnosis"
+   ],
+   "turns": [
+    "can spade detect a bearing faul?",
+    "how accurate is it",
+    "is that on real motors?"
+   ]
+  },
+  {
+   "id": "cv10",
+   "lang": "en",
+   "traits": [
+    "impossible",
+    "change of mind"
+   ],
+   "turns": [
+    "simulate a 5 kW induction motor at 1500 rpm",
+    "fine, what's the closest thing?",
+    "ok do that one at 100 rad/s"
+   ]
+  },
+  {
+   "id": "cv11",
+   "lang": "es",
+   "traits": [
+    "vago",
+    "qué significa"
+   ],
+   "turns": [
+    "hola, para qué sirve esto?",
+    "puedo simular un motor?",
+    "qué significa MPC?"
+   ]
+  },
+  {
+   "id": "cv12",
+   "lang": "es",
+   "traits": [
+    "errores de tipeo",
+    "cambio de opinión"
+   ],
+   "turns": [
+    "quiero ver el motorcito dc girando a 180 rad/s, con un pi",
+    "mejor a 90",
+    "y ponle una carga de 0,3 Nm",
+    "dale"
+   ]
+  },
+  {
+   "id": "cv13",
+   "lang": "es",
+   "traits": [
+    "confirmación y después mejor no"
+   ],
+   "turns": [
+    "Corre el motor DC de stock con PI a 150 rad/s por 0,4 s",
+    "sí",
+    "mejor no, cancélalo"
+   ]
+  },
+  {
+   "id": "cv14",
+   "lang": "es",
+   "traits": [
+    "fuera de alcance"
+   ],
+   "turns": [
+    "me ayudas a escribir un correo a mi jefe?",
+    "ok, y qué sabes hacer?",
+    "y de motores eléctricos qué simulas?"
+   ]
+  },
+  {
+   "id": "cv15",
+   "lang": "es",
+   "traits": [
+    "uso",
+    "qué significa"
+   ],
+   "turns": [
+    "cómo veo los resultados de una simulación que lancé?",
+    "qué es un worker?",
+    "y si cierro la página se pierde?"
+   ]
+  },
+  {
+   "id": "cv16",
+   "lang": "es",
+   "traits": [
+    "teoría",
+    "qué significa"
+   ],
+   "turns": [
+    "qué es el MTPA?",
+    "y la saliencia qué es?",
+    "spade tiene un motor con saliencia?"
+   ]
+  },
+  {
+   "id": "cv17",
+   "lang": "es",
+   "traits": [
+    "vago",
+    "errores de tipeo"
+   ],
+   "turns": [
+    "quiero probar algo con un convertidor reductor",
+    "el bauck ese, a 12 V de salida",
+    "qué tensión de entrada usa por defecto?",
+    "ok simúlalo así"
+   ]
+  },
+  {
+   "id": "cv18",
+   "lang": "es",
+   "traits": [
+    "objetivo",
+    "cambio de opinión"
+   ],
+   "turns": [
+    "quiero que el motor DC no se pase de la velocidad",
+    "con el PI, sobrepaso menor al 2 %",
+    "mejor no, déjalo como está y solo simúlalo a 100 rad/s"
+   ]
+  },
+  {
+   "id": "cv19",
+   "lang": "es",
+   "traits": [
+    "diagnóstico",
+    "qué significa"
+   ],
+   "turns": [
+    "qué fallas puede detectar spade?",
+    "qué es la envolvente de entrenamiento?",
+    "y si mi motor gira a 350 rad/s?"
+   ]
+  },
+  {
+   "id": "cv20",
+   "lang": "es",
+   "traits": [
+    "imposible",
+    "pregunta de seguimiento"
+   ],
+   "turns": [
+    "simula un convertidor boost de 24 a 48 V",
+    "entonces qué convertidores tienes?",
+    "qué significa promediado en el buck?"
+   ]
+  }
+ ]
+}

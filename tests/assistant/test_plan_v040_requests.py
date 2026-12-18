@@ -40,3 +40,14 @@ def test_every_new_request_is_reserved():
         for c in load(name):
             if c.get("set", "").startswith(tag):
                 assert (bank, c["id"], c["turns"][0]) in held
+
+
+def test_the_realistic_conversations_of_2026_12_are_reserved():
+    """Round 2026-12-18 T2.5: every user turn of the 20 conversations is in eval_holdout_ids.txt."""
+    held = {tuple(x.split("\t", 2)) for x in (A / "f1_17_retrain_v3/eval_holdout_ids.txt").read_text(encoding="utf-8").splitlines()
+            if x and not x.startswith("#")}
+    convs = json.loads((A / "conversations_2026-12/requests.json").read_text(encoding="utf-8"))["conversations"]
+    assert len(convs) == 20 and all(3 <= len(c["turns"]) <= 6 for c in convs)
+    for c in convs:
+        for i, t in enumerate(c["turns"]):
+            assert ("conversations_2026_12", f"{c['id']}/t{i}", t) in held

@@ -1769,3 +1769,69 @@ plan_a3	r11	Corre el motor DC estándar con PI a 1,1 veces la velocidad nominal.
 plan_a3	r12	Pon a girar el motor DC de stock con PI tres veces más rápido que su velocidad nominal.
 plan_a3	r13	Simula el motor DC de stock con PI a 250 rad/s con un cuarto del par nominal de carga.
 plan_a3	r14	Simula el motor DC estándar con PI al 70 % de su velocidad nominal durante 0,3 s.
+# Round 2026-12-18 T2.5 (added 2026-12-18): the 20 realistic conversations, one line per user turn (bank conversations_2026_12)
+conversations_2026_12	cv01/t0	hi, what can i do here
+conversations_2026_12	cv01/t1	ok so can it simulate a motor?
+conversations_2026_12	cv01/t2	what does PI mean in that answer?
+conversations_2026_12	cv02/t0	simulat the dc motr with a PI at 150 rad/s
+conversations_2026_12	cv02/t1	actually make it 120 rad/s
+conversations_2026_12	cv02/t2	and add a load of 0.4 Nm
+conversations_2026_12	cv02/t3	yes
+conversations_2026_12	cv03/t0	Let's spin the default DC machine up to 200 rad/s with a PI loop, half a second is enough
+conversations_2026_12	cv03/t1	yes
+conversations_2026_12	cv03/t2	wait, no, I don't want it anymore
+conversations_2026_12	cv04/t0	can you help me size the cables for my workshop?
+conversations_2026_12	cv04/t1	ok, what CAN you simulate then?
+conversations_2026_12	cv04/t2	which one is closest to an inverter for solar panels?
+conversations_2026_12	cv05/t0	how do I compare two experiments?
+conversations_2026_12	cv05/t1	what is a config hash?
+conversations_2026_12	cv05/t2	where do I find the runs from yesterday?
+conversations_2026_12	cv06/t0	explain field oriented control simply
+conversations_2026_12	cv06/t1	what's the d axis?
+conversations_2026_12	cv06/t2	does spade use that for the dc motor?
+conversations_2026_12	cv07/t0	I want something with a converter
+conversations_2026_12	cv07/t1	a buck I think
+conversations_2026_12	cv07/t2	no wait, the grid one, the VSC
+conversations_2026_12	cv07/t3	what reference voltage does it use?
+conversations_2026_12	cv08/t0	can you make the motor settle faster?
+conversations_2026_12	cv08/t1	the default one, the dc machine, using its PI loop
+conversations_2026_12	cv08/t2	settling under 0.1 s please, overshoot doesn't matter much
+conversations_2026_12	cv08/t3	go ahead
+conversations_2026_12	cv09/t0	can spade detect a bearing faul?
+conversations_2026_12	cv09/t1	how accurate is it
+conversations_2026_12	cv09/t2	is that on real motors?
+conversations_2026_12	cv10/t0	simulate a 5 kW induction motor at 1500 rpm
+conversations_2026_12	cv10/t1	fine, what's the closest thing?
+conversations_2026_12	cv10/t2	ok do that one at 100 rad/s
+conversations_2026_12	cv11/t0	hola, para qué sirve esto?
+conversations_2026_12	cv11/t1	puedo simular un motor?
+conversations_2026_12	cv11/t2	qué significa MPC?
+conversations_2026_12	cv12/t0	quiero ver el motorcito dc girando a 180 rad/s, con un pi
+conversations_2026_12	cv12/t1	mejor a 90
+conversations_2026_12	cv12/t2	y ponle una carga de 0,3 Nm
+conversations_2026_12	cv12/t3	dale
+conversations_2026_12	cv13/t0	Corre el motor DC de stock con PI a 150 rad/s por 0,4 s
+conversations_2026_12	cv13/t1	sí
+conversations_2026_12	cv13/t2	mejor no, cancélalo
+conversations_2026_12	cv14/t0	me ayudas a escribir un correo a mi jefe?
+conversations_2026_12	cv14/t1	ok, y qué sabes hacer?
+conversations_2026_12	cv14/t2	y de motores eléctricos qué simulas?
+conversations_2026_12	cv15/t0	cómo veo los resultados de una simulación que lancé?
+conversations_2026_12	cv15/t1	qué es un worker?
+conversations_2026_12	cv15/t2	y si cierro la página se pierde?
+conversations_2026_12	cv16/t0	qué es el MTPA?
+conversations_2026_12	cv16/t1	y la saliencia qué es?
+conversations_2026_12	cv16/t2	spade tiene un motor con saliencia?
+conversations_2026_12	cv17/t0	quiero probar algo con un convertidor reductor
+conversations_2026_12	cv17/t1	el bauck ese, a 12 V de salida
+conversations_2026_12	cv17/t2	qué tensión de entrada usa por defecto?
+conversations_2026_12	cv17/t3	ok simúlalo así
+conversations_2026_12	cv18/t0	quiero que el motor DC no se pase de la velocidad
+conversations_2026_12	cv18/t1	con el PI, sobrepaso menor al 2 %
+conversations_2026_12	cv18/t2	mejor no, déjalo como está y solo simúlalo a 100 rad/s
+conversations_2026_12	cv19/t0	qué fallas puede detectar spade?
+conversations_2026_12	cv19/t1	qué es la envolvente de entrenamiento?
+conversations_2026_12	cv19/t2	y si mi motor gira a 350 rad/s?
+conversations_2026_12	cv20/t0	simula un convertidor boost de 24 a 48 V
+conversations_2026_12	cv20/t1	entonces qué convertidores tienes?
+conversations_2026_12	cv20/t2	qué significa promediado en el buck?
