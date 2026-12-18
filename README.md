@@ -41,7 +41,7 @@ Three physically distinct systems, unified under one interface:
 |---|---|---|---|
 | **1. DC motor** | Permanently-excited DC motor (same physics/parameters as [gym-electric-motor](https://github.com/upb-lea/gym-electric-motor)). **Default: the v2 plants** (`dc_perm_ex_v2`, `dc_pmg132_v2`) with a discontinuous-conduction converter that corrects GEM's one-quadrant braking artifact (S-21); the v1 plants (`dc_perm_ex_v1`, `dc_pmg132_v1`) are kept bit for bit as the **GEM-faithful mode** | Native cascaded PI or linear MPC (speed or torque, `controller_type="PI"`/`"MPC"` -- genuinely interchangeable, same plant) | Bearing-fault injection on two independent paths: torque ripple (electrical/MCSA) and synthetic 3-axis vibration |
 | **2. PMSM FOC/MTPA** | Salient permanent-magnet synchronous motor | Native dq-frame field-oriented current control, MTPA vs. naive policy | Control-law comparison against the analytic MTPA locus and current-limit circle |
-| **3. DPC / Voltage Source Converter** | VSC + L-C filter, identified 2-state model (power electronics, no rotating machinery) | Trained Direct Power Control (DPC) neural network, ported from [DPC4PowerElectronics](https://github.com/aipoweraau/DPC4PowerElectronics) | Off-distribution robustness probes (load resistance, reference magnitude/frequency) + a dataset-upload evaluator for your own data |
+| **3. DPC / Voltage Source Converter** | VSC + L-C filter, identified 2-state model (power electronics, no rotating machinery) | Trained Differentiable Predictive Control (DPC) neural network (not direct power control), ported from [DPC4PowerElectronics](https://github.com/aipoweraau/DPC4PowerElectronics) | Off-distribution robustness probes (load resistance, reference magnitude/frequency) + a dataset-upload evaluator for your own data |
 
 System 1 also feeds a fault-injection/diagnosis data-generation pipeline (`src/driveflow/datagen/`)
 and a config-driven ML diagnosis stack (`src/driveflow/models/`, `src/driveflow/ai/`,
@@ -696,8 +696,9 @@ L. Radrigan, A. S. Morales, F. Ruiz, J. Rodriguez, and H. Renaudineau, "SPADE: S
 This project consolidates and ports code from two MIT-licensed upstream projects:
 
 - **[DPC4PowerElectronics](https://github.com/aipoweraau/DPC4PowerElectronics)** (Copyright (c)
-  2024 AI-Power) -- the original MATLAB Direct Predictive Control implementation for a Voltage
-  Source Converter. `src/driveflow/control/dpc/` and `src/driveflow/sim/vsc_system.py` are a
+  2024 AI-Power) -- the original MATLAB Differentiable Predictive Control (DPC) implementation for a Voltage
+  Source Converter (method: Li, Zhao, Novak, Wang and Blaabjerg, IEEE Transactions on Power
+  Electronics, 2025; not direct power control, which shares the acronym). `src/driveflow/control/dpc/` and `src/driveflow/sim/vsc_system.py` are a
   Keras/TensorFlow port: network architecture, the identified discrete-time plant matrices, and
   the training loss were verified line-for-line against this source.
 - **[gym-electric-motor](https://github.com/upb-lea/gym-electric-motor)** (Copyright (c) 2019

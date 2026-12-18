@@ -53,7 +53,7 @@ _GROUPS = [
      "configure a plant, run it under a controller, inject conditions and inspect the waveforms.",
      [("app_pages/dc_motor.py", "DC Motor", "PI/MPC speed control of a DC motor with bearing-fault injection, electrical and vibration signals, and the AI suggestion next to the injected condition."),
       ("app_pages/pmsm.py", "PMSM / FOC", "Field-oriented control of a salient PMSM in the dq frame, comparing MTPA with i_d = 0 at equal current. Control demo only, no diagnosis."),
-      ("app_pages/vsc_dpc.py", "VSC / DPC", "Direct power control of a voltage source converter by a trained network tracking a rotating reference, shown in the complex plane."),
+      ("app_pages/vsc_dpc.py", "VSC / DPC", "Differentiable predictive control (DPC) of a voltage source converter: a trained network tracking a rotating reference, shown in the complex plane."),
       ("app_pages/dcdc_converters.py", "DC-DC Converters", "Averaged synchronous buck under an average-current-mode PI cascade, plus the DAB modulation selector and phase-shift diagram."),
       ("app_pages/plecs_plant_studio.py", "PLECS Plant Studio", "Builds new plants from circuits: PLECS RPC sweeps for datasets and verified FMUs (OpenModelica or PLECS) as Gymnasium plants.")]),
     ("Design & Control",
