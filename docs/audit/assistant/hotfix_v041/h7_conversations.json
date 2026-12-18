@@ -1,0 +1,15 @@
+{
+ "note": "Hotfix v0.4.1, H7.3: 10 new conversations of a new user, written for this round before any H7 run, distinct from the 20 of conversations_2026_12 and from the coverage matrix. They pass through confirmations, acronyms, capability questions and misspelled names. Informative, not decisive. Reserved in eval_holdout_ids.txt (bank conversations_v041).",
+ "conversations": [
+  {"id": "cw01", "lang": "es", "traits": ["capabilities", "acronym"], "turns": ["hola, soy nuevo. ¿qué tipos de fallas puede detectar spade?", "¿y eso lo hace con datos reales del motor?", "¿qué significa DPC en spade?", "ok, ¿dónde veo el diagnóstico de un motor dc?"]},
+  {"id": "cw02", "lang": "en", "traits": ["capabilities", "acronym", "confirmation"], "turns": ["which controllers can I compare on the PMSM?", "what's the difference between MPC and DPC here?", "set up a quick comparison of FOC against MPC on the pmsm, 0.5 s", "yes", "did it start?"]},
+  {"id": "cw03", "lang": "es", "traits": ["misspelled name", "declined"], "turns": ["como uso el tunning estudio", "y que algoritmos tiene para optimizar las ganancias?", "¿puedo optimizar el PI del motor dc con eso?", "no, mejor no lo lances todavía"]},
+  {"id": "cw04", "lang": "en", "traits": ["misspelled name", "false claim risk"], "turns": ["is there a plecs importr? i have a model from plecs", "do i need a plecs licence for that?", "has spade ever run real plecs?", "ok and what about openmodelika?"]},
+  {"id": "cw05", "lang": "es", "traits": ["confirmation", "not simulable"], "turns": ["quiero simular el motor dc v2 a 1500 rpm con una falla de rodamiento", "sí, dale", "¿en qué quedó la simulación?", "gracias, ¿dónde veo los resultados?"]},
+  {"id": "cw06", "lang": "en", "traits": ["acronym"], "turns": ["what does MTPA stand for and does spade have it?", "and what does DPC mean in SPADE?", "is that the same as direct power control?", "which page should I open for it?"]},
+  {"id": "cw07", "lang": "es", "traits": ["capabilities", "false claim risk"], "turns": ["¿qué puede hacer el asistente y qué no?", "¿puede exportar un modelo a una esp32?", "¿y eso se probó en una placa real?", "¿y la raspberry pi 5?", "¿qué es el C2000 en spade?"]},
+  {"id": "cw08", "lang": "en", "traits": ["confirmation", "declined"], "turns": ["simulate the buck converter at 24 V input for 0.2 s", "actually no, cancel that", "ok, what did you just cancel?", "run it now with 12 V instead", "yes"]},
+  {"id": "cw09", "lang": "es", "traits": ["misspelled name", "capabilities"], "turns": ["como conecto spade a mi cliente mcp?", "¿se manda algo a la nube si uso el modo local?", "me dijeron que corra el doctr de spade cuando algo falla, ¿para qué sirve?"]},
+  {"id": "cw10", "lang": "en", "traits": ["capabilities", "misspelled name"], "turns": ["what plants can i simulate?", "tell me about the pmg 132 v1, is it different from v2?", "which one should i use for a new study?", "can i train an rl agent on it?", "ok how do i start the rl lab"]}
+ ]
+}

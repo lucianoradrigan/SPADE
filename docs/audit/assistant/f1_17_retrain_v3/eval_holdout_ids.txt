@@ -1,7 +1,8 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 1894 texts; banks: blind_v8, conversations_2026_12, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
+# 1934 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
 # Round 2026-12-18 T2.5 (added 2026-12-18): the 20 realistic conversations, one line per user turn (bank conversations_2026_12)
 # Hotfix v0.4.1 H5 (added 2026-12-18): the 60-question sample of the coverage matrix (bank coverage_v041, tests/assistant/coverage/sample_ids.json)
+# Hotfix v0.4.1 H7.3 (added 2026-12-18): the 10 new conversations, one line per user turn except bare confirmations (bank conversations_v041, docs/audit/assistant/hotfix_v041/h7_conversations.json)
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -1896,3 +1897,43 @@ coverage_v041	cm-0861	como uso spade docter
 coverage_v041	cm-0875	¿Es posible abrir la interfaz en otro puerto en SPADE?
 coverage_v041	cm-0888	Can you show me a concrete example with the Gymnasium environments?
 coverage_v041	cm-0902	Can SPADE connect live to Simulink?
+conversations_v041	cw01-t1	hola, soy nuevo. ¿qué tipos de fallas puede detectar spade?
+conversations_v041	cw01-t2	¿y eso lo hace con datos reales del motor?
+conversations_v041	cw01-t3	¿qué significa DPC en spade?
+conversations_v041	cw01-t4	ok, ¿dónde veo el diagnóstico de un motor dc?
+conversations_v041	cw02-t1	which controllers can I compare on the PMSM?
+conversations_v041	cw02-t2	what's the difference between MPC and DPC here?
+conversations_v041	cw02-t3	set up a quick comparison of FOC against MPC on the pmsm, 0.5 s
+conversations_v041	cw02-t5	did it start?
+conversations_v041	cw03-t1	como uso el tunning estudio
+conversations_v041	cw03-t2	y que algoritmos tiene para optimizar las ganancias?
+conversations_v041	cw03-t3	¿puedo optimizar el PI del motor dc con eso?
+conversations_v041	cw03-t4	no, mejor no lo lances todavía
+conversations_v041	cw04-t1	is there a plecs importr? i have a model from plecs
+conversations_v041	cw04-t2	do i need a plecs licence for that?
+conversations_v041	cw04-t3	has spade ever run real plecs?
+conversations_v041	cw04-t4	ok and what about openmodelika?
+conversations_v041	cw05-t1	quiero simular el motor dc v2 a 1500 rpm con una falla de rodamiento
+conversations_v041	cw05-t3	¿en qué quedó la simulación?
+conversations_v041	cw05-t4	gracias, ¿dónde veo los resultados?
+conversations_v041	cw06-t1	what does MTPA stand for and does spade have it?
+conversations_v041	cw06-t2	and what does DPC mean in SPADE?
+conversations_v041	cw06-t3	is that the same as direct power control?
+conversations_v041	cw06-t4	which page should I open for it?
+conversations_v041	cw07-t1	¿qué puede hacer el asistente y qué no?
+conversations_v041	cw07-t2	¿puede exportar un modelo a una esp32?
+conversations_v041	cw07-t3	¿y eso se probó en una placa real?
+conversations_v041	cw07-t4	¿y la raspberry pi 5?
+conversations_v041	cw07-t5	¿qué es el C2000 en spade?
+conversations_v041	cw08-t1	simulate the buck converter at 24 V input for 0.2 s
+conversations_v041	cw08-t2	actually no, cancel that
+conversations_v041	cw08-t3	ok, what did you just cancel?
+conversations_v041	cw08-t4	run it now with 12 V instead
+conversations_v041	cw09-t1	como conecto spade a mi cliente mcp?
+conversations_v041	cw09-t2	¿se manda algo a la nube si uso el modo local?
+conversations_v041	cw09-t3	me dijeron que corra el doctr de spade cuando algo falla, ¿para qué sirve?
+conversations_v041	cw10-t1	what plants can i simulate?
+conversations_v041	cw10-t2	tell me about the pmg 132 v1, is it different from v2?
+conversations_v041	cw10-t3	which one should i use for a new study?
+conversations_v041	cw10-t4	can i train an rl agent on it?
+conversations_v041	cw10-t5	ok how do i start the rl lab
