@@ -7,17 +7,18 @@ synonyms:
 - convertidor reductor
 - convertidor buck
 - reductor
-en: 'A buck converter lowers a DC voltage using a switch, a diode or second switch, an inductor and a capacitor. The switch chops the input, and the LC filter averages the result into a lower, smooth output.
-  In continuous conduction the output voltage is set by the duty cycle, Vout = D * Vin (ideally); in discontinuous conduction, at light load in a diode buck, it also depends on the load. A synchronous buck
-  replaces the diode with a controlled switch to reduce losses; its inductor current can reverse, so it stays in continuous conduction. Its control usually combines an outer voltage loop with an inner inductor-current
-  loop. SPADE''s buck plant is an averaged synchronous buck with a PI cascade: it does not model switching ripple or discontinuous conduction.'
-es: 'Un convertidor reductor baja una tensión continua usando un interruptor, un diodo o segundo interruptor, una bobina y un condensador. El interruptor trocea la entrada y el filtro LC promedia el resultado
-  en una salida menor y suave. En conducción continua la tensión de salida la fija el ciclo de trabajo, Vout = D * Vin (idealmente); en conducción discontinua, con carga liviana en un reductor con diodo,
-  también depende de la carga. Un reductor síncrono reemplaza el diodo por un interruptor controlado para reducir pérdidas; su corriente de bobina puede invertirse, así que se mantiene en conducción continua.
-  Su control suele combinar un lazo externo de tensión con un lazo interno de corriente de la bobina. La planta buck de SPADE es un reductor síncrono promediado con cascada PI: no modela el rizado de conmutación
-  ni la conducción discontinua.'
+en: A buck converter lowers a DC voltage using a switch, a diode or second switch, an inductor and a capacitor. The switch chops the input, and the LC filter averages the result into a lower, smooth output.
+  In continuous conduction the output voltage is set by the duty cycle, Vout = D * Vin (ideally); in discontinuous conduction, which a diode buck enters at light load, it also depends on the load. A synchronous
+  buck replaces the diode with a controlled switch to reduce losses; its inductor current can reverse, so it stays in continuous conduction. Its control usually combines an outer voltage loop with an inner
+  inductor-current loop. SPADE's buck plant is an averaged synchronous buck with a PI cascade that models continuous conduction only, where Vout = D * Vin holds; it does not model discontinuous conduction
+  or the switching ripple.
+es: Un convertidor reductor baja una tensión continua usando un interruptor, un diodo o segundo interruptor, una bobina y un condensador. El interruptor trocea la entrada y el filtro LC promedia el resultado
+  en una salida menor y suave. En conducción continua la tensión de salida la fija el ciclo de trabajo, Vout = D * Vin (idealmente); en conducción discontinua, en la que entra un reductor con diodo con
+  carga liviana, también depende de la carga. Un reductor síncrono reemplaza el diodo por un interruptor controlado para reducir pérdidas; su corriente de bobina puede invertirse, así que se mantiene en
+  conducción continua. Su control suele combinar un lazo externo de tensión con un lazo interno de corriente de la bobina. La planta buck de SPADE es un reductor síncrono promediado con cascada PI que modela
+  solo la conducción continua, donde vale Vout = D * Vin; no modela la conducción discontinua ni el rizado de conmutación.
 sources:
 - src/driveflow/sim/buck_system.py
 - configs/plant_catalog.yaml
 reviewed: false
-author: Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 (Luciano's decisions, REVIEW_10.md)
+author: 'Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 and 2026-12-18 (Luciano''s D1: the code wins)'

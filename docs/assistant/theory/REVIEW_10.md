@@ -236,3 +236,18 @@ Las tablas de arriba son la verificación **anterior** a estos cambios; las lín
 **AI-N68** (sigla DPC en el resto del repo) se corrigió en la rama `fix/AI-N68-dpc-name`, aparte de esta.
 
 **También corregida por AI-N68 (fuera de las 10):** `spade_vsc_dpc` decía "Direct Power Control" (acronym collision); ahora dice control predictivo diferenciable y agrega 50 V, 50 Hz, 8 Ω (`src/driveflow/assistant/tools.py:63`). También quité "grid plant", porque la planta alimenta una carga resistiva.
+
+---
+
+# Ajuste del 2026-12-18 (decisión D1 de Luciano: gana el código)
+
+Ninguna entrada está marcada como revisada.
+
+| Entrada | Cambio | Fuente |
+|---|---|---|
+| `buck_converter` | Dice que Vout = D·Vin vale en conducción continua y que **la planta buck de SPADE modela solo la conducción continua**, sin conducción discontinua ni rizado de conmutación. La conducción discontinua se menciona solo como física general (un reductor con diodo con carga liviana) | `src/driveflow/sim/buck_system.py:3-9` ("averaged … synchronous … never enters discontinuous conduction mode") |
+| `dpc` | La pérdida se describe tal como está en el código: suma, con igual peso, del error cuadrático de la tensión del condensador y del error cuadrático de la corriente del filtro respecto de la carga más la corriente reactiva del condensador, durante 5 pasos. **Sin términos de restricción y sin penalización del esfuerzo de control.** "Objetivo de seguimiento al estilo MPC" reemplaza a "el objetivo del MPC" | `src/driveflow/control/dpc/loss.py:124-146` (`voltage_loss`, `current_loss`, `tf.square`, sin recortes ni restricciones), `loss.py:32` (horizonte 5) |
+
+**Pruebas** (`tests/assistant/test_theory_kb_agent.py`):
+- `test_no_entry_says_spade_models_the_bucks_discontinuous_conduction`;
+- `test_no_entry_claims_explicit_constraints_in_the_dpc_loss`.

@@ -9,17 +9,18 @@ synonyms:
 - dpc controller
 - controlador dpc
 en: 'Differentiable predictive control trains a neural-network policy offline by differentiating through a differentiable model of the plant: the network proposes the control inputs over a horizon, the
-  model predicts the response, and the loss is the MPC-style objective, so no labelled optimal actions are needed. At run time the trained network replaces the online optimisation. In SPADE, DPC is the
-  trained controller of the voltage source converter with an L-C filter, ported from DPC4PowerElectronics (Li, Zhao, Novak, Wang and Blaabjerg, IEEE TPEL 2025). Its loss simulates the identified two-state
-  filter model (L = 5.02 mH, R_f = 2 ohm, C = 15 uF, Ts = 100 us) over 5 steps and penalises the capacitor-voltage tracking error and the filter-current error; SPADE''s loss has no explicit constraint terms.
-  The network was trained at 50 V, 50 Hz and an 8 ohm load; SPADE selects between two checkpoints by operating point (v3 near 8 ohm, v4 elsewhere), and the DPC is known to diverge for loads of 1 to 3 ohm.
-  It is not direct power control, which shares the acronym.'
+  model predicts the response, and the loss is an MPC-style tracking objective, so no labelled optimal actions are needed. At run time the trained network replaces the online optimisation. In SPADE, DPC
+  is the trained controller of the voltage source converter with an L-C filter, ported from DPC4PowerElectronics (Li, Zhao, Novak, Wang and Blaabjerg, IEEE TPEL 2025). Its loss simulates the identified
+  two-state filter model (L = 5.02 mH, R_f = 2 ohm, C = 15 uF, Ts = 100 us) over 5 steps and sums, with equal weights, two penalties: the squared capacitor-voltage tracking error and the squared error of
+  the filter current against the load current plus the capacitor''s reactive current. It has no constraint terms and no control-effort penalty. The network was trained at 50 V, 50 Hz and an 8 ohm load;
+  SPADE selects between two checkpoints by operating point (v3 near 8 ohm, v4 elsewhere), and the DPC is known to diverge for loads of 1 to 3 ohm. It is not direct power control, which shares the acronym.'
 es: 'El control predictivo diferenciable entrena una política de red neuronal fuera de línea derivando a través de un modelo diferenciable de la planta: la red propone las entradas de control sobre un horizonte,
-  el modelo predice la respuesta y la pérdida es el objetivo al estilo MPC, de modo que no hacen falta acciones óptimas etiquetadas. En operación, la red entrenada reemplaza a la optimización en línea.
-  En SPADE, DPC es el controlador entrenado del convertidor fuente de tensión con filtro L-C, portado de DPC4PowerElectronics (Li, Zhao, Novak, Wang y Blaabjerg, IEEE TPEL 2025). Su pérdida simula el modelo
-  identificado de dos estados del filtro (L = 5,02 mH, R_f = 2 ohm, C = 15 uF, Ts = 100 us) durante 5 pasos y penaliza el error de seguimiento de la tensión del condensador y el error de corriente del filtro;
-  la pérdida de SPADE no tiene términos explícitos de restricción. La red se entrenó a 50 V, 50 Hz y con una carga de 8 ohm; SPADE elige entre dos checkpoints según el punto de operación (v3 cerca de 8
-  ohm, v4 en el resto), y se sabe que el DPC diverge con cargas de 1 a 3 ohm. No es control directo de potencia (direct power control), que comparte la sigla.'
+  el modelo predice la respuesta y la pérdida es un objetivo de seguimiento al estilo MPC, de modo que no hacen falta acciones óptimas etiquetadas. En operación, la red entrenada reemplaza a la optimización
+  en línea. En SPADE, DPC es el controlador entrenado del convertidor fuente de tensión con filtro L-C, portado de DPC4PowerElectronics (Li, Zhao, Novak, Wang y Blaabjerg, IEEE TPEL 2025). Su pérdida simula
+  el modelo identificado de dos estados del filtro (L = 5,02 mH, R_f = 2 ohm, C = 15 uF, Ts = 100 us) durante 5 pasos y suma, con igual peso, dos penalizaciones: el error cuadrático de seguimiento de la
+  tensión del condensador y el error cuadrático de la corriente del filtro respecto de la corriente de carga más la corriente reactiva del condensador. No tiene términos de restricción ni penalización del
+  esfuerzo de control. La red se entrenó a 50 V, 50 Hz y con una carga de 8 ohm; SPADE elige entre dos checkpoints según el punto de operación (v3 cerca de 8 ohm, v4 en el resto), y se sabe que el DPC diverge
+  con cargas de 1 a 3 ohm. No es control directo de potencia (direct power control), que comparte la sigla.'
 sources:
 - src/driveflow/control/dpc/loss.py
 - src/driveflow/control/dpc/controller.py
@@ -27,4 +28,4 @@ sources:
 - docs/design_ai_layer_transversal.md
 - README.md
 reviewed: false
-author: Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 (Luciano's decisions, REVIEW_10.md)
+author: 'Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 and 2026-12-18 (Luciano''s D1: the code wins)'

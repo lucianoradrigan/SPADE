@@ -57,3 +57,39 @@ def test_spade_dpc_is_differentiable_predictive_control():
     e = theory_kb.lookup("what is DPC")
     assert e["id"] == "dpc" and "differentiable predictive control" in e["en"].lower()
     assert "not direct power control" in e["en"].lower()
+
+
+def _sentences(text: str) -> list:
+    import re
+
+    return [s for s in re.split(r"(?<=[.;:])\s+", text or "") if s]
+
+
+def test_no_entry_says_spade_models_the_bucks_discontinuous_conduction():
+    """Luciano's D1 (2026-12-18): SPADE's buck is averaged and synchronous, continuous conduction only
+    (src/driveflow/sim/buck_system.py:3-9)."""
+    import re
+
+    for e in theory_kb.entries():
+        for lang in ("en", "es"):
+            for s in _sentences(e.get(lang, "")):
+                low = s.lower()
+                if "spade" in low and ("buck" in low or "reductor" in low) and re.search(r"discontinu", low):
+                    assert re.search(r"\b(not|no|only|solo)\b", low), (e["id"], s)
+    buck = next(e for e in theory_kb.entries() if e["id"] == "buck_converter")
+    assert "continuous conduction only" in buck["en"] and "solo la conducción continua" in buck["es"]
+
+
+def test_no_entry_claims_explicit_constraints_in_the_dpc_loss():
+    """D1: the DPC loss (src/driveflow/control/dpc/loss.py:124-146) is voltage plus current squared error, without
+    constraint terms; no entry may say it has them."""
+    import re
+
+    for e in theory_kb.entries():
+        for lang in ("en", "es"):
+            for s in _sentences(e.get(lang, "")):
+                low = s.lower()
+                if ("dpc" in low or "loss" in low or "pérdida" in low) and re.search(r"constrain|restricci", low) and ("loss" in low or "pérdida" in low):
+                    assert re.search(r"\b(no|not|without|sin)\b", low), (e["id"], s)
+    dpc = next(e for e in theory_kb.entries() if e["id"] == "dpc")
+    assert "no constraint terms" in dpc["en"] and "No tiene términos de restricción" in dpc["es"]
