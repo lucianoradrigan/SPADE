@@ -19,7 +19,7 @@ Scripted review in a real browser (Playwright + Chromium) of SPADE on `dev` (d82
 | PMSM | ok | 18.3 s / 1 | SIMULATED |
 | Buck (DC-DC) | ok | 12.3 s / 1 | SIMULATED |
 | Without Ollama | ok | 35.8 s / 1 | The assistant warns and the rest of SPADE works. The message had a raw Python error (U1, fixed) |
-| Assistant with Ollama (natural-language simulation, "how do I X?", theory, confirm, see the run in Experiment Runs) | **not executed yet** | — | The GPU is running the T2 queue; done after it |
+| Assistant with Ollama (natural-language simulation, "how do I X?", theory, confirm, see the run in Experiment Runs) | ok, with detours | 89.2 s / 3 clicks, 5 messages | Run on 2026-12-18 after the T2 queue (`experiments/usability_assistant_journey_2026_12.py`, `dev` 27b80a3). Answers on screen in 18.2, 6.7, 9.1, 7.9 and 7.3 s. "Half the nominal speed" was asked back twice before the proposal (U18); the theory question was answered with the pending draft (U17). After **Run** and one processing pass: "Job completed · 1 / 1", and Experiment Runs shows it as **SIMULATED · AI-PLANNED** (screenshot `journey__assistant_journey_runs.webp`; the script's own check `runs_page_lists_a_run` said false because its pattern did not match that text, corrected here by reading the page). The "how do I" question, asked in English, was answered in Spanish: one language per conversation (AI-N56), by design. A first try without the answer-back turns stopped with no proposal (raw log only) |
 
 ## Problems (Nielsen heuristics, severity 0–4)
 
@@ -40,6 +40,8 @@ Scripted review in a real browser (Playwright + Chromium) of SPADE on `dev` (d82
 | U13 | VSC/DPC | Once: "Failed to fetch dynamically imported module" boxes; not reproduced in 2 retries | H9 | 2 | not confirmed |
 | U14 | PMSM, AI Diagnostics, Transfer Learning, DC Motor | Numeric labels without a unit ("Trajectory sample density", "Simulation processes", "Validation"/"Test", "Manual order") | truthfulness: units | 1 | backlog B7 |
 | U15 | Experiment Runs | For a moment the table says "queued" while the card says "Running" | H1 | 1 | backlog B8 |
+| U17 | Assistant | A theory question asked while a draft waits for a value ("¿Por qué un PI puede tener sobrepaso?") is answered with the draft's pending questions, not with theory | H2 / H3 | 3 | backlog B10 (assistant behaviour; changes are out of the close) |
+| U18 | Assistant | "La mitad de su velocidad nominal": the assistant states 300 rad/s and 150 rad/s correctly but asks to confirm 150 rad/s twice; the proposal comes at the 5th message | H7 efficiency | 2 | backlog B11 (related to AI-N62) |
 | U16 | Overview, Monitoring, Assistant | `alt=""` on the motor render and the chat avatar | accessibility | 0 | no change (decorative, with adjacent text) |
 
 **Per page** (no problem of severity ≥ 2 beyond the table): Overview, PLECS Plant Studio, RL Lab, Edge Deployment, Model Registry, Alert History, Documentation and Algorithm Guide render with SIMULATED, no exception and no forbidden word. The 1440 px and 390 px screenshots of each are in `screenshots_2026-12/`.
@@ -62,6 +64,5 @@ Scripted review in a real browser (Playwright + Chromium) of SPADE on `dev` (d82
 
 ## Not executed
 
-- The assistant journey with Ollama (after the T2 queue).
 - Windows and macOS on real computers (β5, β6).
 - Real users: `LUCIANO_SESSION.md` is the kit.

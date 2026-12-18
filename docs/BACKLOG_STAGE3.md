@@ -15,9 +15,15 @@ Items that need a redesign or a new feature. Decision D4 of 2026-12-18 keeps the
 | B7 | A unit or "(fraction)" / "(count)" on the remaining numeric labels | U14 | 1 |
 | B8 | One read of the job state per render in Experiment Runs | U15 | 1 |
 | B9 | Hide only Streamlit's "Deploy" button, keeping its "Running…" indicator | U4 | 3 |
+| B10 | Assistant: answer a theory question even while a draft waits for a value | U17 | 3 |
+| B11 | Assistant: accept a value relative to the rating once it is stated (no second confirmation) | U18 (AI-N62) | 2 |
 
 ## Outside usability (carried from the stage 2 record)
 
 - **Real testers:** β5 (Windows), β6 (macOS), β11, and the human β12. With them, the sessions of `docs/audit/usability/LUCIANO_SESSION.md`.
 - **The C2000 re-measurement visit** with the B4 kit (Luciano's).
 - **The assistant:** the theory base, only with entries reviewed by Luciano, and the open benchmark gaps in `docs/assistant/BENCHMARKS.md`.
+- **The assistant's findings from the 20 realistic conversations** (`docs/audit/assistant/conversations_2026-12/review.md`):
+  - AI-N69: the model expands DPC wrongly in free text;
+  - AI-N70: the text around a confirmation contradicts the state;
+  - AI-N71: "which faults can SPADE detect?" is blocked as not simulable.

@@ -209,6 +209,67 @@
    "warns": true,
    "warning_excerpt": "Local model qwen3.5:9b via Ollama · status: internal-demo; F1.1 round-3 rule not met ",
    "rest_works": true
+  },
+  "assistant_with_ollama": {
+   "started_utc": "2026-12-18T19:37:22Z",
+   "steps": [
+    {
+     "user": "Quiero simular el motor DC estándar con un PI a la mitad de su velocidad nominal durante 0,5 s.",
+     "answer_on_screen_s": 18.2,
+     "settled_s": 20.7,
+     "answer": "He seleccionado el motor DC estándar (GEM, Heinzmann PMG 132) con controlador PI y duración de 0,5 s. Para la velocidad nominal del motor, los datos indican que es de 300 rad/s. ¿Quieres usar exactamente la mitad de ese valor (150 rad/s) o prefieres otro número?\n\nPlant dc_perm_ex_v2\n\nSource: configs/plant_catalog.yaml (driveflow.datagen.plant_catalog)\n\nPermanently excited DC motor (GEM, Heinzmann PMG 132 parameters), one-quadrant converter in discontinuous conduction (S-21 corrected; dcm_exact)\nControllers: PI; MPC\nNominal values: omega 300, torque 16.0, i 97, u 60\nLimits: omega 400, torque 38.0, i 210, u 60\nSupply: 65.0 V\n\nSPADE needs these values to continue\n\nSource: draft.status() (required fields)\n\nplant: which plant to simulate (choices: dc_perm_ex_v2, dc_pmg132_v2, pmsm_v1, vsc_dpc_v1, buck_v1)\n\nAnswered in 17.8 s · local model",
+     "exceptions": [],
+     "step": "nl_simulation"
+    },
+    {
+     "user": "How do I compare two experiments?",
+     "answer_on_screen_s": 6.7,
+     "settled_s": 9.2,
+     "answer": "Para comparar dos experimentos en SPADE, ve a la página \"Experiment Runs\" (menú o URL /experiment_runs) donde puedes ver los resultados en «Config», «Metrics», «Artifacts» y «Logs».\n\nHow to: Experiment Runs\n\nSource: configs/assistant_catalog.yaml\n\nwhat it is for: Durable job queue and run history.\nwhen: To follow a launched job, see failed conditions, or compare runs.\n1. Open the Experiment Runs page (menu, or the URL /experiment_runs).\n2. Press «Start local worker».\n3. See the result in «Config», «Metrics», «Artifacts» and «Logs».\n4. For your question: «Queue experiment».\n\nSPADE needs these values to continue\n\nSource: draft.status() (required fields)\n\nplant: which plant to simulate (choices: dc_perm_ex_v2, dc_pmg132_v2, pmsm_v1, vsc_dpc_v1, buck_v1)\n\nAnswered in 6.3 s · local model",
+     "exceptions": [],
+     "step": "how_do_i"
+    },
+    {
+     "user": "¿Por qué un controlador PI puede tener sobrepaso?",
+     "answer_on_screen_s": 9.1,
+     "settled_s": 11.6,
+     "answer": "Entendido. Si quieres simular el motor DC con controlador PI, necesito que confirmes:\n\n¿Usar la mitad de la velocidad nominal (150 rad/s)?\n¿Duración de 0,5 s?\n¿Alguna carga o par adicional? Una vez confirmados estos valores, puedo proponerte el experimento para simularlo.\n\nSPADE needs these values to continue\n\nSource: draft.status() (required fields)\n\nplant: which plant to simulate (choices: dc_perm_ex_v2, dc_pmg132_v2, pmsm_v1, vsc_dpc_v1, buck_v1)\n\nAnswered in 8.7 s · local model",
+     "exceptions": [],
+     "step": "theory"
+    },
+    {
+     "user": "Vuelve a proponer la simulación del motor DC a la mitad de la velocidad nominal.",
+     "answer_on_screen_s": 7.9,
+     "settled_s": 10.4,
+     "answer": "Para establecer la simulación correctamente, necesito que confirmes explícitamente el valor de la velocidad de referencia. La velocidad nominal del motor es de 300 rad/s, y la mitad sería 150 rad/s. ¿Confirmas que quieres usar exactamente 150 rad/s como velocidad de referencia para la simulación?\n\nSPADE needs these values to continue\n\nSource: draft.status() (required fields)\n\nplant: which plant to simulate (choices: dc_perm_ex_v2, dc_pmg132_v2, pmsm_v1, vsc_dpc_v1, buck_v1)\n\nAnswered in 7.6 s · local model",
+     "exceptions": [],
+     "step": "answer_back_1"
+    },
+    {
+     "user": "Sí, 150 rad/s.",
+     "answer_on_screen_s": 7.3,
+     "settled_s": 9.8,
+     "answer": "Propuesta lista: la tarjeta y el panel del borrador muestran cada valor y su origen. Para confirmarla, pulsa Run o responde «sí»; si algo debe cambiar, dímelo.\n\nValores que definen el experimento: velocidad de referencia 150 rad/s, duración 0.5 s, par de carga adicional 0 N·m (por defecto). ¿Quieres cambiar alguno?\n\nProposal: 1 experiment(s) on dc_perm_ex_v2 (PI)\n\nSource: propose_experiments (draft)\n\ncontroller_type PI, omega_ref_rad_s 150.0, duration_s 0.5\nestimated CPU: 1.5812 s (configs/sim_cost.yaml dc_perm_ex_v1/PI (proxy for dc_perm_ex_v2/PI: same structure), measured 2026-11-02T14:33:54-03:00 on one machine)\n\nValues that define this experiment\n\nSource: the draft and SPADE's defaults (code)\n\nomega_ref_rad_s = 150 rad/s (user message 5: '150 rad/s')\nduration_s = 0.5 s (user message 1: '0,5 s')\nload_torque_nm = 0 N*m (SPADE default: runner: no added load torque (the stock load model only))\n\nAnswered in 7.2 s · local model",
+     "exceptions": [],
+     "step": "answer_back_2"
+    },
+    {
+     "step": "confirm_and_process",
+     "s": 13.7,
+     "exceptions": [],
+     "jobs_text": "what it is for: Durable job queue and run history."
+    }
+   ],
+   "turns_until_proposal": 5,
+   "run_enabled": true,
+   "runs_page_lists_a_run": false,
+   "runs_page_excerpt": "WORKSPACE / EXPERIMENT RUNS\n\nExperiment Runs\n\nDurable queue and history of experiments. Jobs keep running in a separate worker while you navigate SPADE; every run keeps its configuration hash, seed, versions, logs and a reproducible command.\n\n◆\nSIMULATED\n…\n0 RUNNING · 0 QUEUED\n▲\n0 WORKER(S)\nwarning\n\nNo worker is running. Queued jobs wait until one starts; nothing executes inside this page.\n\nplay_arrow\n\nStart local worker\n\nOr start it yourself in a terminal (same workspace):\n\npython -m driveflow.jobs.worker serve\nadd\n\nNew experiment — scenario sweep\n\nJobs\n\nAll\n\nRunning\n\nCompleted\n\nFailed\n\nCancelled\n\nSelected job\n\n✓\nJob completed\nCOMPLETED\n\nCompleted simulations: 1 / 1\n\nreceipt_long\n\nLogs\n\nRun details\n◆\nSIMULATED · AI-PLANNED\n✓\nCOMPLETED\n\nConfig\n\nMetrics\n\nArtifacts\n\nLogs\n\nProvenance\n\n{\n\"kind",
+   "seconds": 89.2,
+   "clicks": 3,
+   "runs_page_lists_a_run_manual": true,
+   "runs_page_note": "Automatic check false: its pattern did not match; the page shows 'Job completed', 'Completed simulations: 1 / 1' and 'SIMULATED · AI-PLANNED' (screenshot journey__assistant_journey_runs.webp).",
+   "commit": "dev 27b80a3",
+   "script": "experiments/usability_assistant_journey_2026_12.py"
   }
  },
  "findings": [
@@ -360,6 +421,24 @@
    "status": "no change",
    "problem": "The motor render and the chat avatar have alt=\"\"; both are decorative with adjacent text ('Illustrative render, not a measurement'), which WCAG allows.",
    "screenshot": null
+  },
+  {
+   "id": "U17",
+   "page": "assistant",
+   "heuristic": "H2 match with the real world / H3 user control",
+   "severity": 3,
+   "status": "backlog B10",
+   "problem": "A theory question asked while a draft waits for a value is answered with the draft's pending questions, not with theory.",
+   "screenshot": "journey__assistant_journey_theory.webp"
+  },
+  {
+   "id": "U18",
+   "page": "assistant",
+   "heuristic": "H7 efficiency",
+   "severity": 2,
+   "status": "backlog B11",
+   "problem": "'Half the nominal speed': 300 and 150 rad/s stated correctly, but 150 rad/s is asked back twice; the proposal comes at the 5th message (related to AI-N62).",
+   "screenshot": "journey__assistant_journey_answer_back_1.webp"
   }
  ],
  "truthfulness": {
@@ -596,7 +675,6 @@
   "alt": "U16"
  },
  "not_executed": {
-  "assistant_journey_with_ollama": "pending: the GPU runs the T2 queue; done after it (natural-language simulation, how-do-I, theory, confirm and see the run in Experiment Runs)",
   "windows_macos": "not run on a real computer (β5, β6)",
   "real_users": "none: LUCIANO_SESSION.md is the kit"
  }
