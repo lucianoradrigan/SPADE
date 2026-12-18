@@ -1416,6 +1416,13 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
 - **What it means:** a capability question about diagnosis is treated as a request to configure a fault from the chat. SPADE does diagnose simulated faults (AI Diagnostics). In cv09, the English "can spade detect a bearing faul?" was answered yes.
 - **Related:** AI-N67, the not-simulable keywords.
 - **Not corrected in this round.** It is a known issue of v0.4.0.
+- **Implemented (hotfix v0.4.1, H2, branch `fix/AI-N71-capability-questions`; status changes only after H7):**
+  `src/driveflow/assistant/capability.py` recognises questions about what SPADE has (faults it diagnoses, controllers,
+  plants, what it does), deterministically; a request with a quantity never is one. They get a fixed sentence and a
+  card from the catalog and the code (fault classes from `bearing_frequencies.FAULT_FREQUENCY_FUNCS`, controllers and
+  plants from `Scenario._VALID_PAIRS` and `ASSISTANT_PLANTS`), with no model call, and skip the not-simulable guard
+  (guard `capability_answers`). Requests to simulate what SPADE lacks, and to set up a fault from the chat, are still
+  blocked. Tests: `tests/assistant/test_capability_questions.py`.
 
 ### 13.45 AI-N72 — a misspelled feature name is silently replaced by another feature · **Medium** · **Open (2026-12-18)**
 

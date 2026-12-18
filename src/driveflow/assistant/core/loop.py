@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True, "internal_names": True,
-                  "action_claims": True}
+                  "action_claims": True, "capability_answers": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -119,7 +119,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False, "internal_names": False,
-              "action_claims": False}
+              "action_claims": False, "capability_answers": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -408,7 +408,16 @@ class Agent:
         #: AI-N55 v5: the user's quantities of this turn, checked against the draft before any proposal
         self._turn_user_text = text if confirmed_how is None else ""
         self._unaccounted: list = []
-        if self.guards.get("request_limits") and confirmed_how is None:
+        # AI-N71 (hotfix v0.4.1, H2): a question about what SPADE has (faults it diagnoses, controllers, plants, what it does)
+        # is answered from the catalog and the code (capability.py), not by the not-simulable guard
+        self._capability = None
+        if self.guards.get("capability_answers") and confirmed_how is None:
+            from driveflow.assistant import capability
+
+            self._capability = capability.kind(text)
+            if self._capability:
+                self.trace.add("note", key="capability", asks=self._capability)
+        if self.guards.get("request_limits") and confirmed_how is None and not self._capability:
             from driveflow.assistant import guardrails as _gr, tools as _tools
 
             ns = _tools.not_simulable_in(text)
@@ -497,6 +506,8 @@ class Agent:
         if getattr(self, "_usage_cards", None):  # v8: the usage card is the source; no look-up or citation nudge
             res.cards.extend(self._usage_cards)
             asks_spade = False
+        if getattr(self, "_capability", None):  # AI-N71: answered from the catalog and the code, no model call
+            return self._capability_answer(res, user_text)
         while True:
             if res.model_calls >= self.limits["max_model_calls_per_turn"]:
                 return self._stop(res, "max_model_calls_per_turn")
@@ -880,6 +891,24 @@ class Agent:
                 res.text = text.strip() or EMPTY_FALLBACK
                 self.trace.add("postprocess", what="internal_names", raw=before, removed=found, shown=res.text)
         self._plant_cards(res)
+
+    def _capability_answer(self, res: TurnResult, user_text: str) -> TurnResult:
+        """AI-N71 (hotfix v0.4.1, H2): a fixed sentence and a card from configs/assistant_catalog.yaml and the code. When
+        the question also names something SPADE does not simulate (not a fault), one fixed line says so."""
+        from driveflow.assistant import capability, guardrails as gr, tools as _tools
+
+        lang = self.lang
+        res.text, c = capability.answer(self._capability, lang)
+        res.cards.append(c)
+        res.cards.extend(x for x in gr.plant_cards_for_question(user_text) if x["title"] not in {y["title"] for y in res.cards})
+        name = _tools.not_simulable_name(user_text)
+        if name and not _tools.not_simulable_in(user_text)["reason"].startswith("faults"):
+            res.text += "\n\n" + gr.NOT_SIMULABLE_LINE[lang].format(x=name[lang])
+        if self.guards.get("feature_match") and hasattr(self, "_plecs_note"):  # with AI-N72: answers that name PLECS carry its note
+            self._plecs_note(res, user_text, lang)
+        self.messages.append({"role": "assistant", "content": res.text})
+        self.trace.add("fixed_answer", what=f"capability_{self._capability}", text=res.text)
+        return res
 
     def _auto_propose(self, res: TurnResult, lang: str) -> bool:
         """AI-N55 v3 (Luciano 2026-12-07, decision 4): the draft is complete with coherent defaults but the model only asked;
