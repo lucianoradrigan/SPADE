@@ -87,18 +87,28 @@ def _lev(a: str, b: str) -> int:
     return d[-1][-1]
 
 
+@lru_cache(maxsize=200_000)
 def word_sim(a: str, b: str) -> float:
     """1 − edit distance / longer length; words of 3 letters or fewer must be equal."""
     if a == b:
         return 1.0
     if min(len(a), len(b)) <= 3:
         return 0.0
+    if 1.0 - abs(len(a) - len(b)) / max(len(a), len(b)) < WORD_SIM:  # the distance is at least the length difference
+        return 0.0
     s = 1.0 - _lev(a, b) / max(len(a), len(b))
     return s if s >= WORD_SIM else 0.0
 
 
+@lru_cache(maxsize=4096)
+def _words_t(text: str) -> tuple:
+    return tuple(w for w in spade_map.norm(text).split() if w not in usage.STOP and w not in EXTRA_STOP and (len(w) >= 2 or w.isdigit()))
+
+
 def _words(text: str) -> list:
-    return [w for w in spade_map.norm(text).split() if w not in usage.STOP and w not in EXTRA_STOP and (len(w) >= 2 or w.isdigit())]
+    return list(_words_t(text))
+
+
 
 
 @lru_cache(maxsize=1)
