@@ -1,5 +1,5 @@
-"""VSC / DPC page (legacy Fase B): a Voltage Source Converter driven by the trained Direct Power
-Control network, tracking a rotating voltage reference -- no motor, no bearing, no fault model.
+"""VSC / DPC page (legacy Fase B): a Voltage Source Converter driven by the trained Differentiable
+Predictive Control (DPC) network, tracking a rotating voltage reference -- no motor, no bearing, no fault model.
 Tabs: tracking over time, complex voltage plane, and open-loop evaluation of the trained network on
 an uploaded dataset (same method as experiments/evaluate_dpc.py)."""
 
@@ -286,7 +286,7 @@ def _render_dpc_upload_eval():
 def render() -> None:
     page_header(
         "Simulation / VSC",
-        "Direct Power Control of a Voltage Source Converter",
+        "Differentiable Predictive Control of a Voltage Source Converter",
         "A trained DPC network tracking a rotating voltage reference on an identified VSC plant. Power electronics only: no rotating machinery, no bearing, no fault model.",
         [source_badge_html("simulated"), badge_html("TRAINED NETWORKS: DPC v3 near 8 Ω / v4 elsewhere (selected by operating point)", "training", "◆", f"{_DPC_NOMINAL_WEIGHTS_PATH.name} + {_DPC_WEIGHTS_PATH.name}")],
     )
