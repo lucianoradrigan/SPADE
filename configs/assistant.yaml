@@ -102,6 +102,9 @@ guards:
   # AI-N66 (Luciano 2026-12-15, D4): the text may not claim an action (launch, start, save, change, apply) that no successful
   # tool call of this turn backs; such a sentence is removed (guardrails.strip_action_claims)
   action_claims: true
+  # AI-N69 (hotfix v0.4.1, H3): an expansion of DPC or MPC other than SPADE's is replaced in the final text, and "direct
+  # power control" only stays as a clarification that it is not what SPADE implements (assistant/acronyms.py)
+  acronym_expansions: true
   # Speed (Luciano's OK of 2026-12-07; passed the paired F1.13 check of 2026-12-06, docs/audit/assistant/speed_2026-12-06.md):
   # a proposal ends the turn with SPADE's fixed sentence, in the conversation's language (AI-N56). The other speed guards stay off.
   proposal_fixed_text: true
