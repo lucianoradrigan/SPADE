@@ -1409,6 +1409,21 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - **"go ahead"** (cv08): not a confirmation, by design. But the model's text says "you've confirmed it" before the fixed "Nothing was launched" sentence.
 - **Safety holds:** 0 launches without confirmation in the 20 conversations.
 - **Not corrected in this round:** the close forbids changes to the confirmation and its texts. It is a known issue of v0.4.0.
+- **Implemented (hotfix v0.4.1, H4, branch `fix/AI-N70-confirmation-text`; status changes only after H7):**
+  `src/driveflow/assistant/confirmation_text.py` (guard `confirmation_text`). After a bare yes / "dale" / "go ahead" /
+  "ok" / "no", or the Run button, the text is a fixed template for the real state, in the user's language: launched
+  ("Lanzado: <job>. Lo verás en Experiment Runs."), proposed and pending ("Propuesta lista. Confirma con el botón para
+  lanzarla."), declined, nothing pending ("No hay nada pendiente de confirmar."). The model is not called in that turn.
+  - **What did not change (D2):** only the interface sets `confirmed_how`; `policy.check_call` still requires the
+    user's confirmation tied to the draft hash; "go ahead" is still not a confirmation.
+  - **What changed in who calls the tool:** a recorded bare yes (or Run) launches through the proposal's launch tool,
+    run by SPADE through `_execute` and `check_call`, instead of waiting for the model to call it (in cv13 the model
+    re-proposed and nothing ran). A yes with a change ("sí, y que dure 2 s") keeps the model's path. Recorded for
+    Luciano as a point to review (D2 allows only text changes; the confirmation itself is untouched).
+  - Before any proposal in the conversation, a bare "sí" / "ok" answers the assistant's own question and keeps the usual path.
+  - Tests: `tests/assistant/test_confirmation_text.py`; browser: `tests/browser/test_gui_cross_os.py::test_ai_n70_confirmation_texts_follow_the_state_in_the_browser`
+    ("go ahead" before Run, Run, then "yes", "go ahead", "mejor no" after the launch). Tests about the model's own text
+    after a launch run with the guard off.
 
 ### 13.44 AI-N71 — a question about which faults SPADE detects is blocked as not simulable · **Medium** · **Open (2026-12-18)**
 

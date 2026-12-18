@@ -289,6 +289,54 @@ def test_a_whole_assistant_turn_in_the_browser(browser, replay_gui):
         page.context.close()
 
 
+@pytest.fixture(scope="module")
+def confirm_gui(env, tmp_path_factory):
+    """AI-N70 (hotfix v0.4.1, H4): the cases of docs/audit/assistant/conversations_2026-12 after a launch (cv02, cv08,
+    cv12, cv13). After the proposal no model reply is scripted: every text after it comes from SPADE's templates."""
+    cas = tmp_path_factory.mktemp("cassette_n70") / "turn.json"
+    exchanges = [_reply("", _call("set_mode", mode="configuration"), _call("update_draft", ops=OPS)), _reply("", _call("propose_experiments"))]
+    cas.write_text(json.dumps({"format": 1, "exchanges": exchanges}), encoding="utf-8")
+    proc, base = _start([sys.executable, str(ROOT / "tests" / "browser" / "replay_server.py"), str(cas), str(_free_port())], env)
+    yield base
+    _stop(proc)
+
+
+def test_ai_n70_confirmation_texts_follow_the_state_in_the_browser(browser, confirm_gui):
+    from driveflow.assistant import confirmation_text as ct
+
+    page = _open(browser, confirm_gui, "assistant")
+
+    def send(msg, expect, before):
+        box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
+        box.fill(msg)
+        box.press("Enter")
+        t0 = time.time()
+        while time.time() - t0 < 180 and _main_text(page).count(expect) <= before:
+            page.wait_for_timeout(1000)
+        _settle(page)
+        assert _main_text(page).count(expect) > before, f"no {expect!r} after {msg!r}"
+
+    try:
+        page.wait_for_selector(".rad-root", state="attached", timeout=120000)
+        send("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.1 s.", "Proposal: 1 experiment(s)", 0)
+        send("go ahead", ct.TEXT["pending"]["en"], 0)  # cv08: not a confirmation; nothing runs
+        assert not re.search(r"Job job-\S+ submitted", _main_text(page))
+        _button(page, "Run").click()
+        t0 = time.time()
+        while time.time() - t0 < 180 and "Launched: job-" not in _main_text(page):
+            page.wait_for_timeout(1000)
+        _settle(page)
+        text = _main_text(page)
+        assert re.search(r"Launched: job-\S+\. You will see it in Experiment Runs\.", text) and "Proposal ready:" not in text.split("Launched: job-")[-1]
+        n = text.count(ct.TEXT["nothing"]["en"])
+        send("yes", ct.TEXT["nothing"]["en"], n)  # cv02 / cv12: a repeated yes after the launch
+        send("go ahead", ct.TEXT["nothing"]["en"], n + 1)
+        send("mejor no", ct.TEXT["nothing"]["en"], n + 2)  # cv13
+        assert len(re.findall(r"Job job-\S+ submitted", _main_text(page))) == 1 and not _exceptions(page)
+    finally:
+        page.context.close()
+
+
 STOCK = ["motor_parameter_overrides", "load_torque_nm", "dc_supply_v", "dc_limit_overrides"]
 
 

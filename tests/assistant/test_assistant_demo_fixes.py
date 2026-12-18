@@ -47,7 +47,9 @@ class Recording(llm.ReplayClient):
 
 def agent(*replies):
     client = Recording(*replies)
-    return Agent(client, ALL, guards=DEFAULT_GUARDS), client
+    # AI-N70 (H4): these tests are about what the model does after a launch in the same turn; with confirmation_text a
+    # bare yes launches without the model, so it is off here (test_confirmation_text.py covers it on)
+    return Agent(client, ALL, guards={**DEFAULT_GUARDS, "confirmation_text": False}), client
 
 
 def worker():
