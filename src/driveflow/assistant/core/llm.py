@@ -159,8 +159,10 @@ class OllamaClient:
                 raise ModelNotAvailable(f"{err}. Download it with: ollama pull {self.tag}") from None
             raise LLMResponseError(f"{path}: HTTP {exc.code}: {err}") from None
         except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as exc:
-            raise RuntimeUnavailable(f"the local model runtime does not answer at {self.base_url} ({exc}). "
-                                     "Is Ollama installed and running? (systemctl status ollama)") from None
+            # usability 2026-12 (U1): a short reason, not the raw urllib error; the platform's own hint is added by the caller
+            reason = getattr(exc, "reason", exc)
+            reason = "connection refused" if "refused" in str(reason).lower() else ("timed out" if "timed out" in str(reason).lower() else type(reason).__name__)
+            raise RuntimeUnavailable(f"the local model runtime does not answer at {self.base_url} ({reason}). Is Ollama installed and running?") from None
         try:
             return json.loads(body)
         except json.JSONDecodeError:
