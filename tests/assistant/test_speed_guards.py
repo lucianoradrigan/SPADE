@@ -35,7 +35,7 @@ class Recording(llm.ReplayClient):
 def agent(*replies, **guards):
     client = Recording(*replies)
     # the defining-values sentence (AI-N55 v2) would follow the fixed sentence; these tests check the fixed sentence alone
-    return Agent(client, ALL, guards={**DEFAULT_GUARDS, "defining_values_text": False, "auto_propose": False, **guards}), client
+    return Agent(client, ALL, guards={**DEFAULT_GUARDS, "defining_values_text": False, "auto_propose": False, "proposal_template": False, **guards}), client
 
 
 def test_only_the_fixed_proposal_sentence_is_on_and_only_in_the_config():

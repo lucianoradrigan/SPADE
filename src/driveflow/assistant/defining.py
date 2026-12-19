@@ -99,3 +99,82 @@ def sentence_and_card(draft, lang: str) -> tuple[str, dict] | None:
     card = {"tool": "defining", "title": "Values that define this experiment", "source": "the draft and SPADE's defaults (code)",
             "lines": [f"{n} = {v} {u or ''}".rstrip() + (f" (SPADE default: {s})" if d else f" ({s})") for n, v, u, d, s in vals]}
     return LEAD[lang].format(items=items), card
+
+
+# ------------------------------------------------------------------------- plan 2026-12-19 (F2): the proposal template
+#: what the user reads as the origin of each value (D3 of 2026-12-19: "tú" / "nominal" / "por defecto")
+MARK = {"user": {"es": "tú", "en": "you"}, "example": {"es": "del ejemplo", "en": "from the example"},
+        "suggested": {"es": "sugerido por SPADE", "en": "suggested by SPADE"}, "nominal": {"es": "nominal", "en": "nominal"},
+        "default": {"es": "por defecto", "en": "default"}, "assumed": {"es": "supuesto", "en": "assumed"}}
+PLANT_NAMES = {"dc_perm_ex_v2": ("del motor DC (v2)", "of the DC motor (v2)"), "dc_pmg132_v2": ("del motor DC PMG 132 (v2)", "of the PMG 132 DC motor (v2)"),
+               "pmsm_v1": ("del PMSM", "of the PMSM"), "buck_v1": ("del convertidor buck", "of the buck converter"),
+               "vsc_dpc_v1": ("del convertidor VSC", "of the VSC converter")}
+CONTROLLER_NAMES = {"FOC_MTPA": ("FOC con MTPA", "FOC with MTPA"), "FOC_naive": ("FOC con i_d = 0", "FOC with i_d = 0")}
+NOMINAL_SOURCE = ("nominal", "rated", "datasheet")
+TEMPLATE = {
+    "es": {"lead": "Te propongo esta simulación {plant} con {ctrl} (resultados SIMULADOS):", "how": "Para lanzarla, pulsa Run o responde «sí».",
+           "ask": "¿La dejo así o cambias algún valor?", "ask_all_user": "¿La lanzo así?", "pct": "{v} % del par nominal"},
+    "en": {"lead": "I propose this simulation {plant} with {ctrl} (SIMULATED results):", "how": "To launch it, press Run or answer yes.",
+           "ask": "Keep it like this, or change any value?", "ask_all_user": "Shall I launch it like this?", "pct": "{v} % of the rated torque"},
+}
+
+
+def _kind(v, is_default: bool, source: str) -> str:
+    if is_default:
+        return "nominal" if any(w in (source or "").lower() for w in NOMINAL_SOURCE) else "default"
+    origin = getattr(v, "origin", "user")
+    if origin == "suggested":
+        return "example" if "configs/examples.yaml" in (getattr(v, "source", "") or "") else "suggested"
+    return origin if origin in MARK else "user"
+
+
+def marked_values(draft) -> list:
+    """[(field, shown value, unit, kind)] of the values that define the experiment; [] when one has no value at all."""
+    out = []
+    for name in DEFINING.get(draft.plant or "", ()):
+        vs = draft.vary.get(name)
+        v = draft.base.get(name) or draft.preset.get(name)
+        if vs:
+            out.append((name, ", ".join(_fmt(x.value) for x in vs), vs[0].unit, _kind(vs[0], False, "")))
+        elif v is not None and v.value is not None and v.origin != "default":
+            out.append((name, _fmt(v.value), v.unit, _kind(v, False, v.source)))
+        else:
+            d = code_default(draft.plant, name)
+            if d is None:
+                return []
+            out.append((name, _fmt(d[0]), d[1], _kind(None, True, d[2])))
+    return out
+
+
+def proposal_text(draft, lang: str, context: str = "") -> str | None:
+    """The deterministic text of a proposal: an optional context sentence (the model's), the values with their human name,
+    unit and origin mark, how to confirm, and one short question. None when the plant has no template."""
+    vals = marked_values(draft)
+    if not vals:
+        return None
+    from driveflow.assistant import field_names
+
+    i, t = (0 if lang == "es" else 1), TEMPLATE[lang]
+    plant = PLANT_NAMES.get(draft.plant, (f"de {draft.plant}", f"of {draft.plant}"))[i]
+    ctrl = draft.controller_type or ""
+    ctrl = CONTROLLER_NAMES.get(ctrl, (ctrl, ctrl))[i]
+    rows = []
+    for n, v, u, k in vals:
+        if u == "%" and n == "load_torque_nm":
+            shown = t["pct"].format(v=v)
+        else:
+            shown = f"{v} {UNITS.get(u, u) or ''}".rstrip()
+        rows.append(f"- {field_names.label(n, lang, unit=False)}: {shown} ({MARK[k][lang]})")
+    ask = t["ask_all_user"] if all(k == "user" for *_x, k in vals) else t["ask"]
+    head = (context.strip() + "\n\n") if context.strip() else ""
+    return head + t["lead"].format(plant=plant, ctrl=ctrl) + "\n" + "\n".join(rows) + "\n\n" + t["how"] + " " + ask
+
+
+def proposal_card(draft, lang: str) -> dict | None:
+    vals = marked_values(draft)
+    if not vals:
+        return None
+    from driveflow.assistant import field_names
+
+    return {"tool": "defining", "title": "Values that define this experiment", "source": "the draft and SPADE's defaults (code)",
+            "lines": [f"{field_names.label(n, 'en')}: {v} {UNITS.get(u, u) or ''}".rstrip() + f" ({MARK[k]['en']})" for n, v, u, k in vals]}

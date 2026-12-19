@@ -58,6 +58,10 @@ def _page_name(page: str) -> str:
     return (fm.features().get(page) or {}).get("name", page)
 
 
+def _kinds(e: dict) -> tuple:
+    return ("prepare", "open_page") if preparable(e) else ("open_page",)
+
+
 def card(page: str, lang: str) -> dict | None:
     """The examples card of a page: one line per example and its two actions each."""
     exs = for_page(page)
@@ -65,7 +69,7 @@ def card(page: str, lang: str) -> dict | None:
         return None
     actions = []
     for e in exs:
-        actions += [{"kind": k, "example": e["id"], "page": page, "label": f"{LABELS[k][lang]}: {e['title'][lang]}"} for k in ("prepare", "open_page")]
+        actions += [{"kind": k, "example": e["id"], "page": page, "label": f"{LABELS[k][lang]}: {e['title'][lang]}"} for k in _kinds(e)]
     return {"tool": "examples", "page": page, "title": TITLE[lang].format(page=_page_name(page)), "source": SOURCE,
             "lines": [f"{e['title'][lang]}: {e['explain'][lang].split('. ')[0].rstrip('.')}." for e in exs], "actions": actions,
             "examples": [e["id"] for e in exs]}
@@ -91,3 +95,147 @@ def explanation(example_id: str, lang: str) -> dict | None:
     if e["kind"] == "guide":
         return {"title": e["title"][lang], "text": "", "steps": e["steps"][lang], "explore": []}
     return {"title": e["title"][lang], "text": e["explain"][lang], "steps": [], "explore": e.get("explore", {}).get(lang, [])}
+
+
+# ------------------------------------------------------------------------------------- F2: requests and preparing
+import re  # noqa: E402
+
+#: a request for a ready example or for something prepared to click (not a request to simulate given values)
+EXAMPLE_Q = re.compile(
+    r"\b(ejemplos?|example|examples|caso t[ií]pico|casos t[ií]picos|typical (case|setup)|ready[- ]made|ready to (run|click|use)|"
+    r"listo para|lista para|listos para|preconfigurad[oa]s?|preconfigured|starter|demo\b|"
+    r"(prep[aá]rame|prepare|gen[eé]rame|arma(me)?|set up|d[eé]jame)\b.{0,40}\b(clic|click|lista|listo|ready|p[aá]gina|page|secci[oó]n|section))",
+    re.I)
+#: a request for steps (a guide) about a tool that has no simulation of its own
+STEPS_Q = re.compile(r"\b(pasos|paso a paso|steps?|step by step|walk me through|gu[ií]a(me)?|guide me|c[oó]mo (exporto|uso|conecto|cargo)|"
+                     r"how (do|can) i (export|use|connect|load))\b", re.I)
+PREPARE_CMD = re.compile(r"^/example\s+([a-z0-9_]+)\s*$")
+EXAMPLE_TEXT = {"es": "Aquí tienes ejemplos listos. «Preparar en el borrador» deja la propuesta para que la confirmes; "
+                      "«Abrir en la página» configura la página sin lanzar nada.",
+                "en": "Here are ready examples. 'Prepare in the draft' leaves the proposal for you to confirm; "
+                      "'Open in the page' sets up the page without launching anything."}
+GUIDE_TEXT = {"es": "Estos son los pasos, tomados del mapa de SPADE y de su código.",
+              "en": "These are the steps, taken from SPADE's map and its code."}
+PREPARED = {"es": "Preparé el ejemplo «{title}» en el borrador. No se lanzó nada.", "en": "I prepared the example '{title}' in the draft. Nothing was launched."}
+PREPARE_FAILED = {"es": "No pude preparar ese ejemplo; quedó registrado. Puedes abrirlo en su página.",
+                  "en": "I could not prepare that example; it was logged. You can open it in its page."}
+NOT_PREPARABLE = {"es": "Ese ejemplo compara corridas o usa una falla: ábrelo en su página (no se lanza nada al abrirla).",
+                  "en": "That example compares runs or uses a fault: open it in its page (opening it launches nothing)."}
+UNKNOWN_EXAMPLE = {"es": "No conozco ese ejemplo. Estos son los ejemplos listos:", "en": "I do not know that example. These are the ready examples:"}
+OVERVIEW_TITLE = {"es": "Ejemplos listos por página", "en": "Ready examples by page"}
+
+
+_FOR_EXAMPLE = re.compile(r"\b(por ejemplo|for example|for instance|e\.g\.|p\. ?ej\.)", re.I)
+
+
+def _no_quantity(text: str) -> bool:
+    from driveflow.assistant import guardrails
+
+    return not guardrails.user_quantities(text or "")
+
+
+def is_example_request(text: str) -> bool:
+    """A request for ready examples, from the user's words alone; "por ejemplo" / "for example" is not one, and a request
+    with a quantity and a unit is a configuration ("simula a 150 rad/s, como ejemplo")."""
+    t = _FOR_EXAMPLE.sub(" ", text or "")
+    return bool(EXAMPLE_Q.search(t)) and _no_quantity(text)
+
+
+def is_steps_request(text: str) -> bool:
+    return bool(STEPS_Q.search(text or "")) and _no_quantity(text)
+
+
+def pages_named(text: str) -> list:
+    """The pages with examples that the text names: the usage index first, then the tolerant feature match (typos)."""
+    from driveflow.assistant import feature_match as fm, usage
+
+    have = set(pages())
+    got = [p for p in usage.match_pages(text) if p in have]
+    if got:
+        return got[:1]
+    # a long request dilutes the usage index's coverage: the single top page by score, with examples, still counts
+    ranked = sorted(((sc, p) for p, (sc, _cov) in usage.scores(text).items() if p in have), reverse=True)
+    if ranked and ranked[0][0] >= usage.THRESHOLD and (len(ranked) == 1 or ranked[0][0] > ranked[1][0]):
+        return [ranked[0][1]]
+    m = fm.resolve(text)
+    best = m.best if m.verdict == "clear" else None
+    if best in have:
+        return [best]
+    plant = {"plant_dc_perm_ex_v2": "dc_motor", "plant_dc_pmg132_v2": "dc_motor", "plant_pmsm_v1": "pmsm", "plant_buck_v1": "dcdc_converters",
+             "plant_vsc_dpc_v1": "vsc_dpc"}.get(best or "")
+    return [plant] if plant else []
+
+
+def guide_named(text: str) -> str | None:
+    from driveflow.assistant import feature_match as fm
+
+    from driveflow.assistant import usage
+
+    m = fm.resolve(text)
+    cands = ([m.best] if m.verdict == "clear" and m.best else []) + [f for f, _s in m.options]
+    for f in cands:
+        if guide_for(f):
+            return f
+    # a feature folded into its host page (feature_match._fold_hosts): the guide whose alias the text holds in full
+    words = usage.words(text, bridge=False)
+    for f in cands:
+        for g in (e for e in library() if e["kind"] == "guide" and fm.features().get(e["feature"], {}).get("host") == f):
+            if any((aw := usage.words(" ".join(a), bridge=False)) and aw <= words for a in fm.features()[g["feature"]]["aliases"]):
+                return g["feature"]
+    return None
+
+
+def answer_for(text: str, lang: str) -> tuple | None:
+    """(text, cards) of a request for ready examples or for steps; None when the text is not one or names nothing SPADE
+    has an example or a guide for (the usual path answers it)."""
+    if is_steps_request(text):
+        g = guide_named(text)
+        if g:
+            return GUIDE_TEXT[lang], [guide_card(g, lang)]
+    if is_example_request(text):
+        g = guide_named(text)
+        named = pages_named(text)
+        if named:
+            return EXAMPLE_TEXT[lang], [card(named[0], lang)]
+        if g:
+            return GUIDE_TEXT[lang], [guide_card(g, lang)]
+        return EXAMPLE_TEXT[lang], [overview_card(lang)]
+    return None
+
+
+def overview_card(lang: str) -> dict:
+    """No page named: the first example of each page, with its two actions."""
+    firsts = [for_page(p)[0] for p in pages()]
+    actions = []
+    for e in firsts:
+        actions += [{"kind": k, "example": e["id"], "page": e["page"], "label": f"{LABELS[k][lang]}: {e['title'][lang]}"} for k in _kinds(e)]
+    return {"tool": "examples", "page": None, "title": OVERVIEW_TITLE[lang], "source": SOURCE,
+            "lines": [f"{_page_name(e['page'])}: {e['title'][lang]}" for e in firsts], "actions": actions, "examples": [e["id"] for e in firsts]}
+
+
+def preparable(ex: dict) -> bool:
+    """Prepared in the draft: one Scenario without a fault, or a tuning. A comparison or a fault is opened in its page."""
+    # a fault is configured from the chat only in phase 4 (draft.field_meta): such an example is opened in its page
+    return ex["kind"] == "tuning" or (ex["kind"] in ("scenario", "diagnosis") and not ex.get("scenarios") and not ex["params"].get("fault_type"))
+
+
+def ledger_result(ex: dict) -> dict:
+    """The example's values as a SPADE tool result (the Ledger's source for every number of the prepared draft)."""
+    if ex["kind"] == "tuning":
+        return {"example": ex["id"], "source": f"example {ex['id']} ({SOURCE})", "plant": ex["plant"], "controller": ex["controller"],
+                "objective": ex["objective"]}
+    return {"example": ex["id"], "source": f"example {ex['id']} ({SOURCE})", "params": dict(ex["params"])}
+
+
+def draft_ops(ex: dict) -> list:
+    """update_draft operations of a one-Scenario example: plant, controller, then each value with origin 'suggested'
+    (its source is the example, recorded in the Ledger by ledger_result)."""
+    from driveflow.assistant.draft import field_meta
+
+    p = dict(ex["params"])
+    ops = [{"op": "set_plant", "plant": p.pop("plant_config_id")}, {"op": "set_controller", "controller_type": p.pop("controller_type")}]
+    for k, v in p.items():
+        unit = field_meta(ops[0]["plant"], k)["unit"]
+        ops.append({"op": "set", "field": k, "value": v, **({"unit": unit} if unit else {}), "origin": "suggested"} if isinstance(v, (int, float))
+                   else {"op": "set", "field": k, "value": v, "origin": "suggested"})
+    return ops

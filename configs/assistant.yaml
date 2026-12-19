@@ -101,6 +101,10 @@ guards:
   internal_names: true
   # Plan 2026-12-19 (F0.3): fields are shown by their human name and unit (configs/assistant_field_names.yaml), never the identifier
   field_names: true
+  # Plan 2026-12-19 (F2): ready examples and guides (configs/examples.yaml) answered with their cards; proposals shown with
+  # SPADE's template (values with human name, unit and origin "tú" / "nominal" / "por defecto", one short question)
+  examples: true
+  proposal_template: true
   # AI-N66 (Luciano 2026-12-15, D4): the text may not claim an action (launch, start, save, change, apply) that no successful
   # tool call of this turn backs; such a sentence is removed (guardrails.strip_action_claims)
   action_claims: true

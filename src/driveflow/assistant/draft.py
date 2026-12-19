@@ -166,6 +166,9 @@ class Ledger:
             r = ev.result
             if ev.tool == "suggest_value" and isinstance(r, dict) and r.get("field") == path and _is_number(r.get("value")) and nb.same(float(r["value"]), si_value):
                 return ev.source
+            # plan 2026-12-19 (F2): a ready example prepared by the user's click; its values are in the field's unit (Scenario)
+            if ev.tool == "examples" and isinstance(r, dict) and _is_number((r.get("params") or {}).get(path)) and nb.same(float(r["params"][path]), si_value):
+                return f"{ev.source}: {r.get('source')}"
         return None
 
     def tool_number(self, si_value: float, tools: tuple | None) -> str | None:

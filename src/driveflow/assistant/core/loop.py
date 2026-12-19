@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
-                  "theory_classification_v7": True, "usage_cards": True, "internal_names": True, "field_names": True,
+                  "theory_classification_v7": True, "usage_cards": True, "internal_names": True, "field_names": True, "examples": True, "proposal_template": True,
                   "action_claims": True, "feature_match": True, "capability_answers": True, "acronym_expansions": True, "confirmation_text": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
@@ -119,7 +119,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
-              "theory_classification_v7": False, "usage_cards": False, "internal_names": False, "field_names": False,
+              "theory_classification_v7": False, "usage_cards": False, "internal_names": False, "field_names": False, "examples": False, "proposal_template": False,
               "action_claims": False, "feature_match": False, "capability_answers": False, "acronym_expansions": False, "confirmation_text": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
@@ -157,6 +157,8 @@ NOTES = {
                "explain_spade or search_docs; do not describe another feature.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
+#: plan 2026-12-19 (F2): a context sentence that only announces the proposal repeats the template's lead
+PROPOSAL_WORDS = re.compile(r"\b(propuesta|propongo|proponer|proposal|propose|proposed)\b", re.I)
 #: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
 FIXED_TEXT = {
     "proposal": {"en": "Proposal ready: the card and the draft panel show every value and where it comes from. "
@@ -416,13 +418,14 @@ class Agent:
         # AI-N71 (hotfix v0.4.1, H2): a question about what SPADE has (faults it diagnoses, controllers, plants, what it does)
         # is answered from the catalog and the code (capability.py), not by the not-simulable guard
         self._capability = None
-        if self.guards.get("capability_answers") and confirmed_how is None:
+        is_cmd = text.strip().startswith("/example ")  # F2: the "Prepare in the draft" button, handled below
+        if self.guards.get("capability_answers") and confirmed_how is None and not is_cmd:
             from driveflow.assistant import capability
 
             self._capability = capability.kind(text)
             if self._capability:
                 self.trace.add("note", key="capability", asks=self._capability)
-        if self.guards.get("request_limits") and confirmed_how is None and not self._capability:
+        if self.guards.get("request_limits") and confirmed_how is None and not self._capability and not is_cmd:
             from driveflow.assistant import guardrails as _gr, tools as _tools
 
             ns = _tools.not_simulable_in(text)
@@ -439,7 +442,7 @@ class Agent:
         # AI-N55 v8 (Luciano's D4 of 2026-12-14), change 1: "how do I …?" / "¿cómo hago …?" is about using SPADE, never theory.
         # A page that does it gets a usage card built from the code (usage.py); the model adds one sentence.
         self._usage_q, self._usage_cards = False, []
-        if self.guards.get("usage_cards") and confirmed_how is None:
+        if self.guards.get("usage_cards") and confirmed_how is None and not is_cmd:
             from driveflow.assistant import usage
 
             if usage.is_usage_question(text):
@@ -456,7 +459,7 @@ class Agent:
         # without a model call. Clear with a typo: the answer is about that feature (its usage card for a page), replacing a
         # card the usual path took from the misspelled words. Names written correctly keep the usual path.
         self._feature, self._clarify = None, None
-        if self.guards.get("feature_match") and confirmed_how is None:
+        if self.guards.get("feature_match") and confirmed_how is None and not is_cmd:
             from driveflow.assistant import feature_match as fm
 
             had = [c["page"] for c in self._usage_cards]
@@ -482,7 +485,26 @@ class Agent:
                         self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["usage"].format(lang=lang_name, card=shown)})
                     else:
                         self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["feature"].format(name=f["name"], kind=f["kind"])})
-        self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and not self._usage_q
+        # plan 2026-12-19 (F2): "/example <id>" is the "Prepare in the draft" button of an examples card; a request for ready
+        # examples or for steps gets the examples (or the guide) card and a fixed sentence, without a model call
+        self._example_cmd, self._example_answer = None, None
+        if self.guards.get("examples") and confirmed_how is None and not self._clarify and not self._capability:
+            from driveflow.assistant import examples as X
+
+            m = X.PREPARE_CMD.match(text.strip())
+            if m:
+                ex = X.get(m.group(1))
+                self._example_cmd = m.group(1) if ex and X.preparable(ex) else None
+                if ex and not self._example_cmd:  # a comparison or a fault: opened in its page, never guessed by the model
+                    self._example_answer = (X.NOT_PREPARABLE[self.lang], [X.card(ex["page"], self.lang)])
+                elif not ex:
+                    self._example_answer = (X.UNKNOWN_EXAMPLE[self.lang], [X.overview_card(self.lang)])
+                self.trace.add("note", key="example_prepare", example=m.group(1), preparable=bool(self._example_cmd))
+            else:
+                self._example_answer = X.answer_for(text, self.lang)
+                if self._example_answer:
+                    self.trace.add("note", key="examples", cards=[c.get("page") or c.get("feature") for c in self._example_answer[1]])
+        self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and not self._usage_q and not is_cmd
                               and is_theory_question(text, v7) and not _names_spade_concept(text))
         if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
             self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory"].format(lang=lang_name)})
@@ -588,6 +610,10 @@ class Agent:
             return res
         if getattr(self, "_capability", None):  # AI-N71: answered from the catalog and the code, no model call
             return self._capability_answer(res, user_text)
+        if getattr(self, "_example_cmd", None):  # F2: the user's click on "Prepare in the draft"
+            return self._prepare_example(res, self._example_cmd)
+        if getattr(self, "_example_answer", None):  # F2: ready examples or a guide, no model call
+            return self._examples_turn(res, user_text)
         while True:
             if res.model_calls >= self.limits["max_model_calls_per_turn"]:
                 return self._stop(res, "max_model_calls_per_turn")
@@ -940,7 +966,8 @@ class Agent:
             self._harness_v2(res, user_text, lang)
         if theory and res.text.strip() and not _GENERAL.search(res.text):
             res.text = _label_theory(res.text, lang)
-        if self.guards.get("defining_values_text") and self.state.proposal is not None and self._proposed_this_turn():
+        if (self.guards.get("defining_values_text") and not self.guards.get("proposal_template") and self.state.proposal is not None
+                and self._proposed_this_turn()):
             from driveflow.assistant import defining
 
             got = defining.sentence_and_card(self.state.draft, lang)
@@ -983,7 +1010,33 @@ class Agent:
                 self.trace.add("postprocess", what="internal_names", raw=before, removed=found, shown=res.text)
         if self.guards.get("feature_match"):
             self._plecs_note(res, user_text, lang)
+        if self.guards.get("proposal_template"):
+            self._proposal_template(res, lang)
         self._plant_cards(res)
+
+    def _proposal_template(self, res: TurnResult, lang: str) -> None:
+        """Plan 2026-12-19 (F2, D3): a proposal made in this turn is shown with SPADE's template (defining.proposal_text): the
+        values with their human name, unit and origin ("tú" / "nominal" / "por defecto"), how to confirm and one short question.
+        The model keeps at most one context sentence, and only one without numbers or questions."""
+        from driveflow.assistant import answer, defining
+
+        if self.state.proposal is None or not self._proposed_this_turn():
+            return
+        fixed = {FIXED_TEXT["proposal"][x] for x in ("es", "en")} | {answer.SEE_PANEL[x] for x in ("es", "en")}
+        first = next((x.strip() for x in answer.sentences(res.text or "") if x.strip()), "")
+        ok_context = first and first not in fixed and not any(f.startswith(first) for f in fixed) and len(first) <= 200 \
+            and not re.search(r"\d|\?|¿", first) and not first.rstrip().endswith(":") and not PROPOSAL_WORDS.search(first)
+        text = defining.proposal_text(self.state.draft, lang, first if ok_context else "")
+        if text is None:
+            return
+        from driveflow.assistant import guardrails as gr
+
+        if gr.JOB_STATE_LEAD[lang] in (res.text or ""):  # SPADE's own sentence about an earlier job stays
+            text = gr.JOB_STATE_LEAD[lang] + "\n\n" + text
+        before = res.text
+        res.text = text
+        res.cards[:] = [c for c in res.cards if c.get("tool") != "defining"] + [defining.proposal_card(self.state.draft, lang)]
+        self.trace.add("postprocess", what="proposal_template", raw=before, shown=res.text)
 
     def _confirmation_turn(self, res: TurnResult) -> TurnResult:
         """AI-N70 (hotfix v0.4.1, H4): after "sí" / "dale" / "go ahead" / "ok" / "no", or the Run button, the text is a
@@ -1063,6 +1116,61 @@ class Agent:
             self._plecs_note(res, user_text, lang)
         self.messages.append({"role": "assistant", "content": res.text})
         self.trace.add("fixed_answer", what=f"capability_{self._capability}", text=res.text)
+        return res
+
+    def _examples_turn(self, res: TurnResult, user_text: str) -> TurnResult:
+        text, cards = self._example_answer
+        res.text = text
+        res.cards.extend(cards)
+        if self.guards.get("feature_match"):
+            self._plecs_note(res, user_text, self.lang)
+        self.messages.append({"role": "assistant", "content": res.text})
+        self.trace.add("fixed_answer", what="examples", text=res.text)
+        return res
+
+    def _prepare_example(self, res: TurnResult, example_id: str) -> TurnResult:
+        """F2: fill the draft with a ready example through the same checked tools (its values enter the Ledger as the
+        result of SPADE's example library, origin 'suggested') and propose it. Nothing is launched: the proposal waits for
+        the user's confirmation as any other."""
+        from driveflow.assistant import examples as X, objective
+        from driveflow.assistant.core.llm import ToolCall
+
+        ex, lang = X.get(example_id), self.lang
+        lr = X.ledger_result(ex)
+        self.state.ledger.add_tool_result("examples", f"example:{example_id}", lr)
+        self.trace.add("tool_result", name="examples", arguments={"example": example_id}, result=lr)
+        self.state.proposal, self.state.confirmation = None, None
+        self.state.draft = type(self.state.draft)()
+        tuning = ex["kind"] == "tuning"
+        steps = [ToolCall(name="set_mode", arguments={"mode": "objective" if tuning else "configuration"}, id="spade-example-mode")]
+        ops = ([{"op": "set_plant", "plant": ex["plant"]}, {"op": "set_controller", "controller_type": ex["controller"]}] if tuning
+               else X.draft_ops(ex))
+        steps.append(ToolCall(name="update_draft", arguments={"ops": ops}, id="spade-example-draft"))
+        for call in steps:
+            result, failed = self._execute(call)
+            if failed or (isinstance(result, dict) and result.get("errors")):
+                log.error("example %s could not be prepared: %s", example_id, result)
+                res.text = X.PREPARE_FAILED[lang]
+                self.messages.append({"role": "assistant", "content": res.text})
+                return res
+        if tuning:
+            try:
+                r = objective.from_example(self.state, ex, lr["source"])
+                self.trace.add("tool_result", name="examples_objective", arguments={"example": example_id}, result=r)
+            except ToolFailure as exc:
+                log.error("example %s objective rejected: %s", example_id, exc)
+                res.text = X.PREPARE_FAILED[lang]
+                return res
+        result, failed = self._execute(ToolCall(name="propose_tuning" if tuning else "propose_experiments", arguments={}, id="spade-example-propose"))
+        if failed:
+            res.text = X.PREPARE_FAILED[lang]
+            return res
+        res.text = X.PREPARED[lang].format(title=ex["title"][lang])
+        if not tuning:
+            self._proposal_template(res, lang)
+            res.text = X.PREPARED[lang].format(title=ex["title"][lang]) + "\n\n" + res.text
+        self.messages.append({"role": "assistant", "content": res.text})
+        self.trace.add("fixed_answer", what="example_prepared", example=example_id, text=res.text)
         return res
 
     def _auto_propose(self, res: TurnResult, lang: str) -> bool:

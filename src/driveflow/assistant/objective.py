@@ -189,6 +189,28 @@ def update_objective(state: SessionState, requirements: list | None = None, obje
             "next": "show the requirements back to the user in plain words with their numbers, then propose_tuning" if obj["complete"] else "fill what is missing"}
 
 
+def from_example(state: SessionState, ex: dict, source: str) -> dict:
+    """Plan 2026-12-19 (F2): the objective of a ready tuning example (configs/examples.yaml), with the same checks as
+    update_objective; its thresholds come from the example (origin 'suggested', recorded in the Ledger), not the user."""
+    _check_tunable(state)
+    o = ex["objective"]
+    if o["objective"] not in ("J", "J_effort") or o["algorithm"] not in METHODS:
+        raise ToolFailure("invalid example objective")
+    if not (EVALUATIONS_RANGE[0] <= int(o["evaluations"]) <= EVALUATIONS_RANGE[1]):
+        raise ToolFailure("invalid example budget")
+    reqs = []
+    for r in o["requirements"]:
+        if r["metric"] not in METRICS or r["op"] not in OPS or r.get("unit") != METRICS[r["metric"]][2]:
+            raise ToolFailure(f"invalid example requirement {r}")
+        reqs.append({"metric": r["metric"], "op": r["op"], "value": r["value"], "unit": r["unit"], "value_si": float(r["value"]), "unit_si": r["unit"],
+                     "origin": "suggested", "source": source})
+    obj = {"system": "dc_motor_pi", "requirements": reqs, "objective": o["objective"], "algorithm": o["algorithm"],
+           "evaluations": {"value": int(o["evaluations"]), "origin": "suggested", "source": source}, "seed": DEFAULTS["seed"]}
+    obj["complete"] = _complete(obj)
+    state.draft.objective = obj
+    return {"objective_spec": obj, "complete": obj["complete"], "missing": []}
+
+
 # --------------------------------------------------------------------------------- propose / run
 def propose_tuning(state: SessionState) -> dict:
     _check_tunable(state)

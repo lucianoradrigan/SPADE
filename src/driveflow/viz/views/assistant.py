@@ -175,11 +175,20 @@ def _render_sources(sources: list) -> None:
                     st.text(ln)
 
 
-def _render_cards(cards: list) -> None:
+def _render_actions(c: dict, key: str) -> None:
+    """Plan 2026-12-19 (F2): the buttons of an examples card. "Prepare in the draft" sends "/example <id>" as the user's
+    message (the assistant fills the draft through its checked tools and shows the proposal; nothing is launched)."""
+    for j, a in enumerate(c.get("actions") or []):
+        if a.get("kind") == "prepare" and st.button(a["label"], key=f"assistant_action_{key}_{j}", icon=":material/edit_note:"):
+            st.session_state.assistant_pending = (f"/example {a['example']}", None)
+            st.rerun()
+
+
+def _render_cards(cards: list, key: str = "") -> None:
     sources = [c for c in cards if _is_source(c)]
     if sources:
         _render_sources(sources)
-    for c in cards:
+    for i, c in enumerate(cards):
         if _is_source(c):
             continue
         with st.container(border=True):
@@ -193,6 +202,8 @@ def _render_cards(cards: list) -> None:
                     for ln in sec.get("lines", []):
                         if ln:
                             st.text(ln)
+            if c.get("actions"):
+                _render_actions(c, f"{key}_{i}")
 
 
 def _answered_in(wall_s: float, usage: dict | None = None) -> str:
@@ -222,12 +233,12 @@ def _head():
     return st.session_state["_assistant_head"]
 
 
-def _render_message(m: dict) -> None:
+def _render_message(m: dict, key: str = "") -> None:
     with st.chat_message(m["role"], avatar=_head() if m["role"] == "assistant" else None):
         if m["text"]:
             st.markdown(m["text"])
         if m.get("cards"):
-            _render_cards(m["cards"])
+            _render_cards(m["cards"], key)
         if m.get("wall_s") is not None:
             st.caption(_answered_in(m["wall_s"], m.get("usage")))
 
@@ -254,7 +265,14 @@ def _paint_all(slots, **kw) -> None:
 def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
     ss = st.session_state
     n_trace = len(agent.trace.events)
-    ss.assistant_history.append({"role": "user", "text": text, "cards": []})
+    shown = text
+    if text.startswith("/example "):  # F2: the button's message is shown by the example's title, not the command
+        from driveflow.assistant import examples as X
+
+        ex = X.get(text.split(maxsplit=1)[1].strip())
+        lang = getattr(agent, "lang", None) or "en"
+        shown = f"{X.LABELS['prepare'][lang]}: {ex['title'][lang]}" if ex else text
+    ss.assistant_history.append({"role": "user", "text": shown, "cards": []})
     _render_message(ss.assistant_history[-1])
     agent.on_event = lambda e: (ss.assistant_events.append(e), _paint_all(avatar_slot))
     u0 = dict(getattr(agent.client, "usage_total", {}) or {})
@@ -282,7 +300,7 @@ def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
         st.markdown(res.text)
         _paint_all(avatar_slot, beat=1, speaking=True)
         if cards:
-            _render_cards(cards)
+            _render_cards(cards, f"h{len(ss.assistant_history)}")
         st.caption(_answered_in(wall_s, usage))
     ss.assistant_history.append({"role": "assistant", "text": res.text, "cards": cards, "wall_s": wall_s, "usage": usage})
     _paint_all(avatar_slot, talk=len(ss.assistant_history))  # the answer is on screen: the avatar talks once
@@ -500,8 +518,8 @@ def render() -> None:
                 st.warning(warn)
             if placement_caption:
                 st.caption(placement_caption)
-        for m in ss.assistant_history:
-            _render_message(m)
+        for i, m in enumerate(ss.assistant_history):
+            _render_message(m, f"h{i}")
         # R3 (2026-11-15): the turn is drawn in a container placed BEFORE the input, so the new messages appear above
         # the input box in the same run (before, they appeared below it until the next run).
         turn_slot = st.container()

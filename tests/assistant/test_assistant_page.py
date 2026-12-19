@@ -54,7 +54,7 @@ def test_complete_configuration_conversation_with_the_run_button(tmp_path):
     at.chat_input[0].set_value("Simula el motor DC de stock con PI a 100 rad/s durante 0,1 s.").run()
     assert not at.exception
     t = texts(at)
-    assert "Proposal: 1 experiment(s) on dc_perm_ex_v2 (PI)" in t and "Propuesta lista" in t  # SPADE's fixed sentence: no number repeated
+    assert "Proposal: 1 experiment(s) on dc_perm_ex_v2 (PI)" in t and "Te propongo esta simulación" in t  # SPADE's template (plan 2026-12-19 F2): no number repeated
     df = at.dataframe[0].value
     assert list(df[df["Field"] == "omega_ref_rad_s"]["Origin"]) == ["USER"]
     run_btn = [b for b in at.button if b.label == "Run"][0]
@@ -85,3 +85,22 @@ def test_page_is_registered_in_intelligence_without_touching_other_pages():
 
     assert ("app_pages/assistant.py", "Assistant", ":material/forum:") in PAGES["Intelligence"]
     assert [p for p, _t, _i in PAGES["Intelligence"]][:4] == ["app_pages/ai_diagnostics.py", "app_pages/edge_deployment.py", "app_pages/transfer_learning.py", "app_pages/model_registry.py"]
+
+
+def test_f2_example_request_shows_prepare_buttons_and_preparing_launches_nothing(tmp_path, monkeypatch):
+    """Plan 2026-12-19 F2: a request for ready examples gets the examples card with its buttons (no model call); the
+    "Prepare in the draft" button fills the draft and leaves a proposal for the Run button; nothing is launched."""
+    monkeypatch.setenv("SPADE_WORKSPACE", str(tmp_path))
+    at = page(tmp_path, []).run()
+    at.chat_input[0].set_value("algo preconfigurado del DC-DC buck para probar").run()
+    assert not at.exception
+    labels = [b.label for b in at.button]
+    prep = [b for b in at.button if b.label.startswith("Preparar en el borrador:")]
+    assert prep, labels
+    prep[0].click().run()
+    assert not at.exception
+    agent = at.session_state["assistant_agent"]
+    assert agent.state.proposal is not None and not agent.state.jobs
+    assert "Te propongo esta simulación del convertidor buck" in texts(at)
+    run = next(b for b in at.button if b.label == "Run")
+    assert not run.disabled

@@ -101,10 +101,11 @@ def test_a_proposal_with_defaults_names_the_defining_values_and_asks():
               reply("Proposal ready."))
     res = a.user_turn("Run the buck converter with PI.")
     assert a.state.proposal is not None and not a.state.jobs
-    assert "Values that define the experiment: output voltage reference 24 V (default), load resistance 6 Ω (default), duration 1 s (default)." in res.text
-    assert res.text.rstrip().endswith("Do you want to change any of them?")
+    # plan 2026-12-19 F2: SPADE's proposal template (one line per value with its origin, one closing question)
+    assert "- output voltage reference: 24 V (default)\n- load resistance: 6 Ω (default)\n- duration: 1 s (default)" in res.text
+    assert res.text.rstrip().endswith("Keep it like this, or change any value?")
     card = [c for c in res.cards if c["tool"] == "defining"][0]
-    assert "output voltage reference (V) = 24 V (SPADE default)" in card["lines"]  # plan 2026-12-19 F0.3: human names
+    assert "output voltage reference (V): 24 V (default)" in card["lines"]  # plan 2026-12-19 F0.3 / F2: human names, origin
 
 
 def test_values_given_by_the_user_are_not_asked_again():
@@ -177,7 +178,7 @@ def test_a_complete_draft_the_model_did_not_propose_is_proposed_by_spade():
     res = a.user_turn("Run the buck converter with PI.")
     assert a.state.proposal is not None and not a.state.jobs
     assert any(e["kind"] == "postprocess" and e.get("what") == "auto_propose" for e in a.trace.events)
-    assert "Proposal ready" in res.text and "Values that define the experiment" in res.text
+    assert "I propose this simulation" in res.text and "(default)" in res.text  # plan 2026-12-19 F2: the template
 
 
 def test_no_auto_proposal_after_a_stopped_turn_or_when_off():

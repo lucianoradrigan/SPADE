@@ -151,6 +151,8 @@ def test_cards_carry_both_actions_for_every_example():
         c = X.card(page, "es")
         assert c["tool"] == "examples" and c["page"] == page
         for ex in c["examples"]:
-            assert {a["kind"] for a in c["actions"] if a["example"] == ex} == {"prepare", "open_page"}
+            kinds = {a["kind"] for a in c["actions"] if a["example"] == ex}
+            assert kinds == ({"prepare", "open_page"} if X.preparable(X.get(ex)) else {"open_page"})
+        assert any(a["kind"] == "prepare" for a in c["actions"]), page  # every page has at least one example to prepare
     g = X.guide_card("feature:plecs", "en")
     assert g["tool"] == "guide" and g["lines"][0].startswith("1. ")
