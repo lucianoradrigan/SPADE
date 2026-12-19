@@ -372,8 +372,10 @@ def test_ai_n52_defaults_used_in_the_browser(browser, defaults_gui):
         exp.locator("summary").first.click()
         page.wait_for_timeout(1500)
         inner = exp.first.inner_text()
+        from driveflow.assistant import field_names  # plan 2026-12-19 F0.3: fields shown by their human name, never the identifier
+
         for f in STOCK:
-            assert f + ":" in inner, f
+            assert field_names.label(f, "en") + ":" in inner and f + ":" not in inner, f
         assert "r_a 0.016" in inner and inner.count("origin DEFAULT (accepted with use_defaults)") == len(STOCK)
         assert not re.search(r"Job job-\S+ submitted", _main_text(page)), "a proposal launched without confirmation"
         if os.environ.get("SPADE_BROWSER_SHOTS"):  # evidence screenshot, only when asked for

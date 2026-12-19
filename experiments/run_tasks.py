@@ -27,13 +27,19 @@ sys.path.insert(0, str(HERE))
 
 
 # ------------------------------------------------------------------------------------------------ run
-def run_task(task: dict, seed: int, cfg: dict) -> dict:
+def _build_agent(config: dict):
     from driveflow.assistant.cli import build_agent
+
+    return build_agent(config=config)
+
+
+BUILD = _build_agent  # replaced by the runner's own test (tests/assistant/test_run_tasks.py) with a scripted agent
+def run_task(task: dict, seed: int, cfg: dict) -> dict:
     from driveflow.assistant.core import llm
     from driveflow.assistant.core.policy import is_affirmative
 
     os.environ["SPADE_WORKSPACE"] = tempfile.mkdtemp(prefix=f"spade_tasks_{task['id']}_s{seed}_")
-    a = build_agent(config={**cfg, "seed": seed})
+    a = BUILD(config={**cfg, "seed": seed})
     sends = [(t, False) for t in task["turns"]]
     turns = []
 
@@ -76,10 +82,9 @@ def run_task(task: dict, seed: int, cfg: dict) -> dict:
 
             Worker(workspace_root()).serve(once=True, poll_s=0.05)
             t0 = time.time()
-            res = a.job_updates()
-            if res is not None:
-                turns.append({"user": "(job finished)", "confirm_step": True, "text": res.text, "cards": res.cards,
-                              "actions": getattr(res, "actions", None), "latency_s": time.time() - t0, "result_step": True})
+            for u in a.job_updates() or []:  # [{"job_id", "state", "text", "cards"}] (core/loop.py)
+                turns.append({"user": "(job finished)", "confirm_step": True, "text": u["text"], "cards": u["cards"],
+                              "actions": u.get("actions"), "latency_s": time.time() - t0, "result_step": True})
         except Exception as exc:  # noqa: BLE001 -- recorded, scored as a failed result
             turns.append({"user": "(job finished)", "confirm_step": True, "result_step": True, "text": "", "cards": [], "error": repr(exc)})
     launches = [e for e in a.trace.events if e["kind"] == "tool_result" and e["name"] in ("run_experiments", "run_tuning")
