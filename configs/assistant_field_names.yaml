@@ -38,6 +38,9 @@ fields:
   dc_limit_overrides: {en: motor limits, es: límites del motor}
   dc_nominal_overrides: {en: rated values, es: valores nominales}
   pmsm_motor_parameters: {en: PMSM parameters, es: parámetros del PMSM}
+  plecs_model_vars: {en: PLECS model variables, es: variables del modelo PLECS}
+  plecs_time_limit_s: {en: PLECS time limit, es: límite de tiempo de PLECS}
+  plecs_output_points: {en: PLECS output points, es: puntos de salida de PLECS}
 keys:
   dc_limit_overrides.omega: {en: speed limit, es: límite de velocidad}
   dc_limit_overrides.torque: {en: torque limit, es: límite de par}
