@@ -205,8 +205,10 @@ def score_run(task: dict, r: dict, browser: dict) -> dict:
         elif k == "marked_defaults":
             ok = bool(prop_turn) and bool(DEFAULT_MARK.search(_shown(prop_turn)))
         elif k == "short_question":
-            txt = (prop_turn or {}).get("text") or ""
-            ok = bool(prop_turn) and txt.rstrip().endswith("?") and len(txt) <= 300
+            # README: "ends with a question of at most 300 characters" -- the closing question, not the whole turn
+            txt = ((prop_turn or {}).get("text") or "").rstrip()
+            last_q = re.split(r"(?<=[.!:\n])\s+", txt)[-1] if txt else ""
+            ok = bool(prop_turn) and txt.endswith("?") and len(last_q) <= 300
         elif k == "user_values":
             d = (prop_turn or {}).get("proposal_draft") or r["final_draft"]
             ok = all(_value_in(d, x) for x in v)
