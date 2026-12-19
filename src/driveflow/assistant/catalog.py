@@ -208,7 +208,20 @@ def _ranked(terms: list, limit: int | None = MAX_HITS) -> list:
         score = sum(low.count(w) for w in terms)
         scored.append((score, path, section, para))
     scored.sort(key=lambda x: -x[0])
-    return [{"file": p, "section": s, "snippet": para[:600]} for _sc, p, s, para in scored[:limit]]
+    return [{"file": p, "section": s, "snippet": para[:600], "score": sc} for sc, p, s, para in scored[:limit]]
+
+
+@lru_cache(maxsize=64)
+def doc_title(path: str) -> str:
+    """The human title of a document: its first heading (plan 2026-12-19, F0.3: sources are shown by title, not path)."""
+    f = REPO / path
+    try:
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("# "):
+                return ln[2:].strip()
+    except OSError:
+        pass
+    return Path(path).stem.replace("_", " ")
 
 
 #: AI-N55 v7 (Luciano 2026-12-09): at most this many hits of the bilingual expansion join the query's own hits

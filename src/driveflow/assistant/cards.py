@@ -69,8 +69,14 @@ def card_from_tool(name: str, arguments: dict, result: dict) -> list:
     if name == "search_docs":
         # At most MAX_SEARCH_CARDS: the glossary's own rows come first (search_docs puts them first).
         cards = []
-        for h in result.get("hits", [])[:MAX_SEARCH_CARDS]:
-            cards.append({"tool": name, "title": h.get("section") or h["file"], "source": h["file"], "lines": [h.get("snippet", "")[:SNIPPET_CHARS]]})
+        hits = result.get("hits", [])[:MAX_SEARCH_CARDS]
+        best = max((h["score"] for h in hits if isinstance(h.get("score"), (int, float))), default=0) or 1
+        for h in hits:
+            # plan 2026-12-19 (F0.3): relevance against the best hit (a glossary row, without score, is fully relevant);
+            # the interface folds the sources and hides those below SOURCE_RELEVANCE
+            rel = h["score"] / best if isinstance(h.get("score"), (int, float)) else 1.0
+            cards.append({"tool": name, "title": h.get("section") or h["file"], "source": h["file"], "lines": [h.get("snippet", "")[:SNIPPET_CHARS]],
+                          "relevance": round(rel, 3)})
         if not cards:
             cards.append({"tool": name, "title": f"No documentation found for: {result.get('query', '')}", "source": "docs/, README.md", "lines": []})
         return cards

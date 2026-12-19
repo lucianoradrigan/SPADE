@@ -136,11 +136,37 @@ _TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 _ABBREV = re.compile(r"(?:\b(?:e\.g|i\.e|p\.\s?ej|ej|aprox|approx|etc|vs|cf|fig|n[oº]|núm|num|máx|max|mín|min|dr|sr|sra|ca))\.$", re.I)
 
 
+#: a list marker alone ("1.", "2)") at the start of a line: it is part of the item that follows it, never a unit of its own
+_MARKER = re.compile(r"\s*\d{1,3}[.)]")
+_NUMBERED = re.compile(r"^(\s*)(\d{1,3})([.)])(\s+)")
+
+
+def renumber(text: str) -> str:
+    """Plan 2026-12-19 (F0.3): consecutive numbered lines are numbered 1, 2, 3… again (after a guard removed an item, or
+    when the model repeated a number). A line that is not an item, or a blank line, ends the list."""
+    out, n, indent = [], 0, None
+    for ln in (text or "").split("\n"):
+        m = _NUMBERED.match(ln)
+        if m and (indent is None or m.group(1) == indent):
+            n, indent = n + 1, m.group(1)
+            ln = f"{m.group(1)}{n}{m.group(3)}{m.group(4)}{ln[m.end():]}"
+        elif m:
+            pass  # a nested numbered list keeps its numbers
+        elif ln.strip() and re.match(r"^\s+\S", ln) and indent is not None:
+            pass  # an indented continuation line of the current item
+        else:
+            n, indent = 0, None
+        out.append(ln)
+    return "\n".join(out)
+
+
 def units(text: str) -> list:
     """The sentences and lines of ``text`` as (unit, separator that follows it); joining them gives the text back."""
     out, pos = [], 0
     for m in _UNIT_BREAK.finditer(text or ""):
         if "\n" not in m.group(0) and _ABBREV.search(text[pos:m.start()]):
+            continue
+        if "\n" not in m.group(0) and _MARKER.fullmatch(text[pos:m.start()]):  # plan 2026-12-19 F0.3: "1." belongs to its item
             continue
         out.append([text[pos:m.start()], m.group(0)])
         pos = m.end()
@@ -202,7 +228,7 @@ def strip_draft_numbers(text: str, draft) -> tuple[str, int]:
     out = []
     for k, (u, sep) in zip(keep, us):
         if k and u.strip():
-            out.append(u + ("\n" if "\n" in sep else " "))
+            out.append(u + (sep if "\n" in sep else " "))
     return "".join(out).strip(), removed
 
 
