@@ -12,8 +12,8 @@ from driveflow.assistant.config import load_config
 from driveflow.assistant.core import llm
 from driveflow.assistant.providers import OllamaProvider, ReplayProvider
 
-#: sha256 of prompts/system_v1.md. 2026-12-03 (dev a6d9a85): 246d5810…; 2026-12-07 AI-N55 (theory, "how SPADE works"): e514d4da…; AI-N55 v2 (missing values, decision 4): now
-LOCAL_PROMPT_SHA256 = "b87fd9d925045b1676c4773a5bb0a84cb8cdb9bd60ce198f1b606b658dfded70"
+#: sha256 of prompts/system_v1.md. 2026-12-03 (dev a6d9a85): 246d5810…; 2026-12-07 AI-N55 (theory, "how SPADE works"): e514d4da…; AI-N55 v2 (missing values, decision 4): b87fd9d9…; plan 2026-12-19 F6 (style section, docs/assistant/STYLE.md): now
+LOCAL_PROMPT_SHA256 = "3933877d4c216701b6c263f7d0fbdaa430282855a41a5891a7264326f836a03e"
 
 
 class FakeCloud:

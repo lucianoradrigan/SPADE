@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
-                  "theory_classification_v7": True, "usage_cards": True, "internal_names": True, "field_names": True, "examples": True, "proposal_template": True, "results_in_chat": True,
+                  "theory_classification_v7": True, "usage_cards": True, "internal_names": True, "field_names": True, "examples": True, "proposal_template": True, "results_in_chat": True, "natural_output": True,
                   "action_claims": True, "feature_match": True, "capability_answers": True, "acronym_expansions": True, "confirmation_text": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
@@ -119,7 +119,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
-              "theory_classification_v7": False, "usage_cards": False, "internal_names": False, "field_names": False, "examples": False, "proposal_template": False, "results_in_chat": False,
+              "theory_classification_v7": False, "usage_cards": False, "internal_names": False, "field_names": False, "examples": False, "proposal_template": False, "results_in_chat": False, "natural_output": False,
               "action_claims": False, "feature_match": False, "capability_answers": False, "acronym_expansions": False, "confirmation_text": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
@@ -155,6 +155,10 @@ NOTES = {
                     "SPADE does not document it, say so in one sentence.",
     "feature": "The user means SPADE's {kind} \"{name}\" (their words had a typo). Answer about it, and only about it, from "
                "explain_spade or search_docs; do not describe another feature.",
+    # plan 2026-12-19 (F6, guard natural_output, docs/assistant/STYLE.md): theory in 4 to 6 sentences of plain prose
+    "theory_natural": "This is a general theory question. Answer it in {lang} in 4 to 6 plain sentences of general engineering knowledge, "
+                      "as a colleague would explain it, without headings or bullet lists; say once that it is general background, not SPADE's "
+                      "documentation, and give no numbers about SPADE. Then, in one sentence, what SPADE offers on the topic if explain_spade finds it.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
 #: plan 2026-12-19 (F3): "Change something and repeat"
@@ -517,7 +521,7 @@ class Agent:
         self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and not self._usage_q and not is_cmd
                               and is_theory_question(text, v7) and not _names_spade_concept(text))
         if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
-            self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory"].format(lang=lang_name)})
+            self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["theory_natural" if self.guards.get("natural_output") else "theory"].format(lang=lang_name)})
             self.trace.add("note", key="theory")
             ctx = finding_context(text) if v7 else []
             if ctx:  # AI-N55 v7: a glossary match adds context, it does not reclassify the question
@@ -1052,9 +1056,20 @@ class Agent:
             return
         fixed = {FIXED_TEXT["proposal"][x] for x in ("es", "en")} | {answer.SEE_PANEL[x] for x in ("es", "en")}
         first = next((x.strip() for x in answer.sentences(res.text or "") if x.strip()), "")
-        ok_context = first and first not in fixed and not any(f.startswith(first) for f in fixed) and len(first) <= 200 \
-            and not re.search(r"\d|\?|¿", first) and not first.rstrip().endswith(":") and not PROPOSAL_WORDS.search(first)
-        text = defining.proposal_text(self.state.draft, lang, first if ok_context else "")
+        def safe(x: str) -> bool:
+            return bool(x) and x not in fixed and not any(f.startswith(x) for f in fixed) and len(x) <= 200 \
+                and not re.search(r"\d|\?|¿", x) and not x.rstrip().endswith(":") and not PROPOSAL_WORDS.search(x)
+
+        if self.guards.get("natural_output"):  # F6: up to 3 leading context sentences, each one safe (no numbers, no questions)
+            keep = []
+            for x in (y.strip() for y in answer.sentences(res.text or "") if y.strip()):
+                if len(keep) == 3 or not safe(x):
+                    break
+                keep.append(x)
+            context = " ".join(keep)
+        else:
+            context = first if safe(first) else ""
+        text = defining.proposal_text(self.state.draft, lang, context)
         if text is None:
             return
         from driveflow.assistant import guardrails as gr

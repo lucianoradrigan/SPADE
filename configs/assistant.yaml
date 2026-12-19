@@ -108,6 +108,9 @@ guards:
   # Plan 2026-12-19 (F3): a finished simulation shows its result card in the chat (plots, metrics computed in Python, a summary
   # written from the card's own numbers, buttons); a failure in plain words, its detail in the log
   results_in_chat: true
+  # Plan 2026-12-19 (F6, docs/assistant/STYLE.md): up to 3 context sentences before a proposal (none with numbers or
+  # questions); theory in 4 to 6 plain sentences, no headings or lists
+  natural_output: true
   # AI-N66 (Luciano 2026-12-15, D4): the text may not claim an action (launch, start, save, change, apply) that no successful
   # tool call of this turn backs; such a sentence is removed (guardrails.strip_action_claims)
   action_claims: true
