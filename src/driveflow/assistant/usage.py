@@ -37,6 +37,13 @@ USAGE_Q = re.compile(
     r"is\s+there\s+a\s+way\s+to\b|can\s+i\b|which\s+page\b|what\s+page\b|in\s+which\s+page\b|on\s+which\s+page\b|"
     r"c[oó]mo\s+(puedo|podr[ií]a|se\s+puede|hago|hacer)\b|c[oó]mo\s+\w+o\b|d[oó]nde\s+\w+|hay\s+(alguna\s+)?(forma|manera)\b|"
     r"puedo\b|qu[eé]\s+p[aá]gina\b|en\s+qu[eé]\s+p[aá]gina\b)", re.I)
+#: AI-N72 / plan 2026-12-19 (F0.2): "quiero usar el PLECS studio" and "no sé cómo usar X" are about using SPADE, anywhere in the text
+USAGE_ANY = re.compile(
+    r"\b(quiero|quisiera|me\s+gustar[ií]a)\s+(usar|utilizar|probar|ocupar)\b|\bno\s+s[eé]\s+c[oó]mo\s+(usar|utilizar|se\s+usa)\b|"
+    r"\bay[uú]dame\s+a\s+(usar|utilizar)\b|\bc[oó]mo\s+(se\s+)?(usa|utiliza|uso|utilizo)\b|\bdame\s+(un\s+)?ejemplo|"
+    r"\bqu[eé]\s+par[aá]metros\s+(le\s+)?(pongo|poner|ponerle|uso)\b|"
+    r"\bi\s+(want|would\s+like|'d\s+like)\s+to\s+(use|try)\b|\b(do\s*n[o']?t|do\s+not)\s+know\s+how\s+to\s+use\b|\bhelp\s+me\s+use\b|"
+    r"\bhow\s+(do\s+i|to|can\s+i)\s+use\b|\bgive\s+me\s+an?\s+example\b|\bwhat\s+parameters\s+(should|do)\s+i\b", re.I)
 
 #: the widget calls whose first argument is a label shown on the page
 _INPUTS = ("selectbox", "radio", "multiselect", "file_uploader", "select_slider")
@@ -47,7 +54,10 @@ _SKIP_INPUT = re.compile(r"^(seed|random seed|reason|search)\b", re.I)
 STOP = set("""a an the of to in on for with and or is are be do does did i my me can could should would how where what which there
 way it this that see from into at by spade page pages tab using use want need about some any
 el la los las un una unos unas de del al en con por para y o que como donde cual cuales es son se mi mis me yo puedo hago
-hay forma manera alguna algun esta este estan veo ver uso usar pagina paginas spade""".split())
+hay forma manera alguna algun esta este estan veo ver uso usar pagina paginas spade""".split()) | set(
+    # plan 2026-12-19 (F0.2): the words of a request for help, not of a feature ("dame ejemplo de utilizaciones, qué parámetros ponerle")
+    """quiero quisiera utilizo utilizar utiliza utilizaciones utilizacion usa usos ocupar probar dame ejemplo ejemplos parametro parametros
+    poner ponerle pongo ayudame ayuda sabes se no help example examples parameters parameter put set try like would give""".split())
 
 #: weights of a question word found in a page's names, in its controls, or in its catalog text (match_pages)
 W_NAME, W_CONTROL, W_TEXT = 3, 2, 1
@@ -68,7 +78,7 @@ def is_usage_question(text: str) -> bool:
     from driveflow.assistant import guardrails
 
     t = (text or "").strip()
-    return bool(USAGE_Q.search(t)) and not guardrails.user_quantities(t)
+    return bool(USAGE_Q.search(t) or USAGE_ANY.search(t)) and not guardrails.user_quantities(t)
 
 
 @lru_cache(maxsize=1)
