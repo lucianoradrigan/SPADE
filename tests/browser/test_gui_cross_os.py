@@ -409,10 +409,12 @@ def test_ai_n49_the_avatar_drops_a_recovered_tool_error_in_the_browser(browser, 
         box.press("Enter")
         t0 = time.time()
         # the draft is complete, so SPADE proposes it (auto_propose) and the turn ends with the fixed proposal sentence
-        while time.time() - t0 < 180 and FIXED_TEXT["proposal"]["en"] not in _main_text(page):
+        # plan 2026-12-19 (F2): the proposal is shown with SPADE's template (defining.TEMPLATE), no longer the fixed sentence
+        lead = "I propose this simulation of the DC motor (v2) with PI"
+        while time.time() - t0 < 180 and lead not in _main_text(page):
             page.wait_for_timeout(1000)
         _settle(page)
-        assert FIXED_TEXT["proposal"]["en"] in _main_text(page), "the turn did not finish in the browser"
+        assert lead in _main_text(page), "the turn did not finish in the browser"
         page.wait_for_timeout(1500)  # the component applies its last props
         states = page.eval_on_selector_all(".rad-root", "els => els.map(e => [e.dataset.state, e.querySelector('.rad-status-text').textContent])")
         assert states, "no avatar on the page"
@@ -520,8 +522,10 @@ def test_f4_a_page_opened_with_an_example_is_configured_and_runs_nothing(browser
         text = _main_text(page)
         assert "Configured by the assistant: " + X.get(example)["title"]["en"] in text
         assert not _exceptions(page)
-        if shown:
-            assert shown in text, f"{name}: the example's value {shown} is not on the page"
+        if shown:  # a select box holds its value in an input, which innerText does not include
+            on_page = page.evaluate("v => document.querySelector(\"[data-testid='stMain']\").innerText.includes(v) || "
+                                    "[...document.querySelectorAll('input')].some(i => (i.value || '').includes(v))", shown)
+            assert on_page, f"{name}: the example's value {shown} is not on the page"
         assert SUGGESTION not in text and "Classifier output" not in text, f"{name}: something ran on opening"
         _button(page, "Back to my values").click()
         _settle(page)

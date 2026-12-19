@@ -23,7 +23,8 @@ export default function (component) {
     root.classList.toggle("is-min", m === "min");
     root.classList.toggle("is-closed", m === "closed");
     root.dataset.mode = m;
-    if (report && setStateValue) setStateValue("mode", m);
+    // the content key goes with the mode: Python adopts it only for the same content, before it renders the next run
+    if (report && setStateValue) setStateValue("mode", { mode: m, key: d.key || "" });
   };
   mode(d.mode || "open", false);
   const back = root.querySelector(".dock-back");

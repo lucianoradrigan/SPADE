@@ -81,3 +81,31 @@ def test_a_page_renders_with_the_dock_and_nothing_on_the_assistant_page():
 def test_app_calls_the_dock_after_the_page():
     src = (Path(D.__file__).parents[1] / "app.py").read_text(encoding="utf-8")
     assert src.index("page.run()") < src.index("render_dock(")
+
+
+def test_the_mode_set_in_the_panel_is_read_before_rendering_and_only_for_the_same_content():
+    script = textwrap.dedent("""
+        import streamlit as st
+        from driveflow.viz.components import assistant_dock as D
+        st.session_state.setdefault("assistant_history", [{"role": "assistant", "text": "Hola.", "cards": []}])
+        rep = st.session_state.get("_rep")
+        if rep:
+            st.session_state[D.COMPONENT_KEY] = {"mode": rep}
+        D.render_dock("dc_motor")
+    """)
+    at = AppTest.from_string(script, default_timeout=60).run()
+    key = at.session_state["assistant_dock"]["key"]
+    at.session_state["_rep"] = {"mode": "closed", "key": key}
+    at.run()
+    assert at.session_state["assistant_dock"]["mode"] == "closed"
+    at.session_state["_rep"] = {"mode": "min", "key": "other-content"}
+    at.run()
+    assert at.session_state["assistant_dock"]["mode"] == "closed"  # a report for other content is ignored
+
+
+def test_reported_reads_a_mapping_or_an_object():
+    class S:
+        mode = {"mode": "min", "key": "k"}
+
+    assert D._reported({"mode": {"mode": "open", "key": "k"}})["mode"] == "open"
+    assert D._reported(S())["mode"] == "min" and D._reported(None) is None and D._reported({"mode": "min"}) is None

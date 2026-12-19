@@ -80,6 +80,18 @@ def content(ss) -> dict | None:
     return None
 
 
+COMPONENT_KEY = "assistant_dock_component"
+MODES = ("open", "min", "closed")
+
+
+def _reported(state) -> dict | None:
+    """The panel's last reported {mode, key}, from the component's state in st.session_state (a mapping or an object)."""
+    if state is None:
+        return None
+    v = state.get("mode") if hasattr(state, "get") else getattr(state, "mode", None)
+    return v if isinstance(v, dict) else None
+
+
 def render_dock(current_page: str) -> None:
     """Called by app.py after the page ran. Nothing on the Assistant page (the chat is there) or without content."""
     ss = st.session_state
@@ -92,12 +104,14 @@ def render_dock(current_page: str) -> None:
     saved = ss.get(STATE) or {}
     if saved.get("key") != key:  # new content opens the panel again
         saved = {"key": key, "mode": "open"}
-        ss[STATE] = saved
-    result = _component()(key="assistant_dock_component", data={**c, "mode": saved["mode"], "face": _face(), "colours": _colours()},
+    # the mode the user set in the panel (minimize / open / close) is read BEFORE rendering: passing the previous mode in
+    # the rerun that the click itself started would undo the click (browser test, CI 50490070782)
+    reported = _reported(ss.get(COMPONENT_KEY))
+    if reported and reported.get("key") == key and reported.get("mode") in MODES:
+        saved = {**saved, "mode": reported["mode"]}
+    ss[STATE] = saved
+    result = _component()(key=COMPONENT_KEY, data={**c, "key": key, "mode": saved["mode"], "face": _face(), "colours": _colours()},
                           on_mode_change=lambda: None, on_back_change=lambda: None)
-    mode = getattr(result, "mode", None)
-    if mode in ("open", "min", "closed") and mode != saved["mode"]:
-        ss[STATE] = {**saved, "mode": mode}
     if getattr(result, "back", None):
         try:
             st.switch_page("app_pages/assistant.py")
