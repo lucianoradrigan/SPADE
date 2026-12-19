@@ -187,6 +187,14 @@ def _render_actions(c: dict, key: str) -> None:
             # plan 2026-12-19 (F3): the launched draft back as a proposal (nothing is launched)
             st.session_state.assistant_pending = (f"/repeat {a['job']}", None)
             st.rerun()
+        elif a.get("kind") == "open_page" and st.button(a["label"], key=k, icon=":material/open_in_new:"):
+            # plan 2026-12-19 (F4): the page opens configured (viz/handoff.py) and runs nothing
+            from driveflow.assistant import examples as X
+            from driveflow.viz import handoff
+
+            ex = X.get(a["example"]) if a.get("example") else None
+            handoff.open_page(a["page"], example=a.get("example") if ex and ex["kind"] != "guide" else None, scenario=a.get("scenario"),
+                              title=ex["title"]["en"] if ex else "the simulation from the chat")
         elif a.get("kind") == "runs":
             try:  # a link only exists inside the app's navigation
                 st.page_link("app_pages/experiment_runs.py", label=a["label"], icon=":material/open_in_new:")

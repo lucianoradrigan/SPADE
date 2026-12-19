@@ -163,6 +163,9 @@ def render() -> None:
                 "Switched-mode DC-DC converters under closed-loop control. Buck: averaged model of a synchronous buck with an average-current-mode "
                 "PI cascade regulating the output voltage. DAB: modulation selector and phase-shift diagram; its simulation needs PLECS.",
                 [source_badge_html("simulated"), badge_html("AVERAGED MODEL", "unknown", "◆", "No switching ripple; valid well below f_sw")])
+    from driveflow.viz import handoff
+
+    handoff.apply("dcdc_converters")  # plan 2026-12-19 F4: a page configured by the assistant (nothing runs)
     tab_buck, tab_dab = st.tabs(["Buck", "DAB"])
     with tab_buck:
         _buck_tab()

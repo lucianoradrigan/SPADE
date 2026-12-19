@@ -58,8 +58,23 @@ def _page_name(page: str) -> str:
     return (fm.features().get(page) or {}).get("name", page)
 
 
+#: what each page can show of an example (viz/handoff.py): the DC Motor page has the v2 and v1 plant modes only
+OPENABLE_PLANTS = {"dc_motor": {"dc_perm_ex_v2", "dc_perm_ex_v1"}, "ai_diagnostics": {"dc_perm_ex_v2"}, "pmsm": {"pmsm_v1"},
+                   "dcdc_converters": {"buck_v1"}, "vsc_dpc": {"vsc_dpc_v1"}}
+
+
+def openable(ex: dict) -> bool:
+    """Plan 2026-12-19 (F4): the example's page can be set to it (the PMG 132 is not one of the DC Motor page's plant modes)."""
+    if ex["kind"] == "tuning":
+        return ex["page"] == "tuning_studio"
+    if ex["kind"] == "guide":
+        return bool(ex.get("page"))
+    rows = ex.get("scenarios") or [ex["params"]]
+    return rows[0]["plant_config_id"] in OPENABLE_PLANTS.get(ex["page"], set())
+
+
 def _kinds(e: dict) -> tuple:
-    return ("prepare", "open_page") if preparable(e) else ("open_page",)
+    return tuple(k for k, ok in (("prepare", preparable(e)), ("open_page", openable(e))) if ok)
 
 
 def card(page: str, lang: str) -> dict | None:

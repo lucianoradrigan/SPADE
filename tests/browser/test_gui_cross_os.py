@@ -484,3 +484,68 @@ def test_each_page_opens_by_its_direct_url_on_a_fresh_server(env, browser, stem)
     finally:
         _stop(proc)
 
+
+
+# ------------------------------------------------------------------------------------------- plan 2026-12-19 F4
+HANDOFF_PAGES = [("dc_motor", "dc_near_rated", "280"), ("pmsm", "pmsm_mtpa", None), ("dcdc_converters", "buck_12v", "12"),
+                 ("vsc_dpc", "vsc_dpc_80v", "80"), ("tuning_studio", "tune_pi_overshoot", None), ("ai_diagnostics", "diag_outer_race", "outer_race")]
+
+
+@pytest.fixture(scope="module")
+def examples_gui(env, tmp_path_factory):
+    """The interface with an empty cassette: requests for examples are answered without a model call."""
+    cas = tmp_path_factory.mktemp("cassette_f4") / "turn.json"
+    cas.write_text(json.dumps({"format": 1, "exchanges": []}), encoding="utf-8")
+    proc, base = _start([sys.executable, str(ROOT / "tests" / "browser" / "replay_server.py"), str(cas), str(_free_port())], env)
+    yield base
+    _stop(proc)
+
+
+@pytest.mark.parametrize("name,example,shown", HANDOFF_PAGES, ids=[p[0] for p in HANDOFF_PAGES])
+def test_f4_a_page_opened_with_an_example_is_configured_and_runs_nothing(browser, examples_gui, name, example, shown):
+    """?example=<id> (the only thing a URL may carry): the notice, the example's values, nothing run; Back to my values."""
+    from driveflow.assistant import examples as X
+
+    page = browser.new_context(viewport={"width": 1440, "height": 1500}).new_page()
+    page.set_default_timeout(120000)
+    try:
+        page.goto(examples_gui + "/", wait_until="domcontentloaded")
+        _settle(page)
+        page.goto(f"{examples_gui}/{name}?example={example}", wait_until="domcontentloaded")
+        page.wait_for_function("() => { const m = document.querySelector(\"[data-testid='stMain']\"); return m && m.innerText.includes('Configured by the assistant'); }",
+                               timeout=120000)
+        _settle(page)
+        text = _main_text(page)
+        assert "Configured by the assistant: " + X.get(example)["title"]["en"] in text
+        assert not _exceptions(page)
+        if shown:
+            assert shown in text, f"{name}: the example's value {shown} is not on the page"
+        assert SUGGESTION not in text and "Classifier output" not in text, f"{name}: something ran on opening"
+        _button(page, "Back to my values").click()
+        _settle(page)
+        assert "Configured by the assistant" not in _main_text(page) and not _exceptions(page)
+    finally:
+        page.context.close()
+
+
+def test_f4_open_in_the_page_from_the_assistant(browser, examples_gui):
+    page = _open(browser, examples_gui, "assistant")
+    try:
+        box = page.locator("[data-testid='stChatInputTextArea'], textarea").first
+        box.fill("algo preconfigurado del DC-DC buck para probar")
+        box.press("Enter")
+        t0 = time.time()
+        while time.time() - t0 < 120 and "Abrir en la página" not in _main_text(page):
+            page.wait_for_timeout(1000)
+        _settle(page)
+        page.get_by_role("button", name=re.compile(r"Abrir en la página: Buck con escalón de carga")).first.click()
+        page.wait_for_function("() => { const m = document.querySelector(\"[data-testid='stMain']\"); return m && m.innerText.includes('Configured by the assistant'); }",
+                               timeout=120000)
+        _settle(page)
+        assert "/dcdc_converters" in page.url
+        text = _main_text(page)
+        assert "Configured by the assistant: Buck with a load step" in text and not _exceptions(page)
+        if os.environ.get("SPADE_BROWSER_SHOTS"):
+            page.screenshot(path=str(Path(os.environ["SPADE_BROWSER_SHOTS"]) / "f4_open_in_page.png"), full_page=True)
+    finally:
+        page.context.close()

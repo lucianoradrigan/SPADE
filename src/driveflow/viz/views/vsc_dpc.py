@@ -290,6 +290,9 @@ def render() -> None:
         "A trained DPC network tracking a rotating voltage reference on an identified VSC plant. Power electronics only: no rotating machinery, no bearing, no fault model.",
         [source_badge_html("simulated"), badge_html("TRAINED NETWORKS: DPC v3 near 8 Ω / v4 elsewhere (selected by operating point)", "training", "◆", f"{_DPC_NOMINAL_WEIGHTS_PATH.name} + {_DPC_WEIGHTS_PATH.name}")],
     )
+    from driveflow.viz import handoff
+
+    handoff.apply("vsc_dpc")  # plan 2026-12-19 F4: a page configured by the assistant (nothing runs)
     ctrl, view = st.columns([1, 3], gap="medium")
     with ctrl:
         with st.container(border=True):

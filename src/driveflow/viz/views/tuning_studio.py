@@ -153,6 +153,9 @@ def render() -> None:
                 "Optimize controller parameters against simulated scenarios, then compare the candidate with the baseline on a separate evaluation grid. "
                 "Results are candidates: nothing changes the default controller.",
                 [source_badge_html("simulated"), badge_html("CANDIDATES ONLY", "warning", "▲", ta.NOT_AUTHORIZED)])
+    from driveflow.viz import handoff
+
+    handoff.apply("tuning_studio")  # plan 2026-12-19 F4: a page configured by the assistant (nothing runs)
     cfg = _setup()
     _execute(cfg)
     _review()

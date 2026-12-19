@@ -377,6 +377,9 @@ def render() -> None:
         "Run the promoted PC-tier classifier / forecaster of a domain (or another classifier run) on a simulated sample or an uploaded file, or train a new classifier on a custom simulated grid. Outputs are model suggestions, not certified diagnoses.",
         [badge_html("PC TIER", "training", "◆")],
     )
+    from driveflow.viz import handoff
+
+    handoff.apply("ai_diagnostics")  # plan 2026-12-19 F4: a page configured by the assistant (nothing runs)
     domain = st.selectbox("Domain", list(DOMAIN_LABELS), format_func=DOMAIN_LABELS.get, key="ia_domain")
     eval_tab, train_tab = st.tabs(["Evaluate a model", "Train a model"])
     with train_tab:

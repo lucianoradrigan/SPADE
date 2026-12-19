@@ -438,6 +438,9 @@ def render() -> None:
         "Configure the experiment, inspect the physical signals, and compare the injected condition with the AI suggestion.",
         [source_badge_html("simulated"), badge_html("VIBRATION: SYNTHETIC (1 AXIS CALIBRATED)", "warning", "▲", sim.VIBRATION_PROVENANCE)],
     )
+    from driveflow.viz import handoff
+
+    handoff.apply("dc_motor")  # plan 2026-12-19 F4: a page configured by the assistant (nothing runs)
     mode = st.radio("Mode", ["Single simulation", "Advanced flow"], horizontal=True, key="app_mode", label_visibility="collapsed")
     if mode == "Single simulation":
         _single()

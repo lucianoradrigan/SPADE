@@ -62,6 +62,9 @@ def render() -> None:
         "A salient permanent-magnet synchronous motor under native dq-frame FOC, comparing maximum-torque-per-ampere with i_d = 0 at equal current magnitude.",
         [source_badge_html("simulated"), badge_html("CONTROL DEMO — NO DIAGNOSIS", "warning", "▲", "No fault model, dataset, classifier or registry entry exists for this PMSM.")],
     )
+    from driveflow.viz import handoff
+
+    handoff.apply("pmsm")  # plan 2026-12-19 F4: a page configured by the assistant (nothing runs)
     apply_pending_profile_load()
     ctrl, view = st.columns([1, 3], gap="medium")
     with ctrl:
