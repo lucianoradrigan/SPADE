@@ -106,3 +106,27 @@ def test_a_yes_with_a_change_keeps_the_models_path():
     a = proposed(reply("", call("update_draft", ops=more_ops), call("run_experiments")), reply("Cambió el borrador; vuelvo a proponer."))
     r = a.user_turn("sí, y que dure 2 s", confirmed_how="typed")
     assert a.state.jobs == [] and r.text == "Cambió el borrador; vuelvo a proponer."
+
+
+# ---- D2 of plan 2026-12-19 (Luciano): SPADE launches after the confirmation only with a pending proposal whose draft hash
+# is the one shown, the button or an unequivocal affirmative of the fixed list; a mixed message is an edit; MCP unchanged.
+@pytest.mark.parametrize("text", ["sí, pero cambia la carga", "yes but change the load", "go ahead", "vale, aunque con 2 s"])
+def test_d2_a_mixed_or_unlisted_message_is_not_a_confirmation(text):
+    from driveflow.assistant.core.policy import is_affirmative
+
+    assert not is_affirmative(text)
+
+
+def test_d2_a_mixed_message_edits_and_does_not_launch():
+    a = proposed(reply("", call("update_draft", ops=[{"op": "set", "field": "load_torque_nm", "value": 2, "unit": "N*m"}])), reply("Cambié la carga."))
+    r = a.user_turn("sí, pero cambia la carga a 2 N·m")  # the interface records no confirmation for it
+    assert not a.state.jobs and r.model_calls >= 1
+
+
+def test_d2_a_yes_for_a_draft_changed_after_the_proposal_does_not_launch():
+    a = proposed()
+    before = a.state.draft.hash()
+    a.state.draft.patch([{"op": "set_controller", "controller_type": "MPC"}], a.state.ledger)
+    assert a.state.draft.hash() != before
+    r = a.user_turn("sí", confirmed_how="typed: sí")
+    assert not a.state.jobs and "Lanzado" not in r.text
