@@ -549,3 +549,84 @@ def test_f4_open_in_the_page_from_the_assistant(browser, examples_gui):
             page.screenshot(path=str(Path(os.environ["SPADE_BROWSER_SHOTS"]) / "f4_open_in_page.png"), full_page=True)
     finally:
         page.context.close()
+
+
+# ------------------------------------------------------------------------------------------- plan 2026-12-19 F5
+def _dock(page):
+    return page.locator(".spade-dock").first  # Playwright's CSS locators pierce the component's open shadow root
+
+
+def _configured(base, browser, name, example, width=1440, reduced=False):
+    ctx = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce" if reduced else "no-preference")
+    page = ctx.new_page()
+    page.set_default_timeout(120000)
+    page.goto(base + "/", wait_until="domcontentloaded")
+    _settle(page)
+    page.goto(f"{base}/{name}?example={example}", wait_until="domcontentloaded")
+    page.wait_for_function("() => { const m = document.querySelector(\"[data-testid='stMain']\"); return m && m.innerText.includes('Configured by the assistant'); }",
+                           timeout=120000)
+    _settle(page)
+    _dock(page).wait_for(state="visible", timeout=60000)
+    return page
+
+
+def test_f5_the_dock_explains_the_example_and_the_page_still_simulates_with_it_open(browser, examples_gui):
+    page = _configured(examples_gui, browser, "dc_motor", "dc_load_20pct")
+    try:
+        dock = _dock(page)
+        assert "Load at 20 % of rated torque" in dock.inner_text() and "SIMULATED" in dock.inner_text()
+        _button(page, "Run simulation").click()  # the panel is open and must not block the page
+        _settle(page)
+        assert not _exceptions(page)
+        page.get_by_role("tab", name="AI diagnosis").click()
+        _settle(page)
+        assert SUGGESTION in _main_text(page)
+        if os.environ.get("SPADE_BROWSER_SHOTS"):
+            page.screenshot(path=str(Path(os.environ["SPADE_BROWSER_SHOTS"]) / "f5_dock_dc_motor.png"), full_page=False)
+    finally:
+        page.context.close()
+
+
+def test_f5_minimize_persists_across_pages_close_hides_back_opens_the_chat(browser, examples_gui):
+    page = _configured(examples_gui, browser, "vsc_dpc", "vsc_dpc_default")
+    try:
+        dock = _dock(page)
+        dock.locator(".dock-min").click()
+        page.wait_for_timeout(1500)
+        assert dock.locator(".dock-bubble").is_visible() and not dock.locator(".dock-panel").is_visible()
+        page.get_by_role("link", name=re.compile("DC Motor")).first.click()  # another page: the panel keeps its mode
+        _settle(page)
+        assert _dock(page).locator(".dock-bubble").is_visible()
+        _dock(page).locator(".dock-bubble").click()
+        page.wait_for_timeout(1000)
+        _dock(page).locator(".dock-close").click()
+        page.wait_for_timeout(1000)
+        assert not _dock(page).is_visible()
+        page.goto(f"{examples_gui}/vsc_dpc?example=vsc_dpc_80v", wait_until="domcontentloaded")  # new content opens it again
+        _dock(page).wait_for(state="visible", timeout=60000)
+        _dock(page).locator(".dock-back").click()
+        page.wait_for_url(re.compile(r"/assistant"), timeout=60000)
+    finally:
+        page.context.close()
+
+
+def test_f5_dock_on_a_390px_screen_with_keyboard_and_reduced_motion(browser, examples_gui):
+    page = _configured(examples_gui, browser, "dcdc_converters", "buck_default", width=390, reduced=True)
+    try:
+        panel = _dock(page).locator(".dock-panel")
+        box = panel.bounding_box()
+        assert box and box["x"] >= 0 and box["x"] + box["width"] <= 390, box
+        assert panel.evaluate("e => getComputedStyle(e).transitionDuration").split(",")[0].strip() in ("0s", "0ms")
+        _dock(page).locator(".dock-min").focus()
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(800)
+        assert _dock(page).locator(".dock-bubble").is_visible()
+        page.keyboard.press("Enter")  # the bubble has the focus: Enter opens the panel again
+        page.wait_for_timeout(800)
+        assert panel.is_visible()
+        _dock(page).locator(".dock-body").focus()
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(800)
+        assert _dock(page).locator(".dock-bubble").is_visible()
+    finally:
+        page.context.close()

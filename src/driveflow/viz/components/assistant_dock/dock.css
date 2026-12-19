@@ -1,0 +1,57 @@
+/* Plan 2026-12-19, F5: the floating assistant panel. Own CSS (no library, no CDN: SPADE works offline). The colours are
+   SPADE's tokens (theme/tokens.py, active palette), passed as data and set as custom properties by dock.js. */
+.spade-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 999990;
+  font-family: "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--dock-text, #E2E8F0);
+}
+.dock-panel {
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(60vh, 520px);
+  display: flex;
+  flex-direction: column;
+  background: var(--dock-surface, #12263B);
+  border: 1px solid var(--dock-border, #2B465D);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.dock-head { display: flex; gap: 10px; align-items: center; padding: 10px 12px 6px; }
+.dock-face { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; background: var(--dock-raised, #19344E); }
+.dock-face[src=""], .dock-face:not([src]) { display: none; }
+.dock-heading { display: flex; flex-direction: column; min-width: 0; }
+.dock-eyebrow { font-size: 0.72rem; letter-spacing: 0.06em; color: var(--dock-muted, #93A9C1); }
+.dock-title { font-size: 0.98rem; color: var(--dock-text, #E2E8F0); overflow-wrap: anywhere; }
+.dock-body { overflow-y: auto; padding: 0 12px 8px; }
+.dock-body:focus-visible { outline: 2px solid var(--dock-primary, #38BDF8); outline-offset: -2px; }
+.dock-body p { margin: 6px 0; }
+.dock-body ol, .dock-body ul { margin: 4px 0 6px; padding-left: 20px; }
+.dock-summary { color: var(--dock-text, #E2E8F0); }
+.dock-summary:empty, .dock-text:empty, .dock-steps:empty, .dock-explore:empty { display: none; }
+.dock-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 10px; border-top: 1px solid var(--dock-border, #2B465D); }
+.dock-btn, .dock-bubble {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--dock-border, #2B465D);
+  background: var(--dock-raised, #19344E);
+  color: var(--dock-text, #E2E8F0);
+  font: inherit;
+  cursor: pointer;
+}
+.dock-btn:hover, .dock-bubble:hover { border-color: var(--dock-primary, #38BDF8); }
+.dock-btn:focus-visible, .dock-bubble:focus-visible { outline: 2px solid var(--dock-primary, #38BDF8); outline-offset: 2px; }
+.dock-bubble { display: none; align-items: center; gap: 8px; border-radius: 999px; padding: 4px 12px 4px 4px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }
+.dock-bubble .dock-face { width: 32px; height: 32px; }
+.spade-dock.is-min .dock-panel { display: none; }
+.spade-dock.is-min .dock-bubble { display: inline-flex; }
+.spade-dock.is-closed { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dock-panel, .dock-btn, .dock-bubble { transition: none !important; animation: none !important; }
+}

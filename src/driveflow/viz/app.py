@@ -80,6 +80,10 @@ def main() -> None:
     page = st.navigation(nav, position="sidebar", expanded=True)
     _sidebar_status()
     page.run()
+    # plan 2026-12-19 (F5): the floating assistant panel on every page but the Assistant's own
+    from driveflow.viz.components.assistant_dock import render_dock
+
+    render_dock(getattr(page, "url_path", ""))
 
 
 if __name__ == "__main__":
