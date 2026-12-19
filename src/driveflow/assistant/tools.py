@@ -235,7 +235,15 @@ def suggest_value(state: SessionState, field: str) -> dict:
 
 
 # ------------------------------------------------------------------------------------ draft tools
-def update_draft(state: SessionState, ops: list) -> dict:
+def update_draft(state: SessionState, ops: list | dict | None = None, **single) -> dict:
+    """AI-N74: the model sometimes sends one operation as the arguments themselves (``op="set", field=...``) or one
+    operation object in place of the list; both are the same request and are applied as a one-item list."""
+    if ops is None and "op" in single:
+        ops, single = [single], {}
+    elif isinstance(ops, dict):
+        ops = [ops]
+    if ops is None or single:
+        raise ToolFailure("send the operations as ops: a list of objects, each with an 'op'")
     try:
         r = state.draft.patch(ops, state.ledger)
     except PatchError as exc:

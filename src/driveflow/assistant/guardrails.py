@@ -85,8 +85,37 @@ def missing_card(state) -> dict | None:
     return {"tool": "ask", "title": "SPADE needs these values to continue", "source": "draft.status() (required fields)", "lines": lines}
 
 
+#: AI-N74: text of a code error or of an instruction to the model; never shown to the user (it goes to the log)
+CODE_ERROR = re.compile(r"\w\(\) (got an unexpected|missing \d+ required|takes \d+)|unexpected keyword argument|bad arguments|Traceback|"
+                        r"\b[A-Z]\w*(Error|Exception)\b|identical \w+ call already made|limit of \d+ \w+ calls|send the arguments as|"
+                        r"send the operations as|unknown tool|not executed: the turn stopped")
+FRIENDLY_ERROR = {"es": "Algo falló al preparar el borrador; quedó registrado.",
+                  "en": "Something went wrong while preparing the draft; it has been logged."}
+
+
+def is_code_error(text: str) -> bool:
+    return bool(CODE_ERROR.search(text or ""))
+
+
+def strip_code_errors(text: str, lang: str, unrecovered: bool) -> tuple[str, int]:
+    """AI-N74: sentences that quote a code error are removed; when a tool failed with a code error and did not recover
+    in the turn, a fixed, friendly line says so (the detail is in the log and the trace)."""
+    us = answer.units(text)
+    keep, removed = [], 0
+    for u, sep in us:
+        if u.strip() and is_code_error(u):
+            removed += 1
+            continue
+        keep.append(u + ("\n" if "\n" in sep else " "))
+    out = "".join(keep).strip() if removed else text
+    if unrecovered and FRIENDLY_ERROR[lang] not in out:
+        out = (out.rstrip() + "\n\n" if out.strip() else "") + FRIENDLY_ERROR[lang]
+    return out, removed
+
+
 def _evidence_limits(tool_events: list) -> list:
-    """The tools' own words about a limit in this turn: refusals, not-simulable reasons, not-tunable notes."""
+    """The tools' own words about a limit in this turn: refusals, not-simulable reasons, not-tunable notes. Code
+    errors and instructions meant for the model are left out (AI-N74)."""
     out = []
     for e in tool_events:
         r = e.get("result")
@@ -105,6 +134,8 @@ def _evidence_limits(tool_events: list) -> list:
             out.append(str(r["note"]))
     seen, uniq = set(), []
     for x in out:
+        if is_code_error(x):
+            continue
         if x not in seen:
             seen.add(x)
             uniq.append(x)

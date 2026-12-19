@@ -90,6 +90,7 @@ carry no numbers and are not evidence for the draft (the ledger only records rea
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import dataclass, field
 from typing import Callable
@@ -123,6 +124,8 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
+
+log = logging.getLogger(__name__)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 NOTES = {
     "final": "Stop calling tools. Answer the user now, in their language, with what you already have; say what is missing.",
@@ -726,10 +729,12 @@ class Agent:
             self._record_patch(call, {"ok": False})
             return {"error": str(exc)}, True
         except TypeError as exc:  # wrong or missing arguments
-            self.trace.add("tool_error", name=call.name, arguments=call.arguments, error=str(exc))
+            self.trace.add("tool_error", name=call.name, arguments=call.arguments, error=str(exc), code_error=True)
+            log.warning("assistant tool %s: bad arguments %s: %s", call.name, call.arguments, exc)  # AI-N74: the detail goes to the log
             return {"error": f"bad arguments: {exc}"}, True
         except Exception as exc:  # noqa: BLE001 -- a tool bug must not end the session; the model sees it
-            self.trace.add("tool_error", name=call.name, arguments=call.arguments, error=f"{type(exc).__name__}: {exc}")
+            self.trace.add("tool_error", name=call.name, arguments=call.arguments, error=f"{type(exc).__name__}: {exc}", code_error=True)
+            log.exception("assistant tool %s failed", call.name)
             return {"error": f"{type(exc).__name__}: {exc}"}, True
         self.state.ledger.add_tool_result(call.name, call.id, result)
         if call.name == "search_docs" and isinstance(result, dict) and hasattr(self, "_turn_searches"):
@@ -1066,6 +1071,17 @@ class Agent:
         return any(e["kind"] == "tool_result" and e.get("name") == "propose_experiments" and isinstance(e.get("result"), dict)
                    and "draft_hash" in e["result"] for e in events)
 
+    @staticmethod
+    def _unrecovered_code_error(events: list) -> bool:
+        """AI-N74: a tool failed with a code error in this turn and the same tool did not succeed afterwards."""
+        failed = set()
+        for e in events:
+            if e["kind"] == "tool_error" and e.get("code_error"):
+                failed.add(e.get("name"))
+            elif e["kind"] == "tool_result":
+                failed.discard(e.get("name"))
+        return bool(failed)
+
     def _harness_v2(self, res: TurnResult, user_text: str, lang: str) -> None:
         """AI-N30 item 3(b): guardrails.py, after the F1.9 post-processing."""
         from driveflow.assistant import guardrails as gr
@@ -1073,6 +1089,10 @@ class Agent:
         events = self.trace.events[getattr(self, "_turn_event_start", 0):]
         tool_events = [e for e in events if e["kind"] in ("tool_result", "tool_error", "tool_refused")]
         tool_events = [e if e["kind"] == "tool_result" else {"result": {"error": e.get("error") or e.get("reason")}} for e in tool_events]
+        before = res.text
+        res.text, n_code = gr.strip_code_errors(res.text, lang, self._unrecovered_code_error(events))
+        if n_code or res.text != before:
+            self.trace.add("postprocess", what="code_errors", raw=before, removed=n_code, shown=res.text)
         before = res.text
         res.text, n_reason = gr.strip_reasoning(res.text)
         if n_reason:
