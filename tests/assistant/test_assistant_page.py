@@ -104,3 +104,23 @@ def test_f2_example_request_shows_prepare_buttons_and_preparing_launches_nothing
     assert "Te propongo esta simulación del convertidor buck" in texts(at)
     run = next(b for b in at.button if b.label == "Run")
     assert not run.disabled
+
+
+def test_f3_result_card_with_plots_and_buttons_after_the_run(tmp_path, monkeypatch):
+    """Plan 2026-12-19 F3: after the Run button and the worker, the result card shows its SIMULATED plots, its metrics and
+    the buttons; "Change something and repeat" puts the proposal back without launching."""
+    monkeypatch.setenv("SPADE_WORKSPACE", str(tmp_path))
+    ex = [reply("", call("set_mode", mode="configuration"), call("update_draft", ops=OPS)), reply("", call("propose_experiments")), reply("Listo.")]
+    at = page(tmp_path, ex).run()
+    at.chat_input[0].set_value("Gira el motor de continua con PI: 100 rad/s durante 0,1 s.").run()
+    next(b for b in at.button if b.label == "Run").click().run()
+    proc = next(b for b in at.button if b.label.startswith("Process queued jobs"))
+    proc.click().run()
+    assert not at.exception
+    t = texts(at)
+    assert "Result (SIMULATED · AI-PLANNED)" in t and "tiempo de establecimiento (banda de 2 %)" in t
+    assert len(at.get("arrow_vega_lite_chart")) >= 2 or len(at.get("vega_lite_chart")) >= 2
+    rep = next(b for b in at.button if b.label == "Cambiar algo y repetir")
+    rep.click().run()
+    agent = at.session_state["assistant_agent"]
+    assert agent.state.proposal is not None and len(agent.state.jobs) == 1

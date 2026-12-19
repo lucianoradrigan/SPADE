@@ -179,8 +179,9 @@ def test_processing_the_jobs_updates_the_message_and_the_state():
     assert worker() == 1
     ups = a.job_updates()
     assert len(ups) == 1 and ups[0]["state"] == "completed"
-    assert ups[0]["text"] == f"El job {a.state.jobs[0]['job_id']} terminó. Los resultados (simulados) están en la tarjeta."
-    assert ups[0]["cards"][0]["title"].startswith("Results (SIMULATED · AI-PLANNED)")
+    # plan 2026-12-19 F3: the message is the result card's summary (its own numbers), the card carries the run's provenance
+    assert ups[0]["text"].startswith(f"Terminó la simulación {a.state.jobs[0]['job_id']} (resultados SIMULADOS).")
+    assert ups[0]["cards"][-1]["title"].startswith("Result (SIMULATED · AI-PLANNED)")
     assert avatar_state(a.trace.agent_events)[0] == "results_ready"
     assert a.messages[-1] == {"role": "assistant", "content": ups[0]["text"]}  # the model knows the job ended
     assert a.job_updates() == []  # once per transition
@@ -192,7 +193,9 @@ def test_a_failed_job_says_so_without_results():
     a.state.jobs.append({"job_id": "job-x", "kind": "scenario_sweep", "status": "running"})
     a.job_refresher = lambda st: [{"job_id": "job-x", "kind": "scenario_sweep", "from": "running", "to": "failed", "done": 0, "total": 1}]
     ups = a.job_updates(lang="en")
-    assert ups == [{"job_id": "job-x", "state": "failed", "text": "Job job-x failed; there are no results.", "cards": []}]
+    from driveflow.assistant import results_card as rc  # plan 2026-12-19 F3: plain words, the detail in the log
+
+    assert ups == [{"job_id": "job-x", "state": "failed", "text": rc.FAILED["en"].format(job="job-x"), "cards": []}]
 
 
 def test_a_finished_tuning_job_gets_the_requirements_card(monkeypatch):
@@ -215,7 +218,7 @@ def test_cli_worker_prints_the_update():
     out = []
     cli.run([USER, "/run", "/worker"], out=out.append, client=llm.ReplayClient(cas, strict=False))
     joined = "\n".join(out)
-    assert "terminó. Los resultados (simulados) están en la tarjeta." in joined and "Results (SIMULATED · AI-PLANNED)" in joined
+    assert "(resultados SIMULADOS)." in joined and "Result (SIMULATED · AI-PLANNED)" in joined  # plan 2026-12-19 F3
 
 
 def test_page_worker_button_updates_the_chat_and_the_avatar(tmp_path):
@@ -237,8 +240,8 @@ def test_page_worker_button_updates_the_chat_and_the_avatar(tmp_path):
     [b for b in at.button if b.label.startswith("Process queued jobs")][0].click().run()
     assert not at.exception
     md = "\n".join(m.value for m in at.markdown)
-    assert f"El job {agent_.state.jobs[0]['job_id']} terminó." in md  # without a new question
-    assert any(m.value.startswith("**Results (SIMULATED · AI-PLANNED)") for m in at.markdown)
+    assert f"Terminó la simulación {agent_.state.jobs[0]['job_id']}" in md  # without a new question (plan 2026-12-19 F3)
+    assert any(m.value.startswith("**Result (SIMULATED · AI-PLANNED)") for m in at.markdown)
     assert avatar_state(at.session_state["assistant_events"])[0] == "results_ready"
 
 

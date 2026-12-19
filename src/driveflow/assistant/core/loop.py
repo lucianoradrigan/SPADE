@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
-                  "theory_classification_v7": True, "usage_cards": True, "internal_names": True, "field_names": True, "examples": True, "proposal_template": True,
+                  "theory_classification_v7": True, "usage_cards": True, "internal_names": True, "field_names": True, "examples": True, "proposal_template": True, "results_in_chat": True,
                   "action_claims": True, "feature_match": True, "capability_answers": True, "acronym_expansions": True, "confirmation_text": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
@@ -119,7 +119,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
-              "theory_classification_v7": False, "usage_cards": False, "internal_names": False, "field_names": False, "examples": False, "proposal_template": False,
+              "theory_classification_v7": False, "usage_cards": False, "internal_names": False, "field_names": False, "examples": False, "proposal_template": False, "results_in_chat": False,
               "action_claims": False, "feature_match": False, "capability_answers": False, "acronym_expansions": False, "confirmation_text": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
@@ -157,6 +157,10 @@ NOTES = {
                "explain_spade or search_docs; do not describe another feature.",
     "ask": "update_draft failed several times in this turn. Stop retrying: ask the user, in their language, for what is missing or unclear.",
 }
+#: plan 2026-12-19 (F3): "Change something and repeat"
+REPEAT_TEXT = {"lead": {"es": "Volví a poner la última simulación como propuesta. Dime qué cambiar; no se lanza nada sin tu confirmación.",
+                        "en": "I put the last simulation back as a proposal. Tell me what to change; nothing runs without your confirmation."},
+               "unknown": {"es": "No encuentro esa simulación en esta conversación.", "en": "I cannot find that simulation in this conversation."}}
 #: plan 2026-12-19 (F2): a context sentence that only announces the proposal repeats the template's lead
 PROPOSAL_WORDS = re.compile(r"\b(propuesta|propongo|proponer|proposal|propose|proposed)\b", re.I)
 #: speed guards (2026-12-06): fixed sentences without numbers; the cards and the draft panel carry the values
@@ -418,7 +422,9 @@ class Agent:
         # AI-N71 (hotfix v0.4.1, H2): a question about what SPADE has (faults it diagnoses, controllers, plants, what it does)
         # is answered from the catalog and the code (capability.py), not by the not-simulable guard
         self._capability = None
-        is_cmd = text.strip().startswith("/example ")  # F2: the "Prepare in the draft" button, handled below
+        is_cmd = text.strip().startswith(("/example ", "/repeat "))  # F2 / F3: buttons of the cards, handled below
+        if is_cmd:  # a button's message carries an identifier, not values the user wrote
+            self._turn_user_text = ""
         if self.guards.get("capability_answers") and confirmed_how is None and not is_cmd:
             from driveflow.assistant import capability
 
@@ -487,12 +493,16 @@ class Agent:
                         self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["feature"].format(name=f["name"], kind=f["kind"])})
         # plan 2026-12-19 (F2): "/example <id>" is the "Prepare in the draft" button of an examples card; a request for ready
         # examples or for steps gets the examples (or the guide) card and a fixed sentence, without a model call
-        self._example_cmd, self._example_answer = None, None
+        self._example_cmd, self._example_answer, self._repeat_job = None, None, None
         if self.guards.get("examples") and confirmed_how is None and not self._clarify and not self._capability:
             from driveflow.assistant import examples as X
 
             m = X.PREPARE_CMD.match(text.strip())
-            if m:
+            rep = re.match(r"^/repeat\s+(\S+)\s*$", text.strip())
+            if rep:  # F3: "Change something and repeat": the launched draft back as a proposal, nothing launched
+                self._example_cmd = None
+                self._repeat_job = rep.group(1)
+            elif m:
                 ex = X.get(m.group(1))
                 self._example_cmd = m.group(1) if ex and X.preparable(ex) else None
                 if ex and not self._example_cmd:  # a comparison or a fault: opened in its page, never guessed by the model
@@ -610,6 +620,8 @@ class Agent:
             return res
         if getattr(self, "_capability", None):  # AI-N71: answered from the catalog and the code, no model call
             return self._capability_answer(res, user_text)
+        if getattr(self, "_repeat_job", None):  # F3: the user's click on "Change something and repeat"
+            return self._repeat(res, self._repeat_job)
         if getattr(self, "_example_cmd", None):  # F2: the user's click on "Prepare in the draft"
             return self._prepare_example(res, self._example_cmd)
         if getattr(self, "_example_answer", None):  # F2: ready examples or a guide, no model call
@@ -834,7 +846,23 @@ class Agent:
                     self._emit(ev.ResultsReady(run_id=str(result.get("run_id", ""))))
                 except ToolFailure as exc:
                     err = str(exc)
-            text = JOB_DONE[lang][c["to"]].format(job=c["job_id"]) + (f" ({err})" if err else "")
+            text = JOB_DONE[lang][c["to"]].format(job=c["job_id"]) + (f" ({err})" if err and not self.guards.get("results_in_chat") else "")
+            if self.guards.get("results_in_chat") and c.get("kind") == "scenario_sweep":
+                # plan 2026-12-19 (F3): the result card (plots, metrics in Python, a summary from its own numbers); a failure is
+                # told in plain words and its detail goes to the log
+                from driveflow.assistant import results_card as rc
+
+                if err:
+                    log.error("results of job %s: %s", c["job_id"], err)
+                try:
+                    rcard = rc.from_job(c["job_id"], lang)
+                    self.state.ledger.add_tool_result("results_card", f"job_updates:{c['job_id']}", {"metrics": rcard["metrics"], "lines": rcard["lines"]})
+                    new_cards = [x for x in new_cards if not x.get("title", "").startswith("Results")] + [rcard]
+                    text = rcard["summary"] if c["to"] in ("completed", "partially_completed") else rc.FAILED[lang].format(job=c["job_id"])
+                except Exception as exc:  # noqa: BLE001 -- never a trace in the chat
+                    log.exception("result card of job %s failed: %s", c["job_id"], exc)
+                    if c["to"] not in ("completed", "partially_completed"):
+                        text = rc.FAILED[lang].format(job=c["job_id"])
             self.messages.append({"role": "assistant", "content": text})
             self.trace.add("job_update", job_id=c["job_id"], state=c["to"], text=text, cards=[x["title"] for x in new_cards])
             out.append({"job_id": c["job_id"], "state": c["to"], "text": text, "cards": new_cards})
@@ -1126,6 +1154,31 @@ class Agent:
             self._plecs_note(res, user_text, self.lang)
         self.messages.append({"role": "assistant", "content": res.text})
         self.trace.add("fixed_answer", what="examples", text=res.text)
+        return res
+
+    def _repeat(self, res: TurnResult, job_id: str) -> TurnResult:
+        """F3: the draft of a launched job (its snapshot, taken at launch) becomes the proposal again; the user changes what
+        they want and confirms as always. Nothing is launched here."""
+        from driveflow.assistant.core.llm import ToolCall
+        from driveflow.assistant.draft import Draft
+
+        lang = self.lang
+        job = next((j for j in self.state.jobs if j.get("job_id") == job_id and j.get("draft_snapshot")), None)
+        if job is None:
+            res.text = REPEAT_TEXT["unknown"][lang]
+            self.messages.append({"role": "assistant", "content": res.text})
+            return res
+        self.state.draft = Draft.from_dict(job["draft_snapshot"])
+        self.state.mode = "configuration"
+        self.state.proposal, self.state.confirmation = None, None
+        result, failed = self._execute(ToolCall(name="propose_experiments", arguments={}, id="spade-repeat-propose"))
+        if failed:
+            res.text = REPEAT_TEXT["unknown"][lang]
+        else:
+            self._proposal_template(res, lang)
+            res.text = REPEAT_TEXT["lead"][lang] + "\n\n" + res.text
+        self.messages.append({"role": "assistant", "content": res.text})
+        self.trace.add("fixed_answer", what="repeat", job=job_id, text=res.text)
         return res
 
     def _prepare_example(self, res: TurnResult, example_id: str) -> TurnResult:

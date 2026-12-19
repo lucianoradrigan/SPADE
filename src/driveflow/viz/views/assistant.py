@@ -179,9 +179,29 @@ def _render_actions(c: dict, key: str) -> None:
     """Plan 2026-12-19 (F2): the buttons of an examples card. "Prepare in the draft" sends "/example <id>" as the user's
     message (the assistant fills the draft through its checked tools and shows the proposal; nothing is launched)."""
     for j, a in enumerate(c.get("actions") or []):
-        if a.get("kind") == "prepare" and st.button(a["label"], key=f"assistant_action_{key}_{j}", icon=":material/edit_note:"):
+        k = f"assistant_action_{key}_{j}"
+        if a.get("kind") == "prepare" and st.button(a["label"], key=k, icon=":material/edit_note:"):
             st.session_state.assistant_pending = (f"/example {a['example']}", None)
             st.rerun()
+        elif a.get("kind") == "repeat" and st.button(a["label"], key=k, icon=":material/replay:"):
+            # plan 2026-12-19 (F3): the launched draft back as a proposal (nothing is launched)
+            st.session_state.assistant_pending = (f"/repeat {a['job']}", None)
+            st.rerun()
+        elif a.get("kind") == "runs":
+            try:  # a link only exists inside the app's navigation
+                st.page_link("app_pages/experiment_runs.py", label=a["label"], icon=":material/open_in_new:")
+            except Exception:  # noqa: BLE001 -- StreamlitAPIException / KeyError when the page is not registered (tests)
+                st.caption(a["label"] + ": Experiment Runs page.")
+
+
+def _render_plots(c: dict) -> None:
+    """F3: the SIMULATED plots of a result card (series from the run's own records)."""
+    import pandas as pd
+
+    for p in c.get("plots") or []:
+        st.caption(p["title"])
+        df = pd.DataFrame({p["x_label"]: p["x"], **p["series"]}).set_index(p["x_label"])
+        st.line_chart(df, x_label=p["x_label"], y_label=p["y_label"], height=220)
 
 
 def _render_cards(cards: list, key: str = "") -> None:
@@ -194,6 +214,8 @@ def _render_cards(cards: list, key: str = "") -> None:
         with st.container(border=True):
             st.markdown(f"**{c['title']}**")
             st.caption(f"Source: {c['source']}")
+            if c.get("tool") == "result":
+                _render_plots(c)
             for ln in c.get("lines", []):
                 if ln:
                     st.text(ln)  # verbatim: never interpreted as markdown
