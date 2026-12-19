@@ -291,6 +291,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N72 | Medium | A feature name with typos ("PLCS plan estudio") was not recognised; the assistant silently answered about a different feature (Tuning Studio) while the same turn showed "No documentation found" | **Fixed in v0.4.1 (2026-12-19)**; the 5 silent substitutions left in the coverage matrix are AI-N73 (evidence `docs/audit/assistant/plan_2026-12-19/f0_5_results.md` (D3 against v0.4.0: no row worse, safety 0)); (§13.45): Luciano's test with PLECS |
 | AI-N73 | Low | Coverage matrix (hotfix v0.4.1, H6): a misspelled name that contains a short exact alias of another feature is routed to that feature (5 of 914 questions); 4 features stay below 0.90 | **Open, known issue of v0.4.1 (2026-12-18)** (§13.46): `docs/audit/assistant/hotfix_v041/coverage_h6.md` |
 | AI-N74 | High | "update_draft() got an unexpected keyword argument 'op'" shown to the user, and the draft stayed empty: the model sent one operation as the tool's arguments, and the limits card showed the raw TypeError | **Fixed in v0.4.1 (2026-12-19)** (evidence `docs/audit/assistant/plan_2026-12-19/f0_5_results.md` (D3 against v0.4.0: no row worse, safety 0)); (§13.47): Luciano's test; present since v0.2.0, so also in v0.4.0 |
+| AI-N75 | Medium | On the v0.5.0 candidate (F2 example requests), "quiero usar el PLCS plan estudio … un ejemplo" showed Tuning Studio's ready examples next to the PLECS usage card: a silent substitution of the kind AI-N72 fixed, reintroduced by the example library | **Fixed on branch `fix/AI-N75-examples-substitution` (2026-12-19)** (§13.48): real retest of F0.2 with the model; not in v0.4.1 (`logs/plecs_retest_v041.json`) |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1531,3 +1532,20 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
 - **Tests:** `tests/assistant/test_ai_n74_update_draft_args.py` makes the tool call as the model makes it, through the
   real tools and the agent loop.
 
+### 13.48 AI-N75 — an example request about a page without examples got another page's examples · **Medium** · **Fixed on a branch (2026-12-19)**
+
+- **Found:** 2026-12-19, by the real retest of F0.2 on the v0.5.0 candidate (`candidate/v0.5.0` edc48b4, model
+  `qwen3.5:9b`). For "quiero usar el PLCS plan estudio pero no se como, me das un resumen y un ejemplo" the turn showed
+  the PLECS Plant Studio usage card **and** the card "Ejemplos listos: Tuning Studio".
+- **Cause:** `examples.pages_named` (F2) ranked only the pages that have examples. PLECS Plant Studio has none. It tied
+  with Tuning Studio in the usage index (3 = 3, the shared word "estudio"), was left out, and Tuning Studio won alone.
+  The tolerant match (AI-N72) resolved PLECS Plant Studio clearly, but it was consulted only after the ranking.
+- **Not in v0.4.1:** v0.4.1 has no example library. The same two turns on v0.4.1 show only the PLECS card.
+- **Why no test caught it:** the F2 tests used page names without typos and pages that have examples.
+- **Fix:**
+  - the ranking covers every page;
+  - a tie at the top is settled by the tolerant match;
+  - a page named without examples returns no page;
+  - a request that clearly names a feature without examples or a guide is left to the usual path, which shows its usage
+    card, instead of the overview of every page's examples.
+- **Tests:** `tests/assistant/test_ai_n75_examples_substitution.py`, the case itself and the whole agent turn.

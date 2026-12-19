@@ -783,4 +783,6 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
   Safety 0 in every run.
 - **User tasks** (44 tasks, 3 seeds, informative for v0.4.1): 62/132 (47 %) against 31/132 (23 %) for v0.4.0.
 
-**Next free IDs: S-26 and AI-N75.**
+- **AI-N75** (Medium, found 2026-12-19 on the v0.5.0 candidate, not in v0.4.1): an example request about PLECS Plant Studio (no examples) got Tuning Studio's examples. Fixed on branch `fix/AI-N75-examples-substitution` (§13.48).
+
+**Next free IDs: S-26 and AI-N76.**
