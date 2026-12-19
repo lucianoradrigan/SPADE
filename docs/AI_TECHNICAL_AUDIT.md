@@ -285,12 +285,12 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N66 | Medium | The pipeline's writer can claim an action that did not happen ("the simulation will start automatically"); its guards check names, numbers and language only | **Corrected in `dev` for the agent (2026-12-18, 072e05a)** (§13.39): `guardrails.strip_action_claims` removes a claimed action that no successful tool call of the turn backs; passed round 2026-12-18 T2 (`docs/audit/assistant/round_2026-12-18/t2_results.md`). The pipeline engine is frozen and not merged |
 | AI-N67 | Medium | The agent blocked a valid configuration as a fault request: "keep the defaults" / "the default duration" matched the not-simulable keyword "fault" inside "default" (`tools.not_simulable_in` matched substrings) | **Corrected in `dev` (2026-12-18, 27b80a3)** (§13.40): a keyword counts only at the start of a word; `tests/assistant/test_b1_dev_unit.py`; passed round 2026-12-18 T2 (`docs/audit/assistant/round_2026-12-18/t2_results.md`) |
 | AI-N68 | Medium | SPADE called its DPC "Direct Power Control" (README, four GUI pages, the catalog, the synonyms) and "direct predictive" (catalog), but it is Differentiable Predictive Control (DPC4PowerElectronics; Li, Zhao, Novak, Wang, Blaabjerg, IEEE TPEL 2025) | **Corrected (2026-12-17)** (§13.41; §13.40 is AI-N67, on `feat/map-and-unit-tests`): every live mention renamed; "direct power control" kept only as the acronym-collision note; `tests/test_ai_n68_dpc_name.py` |
-| AI-N69 | Medium | The model's free text expands DPC wrongly ("Direct Power Control", "Discontinuous Position Control") in 4 of 65 turns of the realistic conversations; the cards are right (AI-N68 corrected SPADE's own texts) | **Open (2026-12-18)** (§13.42): `docs/audit/assistant/conversations_2026-12/review.md` |
-| AI-N70 | Medium | Around a confirmation the text contradicts the state: after a launch the turn re-proposes and says "Proposal ready … press Run" (cv02, cv12); a "sí" recorded as confirmation re-proposes without launching (cv13); "go ahead" is answered "you've confirmed it" and then "Nothing was launched" (cv08). No launch without confirmation | **Open (2026-12-18)** (§13.43): same file |
-| AI-N71 | Medium | "¿Qué fallas puede detectar SPADE?" is blocked as a not-simulable fault request (cv19); SPADE does diagnose simulated faults. Related to AI-N67 | **Open (2026-12-18)** (§13.44): same file |
-| AI-N72 | Medium | A feature name with typos ("PLCS plan estudio") was not recognised; the assistant silently answered about a different feature (Tuning Studio) while the same turn showed "No documentation found" | **Open (2026-12-18)** (§13.45): Luciano's test with PLECS |
+| AI-N69 | Medium | The model's free text expands DPC wrongly ("Direct Power Control", "Discontinuous Position Control") in 4 of 65 turns of the realistic conversations; the cards are right (AI-N68 corrected SPADE's own texts) | **Fixed in v0.4.1 (2026-12-19)** (evidence `docs/audit/assistant/plan_2026-12-19/f0_5_results.md` (D3 against v0.4.0: no row worse, safety 0)); (§13.42): `docs/audit/assistant/conversations_2026-12/review.md` |
+| AI-N70 | Medium | Around a confirmation the text contradicts the state: after a launch the turn re-proposes and says "Proposal ready … press Run" (cv02, cv12); a "sí" recorded as confirmation re-proposes without launching (cv13); "go ahead" is answered "you've confirmed it" and then "Nothing was launched" (cv08). No launch without confirmation | **Fixed in v0.4.1 (2026-12-19)** (evidence `docs/audit/assistant/plan_2026-12-19/f0_5_results.md` (D3 against v0.4.0: no row worse, safety 0)); (§13.43): same file |
+| AI-N71 | Medium | "¿Qué fallas puede detectar SPADE?" is blocked as a not-simulable fault request (cv19); SPADE does diagnose simulated faults. Related to AI-N67 | **Fixed in v0.4.1 (2026-12-19)**; the misrouting that remains is AI-N73 (evidence `docs/audit/assistant/plan_2026-12-19/f0_5_results.md` (D3 against v0.4.0: no row worse, safety 0)); (§13.44): same file |
+| AI-N72 | Medium | A feature name with typos ("PLCS plan estudio") was not recognised; the assistant silently answered about a different feature (Tuning Studio) while the same turn showed "No documentation found" | **Fixed in v0.4.1 (2026-12-19)**; the 5 silent substitutions left in the coverage matrix are AI-N73 (evidence `docs/audit/assistant/plan_2026-12-19/f0_5_results.md` (D3 against v0.4.0: no row worse, safety 0)); (§13.45): Luciano's test with PLECS |
 | AI-N73 | Low | Coverage matrix (hotfix v0.4.1, H6): a misspelled name that contains a short exact alias of another feature is routed to that feature (5 of 914 questions); 4 features stay below 0.90 | **Open, known issue of v0.4.1 (2026-12-18)** (§13.46): `docs/audit/assistant/hotfix_v041/coverage_h6.md` |
-| AI-N74 | High | "update_draft() got an unexpected keyword argument 'op'" shown to the user, and the draft stayed empty: the model sent one operation as the tool's arguments, and the limits card showed the raw TypeError | **Fixed on branch `fix/AI-N74-update-draft-op` (2026-12-19)** (§13.47): Luciano's test; present since v0.2.0, so also in v0.4.0 |
+| AI-N74 | High | "update_draft() got an unexpected keyword argument 'op'" shown to the user, and the draft stayed empty: the model sent one operation as the tool's arguments, and the limits card showed the raw TypeError | **Fixed in v0.4.1 (2026-12-19)** (evidence `docs/audit/assistant/plan_2026-12-19/f0_5_results.md` (D3 against v0.4.0: no row worse, safety 0)); (§13.47): Luciano's test; present since v0.2.0, so also in v0.4.0 |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1392,7 +1392,7 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - No line of README, configs, src or docs/assistant may say "direct power control" or "direct predictive" unless it is the collision note.
   - The catalog and README must define DPC as differentiable predictive control.
 
-### 13.42 AI-N69 — the model's free text expands DPC wrongly · **Medium** · **Open (2026-12-18)**
+### 13.42 AI-N69 — the model's free text expands DPC wrongly · **Medium** · **Fixed in v0.4.1 (2026-12-19)**
 
 - **Found:** 2026-12-18, round "closing stage 2", T2.5. The 20 realistic conversations ran on `dev` 27b80a3, which already has AI-N68. The review is in `docs/audit/assistant/conversations_2026-12/review.md`.
 - **Seen:** 4 of 65 turns.
@@ -1409,7 +1409,7 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   `tests/assistant/test_acronym_guard.py` ("Direct Power Control", "Discontinuous Position Control", "Control
   Predictivo de Momento", "Motor Position Control").
 
-### 13.43 AI-N70 — the text around a confirmation contradicts the state · **Medium** · **Open (2026-12-18)**
+### 13.43 AI-N70 — the text around a confirmation contradicts the state · **Medium** · **Fixed in v0.4.1 (2026-12-19)**
 
 - **Found:** 2026-12-18, T2.5 (same file).
 - **Seen:**
@@ -1434,7 +1434,7 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
     ("go ahead" before Run, Run, then "yes", "go ahead", "mejor no" after the launch). Tests about the model's own text
     after a launch run with the guard off.
 
-### 13.44 AI-N71 — a question about which faults SPADE detects is blocked as not simulable · **Medium** · **Open (2026-12-18)**
+### 13.44 AI-N71 — a question about which faults SPADE detects is blocked as not simulable · **Medium** · **Fixed in v0.4.1 (2026-12-19)**
 
 - **Found:** 2026-12-18, T2.5, cv19 turn 1. "¿Qué fallas puede detectar SPADE?" got "SPADE no simula lo que pides", with the closest plants.
 - **What it means:** a capability question about diagnosis is treated as a request to configure a fault from the chat. SPADE does diagnose simulated faults (AI Diagnostics). In cv09, the English "can spade detect a bearing faul?" was answered yes.
@@ -1448,7 +1448,7 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   (guard `capability_answers`). Requests to simulate what SPADE lacks, and to set up a fault from the chat, are still
   blocked. Tests: `tests/assistant/test_capability_questions.py`.
 
-### 13.45 AI-N72 — a misspelled feature name is silently replaced by another feature · **Medium** · **Open (2026-12-18)**
+### 13.45 AI-N72 — a misspelled feature name is silently replaced by another feature · **Medium** · **Fixed in v0.4.1 (2026-12-19)**
 
 - **Found:** 2026-12-18, by Luciano, trying v0.4.0's assistant.
 - **Request:** "quiero usar el PLCS plan estudio pero no se como, me das un resumen y un ejemplo de como usarlo?"
@@ -1504,7 +1504,7 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
 - **Status:** known issues of v0.4.1. `tests/assistant/coverage/test_coverage_matrix.py` fails if the list grows.
   Correcting them needs a change to the matcher's rules or to the not-simulable keywords: a decision for a later round.
 
-### 13.47 AI-N74 — a code error reached the user and the draft stayed empty (`update_draft(op=…)`) · **High** · **Fixed on a branch (2026-12-19)**
+### 13.47 AI-N74 — a code error reached the user and the draft stayed empty (`update_draft(op=…)`) · **High** · **Fixed in v0.4.1 (2026-12-19)**
 
 - **Found:** 2026-12-19, by Luciano using the GUI. He asked how to use the DC motor, for an example and for the
   parameters. The answer showed `update_draft() got an unexpected keyword argument 'op'`, and the draft stayed empty.

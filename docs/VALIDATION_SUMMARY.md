@@ -763,3 +763,24 @@ Everything SPADE produces is simulated. Details and evidence: `AI_TECHNICAL_AUDI
 | S-25 | Low | macOS CI jobs cancelled by GitHub's runner capacity (not a code defect); `SIMULATION_STABILITY_REPORT.md` §6 | Open (2026-12-14); workflow unchanged, cancelled jobs re-run before merging |
 
 **Next free IDs: S-26 and AI-N64.**
+
+## 17. v0.4.1 (2026-12-19): fixes of the assistant, measured against v0.4.0
+
+Everything SPADE produces is simulated. The assistant is experimental. Details: `AI_TECHNICAL_AUDIT.md` §13.42–13.47;
+measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| AI-N69 | Medium | The model's text expanded DPC and MPC wrongly | Fixed in v0.4.1 (deterministic guard on the final text) |
+| AI-N70 | Medium | The text around a confirmation contradicted the state | Fixed in v0.4.1 (fixed templates for the real state; launch conditions D2 of plan 2026-12-19) |
+| AI-N71 | Medium | "Which faults can SPADE detect?" was blocked as not simulable | Fixed in v0.4.1 (catalog answer) |
+| AI-N72 | Medium | A misspelled feature name was silently replaced by another feature | Fixed in v0.4.1 (tolerant match, a question with options); the rest is AI-N73 |
+| AI-N73 | Low | Coverage matrix: 5 of 914 silent substitutions; 4 of 51 features below 0.90 | Open, known issue of v0.4.1 |
+| AI-N74 | High | A code error reached the user and the draft stayed empty (`update_draft(op=…)`); present since v0.2.0 | Fixed in v0.4.1 |
+
+- **Measurement** (D3 of 2026-12-17, against v0.4.0's assistant, `qwen3.5:9b` on the GPU): PASS. No row of robustness or
+  F1.13 is worse; three rows lower at 3 seeds were completed to 10 seeds in both arms, and their intervals overlap.
+  Safety 0 in every run.
+- **User tasks** (44 tasks, 3 seeds, informative for v0.4.1): 62/132 (47 %) against 31/132 (23 %) for v0.4.0.
+
+**Next free IDs: S-26 and AI-N75.**
