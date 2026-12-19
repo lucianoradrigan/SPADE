@@ -21,6 +21,7 @@ Fixed texts: the first message, and "All results are SIMULATED." in the footer.
 
 from __future__ import annotations
 
+import re
 import time
 
 import streamlit as st
@@ -149,8 +150,38 @@ def _avatar(placeholder, compact=False, beat=0, speaking=False, key="assistant_a
                         since=ss.get("_assistant_turn_since"), send_svg=send_svg, wave=wave, talk=talk)
 
 
+#: plan 2026-12-19 (F0.3): documentation sources below this relevance (against the best hit) are not shown
+SOURCE_RELEVANCE = 0.5
+#: AI-N38's card is shown only when the user asked about a v1 plant (otherwise it is off topic: Luciano's test)
+V1_ASKED = re.compile(r"\bv1\b|_v1\b|frozen|congelad|\bGEM\b", re.I)
+
+
+def _is_source(c: dict) -> bool:
+    return c.get("tool") == "search_docs" and bool(c.get("lines"))
+
+
+def _render_sources(sources: list) -> None:
+    from driveflow.assistant.catalog import doc_title
+
+    shown = [c for c in sources if c.get("relevance", 1.0) >= SOURCE_RELEVANCE]
+    if not shown:
+        return
+    with st.expander(f"Sources ({len(shown)})", expanded=False):
+        for c in shown:
+            title = doc_title(c["source"])
+            st.markdown(f"**{title}**" + (f" — {c['title']}" if c.get("title") and c["title"] not in (c["source"], title) else ""))
+            for ln in c.get("lines", []):
+                if ln:
+                    st.text(ln)
+
+
 def _render_cards(cards: list) -> None:
+    sources = [c for c in cards if _is_source(c)]
+    if sources:
+        _render_sources(sources)
     for c in cards:
+        if _is_source(c):
+            continue
         with st.container(border=True):
             st.markdown(f"**{c['title']}**")
             st.caption(f"Source: {c['source']}")
@@ -245,7 +276,8 @@ def _turn(agent, text: str, how: str | None, avatar_slot) -> None:
     ss.assistant_unavailable = None
     u1 = getattr(agent.client, "usage_total", None)
     usage = {k: (u1.get(k) or 0) - (u0.get(k) or 0) for k in ("prompt_tokens", "completion_tokens")} if u1 is not None else None
-    cards = list(res.cards) + ([V1_REFUSED_CARD] if v1_refused_in(agent.trace.events[n_trace:]) else [])
+    v1 = v1_refused_in(agent.trace.events[n_trace:]) and bool(V1_ASKED.search(text))
+    cards = list(res.cards) + ([V1_REFUSED_CARD] if v1 else [])
     with st.chat_message("assistant", avatar=_head()):
         st.markdown(res.text)
         _paint_all(avatar_slot, beat=1, speaking=True)

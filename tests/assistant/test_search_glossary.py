@@ -17,7 +17,7 @@ def test_a_spanish_query_without_own_hits_finds_the_documentation_through_the_gl
 
 
 def test_a_query_with_its_own_hits_is_not_translated():
-    r = catalog.search_docs(SessionState(), "cloud models providers")
+    r = catalog.search_docs(SessionState(), "cloud model providers")  # plan 2026-12-19 F0.3: user docs only
     assert r["hits"] and "translated_with" not in r
 
 

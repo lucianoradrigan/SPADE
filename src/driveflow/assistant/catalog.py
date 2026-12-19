@@ -38,6 +38,15 @@ MAX_HITS = 5
 #: (tests/assistant/test_ai_n64_index_pollution.py fails if one does).
 MEASUREMENT_DIR = "docs/audit/"
 EXCLUDED_DOCS = re.compile(r"docs/audit/|docs/archive/|docs/planning/")
+#: Plan 2026-12-19 (F0.3): search_docs reads only the documentation written for users (an allowlist). Internal documents
+#: (plans, macro_fase_*, patch notes, design notes in Spanish, maintainer checklists, benchmark reports, audits) are left
+#: out: Luciano's test showed "macro_fase_B2…" as a source. Newer release notes replace older ones.
+USER_DOCS = ("README.md", "docs/INSTALL.md", "docs/INSTALL_MACOS.md", "docs/INSTALL_UBUNTU.md", "docs/INSTALL_WINDOWS.md",
+             "docs/BETA_TESTING.md", "docs/HARDWARE.md", "docs/GUIDE_AI_TRAINING_AND_TRANSFER.md", "docs/VALIDATION_SUMMARY.md",
+             "docs/DEMO_VALIDATION_SCENARIOS.md", "docs/assistant/SPADE_MAP.md", "docs/assistant/MCP.md", "docs/assistant/PROVIDERS.md",
+             "docs/guides/BUILD_FMUS_LOCALLY.md", "docs/guides/PLECS_RESEARCHER_KIT.md")
+#: the findings reports: read only for a finding named by its ID (AI-N41: the glossary never drops a finding ID)
+FINDING_DOCS = ("docs/AI_TECHNICAL_AUDIT.md", "docs/SIMULATION_STABILITY_REPORT.md")
 #: AI-N55: what the model is told when the catalog has no entry (general theory may be explained, labelled as such)
 NOT_IN_CATALOG_NOTE = ("not documented in SPADE's catalog. If the question is about SPADE itself (a feature, page, plant or result), say you do not have it "
                        "documented; search_docs may find a mention. If it is general engineering theory (e.g. how FOC or MPC works), you may explain "
@@ -120,20 +129,40 @@ def simulable_pairs() -> list:
     return out
 
 
+def _latest_release_notes() -> list:
+    def key(f: Path) -> tuple:
+        return tuple(int(x) if x.isdigit() else -1 for x in re.findall(r"\d+|[a-z]+", f.stem.split("_v", 1)[1]))
+
+    notes = [f for f in (REPO / "docs").glob("RELEASE_NOTES_v*.md") if re.fullmatch(r"RELEASE_NOTES_v\d+\.\d+\.\d+", f.stem)]
+    return [str(max(notes, key=key).relative_to(REPO))] if notes else []
+
+
+def indexed_files() -> list:
+    """The files search_docs reads (F0.3: user documentation only)."""
+    return [f for f in (*USER_DOCS, *_latest_release_notes()) if (REPO / f).is_file() and not EXCLUDED_DOCS.match(f)]
+
+
+def _paragraphs_of(files) -> list:
+    out = []
+    for rel in files:
+        f = REPO / rel
+        section = ""
+        for para in re.split(r"\n\s*\n", f.read_text(errors="replace", encoding="utf-8")):
+            head = next((ln for ln in para.splitlines() if ln.startswith("#")), None)
+            if head:
+                section = head.lstrip("# ").strip()
+            out.append((str(f.relative_to(REPO)), section, para.strip()))
+    return out
+
+
 @lru_cache(maxsize=1)
 def _doc_paragraphs() -> list:
-    out = []
-    for root in DOC_ROOTS:
-        p = REPO / root
-        files = [p] if p.is_file() else sorted(f for f in p.rglob("*.md") if not EXCLUDED_DOCS.match(str(f.relative_to(REPO))))
-        for f in files:
-            section = ""
-            for para in re.split(r"\n\s*\n", f.read_text(errors="replace", encoding="utf-8")):
-                head = next((ln for ln in para.splitlines() if ln.startswith("#")), None)
-                if head:
-                    section = head.lstrip("# ").strip()
-                out.append((str(f.relative_to(REPO)), section, para.strip()))
-    return out
+    return _paragraphs_of(indexed_files())
+
+
+@lru_cache(maxsize=1)
+def _finding_paragraphs() -> list:
+    return _paragraphs_of([f for f in FINDING_DOCS if (REPO / f).is_file()])
 
 
 #: AI-N30 fix (2026-11-08, designed by reading the F1.11 conversations -- declared): words that do not make a
@@ -179,7 +208,20 @@ def _ranked(terms: list, limit: int | None = MAX_HITS) -> list:
         score = sum(low.count(w) for w in terms)
         scored.append((score, path, section, para))
     scored.sort(key=lambda x: -x[0])
-    return [{"file": p, "section": s, "snippet": para[:600]} for _sc, p, s, para in scored[:limit]]
+    return [{"file": p, "section": s, "snippet": para[:600], "score": sc} for sc, p, s, para in scored[:limit]]
+
+
+@lru_cache(maxsize=64)
+def doc_title(path: str) -> str:
+    """The human title of a document: its first heading (plan 2026-12-19, F0.3: sources are shown by title, not path)."""
+    f = REPO / path
+    try:
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("# "):
+                return ln[2:].strip()
+    except OSError:
+        pass
+    return Path(path).stem.replace("_", " ")
 
 
 #: AI-N55 v7 (Luciano 2026-12-09): at most this many hits of the bilingual expansion join the query's own hits
@@ -206,7 +248,8 @@ def search_docs(state: SessionState, query: str) -> dict:
     for g in matches:
         named = g["id"] in ids  # a finding / entry named by its ID is always returned (if it exists)
         if g["file"].startswith("docs/"):
-            in_file = [(pth, sec, txt) for pth, sec, txt in _doc_paragraphs() if pth == g["file"] and re.search(rf"\b{re.escape(g['id'])}\b", txt)]
+            pool = _doc_paragraphs() if g["file"] in indexed_files() else (_finding_paragraphs() if named and g["file"] in FINDING_DOCS else [])
+            in_file = [(pth, sec, txt) for pth, sec, txt in pool if pth == g["file"] and re.search(rf"\b{re.escape(g['id'])}\b", txt)]
             own = rf"(^|\n)(\| |#+ (?:[\d.]+ )?){re.escape(g['id'])}\b"  # the finding's own table row or heading
             para = next((x for x in in_file if re.search(own, x[2])), in_file[0] if in_file else None)
             if para and (named or _covers(para[2], terms)):

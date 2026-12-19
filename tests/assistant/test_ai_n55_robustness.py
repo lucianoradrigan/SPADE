@@ -104,7 +104,7 @@ def test_a_proposal_with_defaults_names_the_defining_values_and_asks():
     assert "Values that define the experiment: output voltage reference 24 V (default), load resistance 6 Ω (default), duration 1 s (default)." in res.text
     assert res.text.rstrip().endswith("Do you want to change any of them?")
     card = [c for c in res.cards if c["tool"] == "defining"][0]
-    assert "buck_vout_ref_v = 24 V (SPADE default: runner.BUCK_DEFAULT_VOUT_REF_V)" in card["lines"]
+    assert "output voltage reference (V) = 24 V (SPADE default)" in card["lines"]  # plan 2026-12-19 F0.3: human names
 
 
 def test_values_given_by_the_user_are_not_asked_again():

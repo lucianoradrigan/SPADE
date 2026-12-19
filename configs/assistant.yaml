@@ -99,6 +99,8 @@ guards:
   # AI-N63 (PLAN_V040 A2): the assistant's internal tool names (explain_spade, propose_tuning, ...) never reach the user;
   # each is replaced by what it does, and a sentence about calling a tool is removed (guardrails.strip_internal_names)
   internal_names: true
+  # Plan 2026-12-19 (F0.3): fields are shown by their human name and unit (configs/assistant_field_names.yaml), never the identifier
+  field_names: true
   # AI-N66 (Luciano 2026-12-15, D4): the text may not claim an action (launch, start, save, change, apply) that no successful
   # tool call of this turn backs; such a sentence is removed (guardrails.strip_action_claims)
   action_claims: true

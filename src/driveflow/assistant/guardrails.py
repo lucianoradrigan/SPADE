@@ -151,7 +151,7 @@ def bound_capabilities(text: str, tool_events: list, lang: str) -> tuple[str, li
         if u.strip() and _CAPABILITY.search(u) and _LIMIT.search(u):
             removed += 1
             continue
-        keep.append(u + ("\n" if "\n" in sep else " "))
+        keep.append(u + (sep if "\n" in sep else " "))
     if not removed:
         return text, [], 0
     ev = _evidence_limits(tool_events)
@@ -171,7 +171,7 @@ def bound_launch_claims(text: str, launched_in_turn: bool, has_jobs: bool, lang:
         if u.strip() and _LAUNCHED.search(u):
             removed += 1
             continue
-        keep.append(u + ("\n" if "\n" in sep else " "))
+        keep.append(u + (sep if "\n" in sep else " "))
     if not removed:
         return text, 0
     out = "".join(keep).strip()
@@ -344,7 +344,7 @@ def _filter_units(text: str, drop) -> tuple[str, int]:
         if u.strip() and drop(u):
             removed += 1
             continue
-        keep.append(u + ("\n" if "\n" in sep else " "))
+        keep.append(u + (sep if "\n" in sep else " "))
     return "".join(keep).strip(), removed
 
 
@@ -504,7 +504,7 @@ def strip_action_claims(text: str, done_tools: set, lang: str) -> tuple[str, lis
         if bad:
             kinds += bad
             continue
-        keep.append(u + ("\n" if "\n" in sep else " "))
+        keep.append(u + (sep if "\n" in sep else " "))
     if not kinds:
         return text, []
     out = "".join(keep).strip()

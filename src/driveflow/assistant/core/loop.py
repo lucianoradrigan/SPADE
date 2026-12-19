@@ -110,7 +110,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "theory_answers": True, "not_simulable_text": True, "language_note": True, "defining_values_text": True,
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
-                  "theory_classification_v7": True, "usage_cards": True, "internal_names": True,
+                  "theory_classification_v7": True, "usage_cards": True, "internal_names": True, "field_names": True,
                   "action_claims": True, "feature_match": True, "capability_answers": True, "acronym_expansions": True, "confirmation_text": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
@@ -119,7 +119,7 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "theory_answers": False, "not_simulable_text": False, "language_note": False, "defining_values_text": False,
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
-              "theory_classification_v7": False, "usage_cards": False, "internal_names": False,
+              "theory_classification_v7": False, "usage_cards": False, "internal_names": False, "field_names": False,
               "action_claims": False, "feature_match": False, "capability_answers": False, "acronym_expansions": False, "confirmation_text": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
@@ -522,8 +522,26 @@ class Agent:
             self._emit(ev.RuntimeUnavailableEvent(reason=str(exc)))
             self._emit(ev.TurnEnded(stopped="runtime_unavailable"))
             raise
+        self._user_view(res)
         self._emit(ev.TurnEnded(stopped=res.stopped))
         return res
+
+    def _user_view(self, res: TurnResult) -> None:
+        """Plan 2026-12-19 (F0.3): what the user reads names fields by their human name and unit, never by the
+        identifier (field_names.py, a fixed table)."""
+        if not self.guards.get("field_names"):
+            return
+        from driveflow.assistant import answer, field_names as fn
+
+        before = res.text
+        res.text = answer.renumber(fn.humanize(res.text, self.lang))
+        for c in res.cards:
+            c["title"] = fn.humanize(str(c.get("title", "")), self.lang)
+            c["lines"] = [fn.humanize(str(x), self.lang) for x in c.get("lines", [])]
+            for sec in c.get("sections", []):
+                sec["lines"] = [fn.humanize(str(x), self.lang) for x in sec.get("lines", [])]
+        if res.text != before:
+            self.trace.add("postprocess", what="field_names", raw=before, shown=res.text)
 
     # --- the loop ------------------------------------------------------------------------------
     def _spade_reference(self, text: str) -> bool:

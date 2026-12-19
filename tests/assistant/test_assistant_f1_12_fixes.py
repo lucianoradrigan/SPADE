@@ -40,7 +40,7 @@ def test_single_allowed_controller_is_filled_with_origin_default():
     res = a.user_turn("Simulate the voltage source converter with a 70 V reference for 0.06 s.")
     assert a.state.draft.controller_type == "DPC"
     card = [c for c in res.cards if c["tool"] == "filled"][0]
-    assert card["lines"] == ["controller_type = DPC (origin default: the only controller allowed on vsc_dpc_v1; configs/plant_catalog.yaml)"]
+    assert card["lines"] == ["controller = DPC (origin default)"]  # plan 2026-12-19 F0.3: human names, no code source
 
 
 def test_no_documentation_card_drops_earlier_search_cards():

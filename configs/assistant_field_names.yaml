@@ -1,0 +1,52 @@
+# Plan 2026-12-19 (F0.3): the human name of every draft field, in English and Spanish. What the user reads never shows
+# the identifier (omega_ref_rad_s); it shows "speed reference (rad/s)" / "velocidad de referencia (rad/s)". Units come
+# from configs/plant_catalog.yaml (a test checks that every field of the catalog is here).
+fields:
+  scenario_id: {en: run name, es: nombre de la corrida}
+  controller_type: {en: controller, es: controlador}
+  plant_config_id: {en: plant, es: planta}
+  seed: {en: random seed, es: semilla aleatoria}
+  duration_s: {en: duration, es: duración}
+  omega_ref_rad_s: {en: speed reference, es: velocidad de referencia}
+  fault_type: {en: fault type, es: tipo de falla}
+  electrical_severity: {en: electrical fault severity, es: severidad eléctrica de la falla}
+  mechanical_severity: {en: mechanical fault severity, es: severidad mecánica de la falla}
+  motor_parameter_overrides: {en: motor parameters, es: parámetros del motor}
+  electrical_noise_pct: {en: current sensor noise, es: ruido del sensor de corriente}
+  mechanical_noise_pct: {en: vibration sensor noise, es: ruido del sensor de vibración}
+  torque_ref_nm: {en: torque reference, es: par de referencia}
+  fault_order_override: {en: fault frequency order, es: orden de la frecuencia de falla}
+  extra_faults: {en: additional faults, es: fallas adicionales}
+  load_resistance_ohm: {en: load resistance, es: resistencia de carga}
+  reference_magnitude_v: {en: reference voltage magnitude, es: amplitud de la tensión de referencia}
+  reference_omega_rad_s: {en: reference frequency, es: frecuencia de referencia}
+  pi_setpoint_weight: {en: PI setpoint weight, es: peso de consigna del PI}
+  pmsm_current_ref_a: {en: current reference, es: corriente de referencia}
+  vsc_voltage_limit_v: {en: converter voltage limit, es: límite de tensión del convertidor}
+  vsc_capacitor_scale: {en: capacitor degradation, es: degradación del condensador}
+  vsc_esr_ohm: {en: capacitor series resistance (ESR), es: resistencia serie del condensador (ESR)}
+  buck_vout_ref_v: {en: output voltage reference, es: tensión de salida de referencia}
+  buck_vin_v: {en: input voltage, es: tensión de entrada}
+  buck_load_step_ohm: {en: load after the step, es: carga después del escalón}
+  buck_load_step_time_s: {en: load step time, es: instante del escalón de carga}
+  buck_parameter_overrides: {en: buck components, es: componentes del buck}
+  dc_plant_solver: {en: DC plant solver, es: integrador de la planta DC}
+  dc_plant_substeps: {en: solver substeps, es: subpasos del integrador}
+  dc_converter_model: {en: converter model, es: modelo del convertidor}
+  load_torque_nm: {en: load torque, es: par de carga}
+  dc_supply_v: {en: supply voltage, es: tensión de alimentación}
+  dc_limit_overrides: {en: motor limits, es: límites del motor}
+  dc_nominal_overrides: {en: rated values, es: valores nominales}
+  pmsm_motor_parameters: {en: PMSM parameters, es: parámetros del PMSM}
+  plecs_model_vars: {en: PLECS model variables, es: variables del modelo PLECS}
+  plecs_time_limit_s: {en: PLECS time limit, es: límite de tiempo de PLECS}
+  plecs_output_points: {en: PLECS output points, es: puntos de salida de PLECS}
+keys:
+  dc_limit_overrides.omega: {en: speed limit, es: límite de velocidad}
+  dc_limit_overrides.torque: {en: torque limit, es: límite de par}
+  dc_limit_overrides.i: {en: current limit, es: límite de corriente}
+  dc_limit_overrides.u: {en: voltage limit, es: límite de tensión}
+  dc_nominal_overrides.omega: {en: rated speed, es: velocidad nominal}
+  dc_nominal_overrides.torque: {en: rated torque, es: par nominal}
+  dc_nominal_overrides.i: {en: rated current, es: corriente nominal}
+  dc_nominal_overrides.u: {en: rated voltage, es: tensión nominal}

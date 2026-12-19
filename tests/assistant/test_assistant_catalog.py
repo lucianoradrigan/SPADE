@@ -73,4 +73,5 @@ def test_explain_spade_returns_the_guide_entries_and_says_when_it_does_not_know(
 def test_search_docs_cites_file_and_section():
     r = C.search_docs(SessionState(), "one-quadrant converter brake")
     assert r["hits"] and all({"file", "section", "snippet"} <= set(h) for h in r["hits"])
-    assert any("SIMULATION_STABILITY_REPORT" in h["file"] for h in r["hits"])
+    # plan 2026-12-19 F0.3: the stability report is not user documentation; S-21 is in VALIDATION_SUMMARY.md
+    assert any("VALIDATION_SUMMARY" in h["file"] for h in r["hits"])
