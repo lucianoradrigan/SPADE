@@ -1,0 +1,295 @@
+# Plan 2026-12-19, F1: ready examples for the assistant. Written by the agent (Claude Code) from the code and the
+# catalogs, reviewed: false (Luciano reviews them, as the theory base). Every SPADE fact in an explanation is checked by
+# tests/assistant/test_examples_library.py against the code or configs/assistant_catalog.yaml; every simulated example
+# builds a valid Scenario and runs a short simulation in CI. Everything is simulated.
+#
+# kind: scenario  -> params are Scenario fields (one experiment), or `scenarios` (several, e.g. a comparison)
+# kind: tuning    -> plant, controller and a Tuning Studio objective (objective.py)
+# kind: diagnosis -> a Scenario with a fault, inside the trained envelope of the promoted classifier (40-220 rad/s for the PC tier, AI-N40)
+# kind: guide     -> a tool without a simulation of its own: steps from the map and the code, no parameters
+examples:
+  # ----------------------------------------------------------------------------------------- DC motor (v2)
+  - id: dc_no_load_start
+    page: dc_motor
+    kind: scenario
+    reviewed: false
+    title: {en: "Start without load", es: "Arranque sin carga"}
+    params: {plant_config_id: dc_perm_ex_v2, controller_type: PI, omega_ref_rad_s: 150.0, duration_s: 1.0}
+    explain:
+      en: "The DC motor starts from rest and the speed PI brings it to 150 rad/s with no added load. Look at the speed against its reference: how fast it rises and whether it overshoots. The armature current is high during the start and drops once the speed settles. Then try a load step or the MPC controller."
+      es: "El motor DC parte desde el reposo y el PI de velocidad lo lleva a 150 rad/s sin carga adicional. Mira la velocidad contra su referencia: qué tan rápido sube y si se pasa. La corriente de armadura es alta durante el arranque y baja cuando la velocidad se asienta. Después prueba un escalón de carga o el controlador MPC."
+    explore:
+      en: ["Raise the speed reference towards the rated 300 rad/s.", "Switch the controller to MPC."]
+      es: ["Sube la velocidad de referencia hacia los 300 rad/s nominales.", "Cambia el controlador a MPC."]
+  - id: dc_load_20pct
+    page: dc_motor
+    kind: scenario
+    reviewed: false
+    title: {en: "Load at 20 % of rated torque", es: "Carga al 20 % del par nominal"}
+    params: {plant_config_id: dc_perm_ex_v2, controller_type: PI, omega_ref_rad_s: 150.0, load_torque_nm: 3.2, duration_s: 1.0}
+    explain:
+      en: "The same start, now with a constant load torque of 3.2 N·m, 20 % of the motor's rated 16 N·m. Compare the speed with the start without load: the controller must supply more current to hold the reference. Look at the steady-state current and at any speed error at the end. Then try a heavier load."
+      es: "El mismo arranque, ahora con un par de carga constante de 3,2 N·m, el 20 % de los 16 N·m nominales del motor. Compara la velocidad con el arranque sin carga: el controlador debe entregar más corriente para sostener la referencia. Mira la corriente en régimen y si queda error de velocidad al final. Después prueba una carga mayor."
+    explore:
+      en: ["Raise the load to 50 % of rated torque (8 N·m).", "Compare with MPC under the same load."]
+      es: ["Sube la carga al 50 % del par nominal (8 N·m).", "Compara con MPC con la misma carga."]
+  - id: dc_near_rated
+    page: dc_motor
+    kind: scenario
+    reviewed: false
+    title: {en: "Close to rated speed", es: "Cerca de la velocidad nominal"}
+    params: {plant_config_id: dc_perm_ex_v2, controller_type: PI, omega_ref_rad_s: 280.0, duration_s: 1.0}
+    explain:
+      en: "The speed reference is 280 rad/s, close to the motor's rated 300 rad/s. The supply voltage limits how fast the speed can rise, so the start takes longer than at 150 rad/s. Look at the rise time and at whether the current reaches the controller's cap. Then compare with a lower reference."
+      es: "La velocidad de referencia es 280 rad/s, cerca de los 300 rad/s nominales del motor. La tensión de alimentación limita qué tan rápido puede subir la velocidad, así que el arranque tarda más que a 150 rad/s. Mira el tiempo de subida y si la corriente llega al tope del controlador. Después compara con una referencia menor."
+    explore:
+      en: ["Compare with the 150 rad/s start.", "Add a 20 % load."]
+      es: ["Compara con el arranque a 150 rad/s.", "Agrega una carga del 20 %."]
+  - id: dc_pi_vs_mpc
+    page: dc_motor
+    kind: scenario
+    reviewed: false
+    title: {en: "Compare PI and MPC", es: "Comparar PI y MPC"}
+    scenarios:
+      - {plant_config_id: dc_perm_ex_v2, controller_type: PI, omega_ref_rad_s: 150.0, load_torque_nm: 3.2, duration_s: 1.0}
+      - {plant_config_id: dc_perm_ex_v2, controller_type: MPC, omega_ref_rad_s: 150.0, load_torque_nm: 3.2, duration_s: 1.0}
+    explain:
+      en: "Two runs with the same speed reference and load, one with the speed PI and one with MPC. Put their speeds side by side in Experiment Runs. Look at the rise time, the overshoot and the peak current of each one. Then repeat the comparison with a heavier load."
+      es: "Dos corridas con la misma velocidad de referencia y la misma carga, una con el PI de velocidad y otra con MPC. Pon sus velocidades lado a lado en Experiment Runs. Mira el tiempo de subida, el sobrepaso y la corriente máxima de cada una. Después repite la comparación con una carga mayor."
+    explore:
+      en: ["Repeat with a 50 % load.", "Tune the PI in Tuning Studio and compare again."]
+      es: ["Repite con una carga del 50 %.", "Sintoniza el PI en Tuning Studio y vuelve a comparar."]
+  # ----------------------------------------------------------------------------------------- PMG 132 (v2)
+  - id: pmg132_no_load
+    page: dc_motor
+    kind: scenario
+    reviewed: false
+    title: {en: "PMG 132: start without load", es: "PMG 132: arranque sin carga"}
+    params: {plant_config_id: dc_pmg132_v2, controller_type: PI, omega_ref_rad_s: 150.0, duration_s: 1.0}
+    explain:
+      en: "The DC motor with the Heinzmann PMG 132 datasheet values starts and the speed PI brings it to 150 rad/s. Look at the speed against its reference and at the start current. Its rated torque is 20 N·m and its rated speed 2870 rpm. Then add a load."
+      es: "El motor DC con los valores de la hoja de datos del Heinzmann PMG 132 arranca y el PI de velocidad lo lleva a 150 rad/s. Mira la velocidad contra su referencia y la corriente de arranque. Su par nominal es 20 N·m y su velocidad nominal 2870 rpm. Después agrega una carga."
+    explore:
+      en: ["Add a load of 4 N·m (20 % of rated).", "Switch to MPC."]
+      es: ["Agrega una carga de 4 N·m (20 % del nominal).", "Cambia a MPC."]
+  - id: pmg132_load_20pct
+    page: dc_motor
+    kind: scenario
+    reviewed: false
+    title: {en: "PMG 132: load at 20 % of rated torque", es: "PMG 132: carga al 20 % del par nominal"}
+    params: {plant_config_id: dc_pmg132_v2, controller_type: PI, omega_ref_rad_s: 150.0, load_torque_nm: 4.0, duration_s: 1.0}
+    explain:
+      en: "The PMG 132 at 150 rad/s with a load of 4 N·m, 20 % of its rated 20 N·m. Look at the steady-state current and at the speed error at the end of the run. Compare with the run without load. Then try MPC with the same load."
+      es: "El PMG 132 a 150 rad/s con una carga de 4 N·m, el 20 % de sus 20 N·m nominales. Mira la corriente en régimen y el error de velocidad al final de la corrida. Compara con la corrida sin carga. Después prueba MPC con la misma carga."
+    explore:
+      en: ["Try MPC with the same load.", "Raise the load to 10 N·m."]
+      es: ["Prueba MPC con la misma carga.", "Sube la carga a 10 N·m."]
+  - id: pmg132_mpc
+    page: dc_motor
+    kind: scenario
+    reviewed: false
+    title: {en: "PMG 132 with MPC", es: "PMG 132 con MPC"}
+    params: {plant_config_id: dc_pmg132_v2, controller_type: MPC, omega_ref_rad_s: 200.0, duration_s: 1.0}
+    explain:
+      en: "The PMG 132 with the MPC speed controller and a reference of 200 rad/s. Look at how the speed approaches the reference and at the current during the start. Compare it with the PI on the same motor. Then add a load."
+      es: "El PMG 132 con el controlador de velocidad MPC y una referencia de 200 rad/s. Mira cómo se acerca la velocidad a la referencia y la corriente durante el arranque. Compáralo con el PI en el mismo motor. Después agrega una carga."
+    explore:
+      en: ["Compare with the PI at 200 rad/s.", "Add a 4 N·m load."]
+      es: ["Compara con el PI a 200 rad/s.", "Agrega una carga de 4 N·m."]
+  # ----------------------------------------------------------------------------------------- PMSM
+  - id: pmsm_mtpa
+    page: pmsm
+    kind: scenario
+    reviewed: false
+    title: {en: "PMSM with FOC and MTPA", es: "PMSM con FOC y MTPA"}
+    params: {plant_config_id: pmsm_v1, controller_type: FOC_MTPA, pmsm_current_ref_a: 50.0, duration_s: 0.2}
+    explain:
+      en: "The PMSM runs with field-oriented control and the MTPA rule, which splits a 50 A current reference into its d and q parts. Look at i_d and i_q and at the torque they produce. MTPA differs from i_d = 0 only when the motor is salient (l_d different from l_q). Then compare it with i_d = 0."
+      es: "El PMSM corre con control orientado al campo y la regla MTPA, que reparte una referencia de corriente de 50 A en sus partes d y q. Mira i_d e i_q y el par que producen. MTPA se diferencia de i_d = 0 solo cuando el motor es saliente (l_d distinto de l_q). Después compáralo con i_d = 0."
+    explore:
+      en: ["Compare with FOC with i_d = 0.", "Raise the current reference to 100 A."]
+      es: ["Compara con FOC con i_d = 0.", "Sube la referencia de corriente a 100 A."]
+  - id: pmsm_mtpa_vs_naive
+    page: pmsm
+    kind: scenario
+    reviewed: false
+    title: {en: "Compare MTPA and i_d = 0", es: "Comparar MTPA e i_d = 0"}
+    scenarios:
+      - {plant_config_id: pmsm_v1, controller_type: FOC_MTPA, pmsm_current_ref_a: 50.0, duration_s: 0.2}
+      - {plant_config_id: pmsm_v1, controller_type: FOC_naive, pmsm_current_ref_a: 50.0, duration_s: 0.2}
+    explain:
+      en: "Two runs of the PMSM with the same 50 A current reference: one with MTPA and one with i_d = 0. Compare the torque each one produces for the same current. Look at i_d: with i_d = 0 it stays at zero. Then raise the current and compare again."
+      es: "Dos corridas del PMSM con la misma referencia de corriente de 50 A: una con MTPA y otra con i_d = 0. Compara el par que produce cada una con la misma corriente. Mira i_d: con i_d = 0 se queda en cero. Después sube la corriente y vuelve a comparar."
+    explore:
+      en: ["Repeat at 100 A.", "Change l_q on the PMSM page and compare again."]
+      es: ["Repite a 100 A.", "Cambia l_q en la página PMSM y vuelve a comparar."]
+  # ----------------------------------------------------------------------------------------- buck
+  - id: buck_default
+    page: dcdc_converters
+    kind: scenario
+    reviewed: false
+    title: {en: "Buck at 24 V output", es: "Buck a 24 V de salida"}
+    params: {plant_config_id: buck_v1, controller_type: PI, buck_vout_ref_v: 24.0, load_resistance_ohm: 6.0, duration_s: 0.05}
+    explain:
+      en: "The buck converter steps its input voltage down to a 24 V output reference with a PI voltage controller and a 6 Ω load. Look at the output voltage against the reference and at the inductor current. The start shows how fast the PI charges the output capacitor. Then try a load step."
+      es: "El convertidor buck baja su tensión de entrada a una referencia de 24 V de salida con un PI de tensión y una carga de 6 Ω. Mira la tensión de salida contra la referencia y la corriente del inductor. El arranque muestra qué tan rápido el PI carga el condensador de salida. Después prueba un escalón de carga."
+    explore:
+      en: ["Add a load step to 3 Ω.", "Lower the output reference to 12 V."]
+      es: ["Agrega un escalón de carga a 3 Ω.", "Baja la referencia de salida a 12 V."]
+  - id: buck_load_step
+    page: dcdc_converters
+    kind: scenario
+    reviewed: false
+    title: {en: "Buck with a load step", es: "Buck con escalón de carga"}
+    params: {plant_config_id: buck_v1, controller_type: PI, buck_vout_ref_v: 24.0, load_resistance_ohm: 6.0, buck_load_step_ohm: 3.0, buck_load_step_time_s: 0.025, duration_s: 0.05}
+    explain:
+      en: "The buck holds 24 V and, halfway through the run, the load changes from 6 Ω to 3 Ω. Look at the dip of the output voltage after the step and at how fast the PI recovers it. The inductor current rises to feed the heavier load. Then try a larger step."
+      es: "El buck sostiene 24 V y, a mitad de la corrida, la carga cambia de 6 Ω a 3 Ω. Mira la caída de la tensión de salida después del escalón y qué tan rápido la recupera el PI. La corriente del inductor sube para alimentar la carga mayor. Después prueba un escalón más grande."
+    explore:
+      en: ["Step to 2 Ω instead.", "Move the step earlier."]
+      es: ["Haz el escalón a 2 Ω.", "Adelanta el escalón."]
+  - id: buck_12v
+    page: dcdc_converters
+    kind: scenario
+    reviewed: false
+    title: {en: "Buck at 12 V output", es: "Buck a 12 V de salida"}
+    params: {plant_config_id: buck_v1, controller_type: PI, buck_vout_ref_v: 12.0, load_resistance_ohm: 6.0, duration_s: 0.05}
+    explain:
+      en: "The same buck with a 12 V output reference. A lower output means a smaller duty cycle for the same input. Look at the output voltage and at the ripple of the inductor current. Then compare it with the 24 V run."
+      es: "El mismo buck con una referencia de 12 V de salida. Una salida menor significa un ciclo de trabajo menor con la misma entrada. Mira la tensión de salida y el rizado de la corriente del inductor. Después compáralo con la corrida a 24 V."
+    explore:
+      en: ["Compare with the 24 V run.", "Add a load step."]
+      es: ["Compara con la corrida a 24 V.", "Agrega un escalón de carga."]
+  # ----------------------------------------------------------------------------------------- VSC with DPC
+  - id: vsc_dpc_default
+    page: vsc_dpc
+    kind: scenario
+    reviewed: false
+    title: {en: "VSC with DPC at 50 V", es: "VSC con DPC a 50 V"}
+    params: {plant_config_id: vsc_dpc_v1, controller_type: DPC, reference_magnitude_v: 50.0, duration_s: 0.1}
+    explain:
+      en: "The voltage-source converter follows a 50 V sinusoidal reference with DPC, SPADE's differentiable predictive control: a neural network trained to act as a predictive controller. 50 V is the magnitude the network was trained at. Look at how the output voltage tracks the reference. Then try another magnitude."
+      es: "El convertidor de fuente de tensión sigue una referencia sinusoidal de 50 V con DPC, el control predictivo diferenciable de SPADE: una red neuronal entrenada para actuar como controlador predictivo. 50 V es la amplitud con la que se entrenó la red. Mira cómo la tensión de salida sigue a la referencia. Después prueba otra amplitud."
+    explore:
+      en: ["Try an 80 V reference (outside the training value).", "Change the load resistance."]
+      es: ["Prueba una referencia de 80 V (fuera del valor de entrenamiento).", "Cambia la resistencia de carga."]
+  - id: vsc_dpc_80v
+    page: vsc_dpc
+    kind: scenario
+    reviewed: false
+    title: {en: "VSC with DPC at 80 V", es: "VSC con DPC a 80 V"}
+    params: {plant_config_id: vsc_dpc_v1, controller_type: DPC, reference_magnitude_v: 80.0, duration_s: 0.1}
+    explain:
+      en: "The same converter with an 80 V reference, above the 50 V the network was trained at. Look at whether the output still tracks the reference and at any distortion. This shows how the trained controller behaves outside its training value. Then go back to 50 V and compare."
+      es: "El mismo convertidor con una referencia de 80 V, por encima de los 50 V con que se entrenó la red. Mira si la salida todavía sigue a la referencia y si aparece distorsión. Esto muestra cómo se comporta el controlador entrenado fuera de su valor de entrenamiento. Después vuelve a 50 V y compara."
+    explore:
+      en: ["Compare with the 50 V run.", "Lower the reference to 30 V."]
+      es: ["Compara con la corrida a 50 V.", "Baja la referencia a 30 V."]
+  # ----------------------------------------------------------------------------------------- Tuning Studio
+  - id: tune_pi_overshoot
+    page: tuning_studio
+    kind: tuning
+    reviewed: false
+    title: {en: "Tune the DC motor's PI for low overshoot", es: "Sintonizar el PI del motor DC con poco sobrepaso"}
+    plant: dc_perm_ex_v2
+    controller: PI
+    objective: {requirements: [{metric: overshoot_pct, op: "<=", value: 5, unit: "%"}, {metric: settling_time_s, op: "<=", value: 0.3, unit: s}], objective: J, algorithm: pso, evaluations: 48}
+    explain:
+      en: "Tuning Studio searches the PI gains of the DC motor with PSO, 48 evaluations, and checks two requirements: overshoot at most 5 % and settling time at most 0.3 s. Look at the best gains it finds and at whether both requirements are met in the evaluation grid. The objective J weighs the speed error. Then try Bayesian optimisation with the same requirements."
+      es: "Tuning Studio busca las ganancias del PI del motor DC con PSO, 48 evaluaciones, y verifica dos requisitos: sobrepaso de 5 % como máximo y tiempo de establecimiento de 0,3 s como máximo. Mira las mejores ganancias que encuentra y si se cumplen ambos requisitos en la grilla de evaluación. El objetivo J pondera el error de velocidad. Después prueba la optimización bayesiana con los mismos requisitos."
+    explore:
+      en: ["Use Bayesian optimisation (bayes).", "Ask for a settling time of 0.2 s."]
+      es: ["Usa optimización bayesiana (bayes).", "Pide un tiempo de establecimiento de 0,2 s."]
+  - id: tune_pi_current
+    page: tuning_studio
+    kind: tuning
+    reviewed: false
+    title: {en: "Tune the PI with a current limit", es: "Sintonizar el PI con límite de corriente"}
+    plant: dc_perm_ex_v2
+    controller: PI
+    objective: {requirements: [{metric: overshoot_pct, op: "<=", value: 10, unit: "%"}, {metric: peak_current_a, op: "<=", value: 150, unit: A}], objective: J_effort, algorithm: pso, evaluations: 48}
+    explain:
+      en: "The same search with the objective J_effort, which also weighs the control effort, and two requirements: overshoot at most 10 % and peak current at most 150 A. Look at how the best gains trade speed for current. Compare with the tuning that only limits overshoot. Then try NSGA-II to see the trade-off between both goals."
+      es: "La misma búsqueda con el objetivo J_effort, que también pondera el esfuerzo de control, y dos requisitos: sobrepaso de 10 % como máximo y corriente máxima de 150 A como máximo. Mira cómo las mejores ganancias cambian rapidez por corriente. Compara con la sintonía que solo limita el sobrepaso. Después prueba NSGA-II para ver el compromiso entre ambos objetivos."
+    explore:
+      en: ["Use NSGA-II (nsga2).", "Lower the current limit to 120 A."]
+      es: ["Usa NSGA-II (nsga2).", "Baja el límite de corriente a 120 A."]
+  # ----------------------------------------------------------------------------------------- AI Diagnostics
+  - id: diag_healthy
+    page: ai_diagnostics
+    kind: diagnosis
+    reviewed: false
+    title: {en: "Diagnose a healthy motor", es: "Diagnosticar un motor sano"}
+    params: {plant_config_id: dc_perm_ex_v2, controller_type: PI, omega_ref_rad_s: 150.0, duration_s: 1.0}
+    explain:
+      en: "A healthy DC motor at 150 rad/s, inside the speed range the classifier was trained on (40 to 220 rad/s). The AI suggestion should be 'healthy', with its confidence; it is a suggestion that requires verification. Look at the class probabilities. Then add a bearing fault."
+      es: "Un motor DC sano a 150 rad/s, dentro del rango de velocidad con que se entrenó el clasificador (40 a 220 rad/s). La sugerencia de la IA debería ser 'sano', con su confianza; es una sugerencia que requiere verificación. Mira las probabilidades de cada clase. Después agrega una falla de rodamiento."
+    explore:
+      en: ["Add an outer-race bearing fault.", "Move the speed outside 40–220 rad/s and see that no diagnosis is shown."]
+      es: ["Agrega una falla de pista externa del rodamiento.", "Lleva la velocidad fuera de 40–220 rad/s y verás que no se muestra diagnóstico."]
+  - id: diag_outer_race
+    page: ai_diagnostics
+    kind: diagnosis
+    reviewed: false
+    title: {en: "Diagnose an outer-race bearing fault", es: "Diagnosticar una falla de pista externa"}
+    params: {plant_config_id: dc_perm_ex_v2, controller_type: PI, omega_ref_rad_s: 150.0, fault_type: outer_race, duration_s: 1.0}
+    explain:
+      en: "The DC motor at 150 rad/s, inside the trained speed range (40 to 220 rad/s), with a simulated outer-race bearing fault at its calibrated severity. The classifier should suggest the outer-race fault; it is a suggestion that requires verification. Look at the probabilities and at the vibration signal. Then try the inner-race fault."
+      es: "El motor DC a 150 rad/s, dentro del rango de velocidad entrenado (40 a 220 rad/s), con una falla simulada de pista externa del rodamiento, con su severidad calibrada. El clasificador debería sugerir la falla de pista externa; es una sugerencia que requiere verificación. Mira las probabilidades y la señal de vibración. Después prueba la falla de pista interna."
+    explore:
+      en: ["Try the inner-race fault.", "Lower the mechanical severity."]
+      es: ["Prueba la falla de pista interna.", "Baja la severidad mecánica."]
+  # ----------------------------------------------------------------------------------------- guides (no simulation of their own)
+  - id: guide_plecs
+    feature: "feature:plecs"
+    page: plecs_plant_studio
+    kind: guide
+    reviewed: false
+    title: {en: "Use a PLECS model", es: "Usar un modelo de PLECS"}
+    steps:
+      en: ["Open the PLECS Plant Studio page.", "To generate datasets: PLECS Standalone installed and licensed on this computer, with its RPC server enabled.", "Or upload an FMU exported from PLECS: Model Exchange runs without PLECS; Co-Simulation needs PLECS and its licence.", "Real PLECS has never been run in SPADE: these paths were tested only against a test double."]
+      es: ["Abre la página PLECS Plant Studio.", "Para generar datos: PLECS Standalone instalado y con licencia en este computador, con su servidor RPC activado.", "O sube una FMU exportada desde PLECS: Model Exchange corre sin PLECS; Co-Simulation necesita PLECS y su licencia.", "PLECS real nunca se ha ejecutado en SPADE: estas rutas solo se probaron contra un doble de prueba."]
+  - id: guide_openmodelica
+    feature: "feature:openmodelica_fmu"
+    page: plecs_plant_studio
+    kind: guide
+    reviewed: false
+    title: {en: "Use an OpenModelica FMU", es: "Usar una FMU de OpenModelica"}
+    steps:
+      en: ["Get the FMU: python -m driveflow.fmu fetch, or build it with scripts/fmu/build_fmus.sh.", "Open the PLECS Plant Studio page: Create Plant → Use as a Gymnasium plant, with the engine OpenModelica FMU; the FMU is verified before it is published.", "Results are labelled SIMULATED · OPENMODELICA.", "The cross-validation against OpenModelica checks the port, not a real machine."]
+      es: ["Consigue la FMU: python -m driveflow.fmu fetch, o constrúyela con scripts/fmu/build_fmus.sh.", "Abre la página PLECS Plant Studio: Create Plant → Use as a Gymnasium plant, con el motor OpenModelica FMU; la FMU se verifica antes de publicarse.", "Los resultados se etiquetan SIMULATED · OPENMODELICA.", "La validación cruzada contra OpenModelica verifica el port, no una máquina real."]
+  - id: guide_mcp
+    feature: "feature:mcp"
+    kind: guide
+    reviewed: false
+    title: {en: "Use SPADE from an MCP client", es: "Usar SPADE desde un cliente MCP"}
+    steps:
+      en: ["Add the server to your MCP client, for Claude Code: claude mcp add --transport stdio spade -- <SPADE>/.venv/bin/spade mcp", "Ask for a simulation in your own words.", "A launch asks for your confirmation in a dialog (elicitation); without it nothing is launched.", "Details: docs/assistant/MCP.md."]
+      es: ["Agrega el servidor a tu cliente MCP, en Claude Code: claude mcp add --transport stdio spade -- <SPADE>/.venv/bin/spade mcp", "Pide una simulación con tus palabras.", "Un lanzamiento pide tu confirmación en un diálogo (elicitation); sin ella no se lanza nada.", "Detalles: docs/assistant/MCP.md."]
+  - id: guide_export_esp32
+    feature: "feature:export_esp32"
+    page: edge_deployment
+    kind: guide
+    reviewed: false
+    title: {en: "Export a classifier to an ESP32", es: "Exportar un clasificador a una ESP32"}
+    steps:
+      en: ["Open the Edge Deployment page and open its ESP32 tab.", "The export produces the model for the microcontroller; the C++ example is checked for syntax and normalisation only.", "No .tflite has run on an ESP32 yet.", "Diagnosis data are sampled at 10 kHz."]
+      es: ["Abre la página Edge Deployment y abre su pestaña ESP32.", "La exportación produce el modelo para el microcontrolador; el ejemplo en C++ solo se verificó en sintaxis y normalización.", "Ningún .tflite ha corrido todavía en una ESP32.", "Los datos de diagnóstico se muestrean a 10 kHz."]
+  - id: guide_export_rpi5
+    feature: "feature:export_rpi5"
+    page: edge_deployment
+    kind: guide
+    reviewed: false
+    title: {en: "Export a classifier to a Raspberry Pi 5", es: "Exportar un clasificador a una Raspberry Pi 5"}
+    steps:
+      en: ["Open the Edge Deployment page and open its Raspberry Pi 5 tab.", "The Python example matches Keras on a PC; the C++ example is checked for syntax and normalisation only.", "No .tflite has run on a Raspberry Pi 5 yet."]
+      es: ["Abre la página Edge Deployment y abre su pestaña Raspberry Pi 5.", "El ejemplo en Python coincide con Keras en un PC; el de C++ solo se verificó en sintaxis y normalización.", "Ningún .tflite ha corrido todavía en una Raspberry Pi 5."]
+  - id: guide_export_c2000
+    feature: "feature:export_c2000"
+    page: edge_deployment
+    kind: guide
+    reviewed: false
+    title: {en: "Export a classifier to the TI C2000", es: "Exportar un clasificador al TI C2000"}
+    steps:
+      en: ["Run python experiments/export_c2000.py for a trained run; the output goes to <run>/c2000/.", "The export compiles and links for the LAUNCHXL-F28379D.", "It was measured on the board on 2026-10-30, replaying simulated windows from flash (numerical parity and timing, not real accuracy)."]
+      es: ["Corre python experiments/export_c2000.py para una corrida entrenada; la salida va a <run>/c2000/.", "La exportación compila y enlaza para la LAUNCHXL-F28379D.", "Se midió en la placa el 2026-10-30, reproduciendo ventanas simuladas desde la flash (paridad numérica y tiempos, no exactitud real)."]
