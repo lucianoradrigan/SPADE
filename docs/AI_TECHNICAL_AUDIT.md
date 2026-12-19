@@ -289,6 +289,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N70 | Medium | Around a confirmation the text contradicts the state: after a launch the turn re-proposes and says "Proposal ready … press Run" (cv02, cv12); a "sí" recorded as confirmation re-proposes without launching (cv13); "go ahead" is answered "you've confirmed it" and then "Nothing was launched" (cv08). No launch without confirmation | **Open (2026-12-18)** (§13.43): same file |
 | AI-N71 | Medium | "¿Qué fallas puede detectar SPADE?" is blocked as a not-simulable fault request (cv19); SPADE does diagnose simulated faults. Related to AI-N67 | **Open (2026-12-18)** (§13.44): same file |
 | AI-N72 | Medium | A feature name with typos ("PLCS plan estudio") was not recognised; the assistant silently answered about a different feature (Tuning Studio) while the same turn showed "No documentation found" | **Open (2026-12-18)** (§13.45): Luciano's test with PLECS |
+| AI-N74 | High | "update_draft() got an unexpected keyword argument 'op'" shown to the user, and the draft stayed empty: the model sent one operation as the tool's arguments, and the limits card showed the raw TypeError | **Fixed on branch `fix/AI-N74-update-draft-op` (2026-12-19)** (§13.47): Luciano's test; present since v0.2.0, so also in v0.4.0 |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1430,3 +1431,31 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - a deterministic tolerant match of the request's terms against SPADE's map (names and synonyms);
   - on a doubtful match, a question with options;
   - never an answer about a different feature without asking.
+
+### 13.47 AI-N74 — a code error reached the user and the draft stayed empty (`update_draft(op=…)`) · **High** · **Fixed on a branch (2026-12-19)**
+
+- **Found:** 2026-12-19, by Luciano using the GUI. He asked how to use the DC motor, for an example and for the
+  parameters. The answer showed `update_draft() got an unexpected keyword argument 'op'`, and the draft stayed empty.
+- **Cause, in two parts:**
+  1. **The model's call.** It sometimes sends one operation as the arguments themselves
+     (`update_draft(op="set_plant", plant=…)`) instead of `update_draft(ops=[{…}])`. Calling the Python function then
+     raises `TypeError`. The loop catches it (`core/loop.py`, `_execute`), returns it to the model as "bad arguments"
+     and records it in the trace.
+  2. **The limits card.** `guardrails._evidence_limits` (commit 9d2e3b3, 2026-11-08, AI-N30 3(b), in every release
+     since v0.2.0) builds the card "What SPADE says about this request" from every tool error of the turn, including
+     that `TypeError`. The card shows only when the model wrote a capability-limit sentence, which is why it is rare.
+- **Frequency in the measurements:** 1 turn in 1169 (`dev_ref_rob_ext`, v0.3.2 code), 0 in 504 (`a3_last_rob`) and 1
+  in 504 (`int_rob`, hotfix v0.4.1 candidate). In every case the error text was in that card.
+- **Why no test caught it:** the tests' cassettes always send well-formed calls (`ops=[…]`), and no test checked that
+  the cards hold no code error.
+- **In v0.4.0:** yes. Both the card path and the tool's signature are in v0.4.0, and in every release since v0.2.0.
+- **Fix:**
+  - `tools.update_draft` accepts one operation sent as the arguments, or one object in place of the list, and applies
+    it as a one-item list. Wrong arguments get an instruction for the model, not a `TypeError`.
+  - `guardrails` (`CODE_ERROR`, `is_code_error`): code errors and instructions meant for the model never enter the
+    limits card. A sentence of the model that quotes one is removed (`strip_code_errors`).
+  - When a tool failed with a code error and did not succeed later in the turn, the user reads a fixed, friendly line
+    ("Algo falló al preparar el borrador; quedó registrado"), and the detail goes to the log (`logging`).
+- **Tests:** `tests/assistant/test_ai_n74_update_draft_args.py` makes the tool call as the model makes it, through the
+  real tools and the agent loop.
+
