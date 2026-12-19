@@ -54,8 +54,10 @@ _SKIP_INPUT = re.compile(r"^(seed|random seed|reason|search)\b", re.I)
 STOP = set("""a an the of to in on for with and or is are be do does did i my me can could should would how where what which there
 way it this that see from into at by spade page pages tab using use want need about some any
 el la los las un una unos unas de del al en con por para y o que como donde cual cuales es son se mi mis me yo puedo hago
-hay forma manera alguna algun esta este estan veo ver uso usar pagina paginas spade""".split()) | set(
-    # plan 2026-12-19 (F0.2): the words of a request for help, not of a feature ("dame ejemplo de utilizaciones, qué parámetros ponerle")
+hay forma manera alguna algun esta este estan veo ver uso usar pagina paginas spade""".split())
+#: plan 2026-12-19 (F0.2): the words of a request for help, not of a feature ("dame ejemplo de utilizaciones, qué parámetros
+#: ponerle"). Only the page match skips them; STOP (shared with feature_match) is unchanged.
+REQUEST_WORDS = set(
     """quiero quisiera utilizo utilizar utiliza utilizaciones utilizacion usa usos ocupar probar dame ejemplo ejemplos parametro parametros
     poner ponerle pongo ayudame ayuda sabes se no help example examples parameters parameter put set try like would give""".split())
 
@@ -103,10 +105,10 @@ def _stem(word: str) -> str:
 def words(text: str, bridge: bool = True) -> set:
     out = set()
     for w in norm(text).split():
-        if w in STOP or len(w) < 2 or w.isdigit():
+        if w in STOP or w in REQUEST_WORDS or len(w) < 2 or w.isdigit():
             continue
         for x in (_bridge(w) if bridge else w).split():
-            if x not in STOP:
+            if x not in STOP and x not in REQUEST_WORDS:
                 out.add(_stem(x))
     return out
 
