@@ -160,25 +160,45 @@ def is_steps_request(text: str) -> bool:
     return bool(STEPS_Q.search(text or "")) and _no_quantity(text)
 
 
+def _clear_feature(text: str) -> str | None:
+    from driveflow.assistant import feature_match as fm
+
+    m = fm.resolve(text)
+    return m.best if m.verdict == "clear" else None
+
+
+#: plant features of the map -> the page that has their examples
+PLANT_PAGES = {"plant_dc_perm_ex_v2": "dc_motor", "plant_dc_pmg132_v2": "dc_motor", "plant_pmsm_v1": "pmsm", "plant_buck_v1": "dcdc_converters",
+               "plant_vsc_dpc_v1": "vsc_dpc"}
+
+
 def pages_named(text: str) -> list:
-    """The pages with examples that the text names: the usage index first, then the tolerant feature match (typos)."""
-    from driveflow.assistant import feature_match as fm, usage
+    """The page with examples that the text names, or [] when it names none, or names a page that has no examples.
+
+    AI-N75 (2026-12-19): the ranking covers every page, not only those with examples. A page without examples that ties
+    or wins (PLECS Plant Studio for "PLCS plan estudio … un ejemplo") is never replaced by another page that has some
+    (Tuning Studio, through the shared word "estudio"); a tie is settled by the tolerant feature match."""
+    from driveflow.assistant import usage
 
     have = set(pages())
-    got = [p for p in usage.match_pages(text) if p in have]
+    got = usage.match_pages(text)
     if got:
-        return got[:1]
-    # a long request dilutes the usage index's coverage: the single top page by score, with examples, still counts
-    ranked = sorted(((sc, p) for p, (sc, _cov) in usage.scores(text).items() if p in have), reverse=True)
-    if ranked and ranked[0][0] >= usage.THRESHOLD and (len(ranked) == 1 or ranked[0][0] > ranked[1][0]):
-        return [ranked[0][1]]
-    m = fm.resolve(text)
-    best = m.best if m.verdict == "clear" else None
-    if best in have:
-        return [best]
-    plant = {"plant_dc_perm_ex_v2": "dc_motor", "plant_dc_pmg132_v2": "dc_motor", "plant_pmsm_v1": "pmsm", "plant_buck_v1": "dcdc_converters",
-             "plant_vsc_dpc_v1": "vsc_dpc"}.get(best or "")
-    return [plant] if plant else []
+        return [got[0]] if got[0] in have else []
+    clear = _clear_feature(text)
+    clear = PLANT_PAGES.get(clear or "", clear)
+    ranked = sorted(((sc, p) for p, (sc, _cov) in usage.scores(text).items()), reverse=True)
+    if ranked and ranked[0][0] >= usage.THRESHOLD:
+        top = [p for sc, p in ranked if sc == ranked[0][0]]
+        pick = top[0] if len(top) == 1 else (clear if clear in top else None)
+        if pick is not None:
+            return [pick] if pick in have else []
+    return [clear] if clear in have else []
+
+
+def named_without_examples(text: str) -> bool:
+    """The text clearly names a feature or page that has neither examples nor a guide (AI-N75)."""
+    f = _clear_feature(text)
+    return bool(f) and PLANT_PAGES.get(f, f) not in set(pages()) and not guide_for(f)
 
 
 def guide_named(text: str) -> str | None:
@@ -214,6 +234,8 @@ def answer_for(text: str, lang: str) -> tuple | None:
             return EXAMPLE_TEXT[lang], [card(named[0], lang)]
         if g:
             return GUIDE_TEXT[lang], [guide_card(g, lang)]
+        if named_without_examples(text):  # AI-N75: the usual path answers about the feature named (its usage card)
+            return None
         return EXAMPLE_TEXT[lang], [overview_card(lang)]
     return None
 
