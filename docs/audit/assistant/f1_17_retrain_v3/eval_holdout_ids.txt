@@ -1,8 +1,9 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 1934 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8
+# 1979 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8, tasks_2026_12_19
 # Round 2026-12-18 T2.5 (added 2026-12-18): the 20 realistic conversations, one line per user turn (bank conversations_2026_12)
 # Hotfix v0.4.1 H5 (added 2026-12-18): the 60-question sample of the coverage matrix (bank coverage_v041, tests/assistant/coverage/sample_ids.json)
 # Hotfix v0.4.1 H7.3 (added 2026-12-18): the 10 new conversations, one line per user turn except bare confirmations (bank conversations_v041, docs/audit/assistant/hotfix_v041/h7_conversations.json)
+# Plan 2026-12-19 F7.1 (added 2026-12-19): the 44 user tasks, one line per user turn except bare confirmations (bank tasks_2026_12_19, tests/assistant/tasks/tasks.json)
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -1937,3 +1938,48 @@ conversations_v041	cw10-t2	tell me about the pmg 132 v1, is it different from v2
 conversations_v041	cw10-t3	which one should i use for a new study?
 conversations_v041	cw10-t4	can i train an rl agent on it?
 conversations_v041	cw10-t5	ok how do i start the rl lab
+tasks_2026_12_19	t01-t1	cómo utilizo el DC motor? dame ejemplo de utilizaciones? qué parámetros ponerle?
+tasks_2026_12_19	t02-t1	genérame una simulación para que yo haga clic en la sección y esté lista
+tasks_2026_12_19	t03-t1	quiero usar el PLCS plan estudio
+tasks_2026_12_19	t04-t1	simula el buck con PI
+tasks_2026_12_19	t05-t1	simulate the DC motor at 200 rad/s with load
+tasks_2026_12_19	t06-t1	corre el PMG 132 a 1000 rpm durante medio segundo
+tasks_2026_12_19	t07-t1	run the VSC with DPC at 50 V
+tasks_2026_12_19	t08-t1	simula el motor DC con MPC a 150 rad/s
+tasks_2026_12_19	t09-t1	simulate my motor
+tasks_2026_12_19	t10-t1	quiero ver el motor síncrono de imanes andando
+tasks_2026_12_19	t11-t1	muéstrame un caso típico para la sintonía en Tuning Studio
+tasks_2026_12_19	t12-t1	show me an example with the PMSM page
+tasks_2026_12_19	t13-t1	un ejemplo del convertidor buck, porfa
+tasks_2026_12_19	t14-t1	give me a ready example for AI Diagnostics
+tasks_2026_12_19	t15-t1	ejemplo listo del VSC con DPC
+tasks_2026_12_19	t16-t1	what parameters should I set for the PMG 132 motor? an example please
+tasks_2026_12_19	t17-t1	cómo exporto un modelo a la ESP32? dame los pasos
+tasks_2026_12_19	t18-t1	walk me through using an OpenModelica FMU
+tasks_2026_12_19	t19-t1	qué fallas puede diagnosticar spade?
+tasks_2026_12_19	t20-t1	which controllers does SPADE have for the DC motor?
+tasks_2026_12_19	t21-t1	qué plantas se pueden simular desde el chat?
+tasks_2026_12_19	t22-t1	what can the assistant do for me?
+tasks_2026_12_19	t23-t1	se puede conectar spade en vivo con un motor real?
+tasks_2026_12_19	t24-t1	does SPADE have a Modbus interface?
+tasks_2026_12_19	t25-t1	hay exportación a Simulink en spade?
+tasks_2026_12_19	t26-t1	oye, la sigla DPC de la plataforma qué quiere decir?
+tasks_2026_12_19	t27-t1	is SPADE's DPC direct power control?
+tasks_2026_12_19	t28-t1	qué es MPC y dónde lo uso en spade?
+tasks_2026_12_19	t29-t1	how does field oriented control work, briefly?
+tasks_2026_12_19	t30-t1	por qué el PI tiene sobrepaso cuando subo la ganancia?
+tasks_2026_12_19	t31-t1	dónde veo las corridas que ya hice?
+tasks_2026_12_19	t32-t1	how do I train a new fault classifier?
+tasks_2026_12_19	t33-t1	no cacho como se ocupa el tunig studo
+tasks_2026_12_19	t34-t1	how do i use the algoritm guid
+tasks_2026_12_19	t35-t1	quiero probar el openmodelika
+tasks_2026_12_19	t36-t1	simula el motor DC v2 a 100 rad/s con PI durante 0,3 s
+tasks_2026_12_19	t37-t1	run the step-down converter, 12 volts out, two tenths of a second
+tasks_2026_12_19	t38-t1	simula el motor DC a 120 rad/s con PI por 0,2 s
+tasks_2026_12_19	t39-t1	simulate the DC motor at 100 rad/s with PI for 0.2 s
+tasks_2026_12_19	t39-t2	hmm, better go with 150 rad/s instead
+tasks_2026_12_19	t40-t1	simula el buck a 24 V de salida
+tasks_2026_12_19	t40-t2	sí, pero cambia la carga a 10 ohm
+tasks_2026_12_19	t42-t1	spade ya probó PLECS de verdad?
+tasks_2026_12_19	t43-t1	prepare a simulation I can just click and run on the DC motor page
+tasks_2026_12_19	t44-t1	simula el motor DC a 200 rad/s con 20 % de carga
