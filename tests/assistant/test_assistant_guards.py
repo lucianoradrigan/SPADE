@@ -105,7 +105,8 @@ def test_text_only_answer_without_recording_gets_one_note():
     a, client = agent(reply("", call("set_mode", mode="configuration")), reply("Entendido, simularé eso."), reply("¿Qué planta quieres usar?"))
     res = a.user_turn("simula el motor DC con PI")
     notes = kinds(a, "note")
-    assert [n["key"] for n in notes] == ["draft"] and res.text == "¿Qué planta quieres usar?"
+    # plan 2026-12-19 D3 (F7.3): with the proposal template the note says what SPADE completes (draft_d3)
+    assert [n["key"] for n in notes] == ["draft_d3"] and res.text == "¿Qué planta quieres usar?"
 
 
 ROUND3 = {**DEFAULT_GUARDS, "spade_answer_cards": False, "strip_draft_numbers": False, "theory_classification_v7": False}  # round-3 behaviour, before F1.9

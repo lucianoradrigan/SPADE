@@ -132,6 +132,12 @@ NOTES = {
     "empty": "Your last message to the user was empty. Answer the user now, in their language, in a few sentences.",
     "draft": "You answered without recording anything. If the user gave what you need, record it now with update_draft (configuration) or "
              "update_objective (objective); if something required is missing, ask the user for it.",
+    # plan 2026-12-19 D3 (F7.3 finding, guard proposal_template): values the user did not give are completed by SPADE with
+    # their default or nominal value, marked; the model records and proposes instead of asking for them
+    "draft_d3": "You answered without recording anything. Record now with update_draft the plant, the controller and the values "
+                "the user gave. Do not ask for values the user did not give: SPADE completes them with their default or nominal "
+                "value, marks them and asks whether to keep them. Then call propose_experiments. Ask only if the plant is unclear "
+                "or a value has no representative default (for example the user's own motor without its data).",
     "docs": "The user asked about SPADE. Look it up with search_docs or explain_spade before answering; answer only from what they return.",
     "cite": "Cite the source you used: a docs/ path or a finding ID that the tools returned. If the tools returned nothing relevant, say \"no lo tengo documentado\".",
     "verified": "Your citation is not a docs/ path or a finding ID that exists. Cite one that the tools returned (e.g. docs/VALIDATION_SUMMARY.md or AI-N12).",
@@ -657,7 +663,8 @@ class Agent:
                 if (self.guards["nudge_draft"] and "draft" not in nudged and self.state.mode in ("configuration", "objective") and not changed
                         and not worked and self.state.proposal is None and not self.state.jobs):
                     nudged.add("draft")
-                    self._note("draft", res)
+                    d3 = self.guards.get("proposal_template") and self.state.mode == "configuration"
+                    self._note("draft_d3" if d3 else "draft", res)
                     continue
                 if (self.guards.get("theory_retry") and getattr(self, "_theory_q", False) and "theory_retry" not in nudged
                         and (not _gr_explains(reply.text)
@@ -1164,6 +1171,15 @@ class Agent:
     def _examples_turn(self, res: TurnResult, user_text: str) -> TurnResult:
         text, cards = self._example_answer
         res.text = text
+        if self.guards.get("usage_cards"):  # F7.3 finding: the page's usage card comes with its examples (how, then examples)
+            from driveflow.assistant import usage
+
+            have = {c.get("page") for c in res.cards if c.get("tool") == "usage"}
+            for c in cards:
+                p = c.get("page")
+                if c.get("tool") == "examples" and p and p not in have and p in usage.pages():
+                    res.cards.append(usage.card(p, user_text, self.lang))
+                    have.add(p)
         res.cards.extend(cards)
         if self.guards.get("feature_match"):
             self._plecs_note(res, user_text, self.lang)
@@ -1247,8 +1263,18 @@ class Agent:
         from driveflow.assistant.core.llm import ToolCall
         from driveflow.assistant.core.policy import draft_ready
 
-        if not (self.guards.get("auto_propose") and not res.stopped and self.state.mode == "configuration" and self.state.proposal is None
-                and not getattr(self, "_turn_block", None) and draft_ready(self.state) and not self._proposed_this_turn()):
+        base = (self.guards.get("auto_propose") and not res.stopped and self.state.mode == "configuration" and self.state.proposal is None
+                and not getattr(self, "_turn_block", None) and not self._proposed_this_turn())
+        if base and self.guards.get("proposal_template") and self.state.draft.plant and self.state.draft.controller_type is None:
+            # plan 2026-12-19 D3 (F7.3 finding): the single allowed controller (AI-N55 v4, guardrails.fill_single_choice) is
+            # filled before the proposal is considered, not after it, so that the defaults can be proposed
+            from driveflow.assistant import guardrails as gr
+
+            filled = gr.fill_single_choice(self.state)
+            if filled:
+                res.cards.append({"tool": "filled", "title": "SPADE filled these values", "source": "configs/plant_catalog.yaml (single allowed value)", "lines": filled})
+                self.trace.add("postprocess", what="fill_single_choice", lines=filled, before="auto_propose")
+        if not (base and draft_ready(self.state)):
             return False
         call = ToolCall(name="propose_experiments", arguments={}, id="spade-auto-propose")
         result, failed = self._execute(call)
