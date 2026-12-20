@@ -20,6 +20,11 @@ import driveflow.viz.views.assistant as page  # noqa: E402
 cassette, port = sys.argv[1], int(sys.argv[2])
 page.CLIENT_FACTORY = lambda: llm.ReplayClient(cassette, strict=False)
 page.STREAM_DELAY_S = 0
+# round 2026-12-20: the cassettes script the model for direct simulation requests; SPADE's own direct path (direct.py,
+# which answers such a request without a model call) is turned off here, as for the scripted unit tests (tests/conftest.py)
+from driveflow.assistant import direct  # noqa: E402
+
+direct.plan = lambda text, state: None
 
 from streamlit.web import cli as stcli  # noqa: E402
 
