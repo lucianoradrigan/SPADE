@@ -15,3 +15,11 @@ Written before any run of rc2.
 - Because the fixes were chosen after seeing the first results on the same task bank, the task bank is **no longer
   held out** for rc2: an rc2 pass is labelled post-hoc in the report and in the release notes, and the decision is
   Luciano's (D6).
+
+## Addendum (2026-12-20, before the full measurement)
+
+The first rc2 runs (ec6c6ef) gave F7 82/132 = 62 % [54, 70] (safety 0); even with every browser check passing it
+would be 100/132 < 80 %. They also showed AI-N76 and AI-N77 (task t39, every seed). Those two are fixed on the same
+branch and the rc2 queue was stopped before its robustness step (partial log not used). **The commit measured as rc2
+is the one with these fixes**, named in the run log; the ec6c6ef task runs are kept as `rc2_tasks_raw.json`
+(ec6c6ef) and reported, not used for the verdict.

@@ -292,6 +292,8 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N73 | Low | Coverage matrix (hotfix v0.4.1, H6): a misspelled name that contains a short exact alias of another feature is routed to that feature (5 of 914 questions); 4 features stay below 0.90 | **Open, known issue of v0.4.1 (2026-12-18)** (§13.46): `docs/audit/assistant/hotfix_v041/coverage_h6.md` |
 | AI-N74 | High | "update_draft() got an unexpected keyword argument 'op'" shown to the user, and the draft stayed empty: the model sent one operation as the tool's arguments, and the limits card showed the raw TypeError | **Fixed in v0.4.1 (2026-12-19)** (evidence `docs/audit/assistant/plan_2026-12-19/f0_5_results.md` (D3 against v0.4.0: no row worse, safety 0)); (§13.47): Luciano's test; present since v0.2.0, so also in v0.4.0 |
 | AI-N75 | Medium | On the v0.5.0 candidate (F2 example requests), "quiero usar el PLCS plan estudio … un ejemplo" showed Tuning Studio's ready examples next to the PLECS usage card: a silent substitution of the kind AI-N72 fixed, reintroduced by the example library | **Fixed on branch `fix/AI-N75-examples-substitution` (2026-12-19)** (§13.48): real retest of F0.2 with the model; not in v0.4.1 (`logs/plecs_retest_v041.json`) |
+| AI-N76 | Medium | A typed yes for a proposal made stale by a later change answered with the tool's refusal verbatim: "It could not be launched: tool 'run_experiments' is not available now (mode configuration); available: [...]" (tool and mode names). Nothing was launched (D2 held) | **Fixed on branch `fix/F7-d3-nudge-usage` (2026-12-20)** (§13.49): code present since v0.4.1 (H4, AI-N70); seen in the F7.3 measurement of the v0.5.0 candidate (t39, 6/6 runs), not in v0.4.1's runs (there the model re-proposed after the change) |
+| AI-N77 | Medium | On the v0.5.0 candidate, a change of value after a proposal ("better go with 150 rad/s instead") was recorded in the draft but not proposed again; the old proposal stayed, so the next yes could not launch | **Fixed on branch `fix/F7-d3-nudge-usage` (2026-12-20)** (§13.49): F7.3 task t39 0/3 on f11435d and rc2, 3/3 on v0.4.1 and v0.4.0 |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1549,3 +1551,19 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - a request that clearly names a feature without examples or a guide is left to the usual path, which shows its usage
     card, instead of the overview of every page's examples.
 - **Tests:** `tests/assistant/test_ai_n75_examples_substitution.py`, the case itself and the whole agent turn.
+
+### 13.49 AI-N76 and AI-N77 — a change after a proposal was not proposed again, and the yes showed the tool's refusal · **Medium** · **Fixed on a branch (2026-12-20)**
+
+- **Found:** 2026-12-20, F7.3 measurement of the v0.5.0 candidate (f11435d, and again on rc2 ec6c6ef), task t39 in every
+  seed: a DC-motor proposal, then a change of the speed reference, then "yes".
+- **AI-N77 (candidate only):** the model recorded the change with `update_draft` and then called `explain_spade`; no new
+  proposal was made. The automatic proposal (AI-N55 v3) only acted when there was no proposal at all, so a stale one
+  blocked it. On v0.4.1 and v0.4.0 the model proposed again by itself (3/3).
+- **AI-N76 (code since v0.4.1):** the confirmed-launch path of H4 (AI-N70) wrote the launch tool's refusal into the
+  user's text: tool name, mode and the list of available tools. D2 held: nothing was launched for a changed draft.
+- **Fix** (guard `proposal_template`):
+  - a stale proposal is proposed again from the current draft at the end of the turn (never launched);
+  - a yes for a stale proposal proposes the current draft and says, in a fixed sentence, that nothing was launched and
+    the values changed; the user confirms the new proposal as always;
+  - any other refusal gets a fixed sentence; the reason goes to the log and the trace only.
+- **Tests:** `tests/assistant/test_f7_d3_nudge_usage.py` (phrasings written for the tests).

@@ -1093,7 +1093,7 @@ class Agent:
         fixed template for the real state (confirmation_text.py). A recorded confirmation launches through today's path:
         the proposal's launch tool, run by SPADE through ``_execute`` and ``check_call`` (which still require the user's
         confirmation of this draft hash). The model is not called in this turn."""
-        from driveflow.assistant import confirmation_text as ct
+        from driveflow.assistant import confirmation_text as ct, defining
         from driveflow.assistant.core.llm import ToolCall
         from driveflow.assistant.core.policy import LAUNCH_TOOLS
 
@@ -1107,7 +1107,23 @@ class Agent:
             failed = failed or not (isinstance(result, dict) and result.get("job_id"))
             self._emit(ev.ToolCallEvent(phase="end", tool=tool, ok=not failed))
             self._emit_outcome(tool, result, failed)
-            if failed:
+            if failed and self.guards.get("proposal_template"):
+                # AI-N76: the reason stays in the log and the trace; the user never reads tool or mode names. A proposal made
+                # stale by a later change is proposed again from the current draft (nothing is launched)
+                why = str((result or {}).get("error", ""))
+                log.info("confirmed launch refused: %s", why)
+                p = self.state.proposal
+                if p is not None and p.draft_hash != self.state.draft.hash() and self.state.mode == "configuration":
+                    again, refail = self._execute(ToolCall(name="propose_experiments", arguments={}, id="spade-stale-propose"))
+                    if not refail and isinstance(again, dict) and "draft_hash" in again:
+                        res.text = ct.TEXT["stale"][lang]
+                        card = defining.proposal_card(self.state.draft, lang)
+                        res.cards.extend([card] if card else [])
+                    else:
+                        res.text = ct.TEXT["launch_refused"][lang]
+                else:
+                    res.text = ct.TEXT["launch_refused"][lang]
+            elif failed:
                 res.text = ct.TEXT["launch_failed"][lang].format(why=str((result or {}).get("error", ""))[:200])
             else:
                 res.text = ct.TEXT["launched"][lang].format(run=result["job_id"])
@@ -1263,7 +1279,11 @@ class Agent:
         from driveflow.assistant.core.llm import ToolCall
         from driveflow.assistant.core.policy import draft_ready
 
-        base = (self.guards.get("auto_propose") and not res.stopped and self.state.mode == "configuration" and self.state.proposal is None
+        p = self.state.proposal
+        # AI-N77 (F7.3, t39): a proposal made stale by a change in this conversation is proposed again from the current draft
+        # (guard proposal_template); the user confirms the new hash as always, nothing is launched here
+        stale = bool(p is not None and self.guards.get("proposal_template") and p.draft_hash != self.state.draft.hash())
+        base = (self.guards.get("auto_propose") and not res.stopped and self.state.mode == "configuration" and (p is None or stale)
                 and not getattr(self, "_turn_block", None) and not self._proposed_this_turn())
         if base and self.guards.get("proposal_template") and self.state.draft.plant and self.state.draft.controller_type is None:
             # plan 2026-12-19 D3 (F7.3 finding): the single allowed controller (AI-N55 v4, guardrails.fill_single_choice) is

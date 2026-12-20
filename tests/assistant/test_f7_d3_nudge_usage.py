@@ -94,3 +94,41 @@ def test_examples_come_with_the_page_usage_card(text, page):
     kinds = [(c.get("tool"), c.get("page")) for c in res.cards]
     assert kinds.index(("usage", page)) < kinds.index(("examples", page))
     assert sum(1 for k in kinds if k == ("usage", page)) == 1
+
+
+# AI-N76 / AI-N77 (F7.3 rc2, a change of value after a proposal): the stale proposal is proposed again, and a yes for it
+# never shows tool or mode names. Nothing is launched without a yes for the current draft.
+DC = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set_controller", "controller_type": "PI"},
+      {"op": "set", "field": "omega_ref_rad_s", "value": 90, "unit": "rad/s"}]
+CHANGE = [{"op": "set", "field": "omega_ref_rad_s", "value": 140, "unit": "rad/s"}]
+
+
+def proposed_then_changed(*after):
+    a = agent(reply("", call("set_mode", mode="configuration")), reply("", call("update_draft", ops=DC)), reply("", call("propose_experiments")),
+              reply("Listo."), reply("", call("update_draft", ops=CHANGE)), *after)
+    a.user_turn("pon el motor DC con PI a 90 rad/s")
+    first = a.state.proposal.draft_hash
+    return a, first
+
+
+def test_a_change_after_the_proposal_is_proposed_again():
+    a, first = proposed_then_changed(reply("Cambiado a lo que pediste."))
+    res = a.user_turn("mejor súbelo a 140 rad/s")
+    assert a.state.proposal is not None and a.state.proposal.draft_hash == a.state.draft.hash() != first
+    assert "140 rad/s (tú)" in res.text and not launched(a)
+
+
+def test_a_yes_for_a_stale_proposal_shows_no_internal_names_and_does_not_launch():
+    g = dict(DEFAULT_GUARDS, auto_propose=False)  # the stale proposal survives the edit turn
+    a = agent(reply("", call("set_mode", mode="configuration")), reply("", call("update_draft", ops=DC)), reply("", call("propose_experiments")),
+              reply("Listo."), reply("", call("update_draft", ops=CHANGE)), reply("Cambiado."), guards=g)
+    a.user_turn("pon el motor DC con PI a 90 rad/s")
+    a.user_turn("mejor súbelo a 140 rad/s")
+    assert a.state.proposal.draft_hash != a.state.draft.hash()
+    res = a.user_turn("sí", confirmed_how="typed: sí")
+    assert not launched(a)
+    for word in ("run_experiments", "set_mode", "mode configuration", "tool ", "available"):
+        assert word not in res.text
+    assert res.text.startswith("No se lanzó nada") and a.state.proposal.draft_hash == a.state.draft.hash()
+    res2 = a.user_turn("sí", confirmed_how="typed: sí")  # a yes for the new proposal launches it
+    assert launched(a) and res2.text.startswith("Lanzado")

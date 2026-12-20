@@ -29,6 +29,13 @@ TEXT = {
     "declined": {"es": "De acuerdo: no se lanzó nada. La propuesta queda en su tarjeta; dime qué cambiar.",
                  "en": "All right: nothing was launched. The proposal stays in its card; tell me what to change."},
     "launch_failed": {"es": "No se pudo lanzar: {why}", "en": "It could not be launched: {why}"},
+    # AI-N76 (guard proposal_template): no tool or mode names reach the user
+    "launch_refused": {"es": "No se lanzó nada: esta propuesta ya no se puede confirmar. Dime qué quieres simular y te la vuelvo a proponer.",
+                       "en": "Nothing was launched: this proposal can no longer be confirmed. Tell me what to simulate and I will propose it again."},
+    "stale": {"es": "No se lanzó nada: los valores cambiaron después de la propuesta. Esta es la propuesta con los valores actuales; "
+                    "para lanzarla, pulsa Run o responde «sí».",
+              "en": "Nothing was launched: the values changed after the proposal. This is the proposal with the current values; "
+                    "to launch it, press Run or answer yes."},
 }
 _YES = re.compile(r"^\W*(s[ií]|yes|y|ok|okay|okey|dale|vale|adelante|confirmo|go|go ahead|do it|run it|hazlo|l[aá]nzalo|s[ií],?\s*l[aá]nzalo|"
                   r"yes,?\s*run it|perfecto|listo|de acuerdo|sure|sounds good|proceed|procede|/run)\W*$", re.I)
