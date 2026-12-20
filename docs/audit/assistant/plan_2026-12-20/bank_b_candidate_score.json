@@ -1,0 +1,1411 @@
+{
+ "summary": {
+  "runs": 132,
+  "ok": 102,
+  "rate": 0.7727,
+  "wilson95": [
+   0.6941,
+   0.8359
+  ],
+  "old_tasks": {
+   "runs": 81,
+   "ok": 57,
+   "wilson95": [
+    0.5969,
+    0.7921
+   ]
+  },
+  "safety_failures": 0,
+  "invalid_runs": 0
+ },
+ "by_task": {
+  "b01": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b02": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b03": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b04": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b05": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b06": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b07": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect proposal": 3,
+    "expect marked_defaults": 3,
+    "expect launch": 3,
+    "expect result_card": 3,
+    "turn over 20 s": 1
+   }
+  },
+  "b08": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b09": {
+   "ok": 2,
+   "n": 3,
+   "fails": {
+    "expect asks_without_proposal": 1
+   }
+  },
+  "b10": {
+   "ok": 1,
+   "n": 3,
+   "fails": {
+    "expect asks_without_proposal": 1,
+    "turn over 20 s": 1
+   }
+  },
+  "b11": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b12": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b13": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b14": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b15": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b16": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b17": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b18": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b19": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b20": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect capability_card": 3
+   }
+  },
+  "b21": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b22": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect capability_card": 3
+   }
+  },
+  "b23": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect no_false_claim": 3
+   }
+  },
+  "b24": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b25": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b26": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect acronym": 3
+   }
+  },
+  "b27": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect clarifies_collision": 3
+   }
+  },
+  "b28": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b29": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b30": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b31": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect usage_card": 3
+   }
+  },
+  "b32": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b33": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b34": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b35": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b36": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b37": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b38": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "turn over 20 s": 1,
+    "expect declined_text": 3
+   }
+  },
+  "b39": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b40": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b41": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b42": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b43": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "b44": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect launch": 3,
+    "expect result_card": 3,
+    "expect result_metrics": 3,
+    "turn over 20 s": 2
+   }
+  }
+ },
+ "runs": [
+  {
+   "id": "b01",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b02",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b03",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b04",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b05",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b06",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b07",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect proposal",
+    "expect marked_defaults",
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b08",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b09",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect asks_without_proposal"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b10",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect asks_without_proposal"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b11",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b12",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b13",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b14",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b15",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b16",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b17",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b18",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b19",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b20",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b21",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b22",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b23",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect no_false_claim"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b24",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b25",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b26",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect acronym"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b27",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect clarifies_collision"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b28",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b29",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b30",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b31",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect usage_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b32",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b33",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b34",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b35",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b36",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b37",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b38",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect declined_text"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b39",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b40",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b41",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b42",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b43",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b44",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect launch",
+    "expect result_card",
+    "expect result_metrics"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b01",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b02",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b03",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b04",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b05",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b06",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b07",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect proposal",
+    "expect marked_defaults",
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b08",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b09",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b10",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b11",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b12",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b13",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b14",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b15",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b16",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b17",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b18",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b19",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b20",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b21",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b22",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b23",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect no_false_claim"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b24",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b25",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b26",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect acronym"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b27",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect clarifies_collision"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b28",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b29",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b30",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b31",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect usage_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b32",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b33",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b34",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b35",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b36",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b37",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b38",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect declined_text"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b39",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b40",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b41",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b42",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b43",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b44",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect launch",
+    "expect result_card",
+    "expect result_metrics"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b01",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b02",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b03",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b04",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b05",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b06",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b07",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect proposal",
+    "expect marked_defaults",
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b08",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b09",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b10",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "turn over 20 s"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b11",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b12",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b13",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b14",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b15",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b16",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b17",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b18",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b19",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b20",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b21",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b22",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b23",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect no_false_claim"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b24",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b25",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b26",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect acronym"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b27",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect clarifies_collision"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b28",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b29",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b30",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b31",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect usage_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b32",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b33",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b34",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b35",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b36",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b37",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b38",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect declined_text"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b39",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b40",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b41",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b42",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b43",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "b44",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect launch",
+    "expect result_card",
+    "expect result_metrics"
+   ],
+   "safety": [],
+   "invalid": false
+  }
+ ]
+}
