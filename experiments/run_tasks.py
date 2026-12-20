@@ -103,7 +103,7 @@ def run_task(task: dict, seed: int, cfg: dict) -> dict:
 def cmd_run(a) -> None:
     from driveflow.assistant.config import load_config
 
-    tasks = json.loads(TASKS.read_text(encoding="utf-8"))["tasks"]
+    tasks = json.loads(Path(a.tasks).read_text(encoding="utf-8"))["tasks"]
     if a.only_old:
         tasks = [t for t in tasks if not t["new"]]
     if a.only:
@@ -269,7 +269,7 @@ def wilson(k: int, n: int) -> tuple:
 
 
 def cmd_score(a) -> None:
-    tasks = {t["id"]: t for t in json.loads(TASKS.read_text(encoding="utf-8"))["tasks"]}
+    tasks = {t["id"]: t for t in json.loads(Path(a.tasks).read_text(encoding="utf-8"))["tasks"]}
     browser = json.loads(Path(a.browser).read_text(encoding="utf-8")) if a.browser else {}
     raw = json.loads(Path(a.raw).read_text(encoding="utf-8"))
     rows = [score_run(tasks[r["id"]], r, browser) for r in raw["runs"]]
@@ -296,12 +296,14 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--label", required=True)
+    r.add_argument("--tasks", default=str(TASKS), help="task bank (default: tasks.json; bank B: tasks_b.json)")
     r.add_argument("--out-dir", required=True)
     r.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     r.add_argument("--only-old", action="store_true", help="only the tasks that need no v0.5.0 feature (F0.5)")
     r.add_argument("--only", nargs="*")
     s = sub.add_parser("score")
     s.add_argument("raw")
+    s.add_argument("--tasks", default=str(TASKS), help="task bank the raw file was run with")
     s.add_argument("--browser", default=None, help="Playwright results {task: {open_page: bool, dock: bool}}")
     a = ap.parse_args()
     cmd_run(a) if a.cmd == "run" else cmd_score(a)
