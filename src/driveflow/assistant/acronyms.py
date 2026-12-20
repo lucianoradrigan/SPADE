@@ -107,3 +107,32 @@ def fix(text: str, lang: str, user_text: str = "") -> tuple[str, list]:
             fixed += [m.group(0) for m in _DIRECT.finditer(parts[k])]
             parts[k] = _DIRECT.sub(lambda m: _case(EXPANSION["DPC"][lang], m.group(0)), parts[k])
     return "".join(parts), fixed
+
+
+#: round 2026-12-20: "¿qué significa la sigla DPC?" / "what does MPC stand for?" asks only for the meaning of one of
+#: SPADE's acronyms; SPADE answers it from EXPANSION, without a model call (the model gave the collision, 41 s)
+_MEANING = re.compile(r"\b(sigla|siglas|acr[oó]nimo|acronym|stand\w*\s+for|significa\w*|quiere\s+decir|mean\w*)\b", re.I)
+_OTHER_ASK = re.compile(r"\b(d[oó]nde|where|c[oó]mo|how|usa\w*|use|uso|simul\w*|run|corre|por\s+qu[eé]|why|ejemplo|example)\b", re.I)
+#: what each acronym names in SPADE (configs/plant_catalog.yaml: the VSC's DPC neural controller; PI or MPC on the DC motors)
+MEANING_TEXT = {
+    "DPC": {"es": "En SPADE, DPC significa control predictivo diferenciable (differentiable predictive control): el controlador "
+                  "neuronal del convertidor VSC. El direct power control (control directo de potencia) no está implementado en SPADE.",
+            "en": "In SPADE, DPC stands for differentiable predictive control: the neural controller of the VSC converter. "
+                  "Direct power control is not implemented in SPADE."},
+    "MPC": {"es": "En SPADE, MPC significa control predictivo basado en modelo (model predictive control): uno de los dos "
+                  "controladores de los motores DC, junto al PI.",
+            "en": "In SPADE, MPC stands for model predictive control: one of the two controllers of the DC motors, with PI."},
+}
+
+
+def meaning_question(text: str) -> str | None:
+    """The acronym (DPC or MPC) whose meaning alone the text asks, or None."""
+    t = text or ""
+    found = [a for a in EXPANSION if re.search(rf"\b{a}\b", t)]
+    if len(found) != 1 or not _MEANING.search(t) or _OTHER_ASK.search(t) or _DIRECT.search(t):
+        return None
+    return found[0]
+
+
+def meaning_answer(acr: str, lang: str) -> str:
+    return MEANING_TEXT[acr][lang]

@@ -178,3 +178,27 @@ def test_a_long_turn_whose_draft_becomes_ready_is_proposed_at_once():
               reply("", call("update_draft", ops=ops)), reply("no debería llegar aquí"))
     res = turn(a, "pon el reductor a entregar 9 V")
     assert res.model_calls == 3 and a.state.proposal is not None and "9 V (tú)" in res.text and not launches(a)
+
+
+# --- bank A diagnosis (round 2026-12-20): generic classes, own phrasings -------------------------------------------------
+@pytest.mark.parametrize("text, acr", [("¿qué significa la sigla MPC acá?", "MPC"), ("what does DPC stand for?", "DPC")])
+def test_the_meaning_of_spade_acronyms_is_answered_without_a_model_call(text, acr):
+    a = agent()
+    res = turn(a, text)
+    assert res.model_calls == 0 and acr in res.text
+    assert ("predictivo" in res.text or "predictive" in res.text) and "direct power control is" not in res.text.replace("Direct power control is not", "")
+
+
+def test_a_usage_question_below_the_page_threshold_gets_the_clearly_named_page():
+    from driveflow.assistant import usage
+
+    assert usage.is_usage_question("no cacho cómo se ocupa el registro de modelos")
+    a = agent(reply("Ahí lo ves."))
+    turn(a, "¿dónde reviso las corridas anteriores?")
+    assert any(c.get("tool") == "usage" and c.get("page") == "experiment_runs" for c in a._usage_cards)
+
+
+def test_what_the_assistant_can_do_is_a_capability_question():
+    from driveflow.assistant import capability
+
+    assert capability.kind("so what can the assistant do here") == "general"

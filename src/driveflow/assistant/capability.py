@@ -30,7 +30,7 @@ PATTERNS = {
                re.compile(rf"\b{_DETECT}\b.*\b{_FAULTS}\b.*\bspade\b|\bspade\b.*\b{_DETECT}\b.*\b{_FAULTS}\b", re.I)],
     "controllers": [re.compile(rf"\b{_Q}\s+{_CTRL}\b", re.I), re.compile(rf"\b{_CTRL}\b.*\b{_HAS}\b", re.I)],
     "plants": [re.compile(rf"\b{_Q}\s+(tipos?\s+de\s+|kinds?\s+of\s+|types?\s+of\s+)?{_PLANTS}\b.*\b{_HAS}\b", re.I)],
-    "general": [re.compile(r"\b(qu[eé]|que)\s+(puede|puedes|sabe)\s+hacer\b|\bwhat\s+can\s+(spade|you|it)\s+do\b|"
+    "general": [re.compile(r"\b(qu[eé]|que)\s+(puede|puedes|sabe)\s+hacer\b|\bwhat\s+can\s+(spade|you|it|the\s+assistant)\s+do\b|\bqu[eé]\s+(puede|sabe)\s+hacer\s+el\s+asistente\b|"
                            r"\bwhat\s+does\s+spade\s+(do|offer)\b|\bqu[eé]\s+(hace|ofrece)\s+spade\b", re.I)],
 }
 

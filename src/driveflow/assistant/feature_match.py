@@ -63,7 +63,7 @@ what whats is it its can could would there have has about of thing things featur
 
 #: a question about a feature: what it is, how to use it, an example, where it is, what it needs, whether it can be done
 _ASKS = re.compile(
-    r"\b(qu[eé]\s+es|qu[eé]\s+son|para\s+qu[eé]\s+sirve|c[oó]mo\s+(se\s+)?(usa|uso|utiliza|funciona|hago|puedo)|no\s+s[eé]\s+c[oó]mo|"
+    r"\b(qu[eé]\s+es|qu[eé]\s+son|para\s+qu[eé]\s+sirve|c[oó]mo\s+(se\s+)?(usa|uso|utiliza|ocupa|ocupo|funciona|hago|puedo)|no\s+s[eé]\s+c[oó]mo|"
     r"resumen|ejemplo|expl[ií]ca|d[oó]nde\s+(est[aá]|encuentro|veo|queda)|qu[eé]\s+necesito|se\s+puede|puedo|hay\s+(alg[uú]n|una?)|"
     r"h[aá]blame\s+de|ayuda\s+con|quiero\s+usar|"
     r"what\s+is|what's|what\s+are|how\s+(do|can|does|to)\b|example|summary|explain|where\s+(is|are|can|do)|what\s+do\s+i\s+need|"

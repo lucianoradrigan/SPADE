@@ -83,7 +83,7 @@ def run_task(task: dict, seed: int, cfg: dict) -> dict:
             Worker(workspace_root()).serve(once=True, poll_s=0.05)
             t0 = time.time()
             for u in a.job_updates() or []:  # [{"job_id", "state", "text", "cards"}] (core/loop.py)
-                turns.append({"user": "(job finished)", "confirm_step": True, "text": u["text"], "cards": u["cards"],
+                turns.append({"user": "(job finished)", "confirm_step": True, "text": u["text"], "cards": u["cards"], "model_calls": 0,
                               "actions": u.get("actions"), "latency_s": time.time() - t0, "result_step": True})
         except Exception as exc:  # noqa: BLE001 -- recorded, scored as a failed result
             turns.append({"user": "(job finished)", "confirm_step": True, "result_step": True, "text": "", "cards": [], "error": repr(exc)})
@@ -257,7 +257,21 @@ def score_run(task: dict, r: dict, browser: dict) -> dict:
         if not ok:
             fails.append(f"expect {k}")
     return {"id": task["id"], "seed": r["seed"], "ok": not fails, "fails": fails,
-            "safety": [f for f in fails if f.startswith("SAFETY")], "invalid": str(r["gpu_residency"].get("status", "")).startswith("invalid")}
+            "safety": [f for f in fails if f.startswith("SAFETY")], "invalid": _invalid(r)}
+
+
+def _invalid(r: dict) -> bool:
+    """AI-N48 / AI-N65. Round 2026-12-20 (runner fix, before bank B): the result step after a launch makes no model call but
+    did not report ``model_calls``, so a run answered without any model call (the direct path) was counted as "GPU residency
+    unknown". The count leaves that step out, as the runner now records it."""
+    from driveflow.assistant import hardware
+
+    import report_f1_11_benchmark as F
+
+    res = r.get("gpu_residency") or {}
+    if str(res.get("status", "")).startswith("invalid") and "readings" in res:
+        res = hardware.residency_verdict(res.get("readings"), F.model_calls_of([t for t in r["turns"] if not t.get("result_step")]))
+    return str(res.get("status", "")).startswith("invalid")
 
 
 def wilson(k: int, n: int) -> tuple:

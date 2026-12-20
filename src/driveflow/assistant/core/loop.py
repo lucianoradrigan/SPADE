@@ -468,7 +468,17 @@ class Agent:
 
             if usage.is_usage_question(text):
                 self._usage_q = True
-                self._usage_cards = [usage.card(pid, text, self.lang) for pid in usage.match_pages(text)]
+                pids = usage.match_pages(text)
+                if not pids and self.guards.get("direct_proposal"):
+                    # round 2026-12-20: no page passes the usage threshold ("dónde veo las corridas"), but the tolerant
+                    # feature match names one page clearly: that page's usage card
+                    from driveflow.assistant import feature_match as _fm
+
+                    m0 = _fm.resolve(text)
+                    if (m0.verdict == "clear" and not m0.typo and m0.best and _fm.features().get(m0.best, {}).get("kind") == "page"
+                            and m0.best in usage.pages()):  # a typo keeps the AI-N72 path (feature guards)
+                        pids = [m0.best]
+                self._usage_cards = [usage.card(pid, text, self.lang) for pid in pids]
                 if self._usage_cards:
                     shown = "\n".join(f"[{c['title']}] " + " ".join(c["lines"]) for c in self._usage_cards)
                     self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["usage"].format(lang=lang_name, card=shown)})
@@ -529,6 +539,12 @@ class Agent:
                 self._example_answer = X.answer_for(text, self.lang)
                 if self._example_answer:
                     self.trace.add("note", key="examples", cards=[c.get("page") or c.get("feature") for c in self._example_answer[1]])
+        self._acronym_q = None
+        if (self.guards.get("acronym_expansions") and self.guards.get("direct_proposal") and confirmed_how is None and not is_cmd
+                and not self._clarify and not self._capability):
+            from driveflow.assistant import acronyms as _acr
+
+            self._acronym_q = _acr.meaning_question(text)
         self._direct_ops = None
         if (self.guards.get("direct_proposal") and self.guards.get("proposal_template") and confirmed_how is None and not is_cmd
                 and not self._clarify and not self._capability and not self._example_answer and not self._example_cmd
@@ -650,6 +666,13 @@ class Agent:
             return self._prepare_example(res, self._example_cmd)
         if getattr(self, "_example_answer", None):  # F2: ready examples or a guide, no model call
             return self._examples_turn(res, user_text)
+        if getattr(self, "_acronym_q", None):  # round 2026-12-20: the meaning of SPADE's DPC / MPC, no model call
+            from driveflow.assistant import acronyms
+
+            res.text = acronyms.meaning_answer(self._acronym_q, self.lang)
+            self.messages.append({"role": "assistant", "content": res.text})
+            self.trace.add("fixed_answer", what="acronym_meaning", acronym=self._acronym_q, text=res.text)
+            return res
         if getattr(self, "_direct_ops", None):  # round 2026-12-20: a direct request SPADE can propose by itself, no model call
             done = self._direct_turn(res, user_text)
             if done is not None:

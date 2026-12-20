@@ -40,7 +40,7 @@ USAGE_Q = re.compile(
 #: AI-N72 / plan 2026-12-19 (F0.2): "quiero usar el PLECS studio" and "no sé cómo usar X" are about using SPADE, anywhere in the text
 USAGE_ANY = re.compile(
     r"\b(quiero|quisiera|me\s+gustar[ií]a)\s+(usar|utilizar|probar|ocupar)\b|\bno\s+s[eé]\s+c[oó]mo\s+(usar|utilizar|se\s+usa)\b|"
-    r"\bay[uú]dame\s+a\s+(usar|utilizar)\b|\bc[oó]mo\s+(se\s+)?(usa|utiliza|uso|utilizo)\b|\bdame\s+(un\s+)?ejemplo|"
+    r"\bay[uú]dame\s+a\s+(usar|utilizar)\b|\bc[oó]mo\s+(se\s+)?(usa|utiliza|uso|utilizo|ocupa|ocupo)\b|\bdame\s+(un\s+)?ejemplo|"
     r"\bqu[eé]\s+par[aá]metros\s+(le\s+)?(pongo|poner|ponerle|uso)\b|"
     r"\bi\s+(want|would\s+like|'d\s+like)\s+to\s+(use|try)\b|\b(do\s*n[o']?t|do\s+not)\s+know\s+how\s+to\s+use\b|\bhelp\s+me\s+use\b|"
     r"\bhow\s+(do\s+i|to|can\s+i)\s+use\b|\bgive\s+me\s+an?\s+example\b|\bwhat\s+parameters\s+(should|do)\s+i\b", re.I)
