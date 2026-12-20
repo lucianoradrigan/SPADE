@@ -28,7 +28,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path.cwd()  # the arm's worktree (its own code), as run_tasks.py: run this script from that checkout
 CHROME = "/usr/bin/google-chrome"
 OPEN_BTN = re.compile(r"^(Abrir en la página|Open in the page)\b")
 CONFIGURED = "() => { const m = document.querySelector(\"[data-testid='stMain']\"); return m && m.innerText.includes('Configured by the assistant'); }"
