@@ -116,9 +116,9 @@ _OTHER_ASK = re.compile(r"\b(d[oó]nde|where|c[oó]mo|how|usa\w*|use|uso|simul\w
 #: what each acronym names in SPADE (configs/plant_catalog.yaml: the VSC's DPC neural controller; PI or MPC on the DC motors)
 MEANING_TEXT = {
     "DPC": {"es": "En SPADE, DPC significa control predictivo diferenciable (differentiable predictive control): el controlador "
-                  "neuronal del convertidor VSC. El direct power control (control directo de potencia) no está implementado en SPADE.",
+                  "neuronal del convertidor VSC. El direct power control (control directo de potencia) no está implementado en SPADE.",  # acronym collision
             "en": "In SPADE, DPC stands for differentiable predictive control: the neural controller of the VSC converter. "
-                  "Direct power control is not implemented in SPADE."},
+                  "Direct power control is not implemented in SPADE."},  # acronym collision
     "MPC": {"es": "En SPADE, MPC significa control predictivo basado en modelo (model predictive control): uno de los dos "
                   "controladores de los motores DC, junto al PI.",
             "en": "In SPADE, MPC stands for model predictive control: one of the two controllers of the DC motors, with PI."},
