@@ -294,6 +294,8 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N75 | Medium | On the v0.5.0 candidate (F2 example requests), "quiero usar el PLCS plan estudio … un ejemplo" showed Tuning Studio's ready examples next to the PLECS usage card: a silent substitution of the kind AI-N72 fixed, reintroduced by the example library | **Fixed on branch `fix/AI-N75-examples-substitution` (2026-12-19)** (§13.48): real retest of F0.2 with the model; not in v0.4.1 (`logs/plecs_retest_v041.json`) |
 | AI-N76 | Medium | A typed yes for a proposal made stale by a later change answered with the tool's refusal verbatim: "It could not be launched: tool 'run_experiments' is not available now (mode configuration); available: [...]" (tool and mode names). Nothing was launched (D2 held) | **Fixed on branch `fix/F7-d3-nudge-usage` (2026-12-20)** (§13.49): code present since v0.4.1 (H4, AI-N70); seen in the F7.3 measurement of the v0.5.0 candidate (t39, 6/6 runs), not in v0.4.1's runs (there the model re-proposed after the change) |
 | AI-N77 | Medium | On the v0.5.0 candidate, a change of value after a proposal ("better go with 150 rad/s instead") was recorded in the draft but not proposed again; the old proposal stayed, so the next yes could not launch | **Fixed on branch `fix/F7-d3-nudge-usage` (2026-12-20)** (§13.49): F7.3 task t39 0/3 on f11435d and rc2, 3/3 on v0.4.1 and v0.4.0 |
+| AI-N78 | Medium | The fixed tail "Nothing was launched: confirm the proposal with the Run button (or a bare yes right after the proposal)" (`guardrails.NO_LAUNCH`, AI-N30) is added to turns where there is no proposal; in the same turns the model may say that values are "set" while the card asks for missing values | **Open** (§13.50): pre-existing since AI-N30; v0.4.1 7 turns, f11435d 6, rc2 3 of 165 task turns. Nothing launched (D2 held) |
+| AI-N79 | Medium | Examples route: a ready-example request for the PI controller gets Tuning Studio's examples (cm-0455, cm-0456), a silent substitution of the AI-N75 class | **Open** (§13.50): found 2026-12-20 by a post-hoc check of the 59 coverage questions routed to examples (2 substitutions); the coverage router does not include the examples route |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1567,3 +1569,18 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
     the values changed; the user confirms the new proposal as always;
   - any other refusal gets a fixed sentence; the reason goes to the log and the trace only.
 - **Tests:** `tests/assistant/test_f7_d3_nudge_usage.py` (phrasings written for the tests).
+
+### 13.50 AI-N78 and AI-N79 — a launch tail without a proposal, and examples of another feature · **Medium** · **Open (2026-12-20)**
+
+- **AI-N78 (pre-existing, AI-N30):** `guardrails.NO_LAUNCH` adds "Nothing was launched: confirm the proposal with the
+  Run button …" whenever a launch was asked and none happened, also when no proposal exists. Example (rc2, task t05,
+  every seed): "simulate the DC motor at 200 rad/s with load" gives the plant card and the card "SPADE needs these
+  values to continue", the model says the settings are set and asks whether to keep them, and the tail asks to confirm
+  a proposal that does not exist. Counts: v0.4.1 7 turns, f11435d 6, rc2 3 of 165 task turns. Nothing launched.
+  Proposed fix (not done): the tail only when a current proposal exists; otherwise a fixed sentence naming what is
+  missing.
+- **AI-N79:** the coverage router (`tests/assistant/coverage/router.py`) does not include the examples route of F2.
+  A post-hoc check of the 59 coverage questions that reach that route found 2 substitutions (PI controller →
+  Tuning Studio's examples cm-0455/cm-0456), 3 PLECS questions that get the guide (equivalent) and 4 that get the
+  overview card. Proposed fix (not done): the examples route resolves the feature with the same matcher as the
+  coverage router and answers "no ready examples for X" when it has none; add the route to the router.
