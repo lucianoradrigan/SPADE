@@ -154,6 +154,15 @@ _NUM = r"(?:(?<![\w)\].,])[-+])?(?:\d+(?:[.,]\d+)*(?:[eE][-+]?\d+)?|(?<!\d)[.,]\
 _TOKEN = re.compile(rf"(?P<num>{_NUM})(?:\s?(?P<unit>{_UNIT_ALTS})(?![A-Za-zÀ-ÿ0-9]))?")
 _WORD = re.compile(r"(?<![A-Za-zÀ-ÿ])(" + "|".join(sorted(NUMBER_WORDS, key=len, reverse=True)) + r")(?![A-Za-zÀ-ÿ])", re.IGNORECASE)
 _WORD_UNIT = re.compile(rf"\s?(?P<unit>{_UNIT_ALTS})(?![A-Za-zÀ-ÿ0-9])")
+# Round 2026-12-20 (direct requests): spoken fractions of a unit, "medio segundo", "half a second", "un cuarto de segundo",
+# "dos décimas de segundo", "two tenths of a second". They count as quantities the user wrote; the words inside them are
+# not read again as separate numbers.
+_FRACTION_DEN = {"décima": 10, "decima": 10, "tenth": 10, "centésima": 100, "centesima": 100, "hundredth": 100,
+                 "milésima": 1000, "milesima": 1000, "thousandth": 1000}
+_FRACTION = re.compile(
+    r"(?<![A-Za-zÀ-ÿ0-9])(?:(?P<half>medio|media|half\s+an?|half)|(?P<quarter>un\s+cuarto\s+de|a\s+quarter\s+of\s+an?|a\s+quarter\s+of|quarter\s+of\s+an?)"
+    r"|(?P<n>\d+|" + "|".join(sorted(NUMBER_WORDS, key=len, reverse=True)) + r"|una|un|an?)\s+(?P<den>" + "|".join(_FRACTION_DEN) + r")s?\s+(?:de|of)(?:\s+an?)?)"
+    rf"\s+(?P<unit>{_UNIT_ALTS})(?![A-Za-zÀ-ÿ0-9])", re.IGNORECASE)
 _STEP_BEFORE = re.compile(r"(cada|every|in steps of|en pasos de|con paso de|paso de|step of|steps of)\s*$", re.IGNORECASE)
 _RANGE_START = re.compile(r"(del?|desde|from|between|entre)\s*$", re.IGNORECASE)
 _RANGE_MID = re.compile(r"^\s*(al|a|hasta|to|and|y|-|–)\s*$", re.IGNORECASE)
@@ -230,6 +239,19 @@ def extract_quantities(text: str) -> list[Quantity]:
         unit = unit_m.group("unit") if unit_m else None
         end = unit_m.end() if unit_m else m.end()
         found.append((m.start(), end, Quantity(float(NUMBER_WORDS[m.group(1).lower()]), unit, text[m.start():end].strip())))
+    fractions = []
+    for m in _FRACTION.finditer(text):
+        if m.group("half"):
+            value = 0.5
+        elif m.group("quarter"):
+            value = 0.25
+        else:
+            n = m.group("n").lower()
+            count = float(n) if n.isdigit() else 1.0 if n in ("una", "un", "a", "an") else float(NUMBER_WORDS[n])
+            value = count / _FRACTION_DEN[m.group("den").lower()]
+        fractions.append((m.start(), m.end(), Quantity(value, m.group("unit"), m.group(0).strip())))
+    if fractions:
+        found = [f for f in found if not any(fs <= f[0] < fe for fs, fe, _ in fractions)] + fractions
     found.sort(key=lambda x: x[0])
 
     # Share a trailing unit backwards across a list or range: "20, 40 y 60 %", "del 20 al 100 %".

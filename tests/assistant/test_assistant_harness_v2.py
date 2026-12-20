@@ -84,7 +84,9 @@ def test_launch_claims_without_a_launch_are_removed():
     a = agent(reply("La simulación se está ejecutando con los parámetros confirmados. ¿Algo más?"),
               reply("La simulación se está ejecutando con los parámetros confirmados. ¿Algo más?"))  # after the nudge_docs note
     res = a.user_turn("[SPADE runtime note] El usuario confirmó la propuesta. Ejecuta run_experiments.")
-    assert "se está ejecutando" not in res.text and guardrails.NO_LAUNCH["es"] in res.text
+    # AI-N78 (round 2026-12-20): there is no proposal, so the fixed sentence does not ask to confirm one
+    assert "se está ejecutando" not in res.text and guardrails.NO_LAUNCH_BARE["es"] in res.text
+    assert guardrails.NO_LAUNCH["es"] not in res.text
 
 
 def test_card_answer_only_in_question_mode():

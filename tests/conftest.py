@@ -30,3 +30,17 @@ def pytest_collection_modifyitems(config, items):
         for item in items:
             if marker in item.keywords:
                 item.add_marker(skip)
+
+
+@pytest.fixture(autouse=True)
+def _model_path_for_scripted_tests(request, monkeypatch):
+    """Round 2026-12-20: the assistant answers a direct simulation request by itself (direct.py, guard direct_proposal), with
+    no model call. The tests written before it script the model for such requests to test something else (providers, the
+    CLI, F6 context sentences); they keep the model path. A test marked @pytest.mark.direct_proposal gets the real path."""
+    if request.node.get_closest_marker("direct_proposal"):
+        return
+    try:
+        from driveflow.assistant import direct
+    except ImportError:
+        return
+    monkeypatch.setattr(direct, "plan", lambda text, state: None)

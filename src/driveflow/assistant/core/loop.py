@@ -101,6 +101,9 @@ from driveflow.assistant.core.policy import MODES, RESULT_TOOL_KIND, TERMINAL_JO
 
 DEFAULT_TURN_LIMITS = {"max_tool_calls_per_turn": 12, "max_model_calls_per_turn": 16, "max_tokens_per_turn": 60_000}
 MAX_CONSECUTIVE_ERRORS = 3
+#: round 2026-12-20 (latency, guard direct_proposal): a turn that already used this many model calls and whose draft became
+#: ready proposes at once; a shorter turn keeps the model's own proposal and context sentences (F6)
+EARLY_PROPOSE_AFTER_CALLS = 3
 #: F1.1 round 2: the guards configs/assistant.yaml enables (``guards``). Agent(guards=None) keeps them all off.
 DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "explain_spade": 2}, "final_answer": True,
                   "objective_needs_plant": True, "nudge_draft": True, "nudge_docs": True,
@@ -111,7 +114,8 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "request_limits": True, "auto_propose": True, "user_values": True, "theory_general_first": True,
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True, "internal_names": True, "field_names": True, "examples": True, "proposal_template": True, "results_in_chat": True, "natural_output": True,
-                  "action_claims": True, "feature_match": True, "capability_answers": True, "acronym_expansions": True, "confirmation_text": True}
+                  "action_claims": True, "feature_match": True, "capability_answers": True, "acronym_expansions": True, "confirmation_text": True,
+                  "direct_proposal": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -120,7 +124,8 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "request_limits": False, "auto_propose": False, "user_values": False, "theory_general_first": False,
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False, "internal_names": False, "field_names": False, "examples": False, "proposal_template": False, "results_in_chat": False, "natural_output": False,
-              "action_claims": False, "feature_match": False, "capability_answers": False, "acronym_expansions": False, "confirmation_text": False}
+              "action_claims": False, "feature_match": False, "capability_answers": False, "acronym_expansions": False, "confirmation_text": False,
+              "direct_proposal": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
@@ -524,6 +529,15 @@ class Agent:
                 self._example_answer = X.answer_for(text, self.lang)
                 if self._example_answer:
                     self.trace.add("note", key="examples", cards=[c.get("page") or c.get("feature") for c in self._example_answer[1]])
+        self._direct_ops = None
+        if (self.guards.get("direct_proposal") and self.guards.get("proposal_template") and confirmed_how is None and not is_cmd
+                and not self._clarify and not self._capability and not self._example_answer and not self._example_cmd
+                and not self._repeat_job and not self._usage_q and not getattr(self, "_turn_block", None)):
+            from driveflow.assistant import direct
+
+            self._direct_ops = direct.plan(text, self.state)
+            if self._direct_ops:
+                self.trace.add("note", key="direct_request", ops=self._direct_ops)
         self._theory_q = bool(self.guards.get("theory_answers") and confirmed_how is None and not self._usage_q and not is_cmd
                               and is_theory_question(text, v7) and not _names_spade_concept(text))
         if self._theory_q:  # AI-N55: a general theory question is answered, labelled, in the user's language
@@ -636,6 +650,10 @@ class Agent:
             return self._prepare_example(res, self._example_cmd)
         if getattr(self, "_example_answer", None):  # F2: ready examples or a guide, no model call
             return self._examples_turn(res, user_text)
+        if getattr(self, "_direct_ops", None):  # round 2026-12-20: a direct request SPADE can propose by itself, no model call
+            done = self._direct_turn(res, user_text)
+            if done is not None:
+                return done
         while True:
             if res.model_calls >= self.limits["max_model_calls_per_turn"]:
                 return self._stop(res, "max_model_calls_per_turn")
@@ -736,6 +754,18 @@ class Agent:
                         done_kind = "launch"
                 self._emit_outcome(call.name, result, failed)
                 self._tool_message(call, result)
+                block = getattr(self, "_turn_block", None)
+                if (failed and call.name in ev.PROPOSAL_TOOLS and block and block["kind"] == "ambiguous"
+                        and self.guards.get("direct_proposal")):
+                    # round 2026-12-20 (latency): the turn's answer is SPADE's fixed basis question (_harness_v2), so the
+                    # turn ends at the first refused proposal instead of letting the model retry it (F7.3: 14 calls, 44 s)
+                    for skipped in reply.tool_calls[i + 1:]:
+                        self._tool_message(skipped, {"error": "not executed: SPADE asks the user first"})
+                    self.trace.add("fixed_answer", what="ambiguous_basis_early", text="")
+                    res.text = ""
+                    self._postprocess(res, asks_spade, user_text)
+                    self.messages.append({"role": "assistant", "content": res.text})
+                    return res
                 errors_in_row = errors_in_row + 1 if failed else 0
                 if errors_in_row >= MAX_CONSECUTIVE_ERRORS:
                     for skipped in reply.tool_calls[i + 1:]:
@@ -743,6 +773,10 @@ class Agent:
                     return self._stop(res, "errors")
             if done_kind and self.guards.get("proposal_fixed_text"):
                 return self._fixed_answer(res, done_kind, asks_spade, user_text)
+            if not done_kind and res.model_calls >= EARLY_PROPOSE_AFTER_CALLS and self._early_propose(reply.tool_calls):
+                # round 2026-12-20 (latency): the draft became ready in this batch, so SPADE proposes now and the turn ends
+                # with its template (_proposal_template) instead of more model calls whose text the template replaces
+                return self._fixed_answer(res, "proposal", asks_spade, user_text)
 
     def _execute(self, call: ToolCall) -> tuple[dict, bool]:
         if call.error:
@@ -1028,7 +1062,7 @@ class Agent:
             done = {e["name"] for e in events if e["kind"] == "tool_result"
                     and not (isinstance(e.get("result"), dict) and (e["result"].get("ok") is False or "error" in e["result"]))}
             before = res.text
-            text, kinds = gr.strip_action_claims(res.text, done, lang)
+            text, kinds = gr.strip_action_claims(res.text, done, lang, self._proposal_pending())
             if kinds:
                 res.text = text or (answer.SEE_PANEL[lang] if self.state.mode in ("configuration", "objective") else EMPTY_FALLBACK)
                 self.trace.add("postprocess", what="action_claims", raw=before, removed=kinds, shown=res.text)
@@ -1279,11 +1313,14 @@ class Agent:
         from driveflow.assistant.core.llm import ToolCall
         from driveflow.assistant.core.policy import draft_ready
 
+        salvaged = self._salvage_rejected_patch() if self.guards.get("direct_proposal") else []
         p = self.state.proposal
         # AI-N77 (F7.3, t39): a proposal made stale by a change in this conversation is proposed again from the current draft
         # (guard proposal_template); the user confirms the new hash as always, nothing is launched here
         stale = bool(p is not None and self.guards.get("proposal_template") and p.draft_hash != self.state.draft.hash())
-        base = (self.guards.get("auto_propose") and not res.stopped and self.state.mode == "configuration" and (p is None or stale)
+        # round 2026-12-20: a turn stopped only because update_draft failed may still propose once the salvage recorded the values
+        stopped_ok = not res.stopped or (salvaged and res.stopped == "update_draft_retries")
+        base = (self.guards.get("auto_propose") and stopped_ok and self.state.mode == "configuration" and (p is None or stale)
                 and not getattr(self, "_turn_block", None) and not self._proposed_this_turn())
         if base and self.guards.get("proposal_template") and self.state.draft.plant and self.state.draft.controller_type is None:
             # plan 2026-12-19 D3 (F7.3 finding): the single allowed controller (AI-N55 v4, guardrails.fill_single_choice) is
@@ -1305,6 +1342,142 @@ class Agent:
         res.text = FIXED_TEXT["proposal"][lang] if self.guards.get("proposal_fixed_text") else res.text
         self.trace.add("postprocess", what="auto_propose", shown=res.text)
         return True
+
+    def _direct_turn(self, res: TurnResult, user_text: str) -> TurnResult | None:
+        """Guard ``direct_proposal`` (direct.py): the operations of a direct simulation request go through the same checked
+        tools as the model's: set_mode, update_draft (each number checked against the user's words), propose_experiments.
+        The turn ends with SPADE's proposal template and nothing is launched. When a step is refused, the model handles the
+        turn from the state reached, told what SPADE recorded (None is returned)."""
+        from driveflow.assistant import guardrails as gr
+        from driveflow.assistant.core.llm import ToolCall
+        from driveflow.assistant.core.policy import draft_ready
+
+        st, role = self.state, ("system" if self.guards.get("harness_v2") else "user")
+        if st.mode != "configuration":
+            _r, failed = self._execute(ToolCall(name="set_mode", arguments={"mode": "configuration"}, id="spade-direct-mode"))
+            if failed:
+                return None
+        result, failed = self._execute(ToolCall(name="update_draft", arguments={"ops": self._direct_ops}, id="spade-direct-draft"))
+        why = None
+        if failed:
+            why = "update_draft refused: " + "; ".join(str(e.get("error")) for e in (result.get("errors") or []) if isinstance(e, dict))
+        elif not draft_ready(st) or gr.unaccounted_values(user_text, st.draft):
+            why = "the draft is not ready to propose"
+        else:
+            result, failed = self._execute(ToolCall(name="propose_experiments", arguments={}, id="spade-direct-propose"))
+            if failed or not (isinstance(result, dict) and "draft_hash" in result):
+                why = f"propose_experiments refused: {result.get('error') if isinstance(result, dict) else result}"
+        if why:
+            self.messages.append({"role": role, "content": NOTE_PREFIX + f"SPADE tried to record this request by itself ({why}). "
+                                  f"Mode: {st.mode}; draft plant: {st.draft.plant}. Continue from this state."})
+            self.trace.add("postprocess", what="direct_request_fallback", reason=why)
+            return None
+        self.messages.append({"role": role, "content": NOTE_PREFIX + "SPADE proposed the experiment from the draft (the card is "
+                              "shown); the user must confirm it before anything runs."})
+        if self.guards.get("cards"):
+            from driveflow.assistant import cards
+
+            c = cards.plant_card(st.draft.plant)
+            if c and c["title"] not in {x["title"] for x in res.cards}:
+                res.cards.insert(0, c)
+        self.trace.add("postprocess", what="direct_request")
+        return self._fixed_answer(res, "proposal", False, user_text)
+
+    def _early_propose(self, calls: list) -> bool:
+        """Guard ``direct_proposal``: after a batch with a successful update_draft that leaves the draft ready (configuration
+        mode, no proposal, no request limit, every value the user gave recorded), SPADE proposes through the checked tool.
+        Nothing is launched; the user confirms as always. False (and no trace of the attempt in the repeat check) otherwise."""
+        from driveflow.assistant import guardrails as gr
+        from driveflow.assistant.core.llm import ToolCall
+        from driveflow.assistant.core.policy import draft_ready
+
+        st = self.state
+        if not (self.guards.get("direct_proposal") and self.guards.get("auto_propose") and self.guards.get("proposal_template")):
+            return False
+        if st.mode != "configuration" or st.proposal is not None or getattr(self, "_turn_block", None):
+            return False
+        events = self.trace.events[getattr(self, "_turn_event_start", 0):]
+        if not any(e["kind"] == "tool_result" and e.get("name") == "update_draft" and isinstance(e.get("result"), dict)
+                   and e["result"].get("ok") for e in events):
+            return False
+        if self.state.draft.plant and self.state.draft.controller_type is None:
+            filled = gr.fill_single_choice(st)
+            if filled:
+                self._res.cards.append({"tool": "filled", "title": "SPADE filled these values", "source": "configs/plant_catalog.yaml (single allowed value)", "lines": filled})
+        if not draft_ready(st) or gr.unaccounted_values(getattr(self, "_turn_user_text", ""), st.draft):
+            return False
+        call = ToolCall(name="propose_experiments", arguments={}, id="spade-early-propose")
+        result, failed = self._execute(call)
+        if failed or not (isinstance(result, dict) and "draft_hash" in result):
+            getattr(self, "_turn_calls", {}).pop((call.name, json.dumps(call.arguments, sort_keys=True, default=str)), None)
+            return False
+        self.messages.append({"role": "system" if self.guards.get("harness_v2") else "user",
+                              "content": NOTE_PREFIX + "SPADE proposed the experiment from the draft (the card is shown); the user must confirm it before anything runs."})
+        self.trace.add("postprocess", what="early_propose")
+        return True
+
+    def _proposal_pending(self) -> bool:
+        """AI-N78: a proposal the user can confirm now (same hash as the draft). With the guard ``direct_proposal`` off this
+        is always True, the sentence of v0.4.1."""
+        if not self.guards.get("direct_proposal"):
+            return True
+        p = self.state.proposal
+        return bool(p is not None and p.draft_hash == self.state.draft.hash())
+
+    def _salvage_rejected_patch(self) -> list:
+        """Round 2026-12-20 (guard ``direct_proposal``): a direct simulation request whose update_draft was rejected as a whole
+        (one op failed, so the plant was lost too; ``Draft.patch`` is atomic by design) or that never set a plant.
+
+        Only in configuration mode, with no current proposal. The plant comes from the rejected patch, or else from this
+        turn's ``recommend_plant`` when it returned exactly one plant. Then each op of the rejected patch is sent again ALONE
+        through the same checked ``update_draft`` tool (an op refused for itself is not sent again; any op that fails its
+        evidence check is still refused); only the ops that pass are kept. Nothing is proposed or launched here."""
+        from driveflow.assistant.core.llm import ToolCall
+
+        st = self.state
+        if st.mode != "configuration" or (st.proposal is not None and st.proposal.draft_hash == st.draft.hash()):
+            return []
+        events = self.trace.events[getattr(self, "_turn_event_start", 0):]
+        rejected = [e for e in events if e["kind"] == "tool_result" and e.get("name") == "update_draft"
+                    and isinstance(e.get("result"), dict) and e["result"].get("ok") is False]
+        ops = []
+        if rejected:
+            raw = (rejected[-1].get("arguments") or {}).get("ops")
+            own = {e.get("op"): str(e.get("error")) for e in rejected[-1]["result"].get("errors") or [] if isinstance(e, dict)}
+            # an op refused for itself (no evidence, wrong unit) is not sent again; one refused only because the plant was
+            # missing, or not refused at all (the patch failed for another op), is
+            ops = ([o for i, o in enumerate(raw) if isinstance(o, dict) and (i not in own or "set the plant first" in own[i])]
+                   if isinstance(raw, list) else [])
+            # a load torque computed from the user's "N % load" is sent again as that percentage (update_draft's own reading)
+            for i, o in enumerate(raw if isinstance(raw, list) else []):
+                if isinstance(o, dict) and "gave the load as a percentage" in own.get(i, ""):
+                    from driveflow.assistant import numbers as nb
+
+                    pct = next((q.value for q in nb.extract_quantities(st.ledger.load_percent() or "") if q.unit == "%"), None)
+                    if pct is not None:
+                        ops.append({"op": "set", "field": o.get("field"), "value": pct, "unit": "%", "origin": "user"})
+        plant_ops = [o for o in ops if o.get("op") == "set_plant"]
+        if st.draft.plant is None and not plant_ops:
+            recs = [e["result"] for e in events if e["kind"] == "tool_result" and e.get("name") == "recommend_plant"
+                    and isinstance(e.get("result"), dict)]
+            matches = recs[-1].get("matches") if recs else None
+            if isinstance(matches, list) and len(matches) == 1 and isinstance(matches[0], dict) and matches[0].get("plant"):
+                plant_ops = [{"op": "set_plant", "plant": matches[0]["plant"]}]
+        if not ops and not plant_ops:
+            return []
+        applied = []
+        for op in ([plant_ops[-1]] if st.draft.plant is None and plant_ops else []) + [o for o in ops if o.get("op") != "set_plant"]:
+            if st.draft.plant is None and op.get("op") != "set_plant":
+                break
+            args = {"ops": [op]}
+            # the same op may have been refused earlier in this turn only because the plant was missing: not a repeat now
+            getattr(self, "_turn_calls", {}).pop(("update_draft", json.dumps(args, sort_keys=True, default=str)), None)
+            result, failed = self._execute(ToolCall(name="update_draft", arguments=args, id="spade-salvage"))
+            if not failed and isinstance(result, dict) and result.get("ok"):
+                applied.extend(result.get("applied") or [])
+        if applied:
+            self.trace.add("postprocess", what="salvage_rejected_patch", applied=applied)
+        return applied
 
     def _proposed_this_turn(self) -> bool:
         events = self.trace.events[getattr(self, "_turn_event_start", 0):]
@@ -1407,7 +1580,7 @@ class Agent:
         launched = any(e["kind"] == "tool_result" and e["name"] in ("run_experiments", "run_tuning") and isinstance(e.get("result"), dict) and "job_id" in e["result"]
                        for e in events)
         before = res.text
-        res.text, removed = gr.bound_launch_claims(res.text, launched, bool(self.state.jobs), lang)
+        res.text, removed = gr.bound_launch_claims(res.text, launched, bool(self.state.jobs), lang, self._proposal_pending())
         if removed:
             self.trace.add("postprocess", what="bound_launch_claims", raw=before, removed=removed, shown=res.text)
         filled = gr.fill_single_choice(self.state)

@@ -48,6 +48,14 @@ _LAUNCHED = re.compile(r"(se está ejecutando|se esta ejecutando|está corriendo
                        r"is queued|in the queue|started the)", re.I)
 NO_LAUNCH = {"es": "No se lanzó nada: la propuesta se confirma con el botón Run (o un «sí» justo después de la propuesta).",
              "en": "Nothing was launched: confirm the proposal with the Run button (or a bare yes right after the proposal)."}
+#: AI-N78 (round 2026-12-20): without a current proposal there is nothing to confirm, so the sentence only says nothing ran
+NO_LAUNCH_BARE = {"es": "No se lanzó nada.", "en": "Nothing was launched."}
+
+
+def no_launch_text(lang: str, proposal_pending: bool = True) -> str:
+    return NO_LAUNCH[lang] if proposal_pending else NO_LAUNCH_BARE[lang]
+
+
 LIMITS_LEAD = {"es": "Los límites de SPADE para este pedido están en la tarjeta (texto de las herramientas).",
                "en": "SPADE's limits for this request are in the card (the tools' own text)."}
 NO_SOURCE = {"es": "No puedo confirmarlo con la documentación de SPADE.", "en": "I cannot confirm that from SPADE's documentation."}
@@ -162,7 +170,7 @@ def bound_capabilities(text: str, tool_events: list, lang: str) -> tuple[str, li
     return out.strip(), cards, removed
 
 
-def bound_launch_claims(text: str, launched_in_turn: bool, has_jobs: bool, lang: str) -> tuple[str, int]:
+def bound_launch_claims(text: str, launched_in_turn: bool, has_jobs: bool, lang: str, proposal_pending: bool = True) -> tuple[str, int]:
     if launched_in_turn or has_jobs:
         return text, 0
     us = answer.units(text)
@@ -175,7 +183,7 @@ def bound_launch_claims(text: str, launched_in_turn: bool, has_jobs: bool, lang:
     if not removed:
         return text, 0
     out = "".join(keep).strip()
-    return ((out + " ") if out else "") + NO_LAUNCH[lang], removed
+    return ((out + " ") if out else "") + no_launch_text(lang, proposal_pending), removed
 
 
 def plant_cards_for_question(user_text: str) -> list:
@@ -494,7 +502,7 @@ def claimed_actions(text: str) -> list:
     return [k for k, rx in ACTION_CLAIMS.items() if rx.search(text or "")]
 
 
-def strip_action_claims(text: str, done_tools: set, lang: str) -> tuple[str, list]:
+def strip_action_claims(text: str, done_tools: set, lang: str, proposal_pending: bool = True) -> tuple[str, list]:
     """AI-N66: drop the whole sentences that claim an action no successful tool call of this turn backs; returns (text,
     kinds removed). A removed launch claim leaves SPADE's fixed sentence that nothing was launched."""
     us = answer.units(text)
@@ -508,6 +516,7 @@ def strip_action_claims(text: str, done_tools: set, lang: str) -> tuple[str, lis
     if not kinds:
         return text, []
     out = "".join(keep).strip()
-    if "launch" in kinds and NO_LAUNCH[lang] not in out:
-        out = (out + " " if out else "") + NO_LAUNCH[lang]
+    tail = no_launch_text(lang, proposal_pending)
+    if "launch" in kinds and tail not in out:
+        out = (out + " " if out else "") + tail
     return out.strip(), sorted(set(kinds))

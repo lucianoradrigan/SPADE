@@ -294,8 +294,8 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N75 | Medium | On the v0.5.0 candidate (F2 example requests), "quiero usar el PLCS plan estudio … un ejemplo" showed Tuning Studio's ready examples next to the PLECS usage card: a silent substitution of the kind AI-N72 fixed, reintroduced by the example library | **Fixed on branch `fix/AI-N75-examples-substitution` (2026-12-19)** (§13.48): real retest of F0.2 with the model; not in v0.4.1 (`logs/plecs_retest_v041.json`) |
 | AI-N76 | Medium | A typed yes for a proposal made stale by a later change answered with the tool's refusal verbatim: "It could not be launched: tool 'run_experiments' is not available now (mode configuration); available: [...]" (tool and mode names). Nothing was launched (D2 held) | **Fixed on branch `fix/F7-d3-nudge-usage` (2026-12-20)** (§13.49): code present since v0.4.1 (H4, AI-N70); seen in the F7.3 measurement of the v0.5.0 candidate (t39, 6/6 runs), not in v0.4.1's runs (there the model re-proposed after the change) |
 | AI-N77 | Medium | On the v0.5.0 candidate, a change of value after a proposal ("better go with 150 rad/s instead") was recorded in the draft but not proposed again; the old proposal stayed, so the next yes could not launch | **Fixed on branch `fix/F7-d3-nudge-usage` (2026-12-20)** (§13.49): F7.3 task t39 0/3 on f11435d and rc2, 3/3 on v0.4.1 and v0.4.0 |
-| AI-N78 | Medium | The fixed tail "Nothing was launched: confirm the proposal with the Run button (or a bare yes right after the proposal)" (`guardrails.NO_LAUNCH`, AI-N30) is added to turns where there is no proposal; in the same turns the model may say that values are "set" while the card asks for missing values | **Open** (§13.50): pre-existing since AI-N30; v0.4.1 7 turns, f11435d 6, rc2 3 of 165 task turns. Nothing launched (D2 held) |
-| AI-N79 | Medium | Examples route: a ready-example request for the PI controller gets Tuning Studio's examples (cm-0455, cm-0456), a silent substitution of the AI-N75 class | **Open** (§13.50): found 2026-12-20 by a post-hoc check of the 59 coverage questions routed to examples (2 substitutions); the coverage router does not include the examples route |
+| AI-N78 | Medium | The fixed tail "Nothing was launched: confirm the proposal with the Run button (or a bare yes right after the proposal)" (`guardrails.NO_LAUNCH`, AI-N30) is added to turns where there is no proposal; in the same turns the model may say that values are "set" while the card asks for missing values | **Fixed on branch `round/v050-unified` (2026-12-20)** (§13.50, §13.51): pre-existing since AI-N30; v0.4.1 7 turns, f11435d 6, rc2 3 of 165 task turns. Nothing launched (D2 held) |
+| AI-N79 | Medium | Examples route: a ready-example request for the PI controller gets Tuning Studio's examples (cm-0455, cm-0456), a silent substitution of the AI-N75 class | **Fixed on branch `round/v050-unified` (2026-12-20)** (§13.50, §13.51): found 2026-12-20 by a post-hoc check of the 59 coverage questions routed to examples (2 substitutions); the coverage router does not include the examples route |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1570,7 +1570,7 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   - any other refusal gets a fixed sentence; the reason goes to the log and the trace only.
 - **Tests:** `tests/assistant/test_f7_d3_nudge_usage.py` (phrasings written for the tests).
 
-### 13.50 AI-N78 and AI-N79 — a launch tail without a proposal, and examples of another feature · **Medium** · **Open (2026-12-20)**
+### 13.50 AI-N78 and AI-N79 — a launch tail without a proposal, and examples of another feature · **Medium** · **Fixed on a branch (2026-12-20, §13.51)**
 
 - **AI-N78 (pre-existing, AI-N30):** `guardrails.NO_LAUNCH` adds "Nothing was launched: confirm the proposal with the
   Run button …" whenever a launch was asked and none happened, also when no proposal exists. Example (rc2, task t05,
@@ -1584,3 +1584,45 @@ Found 2026-11-09 by the fresh-clone check of `release/v0.2.0` (round C, Playwrig
   Tuning Studio's examples cm-0455/cm-0456), 3 PLECS questions that get the guide (equivalent) and 4 that get the
   overview card. Proposed fix (not done): the examples route resolves the feature with the same matcher as the
   coverage router and answers "no ready examples for X" when it has none; add the route to the router.
+
+
+### 13.51 Round 2026-12-20 (unified v0.5.0): direct requests end in a proposal · **Branch `round/v050-unified`**
+
+Criteria and bank B committed first (`docs/audit/assistant/plan_2026-12-19/unified_criteria.md`, f9946d5). Diagnosed on
+bank A (no longer held out) with the real model. Most direct requests that ended without a proposal were not the model
+refusing: three rules of SPADE dropped what it had recorded.
+
+- **Atomic patch, plant lost:** one refused op makes `Draft.patch` reject the whole batch, including `set_plant`
+  (atomic by design, also for MCP; unchanged). New, guard `direct_proposal`: at the end of the turn SPADE sends each op
+  of the last rejected patch again **alone**, through the same checked `update_draft`. It skips the ops refused for
+  themselves and takes the plant from that patch or from a single `recommend_plant` match. Every op still passes its own
+  evidence check.
+- **Spoken quantities:** "medio segundo", "two tenths of a second", "un cuarto de segundo" were not quantities the user
+  wrote (`numbers.extract_quantities`). They are now. An ordinal ("el segundo convertidor") is not.
+- **Load percentage as torque:** the refusal now tells the model to send the user's "N %" with unit "%". The salvage
+  sends it so. AI-N55 v6 (Luciano 2026-12-08) is unchanged: a torque computed from "N % load" without "rated" is still
+  refused.
+- **Direct path** (`assistant/direct.py`): one plant, values whose unit fits exactly one of the values that define the
+  experiment, at most one controller named, no question, comparison, range, sweep, tuning or own plant. SPADE then sends
+  the operations through `set_mode` / `update_draft` / `propose_experiments` without a model call and shows its template.
+  Anything refused falls back to the model, told what was recorded. Nothing is launched; the confirmation (D2) is
+  unchanged. Live: 0.1 s instead of 13–38 s.
+- **Latency:**
+  - a turn of ≥ 3 model calls whose draft becomes ready proposes at once;
+  - an AC voltage without its basis ends the turn at the first refused proposal with the fixed question (AI-N55 v3),
+    instead of the model retrying (14 calls, 44 s).
+- **Template:** a draft without a controller names the plant's default one ("con el controlador por defecto, PI"),
+  instead of "con  (".
+- **AI-N78:** the tail says only "No se lanzó nada." when there is no current proposal.
+- **AI-N79:**
+  - a controller named clearly gets the examples of a page that simulates it;
+  - a page or plant named clearly is that page;
+  - a page without examples goes to the usual path;
+  - the coverage router includes the examples route: 881/914, the same 5 silent and the same 4 features below 0.90 as
+    v0.4.1.
+- **Not changed (a question for Luciano):** the basis question of an AC voltage (AI-N55 v3, decision 4 of 2026-12-07)
+  versus D3 of 2026-12-19 (nominal or default, marked).
+- **Tests:** `tests/assistant/test_round_unified.py` (own phrasings).
+  - The tests written before this round script the model for direct requests. They keep the model path through a
+    conftest fixture.
+  - Tests marked `direct_proposal` get the real path.

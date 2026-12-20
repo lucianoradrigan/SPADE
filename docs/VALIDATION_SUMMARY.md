@@ -788,7 +788,7 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N76** (Medium, code since v0.4.1, seen 2026-12-20 on the v0.5.0 candidate): a yes for a stale proposal showed the launch tool's refusal (tool and mode names); nothing launched. Fixed on branch `fix/F7-d3-nudge-usage` (§13.49).
 - **AI-N77** (Medium, v0.5.0 candidate only): a change after a proposal was not proposed again. Fixed on branch `fix/F7-d3-nudge-usage` (§13.49).
 
-- **AI-N78** (Medium, pre-existing since AI-N30): the "confirm the proposal with Run" tail appears in turns without a proposal (v0.4.1 7 turns, rc2 3 of 165). Open (§13.50).
-- **AI-N79** (Medium, found 2026-12-20 by a post-hoc check of the examples route): a ready-example request for the PI controller gets Tuning Studio's examples. Open (§13.50).
+- **AI-N78** (Medium, pre-existing since AI-N30): the "confirm the proposal with Run" tail appears in turns without a proposal (v0.4.1 7 turns, rc2 3 of 165). Fixed on branch `round/v050-unified` (§13.51).
+- **AI-N79** (Medium, found 2026-12-20 by a post-hoc check of the examples route): a ready-example request for the PI controller gets Tuning Studio's examples. Fixed on branch `round/v050-unified` (§13.51).
 
 **Next free IDs: S-26 and AI-N80.**

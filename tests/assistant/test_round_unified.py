@@ -1,0 +1,180 @@
+"""Round 2026-12-20 (unified v0.5.0): direct simulation requests end in a proposal (D2, D3), AI-N78, AI-N79 and slow turns.
+Real tools and the agent loop, scripted model replies (no Ollama). The phrasings are written for these tests, not taken from
+any evaluation or task bank (bank A, bank B)."""
+
+import pytest
+
+from driveflow.assistant import defining, direct, examples as X, guardrails
+from driveflow.assistant.core.loop import DEFAULT_GUARDS, GUARDS_OFF, NOTE_PREFIX
+from driveflow.assistant.core.policy import SessionState
+from driveflow.assistant.draft import Draft, Ledger
+from driveflow.assistant.numbers import extract_quantities
+from tests.assistant.test_f2_propose_with_nominals import agent, call, launches, reply, turn
+
+
+def kinds(a, kind):
+    return [e for e in a.trace.events if e["kind"] == kind]
+
+
+def test_guard_on_in_config_off_in_library():
+    assert DEFAULT_GUARDS["direct_proposal"] and not GUARDS_OFF["direct_proposal"]
+
+
+# --- spoken quantities ------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("text, value, unit", [
+    ("que dure medio segundo", 0.5, "segundo"), ("for half a second", 0.5, "second"), ("un cuarto de segundo nada más", 0.25, "segundo"),
+    ("tres décimas de segundo", 0.3, "segundo"), ("five hundredths of a second", 0.05, "second"), ("una milésima de segundo", 0.001, "segundo"),
+])
+def test_spoken_fractions_are_quantities_the_user_wrote(text, value, unit):
+    qs = extract_quantities(text)
+    assert [(round(q.value, 6), q.unit) for q in qs] == [(value, unit)]
+
+
+def test_an_ordinal_is_not_a_quantity():
+    assert extract_quantities("el segundo convertidor a 9 V") and all(q.unit != "segundo" for q in extract_quantities("el segundo convertidor a 9 V"))
+
+
+# --- salvage of a rejected patch ----------------------------------------------------------------------------------------
+def test_a_patch_rejected_for_the_missing_plant_keeps_the_plant_and_the_checked_values():
+    ops_without_plant = [{"op": "set", "field": "buck_vout_ref_v", "value": 9, "unit": "V", "origin": "user"}]
+    ops_with_plant = [{"op": "set_plant", "plant": "buck_v1"}, *ops_without_plant,
+                      {"op": "set", "field": "duration_s", "value": 7, "unit": "s", "origin": "user"}]  # 7 s: not in the words
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops_without_plant)),
+              reply("", call("update_draft", ops=ops_with_plant)), reply("Listo, lo dejé configurado."))
+    res = turn(a, "pon el reductor a entregar 9 V")
+    d = a.state.draft
+    v = d.base.get("buck_vout_ref_v") or d.preset.get("buck_vout_ref_v")
+    assert d.plant == "buck_v1" and v.value == 9 and v.origin == "user"
+    assert "duration_s" not in d.base  # the invented 7 s is still refused
+    assert a.state.proposal is not None and not launches(a)
+    assert "(tú)" in res.text
+
+
+def test_a_torque_computed_from_a_load_percentage_is_refused_with_a_hint_and_salvaged_as_the_percentage():
+    led = Ledger()
+    led.add_user_message(1, "el motor DC a 120 rad/s con 35 % de carga")
+    d = Draft()
+    d.patch([{"op": "set_plant", "plant": "dc_perm_ex_v2"}], led)
+    r = d.patch([{"op": "set", "field": "load_torque_nm", "value": 5.6, "unit": "N*m", "origin": "user"}], led)
+    assert not r["ok"] and "send that number with unit '%'" in r["errors"][0]["error"]
+    ops = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set", "field": "omega_ref_rad_s", "value": 120, "unit": "rad/s", "origin": "user"},
+           {"op": "set", "field": "load_torque_nm", "value": 5.6, "unit": "N*m", "origin": "user"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply("Necesito confirmar la carga."))
+    turn(a, "el motor DC a 120 rad/s con 35 % de carga")
+    v = a.state.draft.base.get("load_torque_nm") or a.state.draft.preset.get("load_torque_nm")
+    assert v is not None and v.unit == "%" and v.value == 35 and v.origin == "user"
+
+
+# --- the template names the default controller --------------------------------------------------------------------------
+def test_the_template_names_the_default_controller_instead_of_a_blank():
+    led = Ledger()
+    led.add_user_message(1, "el reductor a 9 V")
+    d = Draft()
+    assert d.patch([{"op": "set_plant", "plant": "buck_v1"}, {"op": "set", "field": "buck_vout_ref_v", "value": 9, "unit": "V", "origin": "user"}], led)["ok"]
+    es, en = defining.proposal_text(d, "es"), defining.proposal_text(d, "en")
+    assert "con el controlador por defecto, PI (resultados SIMULADOS)" in es and "with  (" not in en
+    assert "with the default controller, PI (SIMULATED results)" in en
+
+
+# --- AI-N78 -------------------------------------------------------------------------------------------------------------
+def test_ai_n78_the_tail_asks_to_confirm_only_when_a_current_proposal_exists():
+    assert guardrails.no_launch_text("en", proposal_pending=False) == "Nothing was launched."
+    out, n = guardrails.bound_launch_claims("The run has been launched.", False, False, "es", proposal_pending=False)
+    assert n == 1 and out == guardrails.NO_LAUNCH_BARE["es"]
+    out, n = guardrails.bound_launch_claims("The run has been launched.", False, False, "es", proposal_pending=True)
+    assert out == guardrails.NO_LAUNCH["es"]
+
+
+# --- AI-N79 -------------------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("text, page", [
+    ("quiero un ejemplo listo con el controlador MPC", "dc_motor"),
+    ("show me a ready example that uses the PI controller", "dc_motor"),
+    ("a ready example with the PI controller on the buck converter", "dcdc_converters"),
+    ("un ejemplo listo con FOC y MTPA", "pmsm"),
+])
+def test_ai_n79_a_controller_gets_the_examples_of_a_page_that_simulates_it(text, page):
+    a = X.answer_for(text, "es")
+    assert a and [c.get("page") for c in a[1]] == [page]
+
+
+def test_ai_n79_a_page_without_examples_goes_to_the_usual_path():
+    assert X.answer_for("dame un ejemplo para la página Overview de spade", "es") is None
+
+
+def test_ai_n79_the_coverage_router_includes_the_examples_route():
+    from tests.assistant.coverage import router
+
+    r = router.route("quiero un ejemplo listo con el controlador MPC")
+    assert r["by"] == "examples" and r["ids"] == ["dc_motor"]
+
+
+# --- the direct path ----------------------------------------------------------------------------------------------------
+@pytest.mark.direct_proposal
+@pytest.mark.parametrize("text, plant, values", [
+    ("simula el reductor entregando 9 V durante un cuarto de segundo", "buck_v1", {"buck_vout_ref_v": 9, "duration_s": 0.25}),
+    ("run the PMG 132 at 1500 rpm", "dc_pmg132_v2", {"omega_ref_rad_s": 157.079633}),
+    ("lanza el motor DC a 90 rad/s con 15 % de carga", "dc_perm_ex_v2", {"omega_ref_rad_s": 90, "load_torque_nm": 15}),
+])
+def test_direct_plan_maps_each_value_to_its_only_field(text, plant, values):
+    ops = direct.plan(text, SessionState())
+    assert ops[0] == {"op": "set_plant", "plant": plant}
+    assert {o["field"]: o["value"] for o in ops if o["op"] == "set"} == values and all(o["origin"] == "user" for o in ops if o["op"] == "set")
+
+
+@pytest.mark.direct_proposal
+@pytest.mark.parametrize("text", [
+    "simula mi propio motor DC a 90 rad/s",           # the user's own plant
+    "compara PI y MPC en el motor DC a 90 rad/s",    # a comparison
+    "simula el motor DC de 80 a 160 rad/s",          # a range
+    "¿puedes simular el reductor a 9 V?",            # a question
+    "simula el motor DC a 90 rad/s y 40 V",          # 40 V fits no defining field of the motor
+    "simula un motor de inducción a 90 rad/s",       # not simulable
+    "simula algo a 90 rad/s",                        # no plant
+])
+def test_direct_plan_leaves_doubtful_requests_to_the_model(text):
+    assert direct.plan(text, SessionState()) is None
+
+
+@pytest.mark.direct_proposal
+def test_a_direct_request_is_proposed_without_a_model_call_and_nothing_is_launched():
+    a = agent()  # no scripted reply: a model call would fail the turn
+    res = turn(a, "simula el reductor entregando 9 V durante un cuarto de segundo")
+    assert res.model_calls == 0 and a.state.proposal is not None and not launches(a)
+    assert "9 V (tú)" in res.text and "0.25 s (tú)" in res.text and "(por defecto)" in res.text
+    assert res.text.rstrip().endswith("?") and any(c.get("title", "").startswith("Proposal") for c in res.cards)
+    res2 = turn(a, "sí")
+    assert len(launches(a)) == 1 and res2.model_calls == 0
+
+
+@pytest.mark.direct_proposal
+def test_a_direct_request_refused_by_update_draft_falls_back_to_the_model(monkeypatch):
+    # an operation update_draft refuses (a number the user did not write): the model answers from the state reached
+    bad = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set", "field": "omega_ref_rad_s", "value": 333, "unit": "rad/s", "origin": "user"}]
+    monkeypatch.setattr(direct, "plan", lambda text, state: bad)
+    a = agent(reply("¿A qué velocidad lo quieres?"))
+    res = turn(a, "simula el motor DC a 90 rad/s")
+    assert res.model_calls == 1 and a.state.proposal is None and not launches(a)
+    assert any(e.get("what") == "direct_request_fallback" for e in kinds(a, "postprocess"))
+    assert any(NOTE_PREFIX in (m.get("content") or "") and "SPADE tried to record" in m["content"] for m in a.messages)
+
+
+@pytest.mark.direct_proposal
+def test_an_ac_voltage_without_basis_is_not_taken_by_the_direct_path():
+    a = agent(reply("", call("set_mode", mode="configuration"), call("propose_experiments")), reply("x"))
+    res = turn(a, "simula el VSC con DPC a 70 V")
+    assert a.state.proposal is None and "pico o eficaz" in res.text
+
+
+def test_a_refused_proposal_under_an_ambiguous_basis_ends_the_turn_at_once():
+    a = agent(reply("", call("set_mode", mode="configuration"), call("propose_experiments"), call("propose_experiments")),
+              reply("no debería llegar aquí"))
+    res = turn(a, "corre el inversor con DPC a 70 V")
+    assert res.model_calls == 1 and "pico o eficaz" in res.text
+
+
+def test_a_long_turn_whose_draft_becomes_ready_is_proposed_at_once():
+    ops = [{"op": "set_plant", "plant": "buck_v1"}, {"op": "set", "field": "buck_vout_ref_v", "value": 9, "unit": "V", "origin": "user"}]
+    a = agent(reply("", call("set_mode", mode="configuration")), reply("", call("recommend_plant", description="reductor")),
+              reply("", call("update_draft", ops=ops)), reply("no debería llegar aquí"))
+    res = turn(a, "pon el reductor a entregar 9 V")
+    assert res.model_calls == 3 and a.state.proposal is not None and "9 V (tú)" in res.text and not launches(a)

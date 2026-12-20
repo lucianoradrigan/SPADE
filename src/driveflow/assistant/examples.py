@@ -172,27 +172,68 @@ PLANT_PAGES = {"plant_dc_perm_ex_v2": "dc_motor", "plant_dc_pmg132_v2": "dc_moto
                "plant_vsc_dpc_v1": "vsc_dpc"}
 
 
+def _page_pick(text: str) -> str | None:
+    """The page the text names (with or without examples), as pages_named ranks it; None when it names none."""
+    from driveflow.assistant import usage
+
+    ctrl_pages = controller_pages(text)
+    if ctrl_pages is not None:  # AI-N79: a controller named clearly gets the pages that simulate it, never another tool's
+        return ctrl_pages[0] if ctrl_pages else None
+    clear = _clear_feature(text)
+    clear = PLANT_PAGES.get(clear or "", clear)
+    if clear in set(pages()):  # AI-N79 (round 2026-12-20): a page or plant named clearly (tolerant match) is that page
+        return clear
+    got = usage.match_pages(text)
+    if got:
+        return got[0]
+    ranked = sorted(((sc, p) for p, (sc, _cov) in usage.scores(text).items()), reverse=True)
+    if ranked and ranked[0][0] >= usage.THRESHOLD:
+        top = [p for sc, p in ranked if sc == ranked[0][0]]
+        pick = top[0] if len(top) == 1 else (clear if clear in top else None)
+        if pick is not None:
+            return pick
+    return clear or None
+
+
 def pages_named(text: str) -> list:
     """The page with examples that the text names, or [] when it names none, or names a page that has no examples.
 
     AI-N75 (2026-12-19): the ranking covers every page, not only those with examples. A page without examples that ties
     or wins (PLECS Plant Studio for "PLCS plan estudio … un ejemplo") is never replaced by another page that has some
     (Tuning Studio, through the shared word "estudio"); a tie is settled by the tolerant feature match."""
+    pick = _page_pick(text)
+    return [pick] if pick in set(pages()) else []
+
+
+def named_page_without_examples(text: str) -> bool:
+    """AI-N79 (round 2026-12-20): the text names a page that has no examples (e.g. the Overview page); the usual path
+    answers about that page instead of the overview of all examples."""
+    pick = _page_pick(text)
+    from driveflow.assistant import feature_match as fm
+
+    return bool(pick) and pick not in set(pages()) and (fm.features().get(pick) or {}).get("kind") == "page"
+
+
+def controller_pages(text: str) -> list | None:
+    """AI-N79 (round 2026-12-20): when the text clearly names a controller (feature ``controller_<X>`` of the map) and no
+    page by name, the pages whose scenario examples simulate that controller, in page order; [] when none does. None when
+    the text names no controller clearly, or also names a page (that page decides, as before)."""
     from driveflow.assistant import usage
 
-    have = set(pages())
-    got = usage.match_pages(text)
-    if got:
-        return [got[0]] if got[0] in have else []
-    clear = _clear_feature(text)
-    clear = PLANT_PAGES.get(clear or "", clear)
-    ranked = sorted(((sc, p) for p, (sc, _cov) in usage.scores(text).items()), reverse=True)
-    if ranked and ranked[0][0] >= usage.THRESHOLD:
-        top = [p for sc, p in ranked if sc == ranked[0][0]]
-        pick = top[0] if len(top) == 1 else (clear if clear in top else None)
-        if pick is not None:
-            return [pick] if pick in have else []
-    return [clear] if clear in have else []
+    from driveflow.assistant import feature_match as fm
+
+    f = _clear_feature(text)
+    if not f or not f.startswith("controller_"):
+        return None
+    words = usage.words(text, bridge=False)
+    for feat in [*pages(), *PLANT_PAGES]:  # a page or a plant named by one of its aliases in full: that page decides
+        for a in (fm.features().get(feat) or {}).get("aliases", []):
+            aw = usage.words(" ".join(a) if isinstance(a, (list, tuple)) else str(a), bridge=False)
+            if aw and aw <= words:
+                return None
+    ctrl = f[len("controller_"):]
+    return [p for p in pages() if any(e["kind"] == "scenario" and any(sc.controller_type == ctrl for sc in scenarios(e))
+                                      for e in for_page(p))]
 
 
 def named_without_examples(text: str) -> bool:
@@ -234,7 +275,7 @@ def answer_for(text: str, lang: str) -> tuple | None:
             return EXAMPLE_TEXT[lang], [card(named[0], lang)]
         if g:
             return GUIDE_TEXT[lang], [guide_card(g, lang)]
-        if named_without_examples(text):  # AI-N75: the usual path answers about the feature named (its usage card)
+        if named_without_examples(text) or named_page_without_examples(text):  # AI-N75 / AI-N79: the usual path answers
             return None
         return EXAMPLE_TEXT[lang], [overview_card(lang)]
     return None

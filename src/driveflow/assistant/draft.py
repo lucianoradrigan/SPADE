@@ -86,6 +86,9 @@ class Evidence:
 CONVERSION_REL_TOL = 1e-3
 #: AI-N55 v6: "% of rated / nominal" in the user's message
 _RATED_WORD = re.compile(r"\b(rated|nominal|nominale?s?)\b", re.I)
+# Round 2026-12-20: hint only. A torque the model computed from "N % load" stays refused (AI-N55 v6); the refusal tells it
+# to send the user's percentage with unit "%", which update_draft reads as a percentage of the rated torque
+_LOAD_WORD = re.compile(r"\b(carga|load)\b", re.I)
 
 
 class Ledger:
@@ -131,6 +134,15 @@ class Ledger:
                         return f"{ev.source}: '{q.text}'"
                 except nb.UnitError:
                     continue
+        return None
+
+    def load_percent(self) -> str | None:
+        """The text of the last "N %" the user wrote next to the word load / carga, if any (a hint for update_draft)."""
+        for ev in reversed(self.items):
+            if ev.kind == "user" and _LOAD_WORD.search(ev.text):
+                q = next((q for q in ev.quantities if q.unit == "%" and not q.ambiguous), None)
+                if q is not None:
+                    return q.text
         return None
 
     def percent_of_rated(self, si_value: float, rated: float) -> tuple[float, str] | None:
@@ -466,6 +478,9 @@ class Draft:
                 pct = ledger.percent_of_rated(nb.to_si(value, unit, field_unit), rated[0]) if rated else None
                 if pct is not None:
                     return Value(pct[0], "%", "user", pct[1], "percent of the rated torque; SPADE converts it with the motor's rated torque")
+            if src is None and path == LOAD_FIELD and unit not in (None, "%") and ledger.load_percent():
+                raise PatchError(f"{path} = {value} {unit}: the user gave the load as a percentage ({ledger.load_percent()}); "
+                                 f"send that number with unit '%' (SPADE converts it with the motor's rated torque)")
             if src is None:
                 raise PatchError(f"{path} = {value} {unit or ''}: the user did not write this quantity (an ambiguous number like '1.500' does not count): ask the user".replace("  ", " "))
             if percent_of_rated:

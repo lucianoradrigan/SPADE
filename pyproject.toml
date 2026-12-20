@@ -57,4 +57,5 @@ markers = [
     "fmu: needs fmpy and a built FMU under data/fmu/; skipped (not failed) when either is missing",
     "llm: talks to a real local model runtime (Ollama); skipped unless pytest --run-llm (decision B4: the suite needs no network or GPU)",
     "browser: drives the interface in a real Chromium through Playwright; skipped unless pytest --run-browser (task C3, CI job gui-browser)",
+    "direct_proposal: lets the assistant's deterministic direct-request path run (direct.py, round 2026-12-20); without it the tests that script the model keep the model path",
 ]

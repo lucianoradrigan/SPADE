@@ -109,6 +109,8 @@ def cmd_run(a) -> None:
     if a.only:
         tasks = [t for t in tasks if t["id"] in a.only]
     cfg = load_config()
+    if a.guards_off:  # round 2026-12-20: feature-by-feature diagnosis, one guard off per arm
+        cfg = {**cfg, "guards": {**(cfg.get("guards") or {}), **{g: False for g in a.guards_off}}}
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     raw = out / f"{a.label}_raw.json"
@@ -301,6 +303,7 @@ def main() -> None:
     r.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     r.add_argument("--only-old", action="store_true", help="only the tasks that need no v0.5.0 feature (F0.5)")
     r.add_argument("--only", nargs="*")
+    r.add_argument("--guards-off", nargs="*", default=[], help="guards turned off for this arm (feature-by-feature diagnosis)")
     s = sub.add_parser("score")
     s.add_argument("raw")
     s.add_argument("--tasks", default=str(TASKS), help="task bank the raw file was run with")

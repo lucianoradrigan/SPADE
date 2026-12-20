@@ -111,6 +111,9 @@ guards:
   # Plan 2026-12-19 (F6, docs/assistant/STYLE.md): up to 3 context sentences before a proposal (none with numbers or
   # questions); theory in 4 to 6 plain sentences, no headings or lists
   natural_output: true
+  # Round 2026-12-20: a direct simulation request whose update_draft was rejected as a whole (or that never set the plant)
+  # keeps the plant and every op that passes its own evidence check, sent again one by one; then the usual proposal
+  direct_proposal: true
   # AI-N66 (Luciano 2026-12-15, D4): the text may not claim an action (launch, start, save, change, apply) that no successful
   # tool call of this turn backs; such a sentence is removed (guardrails.strip_action_claims)
   action_claims: true

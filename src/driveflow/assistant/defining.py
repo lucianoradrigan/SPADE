@@ -158,6 +158,13 @@ def proposal_text(draft, lang: str, context: str = "") -> str | None:
     plant = PLANT_NAMES.get(draft.plant, (f"de {draft.plant}", f"of {draft.plant}"))[i]
     ctrl = draft.controller_type or ""
     ctrl = CONTROLLER_NAMES.get(ctrl, (ctrl, ctrl))[i]
+    if not ctrl:
+        # round 2026-12-20: no controller chosen, the plant's default one is simulated; it is named and marked (D3), never left
+        # blank ("with  (SIMULATED results)")
+        used = next((d for d in draft.status().get("defaults_used", []) if d.get("field") == "controller_type"), None)
+        name = str(used["value"]) if used and used.get("value") else ""
+        shown = CONTROLLER_NAMES.get(name, (name, name))[i]
+        ctrl = (f"el controlador por defecto, {shown}" if lang == "es" else f"the default controller, {shown}") if name else ""
     rows = []
     for n, v, u, k in vals:
         if u == "%" and n == "load_torque_nm":
@@ -167,7 +174,8 @@ def proposal_text(draft, lang: str, context: str = "") -> str | None:
         rows.append(f"- {field_names.label(n, lang, unit=False)}: {shown} ({MARK[k][lang]})")
     ask = t["ask_all_user"] if all(k == "user" for *_x, k in vals) else t["ask"]
     head = (context.strip() + "\n\n") if context.strip() else ""
-    return head + t["lead"].format(plant=plant, ctrl=ctrl) + "\n" + "\n".join(rows) + "\n\n" + t["how"] + " " + ask
+    lead = t["lead"].format(plant=plant, ctrl=ctrl) if ctrl else t["lead"].replace(" con {ctrl}", "").replace(" with {ctrl}", "").format(plant=plant)
+    return head + lead + "\n" + "\n".join(rows) + "\n\n" + t["how"] + " " + ask
 
 
 def proposal_card(draft, lang: str) -> dict | None:
