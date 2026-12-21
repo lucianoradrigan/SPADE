@@ -319,7 +319,8 @@ def test_ai_n70_confirmation_texts_follow_the_state_in_the_browser(browser, conf
     try:
         page.wait_for_selector(".rad-root", state="attached", timeout=120000)
         send("Simulate the stock DC motor with a PI controller at 100 rad/s for 0.1 s.", "Proposal: 1 experiment(s)", 0)
-        send("go ahead", ct.TEXT["pending"]["en"], 0)  # cv08: not a confirmation; nothing runs
+        # cv08: a yes outside the fixed D2 list is not a confirmation; nothing runs ("go ahead" joined the list on 2026-12-21)
+        send("sounds good", ct.TEXT["pending"]["en"], 0)
         assert not re.search(r"Job job-\S+ submitted", _main_text(page))
         _button(page, "Run").click()
         t0 = time.time()

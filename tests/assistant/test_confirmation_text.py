@@ -84,7 +84,7 @@ def test_after_a_launch_nothing_is_pending_and_nothing_is_proposed_again(again, 
 
 def test_go_ahead_with_a_pending_proposal_asks_for_the_button():
     a = proposed()
-    r = a.user_turn("go ahead")  # not a confirmation by design (cv08)
+    r = a.user_turn("go ahead")  # typed without the interface marking it (confirmed_how): not a confirmation (cv08)
     assert r.text == ct.TEXT["pending"]["es"] and a.state.jobs == [] and r.model_calls == 0
 
 
