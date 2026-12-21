@@ -313,3 +313,11 @@ def test_go_ahead_and_hazlo_are_in_the_fixed_confirmation_list():
     from driveflow.assistant.core import policy
 
     assert policy.is_affirmative("Go ahead!") and policy.is_affirmative("hazlo") and policy.is_affirmative("adelante")
+
+
+@pytest.mark.direct_proposal
+def test_asking_to_be_shown_the_response_keeps_the_direct_path():
+    from driveflow.assistant import direct
+
+    assert direct.plan("simula el motor DC a 135 rad/s y enséñame cómo reacciona", agent().state)
+    assert direct.plan("¿cómo simulo el motor DC a 135 rad/s?", agent().state) is None

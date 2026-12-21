@@ -19,6 +19,9 @@ from driveflow.assistant import numbers as nb
 
 _VERB = re.compile(r"\b(simul[aá]\w*|simulate\w*|simulation|corre|correr|c[oó]rrelo|run|lanza\w*|launch|ejecuta\w*|haz una simulaci[oó]n)\b", re.I)
 #: "quiero ver el motor DC a 95 rad/s" / "I'd like to see …": a request to simulate only when it gives a value (round 2026-12-21)
+#: "… y muéstrame cómo responde" / "… and show me how it responds": asks for the result of the run, not a how-question
+_SHOW_RESULT = re.compile(r"\b(y\s+)?(mu[eé]strame|dime|ens[eé][ñn]ame|and\s+show\s+me|and\s+tell\s+me|show\s+me|tell\s+me)\s+(c[oó]mo|how)\s+"
+                          r"(responde|reacciona|se\s+comporta|queda|it\s+responds|it\s+reacts|it\s+behaves|it\s+does)\b", re.I)
 _SEE = re.compile(r"\b(ver|see|watch|mirar)\b", re.I)
 _NOT_DIRECT = re.compile(
     r"\?|¿|\b(por qu[eé]|why|expl[ií]ca\w*|explain\w*|c[oó]mo|how|qu[eé] es|what is|compar\w*|versus|vs\.?|barrido|sweep|"
@@ -40,6 +43,7 @@ def plan(text: str, state) -> list | None:
     t = text or ""
     from driveflow.assistant import guardrails as _g
 
+    t = _SHOW_RESULT.sub(" ", t)
     if not (_VERB.search(t) or (_SEE.search(t) and _g.user_quantities(t))) or _NOT_DIRECT.search(t):
         return None
     if state.proposal is not None or state.mode not in ("undetermined", "question", "configuration"):
