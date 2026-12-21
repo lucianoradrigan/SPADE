@@ -167,6 +167,7 @@ def test_an_ac_voltage_without_its_basis_is_asked_before_any_proposal():
     assert ambiguous_basis("Run the buck converter at 24 V.") is None  # DC: no basis to ask
     ops = [{"op": "set_plant", "plant": "vsc_dpc_v1"}, {"op": "set", "field": "reference_magnitude_v", "value": 230, "unit": "V"}]
     a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply("", call("propose_experiments")), reply("Done."), reply("Done."))
+    a.guards["basis_default"] = False  # superseded by Luciano's D3 of 2026-12-21 (the basis is assumed and marked); kept with the guard off
     res = a.user_turn("Simulate the VSC with a 230 V reference.")
     assert a.state.proposal is None and res.text == AMBIGUOUS_TEXT["en"].format(q="230 V")
 

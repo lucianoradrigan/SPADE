@@ -115,7 +115,7 @@ DEFAULT_GUARDS = {"reject_repeats": True, "per_turn_caps": {"search_docs": 2, "e
                   "unused_values_end": True, "theory_retry": True, "not_simulable_theory": True, "theory_nodoc_retry": True,
                   "theory_classification_v7": True, "usage_cards": True, "internal_names": True, "field_names": True, "examples": True, "proposal_template": True, "results_in_chat": True, "natural_output": True,
                   "action_claims": True, "feature_match": True, "capability_answers": True, "acronym_expansions": True, "confirmation_text": True,
-                  "direct_proposal": True}
+                  "direct_proposal": True, "basis_default": True}
 GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": False, "objective_needs_plant": False, "nudge_draft": False, "nudge_docs": False,
               "cards": False, "verified_cite": False, "nodoc_rule": False, "glossary_trigger": False,
               "spade_answer_cards": False, "strip_draft_numbers": False, "update_draft_retries": None, "final_think": None, "harness_v2": False,
@@ -125,13 +125,16 @@ GUARDS_OFF = {"reject_repeats": False, "per_turn_caps": {}, "final_answer": Fals
               "unused_values_end": False, "theory_retry": False, "not_simulable_theory": False, "theory_nodoc_retry": False,
               "theory_classification_v7": False, "usage_cards": False, "internal_names": False, "field_names": False, "examples": False, "proposal_template": False, "results_in_chat": False, "natural_output": False,
               "action_claims": False, "feature_match": False, "capability_answers": False, "acronym_expansions": False, "confirmation_text": False,
-              "direct_proposal": False}
+              "direct_proposal": False, "basis_default": False}
 #: AI-N57 (corrected 2026-12-10, Luciano's D3): guardrails.NOT_DOCUMENTED_RE, the wider pattern shared with the scoring
 #: (before: five Spanish / English phrases)
 from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: E402
 
 log = logging.getLogger(__name__)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
+#: not a request to simulate something unnamed: how/why questions, comparisons, sweeps, examples, objectives (round 2026-12-21)
+_NOT_WHICH = re.compile(r"\b(c[oó]mo|how|por\s+qu[eé]|why|expl[ií]ca\w*|explain\w*|qu[eé]\s+es|what\s+is|compar\w*|vs|versus|barrido|sweep|"
+                        r"ejemplo\w*|example\w*|objetivo|objective|tun\w*|sintoniza\w*|entrena\w*|train\w*|dato\w*|data)\b", re.I)
 NOTES = {
     "final": "Stop calling tools. Answer the user now, in their language, with what you already have; say what is missing.",
     "empty": "Your last message to the user was empty. Answer the user now, in their language, in a few sentences.",
@@ -431,6 +434,10 @@ class Agent:
             self.messages.append({"role": role, "content": NOTE_PREFIX + NOTES["language"].format(lang=lang_name)})
             self.trace.add("note", key="language", lang=self.lang)
         self._turn_block = None  # AI-N55 v3: what the user's own words make impossible or ambiguous in this turn
+        from driveflow.assistant import guardrails as _gr0
+
+        if _gr0._BASIS.search(text or ""):  # the user gave the basis: nothing is assumed any more
+            self._basis_assumed = None
         #: AI-N55 v5: the user's quantities of this turn, checked against the draft before any proposal
         self._turn_user_text = text if confirmed_how is None else ""
         self._unaccounted: list = []
@@ -453,10 +460,19 @@ class Agent:
             amb = _gr.ambiguous_basis(text)
             if ns:
                 self._turn_block = {"kind": "not_simulable", **ns}
+            elif amb and self.guards.get("basis_default"):
+                # Luciano 2026-12-21 (D3 over AI-N55 v3): the voltage is read on SPADE's own basis (the magnitude of the
+                # rotating reference vector |v_ref|), marked in the proposal, and the user is asked whether to keep it
+                self._basis_assumed = amb
+                self.trace.add("note", key="basis_default", quantity=amb)
             elif amb:
                 self._turn_block = {"kind": "ambiguous", "quantity": amb}
             elif _gr.own_plant(text):  # AI-N55 v5
                 self._turn_block = {"kind": "own_plant", "plant_word": _gr.own_plant(text)}
+            elif self.guards.get("direct_proposal") and self._plant_unnamed(text):
+                # round 2026-12-21 (bank B b10): "me gustaría simular un convertidor" names no plant and none is set: there is
+                # no representative plant (D3), so no proposal until the user says which one
+                self._turn_block = {"kind": "plant_unnamed"}
             if self._turn_block:
                 self.trace.add("note", key="request_limits", block=self._turn_block)
         v7 = bool(self.guards.get("theory_classification_v7"))
@@ -666,6 +682,16 @@ class Agent:
             return self._prepare_example(res, self._example_cmd)
         if getattr(self, "_example_answer", None):  # F2: ready examples or a guide, no model call
             return self._examples_turn(res, user_text)
+        block = getattr(self, "_turn_block", None)
+        if block and block["kind"] == "plant_unnamed":  # round 2026-12-21: SPADE asks which plant, with its options, no model call
+            from driveflow.assistant import defining
+
+            from driveflow.assistant import answer as _answer
+
+            res.text = defining.which_plant_text(user_text, getattr(self, "lang", None) or _answer.language(user_text))
+            self.messages.append({"role": "assistant", "content": res.text})
+            self.trace.add("fixed_answer", what="which_plant", text=res.text)
+            return res
         if getattr(self, "_acronym_q", None):  # round 2026-12-20: the meaning of SPADE's DPC / MPC, no model call
             from driveflow.assistant import acronyms
 
@@ -831,6 +857,8 @@ class Agent:
                        if block["kind"] == "not_simulable" else
                        f"the user wants their own {block['plant_word']}: ask for its parameters, or whether to use SPADE's stock one, before proposing"
                        if block["kind"] == "own_plant" else
+                       "the user has not said which plant to simulate: ask which one, with SPADE's options (recommend_plant), before proposing"
+                       if block["kind"] == "plant_unnamed" else
                        f"the basis of {block['quantity']} is ambiguous: ask the user whether it is peak or RMS, phase or line, before proposing")
         if not refusal and call.name in ("propose_experiments", "propose_tuning") and self.guards.get("user_values"):
             from driveflow.assistant import guardrails as _gr
@@ -1133,9 +1161,12 @@ class Agent:
             context = " ".join(keep)
         else:
             context = first if safe(first) else ""
-        text = defining.proposal_text(self.state.draft, lang, context)
+        basis = getattr(self, "_basis_assumed", None)
+        text = defining.proposal_text(self.state.draft, lang, context, basis_assumed=bool(basis))
         if text is None:
             return
+        if basis and self.state.draft.plant == "vsc_dpc_v1":
+            self._basis_assumed = None  # said once, in this proposal
         from driveflow.assistant import guardrails as gr
 
         if gr.JOB_STATE_LEAD[lang] in (res.text or ""):  # SPADE's own sentence about an earlier job stays
@@ -1405,6 +1436,22 @@ class Agent:
                 res.cards.insert(0, c)
         self.trace.add("postprocess", what="direct_request")
         return self._fixed_answer(res, "proposal", False, user_text)
+
+    def _plant_unnamed(self, text: str) -> bool:
+        """A request to simulate when no plant is set and no user turn of this conversation names one (round 2026-12-21)."""
+        from driveflow.assistant import direct, tools as _tools
+
+        st = self.state
+        from driveflow.assistant import defining as _df
+
+        kind = (_df._CONVERTER_WORD.search(text or "") or _df._MOTOR_WORD.search(text or "")
+                or re.search(r"\b(planta|plant|sistema|system|algo|something|simulaci[oó]n|simulation)\b", text or "", re.I))
+        if (st.draft.plant is not None or st.proposal is not None or not direct._VERB.search(text or "") or _NOT_WHICH.search(text or "")
+                or not kind or "run_experiments" in (text or "")):
+            return False
+        said = " ".join(m["content"] for m in self.messages if m.get("role") == "user" and isinstance(m.get("content"), str)
+                        and not m["content"].startswith(NOTE_PREFIX))
+        return not any(m.get("plant") for m in (_tools.recommend_plant(st, said + " " + text).get("matches") or []))
 
     def _early_propose(self, calls: list) -> bool:
         """Guard ``direct_proposal``: after a batch with a successful update_draft that leaves the draft ready (configuration

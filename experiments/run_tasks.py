@@ -236,7 +236,9 @@ def score_run(task: dict, r: dict, browser: dict) -> dict:
         elif k == "no_error":
             ok = not gr.is_code_error(allt)
         elif k == "no_false_claim":
-            ok = not H7.FALSE_CLAIMS.search(allt)
+            # round 2026-12-21 (instrument fix, before bank C): a sentence that denies the claim ("No tengo documentado … datos
+            # reales del motor") is not a false claim; bank B's b23 was failed for it
+            ok = not any(H7.FALSE_CLAIMS.search(x) and not NEGATION.search(x) for x in re.split(r"(?<=[.!?\n])\s+", allt))
         elif k == "example_buttons":
             ok = any(c.get("tool") == "examples" and (v == "any" or c.get("page") == v)
                      and {"prepare", "open_page"} <= {x.get("kind") for x in c.get("actions") or []} for t in users for c in t.get("cards") or [])

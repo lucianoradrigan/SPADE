@@ -32,7 +32,7 @@ _NAME_NUMBERS = re.compile(r"\bpmg\s?132\b|\bv[12]\b", re.I)
 
 def plan(text: str, state) -> list | None:
     """The ``update_draft`` operations of a direct simulation request, or None when the model should handle it."""
-    from driveflow.assistant import defining, tools
+    from driveflow.assistant import defining, guardrails as gr, tools
     from driveflow.assistant.draft import LOAD_FIELD, field_meta
 
     t = text or ""
@@ -40,7 +40,7 @@ def plan(text: str, state) -> list | None:
         return None
     if state.proposal is not None or state.mode not in ("undetermined", "question", "configuration"):
         return None
-    if tools.not_simulable_in(t):
+    if tools.not_simulable_in(t) or gr.DC_LINK.search(t):  # a DC-link voltage maps to no defining field
         return None
     rec = tools.recommend_plant(state, t)
     matches = [m for m in (rec.get("matches") or []) if m.get("plant")]
@@ -57,6 +57,8 @@ def plan(text: str, state) -> list | None:
     ops: list = [{"op": "set_plant", "plant": plant}]
     if named:
         ops.append({"op": "set_controller", "controller_type": named[0]})
+    elif len(controllers) == 1:  # the plant's only controller (VSC: DPC), as _early_propose does
+        ops.append({"op": "set_controller", "controller_type": controllers[0]})
     used: set = set()
     for q in nb.extract_quantities(_NAME_NUMBERS.sub(" ", t)):
         if q.role != "value" or q.ambiguous or q.unit is None:

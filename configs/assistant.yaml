@@ -114,6 +114,9 @@ guards:
   # Round 2026-12-20: a direct simulation request whose update_draft was rejected as a whole (or that never set the plant)
   # keeps the plant and every op that passes its own evidence check, sent again one by one; then the usual proposal
   direct_proposal: true
+  # Luciano 2026-12-21 (D3 over AI-N55 v3): a VSC voltage without its basis (peak/RMS, phase/line) is read as the magnitude
+  # of the rotating reference vector |v_ref| (SPADE's basis), marked in the proposal; a DC-link voltage has no basis to ask
+  basis_default: true
   # AI-N66 (Luciano 2026-12-15, D4): the text may not claim an action (launch, start, save, change, apply) that no successful
   # tool call of this turn backs; such a sentence is removed (guardrails.strip_action_claims)
   action_claims: true

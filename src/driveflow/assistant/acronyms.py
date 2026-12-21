@@ -97,7 +97,7 @@ def fix(text: str, lang: str, user_text: str = "") -> tuple[str, list]:
             pos = m.end()
         out = "".join(pieces) + out[pos:]
     if _DIRECT.search(user_text or ""):
-        if _DIRECT.search(out) and CLARIFY[lang] not in out:
+        if (_DIRECT.search(out) or re.search(r"\bDPC\b", user_text or "")) and CLARIFY[lang] not in out:
             out = out.rstrip() + "\n\n" + CLARIFY[lang]
             fixed.append("clarification")
         return out, fixed
@@ -111,7 +111,8 @@ def fix(text: str, lang: str, user_text: str = "") -> tuple[str, list]:
 
 #: round 2026-12-20: "¿qué significa la sigla DPC?" / "what does MPC stand for?" asks only for the meaning of one of
 #: SPADE's acronyms; SPADE answers it from EXPANSION, without a model call (the model gave the collision, 41 s)
-_MEANING = re.compile(r"\b(sigla|siglas|acr[oó]nimo|acronym|stand\w*\s+for|significa\w*|quiere\s+decir|mean\w*)\b", re.I)
+_MEANING = re.compile(r"\b(sigla|siglas|acr[oó]nimo|acronym|stand\w*\s+for|significa\w*|quiere\s+decir|mean\w*|de\s+qu[eé]\s+viene|"
+                      r"qu[eé]\s+abrevia|abreviatura|abbreviat\w*|short\s+for)\b", re.I)
 _OTHER_ASK = re.compile(r"\b(d[oó]nde|where|c[oó]mo|how|usa\w*|use|uso|simul\w*|run|corre|por\s+qu[eé]|why|ejemplo|example)\b", re.I)
 #: what each acronym names in SPADE (configs/plant_catalog.yaml: the VSC's DPC neural controller; PI or MPC on the DC motors)
 MEANING_TEXT = {
@@ -129,7 +130,8 @@ def meaning_question(text: str) -> str | None:
     """The acronym (DPC or MPC) whose meaning alone the text asks, or None."""
     t = text or ""
     found = [a for a in EXPANSION if re.search(rf"\b{a}\b", t)]
-    if len(found) != 1 or not _MEANING.search(t) or _OTHER_ASK.search(t) or _DIRECT.search(t):
+    collision_q = found == ["DPC"] and _DIRECT.search(t) and re.search(r"[?¿]", t)  # "¿DPC es control directo de potencia?"
+    if len(found) != 1 or not (_MEANING.search(t) or collision_q) or _OTHER_ASK.search(t) or (_DIRECT.search(t) and found != ["DPC"]):
         return None
     return found[0]
 

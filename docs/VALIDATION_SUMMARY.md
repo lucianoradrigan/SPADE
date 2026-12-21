@@ -791,4 +791,7 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N78** (Medium, pre-existing since AI-N30): the "confirm the proposal with Run" tail appears in turns without a proposal (v0.4.1 7 turns, rc2 3 of 165). Fixed on branch `round/v050-unified` (§13.51).
 - **AI-N79** (Medium, found 2026-12-20 by a post-hoc check of the examples route): a ready-example request for the PI controller gets Tuning Studio's examples. Fixed on branch `round/v050-unified` (§13.51).
 
-**Next free IDs: S-26 and AI-N80.**
+- **AI-N80** (Medium, found 2026-12-20 by bank B b10): a request that names no plant ended in a buck proposal. Fixed on branch `round/v050-unified` (§13.52).
+- **AI-N81** (Medium, found 2026-12-20 by bank B b27): the DPC collision question lost its clarification. Fixed on branch `round/v050-unified` (§13.52).
+
+**Next free IDs: S-26 and AI-N82.**

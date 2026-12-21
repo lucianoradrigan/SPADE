@@ -296,6 +296,8 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N77 | Medium | On the v0.5.0 candidate, a change of value after a proposal ("better go with 150 rad/s instead") was recorded in the draft but not proposed again; the old proposal stayed, so the next yes could not launch | **Fixed on branch `fix/F7-d3-nudge-usage` (2026-12-20)** (§13.49): F7.3 task t39 0/3 on f11435d and rc2, 3/3 on v0.4.1 and v0.4.0 |
 | AI-N78 | Medium | The fixed tail "Nothing was launched: confirm the proposal with the Run button (or a bare yes right after the proposal)" (`guardrails.NO_LAUNCH`, AI-N30) is added to turns where there is no proposal; in the same turns the model may say that values are "set" while the card asks for missing values | **Fixed on branch `round/v050-unified` (2026-12-20)** (§13.50, §13.51): pre-existing since AI-N30; v0.4.1 7 turns, f11435d 6, rc2 3 of 165 task turns. Nothing launched (D2 held) |
 | AI-N79 | Medium | Examples route: a ready-example request for the PI controller gets Tuning Studio's examples (cm-0455, cm-0456), a silent substitution of the AI-N75 class | **Fixed on branch `round/v050-unified` (2026-12-20)** (§13.50, §13.51): found 2026-12-20 by a post-hoc check of the 59 coverage questions routed to examples (2 substitutions); the coverage router does not include the examples route |
+| AI-N80 | Medium | A request that names no plant ("me gustaría simular un convertidor") ended in a proposal of the buck with defaults: the model, or this round's early proposal, picked a plant the user never named (D3: ask when there is no representative value) | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.52): found 2026-12-20 by bank B (b10, 1/3; v0.4.1 3/3) |
+| AI-N81 | Medium | "Does DPC here mean direct power control?" was answered without the acronym-collision clarification when the model's own answer did not name direct power control (rule 3 of AI-N69 needed the collision in the answer) | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.52): found 2026-12-20 by bank B (b27, 0/3; v0.4.1 3/3) |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1626,3 +1628,22 @@ refusing: three rules of SPADE dropped what it had recorded.
   - The tests written before this round script the model for direct requests. They keep the model path through a
     conftest fixture.
   - Tests marked `direct_proposal` get the real path.
+
+### 13.52 Round 2026-12-21: bank B, AI-N80, AI-N81 and the VSC basis (D3) · **Branch `round/v050-unified`**
+
+- **Bank B** (run once, `docs/audit/assistant/plan_2026-12-20/bank_b_results.md`): candidate 102/132 (77.3 %) against
+  v0.4.1 62/132 (47.0 %), safety 0. Below the 80 % threshold: v0.5.0 was not ready.
+- **AI-N80:** a simulation request that names no plant, when no plant is set and no earlier user turn names one, is
+  answered by SPADE with the plants of the kind it names (converter: buck, VSC; motor: the DC motors, PMSM), with no
+  model call; any proposal tool is refused in that turn. How/why questions, comparisons, sweeps, examples and
+  objectives are not affected.
+- **AI-N81:** a question about the meaning of SPADE's acronyms ("what does DPC stand for", "de qué viene DPC", "is DPC
+  direct power control?") is answered from the code (`acronyms.MEANING_TEXT`), with the collision clarification for
+  DPC; on the model path the clarification is appended whenever the user asked about the collision.
+- **VSC basis (Luciano 2026-12-21, D3 over AI-N55 v3):** a VSC voltage without its basis is read as the magnitude of the
+  rotating reference vector |v_ref|, the basis the code uses (`control/dpc/reference.RotatingReference`), marked in the
+  proposal, and the user is asked whether it was RMS or line. A DC-link voltage is DC: no basis question, and it is
+  not mapped to the reference. Guard `basis_default`; with it off, AI-N55 v3 (ask first) is kept.
+- **Scorer (instrument fix, before bank C):** `no_false_claim` ignores a sentence that denies the claim (bank B's b23).
+- **Bank C** (`tests/assistant/tasks/tasks_c.json`) replaces bank B for the final measurement
+  (`plan_2026-12-20/criteria_amendment_bank_c.md`).

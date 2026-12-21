@@ -233,10 +233,15 @@ AMBIGUOUS_TEXT = {"es": "Antes de proponer necesito saber la base de {q}: ¿es v
                   "en": "Before proposing I need the basis of {q}: is it a peak or an RMS value, and phase or line?"}
 
 
+#: a DC-link (DC bus) voltage is a DC quantity: no peak/RMS basis applies to it (round 2026-12-21)
+DC_LINK = re.compile(r"\b(dc[- ]?link|dc[- ]?bus|bus\s+(de\s+)?(dc|cc|continua)|enlace\s+(de\s+)?(dc|cc|continua)|v_?dc|link\s+dc|"
+                     r"tensi[oó]n\s+(del\s+)?(bus|enlace)|condensador\s+de\s+enlace)\b", re.I)
+
+
 def ambiguous_basis(text: str) -> str | None:
     """The first voltage of an AC request whose basis (peak or RMS, phase or line) the user did not give, e.g. "230 V"."""
     m = _QTY_V.search(text or "")
-    if m and _AC_CONTEXT.search(text or "") and not _BASIS.search(text or ""):
+    if m and _AC_CONTEXT.search(text or "") and not _BASIS.search(text or "") and not DC_LINK.search(text or ""):
         return f"{m.group(1)} {m.group(2)}"
     return None
 

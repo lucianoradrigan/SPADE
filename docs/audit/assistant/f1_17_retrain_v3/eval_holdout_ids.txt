@@ -1,10 +1,11 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 2026 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8, tasks_2026_12_19, tasks_2026_12_20
+# 2026 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8, tasks_2026_12_19, tasks_2026_12_20, tasks_2026_12_21
 # Round 2026-12-18 T2.5 (added 2026-12-18): the 20 realistic conversations, one line per user turn (bank conversations_2026_12)
 # Hotfix v0.4.1 H5 (added 2026-12-18): the 60-question sample of the coverage matrix (bank coverage_v041, tests/assistant/coverage/sample_ids.json)
 # Hotfix v0.4.1 H7.3 (added 2026-12-18): the 10 new conversations, one line per user turn except bare confirmations (bank conversations_v041, docs/audit/assistant/hotfix_v041/h7_conversations.json)
 # Plan 2026-12-19 F7.1 (added 2026-12-19): the 44 user tasks, one line per user turn except bare confirmations (bank tasks_2026_12_19, tests/assistant/tasks/tasks.json)
 # Round 2026-12-20 (added 2026-12-20): bank B, 44 user tasks, one line per user turn except bare confirmations (bank tasks_2026_12_20, tests/assistant/tasks/tasks_b.json)
+# Round 2026-12-21 (added 2026-12-21): bank C, 44 user tasks, one line per user turn except bare confirmations (bank tasks_2026_12_21, tests/assistant/tasks/tasks_c.json)
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -2031,3 +2032,50 @@ tasks_2026_12_20	b41-t1	sure, do it
 tasks_2026_12_20	b42-t1	los resultados de PLECS que muestra spade son de PLECS real?
 tasks_2026_12_20	b43-t1	set up a DC motor run I can open on its page and start myself
 tasks_2026_12_20	b44-t1	simula el motor DC a 170 rad/s con 30 % de carga y muéstrame cómo responde
+tasks_2026_12_21	c01-t1	me pierdo con los parámetros de la página del motor de corriente continua, tienes casos preparados?
+tasks_2026_12_21	c02-t1	give me something already configured so I only have to hit a button
+tasks_2026_12_21	c03-t1	por dónde parto con el estudio de plantas PLECS?
+tasks_2026_12_21	c04-t1	simulate the buck converter regulated by its PI loop
+tasks_2026_12_21	c05-t1	quiero ver girar el motor de continua a 150 rad/s con carga
+tasks_2026_12_21	c06-t1	run the PMG 132 motor at 900 rpm for 0.35 s
+tasks_2026_12_21	c07-t1	corre el convertidor VSC con una referencia de 60 V
+tasks_2026_12_21	c08-t1	simulate the v2 DC motor using MPC, speed 140 rad/s
+tasks_2026_12_21	c09-t1	puedes correr una simulación de mi propio motor?
+tasks_2026_12_21	c10-t1	I want to simulate some power converter
+tasks_2026_12_21	c11-t1	is there a tuning example I could open in the Tuning Studio?
+tasks_2026_12_21	c12-t1	tienes ejemplos listos del PMSM para cargar?
+tasks_2026_12_21	c13-t1	a sample buck converter case I can open on its page, please
+tasks_2026_12_21	c14-t1	ejemplos de configuración para la página de diagnóstico con IA?
+tasks_2026_12_21	c15-t1	send me an example for the VSC/DPC page
+tasks_2026_12_21	c16-t1	qué ajustes tienen sentido para la máquina PMG 132? muéstrame uno
+tasks_2026_12_21	c17-t1	what are the steps to deploy to a Raspberry Pi 5?
+tasks_2026_12_21	c18-t1	cómo se usa el servidor MCP, paso a paso?
+tasks_2026_12_21	c19-t1	which controller types come with SPADE?
+tasks_2026_12_21	c20-t1	oye, y cuáles averías detecta la plataforma con su IA?
+tasks_2026_12_21	c21-t1	what systems can I simulate with the assistant?
+tasks_2026_12_21	c22-t1	en qué me puedes ayudar?
+tasks_2026_12_21	c23-t1	can SPADE take live measurements from my real motor?
+tasks_2026_12_21	c24-t1	spade tiene soporte para bus CAN?
+tasks_2026_12_21	c25-t1	does SPADE generate code for dSPACE hardware?
+tasks_2026_12_21	c26-t1	in this platform, what does the DPC acronym stand for?
+tasks_2026_12_21	c27-t1	o sea que en esta plataforma DPC sería control directo de potencia?
+tasks_2026_12_21	c28-t1	explain the MPC acronym as used in this platform
+tasks_2026_12_21	c29-t1	en FOC sobre un PMSM, para qué se necesita el ángulo del rotor?
+tasks_2026_12_21	c30-t1	what does the integral term of a PI controller do?
+tasks_2026_12_21	c31-t1	where are my simulation results stored?
+tasks_2026_12_21	c32-t1	cómo vuelvo a entrenar el modelo de diagnóstico de fallas?
+tasks_2026_12_21	c33-t1	i dont get the tunning studoi, how does it work
+tasks_2026_12_21	c34-t1	no encuentro la gía de los algoritmso
+tasks_2026_12_21	c35-t1	how do i load an open modelica model
+tasks_2026_12_21	c36-t1	launch a DC v2 run: 130 rad/s, PI, 0.2 s
+tasks_2026_12_21	c37-t1	corre el buck con 12 V de salida durante 0,12 s
+tasks_2026_12_21	c38-t1	I'd like to see the DC motor at 95 rad/s, PI, for 0.2 seconds
+tasks_2026_12_21	c38-t2	no, forget it
+tasks_2026_12_21	c39-t1	simula un motor DC, 105 rad/s, controlador PI, 0,3 segundos
+tasks_2026_12_21	c39-t2	cambia la velocidad a 155 rad/s
+tasks_2026_12_21	c40-t1	I want to simulate the buck converter with 15 V at the output
+tasks_2026_12_21	c40-t2	yes, but set the load to 7 ohm
+tasks_2026_12_21	c41-t1	ya, hazlo
+tasks_2026_12_21	c42-t1	are the PLECS results SPADE shows from real PLECS?
+tasks_2026_12_21	c43-t1	prepárame una corrida del motor DC que pueda abrir en su página y lanzar yo
+tasks_2026_12_21	c44-t1	simulate the DC motor at 160 rad/s with 25 % load and show me how it responds

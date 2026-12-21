@@ -160,7 +160,9 @@ def test_a_direct_request_refused_by_update_draft_falls_back_to_the_model(monkey
 
 @pytest.mark.direct_proposal
 def test_an_ac_voltage_without_basis_is_not_taken_by_the_direct_path():
+    # AI-N55 v3, kept when the guard basis_default (Luciano 2026-12-21, D3) is off
     a = agent(reply("", call("set_mode", mode="configuration"), call("propose_experiments")), reply("x"))
+    a.guards["basis_default"] = False
     res = turn(a, "simula el VSC con DPC a 70 V")
     assert a.state.proposal is None and "pico o eficaz" in res.text
 
@@ -168,6 +170,7 @@ def test_an_ac_voltage_without_basis_is_not_taken_by_the_direct_path():
 def test_a_refused_proposal_under_an_ambiguous_basis_ends_the_turn_at_once():
     a = agent(reply("", call("set_mode", mode="configuration"), call("propose_experiments"), call("propose_experiments")),
               reply("no debería llegar aquí"))
+    a.guards["basis_default"] = False  # AI-N55 v3 path, kept with the guard off
     res = turn(a, "corre el inversor con DPC a 70 V")
     assert res.model_calls == 1 and "pico o eficaz" in res.text
 
@@ -202,3 +205,57 @@ def test_what_the_assistant_can_do_is_a_capability_question():
     from driveflow.assistant import capability
 
     assert capability.kind("so what can the assistant do here") == "general"
+
+
+# --- round 2026-12-21: Luciano's D3 for the VSC basis, plant not named, DPC collision -----------------------------------
+@pytest.mark.direct_proposal
+def test_a_vsc_voltage_without_basis_is_proposed_on_spades_basis_marked():
+    a = agent()
+    res = turn(a, "corre el VSC con 70 V")
+    assert res.model_calls == 0 and a.state.proposal is not None
+    assert "|v_ref|" in res.text and "RMS" in res.text and res.text.rstrip().endswith("?")
+    assert a.state.draft.preset.get("reference_magnitude_v") or a.state.draft.base.get("reference_magnitude_v")
+
+
+def test_a_dc_link_voltage_asks_no_basis_and_is_not_mapped_to_the_reference():
+    from driveflow.assistant import direct, guardrails as gr
+
+    t = "simulate the VSC with a 400 V DC link"
+    assert gr.ambiguous_basis(t) is None and direct.plan(t, agent().state) is None
+
+
+def test_a_request_that_names_no_plant_is_not_proposed():
+    a = agent()
+    assert a._plant_unnamed("quisiera correr una simulación de un convertidor")
+    assert not a._plant_unnamed("quisiera correr una simulación del buck")
+    b = agent(reply("", call("set_mode", mode="configuration"),
+                    call("update_draft", ops=[{"op": "set_plant", "plant": "buck_v1"}]), call("propose_experiments")),
+              reply("¿Cuál convertidor: el buck o el VSC?"))
+    res = turn(b, "quisiera correr una simulación de un convertidor")
+    assert b.state.proposal is None and res.text.rstrip().endswith("?")
+
+
+@pytest.mark.parametrize("text", ["¿el DPC de SPADE es control directo de potencia?", "what is MPC short for?"])
+def test_collision_and_short_for_questions_get_spades_meaning(text):
+    a = agent()
+    res = turn(a, text)
+    assert res.model_calls == 0 and ("predictivo" in res.text or "predictive" in res.text)
+
+
+def test_the_collision_clarification_is_added_when_the_user_asked_it():
+    from driveflow.assistant import acronyms
+
+    out, fixed = acronyms.fix("In SPADE, DPC is differentiable predictive control.", "en", "is SPADE's DPC really direct power control, then")
+    assert acronyms.CLARIFY["en"] in out
+
+
+@pytest.mark.parametrize("text, has, lacks", [("me interesa correr algún convertidor en simulación", "buck", "PMSM"),
+                                              ("could you simulate some machine for me", "PMSM", "buck")])
+def test_an_unnamed_plant_is_asked_with_the_options_of_its_kind_without_a_model_call(text, has, lacks):
+    a = agent()
+    res = turn(a, text)
+    assert res.model_calls == 0 and a.state.proposal is None and has in res.text and lacks not in res.text and "?" in res.text
+
+
+def test_how_to_simulate_questions_are_not_asked_which_plant():
+    assert not agent()._plant_unnamed("¿cómo se simula un convertidor en spade?")

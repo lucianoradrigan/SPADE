@@ -7,6 +7,8 @@ PMSM's current reference has no default: that request is asked, not proposed (no
 
 from __future__ import annotations
 
+import re
+
 import dataclasses
 
 #: per plant, the fields that define an experiment, in the order they are named
@@ -109,6 +111,30 @@ MARK = {"user": {"es": "tú", "en": "you"}, "example": {"es": "del ejemplo", "en
 PLANT_NAMES = {"dc_perm_ex_v2": ("del motor DC (v2)", "of the DC motor (v2)"), "dc_pmg132_v2": ("del motor DC PMG 132 (v2)", "of the PMG 132 DC motor (v2)"),
                "pmsm_v1": ("del PMSM", "of the PMSM"), "buck_v1": ("del convertidor buck", "of the buck converter"),
                "vsc_dpc_v1": ("del convertidor VSC", "of the VSC converter")}
+#: round 2026-12-21: a request that names no plant is answered with SPADE's options of the kind it names (no model call)
+SHORT_NAMES = {"dc_perm_ex_v2": ("el motor DC", "the DC motor"), "dc_pmg132_v2": ("el motor DC PMG 132", "the PMG 132 DC motor"),
+               "pmsm_v1": ("el PMSM", "the PMSM"), "buck_v1": ("el convertidor buck", "the buck converter"),
+               "vsc_dpc_v1": ("el convertidor VSC con DPC", "the VSC converter with DPC")}
+_CONVERTER_WORD = re.compile(r"\b(convertidor\w*|converter\w*|inversor\w*|inverter\w*|electr[oó]nica\s+de\s+potencia|power\s+electronics)\b", re.I)
+_MOTOR_WORD = re.compile(r"\b(motor\w*|drive\w*|accionamiento\w*|m[aá]quina\w*|machine\w*)\b", re.I)
+WHICH_PLANT = {"es": "Te propongo los valores cuando me digas cuál; los que no me des van por defecto y marcados. ¿Cuál quieres simular: {opts}?",
+               "en": "I will propose the values once you say which one; the ones you don't give are default and marked. Which one do you want to simulate: {opts}?"}
+
+
+def which_plant_text(text: str, lang: str) -> str:
+    """The question that lists SPADE's plants of the kind the text names (all of them when it names none)."""
+    i = 0 if lang == "es" else 1
+    if _CONVERTER_WORD.search(text or "") and not _MOTOR_WORD.search(text or ""):
+        ids = ["buck_v1", "vsc_dpc_v1"]
+    elif _MOTOR_WORD.search(text or "") and not _CONVERTER_WORD.search(text or ""):
+        ids = ["dc_perm_ex_v2", "dc_pmg132_v2", "pmsm_v1"]
+    else:
+        ids = list(SHORT_NAMES)
+    names = [SHORT_NAMES[p][i] for p in ids]
+    opts = ", ".join(names[:-1]) + (" o " if lang == "es" else " or ") + names[-1]
+    return WHICH_PLANT[lang].format(opts=opts)
+
+
 CONTROLLER_NAMES = {"FOC_MTPA": ("FOC con MTPA", "FOC with MTPA"), "FOC_naive": ("FOC con i_d = 0", "FOC with i_d = 0")}
 NOMINAL_SOURCE = ("nominal", "rated", "datasheet")
 TEMPLATE = {
@@ -146,7 +172,12 @@ def marked_values(draft) -> list:
     return out
 
 
-def proposal_text(draft, lang: str, context: str = "") -> str | None:
+#: Luciano 2026-12-21 (D3): the basis SPADE read a VSC voltage on, when the user did not give it
+BASIS_MARK = {"es": "leída como amplitud del vector de referencia |v_ref|, la base que usa SPADE; dime si era eficaz (RMS) o de línea",
+              "en": "read as the magnitude of the reference vector |v_ref|, the basis SPADE uses; tell me if it was RMS or line"}
+
+
+def proposal_text(draft, lang: str, context: str = "", basis_assumed: bool = False) -> str | None:
     """The deterministic text of a proposal: an optional context sentence (the model's), the values with their human name,
     unit and origin mark, how to confirm, and one short question. None when the plant has no template."""
     vals = marked_values(draft)
@@ -171,8 +202,11 @@ def proposal_text(draft, lang: str, context: str = "") -> str | None:
             shown = t["pct"].format(v=v)
         else:
             shown = f"{v} {UNITS.get(u, u) or ''}".rstrip()
-        rows.append(f"- {field_names.label(n, lang, unit=False)}: {shown} ({MARK[k][lang]})")
-    ask = t["ask_all_user"] if all(k == "user" for *_x, k in vals) else t["ask"]
+        mark = MARK[k][lang]
+        if basis_assumed and n == "reference_magnitude_v" and draft.plant == "vsc_dpc_v1":
+            mark += "; " + BASIS_MARK[lang]
+        rows.append(f"- {field_names.label(n, lang, unit=False)}: {shown} ({mark})")
+    ask = t["ask_all_user"] if all(k == "user" for *_x, k in vals) and not basis_assumed else t["ask"]
     head = (context.strip() + "\n\n") if context.strip() else ""
     lead = t["lead"].format(plant=plant, ctrl=ctrl) if ctrl else t["lead"].replace(" con {ctrl}", "").replace(" with {ctrl}", "").format(plant=plant)
     return head + lead + "\n" + "\n".join(rows) + "\n\n" + t["how"] + " " + ask
