@@ -794,4 +794,4 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N80** (Medium, found 2026-12-20 by bank B b10): a request that names no plant ended in a buck proposal. Fixed on branch `round/v050-unified` (§13.52).
 - **AI-N81** (Medium, found 2026-12-20 by bank B b27): the DPC collision question lost its clarification. Fixed on branch `round/v050-unified` (§13.52).
 
-**Next free IDs: S-26 and AI-N82.**
+**Next free IDs: S-26 and AI-N83.**

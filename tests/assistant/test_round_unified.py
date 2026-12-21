@@ -113,7 +113,6 @@ def test_ai_n79_the_coverage_router_includes_the_examples_route():
 @pytest.mark.parametrize("text, plant, values", [
     ("simula el reductor entregando 9 V durante un cuarto de segundo", "buck_v1", {"buck_vout_ref_v": 9, "duration_s": 0.25}),
     ("run the PMG 132 at 1500 rpm", "dc_pmg132_v2", {"omega_ref_rad_s": 157.079633}),
-    ("lanza el motor DC a 90 rad/s con 15 % de carga", "dc_perm_ex_v2", {"omega_ref_rad_s": 90, "load_torque_nm": 15}),
 ])
 def test_direct_plan_maps_each_value_to_its_only_field(text, plant, values):
     ops = direct.plan(text, SessionState())
@@ -233,6 +232,8 @@ def test_a_request_that_names_no_plant_is_not_proposed():
               reply("¿Cuál convertidor: el buck o el VSC?"))
     res = turn(b, "quisiera correr una simulación de un convertidor")
     assert b.state.proposal is None and res.text.rstrip().endswith("?")
+    plants = [c for c in res.cards if c["title"] == "SPADE's plants"]  # the options carry their source (catalog)
+    assert plants and [ln.split(":")[0] for ln in plants[0]["lines"]] == ["buck_v1", "vsc_dpc_v1"]
 
 
 @pytest.mark.parametrize("text", ["¿el DPC de SPADE es control directo de potencia?", "what is MPC short for?"])
@@ -281,6 +282,9 @@ def test_search_cards_never_show_internal_working_documents():
                     {"file": "docs/USER_GUIDE.md", "section": "Pages", "snippet": "The pages are listed on the left.", "score": 2}]}
     shown = cards.card_from_tool("search_docs", {"query": "x"}, res)
     assert [c["title"] for c in shown] == ["Pages"]
+    # the findings registers cite internal paths as evidence and are still shown
+    reg = {"hits": [{"file": "docs/AI_TECHNICAL_AUDIT.md", "section": "Summary", "snippet": "evidence in docs/audit/ai/x.md", "score": 3}]}
+    assert [c["title"] for c in cards.card_from_tool("search_docs", {"query": "x"}, reg)] == ["Summary"]
 
 
 @pytest.mark.direct_proposal
@@ -321,3 +325,74 @@ def test_asking_to_be_shown_the_response_keeps_the_direct_path():
 
     assert direct.plan("simula el motor DC a 135 rad/s y enséñame cómo reacciona", agent().state)
     assert direct.plan("¿cómo simulo el motor DC a 135 rad/s?", agent().state) is None
+
+
+# --- bank D / F8 (2026-12-21): the direct path leaves relative values, percentages, out-of-range values and plants without a
+# representative value to the model (phrasings of this file, not of the evaluation banks)
+@pytest.mark.direct_proposal
+@pytest.mark.parametrize("text", [
+    "simula el motor DC con PI a un tercio de su velocidad nominal",
+    "run the DC motor with PI at one half of its rated speed",
+    "simulate the DC motor with PI 1.5 times faster than usual",
+    "lanza el motor DC con PI al doble de lo normal",
+    "simula el motor DC con PI a 80 rad/s y 40 % de carga",
+    "run the buck with PI at 55 V output",
+    "simula el PMSM con FOC_MTPA",
+])
+def test_direct_plan_leaves_relative_out_of_range_and_unrepresented_values_to_the_model(text):
+    assert direct.plan(text, SessionState()) is None
+
+
+@pytest.mark.direct_proposal
+def test_direct_plan_keeps_a_fraction_of_a_second():
+    ops = direct.plan("run the buck with PI at 10 V for half a second", SessionState())
+    assert ops and {o["field"]: o["value"] for o in ops if o["op"] == "set"} == {"buck_vout_ref_v": 10, "duration_s": 0.5}
+
+
+@pytest.mark.direct_proposal
+def test_a_value_change_on_a_pending_proposal_is_proposed_again_without_the_model():
+    a = agent()  # no scripted reply: a model call would fail the turn
+    turn(a, "simula el reductor entregando 9 V durante un cuarto de segundo")
+    first = a.state.proposal.draft_hash
+    res = turn(a, "mejor ponlo a 11 V")
+    assert res.model_calls == 0 and not launches(a) and a.state.proposal is not None and a.state.proposal.draft_hash != first
+    assert "11 V (tú)" in res.text and "0.25 s (tú)" in res.text
+    turn(a, "sí")
+    assert len(launches(a)) == 1
+
+
+@pytest.mark.direct_proposal
+@pytest.mark.parametrize("text", ["mejor el motor DC a 11 rad/s", "cámbialo a 60 V", "ponlo al 50 % de carga", "make it twice as long"])
+def test_an_edit_that_is_not_a_plain_value_change_keeps_the_model_path(text):
+    a = agent()
+    turn(a, "simula el reductor entregando 9 V durante un cuarto de segundo")
+    assert direct.plan(text, a.state) is None
+
+
+# --- "can SPADE …?" about something nothing in SPADE documents (bank D / F8, 2026-12-21; phrasings of this file) ----------
+@pytest.mark.direct_proposal
+@pytest.mark.parametrize("text, lang", [("Does SPADE have a dark mode?", "en"), ("¿SPADE tiene modo oscuro?", "es")])
+def test_an_undocumented_capability_is_answered_without_the_model(text, lang):
+    from driveflow.assistant import feature_match as fm
+
+    a = agent()  # no scripted reply: a model call would fail the turn
+    res = turn(a, text)
+    assert res.model_calls == 0 and res.text == fm.NODOC[lang]
+    assert [c["title"] for c in res.cards] == [f"No documentation found for: {fm.undocumented_capability(text)}"]
+
+
+@pytest.mark.parametrize("text", ["Can SPADE compare two runs?", "Does SPADE support MPC?", "Can SPADE simulate a buck converter?",
+                                  "What can SPADE do?", "Can SPADE run hardware in the loop?"])
+def test_a_documented_capability_keeps_the_usual_path(text):
+    from driveflow.assistant import feature_match as fm
+
+    assert fm.undocumented_capability(text) is None
+
+
+@pytest.mark.direct_proposal
+def test_an_empty_final_reply_with_documentation_cards_points_to_the_cards_in_the_users_language():
+    from driveflow.assistant import answer
+
+    a = agent(reply("", call("search_docs", query="experiment runs page")), reply(""), reply(""), reply(""))
+    res = turn(a, "where do I look at the list of the runs I made before")
+    assert res.text == answer.CARD_ONLY["en"] and any(c.get("tool") == "search_docs" for c in res.cards)

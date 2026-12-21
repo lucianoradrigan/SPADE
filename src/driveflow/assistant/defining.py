@@ -121,15 +121,21 @@ WHICH_PLANT = {"es": "Te propongo los valores cuando me digas cuál; los que no 
                "en": "I will propose the values once you say which one; the ones you don't give are default and marked. Which one do you want to simulate: {opts}?"}
 
 
-def which_plant_text(text: str, lang: str) -> str:
-    """The question that lists SPADE's plants of the kind the text names (all of them when it names none)."""
-    i = 0 if lang == "es" else 1
+def which_plant_ids(text: str) -> list:
+    """SPADE's plants of the kind the text names (all of them when it names none)."""
     if _CONVERTER_WORD.search(text or "") and not _MOTOR_WORD.search(text or ""):
         ids = ["buck_v1", "vsc_dpc_v1"]
     elif _MOTOR_WORD.search(text or "") and not _CONVERTER_WORD.search(text or ""):
         ids = ["dc_perm_ex_v2", "dc_pmg132_v2", "pmsm_v1"]
     else:
         ids = list(SHORT_NAMES)
+    return ids
+
+
+def which_plant_text(text: str, lang: str) -> str:
+    """The question that lists SPADE's plants of the kind the text names (all of them when it names none)."""
+    i = 0 if lang == "es" else 1
+    ids = which_plant_ids(text)
     names = [SHORT_NAMES[p][i] for p in ids]
     opts = ", ".join(names[:-1]) + (" o " if lang == "es" else " or ") + names[-1]
     return WHICH_PLANT[lang].format(opts=opts)

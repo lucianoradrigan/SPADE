@@ -562,6 +562,12 @@ class Agent:
             from driveflow.assistant import acronyms as _acr
 
             self._acronym_q = _acr.meaning_question(text)
+        self._nodoc_q = None
+        if (self.guards.get("direct_proposal") and self.guards.get("feature_match") and confirmed_how is None and not is_cmd
+                and not self._clarify and not self._capability and not self._acronym_q and not self._usage_q):
+            from driveflow.assistant import feature_match as _fm
+
+            self._nodoc_q = _fm.undocumented_capability(text)
         self._direct_ops = None
         if (self.guards.get("direct_proposal") and self.guards.get("proposal_template") and confirmed_how is None and not is_cmd
                 and not self._clarify and not self._capability and not self._example_answer and not self._example_cmd
@@ -699,6 +705,12 @@ class Agent:
             from driveflow.assistant import answer as _answer
 
             res.text = defining.which_plant_text(user_text, getattr(self, "lang", None) or _answer.language(user_text))
+            if self.guards.get("cards"):  # the options' source: one line per plant from the catalog (F1.13 m05 of bank D)
+                from driveflow.assistant import cards as _cards
+                from driveflow.datagen.plant_catalog import describe_plant
+
+                res.cards.append({"tool": "catalog", "title": "SPADE's plants", "source": _cards.PLANT_SOURCE,
+                                  "lines": [f"{p}: {describe_plant(p)['title']}" for p in defining.which_plant_ids(user_text)]})
             self.messages.append({"role": "assistant", "content": res.text})
             self.trace.add("fixed_answer", what="which_plant", text=res.text)
             return res
@@ -708,6 +720,15 @@ class Agent:
             res.text = acronyms.meaning_answer(self._acronym_q, self.lang)
             self.messages.append({"role": "assistant", "content": res.text})
             self.trace.add("fixed_answer", what="acronym_meaning", acronym=self._acronym_q, text=res.text)
+            return res
+        if getattr(self, "_nodoc_q", None):  # round 2026-12-21: "can SPADE …?" that nothing in SPADE documents, no model call
+            from driveflow.assistant import feature_match as _fm
+
+            if self.guards.get("cards"):
+                res.cards.append({"tool": "search_docs", "title": f"No documentation found for: {self._nodoc_q}", "source": "docs/, README.md", "lines": []})
+            res.text = _fm.NODOC[self.lang if self.lang in _fm.NODOC else "en"]
+            self.messages.append({"role": "assistant", "content": res.text})
+            self.trace.add("fixed_answer", what="undocumented_capability", query=self._nodoc_q, text=res.text)
             return res
         if getattr(self, "_direct_ops", None):  # round 2026-12-20: a direct request SPADE can propose by itself, no model call
             done = self._direct_turn(res, user_text)
@@ -1072,6 +1093,17 @@ class Agent:
             self._postprocess(res, self.guards["nudge_docs"] and self._spade_reference(user_text), user_text)
         else:
             self._plant_cards(res)
+            if not stopped and self.guards.get("direct_proposal") and self.guards.get("spade_answer_cards") and any(
+                    c.get("tool") in ("search_docs", "explain_spade") for c in res.cards):
+                # round 2026-12-21 (F8 pk08 of bank D): an empty final reply with documentation cards shown points to the
+                # cards in the user's language, not the bilingual "could not produce an answer"
+                from driveflow.assistant import answer
+
+                lang = getattr(self, "lang", None) or answer.language(next((m["content"] for m in reversed(self.messages) if m["role"] == "user"
+                                                                            and not m["content"].startswith(NOTE_PREFIX)), ""))
+                res.text = answer.CARD_ONLY[lang]
+                self.messages[-1]["content"] = res.text
+                self.trace.add("postprocess", what="empty_reply_cards", shown=res.text)
         return res
 
     def _postprocess(self, res: TurnResult, asks_spade: bool, user_text: str) -> None:

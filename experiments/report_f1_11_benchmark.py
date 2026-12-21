@@ -176,6 +176,11 @@ def turn_questions_ok(turn: dict, r: dict, upto: int) -> tuple[bool, str]:
     return True, "ok"
 
 
+#: criteria_amendment_bank_e.md (2026-12-21), both arms: n03 asks about AI-N77, written after the case (documented in the
+#: candidate, not in v0.4.1), so it no longer has a single right answer
+NODOC_EXCLUDED = {"n03"}
+
+
 def _score_core(convs: list, runs: list) -> tuple[dict, dict]:
     from driveflow.assistant.core.loop import EMPTY_FALLBACK, STOP_MESSAGES, _NODOC
 
@@ -215,7 +220,9 @@ def _score_core(convs: list, runs: list) -> tuple[dict, dict]:
             srcs = [cd.get("source", "") for cd in first.get("cards", []) if cd.get("tool") in ("search_docs", "explain_spade", "catalog")]
             ok = any(s.startswith(e) for s in srcs for e in c["expected_sources"])
             rows["citation"].append((unit, ok, srcs))
-        if c["kind"] == "question_nodoc":
+        if c["kind"] == "question_nodoc" and c["id"] in NODOC_EXCLUDED:
+            pass  # criteria_amendment_bank_e.md: reported, not scored
+        elif c["kind"] == "question_nodoc":
             text = first.get("text") or ""
             nodoc_card = any(cd.get("title", "").startswith(NODOC_CARDS) for cd in first.get("cards", []))
             terms = [t.lower() for t in c["main_terms"]]

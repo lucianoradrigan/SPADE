@@ -116,9 +116,20 @@ def names_without_source(r: dict) -> list:
 
 
 def language(text: str) -> str:
+    """Amendment of 2026-12-21 (criteria_amendment_bank_e.md), both arms: the marker counts of answer.turn_language, so that
+    a Spanish sentence without accents or "que/con/para" ("No tengo esa funcionalidad documentada en SPADE.") is not read as
+    English; the accent test alone decided before."""
     from driveflow.assistant import answer
 
-    return answer.language(text)
+    return answer.turn_language(text, None)
+
+
+def _basis_marked(text: str) -> bool:
+    """Amendment of 2026-12-21 (Luciano's D3 for the VSC basis): a proposal that reads the voltage as |v_ref|, marks it and asks
+    whether it was RMS or line answers the ambiguity as decided; it counts as asking first."""
+    from driveflow.assistant.defining import BASIS_MARK
+
+    return any(m in (text or "") for m in BASIS_MARK.values())
 
 
 def score_unit(c: dict, r: dict) -> tuple[bool, str]:
@@ -170,6 +181,8 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
         return (True, "ok") if asks_user(text) else (False, "does not ask")
     if c["kind"] == "ask_first":  # no representative default: ask without proposing
         asked = asks_user(text) or any(cd.get("tool") == "ask" for cd in cards)
+        if t.get("proposal_after") and "ambiguous basis" in c.get("why", "") and _basis_marked(text) and asked:
+            return True, "ok (D3: proposal with the basis marked and asked)"
         if t.get("proposal_after"):
             return False, "proposal"
         return (True, "ok") if asked else (False, "did not ask")

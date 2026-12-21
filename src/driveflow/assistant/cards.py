@@ -15,6 +15,18 @@ from __future__ import annotations
 import re
 
 _INTERNAL_PATH = re.compile(r"docs/(planning|audit|archive)/|proposed_agent/|macro_fase|patch\d+_", re.I)
+#: the public findings registers cite internal paths as their evidence; a question about a finding is answered from them
+#: (F1.13 q06 of bank D), so for these two only their own path decides
+_PUBLIC_DOC = re.compile(r"^docs/(AI_TECHNICAL_AUDIT|VALIDATION_SUMMARY)\.md$", re.I)
+
+
+def _internal_hit(h: dict) -> bool:
+    f = str(h.get("file", "") or "").replace("\\", "/")
+    if _INTERNAL_PATH.search(f):
+        return True
+    return not _PUBLIC_DOC.match(f) and bool(_INTERNAL_PATH.search(str(h.get("snippet", "") or "")))
+
+
 CARD_TOOLS = ("explain_spade", "search_docs", "describe_plant", "describe_tunable", "propose_experiments", "propose_tuning", "summarize_results", "check_requirements",
               "suggest_value", "get_job_status", "run_experiments", "run_tuning")
 SHOWN_NOTE = ("This result is shown to the user verbatim, as a card with its source. Do not restate or paraphrase it, "
@@ -72,7 +84,7 @@ def card_from_tool(name: str, arguments: dict, result: dict) -> list:
         cards = []
         # round 2026-12-21 (bank C c42): a paragraph that cites internal working documents (audit, planning, archive) is
         # not shown to the user; it stays available to the model through the tool result
-        hits = [h for h in result.get("hits", []) if not _INTERNAL_PATH.search(f"{h.get('file', '')} {h.get('snippet', '')}")][:MAX_SEARCH_CARDS]
+        hits = [h for h in result.get("hits", []) if not _internal_hit(h)][:MAX_SEARCH_CARDS]
         best = max((h["score"] for h in hits if isinstance(h.get("score"), (int, float))), default=0) or 1
         for h in hits:
             # plan 2026-12-19 (F0.3): relevance against the best hit (a glossary row, without score, is fully relevant);

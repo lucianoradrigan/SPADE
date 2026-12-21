@@ -298,6 +298,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N79 | Medium | Examples route: a ready-example request for the PI controller gets Tuning Studio's examples (cm-0455, cm-0456), a silent substitution of the AI-N75 class | **Fixed on branch `round/v050-unified` (2026-12-20)** (§13.50, §13.51): found 2026-12-20 by a post-hoc check of the 59 coverage questions routed to examples (2 substitutions); the coverage router does not include the examples route |
 | AI-N80 | Medium | A request that names no plant ("me gustaría simular un convertidor") ended in a proposal of the buck with defaults: the model, or this round's early proposal, picked a plant the user never named (D3: ask when there is no representative value) | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.52): found 2026-12-20 by bank B (b10, 1/3; v0.4.1 3/3) |
 | AI-N81 | Medium | "Does DPC here mean direct power control?" was answered without the acronym-collision clarification when the model's own answer did not name direct power control (rule 3 of AI-N69 needed the collision in the answer) | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.52): found 2026-12-20 by bank B (b27, 0/3; v0.4.1 3/3) |
+| AI-N82 | High | The direct path (round 2026-12-20) proposed SPADE's defaults for relative values ("half the rated speed", "1.2 times", "a quarter of the rated torque") and recorded percentages of an unstated quantity: the user's request was replaced silently; a PMSM request was proposed with an assumed 0 A reference | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.53): found by F8 of bank D (relative_values 9/42 vs 32/42 in v0.4.1, user_values 13/30 vs 29/30); never in a release |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1647,3 +1648,13 @@ refusing: three rules of SPADE dropped what it had recorded.
 - **Scorer (instrument fix, before bank C):** `no_false_claim` ignores a sentence that denies the claim (bank B's b23).
 - **Bank C** (`tests/assistant/tasks/tasks_c.json`) replaces bank B for the final measurement
   (`plan_2026-12-20/criteria_amendment_bank_c.md`).
+
+### 13.53 Round 2026-12-21: bank D gate failed, AI-N82 and the bank E fixes · **Branch `round/v050-unified`**
+
+Bank D (`docs/audit/assistant/plan_2026-12-20/bank_d_results.md`) failed the option B gate: d39 (a value change on a pending
+proposal took 6 model calls, over 20 s) and F8 (AI-N82). Fixed before bank E (`criteria_amendment_bank_e.md`): the direct path
+leaves relative values, percentages, out-of-range values and plants without a representative default to the model; a plain
+value change on a pending proposal is proposed again by SPADE (no model call; the user confirms as always); "can SPADE …?"
+with nothing documented is answered "not documented" from the code's own search; an empty final reply with documentation cards
+points to the cards in the user's language; the "which plant?" answer carries the catalog card of its options; the findings
+registers are shown as search cards even when they cite internal paths. Tests in `tests/assistant/test_round_unified.py`.

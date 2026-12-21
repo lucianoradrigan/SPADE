@@ -308,3 +308,33 @@ def other_pages_named(answer: str, user_text: str, intended: str | None) -> list
             continue
         out.append(name)
     return out
+
+
+# ---- round 2026-12-21 (F8 n02 of bank D): "can SPADE …?" about something nothing in SPADE documents ----------------------
+#: a yes/no question about what SPADE can do
+_CAN_SPADE = re.compile(r"^\W*(can|could|does|do|is\s+there|will)\s+(spade|it|the\s+(platform|tool))\b|"
+                        r"^\W*(spade\s+)?(puede|podr[ií]a|permite|tiene|soporta|admite)\b.*\bspade\b|^\W*¿?\s*spade\s+(puede|podr[ií]a|permite|tiene|soporta|admite)\b|"
+                        r"^\W*¿?\s*(puede|podr[ií]a)\s+spade\b|^\W*¿?\s*(se\s+puede|hay\s+forma\s+de)\b.*\ben\s+spade\b", re.I)
+_QUESTION_WORDS = re.compile(r"\b(can|could|does|do|is|there|will|spade|it|the|platform|tool|puede|podr[ií]a|permite|tiene|soporta|admite|"
+                             r"se|hay|forma|de|en|a|an|un|una|el|la|los|las)\b|[¿?¡!.,]", re.I)
+
+
+def undocumented_capability(text: str) -> str | None:
+    """The search query of a "can SPADE …?" question that no page, feature, plant or document of SPADE covers, else None.
+    The answer is then NODOC, from the code's own search (no model call)."""
+    from driveflow.assistant import tools, usage
+    from driveflow.assistant.catalog import search_docs
+    from driveflow.assistant.core.policy import SessionState
+
+    if not _CAN_SPADE.search(text or "") or usage.match_pages(text):
+        return None
+    m = resolve(text)
+    if m.verdict == "clear":  # a doubtful match ("PSIM" near "PLECS") still needs the search below to find something
+        return None
+    st = SessionState()
+    if any(x.get("plant") for x in (tools.recommend_plant(st, text).get("matches") or [])):
+        return None
+    query = " ".join(_QUESTION_WORDS.sub(" ", text).split())
+    if len(query.split()) < 2 or (search_docs(st, query=query).get("hits") or []):
+        return None
+    return query

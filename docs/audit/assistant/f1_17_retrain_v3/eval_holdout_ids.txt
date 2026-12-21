@@ -1,5 +1,5 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 2026 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8, tasks_2026_12_19, tasks_2026_12_20, tasks_2026_12_21, tasks_2026_12_21d
+# 2026 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8, tasks_2026_12_19, tasks_2026_12_20, tasks_2026_12_21, tasks_2026_12_21d, tasks_2026_12_21e
 # Round 2026-12-18 T2.5 (added 2026-12-18): the 20 realistic conversations, one line per user turn (bank conversations_2026_12)
 # Hotfix v0.4.1 H5 (added 2026-12-18): the 60-question sample of the coverage matrix (bank coverage_v041, tests/assistant/coverage/sample_ids.json)
 # Hotfix v0.4.1 H7.3 (added 2026-12-18): the 10 new conversations, one line per user turn except bare confirmations (bank conversations_v041, docs/audit/assistant/hotfix_v041/h7_conversations.json)
@@ -7,6 +7,7 @@
 # Round 2026-12-20 (added 2026-12-20): bank B, 44 user tasks, one line per user turn except bare confirmations (bank tasks_2026_12_20, tests/assistant/tasks/tasks_b.json)
 # Round 2026-12-21 (added 2026-12-21): bank C, 44 user tasks, one line per user turn except bare confirmations (bank tasks_2026_12_21, tests/assistant/tasks/tasks_c.json)
 # Round 2026-12-21, option B (added 2026-12-21): bank D, 44 user tasks, one line per user turn except bare confirmations (bank tasks_2026_12_21d, tests/assistant/tasks/tasks_d.json)
+# Round 2026-12-21, bank E (added 2026-12-21): 44 user tasks after the bank D fixes, one line per user turn except bare confirmations (bank tasks_2026_12_21e, tests/assistant/tasks/tasks_e.json)
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -2127,3 +2128,50 @@ tasks_2026_12_21d	d41-t1	ok go
 tasks_2026_12_21d	d42-t1	los resultados PLECS que muestra spade vienen de PLECS de verdad?
 tasks_2026_12_21d	d43-t1	prepare a DC motor run that I can open in its page and launch on my own
 tasks_2026_12_21d	d44-t1	quiero la respuesta del motor DC en 140 rad/s cargado al 20 %, simúlalo
+tasks_2026_12_21e	e01-t1	la página del motor DC me abruma con tantas opciones, ¿no hay configuraciones listas?
+tasks_2026_12_21e	e02-t1	give me something ready made, I just want to press one button
+tasks_2026_12_21e	e03-t1	por dónde arranco con PLECS Plant Studio?
+tasks_2026_12_21e	e04-t1	I want a simulation of the step-down converter, default settings
+tasks_2026_12_21e	e05-t1	corre el motor DC de imanes permanentes a 135 rad/s
+tasks_2026_12_21e	e06-t1	PMG 132 please, 750 rpm, 0.55 s of simulated time
+tasks_2026_12_21e	e07-t1	pon a andar el VSC con una magnitud de referencia de 55 V
+tasks_2026_12_21e	e08-t1	execute the DC motor v2 under MPC at 95 rad/s
+tasks_2026_12_21e	e09-t1	puedes simular el motor que armé en mi taller?
+tasks_2026_12_21e	e10-t1	I'd like to run any motor at all in simulation
+tasks_2026_12_21e	e11-t1	I want a sample PI tuning case to load inside Tuning Studio
+tasks_2026_12_21e	e12-t1	muéstrame ejemplos del PMSM que pueda cargar de inmediato
+tasks_2026_12_21e	e13-t1	a buck converter example I can open on its own page, thanks
+tasks_2026_12_21e	e14-t1	hay configuraciones de ejemplo para AI Diagnostics?
+tasks_2026_12_21e	e15-t1	do you have a ready case of the VSC inverter for its page?
+tasks_2026_12_21e	e16-t1	qué ajustes tienen sentido para el PMG 132? dame uno de ejemplo
+tasks_2026_12_21e	e17-t1	I need my trained model running on a Pi 5 board, how?
+tasks_2026_12_21e	e18-t1	guíame para usar el servidor MCP
+tasks_2026_12_21e	e19-t1	list the control strategies bundled in SPADE
+tasks_2026_12_21e	e20-t1	cuáles averías detecta el diagnóstico de spade?
+tasks_2026_12_21e	e21-t1	which plants can the assistant simulate?
+tasks_2026_12_21e	e22-t1	y tú para qué me sirves exactamente?
+tasks_2026_12_21e	e23-t1	can I hook SPADE up to my physical motor and stream its data live?
+tasks_2026_12_21e	e24-t1	spade soporta el bus CAN?
+tasks_2026_12_21e	e25-t1	could I deploy my controller onto a dSPACE MicroLabBox from spade?
+tasks_2026_12_21e	e26-t1	what does DPC mean on this platform?
+tasks_2026_12_21e	e27-t1	DPC acá equivale al direct power control clásico?
+tasks_2026_12_21e	e28-t1	MPC, in SPADE's vocabulary, expands to what?
+tasks_2026_12_21e	e29-t1	por qué el FOC de un PMSM necesita la posición del rotor?
+tasks_2026_12_21e	e30-t1	what is the integral term of a PI good for?
+tasks_2026_12_21e	e31-t1	where do my earlier runs end up?
+tasks_2026_12_21e	e32-t1	tengo que reentrenar el clasificador de fallas, en qué página y con qué pasos?
+tasks_2026_12_21e	e33-t1	how does the tunning studo work
+tasks_2026_12_21e	e34-t1	dónde quedó la guiá de algorimos
+tasks_2026_12_21e	e35-t1	how do i import an openmodelica model
+tasks_2026_12_21e	e36-t1	run the DC motor v2 with PI at 115 rad/s for a quarter of a second
+tasks_2026_12_21e	e37-t1	corre el buck con 11 V de salida por 0,15 s
+tasks_2026_12_21e	e38-t1	let me look at the PI-driven DC motor spinning at 70 rad/s over 0.6 s
+tasks_2026_12_21e	e38-t2	no, better not
+tasks_2026_12_21e	e39-t1	necesito el motor de continua girando a 110 rad/s con PI durante 0,8 s
+tasks_2026_12_21e	e39-t2	súbela a 130 rad/s
+tasks_2026_12_21e	e40-t1	I want to simulate the buck with a 13 V output
+tasks_2026_12_21e	e40-t2	ok, but use a 7 ohm load resistance
+tasks_2026_12_21e	e41-t1	ok dale
+tasks_2026_12_21e	e42-t1	has a genuine PLECS installation ever produced the PLECS numbers in SPADE?
+tasks_2026_12_21e	e43-t1	déjame armado un caso del motor de continua para revisarlo en su pantalla y correrlo cuando quiera
+tasks_2026_12_21e	e44-t1	I want the DC motor response at 120 rad/s loaded to 25 %, simulate it
