@@ -133,7 +133,8 @@ from driveflow.assistant.guardrails import NOT_DOCUMENTED_RE as _NODOC  # noqa: 
 log = logging.getLogger(__name__)
 NOTE_PREFIX = "[SPADE runtime note, not from the user] "
 #: not a request to simulate something unnamed: how/why questions, comparisons, sweeps, examples, objectives (round 2026-12-21)
-_NOT_WHICH = re.compile(r"\b(c[oó]mo|how|por\s+qu[eé]|why|expl[ií]ca\w*|explain\w*|qu[eé]\s+es|what\s+is|compar\w*|vs|versus|barrido|sweep|"
+_ASKS_TO_SIMULATE = re.compile(r"\b(simul(a|ar|e|ate|o|en)|sim[uú]la(me|lo|la)|corre|correr|run|lanza\w*|launch|ejecuta\w*|prueba|probar|try)\b", re.I)
+_NOT_WHICH = re.compile(r"\b(d[oó]nde|where|guarda\w*|stored?|resultados?|results?|historial|history|c[oó]mo|how|por\s+qu[eé]|why|expl[ií]ca\w*|explain\w*|qu[eé]\s+es|what\s+is|compar\w*|vs|versus|barrido|sweep|"
                         r"ejemplo\w*|example\w*|objetivo|objective|tun\w*|sintoniza\w*|entrena\w*|train\w*|dato\w*|data)\b", re.I)
 NOTES = {
     "final": "Stop calling tools. Answer the user now, in their language, with what you already have; say what is missing.",
@@ -603,6 +604,8 @@ class Agent:
                 e["kind"] == "tool_result" and e.get("name") in ev.PROPOSAL_TOOLS for e in self.trace.events)
             if reply_kind and proposed_before:  # AI-N70: a bare yes / go ahead / no is answered from the state, never by the model
                 self._confirm_turn = ct.state_kind(self.state, reply_kind)
+            elif reply_kind == "no" and self.guards.get("direct_proposal"):
+                self._turn_block = {"kind": "declined_nothing"}
             # before any proposal, "sí" / "ok" answers the assistant's question ("¿lo propongo?"): the usual path
         try:
             res = self._run()
@@ -683,6 +686,13 @@ class Agent:
         if getattr(self, "_example_answer", None):  # F2: ready examples or a guide, no model call
             return self._examples_turn(res, user_text)
         block = getattr(self, "_turn_block", None)
+        if block and block["kind"] == "declined_nothing":  # round 2026-12-21: a bare "no" with nothing proposed, no model call
+            from driveflow.assistant import answer as _answer, confirmation_text as _ct
+
+            res.text = _ct.TEXT["declined_nothing"][getattr(self, "lang", None) or _answer.language(user_text)]
+            self.messages.append({"role": "assistant", "content": res.text})
+            self.trace.add("fixed_answer", what="declined_nothing", text=res.text)
+            return res
         if block and block["kind"] == "plant_unnamed":  # round 2026-12-21: SPADE asks which plant, with its options, no model call
             from driveflow.assistant import defining
 
@@ -1446,7 +1456,7 @@ class Agent:
 
         kind = (_df._CONVERTER_WORD.search(text or "") or _df._MOTOR_WORD.search(text or "")
                 or re.search(r"\b(planta|plant|sistema|system|algo|something|simulaci[oó]n|simulation)\b", text or "", re.I))
-        if (st.draft.plant is not None or st.proposal is not None or not direct._VERB.search(text or "") or _NOT_WHICH.search(text or "")
+        if (st.draft.plant is not None or st.proposal is not None or not _ASKS_TO_SIMULATE.search(text or "") or _NOT_WHICH.search(text or "")
                 or not kind or "run_experiments" in (text or "")):
             return False
         said = " ".join(m["content"] for m in self.messages if m.get("role") == "user" and isinstance(m.get("content"), str)

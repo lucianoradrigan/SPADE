@@ -110,7 +110,8 @@ def test_a_yes_with_a_change_keeps_the_models_path():
 
 # ---- D2 of plan 2026-12-19 (Luciano): SPADE launches after the confirmation only with a pending proposal whose draft hash
 # is the one shown, the button or an unequivocal affirmative of the fixed list; a mixed message is an edit; MCP unchanged.
-@pytest.mark.parametrize("text", ["sí, pero cambia la carga", "yes but change the load", "go ahead", "vale, aunque con 2 s"])
+# "go ahead" joined the fixed list on 2026-12-21 (Luciano); "proceed with it" is still not in it
+@pytest.mark.parametrize("text", ["sí, pero cambia la carga", "yes but change the load", "proceed with it", "vale, aunque con 2 s"])
 def test_d2_a_mixed_or_unlisted_message_is_not_a_confirmation(text):
     from driveflow.assistant.core.policy import is_affirmative
 

@@ -150,7 +150,9 @@ def check_call(state: SessionState, tool: str) -> str | None:
 
 #: Short answers the interface reads as "yes" right after a proposal. Anything longer or different
 #: is a normal message (the model then asks again); the Run button is the unambiguous path.
-AFFIRMATIVE = ("si", "sí", "s", "yes", "y", "ok", "dale", "confirmo", "adelante", "go", "/run", "sí, lánzalo", "si, lanzalo", "yes, run it")
+#: Luciano 2026-12-21 (D2 list extended): "go ahead", "adelante" (already in) and "hazlo"
+AFFIRMATIVE = ("si", "sí", "s", "yes", "y", "ok", "dale", "confirmo", "adelante", "go", "/run", "sí, lánzalo", "si, lanzalo", "yes, run it",
+               "go ahead", "hazlo")
 
 
 def is_affirmative(text: str) -> bool:

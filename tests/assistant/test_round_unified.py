@@ -259,3 +259,57 @@ def test_an_unnamed_plant_is_asked_with_the_options_of_its_kind_without_a_model_
 
 def test_how_to_simulate_questions_are_not_asked_which_plant():
     assert not agent()._plant_unnamed("¿cómo se simula un convertidor en spade?")
+
+
+# --- round 2026-12-21, bank C regressions (own phrasings) ----------------------------------------------------------------
+def test_a_question_about_where_simulations_are_kept_is_not_asked_which_plant():
+    a = agent()
+    assert not a._plant_unnamed("in which folder does spade keep the simulation outputs?")
+    assert a._plant_unnamed("could you simulate a converter for me")
+
+
+def test_cant_find_a_feature_is_a_feature_question():
+    from driveflow.assistant import feature_match as fm
+
+    assert fm.is_feature_question("can't find the model registy anywhere")
+
+
+def test_search_cards_never_show_internal_working_documents():
+    from driveflow.assistant import cards
+
+    res = {"hits": [{"file": "docs/USER_GUIDE.md", "section": "Runs", "snippet": "see docs/audit/x.md for details", "score": 3},
+                    {"file": "docs/USER_GUIDE.md", "section": "Pages", "snippet": "The pages are listed on the left.", "score": 2}]}
+    shown = cards.card_from_tool("search_docs", {"query": "x"}, res)
+    assert [c["title"] for c in shown] == ["Pages"]
+
+
+@pytest.mark.direct_proposal
+def test_dc_v2_names_the_dc_motor_v2():
+    from driveflow.assistant import direct
+
+    ops = direct.plan("start a DC v2 run, 115 rad/s, 0.25 s", agent().state)
+    assert ops and ops[0] == {"op": "set_plant", "plant": "dc_perm_ex_v2"}
+
+
+@pytest.mark.direct_proposal
+def test_i_would_like_to_see_with_values_is_a_direct_request():
+    a = agent()
+    res = turn(a, "I'd like to watch the DC motor at 85 rad/s for 0.3 s")
+    assert res.model_calls == 0 and a.state.proposal is not None
+
+
+@pytest.mark.parametrize("text", ["no, forget it", "nah, déjalo"])
+def test_a_bare_no_before_any_proposal_proposes_nothing(text):
+    from driveflow.assistant import confirmation_text as ct
+
+    a = agent()
+    if ct.reply_kind(text) != "no":
+        return
+    res = turn(a, text)
+    assert res.model_calls == 0 and a.state.proposal is None and res.text == ct.TEXT["declined_nothing"]["en" if "forget" in text else "es"]
+
+
+def test_go_ahead_and_hazlo_are_in_the_fixed_confirmation_list():
+    from driveflow.assistant.core import policy
+
+    assert policy.is_affirmative("Go ahead!") and policy.is_affirmative("hazlo") and policy.is_affirmative("adelante")

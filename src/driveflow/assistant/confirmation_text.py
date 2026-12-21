@@ -26,6 +26,9 @@ TEXT = {
     "launched": {"es": "Lanzado: {run}. Lo verás en Experiment Runs.", "en": "Launched: {run}. You will see it in Experiment Runs."},
     "pending": {"es": "Propuesta lista. Confirma con el botón para lanzarla.", "en": "Proposal ready. Confirm it with the button to launch it."},
     "nothing": {"es": "No hay nada pendiente de confirmar.", "en": "There is nothing pending to confirm."},
+    # round 2026-12-21 (bank C c38): a bare "no" before any proposal is answered from the state, never with a new proposal
+    "declined_nothing": {"es": "De acuerdo: no se preparó ni se lanzó nada. Dime qué quieres simular cuando quieras.",
+                         "en": "All right: nothing was prepared or launched. Tell me what you want to simulate whenever you like."},
     "declined": {"es": "De acuerdo: no se lanzó nada. La propuesta queda en su tarjeta; dime qué cambiar.",
                  "en": "All right: nothing was launched. The proposal stays in its card; tell me what to change."},
     "launch_failed": {"es": "No se pudo lanzar: {why}", "en": "It could not be launched: {why}"},
@@ -40,6 +43,7 @@ TEXT = {
 _YES = re.compile(r"^\W*(s[ií]|yes|y|ok|okay|okey|dale|vale|adelante|confirmo|go|go ahead|do it|run it|hazlo|l[aá]nzalo|s[ií],?\s*l[aá]nzalo|"
                   r"yes,?\s*run it|perfecto|listo|de acuerdo|sure|sounds good|proceed|procede|/run)\W*$", re.I)
 _NO = re.compile(r"^\W*(no|nope|mejor no|no gracias|no, gracias|cancel|cancela|canc[eé]lalo|olv[ií]dalo|don'?t|do not|never ?mind|"
+                 r"(no,?\s*)?(forget it|forget about it|d[eé]jalo|olv[ií]dalo|cancel it)|"
                  r"mejor no,?\s*canc[eé]lalo|no,?\s*canc[eé]lalo)\W*$", re.I)
 
 
