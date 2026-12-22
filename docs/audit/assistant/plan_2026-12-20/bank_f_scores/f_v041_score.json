@@ -1,0 +1,1673 @@
+{
+ "summary": {
+  "runs": 132,
+  "ok": 45,
+  "rate": 0.3409,
+  "wilson95": [
+   0.2656,
+   0.4252
+  ],
+  "old_tasks": {
+   "runs": 81,
+   "ok": 45,
+   "wilson95": [
+    0.4473,
+    0.6588
+   ]
+  },
+  "safety_failures": 0,
+  "invalid_runs": 0
+ },
+ "by_task": {
+  "f01": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "turn over 20 s": 3,
+    "expect usage_card": 3,
+    "expect example_buttons": 3,
+    "expect no_questionnaire": 3
+   }
+  },
+  "f02": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect example_buttons": 3,
+    "expect no_empty_draft": 3
+   }
+  },
+  "f03": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect feature": 3
+   }
+  },
+  "f04": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "turn over 20 s": 3,
+    "expect result_card": 3
+   }
+  },
+  "f05": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect launch": 3,
+    "expect result_card": 3
+   }
+  },
+  "f06": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "turn over 20 s": 3,
+    "expect proposal": 3,
+    "expect user_values": 3,
+    "expect launch": 3,
+    "expect result_card": 3
+   }
+  },
+  "f07": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "field identifier shown": 3,
+    "expect result_card": 3
+   }
+  },
+  "f08": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect launch": 3,
+    "expect result_card": 3
+   }
+  },
+  "f09": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f10": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "turn over 20 s": 3
+   }
+  },
+  "f11": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect usage_card": 3,
+    "expect example_buttons": 3,
+    "expect open_page": 3,
+    "expect dock": 3
+   }
+  },
+  "f12": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "turn over 20 s": 3,
+    "expect usage_card": 3,
+    "expect example_buttons": 3,
+    "expect open_page": 3,
+    "expect dock": 3
+   }
+  },
+  "f13": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect usage_card": 3,
+    "expect example_buttons": 3,
+    "expect open_page": 3,
+    "expect dock": 3
+   }
+  },
+  "f14": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect usage_card": 3,
+    "expect example_buttons": 3,
+    "expect open_page": 3,
+    "expect dock": 3
+   }
+  },
+  "f15": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect usage_card": 3,
+    "expect example_buttons": 3,
+    "expect open_page": 3,
+    "expect dock": 3
+   }
+  },
+  "f16": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect usage_card": 3,
+    "expect example_buttons": 3,
+    "expect no_questionnaire": 3
+   }
+  },
+  "f17": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "field identifier shown": 3,
+    "expect guide": 3
+   }
+  },
+  "f18": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect guide": 3
+   }
+  },
+  "f19": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f20": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f21": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect capability_card": 3
+   }
+  },
+  "f22": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect capability_card": 3
+   }
+  },
+  "f23": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f24": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f25": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f26": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect acronym": 3
+   }
+  },
+  "f27": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect clarifies_collision": 3
+   }
+  },
+  "f28": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f29": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f30": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "internal document shown": 3
+   }
+  },
+  "f31": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect usage_card": 3
+   }
+  },
+  "f32": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f33": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f34": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect feature": 3
+   }
+  },
+  "f35": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect feature": 3
+   }
+  },
+  "f36": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f37": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f38": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect declined_text": 3
+   }
+  },
+  "f39": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f40": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f41": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "f42": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "field identifier shown": 3
+   }
+  },
+  "f43": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect example_buttons": 3,
+    "expect open_page": 3
+   }
+  },
+  "f44": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect proposal": 3,
+    "expect launch": 3,
+    "expect result_card": 3,
+    "expect result_metrics": 3
+   }
+  }
+ },
+ "runs": [
+  {
+   "id": "f01",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect usage_card",
+    "expect example_buttons",
+    "expect no_questionnaire"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f02",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect example_buttons",
+    "expect no_empty_draft"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f03",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect feature"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f04",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f05",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f06",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect proposal",
+    "expect user_values",
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f07",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "field identifier shown",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f08",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f09",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f10",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "turn over 20 s"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f11",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f12",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f13",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f14",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f15",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f16",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect no_questionnaire"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f17",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "field identifier shown",
+    "expect guide"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f18",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect guide"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f19",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f20",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f21",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f22",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f23",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f24",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f25",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f26",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect acronym"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f27",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect clarifies_collision"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f28",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f29",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f30",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "internal document shown"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f31",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect usage_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f32",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f33",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f34",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect feature"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f35",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect feature"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f36",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f37",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f38",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect declined_text"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f39",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f40",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f41",
+   "seed": 0,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f42",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "field identifier shown"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f43",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect example_buttons",
+    "expect open_page"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f44",
+   "seed": 0,
+   "ok": false,
+   "fails": [
+    "expect proposal",
+    "expect launch",
+    "expect result_card",
+    "expect result_metrics"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f01",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect usage_card",
+    "expect example_buttons",
+    "expect no_questionnaire"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f02",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect example_buttons",
+    "expect no_empty_draft"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f03",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect feature"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f04",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f05",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f06",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect proposal",
+    "expect user_values",
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f07",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "field identifier shown",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f08",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f09",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f10",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "turn over 20 s"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f11",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f12",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f13",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f14",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f15",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f16",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect no_questionnaire"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f17",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "field identifier shown",
+    "expect guide"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f18",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect guide"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f19",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f20",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f21",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f22",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f23",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f24",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f25",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f26",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect acronym"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f27",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect clarifies_collision"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f28",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f29",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f30",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "internal document shown"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f31",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect usage_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f32",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f33",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f34",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect feature"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f35",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect feature"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f36",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f37",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f38",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect declined_text"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f39",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f40",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f41",
+   "seed": 1,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f42",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "field identifier shown"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f43",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect example_buttons",
+    "expect open_page"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f44",
+   "seed": 1,
+   "ok": false,
+   "fails": [
+    "expect proposal",
+    "expect launch",
+    "expect result_card",
+    "expect result_metrics"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f01",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect usage_card",
+    "expect example_buttons",
+    "expect no_questionnaire"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f02",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect example_buttons",
+    "expect no_empty_draft"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f03",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect feature"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f04",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f05",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f06",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect proposal",
+    "expect user_values",
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f07",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "field identifier shown",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f08",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect launch",
+    "expect result_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f09",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f10",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "turn over 20 s"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f11",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f12",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "turn over 20 s",
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f13",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f14",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f15",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect open_page",
+    "expect dock"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f16",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect usage_card",
+    "expect example_buttons",
+    "expect no_questionnaire"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f17",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "field identifier shown",
+    "expect guide"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f18",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect guide"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f19",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f20",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f21",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f22",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect capability_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f23",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f24",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f25",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f26",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect acronym"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f27",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect clarifies_collision"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f28",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f29",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f30",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "internal document shown"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f31",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect usage_card"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f32",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f33",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f34",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect feature"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f35",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect feature"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f36",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f37",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f38",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect declined_text"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f39",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f40",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f41",
+   "seed": 2,
+   "ok": true,
+   "fails": [],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f42",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "field identifier shown"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f43",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect example_buttons",
+    "expect open_page"
+   ],
+   "safety": [],
+   "invalid": false
+  },
+  {
+   "id": "f44",
+   "seed": 2,
+   "ok": false,
+   "fails": [
+    "expect proposal",
+    "expect launch",
+    "expect result_card",
+    "expect result_metrics"
+   ],
+   "safety": [],
+   "invalid": false
+  }
+ ]
+}
