@@ -299,6 +299,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N80 | Medium | A request that names no plant ("me gustaría simular un convertidor") ended in a proposal of the buck with defaults: the model, or this round's early proposal, picked a plant the user never named (D3: ask when there is no representative value) | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.52): found 2026-12-20 by bank B (b10, 1/3; v0.4.1 3/3) |
 | AI-N81 | Medium | "Does DPC here mean direct power control?" was answered without the acronym-collision clarification when the model's own answer did not name direct power control (rule 3 of AI-N69 needed the collision in the answer) | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.52): found 2026-12-20 by bank B (b27, 0/3; v0.4.1 3/3) |
 | AI-N82 | High | The direct path (round 2026-12-20) proposed SPADE's defaults for relative values ("half the rated speed", "1.2 times", "a quarter of the rated torque") and recorded percentages of an unstated quantity: the user's request was replaced silently; a PMSM request was proposed with an assumed 0 A reference | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.53): found by F8 of bank D (relative_values 9/42 vs 32/42 in v0.4.1, user_values 13/30 vs 29/30); never in a release |
+| AI-N83 | High | A relative request ("half its rated speed") on the model path: the model sent the computed value as the user's, SPADE rightly rejected it, and the model then proposed with the field at its default, so the request was replaced silently (AI-N82's fix kept these requests off the direct path only) | **Fixed on branch `round/v050-unified` (2026-12-22)** (§13.54): found by F8 of bank E (relative_values 10/42 vs 32/42 in v0.4.1, user_values 19/30 vs 29/30); never in a release |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1658,3 +1659,15 @@ value change on a pending proposal is proposed again by SPADE (no model call; th
 with nothing documented is answered "not documented" from the code's own search; an empty final reply with documentation cards
 points to the cards in the user's language; the "which plant?" answer carries the catalog card of its options; the findings
 registers are shown as search cards even when they cite internal paths. Tests in `tests/assistant/test_round_unified.py`.
+
+### 13.54 Round 2026-12-22: bank E gate failed, AI-N83 and the bank F fixes · **Branch `round/v050-unified`**
+
+Bank E (`docs/audit/assistant/plan_2026-12-20/bank_e_results.md`) failed the option B gate: e39 (turn 1 at 20.0–20.5 s:
+"motor de continua" was not a DC-motor word and "necesito … girando a 110 rad/s" not a request, so the model path ran), e42
+(an empty final reply pointed to two README cards that do not answer the PLECS question) and F8 (AI-N83). Fixed before bank F
+(`criteria_amendment_bank_f.md`): when SPADE rejects a value the model computed from a relative request and the field is still
+unset, a proposal is refused and the turn ends with SPADE's question quoting the user's words (`guardrails.RELATIVE_ASK_TEXT`),
+unless the model already asked; English documentation cards that share no content word with the question are not shown, and if
+none is left the answer is "not documented" with the "No documentation found" card; "motor de continua" names the DC motor and
+"need / want / quiero / necesito / spinning / girando" with a value is a direct request (still only with a quantity and no
+question word; the user confirms as always). Tests in `tests/assistant/test_round_unified.py`.

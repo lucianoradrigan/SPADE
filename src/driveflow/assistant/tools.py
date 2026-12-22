@@ -56,7 +56,7 @@ OBJ_EMPTY = {"type": "object", "properties": {}, "additionalProperties": False}
 #: plant. A None plant means "not simulable in SPADE today", with the closest alternative.
 _KEYWORDS = [
     (("pmg 132", "pmg132", "perm-motor", "perm motor"), "dc_pmg132_v2", "the Perm-Motor PMG 132 with its datasheet values at 60 V"),
-    (("motor dc", "dc motor", "motor de corriente continua", "corriente continua", "imanes permanentes dc", "permanent magnet dc", "pmdc", "motor cc", "brushed", "dc v2", "dc-v2", "dc_v2", "dc motor v2", "motor dc v2"), "dc_perm_ex_v2",
+    (("motor dc", "dc motor", "motor de corriente continua", "corriente continua", "motor de continua", "motor en continua", "imanes permanentes dc", "permanent magnet dc", "pmdc", "motor cc", "brushed", "dc v2", "dc-v2", "dc_v2", "dc motor v2", "motor dc v2"), "dc_perm_ex_v2",
      "permanently excited DC motor, one-quadrant converter, speed PI or MPC; motor, supply, limits, ratings and load are configurable"),
     (("pmsm", "síncrono", "sincrono", "synchronous", "brushless", "bldc", "imanes permanentes ac", "servo"), "pmsm_v1",
      "salient PMSM with dq current control near standstill (current-step bench), MTPA or i_d = 0; not a speed loop"),

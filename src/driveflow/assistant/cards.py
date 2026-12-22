@@ -39,6 +39,23 @@ MAX_SEARCH_CARDS = 3
 SNIPPET_CHARS = 450
 
 
+#: words that say nothing about a question's topic (relevant_doc_card)
+_STOP = frozenset("""have has had ever what which does with that this there their about from into your when where were been will would
+could should than then them they these those also only some more most such very just like make made want need spade como cual para pero
+porque sobre este esta esto estos estas tiene tienen hace puede puedo donde cuando desde hasta entre algo alguna alguno quiero necesito
+alguna vez""".split())
+
+
+def relevant_doc_card(card: dict, user_text: str) -> bool:
+    """Round 2026-12-22 (bank E e42): a documentation card is relevant when its title or lines share a content word (4+ letters,
+    compared on its first 5 letters) with the user's question. A question with no content word keeps every card."""
+    words = {w for w in re.findall(r"[a-záéíóúñü]{4,}", (user_text or "").lower()) if w not in _STOP}
+    if not words:
+        return True
+    blob = " ".join([str(card.get("title", "")), *map(str, card.get("lines", []))]).lower()
+    return any(re.search(r"\b" + re.escape(w[:5]), blob) for w in words)
+
+
 def _fmt(v) -> str:
     if isinstance(v, dict):
         return ", ".join(f"{k} {_fmt(x)}" for k, x in v.items())

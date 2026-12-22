@@ -846,6 +846,17 @@ class Agent:
                     self._postprocess(res, asks_spade, user_text)
                     self.messages.append({"role": "assistant", "content": res.text})
                     return res
+                if (failed and call.name in ev.PROPOSAL_TOOLS and self.guards.get("direct_proposal") and self.guards.get("user_values")
+                        and self._provenance_rejected()):
+                    # round 2026-12-22 (bank E F8 r04: 5 refused proposals, 26 s): SPADE asks for the value it could not take from
+                    # the user's words (_harness_v2, RELATIVE_ASK_TEXT); the model does not retry the proposal
+                    for skipped in reply.tool_calls[i + 1:]:
+                        self._tool_message(skipped, {"error": "not executed: SPADE asks the user first"})
+                    self.trace.add("fixed_answer", what="relative_ask_early", text="")
+                    res.text = ""
+                    self._postprocess(res, asks_spade, user_text)
+                    self.messages.append({"role": "assistant", "content": res.text})
+                    return res
                 errors_in_row = errors_in_row + 1 if failed else 0
                 if errors_in_row >= MAX_CONSECUTIVE_ERRORS:
                     for skipped in reply.tool_calls[i + 1:]:
@@ -902,6 +913,13 @@ class Agent:
                            "Never propose with a default in its place.")
                 if hasattr(self, "_turn_calls"):
                     self._turn_calls.pop(key, None)  # once the values are recorded, the same proposal may be made again
+        if not refusal and call.name in ("propose_experiments", "propose_tuning") and self.guards.get("user_values") and self.guards.get("direct_proposal"):
+            rejected = self._provenance_rejected()
+            if rejected:  # round 2026-12-22: never propose with a default in place of a value SPADE could not take from the user
+                refusal = (f"{', '.join(rejected)}: the value you computed from the user's words was rejected (the user did not write "
+                           "that number). Do not propose with a default in its place: ask the user which value they want, quoting their words.")
+                if hasattr(self, "_turn_calls"):
+                    self._turn_calls.pop(key, None)
         if refusal:
             self.trace.add("tool_refused", name=call.name, arguments=call.arguments, reason=refusal)
             return {"error": refusal}, True
@@ -1093,8 +1111,15 @@ class Agent:
             self._postprocess(res, self.guards["nudge_docs"] and self._spade_reference(user_text), user_text)
         else:
             self._plant_cards(res)
+            if not stopped and self.guards.get("direct_proposal") and self.guards.get("spade_answer_cards"):
+                # round 2026-12-22 (bank E e42): documentation cards that share no word with the question are not shown
+                from driveflow.assistant import answer as _answer
+
+                asked = next((m["content"] for m in reversed(self.messages) if m["role"] == "user" and not m["content"].startswith(NOTE_PREFIX)), "")
+                if (getattr(self, "lang", None) or _answer.language(asked)) == "en":
+                    self._drop_offtopic_doc_cards(res, asked)
             if not stopped and self.guards.get("direct_proposal") and self.guards.get("spade_answer_cards") and any(
-                    c.get("tool") in ("search_docs", "explain_spade") for c in res.cards):
+                    c.get("tool") in ("search_docs", "explain_spade") and c.get("lines") for c in res.cards):
                 # round 2026-12-21 (F8 pk08 of bank D): an empty final reply with documentation cards shown points to the
                 # cards in the user's language, not the bilingual "could not produce an answer"
                 from driveflow.assistant import answer
@@ -1113,6 +1138,9 @@ class Agent:
         raw, lang = res.text, (getattr(self, "lang", None) if self.guards.get("language_note") else None) or answer.language(user_text)
         if self._auto_propose(res, lang):
             raw = res.text
+        dropped_all = False
+        if self.guards.get("direct_proposal") and self.guards.get("spade_answer_cards") and lang == "en":
+            dropped_all = self._drop_offtopic_doc_cards(res, user_text)
         doc_cards = [c for c in res.cards if c.get("tool") in ("search_docs", "explain_spade")]
         v2 = self.guards.get("harness_v2")
         spade_mode = self.state.mode in ("question", "undetermined") if v2 else True
@@ -1120,6 +1148,13 @@ class Agent:
                   and (getattr(self, "_theory_q", False) or (_GENERAL.search(raw or "") and not _says_nodoc(raw, self.guards))))
         if theory:  # AI-N55: general background labelled as such is kept whole (the user did not ask about SPADE itself)
             self.trace.add("postprocess", what="theory_answer", raw=raw)
+        elif dropped_all and asks_spade and spade_mode:  # round 2026-12-22 (bank E e42): no card answers the question
+            from driveflow.assistant import feature_match as _fm
+
+            res.text = _fm.NODOC[lang]
+            res.cards.append({"tool": "search_docs", "title": f"No documentation found for: {(user_text or '').strip()[:80]}",
+                              "source": "docs/, README.md", "lines": []})
+            self.trace.add("postprocess", what="offtopic_doc_cards_nodoc", raw=raw, shown=res.text)
         elif self.guards.get("spade_answer_cards") and asks_spade and doc_cards and spade_mode:
             res.text, kept = answer.spade_answer(raw, doc_cards, lang)
             self.trace.add("postprocess", what="spade_answer", raw=raw, kept_sentence=kept)
@@ -1591,6 +1626,40 @@ class Agent:
             self.trace.add("postprocess", what="salvage_rejected_patch", applied=applied)
         return applied
 
+    _PROVENANCE = re.compile(r"^(\S+) = .*the user did not write this quantity")
+
+    def _provenance_rejected(self) -> list:
+        """Round 2026-12-22 (bank E F8): fields whose value the model computed from the user's words and SPADE rejected in this
+        turn (the user did not write that number), still without a value from the user. Only when the user's words hold a
+        relative expression (direct._RELATIVE: "half", "80 %", "1.2 times"); a number the model invented is refused as before."""
+        from driveflow.assistant import direct as _direct
+
+        if not _direct._RELATIVE.search(getattr(self, "_turn_user_text", "") or ""):
+            return []
+        events = self.trace.events[getattr(self, "_turn_event_start", 0):]
+        out: list = []
+        for e in events:
+            if e["kind"] == "tool_result" and e.get("name") == "update_draft" and isinstance(e.get("result"), dict):
+                for err in e["result"].get("errors") or []:
+                    m = self._PROVENANCE.match(str((err or {}).get("error", "")))
+                    if m and m.group(1) not in out:
+                        out.append(m.group(1))
+        d = self.state.draft
+        return [f for f in out if not (f in d.vary or getattr(d.base.get(f) or d.preset.get(f), "origin", None) in ("user", "derived"))]
+
+    def _drop_offtopic_doc_cards(self, res: TurnResult, user_text: str) -> bool:
+        """Round 2026-12-22 (bank E e42): search_docs cards that share no content word with the question are not shown
+        (cards.relevant_doc_card). True when cards were shown and none is left."""
+        from driveflow.assistant import cards as _cards
+
+        docs = [c for c in res.cards if c.get("tool") == "search_docs" and c.get("lines")]
+        off = [c for c in docs if not _cards.relevant_doc_card(c, user_text)]
+        if not off:
+            return False
+        res.cards[:] = [c for c in res.cards if not any(c is o for o in off)]
+        self.trace.add("postprocess", what="offtopic_doc_cards", removed=[c.get("title") for c in off])
+        return len(off) == len(docs) and not any(c.get("tool") == "explain_spade" for c in res.cards)
+
     def _proposed_this_turn(self) -> bool:
         events = self.trace.events[getattr(self, "_turn_event_start", 0):]
         return any(e["kind"] == "tool_result" and e.get("name") == "propose_experiments" and isinstance(e.get("result"), dict)
@@ -1622,7 +1691,7 @@ class Agent:
         res.text, n_reason = gr.strip_reasoning(res.text)
         if n_reason:
             self.trace.add("postprocess", what="strip_reasoning", raw=before, removed=n_reason, shown=res.text)
-        if not any(e.get("what") == "spade_answer" for e in events if e["kind"] == "postprocess"):
+        if not any(e.get("what") in ("spade_answer", "offtopic_doc_cards_nodoc") for e in events if e["kind"] == "postprocess"):
             before = res.text
             res.text, new_cards, removed = gr.bound_capabilities(res.text, tool_events, lang)
             if removed:
@@ -1662,6 +1731,17 @@ class Agent:
             uv_tail = gr.USER_VALUES_TEXT[lang].format(vals=", ".join(missing), pl="n" if len(missing) > 1 else "")
             res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + uv_tail
             self.trace.add("postprocess", what="user_values", raw=before, missing=missing, shown=res.text)
+        rejected = (self._provenance_rejected() if self.guards.get("user_values") and self.guards.get("direct_proposal")
+                    and self.state.mode in ("configuration", "objective") and not self._proposed_this_turn() else [])
+        if rejected:
+            from driveflow.assistant import field_names as _fn
+
+            phrase = gr.relative_phrase(getattr(self, "_turn_user_text", "") or user_text or "")
+            if phrase and "?" not in res.text and "¿" not in res.text:  # the model's own question is kept
+                before = res.text
+                fields = ", ".join(_fn.label(f, lang, unit=True) for f in rejected)
+                res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + gr.RELATIVE_ASK_TEXT[lang].format(phrase=phrase, fields=fields)
+                self.trace.add("postprocess", what="relative_ask", raw=before, fields=rejected, shown=res.text)
         if block and block["kind"] == "ambiguous" and self.state.proposal is None:
             before = res.text
             res.text = gr.AMBIGUOUS_TEXT[lang].format(q=block["quantity"])

@@ -287,6 +287,27 @@ def unaccounted_values(text: str, draft) -> list:
     return out
 
 
+#: round 2026-12-22 (bank E F8 relative_values): the model computed a value from the user's words ("half its rated speed"),
+#: SPADE rejected it (the user did not write that number) and the field is still unset: SPADE asks, quoting the user's words
+RELATIVE_ASK_TEXT = {"es": "No registré «{phrase}» como valor: SPADE no calcula valores a partir de una descripción. ¿Qué {fields} quieres? Dame el número con su unidad.",
+                     "en": "I did not record \u201c{phrase}\u201d as a value: SPADE does not compute values from a description. Which {fields} do you want? Give the number with its unit."}
+
+
+def relative_phrase(text: str) -> str:
+    """The user's words around the first relative expression (direct._RELATIVE): up to 3 words before and 4 after."""
+    from driveflow.assistant import direct
+
+    t = " ".join((text or "").split())
+    m = direct._RELATIVE.search(t)
+    if not m:
+        return t.strip(" .,;!")
+    start = t.rfind(" ", 0, m.start()) + 1  # whole words
+    end = t.find(" ", m.end())
+    end = len(t) if end < 0 else end
+    words = t[:start].split()[-3:] + [t[start:end]] + t[end:].split()[:4]
+    return " ".join(words).strip(" .,;!")
+
+
 USER_VALUES_TEXT = {"es": "No usé {vals} de tu pedido. ¿A qué corresponde{pl} o qué valor prefieres?",
                     "en": "I did not use {vals} from your request. What does it refer to, or which value do you prefer?"}
 

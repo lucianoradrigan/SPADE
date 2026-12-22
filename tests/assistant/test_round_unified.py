@@ -396,3 +396,61 @@ def test_an_empty_final_reply_with_documentation_cards_points_to_the_cards_in_th
     a = agent(reply("", call("search_docs", query="experiment runs page")), reply(""), reply(""), reply(""))
     res = turn(a, "where do I look at the list of the runs I made before")
     assert res.text == answer.CARD_ONLY["en"] and any(c.get("tool") == "search_docs" for c in res.cards)
+
+
+# --- round 2026-12-22 (bank E causes; phrasings written for these tests) ----------------------------------------------------
+@pytest.mark.direct_proposal
+def test_a_relative_request_whose_computed_value_is_rejected_is_asked_not_proposed_with_a_default():
+    ops = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set_controller", "controller_type": "PI"},
+           {"op": "set", "field": "omega_ref_rad_s", "value": 75, "unit": "rad/s", "origin": "user"}]  # computed, not written
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)),
+              reply("", call("update_draft", ops=ops[:2])), reply("", call("propose_experiments")),
+              reply("", call("propose_experiments")), reply("", call("propose_experiments")))
+    res = turn(a, "put the stock DC motor with PI at a quarter of its rated speed")
+    assert a.state.proposal is None and not launches(a)
+    assert "quarter of its rated speed" in res.text and "?" in res.text
+    assert res.model_calls == 3  # the turn ends at the first refused proposal
+    assert any(e.get("what") == "relative_ask_early" for e in kinds(a, "fixed_answer"))
+
+
+@pytest.mark.direct_proposal
+def test_the_model_question_about_a_relative_value_is_kept():
+    ops = [{"op": "set_plant", "plant": "dc_perm_ex_v2"},
+           {"op": "set", "field": "omega_ref_rad_s", "value": 75, "unit": "rad/s", "origin": "user"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)),
+              reply("A quarter of the rated 300 rad/s would be 75 rad/s. Do you want 75 rad/s?"), reply("A quarter of the rated 300 rad/s would be 75 rad/s. Do you want 75 rad/s?"), reply("A quarter of the rated 300 rad/s would be 75 rad/s. Do you want 75 rad/s?"), reply("A quarter of the rated 300 rad/s would be 75 rad/s. Do you want 75 rad/s?"))
+    res = turn(a, "put the stock DC motor with PI at a quarter of its rated speed")
+    assert res.text.count("?") == 1 and "SPADE does not compute" not in res.text and a.state.proposal is None
+
+
+def test_relative_phrase_quotes_whole_words_around_the_expression():
+    assert guardrails.relative_phrase("Set the buck with PI at twice the default output, please.") == "with PI at twice the default output, please"
+    assert guardrails.relative_phrase("pon el motor DC a la mitad de su par nominal.") == "DC a la mitad de su par nominal"
+
+
+def test_a_documentation_card_is_relevant_only_when_it_shares_a_word_with_the_question():
+    from driveflow.assistant import cards
+
+    card = {"tool": "search_docs", "title": "Repository layout", "lines": ["src/driveflow/sim physics models, vibration synthesis"]}
+    assert not cards.relevant_doc_card(card, "did a licensed PLECS copy ever generate these figures?")
+    assert cards.relevant_doc_card(card, "which physics models does it include?")
+    assert cards.relevant_doc_card(card, "is it?")  # no content word: kept
+
+
+@pytest.mark.direct_proposal
+def test_an_empty_final_reply_drops_documentation_cards_off_the_question():
+    from driveflow.assistant import answer
+
+    a = agent(reply("", call("search_docs", query="repository layout")), reply(""), reply(""), reply(""))
+    res = turn(a, "did a licensed PLECS copy ever generate these figures")
+    assert res.text != answer.CARD_ONLY["en"]
+    assert not any(c.get("tool") == "search_docs" and c.get("lines") and not __import__("driveflow.assistant.cards", fromlist=["x"]).relevant_doc_card(
+        c, "did a licensed PLECS copy ever generate these figures") for c in res.cards)
+
+
+@pytest.mark.direct_proposal
+@pytest.mark.parametrize("text", ["quiero el motor de continua a 95 rad/s con PI durante medio segundo",
+                                  "I need the DC motor spinning at 95 rad/s with PI for 0.4 s"])
+def test_a_request_with_values_said_as_need_or_want_is_direct(text):
+    ops = direct.plan(text, SessionState())
+    assert ops and ops[0] == {"op": "set_plant", "plant": "dc_perm_ex_v2"}

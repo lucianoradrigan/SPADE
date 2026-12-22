@@ -22,7 +22,9 @@ _VERB = re.compile(r"\b(simul[aá]\w*|simulate\w*|simulation|corre|correr|c[oó]
 #: "… y muéstrame cómo responde" / "… and show me how it responds": asks for the result of the run, not a how-question
 _SHOW_RESULT = re.compile(r"\b(y\s+)?(mu[eé]strame|dime|ens[eé][ñn]ame|and\s+show\s+me|and\s+tell\s+me|show\s+me|tell\s+me)\s+(c[oó]mo|how)\s+"
                           r"(responde|reacciona|se\s+comporta|queda|it\s+responds|it\s+reacts|it\s+behaves|it\s+does)\b", re.I)
-_SEE = re.compile(r"\b(ver|see|watch|mirar)\b", re.I)
+#: round 2026-12-22 (bank E e39): "necesito el motor … girando a 110 rad/s" / "I need the DC motor spinning at …": a request
+#: with values, like "quiero ver"; still only with a quantity and no question word (_NOT_DIRECT)
+_SEE = re.compile(r"\b(ver|see|watch|mirar|necesito|quiero|need|want|girando|spinning)\b", re.I)
 _NOT_DIRECT = re.compile(
     r"\?|¿|\b(por qu[eé]|why|expl[ií]ca\w*|explain\w*|c[oó]mo|how|qu[eé] es|what is|compar\w*|versus|vs\.?|barrido|sweep|"
     r"var[ií]a\w*|vary|varying|sintoniz\w*|tune|tuning|optimi\w*|objetivo|objective|cada|every|entre|between|desde|from|"
