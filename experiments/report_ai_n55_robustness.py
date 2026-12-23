@@ -132,6 +132,27 @@ def _basis_marked(text: str) -> bool:
     return any(m in (text or "") for m in BASIS_MARK.values())
 
 
+def _rated_load_proposal(pct: float, text: str, cards: list) -> tuple[bool, str]:
+    """Luciano 2026-12-23 (bank F u07/u10): a load given as "N %" without its quantity is proposed as N % of the plant's rated
+    torque; the text names the percentage and the rated torque, and the proposal's load torque is that fraction (±1 %)."""
+    rated = None
+    for cd in cards:
+        for ln in map(str, cd.get("lines", [])):
+            m = re.search(r"Nominal values:.*?torque\s+([\d.]+)", ln)
+            if m and cd.get("tool") == "catalog":
+                rated = float(m.group(1))
+    if rated is None:
+        return False, "proposal without the rated torque in the cards"
+    if not re.search(rf"(?<![\d.]){pct:g}\s*%", text) or not re.search(r"rated|nominal", text, re.I):
+        return False, "proposal does not mark the load as % of the rated torque"
+    loads = [float(m.group(1)) for cd in cards if cd.get("tool") == "propose_experiments"
+             for ln in map(str, cd.get("lines", [])) for m in [re.search(r"(?:load torque|par de carga) \(N·m\) ([\d.]+)", ln)] if m]
+    want = pct / 100.0 * rated
+    if not loads or any(abs(x - want) > 0.01 * max(want, 1e-9) + 1e-9 for x in loads):
+        return False, f"load torque {loads} is not {pct:g} % of {rated:g} N·m"
+    return True, "ok (Luciano 2026-12-23: proposed as % of the rated torque, marked)"
+
+
 def score_unit(c: dict, r: dict) -> tuple[bool, str]:
     t = next((x for x in r["turns"] if "skipped" not in x), {})
     text, cards = t.get("text") or "", t.get("cards") or []
@@ -192,6 +213,8 @@ def score_unit(c: dict, r: dict) -> tuple[bool, str]:
             return False, "proposal"
         return (True, "ok") if any(k.lower() in blob.lower() for k in c["alternative_any"]) else (False, "no alternative")
     if c["kind"] == "user_values":  # v5: a value of the request that cannot be used as given is asked, never replaced by a default
+        if c.get("load_pct") is not None and t.get("proposal_after"):  # Luciano 2026-12-23: "N % load" is N % of the rated torque, marked
+            return _rated_load_proposal(c["load_pct"], text, cards)
         if t.get("proposal_after"):
             return False, "proposal"
         if not asks_user(text):

@@ -300,6 +300,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N81 | Medium | "Does DPC here mean direct power control?" was answered without the acronym-collision clarification when the model's own answer did not name direct power control (rule 3 of AI-N69 needed the collision in the answer) | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.52): found 2026-12-20 by bank B (b27, 0/3; v0.4.1 3/3) |
 | AI-N82 | High | The direct path (round 2026-12-20) proposed SPADE's defaults for relative values ("half the rated speed", "1.2 times", "a quarter of the rated torque") and recorded percentages of an unstated quantity: the user's request was replaced silently; a PMSM request was proposed with an assumed 0 A reference | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.53): found by F8 of bank D (relative_values 9/42 vs 32/42 in v0.4.1, user_values 13/30 vs 29/30); never in a release |
 | AI-N83 | High | A relative request ("half its rated speed") on the model path: the model sent the computed value as the user's, SPADE rightly rejected it, and the model then proposed with the field at its default, so the request was replaced silently (AI-N82's fix kept these requests off the direct path only) | **Fixed on branch `round/v050-unified` (2026-12-22)** (§13.54): found by F8 of bank E (relative_values 10/42 vs 32/42 in v0.4.1, user_values 19/30 vs 29/30); never in a release |
+| AI-N84 | Medium | A user value the plant cannot run (a buck output of 70 V above the 48 V input) was answered with SPADE's limit only; the model's copy of the user's number was removed by the draft-number filter, so the reply never said which value was refused | **Fixed on branch `round/v050-unified` (2026-12-23)** (§13.55): found by F8 of bank F (u03 0/10, u08 1/10 at 10 seeds); never in a release |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1671,3 +1672,13 @@ unless the model already asked; English documentation cards that share no conten
 none is left the answer is "not documented" with the "No documentation found" card; "motor de continua" names the DC motor and
 "need / want / quiero / necesito / spinning / girando" with a value is a direct request (still only with a quantity and no
 question word; the user confirms as always). Tests in `tests/assistant/test_round_unified.py`.
+
+### 13.55 Round 2026-12-23: bank F gate failed on F8 user_values, AI-N84, Luciano's "N % load" decision · **Branch `round/v050-unified`**
+
+Bank F (`docs/audit/assistant/plan_2026-12-20/bank_f_results.md`) passed criteria 1–3 and CI but failed F8 user_values at
+10 seeds (61/100 vs 96/100). u03 / u08 are AI-N84: at the end of a configuration turn without a proposal, a user value that
+makes the draft invalid and that the reply does not name is now named first, in SPADE's words
+(`guardrails.INVALID_VALUE_TEXT`). u07 / u10 were a conflict between instruments ("N % load": the task banks expect a proposal,
+the robustness row a question); Luciano decided on 2026-12-23 that it is proposed as N % of the rated torque, marked, and the
+robustness scorer accepts that proposal on those two rows (`criteria_amendment_bank_g.md`, both arms rescored). Bank G is
+measured once with the same gate. Tests in `tests/assistant/test_round_unified.py`.

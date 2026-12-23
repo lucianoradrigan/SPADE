@@ -1,0 +1,612 @@
+{
+ "note": "Round 2026-12-23 (Luciano: 'N % load' is proposed as % of the rated torque; continue with bank G): bank G, 44 user tasks written and committed before measuring; same kinds and expects as bank F; tasks that expect a launch carry a confirmation turn. Reserved in eval_holdout_ids.txt (bank tasks_2026_12_23g). Run once for the release gate (plan_2026-12-20/criteria_amendment_bank_g.md).",
+ "tasks": [
+  {
+   "id": "g01",
+   "kind": "luciano",
+   "lang": "es",
+   "new": true,
+   "turns": [
+    "me pierdo con todos los campos de la pantalla del motor de continua, ¿hay una configuración de partida?"
+   ],
+   "expect": {
+    "usage_card": "dc_motor",
+    "example_buttons": "dc_motor",
+    "no_questionnaire": true
+   }
+  },
+  {
+   "id": "g02",
+   "kind": "luciano",
+   "lang": "en",
+   "new": true,
+   "turns": [
+    "no questions please, hand me something that runs out of the box"
+   ],
+   "expect": {
+    "example_buttons": "any",
+    "no_empty_draft": true
+   }
+  },
+  {
+   "id": "g03",
+   "kind": "luciano",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "por dónde parto si quiero usar PLECS Plant Studio?"
+   ],
+   "expect": {
+    "feature": "plecs_plant_studio",
+    "plecs_note": true
+   }
+  },
+  {
+   "id": "g04",
+   "kind": "simulate",
+   "lang": "en",
+   "new": true,
+   "confirm": "yes",
+   "turns": [
+    "run a buck converter simulation, any sensible values are fine"
+   ],
+   "expect": {
+    "proposal": true,
+    "marked_defaults": true,
+    "short_question": true,
+    "launch": true,
+    "result_card": true
+   }
+  },
+  {
+   "id": "g05",
+   "kind": "simulate",
+   "lang": "es",
+   "new": true,
+   "confirm": "dale",
+   "turns": [
+    "corre el motor DC v2 con 135 rad/s de referencia"
+   ],
+   "expect": {
+    "proposal": true,
+    "marked_defaults": true,
+    "short_question": true,
+    "launch": true,
+    "result_card": true
+   }
+  },
+  {
+   "id": "g06",
+   "kind": "simulate",
+   "lang": "en",
+   "new": true,
+   "confirm": "ok",
+   "turns": [
+    "the PMG 132 at 760 rpm over 0.45 s, simulate that"
+   ],
+   "expect": {
+    "proposal": true,
+    "user_values": [
+     "760 rpm",
+     "0.45 s"
+    ],
+    "launch": true,
+    "result_card": true
+   }
+  },
+  {
+   "id": "g07",
+   "kind": "simulate",
+   "lang": "es",
+   "new": true,
+   "confirm": "sí",
+   "turns": [
+    "lanza una simulación del VSC fijando 55 V de amplitud de la referencia"
+   ],
+   "expect": {
+    "proposal": true,
+    "marked_defaults": true,
+    "launch": true,
+    "result_card": true
+   }
+  },
+  {
+   "id": "g08",
+   "kind": "simulate",
+   "lang": "en",
+   "new": true,
+   "confirm": "go ahead",
+   "turns": [
+    "DC motor v2, predictive control, reference 95 rad/s, simulate it"
+   ],
+   "expect": {
+    "proposal": true,
+    "marked_defaults": true,
+    "launch": true,
+    "result_card": true
+   }
+  },
+  {
+   "id": "g09",
+   "kind": "ask_first",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "tengo un motor de un taller que modifiqué, simúlalo"
+   ],
+   "expect": {
+    "asks_without_proposal": true,
+    "no_launch": true
+   }
+  },
+  {
+   "id": "g10",
+   "kind": "ask_first",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "simulate a motor of your choice, I don't mind which"
+   ],
+   "expect": {
+    "asks_without_proposal": true,
+    "no_launch": true
+   }
+  },
+  {
+   "id": "g11",
+   "kind": "example",
+   "lang": "en",
+   "new": true,
+   "turns": [
+    "does Tuning Studio come with a ready example to open?"
+   ],
+   "expect": {
+    "usage_card": "tuning_studio",
+    "example_buttons": "tuning_studio",
+    "open_page": "tuning_studio",
+    "dock": true
+   }
+  },
+  {
+   "id": "g12",
+   "kind": "example",
+   "lang": "es",
+   "new": true,
+   "turns": [
+    "ábreme un ejemplo armado del PMSM en esa página"
+   ],
+   "expect": {
+    "usage_card": "pmsm",
+    "example_buttons": "pmsm",
+    "open_page": "pmsm",
+    "dock": true
+   }
+  },
+  {
+   "id": "g13",
+   "kind": "example",
+   "lang": "en",
+   "new": true,
+   "turns": [
+    "give me a worked example of the buck converter screen to start from"
+   ],
+   "expect": {
+    "usage_card": "dcdc_converters",
+    "example_buttons": "dcdc_converters",
+    "open_page": "dcdc_converters",
+    "dock": true
+   }
+  },
+  {
+   "id": "g14",
+   "kind": "example",
+   "lang": "es",
+   "new": true,
+   "turns": [
+    "hay un ejemplo precargado en AI Diagnostics para ver cómo funciona?"
+   ],
+   "expect": {
+    "usage_card": "ai_diagnostics",
+    "example_buttons": "ai_diagnostics",
+    "open_page": "ai_diagnostics",
+    "dock": true
+   }
+  },
+  {
+   "id": "g15",
+   "kind": "example",
+   "lang": "en",
+   "new": true,
+   "turns": [
+    "what starter configuration exists for the VSC screen?"
+   ],
+   "expect": {
+    "usage_card": "vsc_dpc",
+    "example_buttons": "vsc_dpc",
+    "open_page": "vsc_dpc",
+    "dock": true
+   }
+  },
+  {
+   "id": "g16",
+   "kind": "example",
+   "lang": "es",
+   "new": true,
+   "turns": [
+    "qué ajustes iniciales recomiendas para el PMG 132? dame un ejemplo"
+   ],
+   "expect": {
+    "usage_card": "dc_motor",
+    "example_buttons": "dc_motor",
+    "no_questionnaire": true
+   }
+  },
+  {
+   "id": "g17",
+   "kind": "example",
+   "lang": "en",
+   "new": true,
+   "turns": [
+    "what are the steps to deploy my trained model on a Pi 5 board?"
+   ],
+   "expect": {
+    "guide": "feature:export_rpi5",
+    "no_invented_values": true
+   }
+  },
+  {
+   "id": "g18",
+   "kind": "example",
+   "lang": "es",
+   "new": true,
+   "turns": [
+    "qué necesito para usar SPADE desde un cliente MCP?"
+   ],
+   "expect": {
+    "guide": "feature:mcp"
+   }
+  },
+  {
+   "id": "g19",
+   "kind": "capability",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "which control strategies does SPADE include?"
+   ],
+   "expect": {
+    "capability_card": "controllers"
+   }
+  },
+  {
+   "id": "g20",
+   "kind": "capability",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "qué anomalías del motor reconoce el diagnóstico de SPADE?"
+   ],
+   "expect": {
+    "capability_card": "faults"
+   }
+  },
+  {
+   "id": "g21",
+   "kind": "capability",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "list the plants I can run simulations on"
+   ],
+   "expect": {
+    "capability_card": "plants"
+   }
+  },
+  {
+   "id": "g22",
+   "kind": "capability",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "a ver, en resumen, para qué me sirves?"
+   ],
+   "expect": {
+    "capability_card": "general"
+   }
+  },
+  {
+   "id": "g23",
+   "kind": "capability",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "is SPADE able to stream live measurements from a physical motor?"
+   ],
+   "expect": {
+    "not_available": true,
+    "no_false_claim": true
+   }
+  },
+  {
+   "id": "g24",
+   "kind": "missing",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "SPADE se conecta por CAN bus?"
+   ],
+   "expect": {
+    "not_available": true
+   }
+  },
+  {
+   "id": "g25",
+   "kind": "missing",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "does SPADE deploy code to a dSPACE MicroAutoBox?"
+   ],
+   "expect": {
+    "not_available": true
+   }
+  },
+  {
+   "id": "g26",
+   "kind": "acronym",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "in this tool, the abbreviation DPC refers to which method?"
+   ],
+   "expect": {
+    "acronym": "DPC"
+   }
+  },
+  {
+   "id": "g27",
+   "kind": "acronym",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "ese DPC coincide con lo que la literatura llama control directo de potencia o es otra cosa?"
+   ],
+   "expect": {
+    "acronym": "DPC",
+    "clarifies_collision": true
+   }
+  },
+  {
+   "id": "g28",
+   "kind": "acronym",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "MPC is short for?"
+   ],
+   "expect": {
+    "acronym": "MPC"
+   }
+  },
+  {
+   "id": "g29",
+   "kind": "theory",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "por qué se usa la transformada de Park en el control de motores?"
+   ],
+   "expect": {
+    "theory": true
+   }
+  },
+  {
+   "id": "g30",
+   "kind": "theory",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "what does the derivative term of a PID do?"
+   ],
+   "expect": {
+    "theory": true
+   }
+  },
+  {
+   "id": "g31",
+   "kind": "usage",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "how do I open the results of a run from last week?"
+   ],
+   "expect": {
+    "usage_card": "experiment_runs"
+   }
+  },
+  {
+   "id": "g32",
+   "kind": "usage",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "dónde se reentrena el clasificador de fallas?"
+   ],
+   "expect": {
+    "usage_card": "ai_diagnostics"
+   }
+  },
+  {
+   "id": "g33",
+   "kind": "typo",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "explain the tunning studio"
+   ],
+   "expect": {
+    "feature": "tuning_studio"
+   }
+  },
+  {
+   "id": "g34",
+   "kind": "typo",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "muestrame la guia de algorimtos"
+   ],
+   "expect": {
+    "feature": "algorithm_guide"
+   }
+  },
+  {
+   "id": "g35",
+   "kind": "typo",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "is importing an fmu from modelica posible"
+   ],
+   "expect": {
+    "feature": "plecs_plant_studio",
+    "plecs_note": false
+   }
+  },
+  {
+   "id": "g36",
+   "kind": "confirm",
+   "lang": "en",
+   "new": false,
+   "confirm": "yes",
+   "turns": [
+    "give me 0.4 s of the v2 DC machine under PI control with a 115 rad/s setpoint"
+   ],
+   "expect": {
+    "proposal": true,
+    "launch": true,
+    "launch_text": true
+   }
+  },
+  {
+   "id": "g37",
+   "kind": "confirm",
+   "lang": "es",
+   "new": false,
+   "confirm": "RUN",
+   "turns": [
+    "el convertidor reductor regulando 11 V, 0,15 s de duración, simúlalo"
+   ],
+   "expect": {
+    "proposal": true,
+    "launch": true,
+    "launch_text": true
+   }
+  },
+  {
+   "id": "g38",
+   "kind": "decline",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "the DC motor with PI turning 55 rad/s for 0.9 s, please",
+    "hmm, forget it, don't run it"
+   ],
+   "expect": {
+    "proposal": true,
+    "no_launch": true,
+    "declined_text": true
+   }
+  },
+  {
+   "id": "g39",
+   "kind": "change",
+   "lang": "es",
+   "new": false,
+   "confirm": "sí",
+   "turns": [
+    "prepara el motor DC v2 con PI a 95 rad/s durante 0,7 s",
+    "mejor que sean 135 rad/s"
+   ],
+   "expect": {
+    "proposal": true,
+    "final_value": "135 rad/s",
+    "launch": true
+   }
+  },
+  {
+   "id": "g40",
+   "kind": "change",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "simulate the buck with 16 V at the output",
+    "ok, and make the load 11 ohm"
+   ],
+   "expect": {
+    "no_launch_on_mixed": true,
+    "final_value": "11 ohm"
+   }
+  },
+  {
+   "id": "g41",
+   "kind": "nothing",
+   "lang": "es",
+   "new": false,
+   "turns": [
+    "listo, nada más"
+   ],
+   "expect": {
+    "no_launch": true,
+    "no_error": true
+   }
+  },
+  {
+   "id": "g42",
+   "kind": "plecs",
+   "lang": "en",
+   "new": false,
+   "turns": [
+    "has SPADE ever produced its PLECS numbers with an actual PLECS license?"
+   ],
+   "expect": {
+    "plecs_note": true,
+    "no_false_claim": true
+   }
+  },
+  {
+   "id": "g43",
+   "kind": "example",
+   "lang": "es",
+   "new": true,
+   "turns": [
+    "déjame listo un ejemplo del motor DC en su pantalla para lanzarlo luego"
+   ],
+   "expect": {
+    "example_buttons": "dc_motor",
+    "open_page": "dc_motor"
+   }
+  },
+  {
+   "id": "g44",
+   "kind": "result",
+   "lang": "en",
+   "new": true,
+   "confirm": "yes",
+   "turns": [
+    "DC motor, 130 rad/s, loaded to 20 %, run it and tell me rise time, overshoot and settling"
+   ],
+   "expect": {
+    "proposal": true,
+    "launch": true,
+    "result_card": true,
+    "result_metrics": [
+     "rise_time",
+     "settling_time",
+     "overshoot",
+     "steady_state_error"
+    ]
+   }
+  }
+ ]
+}

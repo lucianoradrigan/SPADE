@@ -1660,6 +1660,26 @@ class Agent:
         self.trace.add("postprocess", what="offtopic_doc_cards", removed=[c.get("title") for c in off])
         return len(off) == len(docs) and not any(c.get("tool") == "explain_spade" for c in res.cards)
 
+    def _invalid_user_values(self, text: str) -> list:
+        """(field, "70 V") for each value the user gave that makes the draft invalid and that the reply does not name."""
+        import re as _re
+
+        try:
+            invalid = self.state.draft.status().get("invalid") or []
+        except Exception:  # noqa: BLE001 - the status is informative here; the turn's text stays as it is
+            return []
+        out = []
+        for name, v in getattr(self.state.draft, "base", {}).items():
+            if v.origin != "user" or not isinstance(v.value, (int, float)) or isinstance(v.value, bool):
+                continue
+            if not any(_re.search(rf"\b{_re.escape(name)}\b", str(e.get("error", ""))) for e in invalid):
+                continue
+            num = f"{v.value:g}"
+            if _re.search(rf"(?<![\d.,]){_re.escape(num)}(?![\d])", text or ""):
+                continue
+            out.append((name, f"{num} {v.unit}".strip() if v.unit else num))
+        return out
+
     def _proposed_this_turn(self) -> bool:
         events = self.trace.events[getattr(self, "_turn_event_start", 0):]
         return any(e["kind"] == "tool_result" and e.get("name") == "propose_experiments" and isinstance(e.get("result"), dict)
@@ -1742,6 +1762,17 @@ class Agent:
                 fields = ", ".join(_fn.label(f, lang, unit=True) for f in rejected)
                 res.text = (res.text.rstrip() + "\n\n" if res.text.strip() else "") + gr.RELATIVE_ASK_TEXT[lang].format(phrase=phrase, fields=fields)
                 self.trace.add("postprocess", what="relative_ask", raw=before, fields=rejected, shown=res.text)
+        invalid = (self._invalid_user_values(res.text) if self.guards.get("user_values") and self.guards.get("direct_proposal")
+                   and self.state.mode in ("configuration", "objective") and not self._proposed_this_turn() else [])
+        if invalid:  # round 2026-12-23 (bank F u03/u08): the user's own value is named, not only SPADE's limit
+            from driveflow.assistant import field_names as _fn
+
+            before = res.text
+            lead = " ".join(gr.INVALID_VALUE_TEXT[lang].format(val=v, field=_fn.label(f, lang, unit=False)) for f, v in invalid)
+            res.text = lead + ("\n\n" + res.text.strip() if res.text.strip() else "")
+            if "?" not in res.text:
+                res.text += "\n\n" + gr.INVALID_VALUE_ASK[lang]
+            self.trace.add("postprocess", what="invalid_user_value", raw=before, fields=[f for f, _ in invalid], shown=res.text)
         if block and block["kind"] == "ambiguous" and self.state.proposal is None:
             before = res.text
             res.text = gr.AMBIGUOUS_TEXT[lang].format(q=block["quantity"])

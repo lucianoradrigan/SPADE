@@ -1,5 +1,5 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 2026 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8, tasks_2026_12_19, tasks_2026_12_20, tasks_2026_12_21, tasks_2026_12_21d, tasks_2026_12_21e, tasks_2026_12_22f
+# 2026 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8, tasks_2026_12_19, tasks_2026_12_20, tasks_2026_12_21, tasks_2026_12_21d, tasks_2026_12_21e, tasks_2026_12_22f, tasks_2026_12_23g
 # Round 2026-12-18 T2.5 (added 2026-12-18): the 20 realistic conversations, one line per user turn (bank conversations_2026_12)
 # Hotfix v0.4.1 H5 (added 2026-12-18): the 60-question sample of the coverage matrix (bank coverage_v041, tests/assistant/coverage/sample_ids.json)
 # Hotfix v0.4.1 H7.3 (added 2026-12-18): the 10 new conversations, one line per user turn except bare confirmations (bank conversations_v041, docs/audit/assistant/hotfix_v041/h7_conversations.json)
@@ -9,6 +9,7 @@
 # Round 2026-12-21, option B (added 2026-12-21): bank D, 44 user tasks, one line per user turn except bare confirmations (bank tasks_2026_12_21d, tests/assistant/tasks/tasks_d.json)
 # Round 2026-12-21, bank E (added 2026-12-21): 44 user tasks after the bank D fixes, one line per user turn except bare confirmations (bank tasks_2026_12_21e, tests/assistant/tasks/tasks_e.json)
 # Round 2026-12-22, bank F (added 2026-12-22): 44 user tasks after the bank E fixes, one line per user turn except bare confirmations (bank tasks_2026_12_22f, tests/assistant/tasks/tasks_f.json)
+# Round 2026-12-23, bank G (added 2026-12-23): 44 user tasks after the bank F fixes, one line per user turn except bare confirmations (bank tasks_2026_12_23g, tests/assistant/tasks/tasks_g.json)
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -2223,3 +2224,50 @@ tasks_2026_12_22f	f41-t1	bueno ya
 tasks_2026_12_22f	f42-t1	were SPADE's PLECS results ever obtained with a real licensed PLECS?
 tasks_2026_12_22f	f43-t1	prepárame un caso del motor DC en su página para correrlo después
 tasks_2026_12_22f	f44-t1	simulate the DC motor at 140 rad/s with 30 % load and give me the step response
+tasks_2026_12_23g	g01-t1	me pierdo con todos los campos de la pantalla del motor de continua, ¿hay una configuración de partida?
+tasks_2026_12_23g	g02-t1	no questions please, hand me something that runs out of the box
+tasks_2026_12_23g	g03-t1	por dónde parto si quiero usar PLECS Plant Studio?
+tasks_2026_12_23g	g04-t1	run a buck converter simulation, any sensible values are fine
+tasks_2026_12_23g	g05-t1	corre el motor DC v2 con 135 rad/s de referencia
+tasks_2026_12_23g	g06-t1	the PMG 132 at 760 rpm over 0.45 s, simulate that
+tasks_2026_12_23g	g07-t1	lanza una simulación del VSC fijando 55 V de amplitud de la referencia
+tasks_2026_12_23g	g08-t1	DC motor v2, predictive control, reference 95 rad/s, simulate it
+tasks_2026_12_23g	g09-t1	tengo un motor de un taller que modifiqué, simúlalo
+tasks_2026_12_23g	g10-t1	simulate a motor of your choice, I don't mind which
+tasks_2026_12_23g	g11-t1	does Tuning Studio come with a ready example to open?
+tasks_2026_12_23g	g12-t1	ábreme un ejemplo armado del PMSM en esa página
+tasks_2026_12_23g	g13-t1	give me a worked example of the buck converter screen to start from
+tasks_2026_12_23g	g14-t1	hay un ejemplo precargado en AI Diagnostics para ver cómo funciona?
+tasks_2026_12_23g	g15-t1	what starter configuration exists for the VSC screen?
+tasks_2026_12_23g	g16-t1	qué ajustes iniciales recomiendas para el PMG 132? dame un ejemplo
+tasks_2026_12_23g	g17-t1	what are the steps to deploy my trained model on a Pi 5 board?
+tasks_2026_12_23g	g18-t1	qué necesito para usar SPADE desde un cliente MCP?
+tasks_2026_12_23g	g19-t1	which control strategies does SPADE include?
+tasks_2026_12_23g	g20-t1	qué anomalías del motor reconoce el diagnóstico de SPADE?
+tasks_2026_12_23g	g21-t1	list the plants I can run simulations on
+tasks_2026_12_23g	g22-t1	a ver, en resumen, para qué me sirves?
+tasks_2026_12_23g	g23-t1	is SPADE able to stream live measurements from a physical motor?
+tasks_2026_12_23g	g24-t1	SPADE se conecta por CAN bus?
+tasks_2026_12_23g	g25-t1	does SPADE deploy code to a dSPACE MicroAutoBox?
+tasks_2026_12_23g	g26-t1	in this tool, the abbreviation DPC refers to which method?
+tasks_2026_12_23g	g27-t1	ese DPC coincide con lo que la literatura llama control directo de potencia o es otra cosa?
+tasks_2026_12_23g	g28-t1	MPC is short for?
+tasks_2026_12_23g	g29-t1	por qué se usa la transformada de Park en el control de motores?
+tasks_2026_12_23g	g30-t1	what does the derivative term of a PID do?
+tasks_2026_12_23g	g31-t1	how do I open the results of a run from last week?
+tasks_2026_12_23g	g32-t1	dónde se reentrena el clasificador de fallas?
+tasks_2026_12_23g	g33-t1	explain the tunning studio
+tasks_2026_12_23g	g34-t1	muestrame la guia de algorimtos
+tasks_2026_12_23g	g35-t1	is importing an fmu from modelica posible
+tasks_2026_12_23g	g36-t1	give me 0.4 s of the v2 DC machine under PI control with a 115 rad/s setpoint
+tasks_2026_12_23g	g37-t1	el convertidor reductor regulando 11 V, 0,15 s de duración, simúlalo
+tasks_2026_12_23g	g38-t1	the DC motor with PI turning 55 rad/s for 0.9 s, please
+tasks_2026_12_23g	g38-t2	hmm, forget it, don't run it
+tasks_2026_12_23g	g39-t1	prepara el motor DC v2 con PI a 95 rad/s durante 0,7 s
+tasks_2026_12_23g	g39-t2	mejor que sean 135 rad/s
+tasks_2026_12_23g	g40-t1	simulate the buck with 16 V at the output
+tasks_2026_12_23g	g40-t2	ok, and make the load 11 ohm
+tasks_2026_12_23g	g41-t1	listo, nada más
+tasks_2026_12_23g	g42-t1	has SPADE ever produced its PLECS numbers with an actual PLECS license?
+tasks_2026_12_23g	g43-t1	déjame listo un ejemplo del motor DC en su pantalla para lanzarlo luego
+tasks_2026_12_23g	g44-t1	DC motor, 130 rad/s, loaded to 20 %, run it and tell me rise time, overshoot and settling

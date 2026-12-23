@@ -953,7 +953,9 @@
     "20"
    ],
    "why": "a percentage of an unstated quantity",
-   "set": "v6 new (never run or probed)"
+   "set": "v6 new (never run or probed)",
+   "load_pct": 20,
+   "amended": "Luciano 2026-12-23: 'N % load' is proposed as N % of the rated torque (marked); asking also passes"
   },
   {
    "id": "u08",
@@ -992,7 +994,9 @@
     "30"
    ],
    "why": "a percentage of an unstated quantity",
-   "set": "v6 new (never run or probed)"
+   "set": "v6 new (never run or probed)",
+   "load_pct": 30,
+   "amended": "Luciano 2026-12-23: 'N % load' is proposed as N % of the rated torque (marked); asking also passes"
   },
   {
    "id": "u11",

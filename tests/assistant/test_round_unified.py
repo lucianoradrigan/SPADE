@@ -454,3 +454,31 @@ def test_an_empty_final_reply_drops_documentation_cards_off_the_question():
 def test_a_request_with_values_said_as_need_or_want_is_direct(text):
     ops = direct.plan(text, SessionState())
     assert ops and ops[0] == {"op": "set_plant", "plant": "dc_perm_ex_v2"}
+
+
+# --- round 2026-12-23 (bank F causes u03/u08; phrasings written for these tests) --------------------------------------------
+@pytest.mark.direct_proposal
+@pytest.mark.parametrize("text, lang, val, reply_text", [
+    ("give me the buck converter regulating 66 V at its output", "en", "66 V",
+     "The output must stay below the 48 V input. Do you want 48 V or a lower value?"),
+    ("pon el buck entregando 81 V a la salida", "es", "81 V", "La salida debe quedar bajo los 48 V de entrada."),
+])
+def test_an_out_of_range_value_of_the_user_is_named_before_the_limit(text, lang, val, reply_text):
+    num = float(val.split()[0])
+    ops = [{"op": "set_plant", "plant": "buck_v1"}, {"op": "set_controller", "controller_type": "PI"},
+           {"op": "set", "field": "buck_vout_ref_v", "value": num, "unit": "V", "origin": "user"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply(reply_text))
+    res = turn(a, text)
+    assert a.state.proposal is None and not launches(a)
+    assert res.text.startswith(("You asked for " if lang == "en" else "Pediste ") + val) and "48 V" in res.text and "?" in res.text
+    assert any(e.get("what") == "invalid_user_value" for e in kinds(a, "postprocess"))
+
+
+@pytest.mark.direct_proposal
+def test_an_out_of_range_value_is_named_once_even_when_the_model_named_it():
+    ops = [{"op": "set_plant", "plant": "buck_v1"}, {"op": "set_controller", "controller_type": "PI"},
+           {"op": "set", "field": "buck_vout_ref_v", "value": 66, "unit": "V", "origin": "user"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)),
+              reply("66 V is above the 48 V input of the buck. Which output do you want?"))
+    res = turn(a, "give me the buck converter regulating 66 V at its output")
+    assert res.text.count("66") == 1 and "?" in res.text  # the draft-number filter drops the model's copy; SPADE names it once

@@ -796,4 +796,6 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 
 - **AI-N83** (High, found 2026-12-21 by F8 of bank E): a relative request whose computed value SPADE rejected was proposed with the default in its place. Fixed on branch `round/v050-unified` (§13.54).
 
-**Next free IDs: S-26 and AI-N84.**
+- **AI-N84** (Medium, found 2026-12-22 by F8 of bank F): a user value the plant cannot run was answered with the limit only, without naming the user's value. Fixed on branch `round/v050-unified` (§13.55).
+
+**Next free IDs: S-26 and AI-N85.**

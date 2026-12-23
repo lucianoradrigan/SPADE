@@ -292,6 +292,11 @@ def unaccounted_values(text: str, draft) -> list:
 RELATIVE_ASK_TEXT = {"es": "No registré «{phrase}» como valor: SPADE no calcula valores a partir de una descripción. ¿Qué {fields} quieres? Dame el número con su unidad.",
                      "en": "I did not record \u201c{phrase}\u201d as a value: SPADE does not compute values from a description. Which {fields} do you want? Give the number with its unit."}
 
+#: round 2026-12-23 (bank F u03/u08): a value the user gave that the plant cannot run is named before SPADE's limit
+INVALID_VALUE_TEXT = {"es": "Pediste {val} de {field}, pero ese valor no es válido en esta planta.",
+                      "en": "You asked for {val} for the {field}, but that value is not valid for this plant."}
+INVALID_VALUE_ASK = {"es": "¿Qué valor quieres usar?", "en": "Which value do you want to use?"}
+
 
 def relative_phrase(text: str) -> str:
     """The user's words around the first relative expression (direct._RELATIVE): up to 3 words before and 4 after."""

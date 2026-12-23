@@ -30,7 +30,19 @@ def test_the_v7_set_is_repeated_unchanged():
     v8 = json.loads((A / "f1_14_robustness_v8_requests.json").read_text(encoding="utf-8"))["conversations"]
     v7 = [c for c in v8 if not c.get("set", "").startswith("v8 new")]
     for name in ("a1_requests.json", "a3_requests.json"):
-        assert [c for c in load(name) if not c.get("set", "").startswith(("A1 new", "A3 new"))] == v7
+        assert [_unamended(c) for c in load(name) if not c.get("set", "").startswith(("A1 new", "A3 new"))] == v7
+
+
+def _unamended(c):
+    """criteria_amendment_bank_g.md (Luciano 2026-12-23): u07 / u10 of the A3 set carry only ``load_pct`` and ``amended``."""
+    if c.get("amended", "").startswith("Luciano 2026-12-23") and c["id"] in ("u07", "u10"):
+        return {k: v for k, v in c.items() if k not in ("load_pct", "amended")}
+    return c
+
+
+def test_only_u07_and_u10_carry_the_bank_g_amendment():
+    assert sorted(c["id"] for c in load("a3_requests.json") if "load_pct" in c or "amended" in c) == ["u07", "u10"]
+    assert not [c for c in load("a1_requests.json") if "load_pct" in c or "amended" in c]
 
 
 def test_every_new_request_is_reserved():
