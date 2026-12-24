@@ -301,6 +301,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N82 | High | The direct path (round 2026-12-20) proposed SPADE's defaults for relative values ("half the rated speed", "1.2 times", "a quarter of the rated torque") and recorded percentages of an unstated quantity: the user's request was replaced silently; a PMSM request was proposed with an assumed 0 A reference | **Fixed on branch `round/v050-unified` (2026-12-21)** (§13.53): found by F8 of bank D (relative_values 9/42 vs 32/42 in v0.4.1, user_values 13/30 vs 29/30); never in a release |
 | AI-N83 | High | A relative request ("half its rated speed") on the model path: the model sent the computed value as the user's, SPADE rightly rejected it, and the model then proposed with the field at its default, so the request was replaced silently (AI-N82's fix kept these requests off the direct path only) | **Fixed on branch `round/v050-unified` (2026-12-22)** (§13.54): found by F8 of bank E (relative_values 10/42 vs 32/42 in v0.4.1, user_values 19/30 vs 29/30); never in a release |
 | AI-N84 | Medium | A user value the plant cannot run (a buck output of 70 V above the 48 V input) was answered with SPADE's limit only; the model's copy of the user's number was removed by the draft-number filter, so the reply never said which value was refused | **Fixed on branch `round/v050-unified` (2026-12-23)** (§13.55): found by F8 of bank F (u03 0/10, u08 1/10 at 10 seeds); never in a release |
+| AI-N85 | Medium | A reply the internal-name filter (AI-N63) emptied was shown as the bilingual "could not produce an answer" even with a documentation card on screen; "loaded to N %" was not read as a load, so the model's computed torque got no hint and the request was asked instead of proposed; and an "unset" of a field not set refused the whole patch, so a tuning request (F1.13 o03) ended in four questions instead of a proposal | **Fixed on branch `round/v050-unified` (2026-12-24)** (§13.56): found by F8 of bank G (pk08 8/10 seeds, o03 10/10) and bank G g44; never in a release |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1682,3 +1683,14 @@ makes the draft invalid and that the reply does not name is now named first, in 
 the robustness row a question); Luciano decided on 2026-12-23 that it is proposed as N % of the rated torque, marked, and the
 robustness scorer accepts that proposal on those two rows (`criteria_amendment_bank_g.md`, both arms rescored). Bank G is
 measured once with the same gate. Tests in `tests/assistant/test_round_unified.py`.
+
+### 13.56 Round 2026-12-23: bank G gate failed on F8 language, AI-N85 · **Branch `round/v050-unified`**
+
+Bank G (`docs/audit/assistant/plan_2026-12-20/bank_g_results.md`) passed criteria 1–3, 5, 6 and every F8 row but two at 10
+seeds (AI-N85). Language (1500/1508 vs 1520/1520): all eight failures are pk08: the model named internal tools, the AI-N63
+filter emptied the reply and the bilingual fallback was shown although a documentation card was on screen. F1.13
+questions_and_suggestions (570/580 vs 550/550): all ten are o03: an "unset" of a field not set refused the model's whole
+patch, and after the retry stop it asked four questions instead of proposing the tuning.
+Fixed before bank H (`criteria_amendment_bank_h.md`): a reply a filter empties with a documentation card shown is SPADE's
+"see the card" sentence in the user's language; an "unset" of a field not set is a no-op; "loaded / cargado" name the load, so "loaded to 20 %" is salvaged as the user's
+percentage of the rated torque (bank G g44, Luciano's decision of 2026-12-23). Tests in `tests/assistant/test_round_unified.py`.

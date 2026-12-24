@@ -1192,7 +1192,8 @@ class Agent:
             before = res.text
             text, kinds = gr.strip_action_claims(res.text, done, lang, self._proposal_pending())
             if kinds:
-                res.text = text or (answer.SEE_PANEL[lang] if self.state.mode in ("configuration", "objective") else EMPTY_FALLBACK)
+                res.text = text or (answer.SEE_PANEL[lang] if self.state.mode in ("configuration", "objective")
+                                    else self._card_only_or(EMPTY_FALLBACK, res, lang))
                 self.trace.add("postprocess", what="action_claims", raw=before, removed=kinds, shown=res.text)
         if self.guards.get("acronym_expansions") and res.text:  # AI-N69: SPADE's expansions of DPC and MPC
             from driveflow.assistant import acronyms
@@ -1207,7 +1208,7 @@ class Agent:
             before = res.text
             text, found = gr.strip_internal_names(res.text, lang)
             if found:
-                res.text = text.strip() or EMPTY_FALLBACK
+                res.text = text.strip() or self._card_only_or(EMPTY_FALLBACK, res, lang)
                 self.trace.add("postprocess", what="internal_names", raw=before, removed=found, shown=res.text)
         if self.guards.get("feature_match"):
             self._plecs_note(res, user_text, lang)
@@ -1659,6 +1660,17 @@ class Agent:
         res.cards[:] = [c for c in res.cards if not any(c is o for o in off)]
         self.trace.add("postprocess", what="offtopic_doc_cards", removed=[c.get("title") for c in off])
         return len(off) == len(docs) and not any(c.get("tool") == "explain_spade" for c in res.cards)
+
+    def _card_only_or(self, fallback: str, res: TurnResult, lang: str) -> str:
+        """Round 2026-12-23 (bank G F8 pk08): a reply a filter emptied, with documentation cards shown, points to the cards in the
+        user's language (as the empty final reply does), not the bilingual "could not produce an answer"."""
+        from driveflow.assistant import answer
+
+        if (self.guards.get("direct_proposal") and self.guards.get("spade_answer_cards")
+                and any(c.get("tool") in ("search_docs", "explain_spade") and c.get("lines") for c in res.cards)):
+            self.trace.add("postprocess", what="emptied_reply_cards")
+            return answer.CARD_ONLY.get(lang, answer.CARD_ONLY["en"])
+        return fallback
 
     def _invalid_user_values(self, text: str) -> list:
         """(field, "70 V") for each value the user gave that makes the draft invalid and that the reply does not name."""

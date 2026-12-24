@@ -88,7 +88,8 @@ CONVERSION_REL_TOL = 1e-3
 _RATED_WORD = re.compile(r"\b(rated|nominal|nominale?s?)\b", re.I)
 # Round 2026-12-20: hint only. A torque the model computed from "N % load" stays refused (AI-N55 v6); the refusal tells it
 # to send the user's percentage with unit "%", which update_draft reads as a percentage of the rated torque
-_LOAD_WORD = re.compile(r"\b(carga|load)\b", re.I)
+#: round 2026-12-23 (bank G g44): "loaded to 20 %", "cargado al 20 %" name the load too
+_LOAD_WORD = re.compile(r"\b(carga|cargad[oa]s?|load|loaded|loading)\b", re.I)
 
 
 class Ledger:
@@ -355,8 +356,8 @@ class Draft:
         if kind == "unset":
             path = op["field"]
             found = any(slot.pop(path, None) is not None for slot in (self.preset, self.base, self.vary))
-            if not found:
-                raise PatchError(f"{path} is not set")
+            if not found:  # round 2026-12-24 (bank G F8 o03): already unset; not an error that sinks the whole patch
+                return f"{path} was not set (nothing to unset)"
             return f"unset {path}"
         if kind == "use_defaults":
             out = []

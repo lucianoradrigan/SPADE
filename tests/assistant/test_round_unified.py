@@ -482,3 +482,34 @@ def test_an_out_of_range_value_is_named_once_even_when_the_model_named_it():
               reply("66 V is above the 48 V input of the buck. Which output do you want?"))
     res = turn(a, "give me the buck converter regulating 66 V at its output")
     assert res.text.count("66") == 1 and "?" in res.text  # the draft-number filter drops the model's copy; SPADE names it once
+
+
+# --- round 2026-12-23 (bank G causes pk08 / g44; phrasings written for these tests) -----------------------------------------
+@pytest.mark.parametrize("text, pct", [("the DC machine at 90 rad/s, loaded to 45 %", 45), ("motor DC a 90 rad/s cargado al 45 %", 45)])
+def test_loaded_to_a_percentage_is_read_as_a_load_percentage_and_salvaged(text, pct):
+    ops = [{"op": "set_plant", "plant": "dc_perm_ex_v2"}, {"op": "set", "field": "omega_ref_rad_s", "value": 90, "unit": "rad/s", "origin": "user"},
+           {"op": "set", "field": "load_torque_nm", "value": 7.2, "unit": "N*m", "origin": "user"}]
+    a = agent(reply("", call("set_mode", mode="configuration"), call("update_draft", ops=ops)), reply("ok"), reply("ok"), reply("ok"))
+    turn(a, text)
+    v = a.state.draft.base.get("load_torque_nm") or a.state.draft.preset.get("load_torque_nm")
+    assert v is not None and v.unit == "%" and v.value == pct and v.origin == "user"
+
+
+@pytest.mark.direct_proposal
+def test_a_reply_emptied_by_the_internal_name_filter_points_to_the_documentation_card():
+    from driveflow.assistant import answer
+
+    a = agent(reply("", call("search_docs", query="order of the assistant tools")),
+              reply("propose_experiments, then run_experiments."), reply(""), reply(""))
+    res = turn(a, "which assistant step has to come first before the launch tool")
+    assert res.text == answer.CARD_ONLY["en"] and "could not produce" not in res.text
+    assert any(c.get("tool") == "search_docs" and c.get("lines") for c in res.cards)
+
+
+def test_unsetting_a_field_that_is_not_set_does_not_sink_the_patch():
+    led = Ledger()
+    led.add_user_message(1, "afina el PI del PMG 132 con poco sobrepaso")
+    d = Draft()
+    r = d.patch([{"op": "set_plant", "plant": "dc_pmg132_v2"}, {"op": "unset", "field": "dc_supply_v"},
+                 {"op": "set", "field": "duration_s", "value": 1, "unit": "s", "origin": "default"}], led)
+    assert r["ok"] and not r["errors"] and d.plant == "dc_pmg132_v2"
