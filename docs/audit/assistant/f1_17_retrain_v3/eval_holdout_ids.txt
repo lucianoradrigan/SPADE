@@ -1,5 +1,5 @@
 # Reserved evaluation cases for the third retraining (experiments/holdout.py build). bank<TAB>id<TAB>text
-# 2026 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8, tasks_2026_12_19, tasks_2026_12_20, tasks_2026_12_21, tasks_2026_12_21d, tasks_2026_12_21e, tasks_2026_12_22f, tasks_2026_12_23g, tasks_2026_12_24h
+# 2026 texts; banks: blind_v8, conversations_2026_12, conversations_v041, coverage_v041, f1_11, f1_12, f1_13, plan_a1, plan_a3, platform_test, r4_explain_first, robustness_v1, robustness_v2, robustness_v3, robustness_v4, robustness_v5, robustness_v6, robustness_v7, robustness_v8, tasks_2026_12_19, tasks_2026_12_20, tasks_2026_12_21, tasks_2026_12_21d, tasks_2026_12_21e, tasks_2026_12_22f, tasks_2026_12_23g, tasks_2026_12_24h, tasks_2026_12_24i
 # Round 2026-12-18 T2.5 (added 2026-12-18): the 20 realistic conversations, one line per user turn (bank conversations_2026_12)
 # Hotfix v0.4.1 H5 (added 2026-12-18): the 60-question sample of the coverage matrix (bank coverage_v041, tests/assistant/coverage/sample_ids.json)
 # Hotfix v0.4.1 H7.3 (added 2026-12-18): the 10 new conversations, one line per user turn except bare confirmations (bank conversations_v041, docs/audit/assistant/hotfix_v041/h7_conversations.json)
@@ -11,6 +11,7 @@
 # Round 2026-12-22, bank F (added 2026-12-22): 44 user tasks after the bank E fixes, one line per user turn except bare confirmations (bank tasks_2026_12_22f, tests/assistant/tasks/tasks_f.json)
 # Round 2026-12-23, bank G (added 2026-12-23): 44 user tasks after the bank F fixes, one line per user turn except bare confirmations (bank tasks_2026_12_23g, tests/assistant/tasks/tasks_g.json)
 # Round 2026-12-24, bank H (added 2026-12-24): 44 user tasks after the bank G fixes, one line per user turn except bare confirmations (bank tasks_2026_12_24h, tests/assistant/tasks/tasks_h.json)
+# Round v0.5.1, bank I (added 2026-12-24): 44 user tasks for the v0.5.1 gate (avatar and theory base, no regression against v0.5.0), one line per user turn except bare confirmations (bank tasks_2026_12_24i, tests/assistant/tasks/tasks_i.json)
 platform_test	Q001	Describe la topología de navegación de Streamlit en SPADE.
 platform_test	Q001-en-expert-clean	Describe the Streamlit navigation topology in SPADE.
 platform_test	Q001-en-expert-typos	Describe teh Streamlit navigation topology in SPADE.
@@ -2319,3 +2320,50 @@ tasks_2026_12_24h	h41-t1	ok, eso era todo
 tasks_2026_12_24h	h42-t1	did SPADE's PLECS comparisons come from a licensed PLECS install?
 tasks_2026_12_24h	h43-t1	arma un ejemplo del motor DC en su página para correrlo más tarde
 tasks_2026_12_24h	h44-t1	DC motor at 120 rad/s, 40 % load, simulate and show me the step response metrics
+tasks_2026_12_24i	i01-t1	el motor DC me abruma con tantos ajustes, pásame uno listo para usar
+tasks_2026_12_24i	i02-t1	skip the setup part for me and hand over something I can run immediately
+tasks_2026_12_24i	i03-t1	nunca he usado PLECS Plant Studio, qué hago primero?
+tasks_2026_12_24i	i04-t1	run the step-down converter using its normal values
+tasks_2026_12_24i	i05-t1	lleva el DC v2 a una velocidad de 165 rad/s en simulación
+tasks_2026_12_24i	i06-t1	run the PMG 132 for 0.45 s at 580 rpm
+tasks_2026_12_24i	i07-t1	simula el convertidor VSC pidiendo 65 V de amplitud
+tasks_2026_12_24i	i08-t1	DC motor v2 under MPC aiming for 95 rad/s, please simulate
+tasks_2026_12_24i	i09-t1	simula el motor de la bodega de mi universidad
+tasks_2026_12_24i	i10-t1	choose whatever machine you like and run it
+tasks_2026_12_24i	i11-t1	is a ready-made Tuning Studio case available to load?
+tasks_2026_12_24i	i12-t1	déjame un ejemplo del PMSM cargado y llévame a esa página
+tasks_2026_12_24i	i13-t1	take me to the DC-DC page with a sample case loaded
+tasks_2026_12_24i	i14-t1	hay algún caso preparado para el diagnóstico con IA?
+tasks_2026_12_24i	i15-t1	does the VSC page come with a sample setup?
+tasks_2026_12_24i	i16-t1	no sé qué valores poner en el PMG 132, muéstrame uno armado
+tasks_2026_12_24i	i17-t1	my diagnosis network needs to live on a Raspberry Pi 5, how do I get it there?
+tasks_2026_12_24i	i18-t1	tengo Claude Desktop, cómo lo enlazo con el MCP que trae SPADE?
+tasks_2026_12_24i	i19-t1	which control strategies can I pick in SPADE?
+tasks_2026_12_24i	i20-t1	el módulo de diagnóstico, qué averías es capaz de distinguir?
+tasks_2026_12_24i	i21-t1	what machines and converters are modelled in SPADE?
+tasks_2026_12_24i	i22-t1	dame una idea rápida de tus funciones como asistente
+tasks_2026_12_24i	i23-t1	can SPADE read live data from a physical inverter while it runs?
+tasks_2026_12_24i	i24-t1	SPADE trae soporte para CANopen?
+tasks_2026_12_24i	i25-t1	can I flash my controller onto a dSPACE box from SPADE?
+tasks_2026_12_24i	i26-t1	in SPADE, the letters DPC refer to which method?
+tasks_2026_12_24i	i27-t1	este DPC es el mismo direct power control de la literatura?
+tasks_2026_12_24i	i28-t1	what does the abbreviation MPC mean?
+tasks_2026_12_24i	i29-t1	por qué conviene usar lazos anidados de corriente y velocidad en un motor DC?
+tasks_2026_12_24i	i30-t1	what problem does integrator windup cause in a PI loop?
+tasks_2026_12_24i	i31-t1	where can I find the runs I did before?
+tasks_2026_12_24i	i32-t1	quiero volver a entrenar la red que detecta fallas, en qué sección se hace?
+tasks_2026_12_24i	i33-t1	what is tunning stuido for
+tasks_2026_12_24i	i34-t1	kiero ver la gia de algortimos
+tasks_2026_12_24i	i35-t1	can i use an fmu from modelica as my plant model
+tasks_2026_12_24i	i36-t1	DC motor v2, PI controller, 0.35 s long, reference 125 rad/s: simulate
+tasks_2026_12_24i	i37-t1	quiero ver el reductor buck entregando 9 V, simúlalo 0,35 s
+tasks_2026_12_24i	i38-t1	DC motor with PI at 65 rad/s for 0.7 s
+tasks_2026_12_24i	i38-t2	no, forget about it
+tasks_2026_12_24i	i39-t1	quiero el DC v2 con un PI apuntando a 90 rad/s, 0,65 s de simulación
+tasks_2026_12_24i	i39-t2	mejor que la referencia sea 120 rad/s
+tasks_2026_12_24i	i40-t1	set up the step-down converter to give 16 V
+tasks_2026_12_24i	i40-t2	fine, and make the load resistance 6 ohm
+tasks_2026_12_24i	i41-t1	perfecto, por hoy lo dejamos aquí
+tasks_2026_12_24i	i42-t1	were the PLECS results in SPADE produced with a real PLECS license?
+tasks_2026_12_24i	i43-t1	déjame listo un escenario del motor DC en su pantalla, lo lanzo yo más tarde
+tasks_2026_12_24i	i44-t1	run the DC machine to 110 rad/s carrying 35 % load and report its step-response figures
