@@ -1,0 +1,22 @@
+id: mtpa
+title: Maximum torque per ampere (MTPA)
+kind: general_term
+synonyms:
+- mtpa
+- maximum torque per ampere
+- max torque per amp
+- maximo par por amperio
+- máximo par por amperio
+en: 'Maximum torque per ampere is a way to choose the d- and q-axis currents of a synchronous machine: for a given torque it picks the current vector with the smallest magnitude, which reduces copper losses.
+  In a salient machine with Lq > Ld, as in interior permanent-magnet machines, the reluctance torque makes a negative d-axis current useful. In a non-salient machine MTPA reduces to keeping the d-axis current
+  at zero. The resulting locus of optimal currents is usually stored as a table or a formula in the controller. SPADE''s PMSM plant is salient and compares FOC with MTPA against FOC with i_d = 0; its MTPA
+  assumes Lq >= Ld.'
+es: 'El máximo par por amperio es una forma de elegir las corrientes de eje d y eje q de una máquina síncrona: para un par dado elige el vector de corriente de menor magnitud, lo que reduce las pérdidas
+  en el cobre. En una máquina con saliencia y Lq > Ld, como las de imanes permanentes interiores, el par de reluctancia hace útil una corriente de eje d negativa. En una máquina sin saliencia el MTPA se
+  reduce a mantener la corriente de eje d en cero. El lugar geométrico de corrientes óptimas suele guardarse en el controlador como tabla o fórmula. La planta PMSM de SPADE tiene saliencia y compara FOC
+  con MTPA contra FOC con i_d = 0; su MTPA supone Lq >= Ld.'
+sources:
+- configs/plant_catalog.yaml
+- src/driveflow/sim/motors/permanent_magnet_synchronous_motor.py
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 (Luciano's decisions, REVIEW_10.md)

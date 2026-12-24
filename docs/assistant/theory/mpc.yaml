@@ -1,0 +1,24 @@
+id: mpc
+title: Model predictive control
+kind: general_term
+synonyms:
+- model predictive control
+- mpc
+- control predictivo
+- predictive control
+en: 'Model predictive control uses a model of the plant to predict its behaviour over a short horizon, chooses at each sample the inputs that minimise a cost such as tracking error plus control effort,
+  applies only the first input, and repeats at the next sample. Continuous-control-set MPC optimises continuous inputs (a voltage or duty cycle, then applied by a modulator) and can include constraints
+  in the optimisation. Finite-control-set MPC, common in power electronics, instead evaluates the finite set of switching states of the converter and applies the best one directly, without a modulator.
+  SPADE implements continuous-set MPC only: a linear MPC of the DC motor that solves a QP with a 20-step horizon and the converter voltage bounded between 0 and the supply, and a continuous-control-set
+  MPC of the VSC ported from DPC4PowerElectronics as a reference for the DPC network. Its cost is the computation, which must finish within each sampling period.'
+es: 'El control predictivo usa un modelo de la planta para predecir su comportamiento en un horizonte corto, elige en cada muestra las entradas que minimizan un costo como el error de seguimiento más el
+  esfuerzo de control, aplica solo la primera entrada y repite en la muestra siguiente. El MPC de conjunto de control continuo optimiza entradas continuas (una tensión o un ciclo de trabajo, que luego aplica
+  un modulador) y puede incluir restricciones en la optimización. El MPC de conjunto de control finito (FCS-MPC), común en electrónica de potencia, evalúa en cambio el conjunto finito de estados de conmutación
+  del convertidor y aplica directamente el mejor, sin modulador. SPADE implementa solo MPC de conjunto continuo: un MPC lineal del motor DC que resuelve un QP con horizonte de 20 pasos y la tensión del
+  convertidor acotada entre 0 y la alimentación, y un MPC de conjunto continuo del VSC portado de DPC4PowerElectronics como referencia para la red DPC. Su costo es el cálculo, que debe terminar dentro de
+  cada período de muestreo.'
+sources:
+- src/driveflow/control/mpc/controller.py
+- src/driveflow/control/mpc/vsc_ccs_mpc.py
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 (Luciano's decisions, REVIEW_10.md)

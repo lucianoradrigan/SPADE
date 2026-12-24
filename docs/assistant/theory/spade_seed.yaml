@@ -1,0 +1,20 @@
+id: spade_seed
+title: Seeds and reproducibility
+kind: spade_concept
+synonyms:
+- seed
+- semilla
+- reproducibility
+- reproducibilidad
+- same seed
+- misma semilla
+en: SPADE's scenarios have a seed field that fixes the random parts of a simulation, such as noise. Running the same configuration with the same seed reproduces the same result. Each run also records the
+  hash of its configuration, which identifies exactly what was simulated. Changing the seed gives another realisation of the same scenario. Comparing several seeds shows how much a result depends on chance.
+es: Los escenarios de SPADE tienen un campo semilla que fija las partes aleatorias de una simulación, como el ruido. Correr la misma configuración con la misma semilla reproduce el mismo resultado. Cada
+  corrida guarda además el hash de su configuración, que identifica exactamente lo que se simuló. Cambiar la semilla da otra realización del mismo escenario. Comparar varias semillas muestra cuánto depende
+  un resultado del azar.
+sources:
+- configs/plant_catalog.yaml
+- README.md
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

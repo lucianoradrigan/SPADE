@@ -1,0 +1,18 @@
+id: inductor
+title: Inductor behaviour
+kind: general_term
+synonyms:
+- inductor
+- inductance
+- bobina
+- inductancia
+- inductor resist
+en: An inductor stores energy in its magnetic field, and its voltage is proportional to the rate of change of its current. A sudden change of current would need an infinite voltage, so the current changes
+  smoothly. That is why inductors smooth currents in converters and limit their ripple. Interrupting an inductive current abruptly produces a voltage spike that can damage switches. Freewheeling diodes
+  and snubbers give that current a path when a switch opens.
+es: Una bobina almacena energía en su campo magnético y su tensión es proporcional a la rapidez de cambio de su corriente. Un cambio brusco de corriente necesitaría una tensión infinita, por eso la corriente
+  cambia en forma suave. Esa es la razón por la que las bobinas suavizan las corrientes en los convertidores y limitan su rizado. Interrumpir de golpe una corriente inductiva produce un pico de tensión
+  que puede dañar los interruptores. Los diodos de libre circulación y los amortiguadores dan un camino a esa corriente cuando un interruptor se abre.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

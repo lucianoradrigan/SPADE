@@ -1,0 +1,26 @@
+id: spade_draft_and_confirmation
+title: Draft, proposal and confirmation
+kind: spade_concept
+synonyms:
+- draft
+- borrador
+- proposal
+- propuesta
+- confirmation
+- confirmacion
+- run button
+- boton run
+en: The assistant prepares every simulation as a draft, which the draft panel shows with each value and its origin. When the draft is complete, the model may call the proposal tool; SPADE then freezes a
+  hash of that exact draft. Nothing runs until the user confirms with the Run button, or with a bare yes typed right after the proposal; through an MCP client the confirmation is asked by elicitation. If
+  the draft changes after the proposal, the confirmation no longer matches the hash, the launch is refused and the model is told to propose again. The confirmation is recorded only by the interface; the
+  model has no tool to confirm on the user's behalf.
+es: El asistente prepara cada simulación como un borrador, que el panel del borrador muestra con cada valor y su origen. Cuando el borrador está completo, el modelo puede llamar a la herramienta de propuesta;
+  SPADE fija entonces un hash de ese borrador exacto. Nada corre hasta que el usuario confirma con el botón Run, o con un «sí» escrito justo después de la propuesta; desde un cliente MCP la confirmación
+  se pide por elicitation. Si el borrador cambia después de la propuesta, la confirmación ya no coincide con el hash, el lanzamiento se rechaza y se le indica al modelo que proponga de nuevo. La confirmación
+  la registra solo la interfaz; el modelo no tiene ninguna herramienta para confirmar en nombre del usuario.
+sources:
+- src/driveflow/assistant/core/policy.py
+- src/driveflow/viz/views/assistant.py
+- src/driveflow/assistant/draft.py
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 (Luciano's decisions, REVIEW_10.md)

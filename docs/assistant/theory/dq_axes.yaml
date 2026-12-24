@@ -1,0 +1,20 @@
+id: dq_axes
+title: d axis and q axis
+kind: general_term
+synonyms:
+- d axis
+- q axis
+- d-axis
+- q-axis
+- eje d
+- eje q
+- ejes dq
+en: The d axis and the q axis are the two axes of a frame that rotates with the machine's flux or rotor. The d (direct) axis is aligned with the flux, and the q (quadrature) axis is perpendicular to it.
+  Current on the d axis changes the flux, while current on the q axis produces torque. Working in this frame turns AC quantities into nearly constant values. That is why most drive and grid-converter controllers
+  are designed in d-q coordinates.
+es: El eje d y el eje q son los dos ejes de un marco que gira con el flujo o el rotor de la máquina. El eje d (directo) está alineado con el flujo y el eje q (en cuadratura) es perpendicular a él. La corriente
+  en el eje d modifica el flujo, mientras que la corriente en el eje q produce par. Trabajar en este marco convierte las magnitudes alternas en valores casi constantes. Por eso la mayoría de los controladores
+  de accionamientos y de convertidores de red se diseñan en coordenadas d-q.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

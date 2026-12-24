@@ -1,0 +1,19 @@
+id: ccm
+title: Continuous conduction mode
+kind: general_term
+synonyms:
+- continuous conduction mode
+- ccm
+- modo de conduccion continua
+- conduccion continua
+- discontinuous conduction
+- conduccion discontinua
+en: In continuous conduction mode the inductor current of a converter never falls to zero during a switching period. The output voltage then depends only on the duty cycle and the input voltage, which makes
+  the converter easy to model. At light load the current ripple can reach zero, and the converter enters discontinuous conduction. In discontinuous conduction the voltage ratio also depends on the load
+  and the inductance. Controllers designed for one mode can behave poorly in the other.
+es: En modo de conducción continua la corriente de la bobina de un convertidor nunca llega a cero dentro de un período de conmutación. La tensión de salida depende entonces solo del ciclo de trabajo y de
+  la tensión de entrada, lo que hace fácil modelar el convertidor. Con poca carga el rizado de corriente puede llegar a cero y el convertidor entra en conducción discontinua. En conducción discontinua la
+  relación de tensiones depende además de la carga y de la inductancia. Un controlador diseñado para un modo puede comportarse mal en el otro.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

@@ -1,0 +1,21 @@
+id: spade_value_origins
+title: Origins of the values
+kind: spade_concept
+synonyms:
+- origin
+- origen
+- evidence ledger
+- ledger
+- provenance
+- procedencia
+en: 'Every value in an assistant draft carries its origin: the user, a SPADE default, or a value SPADE computed from the user''s words. A value counts as the user''s only if the user''s own message contains
+  it, directly, after a unit conversion, or as a fraction of the motor''s rating. Defaults come from the plant''s catalog and are marked as such. A number the model invents is refused before it reaches
+  the draft. This is how SPADE keeps every simulated number traceable.'
+es: 'Cada valor de un borrador del asistente lleva su origen: el usuario, un valor por defecto de SPADE o un valor que SPADE calculó a partir de las palabras del usuario. Un valor cuenta como del usuario
+  solo si su propio mensaje lo contiene, directamente, después de una conversión de unidades o como fracción del punto nominal del motor. Los valores por defecto vienen del catálogo de la planta y se marcan
+  como tales. Un número que el modelo inventa se rechaza antes de llegar al borrador. Así SPADE mantiene trazable cada número simulado.'
+sources:
+- src/driveflow/assistant/draft.py
+- README.md
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

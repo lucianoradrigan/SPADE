@@ -1,0 +1,19 @@
+id: svm
+title: Space vector modulation
+kind: general_term
+synonyms:
+- space vector modulation
+- svm
+- svpwm
+- modulacion vectorial espacial
+- modulación vectorial espacial
+- modulacion vectorial
+en: Space vector modulation treats the three-phase inverter output as one rotating voltage vector. In each period it builds the reference vector from the two nearest active vectors and the zero vectors.
+  The time spent on each vector follows from simple geometry in the hexagon of available voltages. Compared with sine-triangle PWM it uses the DC-link voltage better and lowers harmonic losses. It is the
+  standard modulation of digital drive controllers.
+es: La modulación vectorial espacial trata la salida de un inversor trifásico como un único vector de tensión que gira. En cada período construye el vector de referencia con los dos vectores activos más
+  cercanos y los vectores nulos. El tiempo en cada vector sale de una geometría simple en el hexágono de tensiones disponibles. Frente a la PWM seno-triángulo aprovecha mejor la tensión del bus DC y reduce
+  las pérdidas por armónicos. Es la modulación estándar de los controladores digitales de accionamientos.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

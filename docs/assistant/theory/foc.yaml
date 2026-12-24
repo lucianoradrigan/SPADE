@@ -1,0 +1,23 @@
+id: foc
+title: Field-oriented control
+kind: general_term
+synonyms:
+- field-oriented control
+- field oriented control
+- foc
+- vector control
+- control vectorial
+- control orientado al campo
+en: 'Field-oriented control expresses the stator currents of an AC machine in a dq frame aligned with a flux, where one current component sets the flux and the other sets the torque, so each can be regulated
+  by its own PI loop, much like a DC machine (with decoupling of the cross terms). In a permanent-magnet synchronous machine the frame is aligned with the magnet flux, which is fixed to the rotor: the electrical
+  angle is the mechanical angle times the pole pairs (theta_e = p * theta_m), measured by a sensor or estimated. In an induction machine the frame is aligned with the rotor flux, whose angle differs from
+  the rotor angle by the slip: indirect FOC adds the computed slip angle to the measured rotor angle, and direct FOC estimates the flux angle. It is the usual high-performance control of both machine types.'
+es: 'El control orientado al campo expresa las corrientes del estator de una máquina de alterna en un marco dq alineado con un flujo, donde una componente de corriente fija el flujo y la otra el par, de
+  modo que cada una puede regularse con su propio lazo PI, de forma parecida a una máquina DC (desacoplando los términos cruzados). En una máquina síncrona de imanes permanentes el marco se alinea con el
+  flujo del imán, que está fijo al rotor: el ángulo eléctrico es el mecánico por los pares de polos (theta_e = p * theta_m), medido con un sensor o estimado. En una máquina de inducción el marco se alinea
+  con el flujo del rotor, cuyo ángulo difiere del ángulo del rotor por el deslizamiento: el FOC indirecto suma el ángulo de deslizamiento calculado al ángulo medido del rotor, y el FOC directo estima el
+  ángulo del flujo. Es el control de alto desempeño habitual en ambos tipos de máquina.'
+sources:
+- src/driveflow/sim/motors/permanent_magnet_synchronous_motor.py
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 (Luciano's decisions, REVIEW_10.md)

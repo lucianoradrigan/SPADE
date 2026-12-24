@@ -1,0 +1,18 @@
+id: switching_losses
+title: Switching losses
+kind: general_term
+synonyms:
+- switching losses
+- perdidas de conmutacion
+- pérdidas de conmutación
+- conduction losses
+- perdidas de conduccion
+en: Switching losses are the energy a semiconductor dissipates each time it turns on or off. During each transition the device carries current while voltage is across it, so power is lost for a short time.
+  Because this happens in every period, the loss grows roughly in proportion to the switching frequency. Conduction losses, in contrast, depend on the current and the on-state voltage, not on the frequency.
+  The choice of switching frequency balances these losses against ripple and filter size.
+es: Las pérdidas de conmutación son la energía que disipa un semiconductor cada vez que se enciende o se apaga. En cada transición el dispositivo conduce corriente mientras soporta tensión, así que pierde
+  potencia durante un tiempo breve. Como esto ocurre en cada período, la pérdida crece aproximadamente en proporción a la frecuencia de conmutación. Las pérdidas de conducción, en cambio, dependen de la
+  corriente y de la tensión en conducción, no de la frecuencia. La elección de la frecuencia de conmutación equilibra estas pérdidas con el rizado y el tamaño del filtro.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

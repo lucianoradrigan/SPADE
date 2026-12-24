@@ -1,0 +1,20 @@
+id: peak_rms
+title: Peak and RMS values
+kind: general_term
+synonyms:
+- rms
+- peak
+- valor eficaz
+- valor pico
+- tension eficaz
+- tension de pico
+- root mean square
+en: The peak value of a sinusoid is its maximum, while the RMS value is the equivalent DC value that delivers the same power to a resistor. For a pure sinusoid the RMS value is the peak divided by the square
+  root of two. Grid voltages are usually given as RMS line-to-line values. Phase-to-neutral and line-to-line values of a balanced three-phase system differ by a factor of the square root of three. Stating
+  which basis a voltage uses avoids errors of more than seventy percent.
+es: El valor pico de una sinusoide es su máximo, mientras que el valor eficaz es el valor continuo equivalente que entrega la misma potencia a una resistencia. Para una sinusoide pura el valor eficaz es
+  el pico dividido por la raíz de dos. Las tensiones de red suelen darse como valores eficaces entre líneas. Los valores de fase a neutro y entre líneas de un sistema trifásico equilibrado difieren en un
+  factor raíz de tres. Decir en qué base está una tensión evita errores de más del setenta por ciento.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

@@ -1,0 +1,31 @@
+id: spade_stock_dc_motor
+title: SPADE's stock DC motor
+kind: spade_concept
+synonyms:
+- stock dc motor
+- motor dc de stock
+- dc_perm_ex_v2
+- default dc plant
+- planta dc por defecto
+- heinzmann pmg 132
+- gem pmg 132
+- pmg 132 de gem
+- gym-electric-motor dc motor
+en: 'The stock DC motor, dc_perm_ex_v2, is a permanently excited DC motor with gym-electric-motor''s default parameters (Heinzmann PMG 132), fed by a one-quadrant converter modelled in discontinuous conduction,
+  which corrects finding S-21. It is the default DC plant of the GUI, the assistant and the DC dataset scripts; the Scenario class of the Python API still defaults to the frozen dc_perm_ex_v1. Its controllers
+  are a speed PI and MPC, and it runs as batch simulation only, without a Gymnasium environment. The catalog holds its rating and limits, which the assistant shows in a card. Its known limitation is S-07:
+  the one-quadrant converter cannot apply negative voltage, so negative speed references are not tracked (the motor coasts) and references above about 394 rad/s saturate at the 65 V supply. It is not the
+  PMG 132 plant (dc_pmg132_v2), which uses the Perm-Motor datasheet values.'
+es: 'El motor DC de stock, dc_perm_ex_v2, es un motor DC de excitación permanente con los parámetros por defecto de gym-electric-motor (Heinzmann PMG 132), alimentado por un convertidor de un cuadrante
+  modelado en conducción discontinua, que corrige el hallazgo S-21. Es la planta DC por defecto de la GUI, del asistente y de los scripts de datos DC; la clase Scenario de la API de Python sigue usando
+  por defecto la dc_perm_ex_v1 congelada. Sus controladores son un PI de velocidad y MPC, y corre solo como simulación por lotes, sin entorno Gymnasium. El catálogo guarda su punto nominal y sus límites,
+  que el asistente muestra en una tarjeta. Su limitación conocida es S-07: el convertidor de un cuadrante no puede aplicar tensión negativa, así que las referencias de velocidad negativas no se siguen (el
+  motor queda en rueda libre) y las referencias sobre unos 394 rad/s saturan en la alimentación de 65 V. No es la planta PMG 132 (dc_pmg132_v2), que usa los valores de la hoja de datos de Perm-Motor.'
+sources:
+- configs/assistant_catalog.yaml
+- configs/plant_catalog.yaml
+- src/driveflow/datagen/scenario.py
+- src/driveflow/viz/views/dc_motor.py
+- docs/SIMULATION_STABILITY_REPORT.md
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 (Luciano's decisions, REVIEW_10.md)

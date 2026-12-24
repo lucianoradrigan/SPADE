@@ -1,0 +1,18 @@
+id: cascaded_control
+title: Cascaded control
+kind: general_term
+synonyms:
+- cascaded control
+- cascade control
+- control en cascada
+- lazo en cascada
+- lazos en cascada
+en: Cascaded control nests a fast inner loop inside a slower outer loop. In a drive, the outer speed loop computes a torque or current reference, and the inner loop makes the current follow it. The inner
+  loop handles fast electrical dynamics and limits the current; the outer loop handles the slower mechanics. Each loop can be tuned separately if their bandwidths are well apart. Limiting the inner reference
+  also gives a simple and reliable current protection.
+es: El control en cascada anida un lazo interno rápido dentro de un lazo externo más lento. En un accionamiento, el lazo externo de velocidad calcula una referencia de par o de corriente y el lazo interno
+  hace que la corriente la siga. El lazo interno maneja la dinámica eléctrica rápida y limita la corriente; el externo maneja la mecánica, más lenta. Cada lazo puede ajustarse por separado si sus anchos
+  de banda están bien separados. Limitar la referencia interna da además una protección de corriente simple y confiable.
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

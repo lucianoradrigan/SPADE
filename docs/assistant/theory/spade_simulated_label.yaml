@@ -1,0 +1,22 @@
+id: spade_simulated_label
+title: The SIMULATED label
+kind: spade_concept
+synonyms:
+- simulated
+- simulado
+- ai-planned
+- simulated label
+- etiqueta simulated
+en: 'Every result SPADE produces comes from a simulation; nothing is measured on a real machine. Results carry a provenance label: SIMULATED, or a variant that names the source, such as SIMULATED · SURROGATE,
+  SIMULATED · PLECS or SIMULATED · OPENMODELICA. Runs the assistant plans carry SIMULATED · AI-PLANNED, and the monitoring pages are labelled SIMULATED MONITORING. The label is fixed by SPADE''s code, not
+  written by a model. It reminds the reader that results describe a model, not a measured machine.'
+es: 'Todo resultado que produce SPADE viene de una simulación; nada se mide en una máquina real. Los resultados llevan una etiqueta de procedencia: SIMULATED, o una variante que nombra la fuente, como SIMULATED
+  · SURROGATE, SIMULATED · PLECS o SIMULATED · OPENMODELICA. Las corridas que planifica el asistente llevan SIMULATED · AI-PLANNED, y las páginas de monitoreo están etiquetadas SIMULATED MONITORING. La
+  etiqueta la fija el código de SPADE, no la escribe un modelo. Recuerda a quien lee que los resultados describen un modelo, no una máquina medida.'
+sources:
+- src/driveflow/viz/theme/tokens.py
+- src/driveflow/jobs/handlers.py
+- src/driveflow/assistant/tools.py
+- src/driveflow/viz/views/monitoring.py
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6); corrected 2026-12-17 (Luciano's decisions, REVIEW_10.md)

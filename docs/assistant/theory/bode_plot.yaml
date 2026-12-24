@@ -1,0 +1,16 @@
+id: bode_plot
+title: Bode plot
+kind: general_term
+synonyms:
+- bode plot
+- bode diagram
+- diagrama de bode
+en: 'A Bode plot shows the frequency response of a system as two curves: gain in decibels and phase, both against frequency on a logarithmic axis. It makes it easy to see bandwidth, resonances and the slope
+  of the gain. For a control loop, it shows the gain and phase margins directly. Simple factors such as poles and zeros appear as straight-line asymptotes, which makes hand sketches possible. It is a standard
+  tool for designing and checking controllers and filters.'
+es: 'Un diagrama de Bode muestra la respuesta en frecuencia de un sistema con dos curvas: ganancia en decibeles y fase, ambas contra la frecuencia en eje logarítmico. Permite ver con facilidad el ancho
+  de banda, las resonancias y la pendiente de la ganancia. En un lazo de control muestra directamente los márgenes de ganancia y de fase. Los factores simples, como polos y ceros, aparecen como asíntotas
+  rectas, lo que permite dibujarlo a mano. Es una herramienta estándar para diseñar y verificar controladores y filtros.'
+sources: []
+reviewed: false
+author: Claude Code, 2026-12-14 (PLAN_V040 B6)

@@ -280,7 +280,22 @@ def search_docs(state: SessionState, query: str) -> dict:
             more += [h for h in ranked if h not in hits and h not in more]
         more = [h for h in more if expansion_related(query, h)][:EXPANSION_HITS]
         hits = hits[:MAX_HITS - len(more)] + more
+    # Round 2026-12-15, T6 (D5): the theory base. An entry Luciano reviewed is a hit (a source, first); an unreviewed one is
+    # never a source: it is returned apart, labelled as general background that is not SPADE's documentation.
+    from driveflow.assistant import answer, theory_kb
+
+    general = None
+    entry = theory_kb.lookup(query)
+    if entry is not None:
+        lang = answer.language(query)
+        if theory_kb.is_reviewed(entry):
+            h = theory_kb.as_hit(entry, lang)
+            hits = [h] + [x for x in hits if x.get("file") != h["file"]][:MAX_HITS - 1]
+        else:
+            general = theory_kb.as_context(entry, lang)
     out = {"query": query, "hits": hits, "note": "cite file and section (a docs/ path) or the finding ID; if nothing relevant is here, run one more, different query before saying SPADE does not document it"}
+    if general:
+        out["general_context"] = general
     if matches:
         out["glossary"] = [g for g in matches if g["id"] in ids or any(h["file"] == g["file"] for h in first)]
     out["distinctive_terms"] = terms
