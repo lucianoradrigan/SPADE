@@ -302,6 +302,7 @@ Excessive alarming is bounded by the on-delay hysteresis. Detection gaps are AI-
 | AI-N83 | High | A relative request ("half its rated speed") on the model path: the model sent the computed value as the user's, SPADE rightly rejected it, and the model then proposed with the field at its default, so the request was replaced silently (AI-N82's fix kept these requests off the direct path only) | **Fixed on branch `round/v050-unified` (2026-12-22)** (§13.54): found by F8 of bank E (relative_values 10/42 vs 32/42 in v0.4.1, user_values 19/30 vs 29/30); never in a release |
 | AI-N84 | Medium | A user value the plant cannot run (a buck output of 70 V above the 48 V input) was answered with SPADE's limit only; the model's copy of the user's number was removed by the draft-number filter, so the reply never said which value was refused | **Fixed on branch `round/v050-unified` (2026-12-23)** (§13.55): found by F8 of bank F (u03 0/10, u08 1/10 at 10 seeds); never in a release |
 | AI-N85 | Medium | A reply the internal-name filter (AI-N63) emptied was shown as the bilingual "could not produce an answer" even with a documentation card on screen; "loaded to N %" was not read as a load, so the model's computed torque got no hint and the request was asked instead of proposed; and an "unset" of a field not set refused the whole patch, so a tuning request (F1.13 o03) ended in four questions instead of a proposal | **Fixed on branch `round/v050-unified` (2026-12-24)** (§13.56): found by F8 of bank G (pk08 8/10 seeds, o03 10/10) and bank G g44; never in a release |
+| AI-N86 | Low | Release gate G5 (`tests/assistant/test_assistant_browser_llm.py`) sent a direct simulation request that v0.5.0's direct path proposes without a model call (about 0.1 s), so the avatar never showed a turn and the gate failed although the reply arrived without exception | **Fixed** (§13.57): the model turn is a question only the model answers; the direct request is a second case (reply, no exception, non-busy avatar) |
 | AI-N19 | Medium | Evaluation limit | **Documented** (§10): simulated healthy current/rpm are constant in steady state, so the residual AUROC (1.000) and the persistence baseline are optimistic |
 | AI-N15 | Medium | Defect (estimator bias) | **Open** (§9.1): the VSC PINN estimates C systematically low, −1.3 % to −9.1 % mean error at 0–5 % noise |
 | AI-N16 | Medium | Defect (uncertainty) | **Open** (§9.2): the PINN's 5–95 % bootstrap interval covers the truth in 52–78 % of noisy runs for C; the GUI says "Coverage not validated" |
@@ -1694,3 +1695,11 @@ patch, and after the retry stop it asked four questions instead of proposing the
 Fixed before bank H (`criteria_amendment_bank_h.md`): a reply a filter empties with a documentation card shown is SPADE's
 "see the card" sentence in the user's language; an "unset" of a field not set is a no-op; "loaded / cargado" name the load, so "loaded to 20 %" is salvaged as the user's
 percentage of the rated torque (bank G g44, Luciano's decision of 2026-12-23). Tests in `tests/assistant/test_round_unified.py`.
+
+### 13.57 Release v0.5.0: gate G5 tested a turn without the model, AI-N86 · **Branch `round/v050-unified`**
+
+G5 on `19f8a01` failed (`docs/audit/release/v0.5.0_G5_gates.md`): "Simulate the stock DC motor with a PI controller at
+100 rad/s for 0.5 s." is proposed by the direct path with 0 model calls, the reply came after 1 s and both avatars stayed
+idle. The reply arrived and the page had no exception. The test now has two cases: a question only the model answers
+(the avatar must show the turn) and the direct request (reply, no exception, non-busy avatar). Luciano chose this fix on
+2026-12-24 ("si haz A"). No assistant or GUI code changed.

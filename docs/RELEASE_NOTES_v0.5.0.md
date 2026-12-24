@@ -42,6 +42,8 @@ not decisive.
   is read as a load. Unsetting a field that is not set no longer refuses the whole draft.
 - Documentation cards never show internal working documents. Off-topic cards are dropped.
 - "Go ahead" and "hazlo" were added to the fixed confirmation list.
+- **AI-N86:** release gate G5 now tests a turn that needs the model. A direct request is proposed without the model
+  in about 0.1 s and is tested as a second case.
 
 ## The assistant in numbers
 

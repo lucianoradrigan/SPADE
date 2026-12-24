@@ -800,4 +800,6 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 
 - **AI-N85** (Medium, found 2026-12-23/24 by F8 of bank G): a reply emptied by the internal-name filter showed the bilingual fallback with a documentation card on screen; "loaded to N %" was not read as a load; an "unset" of a field not set refused a whole patch. Fixed on branch `round/v050-unified` (§13.56).
 
-**Next free IDs: S-26 and AI-N86.**
+- **AI-N86** (Low, found 2026-12-24 by release gate G5): G5's browser test sent a request the v0.5.0 direct path answers without the model, so the avatar showed no turn. Fixed in the test (§13.57).
+
+**Next free IDs: S-26 and AI-N87.**
