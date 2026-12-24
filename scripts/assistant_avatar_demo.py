@@ -1,7 +1,7 @@
 """Test page of the assistant's avatar (task FE-3). Not registered in the app's navigation.
 
     streamlit run scripts/assistant_avatar_demo.py
-    # for screenshots: ?state=thinking  (any of the 11 states)  &compact=1  &no_assets=1
+    # for screenshots: ?state=thinking  (any of the 11 states)  &compact=1  &no_assets=1  &speaking=1
 
 Shows the 11 states with buttons, and replays a recorded event sequence through the same pure
 mapping the Assistant page will use (viz/adapters/assistant_adapter.avatar_state).
@@ -47,7 +47,8 @@ with right:
 
 labels = {"running": "Simulation running: 3/5", "using_tool": "Checking the plant…", "error": "describe_plant: unknown plant 'x'"}
 with slot:
-    res = radrigan_avatar(state, label=labels.get(state), progress=0.6 if state == "running" else None, compact=compact, avatar_dir=avatar_dir, report_env=True)
+    res = radrigan_avatar(state, label=labels.get(state), progress=0.6 if state == "running" else None, compact=compact, avatar_dir=avatar_dir, report_env=True,
+                          speaking=qp.get("speaking") == "1")
 env = getattr(res, "env", None) if res is not None else None
 if env:
     st.caption(f"component reports: reduced_motion={env.get('reduced_motion')} state={env.get('state')} has_assets={env.get('has_assets')}")

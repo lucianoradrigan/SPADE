@@ -6,9 +6,10 @@ Files covered: every image in this repository that shows the avatar, including a
 replacement of them in the same directories. On 2026-11-09 these are:
   src/driveflow/viz/assets/assistant/base.webp
   src/driveflow/viz/assets/assistant/hand.webp
-  src/driveflow/viz/assets/assistant/figure.svg (animated figure, 2026-12-07, built by scripts/build_avatar_svg.py
-    from the drawing Luciano Radrigan supplied, dr-siete-fiel.svg; it includes the derived elements added there:
-    the underlay fills, the two eyelids and the separated irises)
+  src/driveflow/viz/assets/assistant/figure.svg (animated figure; since 2026-12-08 the drawing Luciano Radrigan supplied,
+    phd-radrigan.svg, packed by scripts/pack_avatar_svg.py: its PNG layers re-encoded as WebP, nothing else changed.
+    From 2026-12-07 it was built by scripts/build_avatar_svg.py from dr-siete-fiel.svg, with the derived elements
+    added there: the underlay fills, the two eyelids and the separated irises; that version stays in the history)
   src/driveflow/viz/assets/assistant/head.png (its head, for the chat bubbles)
   scripts/build_avatar_svg.py: the code is MIT like the rest of SPADE; the shapes and colours it writes into the figure
     (the UNDERLAY and LIDS strings) are part of the avatar and covered by this licence

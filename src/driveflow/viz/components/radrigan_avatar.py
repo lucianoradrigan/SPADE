@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -56,9 +57,21 @@ def _images(avatar_dir: str) -> dict | None:
             "digest": hashlib.sha256(raw["base"] + raw["hand"]).hexdigest()[:12]}
 
 
+_RASTER_HREF = re.compile(r'href="data:image/(?:png|webp);base64,[A-Za-z0-9+/=]+"')
+
+
+def figure_is_inert(text: str) -> bool:
+    """No script, event handler, foreignObject, javascript: or external reference; the only hrefs are raster data URIs
+    (2026-12-08: Luciano's phd-radrigan.svg carries its layers as images)."""
+    if re.search(r"<script|\son\w+\s*=|<foreignObject|javascript:|@import|url\(", text, re.I):
+        return False
+    return len(re.findall(r"href\s*=", text, re.I)) == len(_RASTER_HREF.findall(text))
+
+
 @lru_cache(maxsize=4)
 def _figure(avatar_dir: str) -> dict | None:
-    """2026-12-07: the animated figure (figure.svg next to the image layers; built by scripts/build_avatar_svg.py).
+    """The animated figure (figure.svg next to the image layers). 2026-12-08: Luciano's phd-radrigan.svg, packed by
+    scripts/pack_avatar_svg.py (2026-12-07 to 12-08: the figure built by scripts/build_avatar_svg.py).
     Optional: without it the two image layers are used."""
     from driveflow.assistant.config import avatar_assets, load_config
 
@@ -69,7 +82,7 @@ def _figure(avatar_dir: str) -> dict | None:
     if not p.is_file():
         return None
     text = p.read_text(encoding="utf-8")
-    if "<script" in text.lower() or "href=" in text.lower():  # inserted with innerHTML: only plain shapes are accepted
+    if not figure_is_inert(text):  # inserted with innerHTML: shapes, a <style> and raster data URIs only
         return None
     return {"digest": hashlib.sha256(text.encode()).hexdigest()[:12], "svg": text}
 
@@ -86,7 +99,7 @@ def avatar_props(state: str, label: str | None = None, progress: float | None = 
 
     since (2026-12-07): epoch milliseconds when the turn started; while busy the status counts the seconds.
     send_svg: False sends only the figure's digest (the browser keeps the SVG text sent earlier in the same run).
-    talk: non-zero on the paint after an answer: the mouth and the open hand move once (about 1.4 s)."""
+    talk: non-zero on the paint after an answer: the figure speaks for a moment (mouth and arms, about 2.6 s)."""
     if state not in STATES:
         raise UnknownAvatarState(f"unknown avatar state {state!r}; states: {list(STATES)}")
     if progress is not None and not 0.0 <= float(progress) <= 1.0:
@@ -139,7 +152,7 @@ def chat_head_image(avatar_dir: str = ""):
     a = avatar_assets(cfg)
     if not a["ok"]:
         return None
-    head = Path(a["dir"]) / "head.png"  # 2026-12-07: the head of figure.svg (scripts/build_avatar_svg.py), when present
+    head = Path(a["dir"]) / "head.png"  # the head of figure.svg (scripts/pack_avatar_svg.py), when present
     if head.is_file():
         return Image.open(head).convert("RGBA").resize((HEAD_PX, HEAD_PX), Image.LANCZOS)
     im = Image.open(BytesIO(a["files"]["base.webp"].read_bytes())).convert("RGBA")

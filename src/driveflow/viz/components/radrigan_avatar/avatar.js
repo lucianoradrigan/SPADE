@@ -10,6 +10,17 @@ const SILHOUETTE = '<svg class="rad-silhouette" viewBox="0 0 100 120" aria-hidde
 
 const BUSY = ["thinking", "using_tool", "extracting"];
 const GREET_S = 1.6;  // the length of rad-wave (avatar.css)
+const TALK_MS = 2600;
+
+// 2026-12-08: Luciano's figure (phd-radrigan.svg) animates itself from data-state on its <svg>: "speaking" (mouth and
+// arms) and "greeting" (left arm) in its own <style>; "thinking" is added in avatar.css. Rest: breathing and blinking.
+function pose(root, d, svgHost) {
+  const svg = svgHost && svgHost.querySelector("svg");
+  if (!svg) return;
+  const speaking = d.speaking || root.classList.contains("talk");
+  const waving = !!(svg.querySelector("#arm-left.wave"));
+  svg.dataset.state = speaking ? "speaking" : BUSY.includes(d.state) ? "thinking" : waving ? "greeting" : "idle";
+}
 
 export default function (component) {
   render(component);
@@ -84,12 +95,13 @@ function render(component) {
     if (ago < GREET_S) { waver.style.animationDelay = -ago + "s"; waver.classList.add("wave"); }
   }
   root.dataset.wave = String(d.wave || 0);
-  // after an answer: the mouth and the open hand move once (class "talk" for 1.4 s)
+  // after an answer: the figure speaks for a moment (class "talk" for TALK_MS)
   if (!reduced && d.talk && root.dataset.talk !== String(d.talk)) {
     root.classList.add("talk");
-    setTimeout(() => root.classList.remove("talk"), 1400);
+    setTimeout(() => { root.classList.remove("talk"); pose(root, d, svgHost); }, TALK_MS);
   }
   root.dataset.talk = String(d.talk || 0);
+  pose(root, d, svgHost);
   if (!reduced && d.beat && root.dataset.beat !== String(d.beat)) { figure.classList.remove("beat"); void figure.offsetWidth; figure.classList.add("beat"); }
   root.dataset.beat = String(d.beat || 0);
   // pause animations while the tab is hidden
