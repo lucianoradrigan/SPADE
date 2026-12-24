@@ -1,0 +1,40 @@
+{
+  "label": "v0.5.0_G5",
+  "commit": "19f8a01f77e57dbb37c665ba96ba3f11776f30eb",
+  "branch": "round/v050-unified",
+  "previous_tag": "v0.4.1",
+  "started": "2026-12-24T09:19:17-03:00",
+  "finished": "2026-12-24T09:19:46-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.5.0_G5 --only G5 --work /mnt/datos/spade/r1207/logs/gates_v050_g5 --browser-python /home/seven/post_doc/plataform_proposed/SPADE-dev/.venv/bin/python",
+  "gates": [
+    {
+      "gate": "G5",
+      "status": "fail",
+      "command": "-m pytest -q -p no:cacheprovider --run-llm -m llm tests/",
+      "summary": "1 failed, 1 passed, 3156 deselected in 20.67s; model on the GPU in all 5 readings with it loaded (/api/ps every 5 s)",
+      "time": "2026-12-24T09:19:46-03:00",
+      "residency": {
+        "before": {
+          "waited_s": 5.2,
+          "attempts": [
+            {
+              "t_s": 5.2,
+              "placement": "gpu",
+              "gpu_fraction": 1.0
+            }
+          ]
+        },
+        "n_readings": 5,
+        "placements": {
+          "gpu": 5
+        },
+        "min_gpu_fraction": 1.0,
+        "status": "valid",
+        "valid": true
+      }
+    }
+  ],
+  "all_pass": false
+}

@@ -1,0 +1,356 @@
+{
+  "label": "v0.5.0_G5",
+  "commit": "6a2d765d791f6eccb62936e18afe0bb5ab2ba25d",
+  "branch": "round/v050-unified",
+  "previous_tag": "v0.4.1",
+  "started": "2026-12-24T11:07:42-03:00",
+  "finished": "2026-12-24T11:18:45-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.5.0_G5 --only G5 --work /mnt/datos/spade/r1207/logs/gates_v050b_g5 --browser-python /home/seven/post_doc/plataform_proposed/SPADE-dev/.venv/bin/python",
+  "gates": [
+    {
+      "gate": "G5",
+      "status": "fail",
+      "command": "-m pytest -q -p no:cacheprovider --run-llm -m llm tests/ + one real turn in Chrome (Playwright)",
+      "summary": "LLM tests: 3 passed, 3156 deselected in 57.32s; browser turn: messages=3 after 4 s; avatar svg=1 idle=1 wave=1 thinking=0 counter=0 talk=1; reduced-motion still=1 counter=1; model on the GPU in all 18 readings with it loaded (/api/ps every 5 s)",
+      "time": "2026-12-24T11:18:45-03:00",
+      "residency": {
+        "before": {
+          "waited_s": 567.5,
+          "attempts": [
+            {
+              "t_s": 7.4,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 75.1,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 84.1,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 92.8,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 101.5,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 110.4,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 119.0,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 127.1,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 134.4,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 144.2,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 152.7,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 161.3,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 168.9,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 176.5,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 183.1,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 190.0,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 197.7,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 204.1,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 212.0,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 219.2,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 226.5,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 234.7,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 242.9,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 251.0,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 258.1,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 264.7,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 271.3,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 278.7,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 285.6,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 292.8,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 300.3,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 309.0,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 316.7,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 325.1,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 334.1,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 342.1,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 349.9,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 357.3,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 365.3,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 373.2,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 382.2,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 390.4,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 399.6,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 407.9,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 416.0,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 424.1,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 432.0,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 439.7,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 446.8,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 453.5,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 461.0,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 470.3,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 479.0,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 488.4,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 496.7,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 505.7,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 515.0,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 523.4,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 531.2,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 539.2,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 546.2,
+              "placement": "partial",
+              "gpu_fraction": 0.784
+            },
+            {
+              "t_s": 553.9,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 561.9,
+              "placement": "partial",
+              "gpu_fraction": 0.804
+            },
+            {
+              "t_s": 567.5,
+              "placement": "gpu",
+              "gpu_fraction": 1.0
+            }
+          ]
+        },
+        "n_readings": 20,
+        "placements": {
+          "gpu": 18,
+          "unknown": 2
+        },
+        "min_gpu_fraction": 1.0,
+        "status": "valid",
+        "valid": true
+      }
+    }
+  ],
+  "all_pass": false
+}
