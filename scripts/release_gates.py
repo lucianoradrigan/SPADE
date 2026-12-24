@@ -460,7 +460,8 @@ def browser_turn(base: str, shot: str) -> None:
             seen["wave"] |= x["wave"] or x["greeted"]  # the class lasts one wave; the browser records that it greeted
         page.wait_for_timeout(300)
     t0 = time.time()
-    n = _avatar_turn(page, "Simulate the stock DC motor with a PI controller at 100 rad/s for 0.5 s.", seen)
+    # AI-N86: a question only the model answers; a direct simulation request is proposed without a model call (~0.1 s)
+    n = _avatar_turn(page, "Why does an integral term remove the steady-state speed error of a DC motor?", seen)
     elapsed = time.time() - t0
     page.screenshot(path=shot)
     rm = {"svg": False, "thinking": False, "counter": False, "talk": False, "still": True, "reduced": True}

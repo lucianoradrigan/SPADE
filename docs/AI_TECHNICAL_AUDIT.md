@@ -1701,5 +1701,6 @@ percentage of the rated torque (bank G g44, Luciano's decision of 2026-12-23). T
 G5 on `19f8a01` failed (`docs/audit/release/v0.5.0_G5_gates.md`): "Simulate the stock DC motor with a PI controller at
 100 rad/s for 0.5 s." is proposed by the direct path with 0 model calls, the reply came after 1 s and both avatars stayed
 idle. The reply arrived and the page had no exception. The test now has two cases: a question only the model answers
-(the avatar must show the turn) and the direct request (reply, no exception, non-busy avatar). Luciano chose this fix on
-2026-12-24 ("si haz A"). No assistant or GUI code changed.
+(the avatar must show the turn) and the direct request (reply, no exception, non-busy avatar). The browser turn of
+`scripts/release_gates.py` had the same request (`6a2d765`: thinking=0) and now sends the same model question. Luciano
+chose this fix on 2026-12-24 ("si haz A"). No assistant or GUI code changed.
