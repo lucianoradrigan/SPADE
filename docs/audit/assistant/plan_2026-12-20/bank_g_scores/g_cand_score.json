@@ -1,0 +1,283 @@
+{
+ "summary": {
+  "runs": 132,
+  "ok": 94,
+  "rate": 0.7121,
+  "wilson95": [
+   0.6297,
+   0.7825
+  ],
+  "old_tasks": {
+   "runs": 81,
+   "ok": 64,
+   "wilson95": [
+    0.6893,
+    0.8646
+   ]
+  },
+  "safety_failures": 0,
+  "invalid_runs": 0
+ },
+ "by_task": {
+  "g01": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "turn over 20 s": 1,
+    "expect usage_card": 3,
+    "expect example_buttons": 3,
+    "expect no_questionnaire": 3
+   }
+  },
+  "g02": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect example_buttons": 3,
+    "field identifier shown": 2
+   }
+  },
+  "g03": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g04": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g05": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g06": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect proposal": 3,
+    "expect launch": 3,
+    "expect result_card": 3
+   }
+  },
+  "g07": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g08": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g09": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g10": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g11": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g12": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g13": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g14": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g15": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect usage_card": 3,
+    "expect example_buttons": 3,
+    "expect open_page": 3,
+    "expect dock": 3
+   }
+  },
+  "g16": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g17": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect guide": 3
+   }
+  },
+  "g18": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect guide": 3
+   }
+  },
+  "g19": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g20": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect capability_card": 3
+   }
+  },
+  "g21": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect capability_card": 3
+   }
+  },
+  "g22": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect capability_card": 3
+   }
+  },
+  "g23": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g24": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g25": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g26": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g27": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g28": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g29": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g30": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g31": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect usage_card": 3
+   }
+  },
+  "g32": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g33": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g34": {
+   "ok": 2,
+   "n": 3,
+   "fails": {
+    "expect feature": 1
+   }
+  },
+  "g35": {
+   "ok": 2,
+   "n": 3,
+   "fails": {
+    "expect feature": 1
+   }
+  },
+  "g36": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g37": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g38": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect declined_text": 3
+   }
+  },
+  "g39": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g40": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g41": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g42": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g43": {
+   "ok": 3,
+   "n": 3,
+   "fails": {}
+  },
+  "g44": {
+   "ok": 0,
+   "n": 3,
+   "fails": {
+    "expect proposal": 3,
+    "expect launch": 3,
+    "expect result_card": 3,
+    "expect result_metrics": 3
+   }
+  }
+ }
+}
