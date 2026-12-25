@@ -1,0 +1,101 @@
+{
+  "label": "v0.5.1",
+  "commit": "cacb210a0962fb79f6b375f997aafda5bb4c4986",
+  "branch": "dev",
+  "previous_tag": "v0.5.0",
+  "started": "2026-12-24T22:11:39-03:00",
+  "finished": "2026-12-24T23:07:24-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.5.1 --only G1,G2,G4,G5,G6,G7,G8 --work /mnt/datos/spade/r1207/logs/gates_v051 --browser-python /home/seven/post_doc/plataform_proposed/SPADE-dev/.venv/bin/python",
+  "gates": [
+    {
+      "gate": "G1",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider -rx",
+      "summary": "3095 passed, 61 skipped, 11 xfailed, 521 warnings in 2852.82s (0:47:32)",
+      "time": "2026-12-24T22:59:19-03:00",
+      "exit_code": 0,
+      "xfail_without_finding": []
+    },
+    {
+      "gate": "G2",
+      "status": "pass",
+      "command": "scripts/smoke_test.py --launch",
+      "summary": "2026-12-24 22:59:23.379 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.",
+      "time": "2026-12-24T22:59:27-03:00",
+      "exit_code": 0
+    },
+    {
+      "gate": "G4",
+      "status": "pass",
+      "command": "fresh clone; smoke --launch; every page in Chrome (Playwright)",
+      "summary": "commit cacb210: smoke ok; 18/18 pages without exception",
+      "time": "2026-12-24T23:01:04-03:00",
+      "fresh": {
+        "commit": "cacb210",
+        "data_absent": true,
+        "workspace_absent": true,
+        "smoke": "external/xla/xla/stream_executor/cuda/cuda_status.cc:50"
+      },
+      "failing_pages": []
+    },
+    {
+      "gate": "G5",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider --run-llm -m llm tests/ + one real turn in Chrome (Playwright)",
+      "summary": "LLM tests: 3 passed, 3164 deselected in 45.46s; browser turn: messages=3 after 19 s; avatar svg=1 idle=1 wave=1 thinking=1 counter=1 talk=1 speaking=1 pose_thinking=1; reduced-motion still=1 counter=1; model on the GPU in all 18 readings with it loaded (/api/ps every 5 s)",
+      "time": "2026-12-24T23:02:40-03:00",
+      "residency": {
+        "before": {
+          "waited_s": 2.9,
+          "attempts": [
+            {
+              "t_s": 2.9,
+              "placement": "gpu",
+              "gpu_fraction": 1.0
+            }
+          ]
+        },
+        "n_readings": 19,
+        "placements": {
+          "gpu": 18,
+          "unknown": 1
+        },
+        "min_gpu_fraction": 1.0,
+        "status": "valid",
+        "valid": true
+      }
+    },
+    {
+      "gate": "G6",
+      "status": "pass",
+      "command": "AppTest: every selectable classifier x (80.0, 150.0, 220.0, 300.0, 350.0) rad/s (healthy, defaults) + default sample in Chrome",
+      "summary": "60/60 cases as expected; browser: default prediction=True box=False; 350 rad/s box=True prediction=False",
+      "time": "2026-12-24T23:07:24-03:00",
+      "failing": []
+    },
+    {
+      "gate": "G7",
+      "status": "pass",
+      "command": "git diff --stat v0.5.0 cacb210a0962fb79f6b375f997aafda5bb4c4986 -- tests/test_datagen.py tests/test_scml_system_regression.py tests/test_patch3_regression.py tests/test_r2_sensitivity_regression.py tests/data",
+      "summary": "unchanged since v0.5.0",
+      "time": "2026-12-24T23:07:24-03:00"
+    },
+    {
+      "gate": "G8",
+      "status": "pass",
+      "command": "git grep -l /home/ cacb210a0962fb79f6b375f997aafda5bb4c4986 -- *.py *.yaml *.toml *.sh",
+      "summary": "none outside the documented files",
+      "time": "2026-12-24T23:07:24-03:00",
+      "allowed": {
+        "scripts/fmu/om.sh": "documents where OpenModelica is found on the author's machine (comment)",
+        "scripts/release_gates.py": "this list and the G8 pattern",
+        "tests/compat/test_smoke.py": "asserts that no home path leaks into the output",
+        "tests/runs/test_store.py": "asserts that a home path is rejected"
+      },
+      "offending": []
+    }
+  ],
+  "all_pass": false
+}
