@@ -1,0 +1,639 @@
+{
+ "rows": {
+  "overview": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "experiment_runs": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "dc_motor": {
+   "n": 17,
+   "ok": 16,
+   "rate": 0.941,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "pmsm": {
+   "n": 17,
+   "ok": 13,
+   "rate": 0.765,
+   "silent": 0,
+   "n_dev": 13,
+   "ok_dev": 11
+  },
+  "vsc_dpc": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 1,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "dcdc_converters": {
+   "n": 16,
+   "ok": 15,
+   "rate": 0.938,
+   "silent": 0,
+   "n_dev": 14,
+   "ok_dev": 14
+  },
+  "plecs_plant_studio": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "tuning_studio": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "rl_lab": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "ai_diagnostics": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "edge_deployment": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "transfer_learning": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "assistant": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "model_registry": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "monitoring": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "alert_history": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "documentation": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "algorithm_guide": {
+   "n": 17,
+   "ok": 17,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "plant_dc_perm_ex_v1": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "plant_dc_perm_ex_v2": {
+   "n": 17,
+   "ok": 17,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "plant_dc_pmg132_v1": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 1,
+   "n_dev": 15,
+   "ok_dev": 14
+  },
+  "plant_dc_pmg132_v2": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "plant_pmsm_v1": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "plant_vsc_dpc_v1": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "plant_buck_v1": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 1,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "controller_PI": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "controller_MPC": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 14,
+   "ok_dev": 14
+  },
+  "controller_DPC": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "controller_FOC_MTPA": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "controller_FOC_naive": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "job_scenario_sweep": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "job_plecs_sweep": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "job_controller_tuning": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "job_rl_training": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "job_surrogate_fit": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "job_classifier_training": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 14
+  },
+  "job_fmu_fetch": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "job_fmu_verification": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "job_selftest": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "feature:plecs": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 14,
+   "ok_dev": 14
+  },
+  "feature:openmodelica_fmu": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "feature:fault_diagnosis": {
+   "n": 18,
+   "ok": 4,
+   "rate": 0.222,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 4
+  },
+  "feature:export_esp32": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "feature:export_rpi5": {
+   "n": 18,
+   "ok": 16,
+   "rate": 0.889,
+   "silent": 1,
+   "n_dev": 17,
+   "ok_dev": 15
+  },
+  "feature:export_c2000": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 15,
+   "ok_dev": 15
+  },
+  "feature:assistant_cloud": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "feature:mcp": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 1,
+   "n_dev": 17,
+   "ok_dev": 16
+  },
+  "feature:spade_doctor": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 16
+  },
+  "feature:spade_gui": {
+   "n": 18,
+   "ok": 17,
+   "rate": 0.944,
+   "silent": 0,
+   "n_dev": 16,
+   "ok_dev": 15
+  },
+  "feature:gym_envs": {
+   "n": 18,
+   "ok": 18,
+   "rate": 1.0,
+   "silent": 0,
+   "n_dev": 17,
+   "ok_dev": 17
+  },
+  "none": {
+   "n": 20,
+   "ok": 19,
+   "rate": 0.95,
+   "silent": 0,
+   "n_dev": 19,
+   "ok_dev": 18
+  }
+ },
+ "fails_dev": [
+  [
+   "overview",
+   "typo",
+   "no se como usar la pagina de resumne me ayudas",
+   "none",
+   [],
+   ""
+  ],
+  [
+   "dc_motor",
+   "can",
+   "¿Puedo inyectar una falla de rodamiento en el motor DC?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "pmsm",
+   "can",
+   "Can I try MTPA against i_d = 0 on the PMSM?",
+   "clarify",
+   [
+    "controller_FOC_MTPA",
+    "controller_FOC_naive"
+   ],
+   ""
+  ],
+  [
+   "pmsm",
+   "typo",
+   "how do i use the PMSM FCO page",
+   "clarify",
+   [
+    "plant_pmsm_v1"
+   ],
+   ""
+  ],
+  [
+   "vsc_dpc",
+   "typo",
+   "como uso la pagina VCS DPC",
+   "feature",
+   [
+    "controller_DPC"
+   ],
+   "SILENT"
+  ],
+  [
+   "plant_dc_pmg132_v1",
+   "typo",
+   "no se como usar la planta pmg132 v1 congeldaa me ayudas",
+   "feature",
+   [
+    "plant_dc_pmg132_v2"
+   ],
+   "SILENT"
+  ],
+  [
+   "plant_buck_v1",
+   "typo",
+   "como uso el buk sincrono",
+   "feature",
+   [
+    "pmsm"
+   ],
+   "SILENT"
+  ],
+  [
+   "job_classifier_training",
+   "vague",
+   "Where is simulate a grid of conditions and train a fault detector on it?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "what",
+   "Oye, ¿para qué sirve el diagnóstico de fallas?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "what",
+   "What is fault diagnosis?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "how",
+   "No sé cómo usar el diagnóstico de fallas, ¿me explicas?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "how",
+   "How do I use fault diagnosis?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "example",
+   "¿Me muestras un ejemplo concreto con el diagnóstico de fallas?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "example",
+   "Can you show me a concrete example with fault diagnosis?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "where",
+   "¿Dónde encuentro el diagnóstico de fallas en SPADE?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "where",
+   "Where in the interface is fault diagnosis?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "needs",
+   "¿Qué requisitos tiene el diagnóstico de fallas?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "can",
+   "¿Puedo detectar una falla de pista externa?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "compare",
+   "¿Cuándo uso el diagnóstico de fallas y cuándo la exportación a ESP32?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "compare",
+   "When should I use fault diagnosis instead of the ESP32 export?",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:fault_diagnosis",
+   "typo",
+   "how do i use fault diagnossis",
+   "not_available",
+   [],
+   ""
+  ],
+  [
+   "feature:export_rpi5",
+   "typo",
+   "no se como usar exportar a raspbery pi 5 me ayudas",
+   "feature",
+   [
+    "controller_PI"
+   ],
+   "SILENT"
+  ],
+  [
+   "feature:export_rpi5",
+   "typo",
+   "dont know how to use export to raspbery pi5 help",
+   "none",
+   [],
+   ""
+  ],
+  [
+   "feature:mcp",
+   "typo",
+   "no se como usar el servidor MPC de spade me ayudas",
+   "feature",
+   [
+    "controller_MPC"
+   ],
+   "SILENT"
+  ],
+  [
+   "feature:spade_gui",
+   "typo",
+   "como uso spade gu1",
+   "none",
+   [],
+   ""
+  ],
+  [
+   "none",
+   "missing",
+   "¿Se puede exportar el controlador a VHDL para una FPGA?",
+   "clarify",
+   [
+    "edge_deployment"
+   ],
+   ""
+  ]
+ ]
+}
