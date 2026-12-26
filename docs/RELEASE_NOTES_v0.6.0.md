@@ -19,6 +19,11 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **Go/no-go report.** It never allows a motor to be energized.
 - **Command line:** `python -m driveflow.twin` (`docs/MOTOR_TWIN.md`).
 
+## Fixed
+
+- **AI-N87:** the app sends nothing outside the computer by itself. The tab icon is a local file, Streamlit's usage
+  statistics are off, and the video players of the Overview load only when you turn them on.
+
 ## Results (simulated)
 
 - **Designed FOC, the default:** meets E1–E5 in 2,000 of 2,000 unseen conditions, and the C core matches Python.
@@ -38,7 +43,5 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - The stock motor is a 330 V, 400 A traction motor from the literature, not a bench motor. Inertia, friction and
   thermal values are assumed; temperatures are uncalibrated.
 - **S-26 (Low, open):** SPADE's reference integration with `ScipySolveIvpSolver` is less accurate than its tolerance
-  says. The twin does not use it.
-- **AI-N87 (Low, open):** the app asks `fonts.gstatic.com` for its tab icon, and the direct command `streamlit run`
-  leaves Streamlit's usage statistics on.
+  suggests (up to 3.4e-5 NRMS). GEM has the same defect. No default uses it.
 - The assistant explains the new page but cannot drive it.

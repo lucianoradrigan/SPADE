@@ -802,8 +802,8 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 
 - **AI-N86** (Low, found 2026-12-24 by release gate G5): G5's browser test sent a request the v0.5.0 direct path answers without the model, so the avatar showed no turn. Fixed in the test (§13.57).
 
-- **AI-N87** (Low, found 2026-12-26 by criterion V4 of the motor twin, pre-existing): Streamlit fetches the tab icon from `fonts.gstatic.com`, and the direct command `streamlit run` leaves its usage statistics on. Open; proposed fix in `docs/AI_TECHNICAL_AUDIT.md`.
-- **S-26** (found 2026-12-26 by criterion P1 of the motor twin, pre-existing): `SCMLSystem._system_equation` returns one shared array, which corrupts RK45's step control. Open; `sim/` was not modified (`docs/SIMULATION_STABILITY_REPORT.md`).
+- **AI-N87** (Low, found 2026-12-26 by criterion V4 of the motor twin, pre-existing): Streamlit fetches the tab icon from `fonts.gstatic.com`, and the direct command `streamlit run` leaves its usage statistics on. **Fixed 2026-12-26** (round 2026-12-27, T1), with the Overview's YouTube players, which now wait for the user.
+- **S-26** (found 2026-12-26 by criterion P1 of the motor twin, pre-existing): `SCMLSystem._system_equation` returns one shared array, which corrupts RK45's step control. **Open:** the one-line correction was tried on 2026-12-26 and reverted, because it breaks the bit-for-bit comparison with GEM, which has the same defect (`docs/audit/motor_twin/t1_s26.md`).
 
 **Next free IDs: S-27 and AI-N88.**
 

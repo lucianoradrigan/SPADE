@@ -1,0 +1,31 @@
+{
+ "task": "t1_s26",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.t1_s26",
+ "commit": "eeedf21",
+ "written": "2026-12-26T22:36:20+00:00",
+ "p1_as_it_is": 3.388604786025265e-05,
+ "p1_with_copy": 8.87258371946022e-08,
+ "limit": 1e-06,
+ "status": "reverted",
+ "gem_largest_difference_of_peak": 1.6072555266447556e-06,
+ "cases": 36,
+ "call_us": {
+  "before": 7.9225820998544805,
+  "now": 7.365673599997535
+ },
+ "runs_s": {
+  "DC motor, Euler (default), 0.15 s": {
+   "before": 0.45162145100766793,
+   "now": 0.45642325399967376
+  },
+  "DC motor, RK45, 0.15 s": {
+   "before": 1.6535415109974565,
+   "now": 0.7775840929971309
+  },
+  "PMSM, RK45, 30 ms": {
+   "before": 0.21257536199118476,
+   "now": 0.0652109200018458
+  }
+ }
+}

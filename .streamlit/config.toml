@@ -2,6 +2,10 @@
 # src/driveflow/viz/theme/tokens.py (DARK / LIGHT); tests/test_theme_tokens.py checks these values
 # stay identical to it. Both themes are native, so the user can switch in the app menu
 # (⋮ -> Settings -> Theme) without any CSS override of Streamlit internals.
+# SPADE sends nothing out by itself (AI-N87): Streamlit's usage statistics are off, also with `streamlit run`.
+[browser]
+gatherUsageStats = false
+
 [theme]
 base = "dark"
 font = "sans-serif"

@@ -157,10 +157,15 @@ def render() -> None:
 def _render_video_guides() -> None:
     st.markdown("##### :material/play_circle: Video guides")
     st.caption("New to SPADE? Start with the platform overview, then watch the guide for the section you need.")
+    # a player contacts YouTube as soon as it is on the page, so it waits for the user (AI-N87)
+    players = st.toggle("Show the video players", key="overview_video_players", help="It connects to YouTube. Until then SPADE sends nothing outside this computer.")
     for col, (video, title, covers, tone) in zip(st.columns(len(VIDEO_GUIDES), gap="small"), VIDEO_GUIDES):
         with col:
             st.html(f'<div class="spade-root spade-video-label" style="--tone:{tone}"><b>{escape(title)}</b><span>{escape(covers)}</span></div>')
-            st.video(f"https://www.youtube.com/watch?v={video}")
+            if players:
+                st.video(f"https://www.youtube.com/watch?v={video}")
+            else:
+                st.link_button("Watch on YouTube", f"https://www.youtube.com/watch?v={video}", icon=":material/open_in_new:", width="stretch")
 
 
 def _render_tool_groups() -> None:

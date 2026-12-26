@@ -70,8 +70,11 @@ def _sidebar_status() -> None:
         st.page_link("app_pages/experiment_runs.py", label="Open queue", icon=":material/list:")
 
 
+APP_ICON = Path(__file__).parent / "assets" / "app_icon.png"
+
+
 def main() -> None:
-    st.set_page_config(page_title="SPADE · Engineering Workbench", layout="wide", page_icon=":material/settings_input_component:")
+    st.set_page_config(page_title="SPADE · Engineering Workbench", layout="wide", page_icon=str(APP_ICON))  # a local file: a :material/ icon is fetched from fonts.gstatic.com (AI-N87)
     inject_base_css()
     # v0.3.1: the folder is app_pages/, not pages/. Streamlit treats a pages/ folder next to the main script as the old
     # multipage mode until st.navigation is first called, so the first URL opened directly after a server start
