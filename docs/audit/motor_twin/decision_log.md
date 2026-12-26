@@ -35,3 +35,18 @@ One entry per technical decision: date, options, choice and reason. Luciano's de
 | L15 | 2026-12-26 | The first tuning stopped at the search bounds (2 of 3 seeds) | accept it; widen the bounds | Widened, with a ripple penalty, and repeated from zero | A rival held back by the bounds would make R1 easier for the AI. Only `tuning` had been used |
 | L16 | 2026-12-26 | Expert of method C | FOC with the true gains; one-step prediction with the true model | One-step prediction, bounded to ±10 % | Its label is exactly a residual of A in the same loop, so it needs no second set of integrators |
 | L17 | 2026-12-26 | Where does the detector run? | all on the ESP32-S3; split | The residual accumulates next to the current loop; the ESP32-S3 receives 27 numbers every 100 ms and decides | The residual needs every 100 µs sample, and the link cannot carry them |
+
+## L18 — SiL harness: when the load enters (2026-12-26)
+
+- **What happened.** The first SiL run gave T3 a speed error of 1.71 times the E3 limit in 1 of 10 conditions (validation 7), with T1 and T2 at 0.10.
+- **Cause.** The harness, not the controller. The Raspberry Pi trajectory accelerates at 400 rad/s², so the load entered in the middle of the ramp. In that condition the torque left was small, and the run ended while the motor was still accelerating (215 of 254 rad/s). In gate 1 the load enters after the acceleration.
+- **Change.** In the three topologies, the load time and the duration move by `|ω_ref|/400 + 0.1 s`. The limit is the same. SiL is not one of the pre-registered criteria of §5; it is an extra check of gate 3.
+- **What it leaves out.** A load step during the ramp of a T3 system is slower to settle, by design. It is not covered by a limit.
+
+## L19 — What the gate trusts (2026-12-26)
+
+- Evidence of a controller lives in `<artifact>/evidence/` and carries the artifact id, the hash of its numbers and the hash of the C sources. If one differs, the check is `not_executed`.
+- The gate compares the **values** with the limits of `criteria.md` again. The `pass` flag of an evidence file is not read.
+- E1–E5 count only from the complete `test` partition (2,000 conditions).
+- The manifest has its own hash. It detects an accidental change; it is not a signature.
+- Bring-up has no `GO` in the code: with every check passed it is still `INCOMPLETE`.
