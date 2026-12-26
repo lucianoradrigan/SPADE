@@ -91,10 +91,10 @@ def closed_loop(profile, conditions, steps: int, ctrl) -> np.ndarray:
     return np.array(rows)
 
 
-def parity(profile, values: dict, index=range(C_CONDITIONS), max_steps: int | None = None) -> dict:
+def parity(profile, values: dict, index=range(C_CONDITIONS), max_steps: int | None = None, partition: str = "validation") -> dict:
     """Criteria C1 and C2."""
     si, (foc, residual) = profile.si(), reference(values)
-    c = randomize.conditions("validation", index)
+    c = randomize.conditions(partition, index)
     last = np.ceil(c.duration_s / PERIOD_S).astype(int)
     steps = int(last.max()) if max_steps is None else max_steps
     last = np.minimum(last, steps)
