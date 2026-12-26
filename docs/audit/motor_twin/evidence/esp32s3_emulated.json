@@ -1,0 +1,16 @@
+{
+ "target": "esp32s3",
+ "level": "Emulated",
+ "pass": true,
+ "label": "SIMULATED",
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "commit": "b6f9558",
+ "written_utc": "2026-12-26T19:05:14+00:00",
+ "command": "python -m experiments.motor_twin.mt9_pil <staged esp32s3 folder>",
+ "summary": "C3 in QEMU: 7.2e-07 per unit; no latency",
+ "C3": 7.21027346916806e-07,
+ "limit": 1e-05,
+ "steps": 2000,
+ "artifact": "foc-ce7661cc2285",
+ "params_sha256": "ce7661cc2285f0eeb7bd6a2218791f9186fb71ed8cd69b853189450882389fa2"
+}

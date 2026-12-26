@@ -2,9 +2,9 @@
  "task": "mt8_targets",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt8_targets <artifact folder>",
- "commit": "0ccb7de+uncommitted",
- "written": "2026-12-26T17:20:56+00:00",
- "artifact": "foc-8d02a52baf63",
+ "commit": "b6f9558+uncommitted",
+ "written": "2026-12-26T19:05:14+00:00",
+ "artifact": "foc-ce7661cc2285",
  "results": {
   "c2000": {
    "host": "max_duty_error=0.000e+00 enable_mismatches=0",
@@ -23,6 +23,12 @@
    "ok": true,
    "worst": 0.0,
    "aarch64": "not executed: this machine has no arm64 containers"
+  },
+  "esp32s3": {
+   "ok": true,
+   "C3": 7.21027346916806e-07,
+   "bin_bytes": 169776,
+   "warnings": []
   }
  },
  "levels": {
@@ -57,7 +63,7 @@
   },
   "esp32s3": {
    "target": "esp32s3",
-   "level": "Described",
+   "level": "Emulated",
    "steps": [
     {
      "level": "Described",
@@ -66,21 +72,21 @@
     },
     {
      "level": "Host-tested",
-     "ok": false,
-     "reason": "not executed",
-     "evidence": null
+     "ok": true,
+     "reason": "the core of the project compiles and replays the vectors on the PC",
+     "evidence": "esp32s3_host_tested.json"
     },
     {
      "level": "Cross-compiled",
-     "ok": false,
-     "reason": "not executed",
-     "evidence": null
+     "ok": true,
+     "reason": "ESP-IDF v5.5.5 builds the image, 169776 bytes",
+     "evidence": "esp32s3_cross_compiled.json"
     },
     {
      "level": "Emulated",
-     "ok": false,
-     "reason": "not executed",
-     "evidence": null
+     "ok": true,
+     "reason": "C3 in QEMU: 7.2e-07 per unit; no latency",
+     "evidence": "esp32s3_emulated.json"
     },
     {
      "level": "Board-measured",

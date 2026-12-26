@@ -35,7 +35,7 @@ Criteria worse than A: E2. Median tracking RMS: designed 6.11 A, tuned 5.60 A, c
 
 ## Read after the test (added by hand; it changes no verdict)
 
-- **The tuned FOC does not become the default either.** The generated line above says it "stays as the default controller"; that wording was written before the result. The tuned FOC fails E2 (one condition of 2,000 reaches 283.9 A; the limit is 276 A), and its C core fails C1 (5.8e-05 against 1e-05, `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json`). Its gate verdict is `NO-GO`.
+- **The tuned FOC does not become the default either.** The generated line above says it "stays as the default controller"; that wording was written before the result. The tuned FOC fails E2 (one condition of 2,000 reaches 283.9 A; the limit is 276 A), and its C core fails C1 (5.8e-05 against 1e-05) and C2 (i_q 0.85 % against 0.5 %; `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json`). Its gate verdict is `NO-GO`.
 - **The default is the FOC designed in MT3.** It met E1–E5 in its own single run on `test` (MT4) and C1 and C2 (MT3). See decision L22.
 - **Why E2 fails:** the tuner's objective is the tracking error, and it raised the current integral gain 22 times. On `validation` the count beyond E2 was 0 of 1,000, so the selection did not see it.
 - Nothing was retuned after seeing this. A tuning with a penalty on the peak current needs new conditions for its test.

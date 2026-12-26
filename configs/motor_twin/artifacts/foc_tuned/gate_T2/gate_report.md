@@ -1,0 +1,68 @@
+# Go/no-go report — T2
+
+**SIMULATED.** There is no verdict here that allows a motor to be energized.
+
+| Verdict | Result | Meaning |
+|---|---|---|
+| Simulation | **NO-GO** | at least one check failed. |
+| Bring-up | **NO-GO** | at least one check failed. |
+
+Artifact `foc-tuned-9fbc67587231` · profile `spade_pmsm_stock` · 2026-12-26T19:06:50+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T2`
+
+**Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); B-esp32s3 (Espressif ESP32-S3: measured on the board); C3 (ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU)); G4-motor (the profile is a real, measured motor); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
+
+## Gate 0 — the twin
+
+| ID | Check | Value | Limit | Status | Evidence |
+|---|---|---|---|---|---|
+| P1 | twin against pmsm_v1 with RK45 | 8.9e-08 | 1e-06 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` 531317f9d271 |
+| P2 | RK4 against DOP853 | 9.3e-08 | 1e-05 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` 531317f9d271 |
+| P3 | energy balance | 1.4e-09 | 0.001 of the input energy | pass | `docs/audit/motor_twin/mt1_plant.json` 531317f9d271 |
+| P4 | thermal network against the analytic solution, uncalibrated | 2.1e-11 | 0.001 relative | pass | `docs/audit/motor_twin/mt2_effects.json` 267a96813726 |
+| P5 | abc model against dq; open-phase current | 7.5e-07; 1.4e-13 | 1e-06; 1e-09 NRMS; A | pass | `docs/audit/motor_twin/mt2_effects.json` 267a96813726 |
+| P6 | same seed, same result | identical hash | bit by bit | pass | `docs/audit/motor_twin/mt2_effects.json` 267a96813726 |
+
+## Gate 1 — the controller in simulation
+
+| ID | Check | Value | Limit | Status | Evidence |
+|---|---|---|---|---|---|
+| ART | artifact complete and equal to its hashes | foc-tuned-9fbc67587231 | every hash | pass | `manifest.json` |
+| E1 | divergences or NaN | 0 of 2,000 | 0 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 406603890f04 |
+| E2 | largest true current | 283.9 A | 276 A in 100 % | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 406603890f04 |
+| E3 | speed error in steady state | 100.00 % inside max(2 %, 2 rad/s) | ≥ 99 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 406603890f04 |
+| E4 | i_q ripple | 99.95 % under 5 % of I_max | ≥ 99 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 406603890f04 |
+| E5 | winding temperature, uncalibrated | 78 °C | 155 °C in 100 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 406603890f04 |
+
+## Gate 2 — the code
+
+| ID | Check | Value | Limit | Status | Evidence |
+|---|---|---|---|---|---|
+| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d4a3d71a6ef3 |
+| M2 | network inside the interrupt | 0 MAC | 100 MAC | pass | `params.json` 9fbc67587231 |
+| M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
+| M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | 0.0 µs | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
+| B-esp32s3 | Espressif ESP32-S3: measured on the board | level Emulated | Board-measured | not executed | — |
+
+## Gate 3 — software and processor in the loop
+
+| ID | Check | Value | Limit | Status | Evidence |
+|---|---|---|---|---|---|
+| C1 | C core against Python, same inputs | 5.8e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d4a3d71a6ef3 |
+| C2 | closed loop, C against Python | i_q 0.846 %; ω 0.0176 % | 0.5 %; 0.1 % | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d4a3d71a6ef3 |
+| C3 | ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU) | no evidence of this artifact | 1e-5 per unit | not executed | `docs/audit/motor_twin/evidence/esp32s3_emulated.json` bfb066e330e0 |
+| SIL | multirate software-in-the-loop, T2: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/sil.json` 76aee5c35e7e |
+
+## Gate 4 — safety and bring-up
+
+| ID | Check | Value | Limit | Status | Evidence |
+|---|---|---|---|---|---|
+| PROF | motor profile complete and the one of the artifact | spade_pmsm_stock | complete, same hash | pass | — |
+| S1 | every trip provoked in the twin; no false trip | 15 of 15 injections; 0 false trips in 1,000 healthy conditions | 100 %; 0 in 1,000 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/trips.json` 94017a7c585e |
+| G4-electrical | no assumed electrical parameter | none | none | pass | — |
+| G4-motor | the profile is a real, measured motor | status SIMULATED | status BENCH | not executed | — |
+| G4-safe-state | safe state after a trip, computed from the back-EMF and the bus | coast: back-EMF 144 V at top speed, bus 330 V | coast only under V_dc; short circuit under i_abs | pass | `params.json` 9fbc67587231 |
+| G4-limits | trip limits inside the profile's own limits | 312 A, 264–396 V, 419 rad/s, 155 °C | 400 A, 419 rad/s, 155 °C | pass | `params.json` 9fbc67587231 |
+| G4-build | build mode of the artifact | DRY_RUN | DRY_RUN | pass | — |
+| G4-hardware | watchdog and hardware trip (comparator to trip zone) tested on the board | configured in dryrun, not executed on the board | tested | not executed | `src/driveflow/twin/targets/c2000/main_dryrun.c` |
+| G4-approval | approval file of the responsible person | there is no approval file | valid | not executed | — |
+

@@ -86,8 +86,8 @@ streamlit run src/driveflow/viz/app.py    # Design & Control -> Motor Twin
 
 **The designed FOC is the default** (`configs/motor_twin/artifacts/foc`): it is the only one that met every simulation criterion. The other two are kept as measured, with the gate verdict `NO-GO`:
 
-- **`foc_tuned`** follows the current 7.65 % better than the designed FOC, but one of 2,000 conditions exceeds the peak-current limit (E2) and its C core exceeds the parity limit (C1).
-- **`residual`** (the AI) improves the tuned FOC by 2.44 %, below the 5 % asked, and exceeds the peak-current limit in 60 of 2,000 conditions. **The AI did not earn its place** ([`mt6_r1.md`](audit/motor_twin/mt6_r1.md)).
+- **`foc_tuned`** follows the current 7.65 % better than the designed FOC, but one of 2,000 conditions exceeds the peak-current limit (E2) and its C core exceeds the parity limits (C1 and C2).
+- **`residual`** (the AI) improves the tuned FOC by 2.44 %, below the 5 % asked, and exceeds the peak-current limit in 60 of 2,000 conditions and the same parity limits. **The AI did not earn its place** ([`mt6_r1.md`](audit/motor_twin/mt6_r1.md)).
 
 An artifact is a folder with the numbers, the generated C tables, the profile and their hashes; nothing is registered in `ai/registry.py`.
 

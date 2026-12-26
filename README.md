@@ -302,7 +302,7 @@ python -m driveflow.twin run --engine c --speed 200 --load 60 --duration 0.6    
 python -m driveflow.twin tune --quick --out workspace/motor_twin/tuning.json
 python -m driveflow.twin train --quick --tuning workspace/motor_twin/tuning.json --out workspace/motor_twin/residual_example
 python -m driveflow.twin export --target all --out workspace/motor_twin/export     # C2000, ESP32-S3, Raspberry Pi 5
-python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1
+python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1 --out workspace/motor_twin/gate_T1
 ```
 
 ## Installation, step by step

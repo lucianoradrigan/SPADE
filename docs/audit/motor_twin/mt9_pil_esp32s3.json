@@ -2,8 +2,8 @@
  "task": "mt9_pil_esp32s3",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt9_pil <staged esp32s3 folder>",
- "commit": "0ccb7de+uncommitted",
- "written": "2026-12-26T17:13:27+00:00",
+ "commit": "b6f9558+uncommitted",
+ "written": "2026-12-26T19:05:14+00:00",
  "C3": {
   "value": 7.21027346916806e-07,
   "limit": 1e-05,
@@ -14,7 +14,7 @@
  "firmware": {
   "answers": 2000,
   "status_before": {
-   "reference_runs": 11,
+   "reference_runs": 6,
    "reference_late": 1,
    "detector_runs": 1,
    "windows_seen": 0,
@@ -23,8 +23,8 @@
    "detector_score": -1.0
   },
   "status_after": {
-   "reference_runs": 13126,
-   "reference_late": 33,
+   "reference_runs": 13114,
+   "reference_late": 19,
    "detector_runs": 132,
    "windows_seen": 0,
    "link_rejected": 0,
@@ -32,18 +32,17 @@
    "detector_score": -1.0
   }
  },
- "artifact": "foc-8d02a52baf63",
+ "artifact": "foc-ce7661cc2285",
  "artifact_files": {
-  "params.json": "8d02a52baf63b3903d77b09e4bdcc9d4f9ea49a7fd02e1fa4544c853e4c736fb",
+  "params.json": "ce7661cc2285f0eeb7bd6a2218791f9186fb71ed8cd69b853189450882389fa2",
   "profile.yaml": "aa018c908a49ad2f8e5984f003f5f5fc4d9cc056d1a07a9203d42a49c9bc0274",
-  "spade_params.c": "b5db0b3b12a03b8ea1be20685244226142da00857f1fb23db71df8ccb1a790d4",
-  "spade_params.h": "4e589306f01b256eb717dfbd237a5dc5392fec7f4ce98463e9af68a95e1db092"
+  "spade_params.c": "ecf756992768bf3fcb04dd499e7e930a9903da19a0db3aeca96682b0e5241c27",
+  "spade_params.h": "254b7cfc45ac135eee168b7c47d45dd4430813de96f78163e48c2749248b20f6"
  },
  "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
  "image": "espressif/idf@sha256:a9231d0697ab8f7517cc072e93b7c83e04907bfbfba80b6440d7dbbf90665cf2",
  "compiler_warnings_in_our_code": [],
- "bin_bytes": 13760,
- "level": "Emulated",
+ "bin_bytes": 169776,
  "target": "esp32s3",
  "pass": true
 }

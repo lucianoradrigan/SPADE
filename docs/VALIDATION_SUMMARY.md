@@ -823,7 +823,7 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 | F1, residual detector | network **pass** (Python only); fixed thresholds, the exported version, **not met** (resistance asymmetry 50.7 %) | `mt7_f1.md` |
 | V1–V4, 3D scene | **pass** | `mt11b_scene.md` |
 
-- **The designed FOC is the default.** The tuned FOC fails E2 (1 of 2,000 conditions) and C1 (5.8e-05); it and the residual keep the gate verdict `NO-GO`.
-- **Verdicts of the default:** `mt10_gate.md`. The bring-up verdict is never `GO`.
+- **The designed FOC is the default.** The tuned FOC fails E2 (1 of 2,000 conditions), C1 (5.8e-05) and C2 (0.85 % of i_q); it and the residual keep the gate verdict `NO-GO`.
+- **Verdicts of the default, T1, T2 and T3:** simulation `GO — SIMULATION ONLY`; bring-up `INCOMPLETE`. The bring-up verdict is never `GO`.
 - **Not touched:** `sim/`, `datagen/`, `control/`, `ai/`, dependencies and defaults.
 
