@@ -4,7 +4,7 @@
  "counts": {
   "page": 18,
   "feature": 11,
-  "module": 17,
+  "module": 18,
   "plant": 7,
   "controller": 5,
   "job": 9,
@@ -952,6 +952,19 @@
    ],
    "what": "Physical simulation layer: motors, converters, loads, supplies, solvers, SCMLSystem.",
    "file": "src/driveflow/sim/"
+  },
+  {
+   "id": "module:twin",
+   "kind": "module",
+   "name": "driveflow.twin",
+   "es": [
+    "gemelo de motor"
+   ],
+   "en": [
+    "motor twin"
+   ],
+   "what": "Motor twin: a PMSM drive with its non-idealities, the controllers tuned or trained on it, their portable C export and the go/no-go gate (round…",
+   "file": "src/driveflow/twin/"
   },
   {
    "id": "module:validation",

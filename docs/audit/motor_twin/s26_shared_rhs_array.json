@@ -1,0 +1,18 @@
+{
+ "task": "s26_shared_rhs_array",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.s26_shared_rhs_array",
+ "commit": "f0f042a+uncommitted",
+ "written": "2026-12-26T16:40:06+00:00",
+ "dc": {
+  "rpm": {
+   "shared_vs_copied": 4.434309148559791e-08,
+   "euler_vs_copied": 0.0005248715216872204
+  },
+  "torque_nm": {
+   "shared_vs_copied": 1.1288356017240352e-08,
+   "euler_vs_copied": 0.0008720646699639545
+  }
+ },
+ "pmsm_current": 1.0840415789296786e-05
+}

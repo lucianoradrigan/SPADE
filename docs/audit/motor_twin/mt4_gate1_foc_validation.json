@@ -1,0 +1,54 @@
+{
+ "task": "mt4_gate1_foc_validation",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.mt4_gate1 validation",
+ "commit": "61bbc43+uncommitted",
+ "written": "2026-12-26T16:53:18+00:00",
+ "partition": "validation",
+ "controller": "FOC of MT3, designed from the nominal profile",
+ "evaluation": {
+  "E1": {
+   "value": 0,
+   "limit": 0,
+   "beyond": 0,
+   "pass": true
+  },
+  "E2": {
+   "value": 254.73848232998301,
+   "limit": 276.0,
+   "beyond": 0,
+   "pass": true
+  },
+  "E3": {
+   "value": 1.0,
+   "limit": 0.99,
+   "beyond": 0,
+   "worst_ratio_to_limit": 0.37396129377584986,
+   "pass": true
+  },
+  "E4": {
+   "value": 1.0,
+   "limit": 0.99,
+   "beyond": 0,
+   "worst_a": 4.959807315184207,
+   "pass": true
+  },
+  "E5": {
+   "value": 81.29043010348224,
+   "limit": 155.0,
+   "beyond": 0,
+   "label": "uncalibrated",
+   "pass": true
+  },
+  "conditions": 1000
+ },
+ "discarded_draws": 39,
+ "draws": 1039,
+ "seconds": 17.710875988006592,
+ "tracking_rms_a_median": 6.123434660309613,
+ "saturated_frac_max": 0.05297381654239639,
+ "conditions_beyond_E3": [],
+ "steps": 5139840,
+ "profile_sha256": "58cda6c2e68653370ec36c0afe3ab42c23240ce1fe00f3107e3cef46f430814d",
+ "heavy": "/mnt/datos/spade/motor_twin/gate1/mt4_gate1_foc_validation.npz"
+}

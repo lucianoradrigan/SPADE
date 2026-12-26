@@ -1,0 +1,28 @@
+# Motor twin — decision log
+
+One entry per technical decision: date, options, choice and reason. Luciano's decisions D1–D17 are in the round document and are not repeated here.
+
+| ID | Date | Question | Options | Choice | Reason |
+|---|---|---|---|---|---|
+| L01 | 2026-12-26 | Where do the measurement definitions the criteria leave open live? | in each report; next to the criteria | `criteria.md` section 5, committed with the criteria | A definition chosen after seeing a number is a tuned criterion |
+| L02 | 2026-12-26 | Field weakening (MT3.3) | voltage-margin loop adding i_d; none | **None.** The envelope is the constant-torque (MTPA) region | The requested speeds end at 280 rad/s, about where MTPA meets the voltage limit at 240 A. A second loop would add states to the C core, to the parity tests and to the safety analysis for a region the round does not ask for |
+| L03 | 2026-12-26 | Which envelope decides that a condition is feasible? | nominal motor; randomized motor; randomized motor with margins | Randomized motor, 95 % of the voltage and 90 % of the torque | The controller only knows the nominal motor, so it cannot reach the true optimum. The margins are pre-registered |
+| L04 | 2026-12-26 | Where is the speed estimated? | in the plant (true speed); in the encoder model and in C | A tracking observer in the C core (`spade_speed_est_step`), mirrored in `sensors.py` | The controller may only see what a firmware sees; a real encoder gives an angle, not a speed |
+| L05 | 2026-12-26 | How is an open phase imposed? | force the current to zero at onset; wait for the zero crossing | The phase opens at the first zero crossing after onset, then i = 0 is a constraint of the abc model | An instantaneous cut of an inductive current has no finite voltage; a real break extinguishes near the crossing |
+| L06 | 2026-12-26 | Thermal parameters without a source | copy "typical" values; derive from the profile | Total resistance derived from "240 A is the continuous rating at the temperature limit"; the split and the capacities are `assumed` | Consistent with the profile and traceable. Every thermal result says "uncalibrated" |
+| L07 | 2026-12-26 | How is the suite run? | one process; parts | Two independent parts at a time (`-m "not slow"`: same tests, same count) | The machine is shared; the round allows two heavy processes |
+| L08 | 2026-12-26 | Protection limits | tight; wide | Overcurrent 1.3 × I_max, bus ±20 %, speed 4000 rpm (profile limit), current sum 10 % of full scale (50 A), frozen sensor 10 ms, open phase below 20 % of the modulus | The sum of the pre-registered sensor errors can reach about 42 A (3 × 5 A of offset, 2 % of gain, 5σ of noise) and a phase may read 295 A at 1.15 × I_max. Tighter limits would trip on a healthy machine |
+| L09 | 2026-12-26 | C1 failed at first (5.4e-5 per unit against 1e-5) | shorter sequence; double accumulators; compensated sum | Compensated (Kahan) sum in the three integrators of the C core | The error was the float32 drift of the integrators in long open-loop replays. Neither the sequence nor the limit was touched. The C28x FPU has no double. After the change: 4.2e-6 |
+| L10 | 2026-12-26 | A lost link: "ramp to zero with its own loop" (round document §3.4) or "trip" (§3.5, S1 ≤ 20 ms)? | open the inverter at 20 ms; ramp and then open | The loss is latched at 20 ms and the controlled ramp starts; the output is disabled when the motor stops | Both texts hold only this way. Opening the inverter at speed leaves the motor uncontrolled. Declared in S1 and left as a question for Luciano |
+| L11 | 2026-12-26 | Dense layer and ReLU in the core | new code; `ai/c2000_kit/spade_nn.c` | Reuse `spade_dense` and `spade_relu` from the kit | They are already measured on the C2000 |
+| L12 | 2026-12-26 | How does the twin run a DRY_RUN build in closed loop? | a special build; a separate output bit | `SPADE_OUT_VALID` (no trip) is separate from `SPADE_OUT_GATES`, which a DRY_RUN build never sets. The twin applies duties while VALID is set | One binary for the PC, the emulator and the board, with nothing that could energize a stage |
+| L13 | 2026-12-26 | Reference speed | step; slope | An internal slope of twice the nominal maximum acceleration | It only limits light machines, and keeps the speed PI out of deep saturation |
+
+## Self-reviews
+
+**MT4 (2026-12-26).** Diff reread from `bfc15dc`.
+- *Does the controller see a true value?* No. `FocController.step` and `CoreBatch.step` raise `TypeError` on anything but `Measured`; tested. The sweep passes `cond.omega_ref_rad_s` (the request) and nothing else. The episode length and the load instant do depend on the randomized motor, as pre-registered, and the controller does not receive them.
+- *Was `test` used more than once?* No. One run, at commit `f9b73c4`; the script refuses a second one while its report exists.
+- *Any number without a command?* No: every report names its command and commit.
+- *Anything not executed shown as `pass`?* No. M3 and C3 are not measured yet and appear nowhere as `pass`.
+- *Weak point declared:* E5 passes with a wide margin because the declared cycle is 60 s and the thermal parameters are assumed. It says little about a real motor.

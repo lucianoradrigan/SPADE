@@ -1,0 +1,96 @@
+# EXAMPLE CONFIGURATION - NOT EXECUTED (not executed in PLECS)
+# Written by driveflow.twin.export.plecs from the profile 'spade_pmsm_stock' (sha256 58cda6c2e686). SPADE does not read the
+# blocks of a .plecs file: every name, unit and range is a declaration.
+#
+# Circuit expected: a PMSM (salient, sinusoidal back-EMF) fed OPEN LOOP by controlled voltage sources whose dq
+# voltage is constant (Ud, Uq rotated with the electrical angle), with three top-level outports in the order below.
+# Compare its result with the twin: python -m driveflow.twin compare-csv <file.csv>
+
+manifest:
+  model_vars:
+  - name: Rs
+    unit: Ohm
+    default: 0.018
+    minimum: 0.009
+    maximum: 0.036
+    description: stator resistance, per phase
+  - name: Ld
+    unit: H
+    default: 0.00037
+    minimum: 0.000185
+    maximum: 0.00074
+    description: d-axis inductance, per phase
+  - name: Lq
+    unit: H
+    default: 0.0012
+    minimum: 0.0006
+    maximum: 0.0024
+    description: q-axis inductance, per phase
+  - name: PsiP
+    unit: Wb
+    default: 0.066
+    minimum: 0.033
+    maximum: 0.132
+    description: magnet flux linkage, phase peak
+  - name: J
+    unit: kg*m^2
+    default: 0.08883
+    minimum: 0.044415
+    maximum: 0.17766
+    description: total inertia at the shaft
+  - name: B
+    unit: N*m*s/rad
+    default: 0.001
+    minimum: 0.0
+    maximum: 1.0
+    description: viscous friction
+  - name: Ud
+    unit: V
+    default: -4.0
+    minimum: -330.0
+    maximum: 330.0
+    description: d voltage, constant
+  - name: Uq
+    unit: V
+    default: 12.0
+    minimum: -330.0
+    maximum: 330.0
+    description: q voltage, constant
+  - name: W0
+    unit: rad/s
+    default: 0.0
+    minimum: 0.0
+    maximum: 418.87902047863906
+    description: initial mechanical speed
+  - name: TL
+    unit: N*m
+    default: 0.0
+    minimum: -500.0
+    maximum: 500.0
+    description: constant load torque
+  outputs:
+  - name: i_d_a
+    unit: A
+    description: 'outport 1: d current, amplitude-invariant transform'
+  - name: i_q_a
+    unit: A
+    description: 'outport 2: q current'
+  - name: omega_rad_s
+    unit: rad/s
+    description: 'outport 3: mechanical speed'
+kit:
+  sweep:
+    Uq:
+    - 6.0
+    - 12.0
+    - 2
+    TL:
+    - 0.0
+    - 10.0
+    - 2
+  fixed: {}
+  derived: {}
+  time_span_s: 0.05
+  sample_s: 0.0001
+  time_limit_s: 120.0
+  fit_surrogate: false

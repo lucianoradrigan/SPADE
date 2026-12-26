@@ -88,6 +88,7 @@ entries:
   module:runs: {es: [experimentos y corridas persistentes], en: [persistent runs]}
   module:sim: {es: [simulación física], en: [physical simulation]}
   module:validation: {es: [banco de validación], en: [validation bench]}
+  module:twin: {es: [gemelo de motor], en: [motor twin]}
   module:viz: {es: [interfaz gráfica], en: [graphical interface, GUI]}
   # ---------------------------------------------------------------- assistant tools
   tool:set_mode: {es: [fijar modo], en: [set mode]}
