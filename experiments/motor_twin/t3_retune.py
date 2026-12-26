@@ -40,7 +40,11 @@ def _job(job):
     kind, mult, partition, index, refs = job
     foc = BASE.scaled(mult)
     if kind == "parity":
-        return evidence.parity(PROFILE, cbridge.params_values(foc, SI), index, partition=partition)
+        try:
+            return evidence.parity(PROFILE, cbridge.params_values(foc, SI), index, partition=partition)
+        except evidence.CoreTripped:                       # such gains break every parity limit: never feasible
+            inf = float("inf")
+            return {"C1": {"value": inf}, "C2": {"i_q_rmse_pct_of_i_max": inf, "omega_rmse_pct_of_nominal": inf}}
     cond = randomize.conditions(partition, index)
     if kind == "replay":
         i_ref = np.load(refs)
@@ -77,11 +81,16 @@ def search():
     np.save(refs, sweep.run_group(PROFILE, cond, lambda n: FocController(BASE, n), record_refs=True)["refs"])
     with cf.ProcessPoolExecutor(2) as pool:
         track0 = _job(("replay", START[0], "tuning", REPLAY, refs))
-        speed0 = None
+        speed0, path = None, HEAVY / "search.json"
+        # points a stopped run already measured: the same code, seeds and numbers. The first one is measured again
+        done = {tuple(r["multipliers"]): r for r in json.loads(path.read_text(encoding="utf-8"))} if path.exists() else {}
 
         def evaluate(x):
             nonlocal speed0
             mult = np.exp(x)
+            old = done.get(tuple(float(m) for m in mult))
+            if old is not None and rows:
+                return finish(old, "stored")
             replay = pool.submit(_job, ("replay", mult, "tuning", REPLAY, refs))
             c, first, futures = closed(pool, mult, "tuning", TUNING)
             par = pool.submit(_job, ("parity", mult, "tuning", PARITY, None))
@@ -91,12 +100,17 @@ def search():
             speed0 = speed if speed0 is None else speed0       # the first point is the designed FOC
             r["speed_ratio"], r["track_ratio"] = float(np.median(speed / speed0)), float(np.median(replay.result() / track0))
             r["J"] = 0.5 * (r["speed_ratio"] + r["track_ratio"])
+            if old is not None and old != {**r, "feasible": old["feasible"]}:
+                raise RuntimeError("the stored search is not reproduced by this code: delete it and start again")
+            return finish(r, f"{time.time() - t0:.0f}s")
+
+        def finish(r, note):
             excess = [r["peak_a"] / PEAK_A - 1, r["C1"] / 1e-5 - 1, r["C2_i_q"] / 0.5 - 1, r["C2_omega"] / 0.1 - 1, (0.99 - r["E3_share"]) / 0.01, (0.99 - r["E4_share"]) / 0.01]
-            over = sum(min(max(e, 0.0), 2.0) for e in excess) if np.isfinite(excess).all() else 10.0
+            over = sum(min(max(e, 0.0), 2.0) for e in excess) if not np.isnan(excess).any() else 10.0
             r["feasible"] = bool(over == 0 and r["E1"] and r["E3"] and r["E4"])
             rows.append(r)
             (HEAVY / "search.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
-            print(len(rows), f"{time.time() - t0:.0f}s", " ".join(f"{m:.2f}" for m in mult), f"J {r['J']:.3f} speed {r['speed_ratio']:.3f} track {r['track_ratio']:.3f} peak {r['peak_a']:.1f} C1 {r['C1']:.1e} C2 {r['C2_i_q']:.2f} {'ok' if r['feasible'] else '-'}", flush=True)
+            print(len(rows), note, " ".join(f"{m:.2f}" for m in r["multipliers"]), f"J {r['J']:.3f} speed {r['speed_ratio']:.3f} track {r['track_ratio']:.3f} peak {r['peak_a']:.1f} C1 {r['C1']:.1e} C2 {r['C2_i_q']:.2f} {'ok' if r['feasible'] else '-'}", flush=True)
             return (r["J"] if np.isfinite(r["J"]) else 10.0) + GUIDE * over + (0 if r["E1"] else 5.0)
 
         bayes_opt(evaluate, BOUNDS, n_init=N_INIT, iterations=ITERATIONS, seed=SEED, x0=np.log(np.array(START)))
@@ -164,7 +178,7 @@ def report():
     best = sorted((r for r in rows if r["feasible"]), key=lambda r: r["J"])[:8]
     loose = [r for r in rows if r["E1"] and r["E3"] and r["E4"] and r["peak_a"] <= PEAK_A]
     free = min(loose, key=lambda r: r["J"])
-    body = f"""{len(rows)} evaluations of 1,000 `tuning` conditions; {sel['feasible']} feasible, {sel['better']} of them better than the designed FOC. Ratios: 1 = designed FOC, lower is better. The peak limit of the search is {PEAK_A:.0f} A.
+    body = f"""{len(rows)} evaluations of 1,000 `tuning` conditions; {sel['feasible']} feasible, {sel['better']} of them better than the designed FOC. In {sum(not np.isfinite(r['C1']) for r in rows)} of them the protections of the C core tripped a healthy motor, so there is no parity: they are not feasible. Ratios: 1 = designed FOC, lower is better. The peak limit of the search is {PEAK_A:.0f} A.
 
 ## The two given points
 
@@ -184,7 +198,7 @@ def report():
 ## Selection on `validation`
 
 """ + ("\n".join(f"- {' / '.join(f'{m:.2f}' for m in s['multipliers'])}: J {s['J']:.3f}, peak {s['peak_a']:.1f} A, C1 {s['C1']:.1e}, C2 {s['C2_i_q']:.2f} %: {'**frozen**' if s['ok'] else 'discarded'}" for s in sel["tried"]) or "No candidate reached this step.") + "\n\n" + ("The frozen candidate is in `configs/motor_twin/training/foc_retuned.json`." if sel["chosen"] else "**No candidate met every constraint. The designed FOC stays.**")
-    common.write("t3_retune", "T3 — the FOC tuned again", {"search": rows, "selection": sel, "bounds_log": BOUNDS, "peak_limit_a": PEAK_A}, body, "python -m experiments.motor_twin.t3_retune report")
+    common.write("t3_retune", "T3 — the FOC tuned again", {"search": [{k: None if isinstance(v, float) and not np.isfinite(v) else v for k, v in r.items()} for r in rows], "selection": sel, "bounds_log": BOUNDS, "peak_limit_a": PEAK_A}, body, "python -m experiments.motor_twin.t3_retune report")
 
 
 if __name__ == "__main__":

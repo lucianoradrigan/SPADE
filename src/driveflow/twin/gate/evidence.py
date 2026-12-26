@@ -22,6 +22,10 @@ from driveflow.twin.plant import pmsm
 from driveflow.twin.plant.twin_plant import PERIOD_S, Measured, TwinOptions, TwinPlant
 
 BANNED = {"malloc", "calloc", "realloc", "free", "printf", "puts", "sprintf", "fprintf"}
+class CoreTripped(RuntimeError):
+    """The protections of the core acted on a machine that is healthy: this controller has no parity to report."""
+
+
 C_CONDITIONS = 20          # criteria.md, section 5: seeds 20000-20019
 
 
@@ -72,7 +76,7 @@ def open_loop_error(meas, omega_ref, values: dict, foc: FocParams, residual=None
         duty, enable = core.step_packed(r, refs)
         ca, cb = pmsm.abc_to_ab(*(duty.T * m.v_dc_v))
         if not (enable & cbridge.OUT_VALID).all():
-            raise RuntimeError(f"the core tripped during a healthy replay: {[cbridge.trip_names(t) for t in core.field('trips')]}")
+            raise CoreTripped(f"the core tripped during a healthy replay: {[cbridge.trip_names(t) for t in core.field('trips')]}")
         worst = np.maximum(worst, np.hypot(ca - ua, cb - ub) / (m.v_dc_v / np.sqrt(3.0)))
     return worst
 
