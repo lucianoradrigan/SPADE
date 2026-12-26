@@ -7,11 +7,11 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-26T23:48:36+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T2`
+Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-26T23:50:02+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T2`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 
-**Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); B-esp32s3 (Espressif ESP32-S3: measured on the board); C3 (ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU)); G4-motor (the profile is a real, measured motor); G4-bus (supply of the bench: can it absorb energy, and with what bus capacitance); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
+**Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); B-esp32s3 (Espressif ESP32-S3: measured on the board); C3 (ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU)); G4-motor (the profile is a real, measured motor); G4-bus (supply of the bench: can it absorb energy, and with what bus capacitance); G4-current (phase currents: current loop, overcurrent and open phase); G4-voltage (bus voltage: modulation, over- and undervoltage, braking limit); G4-position (rotor position: the FOC does not work without it); G4-temperature (winding temperature: overtemperature protection); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
 
 ## Gate 0 — the twin
 
@@ -67,6 +67,10 @@ Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-26T23:
 | G4-limits | trip limits inside the profile's own limits | 312 A, 264–396 V, 419 rad/s, 155 °C | 400 A, 419 rad/s, 155 °C | pass | `params.json` 289d9d6a66fe |
 | G4-build | build mode of the artifact | DRY_RUN | DRY_RUN | pass | — |
 | G4-bus | supply of the bench: can it absorb energy, and with what bus capacitance | not declared | declared | not executed | — |
+| G4-current | phase currents: current loop, overcurrent and open phase | declared (Luciano, 2026-12-26); not known: model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 43de114fe659 |
+| G4-voltage | bus voltage: modulation, over- and undervoltage, braking limit | declared (Luciano, 2026-12-26); not known: whether it measures the bus (mandatory) or only a phase, model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 43de114fe659 |
+| G4-position | rotor position: the FOC does not work without it | not declared: it needs an encoder, a resolver or a sensorless estimator, and SPADE has no estimator | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 43de114fe659 |
+| G4-temperature | winding temperature: overtemperature protection | protection not available: no temperature sensor is declared | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 43de114fe659 |
 | G4-hardware | watchdog and hardware trip (comparator to trip zone) tested on the board | configured in dryrun, not executed on the board | tested | not executed | `src/driveflow/twin/targets/c2000/main_dryrun.c` |
 | G4-approval | approval file of the responsible person | there is no approval file | valid | not executed | — |
 
