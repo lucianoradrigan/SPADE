@@ -1,0 +1,25 @@
+.twin-scene { font-family: var(--st-font, sans-serif); color: var(--st-text-color, #e2e8f0); }
+.twin-stage { position: relative; height: 460px; border-radius: 10px; overflow: hidden; background: #aeb6bc; }
+.twin-gl { width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.twin-still { width: 100%; height: 100%; object-fit: cover; }
+.twin-gl[hidden], .twin-still[hidden], .twin-msg[hidden] { display: none; }
+.twin-badge, .twin-slow { position: absolute; top: 10px; padding: 3px 9px; border-radius: 6px; background: #0b1525; color: #e2e8f0; font-size: 12px; font-weight: 600; }
+.twin-badge { left: 10px; }
+.twin-slow { right: 10px; }
+.twin-msg { position: absolute; left: 10px; right: 10px; bottom: 10px; margin: 0; padding: 8px 12px; border-radius: 6px; background: #0b1525; color: #e2e8f0; font-size: 14px; }
+.twin-controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0; font-size: 14px; }
+.twin-controls label { display: inline-flex; gap: 6px; align-items: center; }
+.twin-time { flex: 1 1 180px; }
+.twin-seek { flex: 1; min-width: 90px; accent-color: var(--st-primary-color, #38bdf8); }
+.twin-controls button, .twin-controls select { min-height: 34px; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--st-border-color, #2b465d); background: var(--st-secondary-background-color, #12263b); color: inherit; font: inherit; cursor: pointer; }
+.twin-controls button[aria-pressed="true"] { border-color: var(--st-primary-color, #38bdf8); box-shadow: inset 0 0 0 1px var(--st-primary-color, #38bdf8); }
+.twin-controls button:focus-visible, .twin-controls select:focus-visible, .twin-seek:focus-visible { outline: 2px solid var(--st-primary-color, #38bdf8); outline-offset: 2px; }
+.twin-views { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.twin-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin: 0; }
+.twin-values div { padding: 6px 10px; border: 1px solid var(--st-border-color, #2b465d); border-radius: 8px; }
+.twin-values dt { font-size: 12px; opacity: 0.85; }
+.twin-values dd { margin: 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.twin-scale { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 13px; margin: 8px 0 0; }
+.twin-scale i { width: 120px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #5f7f95, #e0a13a, #c8321f); }
+.twin-note { font-size: 13px; opacity: 0.85; margin: 8px 0 0; }
+@media (max-width: 480px) { .twin-stage { height: 300px; } }

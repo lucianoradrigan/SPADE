@@ -1,0 +1,14 @@
+{
+ "label": "SIMULATED",
+ "command": "pytest tests/browser/test_motor_twin_scene.py --run-browser; pytest tests/twin/test_motor_twin_page.py -k v2",
+ "V1_worst_angle_deg": 4.55e-13,
+ "V1_angle_limit_deg": 1.0,
+ "V1_values_identical": true,
+ "V1_instants": 20,
+ "V2_hashes_identical": true,
+ "V3_still_without_webgl": true,
+ "V3_reduced_motion_390px": true,
+ "V4_outside_requests_of_the_scene": 0,
+ "pass": true,
+ "browser": "system Google Chrome, SwiftShader WebGL"
+}

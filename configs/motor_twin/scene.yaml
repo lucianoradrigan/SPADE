@@ -1,0 +1,19 @@
+# 3D scene of the Motor Twin page. Metres and degrees; Y is up. It places generic models: it defines no
+# parameter of the motor, the drive or the boards.
+schema: spade.motor_twin.scene/1
+motor_type: pmsm                 # what the motor model represents; another kind in the profile shows a notice
+models:
+  motor: {file: motor_industrial.glb, position: [-0.13, 0.022, 0.14], scale: 1.0, rotor_node: rotor, spin_axis: x}
+  drive: {file: drive_vfd.glb, position: [0.145, 0.36, -0.1275], scale: 1.0}
+  c2000: {file: control_c2000.glb, position: [0.455, 0.50, -0.212], rotation_deg: [90, 0, 0], scale: 1.0}
+  esp32s3: {file: control_esp32s3.glb, position: [0.455, 0.50, -0.212], rotation_deg: [90, 0, 0], scale: 1.0}
+  rpi5: {file: control_rpi5.glb, position: [0.455, 0.50, -0.212], rotation_deg: [90, 0, 0], fit_long_side_m: 0.088}
+# where a fault is marked
+fault_parts:
+  open_phase: phase
+  resistance_asymmetry: phase
+  demagnetization: rotor
+  mechanical_ripple: shaft
+  current_gain: drive
+  current_offset: drive
+  encoder_offset: encoder
