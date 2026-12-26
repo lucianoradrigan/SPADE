@@ -47,14 +47,6 @@ def signals_figure(sig: dict, fault_at: float | None = None, other: dict | None 
     return fig
 
 
-def _bus(key: str) -> dict:
-    bus = st.selectbox("DC bus", list(twin.BUS_TEXT), format_func=twin.BUS_TEXT.get, key=f"{key}_bus")
-    if bus == "stiff":
-        return {"bus": bus, "bus_mf": 5.0}
-    mf = st.select_slider("Bus capacitance (mF), assumed", twin.BUS_MF, value=5.0, key=f"{key}_bus_mf", help="No supply is defined yet. Above +13 % of the nominal bus voltage the controller brakes less, and not at all at +18 %. The protection trips at +20 %.")
-    return {"bus": bus, "bus_mf": float(mf)}
-
-
 def _bus_note(m: dict) -> str:
     return "stiff (absorbs all the braking energy)" if m["bus"] == "stiff" else f"capacitor of {1e3 * m['bus_capacitance_f']:g} mF (assumed) and a source that absorbs nothing"
 
@@ -81,6 +73,14 @@ def _operating_point(key: str, faults: bool = True) -> dict:
             if kind in twin.SYNTHETIC:
                 st.caption(f"This fault is {twin.SYNTHETIC_LABEL}.")
     return p
+
+
+def _bus(key: str) -> dict:
+    bus = st.selectbox("DC bus", list(twin.BUS_TEXT), format_func=twin.BUS_TEXT.get, key=f"{key}_bus")
+    if bus == "stiff":
+        return {"bus": bus, "bus_mf": 5.0}
+    mf = st.select_slider("Bus capacitance (mF), assumed", twin.BUS_MF, value=5.0, key=f"{key}_bus_mf", help="No supply is defined yet. Above +13 % of the nominal bus voltage the controller brakes less, and not at all at +18 %. The protection trips at +20 %.")
+    return {"bus": bus, "bus_mf": float(mf)}
 
 
 def _controller(label: str, key: str, index: int = 0):
