@@ -148,8 +148,14 @@ def braking_checks(art: dict, bus: str, capacitance_f: float) -> list[Check]:
     out = [Check("B1", 1, t1, f"worst {b1['worst_s']:.3f} s in {b1['runs']:,} runs" if b1 else why, f"{limit:.3f} s in 100 % of 4,000", _ok(0 < b1["worst_s"] <= limit + 1e-9 and b1["late"] == 0) if b1 and b1["runs"] >= 4000 else "not_executed", shown, h)]
     if bus == "one_quadrant":
         b2 = (d or {}).get("B2", {}).get(f"{1e3 * capacitance_f:g} mF")
-        out.append(Check("B2", 1, t2, f"{b2['overvoltage_trips']} overvoltage trips in {b2['runs']:,} runs" if b2 else why or "this capacitance was not run", "0 in 2,000", _ok(b2["overvoltage_trips"] == 0) if b2 and b2["runs"] >= 2000 else "not_executed", shown, h))
+        out.append(Check("B2", 1, t2, f"{b2['overvoltage_trips']} overvoltage trips in {b2['runs']:,} runs{_other_trips(b2)}" if b2 else why or "this capacitance was not run", "0 in 2,000", _ok(b2["overvoltage_trips"] == 0) if b2 and b2["runs"] >= 2000 else "not_executed", shown, h))
     return out
+
+
+def _other_trips(b2: dict) -> str:
+    """The criterion counts overvoltage only; what else stopped the drive must be visible next to it (S-27)."""
+    n = sum(sum(c["other_trips"].values()) for c in b2.get("cells", ()))
+    return f"; {n:,} runs with other trips (S-27)" if n else ""
 
 
 def bus_text(bus: str, capacitance_f: float) -> str:

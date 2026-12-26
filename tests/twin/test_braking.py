@@ -157,3 +157,20 @@ def test_a_large_capacitor_never_trips_and_a_small_one_does():
 def test_c1_holds_where_the_voltage_limit_acts():
     r = evidence.braking_parity(PROFILE, VALUES, range(4), 1500)
     assert r["limited_steps"] > 100 and r["value"] <= 1e-5
+
+
+@needs_gcc
+def test_s27_a_pushing_load_turns_the_stopped_motor_backwards_on_a_charged_bus():
+    """S-27, open: it documents the present behaviour. If the rule of the limit changes, this test must change with it."""
+    from driveflow.twin.plant.twin_plant import TwinOptions as Opt
+
+    c = Conditions(1, omega0_rad_s=150.0, omega_ref_rad_s=150.0, load_nm=90.0)
+    speed = {}
+    for name, opt in (("stiff", Opt()), ("capacitor", Opt(bus="one_quadrant", bus_capacitance_f=20e-3))):
+        plant, core = TwinPlant(opt), cbridge.CoreBatch(VALUES, 1)
+        out = plant.reset(PROFILE, c)
+        for k in range(4000):
+            duty, enable = core.step(out.measured, 150.0 if k < 500 else 0.0)
+            out = plant.step_duty(duty, enable & cbridge.OUT_VALID)
+        speed[name] = float(out.true.omega_rad_s[0])
+    assert abs(speed["stiff"]) < 1.0 and speed["capacitor"] < -20.0

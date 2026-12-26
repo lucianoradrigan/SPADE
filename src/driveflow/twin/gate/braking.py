@@ -74,7 +74,7 @@ def link_loss(profile, values: dict, inertia: float, load: bool, index=None) -> 
     limit = maximum_ramp_s(values) + MARGIN_S
     r = episode(profile, values, running("validation", index, load, inertia), TwinOptions(), limit + 0.05, True)
     late = ~(r["off_s"] <= limit + 1e-9)
-    by_time = r["omega_at_cut"] >= values["limits"]["omega_stop"]
+    by_time = r["off_s"] >= limit - 1.5 * PERIOD_S          # the others were cut because the motor had stopped
     return {"inertia": inertia, "load": LOADS[not load], "runs": len(late), "limit_s": limit, "worst_s": float(np.nan_to_num(r["off_s"], nan=np.inf).max()), "late": int(late.sum()), "cut_by_time": int(by_time.sum()),
             "speed_at_cut_max_rad_s": float(np.nanmax(r["omega_at_cut"])), "returned_j_max": float(r["returned_j"].max()), "other_trips": _others(r["trips"], "link_loss")}
 

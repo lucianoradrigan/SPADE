@@ -1,0 +1,197 @@
+{
+ "evidence": "braking",
+ "label": "SIMULATED",
+ "artifact": "foc-d6e623ebc44e",
+ "controller_sha256": "033f7a4d6e08806cbacc80a9036b964b3c937066c6d2abd8b12b5a5ae69673fa",
+ "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+ "commit": "922f010",
+ "written_utc": "2026-12-26T22:39:32+00:00",
+ "command": "python -m driveflow.twin gate --measure",
+ "B1": {
+  "cells": [
+   {
+    "inertia": 10.0,
+    "load": "load of the condition",
+    "runs": 1000,
+    "limit_s": 0.7150000000000001,
+    "worst_s": 0.7150000000000001,
+    "late": 0,
+    "cut_by_time": 540,
+    "speed_at_cut_max_rad_s": 261.5664522169214,
+    "returned_j_max": 25976.27105753249,
+    "other_trips": {
+     "overcurrent": 3
+    }
+   },
+   {
+    "inertia": 10.0,
+    "load": "no load",
+    "runs": 1000,
+    "limit_s": 0.7150000000000001,
+    "worst_s": 0.7150000000000001,
+    "late": 0,
+    "cut_by_time": 691,
+    "speed_at_cut_max_rad_s": 263.7850134341185,
+    "returned_j_max": 27009.6613735018,
+    "other_trips": {
+     "overcurrent": 3
+    }
+   },
+   {
+    "inertia": 1.0,
+    "load": "load of the condition",
+    "runs": 1000,
+    "limit_s": 0.7150000000000001,
+    "worst_s": 0.44880000000000003,
+    "late": 0,
+    "cut_by_time": 16,
+    "speed_at_cut_max_rad_s": 2.5755202812575546,
+    "returned_j_max": 4906.3363882650465,
+    "other_trips": {}
+   },
+   {
+    "inertia": 1.0,
+    "load": "no load",
+    "runs": 1000,
+    "limit_s": 0.7150000000000001,
+    "worst_s": 0.4843,
+    "late": 0,
+    "cut_by_time": 0,
+    "speed_at_cut_max_rad_s": 1.9960060068716026,
+    "returned_j_max": 5917.529727155547,
+    "other_trips": {}
+   }
+  ],
+  "limit_s": 0.7150000000000001,
+  "worst_s": 0.7150000000000001,
+  "runs": 4000,
+  "late": 0
+ },
+ "B2": {
+  "1 mF": {
+   "cells": [
+    {
+     "capacitance_f": 0.001,
+     "load": "load of the condition",
+     "runs": 1000,
+     "overvoltage_trips": 966,
+     "peak_v_max": 1552.1990481436726,
+     "stopped": 900,
+     "stop_s_median": 0.228,
+     "stop_s_max": 1.4868000000000001,
+     "peak_a": 444.7843189636417,
+     "other_trips": {
+      "overspeed": 1
+     }
+    },
+    {
+     "capacitance_f": 0.001,
+     "load": "no load",
+     "runs": 1000,
+     "overvoltage_trips": 978,
+     "peak_v_max": 509.0974175829635,
+     "stopped": 26,
+     "stop_s_median": 0.03665,
+     "stop_s_max": 0.08560000000000001,
+     "peak_a": 248.35121180264463,
+     "other_trips": {}
+    }
+   ],
+   "runs": 2000,
+   "overvoltage_trips": 1944
+  },
+  "5 mF": {
+   "cells": [
+    {
+     "capacitance_f": 0.005,
+     "load": "load of the condition",
+     "runs": 1000,
+     "overvoltage_trips": 481,
+     "peak_v_max": 1542.3533522131345,
+     "stopped": 901,
+     "stop_s_median": 0.2281,
+     "stop_s_max": 1.487,
+     "peak_a": 383.8508409008768,
+     "other_trips": {
+      "overspeed": 154
+     }
+    },
+    {
+     "capacitance_f": 0.005,
+     "load": "no load",
+     "runs": 1000,
+     "overvoltage_trips": 528,
+     "peak_v_max": 428.3378479644889,
+     "stopped": 133,
+     "stop_s_median": 0.0328,
+     "stop_s_max": 0.1,
+     "peak_a": 257.26527955721207,
+     "other_trips": {}
+    }
+   ],
+   "runs": 2000,
+   "overvoltage_trips": 1009
+  },
+  "20 mF": {
+   "cells": [
+    {
+     "capacitance_f": 0.02,
+     "load": "load of the condition",
+     "runs": 1000,
+     "overvoltage_trips": 0,
+     "peak_v_max": 1467.539953912196,
+     "stopped": 917,
+     "stop_s_median": 0.1447,
+     "stop_s_max": 1.5007000000000001,
+     "peak_a": 378.0133833371558,
+     "other_trips": {
+      "overspeed": 329
+     }
+    },
+    {
+     "capacitance_f": 0.02,
+     "load": "no load",
+     "runs": 1000,
+     "overvoltage_trips": 0,
+     "peak_v_max": 391.3744264420204,
+     "stopped": 306,
+     "stop_s_median": 0.0509,
+     "stop_s_max": 0.9916,
+     "peak_a": 276.0153290006407,
+     "other_trips": {}
+    }
+   ],
+   "runs": 2000,
+   "overvoltage_trips": 0
+  }
+ },
+ "bus": "B1 stiff; B2 one_quadrant, capacitance assumed",
+ "C1_braking": {
+  "value": 6.566693696441158e-06,
+  "per_condition": [
+   7.635288475140497e-07,
+   4.243122916895598e-06,
+   2.066294199396429e-06,
+   4.316179751407858e-06,
+   3.6838069090787327e-06,
+   2.8193326987336577e-06,
+   1.5534118330605013e-06,
+   4.106230591179562e-06,
+   6.566693696441158e-06,
+   4.473073367158893e-06,
+   1.9136227223167474e-06,
+   3.7486992177589638e-06,
+   3.4793622308120667e-06,
+   2.4722955860508045e-06,
+   1.1746891274417783e-06,
+   1.0437351358063725e-06,
+   3.1548377980097302e-06,
+   4.289122265725342e-06,
+   4.297893145365728e-06,
+   1.3618581116544789e-06
+  ],
+  "steps": 120000,
+  "limited_steps": 88814,
+  "capacitance_f": 0.005
+ }
+}
