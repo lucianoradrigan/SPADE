@@ -7,7 +7,7 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `foc-tuned-9fbc67587231` · profile `spade_pmsm_stock` · 2026-12-26T19:06:50+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T3`
+Artifact `foc-tuned-9fbc67587231` · profile `spade_pmsm_stock` · 2026-12-26T19:08:07+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T3`
 
 **Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); B-esp32s3 (Espressif ESP32-S3: measured on the board); B-rpi5 (Raspberry Pi 5: measured on the board); C3 (ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU)); G4-motor (the profile is a real, measured motor); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
 
@@ -40,7 +40,7 @@ Artifact `foc-tuned-9fbc67587231` · profile `spade_pmsm_stock` · 2026-12-26T19
 | M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d4a3d71a6ef3 |
 | M2 | network inside the interrupt | 0 MAC | 100 MAC | pass | `params.json` 9fbc67587231 |
 | M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
-| M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | 0.0 µs | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
+| M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | no network; FOC time unknown | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
 | B-esp32s3 | Espressif ESP32-S3: measured on the board | level Emulated | Board-measured | not executed | — |
 | B-rpi5 | Raspberry Pi 5: measured on the board | level Host-tested | Board-measured | not executed | — |
 

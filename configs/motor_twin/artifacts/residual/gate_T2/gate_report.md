@@ -7,7 +7,7 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `residual-0bd517b85abe` · profile `spade_pmsm_stock` · 2026-12-26T19:06:50+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T2`
+Artifact `residual-0bd517b85abe` · profile `spade_pmsm_stock` · 2026-12-26T19:08:07+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T2`
 
 **Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); B-esp32s3 (Espressif ESP32-S3: measured on the board); C3 (ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU)); G4-motor (the profile is a real, measured motor); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
 
@@ -40,7 +40,7 @@ Artifact `residual-0bd517b85abe` · profile `spade_pmsm_stock` · 2026-12-26T19:
 | M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/residual/evidence/parity.json` c474d522495d |
 | M2 | network inside the interrupt | 96 MAC | 100 MAC | pass | `params.json` 0bd517b85abe |
 | M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
-| M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | 38.9 µs | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
+| M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | network 38.9 µs + FOC unknown | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
 | B-esp32s3 | Espressif ESP32-S3: measured on the board | level Emulated | Board-measured | not executed | — |
 
 ## Gate 3 — software and processor in the loop

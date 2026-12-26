@@ -160,7 +160,7 @@
    "id": "M3e",
    "gate": 2,
    "text": "network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included",
-   "value": "0.0 µs",
+   "value": "no network; FOC time unknown",
    "limit": "50 µs",
    "status": "estimated",
    "evidence": "round document 2026-12-26, H8",
@@ -291,6 +291,6 @@
   "simulation": "GO — SIMULATION ONLY",
   "bring_up": "INCOMPLETE"
  },
- "written_utc": "2026-12-26T19:06:50+00:00",
+ "written_utc": "2026-12-26T19:08:07+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1"
 }
