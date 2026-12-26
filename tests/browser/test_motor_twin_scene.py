@@ -6,7 +6,6 @@ The scene has no physics: these tests compare what it shows with the arrays of t
 
 import json
 import math
-import subprocess
 import sys
 
 import numpy as np
