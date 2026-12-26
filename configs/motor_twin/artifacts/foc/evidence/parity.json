@@ -1,11 +1,11 @@
 {
  "evidence": "parity",
  "label": "SIMULATED",
- "artifact": "foc-ce7661cc2285",
+ "artifact": "foc-d6e623ebc44e",
  "controller_sha256": "033f7a4d6e08806cbacc80a9036b964b3c937066c6d2abd8b12b5a5ae69673fa",
- "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
- "commit": "b6f9558",
- "written_utc": "2026-12-26T19:05:12+00:00",
+ "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+ "commit": "922f010",
+ "written_utc": "2026-12-26T22:35:30+00:00",
  "command": "python -m driveflow.twin gate --measure",
  "C1": {
   "value": 4.246933940052975e-06,
@@ -50,11 +50,12 @@
     "spade_safety_init",
     "spade_safety_step"
    ],
-   "text": 3179,
+   "text": 3683,
    "data": 0,
    "bss": 0,
    "largest_frame_bytes": 320,
    "frames": {
+    "references": 8,
     "current_loop": 320,
     "spade_ctrl_init": 8,
     "spade_ctrl_step": 48,
@@ -65,7 +66,7 @@
   },
   "spade_safety.c": {
    "undefined": [],
-   "text": 2082,
+   "text": 2130,
    "data": 0,
    "bss": 0,
    "largest_frame_bytes": 8,

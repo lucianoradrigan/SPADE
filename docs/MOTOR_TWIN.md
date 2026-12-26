@@ -94,6 +94,14 @@ An artifact is a folder with the numbers, the generated C tables, the profile an
 
 **Protections** (`csrc/spade_safety.c`): overcurrent, bus over- and undervoltage, overspeed, overtemperature, NaN, current sum, frozen encoder, frozen current, open phase, link loss, period overrun and watchdog. A trip latches: only a reset clears it.
 
+**Braking and a lost link** (T2, [`t2_braking.md`](audit/motor_twin/t2_braking.md)):
+
+- **Voltage limit.** Above +13 % of the nominal bus voltage the torque opposed to the speed is limited; at +18 % it is zero; the trip is at +20 %. It acts in every braking, in Python and in C. Below +13 % the controller is bit-identical to the one without it.
+- **Lost link.** 20 ms after the last message the speed is ramped to zero. The output is cut when the motor stops or after the maximum time, twice what the ramp needs from the highest reference (0.695 s with the stock profile). A heavy motor is therefore cut while it still turns.
+- **Bus option of the twin.** `stiff` (default) absorbs any energy. `one_quadrant` is a capacitor and a source that absorbs nothing; its capacitance is assumed. The page, the command line (`--bus`, `--bus-mf`, `--brake`) and the gate say which one was used.
+- **With `one_quadrant` the limit is enough only with a large capacitor:** 20 mF gives no overvoltage trip in 2,000 brakings; 5 mF trips in half of them.
+- **Known hazard, S-27:** with the capacitor charged, the limit leaves no holding torque, and a load that pushes turns the stopped motor backwards. A real bench needs a braking resistor or a supply that absorbs energy.
+
 **Residual detector.** It compares the machine with its own healthy reference at a constant point, in windows of 100 ms. Its output is an *AI SUGGESTION — REQUIRES VERIFICATION* and never trips the drive. Without a healthy reference it says nothing. Results on 2,000 simulated episodes: [`mt7_f1.md`](audit/motor_twin/mt7_f1.md).
 
 - **What is exported and shown on the page is the version with fixed thresholds. It does not meet F1:** it finds 50.7 % of the resistance asymmetries (+50 % in one phase); the other six faults are above 95 %.
@@ -130,9 +138,10 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 2. The power stage is defined, and `board_map.h` was reviewed against its real schematic.
 3. The worst time of the control step was measured on the board (criterion M3).
 4. The hardware trip (comparator to trip zone) was tested with the motor disconnected. The software protections are not enough.
-5. The safe state after a trip was checked for that motor. Coasting is safe only if the back-EMF at top speed stays under the bus voltage; the active short circuit has its own current.
-6. There is a limited supply, an emergency stop within reach and a guard on the shaft.
-7. The approval file was written by the responsible person, by hand, for that artifact and that profile.
+5. The supply is defined: whether it absorbs energy, and the bus capacitance. If it does not absorb, there is a braking resistor (S-27).
+6. The safe state after a trip was checked for that motor. Coasting is safe only if the back-EMF at top speed stays under the bus voltage; the active short circuit has its own current.
+7. There is a limited supply, an emergency stop within reach and a guard on the shaft.
+8. The approval file was written by the responsible person, by hand, for that artifact and that profile.
 
 ## 10. Limits
 
@@ -140,6 +149,7 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 - The stock profile is a 330 V, 400 A traction motor from the literature, **not a desktop bench**. The load inertia and the friction are assumed.
 - The thermal model is uncalibrated.
 - Demagnetization and mechanical ripple have synthetic-only, uncalibrated amplitudes.
+- The bus capacitance is assumed and the inverter has no losses.
 - The delays and losses of the links between boards are assumed: no wiring exists.
 - QEMU runs the real ESP32-S3 binary, but it does not reproduce the chip's timing: no latency comes from it.
 - The exported PLECS template was not executed in PLECS.

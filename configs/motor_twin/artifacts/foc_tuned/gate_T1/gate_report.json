@@ -2,9 +2,14 @@
  "schema": "spade.motor_twin.gate/1",
  "label": "SIMULATED",
  "topology": "T1",
- "artifact": "foc-tuned-9fbc67587231",
+ "artifact": "foc-tuned-1b1a03d0940e",
  "profile": "spade_pmsm_stock",
- "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "bus": {
+  "option": "stiff",
+  "capacitance_f": null,
+  "text": "stiff: constant voltage that absorbs all the braking energy; B2 is not judged"
+ },
+ "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
  "checks": [
   {
    "id": "P1",
@@ -70,7 +75,7 @@
    "id": "ART",
    "gate": 1,
    "text": "artifact complete and equal to its hashes",
-   "value": "foc-tuned-9fbc67587231",
+   "value": "foc-tuned-1b1a03d0940e",
    "limit": "every hash",
    "status": "pass",
    "evidence": "manifest.json",
@@ -84,7 +89,7 @@
    "limit": "0",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json",
-   "sha256": "406603890f047cd4ec98a2b095c302a2a35402723df3326227c14210fecd5a53"
+   "sha256": "8beb33c1c80f933c0c8c8333ea4dd85392347ea2cf960fcce1ca6de52726c4e7"
   },
   {
    "id": "E2",
@@ -94,7 +99,7 @@
    "limit": "276 A in 100 %",
    "status": "fail",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json",
-   "sha256": "406603890f047cd4ec98a2b095c302a2a35402723df3326227c14210fecd5a53"
+   "sha256": "8beb33c1c80f933c0c8c8333ea4dd85392347ea2cf960fcce1ca6de52726c4e7"
   },
   {
    "id": "E3",
@@ -104,7 +109,7 @@
    "limit": "≥ 99 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json",
-   "sha256": "406603890f047cd4ec98a2b095c302a2a35402723df3326227c14210fecd5a53"
+   "sha256": "8beb33c1c80f933c0c8c8333ea4dd85392347ea2cf960fcce1ca6de52726c4e7"
   },
   {
    "id": "E4",
@@ -114,7 +119,7 @@
    "limit": "≥ 99 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json",
-   "sha256": "406603890f047cd4ec98a2b095c302a2a35402723df3326227c14210fecd5a53"
+   "sha256": "8beb33c1c80f933c0c8c8333ea4dd85392347ea2cf960fcce1ca6de52726c4e7"
   },
   {
    "id": "E5",
@@ -124,7 +129,17 @@
    "limit": "155 °C in 100 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json",
-   "sha256": "406603890f047cd4ec98a2b095c302a2a35402723df3326227c14210fecd5a53"
+   "sha256": "8beb33c1c80f933c0c8c8333ea4dd85392347ea2cf960fcce1ca6de52726c4e7"
+  },
+  {
+   "id": "B1",
+   "gate": 1,
+   "text": "link lost: time until the output is cut, inertia × 1 and × 10",
+   "value": "worst 0.715 s in 4,000 runs",
+   "limit": "0.715 s in 100 % of 4,000",
+   "status": "pass",
+   "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/braking.json",
+   "sha256": "0f2f778d1b70b4ceb6eb1b203b9a35684abd7266184e9b224c1633e3d2bcb155"
   },
   {
    "id": "M1",
@@ -134,7 +149,7 @@
    "limit": "none",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/parity.json",
-   "sha256": "d4a3d71a6ef34e761ec7b9338f87d03e5b951162f6c1f133762162be7c9b4d86"
+   "sha256": "a593a7a10c13e9a39eb5d24c05a2770fe2d4152397240aca915b31fd5d771976"
   },
   {
    "id": "M2",
@@ -144,7 +159,7 @@
    "limit": "100 MAC",
    "status": "pass",
    "evidence": "params.json",
-   "sha256": "9fbc675872316d0cb06d1e202f07b9da4996d7d0305fc96d7eed343c68c02844"
+   "sha256": "1b1a03d0940e46c3ae2a05b3b3513228b80fe0b6da1933d55ca53c03b6d05a2c"
   },
   {
    "id": "M3",
@@ -174,7 +189,7 @@
    "limit": "1e-5 per unit",
    "status": "fail",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/parity.json",
-   "sha256": "d4a3d71a6ef34e761ec7b9338f87d03e5b951162f6c1f133762162be7c9b4d86"
+   "sha256": "a593a7a10c13e9a39eb5d24c05a2770fe2d4152397240aca915b31fd5d771976"
   },
   {
    "id": "C2",
@@ -184,7 +199,7 @@
    "limit": "0.5 %; 0.1 %",
    "status": "fail",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/parity.json",
-   "sha256": "d4a3d71a6ef34e761ec7b9338f87d03e5b951162f6c1f133762162be7c9b4d86"
+   "sha256": "a593a7a10c13e9a39eb5d24c05a2770fe2d4152397240aca915b31fd5d771976"
   },
   {
    "id": "SIL",
@@ -194,7 +209,7 @@
    "limit": "1; 0",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/sil.json",
-   "sha256": "76aee5c35e7eaad218b89dc0f28f5e3a1bfea769d4a3b1333cbb08999114323b"
+   "sha256": "3355fc01360e68e46cee80085fd09c5ab6a2aedf1e977c197f96459c83fded63"
   },
   {
    "id": "PROF",
@@ -214,7 +229,7 @@
    "limit": "100 %; 0 in 1,000",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc_tuned/evidence/trips.json",
-   "sha256": "94017a7c585ed87431ee6bc5ad9e1577a4450b303a725029489b14bfbdc32c3b"
+   "sha256": "41b4503952abed620798b5c4a5ee7d95ed939eb9de31f4b96d0a1f95aa55b089"
   },
   {
    "id": "G4-electrical",
@@ -244,7 +259,7 @@
    "limit": "coast only under V_dc; short circuit under i_abs",
    "status": "pass",
    "evidence": "params.json",
-   "sha256": "9fbc675872316d0cb06d1e202f07b9da4996d7d0305fc96d7eed343c68c02844"
+   "sha256": "1b1a03d0940e46c3ae2a05b3b3513228b80fe0b6da1933d55ca53c03b6d05a2c"
   },
   {
    "id": "G4-limits",
@@ -254,7 +269,7 @@
    "limit": "400 A, 419 rad/s, 155 °C",
    "status": "pass",
    "evidence": "params.json",
-   "sha256": "9fbc675872316d0cb06d1e202f07b9da4996d7d0305fc96d7eed343c68c02844"
+   "sha256": "1b1a03d0940e46c3ae2a05b3b3513228b80fe0b6da1933d55ca53c03b6d05a2c"
   },
   {
    "id": "G4-build",
@@ -263,6 +278,16 @@
    "value": "DRY_RUN",
    "limit": "DRY_RUN",
    "status": "pass",
+   "evidence": "",
+   "sha256": ""
+  },
+  {
+   "id": "G4-bus",
+   "gate": 4,
+   "text": "supply of the bench: can it absorb energy, and with what bus capacitance",
+   "value": "not declared",
+   "limit": "declared",
+   "status": "not_executed",
    "evidence": "",
    "sha256": ""
   },
@@ -291,6 +316,6 @@
   "simulation": "NO-GO",
   "bring_up": "NO-GO"
  },
- "written_utc": "2026-12-26T19:23:34+00:00",
+ "written_utc": "2026-12-26T22:53:59+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T1"
 }

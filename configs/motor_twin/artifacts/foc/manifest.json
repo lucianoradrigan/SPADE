@@ -1,22 +1,22 @@
 {
  "schema": "spade.motor_twin.artifact/1",
- "id": "foc-ce7661cc2285",
+ "id": "foc-d6e623ebc44e",
  "name": "foc",
  "status": "candidate",
  "label": "SIMULATED",
- "created_utc": "2026-12-26T19:04:11+00:00",
- "commit": "a619a7c",
+ "created_utc": "2026-12-26T22:27:42+00:00",
+ "commit": "922f010",
  "profile": {
   "id": "spade_pmsm_stock",
   "status": "SIMULATED",
   "sha256": "58cda6c2e68653370ec36c0afe3ab42c23240ce1fe00f3107e3cef46f430814d"
  },
- "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
  "files": {
-  "params.json": "ce7661cc2285f0eeb7bd6a2218791f9186fb71ed8cd69b853189450882389fa2",
+  "params.json": "d6e623ebc44e16e0f37f656ec0d86baf2e94e2df091ff82a1502f1ac6c39f75b",
   "profile.yaml": "aa018c908a49ad2f8e5984f003f5f5fc4d9cc056d1a07a9203d42a49c9bc0274",
-  "spade_params.c": "ecf756992768bf3fcb04dd499e7e930a9903da19a0db3aeca96682b0e5241c27",
-  "spade_params.h": "254b7cfc45ac135eee168b7c47d45dd4430813de96f78163e48c2749248b20f6"
+  "spade_params.c": "96b6e4698c18b8005f698eea69b3c8d6fd5ebd8c9597dfad0603d22548bc1082",
+  "spade_params.h": "5dcfa04f262dd8033f63318b60c8ad16102fcacf8c03704506dc066f827b90b7"
  },
  "controller": {
   "kind": "foc",
@@ -41,8 +41,11 @@
   "open_ratio": 0.2,
   "omega_stop": 2.0,
   "ramp_step": 0.0904043468587989,
+  "v_brake_lo": 372.9,
+  "v_brake_hi": 389.4,
   "frozen_periods": 100,
   "link_periods": 200,
+  "ramp_periods": 6950,
   "safe_state_asc": 0,
   "bringup_periods": 100000,
   "bringup_omega_max": 31.415926535897935,
@@ -61,5 +64,5 @@
   "method": "design",
   "rule": "FOC of MT3, designed from the nominal profile"
  },
- "manifest_sha256": "930018d08f0b13f351f5058752855e81c03d75b27d7cc999b89844149a369969"
+ "manifest_sha256": "3c42672e02951a23524ad24bac7d077fb9cebffb029b71cf4f8268e85bc5140b"
 }

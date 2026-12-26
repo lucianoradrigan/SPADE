@@ -28,7 +28,7 @@ from experiments.motor_twin import common, mt4_gate1
 PROFILE, SI = mt4_gate1.PROFILE, mt4_gate1.SI
 VALUES = cbridge.params_values(design(PROFILE), SI)
 HEAVY = common.HEAVY / "t2"
-SCAN_MF = (6, 7, 8, 9, 10, 12, 15)
+SCAN_MF = (6, 8, 10, 12, 15, 20, 25, 30, 40)
 BEFORE_T2 = "128fcc6"                      # the pre-registration commit: criteria written, code not changed yet
 
 
@@ -103,6 +103,7 @@ def report():
     c1, c1b, c2 = par["C1"]["value"], b["C1_braking"], par["C2"]
     ok2 = c2["i_q_rmse_pct_of_i_max"] <= 0.5 and c2["omega_rmse_pct_of_nominal"] <= 0.1
     b3 = reg["same_verdicts"] and all(reg["bit_identical"].values()) and c1 <= 1e-5 and c1b["value"] <= 1e-5 and ok2 and s1
+    over27 = " ".join(f"{k}: {n:,} overspeed trips in {r['runs']:,} loaded runs." for k, c in b2.items() for r in c["cells"] if (n := r["other_trips"].get("overspeed", 0)))
     met = [k for k, r in b2.items() if r["overvoltage_trips"] == 0]
     c_best = cap["validation"]
     body = f"""Criteria: [`criteria.md`](criteria.md), section 5.2, committed at `{BEFORE_T2}` before this code. Artifact `{art['manifest']['id']}`, C core.
@@ -115,11 +116,11 @@ def report():
 
 ## B1 by case (bus `stiff`)
 
-| Inertia | Load | Worst time | Cut by time, still turning | Highest speed at the cut | Energy returned, max |
+| Inertia | Load | Worst time | Cut by the maximum time | Highest speed at the cut | Energy returned, max |
 |---|---|---|---|---|---|
 """ + "\n".join(f"| × {r['inertia']:g} | {r['load']} | {r['worst_s']:.3f} s | {r['cut_by_time']} of {r['runs']:,} | {r['speed_at_cut_max_rad_s']:.0f} rad/s | {r['returned_j_max']:,.0f} J |" for r in b1["cells"]) + """
 
-A cut by time leaves the motor coasting: it stops only by friction and load. That is the decided behaviour, not a failure.
+A cut by the maximum time leaves the motor coasting: it stops only by friction and load. That is the decided behaviour, not a failure.
 
 ## B2 by case (bus `one_quadrant`)
 
@@ -128,6 +129,8 @@ A cut by time leaves the motor coasting: it stops only by friction and load. Tha
 """ + "\n".join(f"| {k} | {r['load']} | {r['overvoltage_trips']} of {r['runs']:,} | {r['peak_v_max']:.0f} V | {r['stopped']} | {', '.join(f'{a}: {n}' for a, n in r['other_trips'].items()) or 'none'} |" for k, c in b2.items() for r in c["cells"]) + f"""
 
 - **Why a small capacitor fails.** When the limit starts to act (+13 %, 373 V) the braking current is already flowing. Up to 396 V a capacitor C takes ½·C·(396² − 373²) = {0.5e-3 * (396**2 - 372.9**2):.1f} J per mF. The motor's inductances alone hold up to {0.75 * (SI['l_d'] * _i('d')**2 + SI['l_q'] * _i('q')**2):.0f} J at 240 A, and they give most of it back while the current falls. No limit that starts at +13 % can avoid that.
+- **A second cause, at high speed.** Near the top speed the inverter already uses all its voltage, so it cannot turn the current off quickly: in the `tuning` motor that trips with 15 mF (262 rad/s) the q current is still about -200 A when its reference is already zero and the voltage is saturated, and the bus keeps rising. This is why a few motors need far more capacitance than the energy estimate says.
+- **S-27, a load that pushes: B2 does not see it.** {over27} The load of a condition is a constant torque. When the motor has stopped, the capacitor is still at about 389 V, so the voltage limit leaves the drive without torque to hold the shaft, and the load turns it backwards until the overspeed trip. On the bus `stiff` it holds. Without load it does not happen. After any trip the output is off and that same load keeps accelerating the motor; the bus voltages above 1,000 V are its back-EMF, rectified, and mean only that nothing in the model stops it.
 - **Smallest capacitance that meets B2 (post-hoc):** {f"**{cap['smallest_mf']} mF**, found with {cap['scan'][0]['runs']} `tuning` motors without load among {', '.join(str(m) for m in SCAN_MF)} mF" if cap['smallest_mf'] else 'none of those scanned'}{'; over the 1,000 `validation` conditions, with and without load, it gives ' + ' and '.join(str(r['overvoltage_trips']) for r in c_best) + ' trips' if c_best else ''}. The band and the trip were not moved.
 - **What it costs:** with an almost empty bus margin the motor barely brakes, so it does not stop in 1.5 s in the runs above that did not end. A bench that must stop quickly needs a braking resistor or a supply that absorbs energy.
 

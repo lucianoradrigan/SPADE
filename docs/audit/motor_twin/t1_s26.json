@@ -2,29 +2,30 @@
  "task": "t1_s26",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.t1_s26",
- "commit": "3ab1921",
- "written": "2026-12-26T22:18:26+00:00",
- "p1_before": 3.388604786025265e-05,
- "p1_now": 8.87258371946022e-08,
+ "commit": "eeedf21",
+ "written": "2026-12-26T22:36:20+00:00",
+ "p1_as_it_is": 3.388604786025265e-05,
+ "p1_with_copy": 8.87258371946022e-08,
  "limit": 1e-06,
- "pass": true,
+ "status": "reverted",
+ "gem_largest_difference_of_peak": 1.6072555266447556e-06,
  "cases": 36,
  "call_us": {
-  "before": 6.227115599904209,
-  "now": 7.478623700444587
+  "before": 7.9225820998544805,
+  "now": 7.365673599997535
  },
  "runs_s": {
   "DC motor, Euler (default), 0.15 s": {
-   "before": 0.7466660019999836,
-   "now": 0.7740197269886266
+   "before": 0.45162145100766793,
+   "now": 0.45642325399967376
   },
   "DC motor, RK45, 0.15 s": {
-   "before": 1.957563021001988,
-   "now": 0.8900389079935849
+   "before": 1.6535415109974565,
+   "now": 0.7775840929971309
   },
   "PMSM, RK45, 30 ms": {
-   "before": 0.2250618780090008,
-   "now": 0.06686204399738926
+   "before": 0.21257536199118476,
+   "now": 0.0652109200018458
   }
  }
 }

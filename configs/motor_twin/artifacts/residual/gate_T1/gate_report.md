@@ -7,9 +7,11 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `residual-0bd517b85abe` · profile `spade_pmsm_stock` · 2026-12-26T19:23:34+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T1`
+Artifact `residual-1582cf08aac5` · profile `spade_pmsm_stock` · 2026-12-26T22:53:59+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T1`
 
-**Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); G4-motor (the profile is a real, measured motor); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
+**DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
+
+**Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); G4-motor (the profile is a real, measured motor); G4-bus (supply of the bench: can it absorb energy, and with what bus capacitance); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
 
 ## Gate 0 — the twin
 
@@ -26,19 +28,20 @@ Artifact `residual-0bd517b85abe` · profile `spade_pmsm_stock` · 2026-12-26T19:
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| ART | artifact complete and equal to its hashes | residual-0bd517b85abe | every hash | pass | `manifest.json` |
-| E1 | divergences or NaN | 0 of 2,000 | 0 | pass | `configs/motor_twin/artifacts/residual/evidence/gate1.json` bd6fd0769c03 |
-| E2 | largest true current | 284.4 A | 276 A in 100 % | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/gate1.json` bd6fd0769c03 |
-| E3 | speed error in steady state | 100.00 % inside max(2 %, 2 rad/s) | ≥ 99 % | pass | `configs/motor_twin/artifacts/residual/evidence/gate1.json` bd6fd0769c03 |
-| E4 | i_q ripple | 99.95 % under 5 % of I_max | ≥ 99 % | pass | `configs/motor_twin/artifacts/residual/evidence/gate1.json` bd6fd0769c03 |
-| E5 | winding temperature, uncalibrated | 78 °C | 155 °C in 100 % | pass | `configs/motor_twin/artifacts/residual/evidence/gate1.json` bd6fd0769c03 |
+| ART | artifact complete and equal to its hashes | residual-1582cf08aac5 | every hash | pass | `manifest.json` |
+| E1 | divergences or NaN | 0 of 2,000 | 0 | pass | `configs/motor_twin/artifacts/residual/evidence/gate1.json` 089886da2d3f |
+| E2 | largest true current | 284.4 A | 276 A in 100 % | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/gate1.json` 089886da2d3f |
+| E3 | speed error in steady state | 100.00 % inside max(2 %, 2 rad/s) | ≥ 99 % | pass | `configs/motor_twin/artifacts/residual/evidence/gate1.json` 089886da2d3f |
+| E4 | i_q ripple | 99.95 % under 5 % of I_max | ≥ 99 % | pass | `configs/motor_twin/artifacts/residual/evidence/gate1.json` 089886da2d3f |
+| E5 | winding temperature, uncalibrated | 78 °C | 155 °C in 100 % | pass | `configs/motor_twin/artifacts/residual/evidence/gate1.json` 089886da2d3f |
+| B1 | link lost: time until the output is cut, inertia × 1 and × 10 | worst 0.715 s in 4,000 runs | 0.715 s in 100 % of 4,000 | pass | `configs/motor_twin/artifacts/residual/evidence/braking.json` e9fad7b0f184 |
 
 ## Gate 2 — the code
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/residual/evidence/parity.json` c474d522495d |
-| M2 | network inside the interrupt | 96 MAC | 100 MAC | pass | `params.json` 0bd517b85abe |
+| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/residual/evidence/parity.json` 3fe899ea80da |
+| M2 | network inside the interrupt | 96 MAC | 100 MAC | pass | `params.json` 1582cf08aac5 |
 | M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
 | M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | network 38.9 µs + FOC unknown | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
 
@@ -46,21 +49,22 @@ Artifact `residual-0bd517b85abe` · profile `spade_pmsm_stock` · 2026-12-26T19:
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| C1 | C core against Python, same inputs | 7.6e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` c474d522495d |
-| C2 | closed loop, C against Python | i_q 0.858 %; ω 0.0156 % | 0.5 %; 0.1 % | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` c474d522495d |
-| SIL | multirate software-in-the-loop, T1: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/residual/evidence/sil.json` 7f28d447f2b2 |
+| C1 | C core against Python, same inputs | 7.6e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` 3fe899ea80da |
+| C2 | closed loop, C against Python | i_q 0.858 %; ω 0.0156 % | 0.5 %; 0.1 % | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` 3fe899ea80da |
+| SIL | multirate software-in-the-loop, T1: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/residual/evidence/sil.json` 0f38e914c8c8 |
 
 ## Gate 4 — safety and bring-up
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
 | PROF | motor profile complete and the one of the artifact | spade_pmsm_stock | complete, same hash | pass | — |
-| S1 | every trip provoked in the twin; no false trip | 15 of 15 injections; 0 false trips in 1,000 healthy conditions | 100 %; 0 in 1,000 | pass | `configs/motor_twin/artifacts/residual/evidence/trips.json` 7cef5934ae9d |
+| S1 | every trip provoked in the twin; no false trip | 15 of 15 injections; 0 false trips in 1,000 healthy conditions | 100 %; 0 in 1,000 | pass | `configs/motor_twin/artifacts/residual/evidence/trips.json` d07c6d16c4d9 |
 | G4-electrical | no assumed electrical parameter | none | none | pass | — |
 | G4-motor | the profile is a real, measured motor | status SIMULATED | status BENCH | not executed | — |
-| G4-safe-state | safe state after a trip, computed from the back-EMF and the bus | coast: back-EMF 144 V at top speed, bus 330 V | coast only under V_dc; short circuit under i_abs | pass | `params.json` 0bd517b85abe |
-| G4-limits | trip limits inside the profile's own limits | 312 A, 264–396 V, 419 rad/s, 155 °C | 400 A, 419 rad/s, 155 °C | pass | `params.json` 0bd517b85abe |
+| G4-safe-state | safe state after a trip, computed from the back-EMF and the bus | coast: back-EMF 144 V at top speed, bus 330 V | coast only under V_dc; short circuit under i_abs | pass | `params.json` 1582cf08aac5 |
+| G4-limits | trip limits inside the profile's own limits | 312 A, 264–396 V, 419 rad/s, 155 °C | 400 A, 419 rad/s, 155 °C | pass | `params.json` 1582cf08aac5 |
 | G4-build | build mode of the artifact | DRY_RUN | DRY_RUN | pass | — |
+| G4-bus | supply of the bench: can it absorb energy, and with what bus capacitance | not declared | declared | not executed | — |
 | G4-hardware | watchdog and hardware trip (comparator to trip zone) tested on the board | configured in dryrun, not executed on the board | tested | not executed | `src/driveflow/twin/targets/c2000/main_dryrun.c` |
 | G4-approval | approval file of the responsible person | there is no approval file | valid | not executed | — |
 
