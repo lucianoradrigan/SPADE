@@ -1,0 +1,20 @@
+schema: spade.motor_twin.target/1
+id: rpi5
+name: Raspberry Pi 5
+role: Supervision (10 ms) - jerk-limited trajectory, JSONL log, condition monitoring
+facts:
+  mcu: {value: "BCM2712, 4 x Cortex-A76", source: "FirmLab 10fefa5, packs/mcus/bcm2712/mcu.json"}
+  clock_mhz: {value: 2400, source: "FirmLab 10fefa5, packs/mcus/bcm2712/mcu.json"}
+  fpu: {value: "not documented", source: not documented}
+  ram_kb: {value: 1048576, source: "FirmLab 10fefa5: the smallest variant, 1 GB"}
+  toolchain: {value: "Python 3 with NumPy; gcc for the offline core", source: "src/driveflow/twin/targets/rpi5"}
+budget: {period_us: 10000}
+levels: [Described, Host-tested, Cross-compiled, Board-measured]   # aarch64 build not executed: no arm64 containers here
+topologies: [T3]
+interfaces:
+  - {name: Link to the ESP32-S3, state: missing, note: "only simulated"}
+  - {name: Log (JSONL), state: ok, note: "run on a PC"}
+safety:
+  - "Never inside the current loop: Linux gives no timing guarantee"
+  - "It can only ask for a speed; the C2000 clips it to its own limit"
+  - "If it stops, the ESP32-S3 asks for zero speed after 200 ms"

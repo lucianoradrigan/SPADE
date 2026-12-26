@@ -24,8 +24,8 @@ from driveflow.twin.plant.twin_plant import Measured
 
 CSRC = Path(__file__).resolve().parent / "csrc"
 KIT = Path(__file__).resolve().parents[1] / "ai" / "c2000_kit"      # spade_dense and spade_relu
-CORE_SOURCES = (CSRC / "spade_ctrl.c", CSRC / "spade_safety.c")
-CORE_HEADERS = (CSRC / "spade_ctrl.h", CSRC / "spade_safety.h")
+CORE_SOURCES = tuple(CSRC / f"spade_{n}.c" for n in ("ctrl", "safety", "detect", "link"))
+CORE_HEADERS = tuple(p.with_suffix(".h") for p in CORE_SOURCES)
 NN_SOURCES, NN_HEADERS = (KIT / "spade_nn.c",), (KIT / "spade_nn.h",)
 STRICT = ("-std=c99", "-Wall", "-Wextra", "-Wconversion", "-Werror")
 TABLE_POINTS, MAX_WEIGHTS, MAX_BIASES, MAX_LAYERS = 65, 100, 26, 3
@@ -135,9 +135,13 @@ def library():
     lib.spade_batch_step.argtypes = [vp, I, vp, vp, I, vp]
     lib.spade_replay.argtypes = [vp, I, vp, vp, vp]
     lib.spade_est_replay.argtypes = [I, vp, F, vp, vp]
-    for f in ("spade_batch_init", "spade_batch_step", "spade_replay", "spade_est_replay"):
+    lib.spade_resid_step.argtypes, lib.spade_resid_step.restype = [vp, vp, vp, F, F, F, vp], I
+    lib.spade_detect_window.argtypes, lib.spade_detect_window.restype = [vp, vp, vp], F
+    lib.spade_link_encode.argtypes, lib.spade_link_encode.restype = [ctypes.c_uint16, ctypes.c_uint16, vp, I, vp], I
+    lib.spade_link_rx.argtypes, lib.spade_link_rx.restype = [vp, ctypes.c_uint16], I
+    for f in ("spade_batch_init", "spade_batch_step", "spade_replay", "spade_est_replay", "spade_resid_init", "spade_detect_init", "spade_link_rx_init"):
         getattr(lib, f).restype = None
-    if lib.spade_sizeof_params() != ctypes.sizeof(CParams) or lib.spade_sizeof_ctrl() != ctypes.sizeof(CCtrl):
+    if lib.spade_sizeof_params() != ctypes.sizeof(CParams) or lib.spade_sizeof_ctrl() != ctypes.sizeof(CCtrl) or lib.spade_sizeof_link_rx() != ctypes.sizeof(CLinkRx):
         raise RuntimeError("the ctypes structures do not match spade_ctrl.h")
     return lib
 
@@ -188,3 +192,66 @@ class CoreBatch:
 
 def trip_names(mask: int) -> list[str]:
     return [n for bit, n in TRIPS.items() if int(mask) & bit]
+
+
+class CDetCfg(ctypes.Structure):
+    _fields_ = [(n, F) for n in ("r_s", "l_d", "l_q", "psi_p", "pole_pairs", "period_s")] + [("limits", F * 30)]
+
+
+class CLinkRx(ctypes.Structure):
+    _fields_ = [("octets", ctypes.c_uint16 * 114), ("have", I), ("payload", F * 27), ("type", ctypes.c_uint16), ("sequence", ctypes.c_uint16), ("floats", I), ("rejected", U)]
+
+
+LINK_REFERENCE, LINK_WINDOW, LINK_STATUS = 1, 2, 3
+
+
+class ResidualC:
+    """``spade_resid_step`` for one motor. ``step`` returns the 27 numbers of a window when it closes."""
+
+    def __init__(self, detector: dict):
+        self.lib = library()
+        self.cfg = CDetCfg(*[detector[k] for k in ("r_s", "l_d", "l_q", "psi_p", "pole_pairs", "period_s")], (F * 30)(*detector["limits"]))
+        self.state = ctypes.create_string_buffer(self.lib.spade_sizeof_resid())
+        self.lib.spade_resid_init(self.state)
+
+    def step(self, meas: np.ndarray, u_ab, omega_ref: float):
+        w = np.empty(27, dtype=np.float32)
+        closed = self.lib.spade_resid_step(self.state, ctypes.byref(self.cfg), meas.ctypes.data, float(u_ab[0]), float(u_ab[1]), float(omega_ref), w.ctypes.data)
+        return w if closed else None
+
+
+class DetectorC:
+    """``spade_detect_window`` for one motor: score above 1 is an alarm, -1 is "no reference yet"."""
+
+    def __init__(self, detector: dict):
+        self.lib, self.cfg = library(), ResidualC(detector).cfg
+        self.state = ctypes.create_string_buffer(self.lib.spade_sizeof_detector())
+        self.lib.spade_detect_init(self.state)
+
+    def window(self, w: np.ndarray) -> float:
+        return float(self.lib.spade_detect_window(self.state, ctypes.byref(self.cfg), np.ascontiguousarray(w, dtype=np.float32).ctypes.data))
+
+
+def link_encode(kind: int, sequence: int, payload) -> np.ndarray:
+    p = np.atleast_1d(np.asarray(payload, dtype=np.float32))
+    out = np.empty(6 + 4 * len(p), dtype=np.uint16)
+    library().spade_link_encode(kind, sequence & 0xFF, p.ctypes.data, len(p), out.ctypes.data)
+    return out
+
+
+class LinkRx:
+    def __init__(self):
+        self.lib, self.rx = library(), CLinkRx()
+        self.lib.spade_link_rx_init(ctypes.byref(self.rx))
+
+    def feed(self, octets) -> list:
+        """Valid messages found in the octets: ``(type, sequence, payload)``."""
+        got = []
+        for o in octets:
+            if self.lib.spade_link_rx(ctypes.byref(self.rx), int(o)):
+                got.append((self.rx.type, self.rx.sequence, np.array(self.rx.payload[: self.rx.floats], dtype=np.float32)))
+        return got
+
+    @property
+    def rejected(self) -> int:
+        return int(self.rx.rejected)
