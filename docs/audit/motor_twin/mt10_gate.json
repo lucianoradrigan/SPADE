@@ -2,8 +2,8 @@
  "task": "mt10_gate",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt10_artifacts report",
- "commit": "e578db9+uncommitted",
- "written": "2026-12-26T19:23:34+00:00",
+ "commit": "48d96d4+uncommitted",
+ "written": "2026-12-26T22:53:59+00:00",
  "verdicts": {
   "foc_T1": {
    "simulation": "GO — SIMULATION ONLY",
@@ -12,6 +12,7 @@
     "M3": "not_executed",
     "M3e": "estimated",
     "G4-motor": "not_executed",
+    "G4-bus": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -24,6 +25,7 @@
     "M3e": "estimated",
     "B-esp32s3": "not_executed",
     "G4-motor": "not_executed",
+    "G4-bus": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -37,6 +39,7 @@
     "B-esp32s3": "not_executed",
     "B-rpi5": "not_executed",
     "G4-motor": "not_executed",
+    "G4-bus": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -51,6 +54,7 @@
     "C1": "fail",
     "C2": "fail",
     "G4-motor": "not_executed",
+    "G4-bus": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -67,6 +71,7 @@
     "C2": "fail",
     "C3": "not_executed",
     "G4-motor": "not_executed",
+    "G4-bus": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -84,6 +89,7 @@
     "C2": "fail",
     "C3": "not_executed",
     "G4-motor": "not_executed",
+    "G4-bus": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -98,6 +104,7 @@
     "C1": "fail",
     "C2": "fail",
     "G4-motor": "not_executed",
+    "G4-bus": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -114,6 +121,7 @@
     "C2": "fail",
     "C3": "not_executed",
     "G4-motor": "not_executed",
+    "G4-bus": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -131,6 +139,7 @@
     "C2": "fail",
     "C3": "not_executed",
     "G4-motor": "not_executed",
+    "G4-bus": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -139,11 +148,11 @@
  "s1": {
   "evidence": "trips",
   "label": "SIMULATED",
-  "artifact": "foc-ce7661cc2285",
+  "artifact": "foc-d6e623ebc44e",
   "controller_sha256": "033f7a4d6e08806cbacc80a9036b964b3c937066c6d2abd8b12b5a5ae69673fa",
-  "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
-  "commit": "b6f9558",
-  "written_utc": "2026-12-26T19:05:18+00:00",
+  "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+  "commit": "922f010",
+  "written_utc": "2026-12-26T22:35:36+00:00",
   "command": "python -m driveflow.twin gate --measure",
   "injections": [
    {
@@ -391,11 +400,11 @@
  "false_trips": {
   "evidence": "false_trips",
   "label": "SIMULATED",
-  "artifact": "foc-ce7661cc2285",
+  "artifact": "foc-d6e623ebc44e",
   "controller_sha256": "033f7a4d6e08806cbacc80a9036b964b3c937066c6d2abd8b12b5a5ae69673fa",
-  "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
-  "commit": "a619a7c",
-  "written_utc": "2026-12-26T19:04:45+00:00",
+  "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+  "commit": "922f010",
+  "written_utc": "2026-12-26T22:35:01+00:00",
   "command": "python -m driveflow.twin gate --measure",
   "conditions": 1000,
   "false_trips": 0,

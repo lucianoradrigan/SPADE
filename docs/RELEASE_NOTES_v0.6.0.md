@@ -21,8 +21,6 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 
 ## Fixed
 
-- **S-26:** SPADE's RK45 reference is now as accurate as its tolerance says, and faster. The default solvers do not
-  change.
 - **AI-N87:** the app sends nothing outside the computer by itself. The tab icon is a local file, Streamlit's usage
   statistics are off, and the video players of the Overview load only when you turn them on.
 
@@ -39,9 +37,14 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 
 - **No board was connected.** Execution time on the C2000 is not measured. The ESP32-S3 binary ran only in QEMU, which
   gives no timing. The Raspberry Pi 5 code ran only on a PC.
+- **S-27 (Medium, open):** on a supply that absorbs nothing, the voltage limit leaves the drive without holding torque
+  while the bus capacitor is charged: a load that pushes turns the stopped motor backwards. With less than 20 mF some
+  brakings also trip by overvoltage. The default bus of the twin absorbs all the energy and does not show either.
 - **On Windows, or without `gcc`, the C core does not run.** The page uses the Python reference controller, without the
   protections, and says so; the board comparison and the detector are not available.
 - `board_map.h` holds placeholders: no power stage is defined.
 - The stock motor is a 330 V, 400 A traction motor from the literature, not a bench motor. Inertia, friction and
   thermal values are assumed; temperatures are uncalibrated.
+- **S-26 (Low, open):** SPADE's reference integration with `ScipySolveIvpSolver` is less accurate than its tolerance
+  suggests (up to 3.4e-5 NRMS). GEM has the same defect. No default uses it.
 - The assistant explains the new page but cannot drive it.
