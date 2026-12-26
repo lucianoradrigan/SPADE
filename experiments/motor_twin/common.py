@@ -21,7 +21,7 @@ def commit() -> str:
 
 def write(name: str, title: str, data: dict, body: str, command: str) -> None:
     data = {"task": name, "label": "SIMULATED", "command": command, "commit": commit(), "written": datetime.now(timezone.utc).isoformat(timespec="seconds"), **data}
-    (OUT / f"{name}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (OUT / f"{name}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False, default=lambda v: v.item() if hasattr(v, "item") and getattr(v, "ndim", 0) == 0 else v.tolist()) + "\n", encoding="utf-8")
     (OUT / f"{name}.md").write_text(f"# {title}\n\n**SIMULATED.** Command: `{command}` · code at `{data['commit']}` · data: [`{name}.json`]({name}.json)\n\n{body.strip()}\n", encoding="utf-8")
     print(body.strip())
     print(f"\nwritten: docs/audit/motor_twin/{name}.md", file=sys.stderr)

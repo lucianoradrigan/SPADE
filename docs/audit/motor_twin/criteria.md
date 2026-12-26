@@ -93,3 +93,15 @@ The source document fixes the numbers above but leaves some measurements open. T
 | F1 | Windows of 100 ms at a constant operating point; the fault enters at half of the episode. **False alarms:** alarmed windows / all scored windows without a fault. **Detection:** faulted episodes with at least one alarm in the first 5 windows after onset / faulted episodes, per fault. The per-window rate is reported too |
 
 Definitions that a later task still needs are added to this section, dated, in a commit made before that task measures anything.
+
+### 5.1 Added on 2026-12-26, before measuring gate 1, S1 or F1
+
+| Applies to | Definition |
+|---|---|
+| E1–E5 | Controller in Python float64 (C1 and C2 tie the C core to it), 100 µs, all non-idealities on. The `validation` run may be repeated while defects are fixed; the `test` run happens once, with the commit written in its report |
+| S1, false trips | The C core in closed loop over the 1,000 `validation` conditions of section 1, whole episodes. Any trip counts |
+| S1, link | "Trip" is the latched loss at ≤ 20 ms after the last message, with the start of the controlled ramp. The output is disabled when the motor stops (decision L10). The report states both times |
+| S1, open phase | Time from the moment the phase stops conducting (its zero crossing) to the trip, in electrical periods at the speed of that moment, on loaded conditions (current modulus above 40 A). Below that current an open phase cannot be judged and the report says so |
+| F1, episode | The motor turns at the requested speed with the load applied from the start. Settling 0 to 0.3 s; healthy reference 0.3 to 0.8 s (5 windows); fault at 0.8 s; end at 1.6 s. The 5 reference windows are never scored; scored windows are those after 0.8 s |
+| F1, healthy windows | All scored windows of healthy episodes. In a faulted episode no window before the fault is scored |
+| F1, faults | Odd conditions carry a fault, cycling through the seven kinds; the phase or sensor is random |
