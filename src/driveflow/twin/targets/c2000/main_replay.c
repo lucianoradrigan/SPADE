@@ -70,7 +70,7 @@ void main(void)
                 best = cycles;
             t0 = now();
             spade_duty_to_ab(&o, spade_test_meas[k].v_dc, &u_al, &u_be);
-            (void)spade_resid_step(&resid, &spade_det_cfg, &spade_test_meas[k], u_al, u_be, spade_test_ref[k], &w);
+            (void)spade_resid_step(&resid, &spade_det_cfg, &spade_test_meas[k], u_al, u_be, spade_test_ref[k], ctrl.i_d_ref, ctrl.i_q_ref, &w);
             cycles = t0 - now() - overhead;
             if (cycles > resid_worst)
                 resid_worst = cycles;

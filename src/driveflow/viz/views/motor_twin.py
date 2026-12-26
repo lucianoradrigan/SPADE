@@ -157,10 +157,25 @@ def _detector(folder, name: str, p: dict) -> None:
         badges_row([badge_html(SUGGESTION, "warning", "▲")])
         text = "No change detected." if d["alarm_s"] is None else f"Change detected in the window that ends at {d['alarm_s']:.1f} s."
         st.markdown(f"{text} " + ("No fault was injected." if d["fault_at_s"] is None else f"The fault was injected at {d['fault_at_s']:.1f} s."))
+        st.caption(_detector_note(d))
         t, s = zip(*d["scores"])
         fig = go.Figure([go.Scatter(x=t, y=s, mode="lines+markers", name="score", line=dict(color=series_color("electrical")))])
         fig.add_hline(y=1.0, line_dash="dash", line_color=series_color("reference"), annotation_text="alarm")
         st.plotly_chart(style_figure(fig, height=240, x_title="Time (s)", y_title="Score (–)", legend=False), width="stretch", config=PLOTLY_CONFIG, key="twin_detector_chart")
+
+
+def _detector_note(d: dict) -> str:
+    """Which detector answered, and how sure its measured performance is."""
+    agree = sum((s > 1) == (b > 1) for (_, s), b in zip(d["scores"], d["thresholds"]))
+    if d["kind"] != "network":
+        return "Answered by the fixed thresholds: this artifact has no detector network."
+    text = f"Answered by the detector network (C code, {d['macs']:,} MAC). The backup thresholds agree in {agree} of {len(d['scores'])} windows."
+    f1 = d["f1"]
+    if f1:
+        w = f1["worst_detection"]
+        text += (f" On simulated machines at a constant operating point, its weakest fault is {f1['worst_fault'].replace('_', ' ')}: detected in {100 * w['rate']:.1f} %, with a 95 % interval of {100 * w['low']:.1f} to {100 * w['high']:.1f} %{'; the lower end is below the 90 % asked' if w['low'] < 0.9 else ''}. "
+                 f"False alarms: {100 * f1['false_alarm']['rate']:.2f} % of the healthy windows.")
+    return text
 
 
 def _compare_tab() -> None:

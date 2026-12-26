@@ -26,6 +26,7 @@ CSRC = Path(__file__).resolve().parent / "csrc"
 KIT = Path(__file__).resolve().parents[1] / "ai" / "c2000_kit"      # spade_dense and spade_relu
 CORE_SOURCES = tuple(CSRC / f"spade_{n}.c" for n in ("ctrl", "safety", "detect", "link"))
 CORE_HEADERS = tuple(p.with_suffix(".h") for p in CORE_SOURCES)
+WATCH_SOURCES, WATCH_HEADERS = (CSRC / "spade_dnet.c",), (CSRC / "spade_dnet.h",)      # the detector network: not for the C2000
 NN_SOURCES, NN_HEADERS = (KIT / "spade_nn.c",), (KIT / "spade_nn.h",)
 STRICT = ("-std=c99", "-Wall", "-Wextra", "-Wconversion", "-Werror")
 TABLE_POINTS, MAX_WEIGHTS, MAX_BIASES, MAX_LAYERS = 65, 100, 26, 3
@@ -107,7 +108,7 @@ def available() -> tuple[bool, str]:
 
 
 def compile_library(out: Path, flags=()) -> None:
-    cmd = ["gcc", *STRICT, "-O2", "-ffp-contract=off", "-fPIC", "-shared", *flags, f"-I{CSRC}", f"-I{KIT}", *map(str, CORE_SOURCES), str(CSRC / "host_bridge.c"), *map(str, NN_SOURCES), "-lm", "-o", str(out)]
+    cmd = ["gcc", *STRICT, "-O2", "-ffp-contract=off", "-fPIC", "-shared", *flags, f"-I{CSRC}", f"-I{KIT}", *map(str, CORE_SOURCES), *map(str, WATCH_SOURCES), str(CSRC / "host_bridge.c"), *map(str, NN_SOURCES), "-lm", "-o", str(out)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(f"gcc failed:\n{r.stderr[-3000:]}")
@@ -118,7 +119,7 @@ def library():
     ok, why = available()
     if not ok:
         raise RuntimeError(why)
-    sources = [*CORE_SOURCES, *CORE_HEADERS, CSRC / "host_bridge.c", *NN_SOURCES, *NN_HEADERS]
+    sources = [*CORE_SOURCES, *CORE_HEADERS, *WATCH_SOURCES, *WATCH_HEADERS, CSRC / "host_bridge.c", *NN_SOURCES, *NN_HEADERS]
     key = hashlib.sha256(b"".join(p.read_bytes() for p in sources) + repr(STRICT).encode()).hexdigest()[:16]
     folder = Path(tempfile.gettempdir()) / f"spade_motor_twin_{os.getuid()}"
     folder.mkdir(mode=0o700, exist_ok=True)
@@ -135,13 +136,15 @@ def library():
     lib.spade_batch_step.argtypes = [vp, I, vp, vp, I, vp]
     lib.spade_replay.argtypes = [vp, I, vp, vp, vp]
     lib.spade_est_replay.argtypes = [I, vp, F, vp, vp]
-    lib.spade_resid_step.argtypes, lib.spade_resid_step.restype = [vp, vp, vp, F, F, F, vp], I
-    lib.spade_detect_window.argtypes, lib.spade_detect_window.restype = [vp, vp, vp], F
+    lib.spade_resid_step.argtypes, lib.spade_resid_step.restype = [vp, vp, vp, F, F, F, F, F, vp], I
+    lib.spade_batch_resid.argtypes, lib.spade_batch_resid.restype = [vp, I, vp, vp, vp, vp, vp], I
+    lib.spade_batch_resid_init.argtypes, lib.spade_batch_resid_init.restype = [vp, I], None
+    lib.spade_detect_run.argtypes, lib.spade_detect_run.restype = [vp, vp, vp, vp, vp], None
     lib.spade_link_encode.argtypes, lib.spade_link_encode.restype = [ctypes.c_uint16, ctypes.c_uint16, vp, I, vp], I
     lib.spade_link_rx.argtypes, lib.spade_link_rx.restype = [vp, ctypes.c_uint16], I
     for f in ("spade_batch_init", "spade_batch_step", "spade_replay", "spade_est_replay", "spade_resid_init", "spade_detect_init", "spade_link_rx_init"):
         getattr(lib, f).restype = None
-    if lib.spade_sizeof_params() != ctypes.sizeof(CParams) or lib.spade_sizeof_ctrl() != ctypes.sizeof(CCtrl) or lib.spade_sizeof_link_rx() != ctypes.sizeof(CLinkRx):
+    if lib.spade_sizeof_params() != ctypes.sizeof(CParams) or lib.spade_sizeof_ctrl() != ctypes.sizeof(CCtrl) or lib.spade_sizeof_link_rx() != ctypes.sizeof(CLinkRx) or lib.spade_sizeof_dnet() != ctypes.sizeof(CDetNet):
         raise RuntimeError("the ctypes structures do not match spade_ctrl.h")
     return lib
 
@@ -194,19 +197,33 @@ def trip_names(mask: int) -> list[str]:
     return [n for bit, n in TRIPS.items() if int(mask) & bit]
 
 
+WINDOW_FLOATS = 30     # of spade_window_t, and the longest message of the link
+
+
 class CDetCfg(ctypes.Structure):
     _fields_ = [(n, F) for n in ("r_s", "l_d", "l_q", "psi_p", "pole_pairs", "period_s")] + [("limits", F * 30)]
 
 
+NET_SHAPE = (33, 32, 16, 1)
+
+
+class CDetNet(ctypes.Structure):
+    _fields_ = [("enabled", I), ("threshold", F), ("mean", F * 33), ("scale", F * 33), ("w1", F * (33 * 32)), ("b1", F * 32), ("w2", F * (32 * 16)), ("b2", F * 16), ("w3", F * 16), ("b3", F * 1)]
+
+
+class CVerdict(ctypes.Structure):
+    _fields_ = [("score", F), ("thresholds", F), ("network", I)]
+
+
 class CLinkRx(ctypes.Structure):
-    _fields_ = [("octets", ctypes.c_uint16 * 114), ("have", I), ("payload", F * 27), ("type", ctypes.c_uint16), ("sequence", ctypes.c_uint16), ("floats", I), ("rejected", U)]
+    _fields_ = [("octets", ctypes.c_uint16 * (6 + 4 * WINDOW_FLOATS)), ("have", I), ("payload", F * WINDOW_FLOATS), ("type", ctypes.c_uint16), ("sequence", ctypes.c_uint16), ("floats", I), ("rejected", U)]
 
 
 LINK_REFERENCE, LINK_WINDOW, LINK_STATUS = 1, 2, 3
 
 
 class ResidualC:
-    """``spade_resid_step`` for one motor. ``step`` returns the 27 numbers of a window when it closes."""
+    """``spade_resid_step`` for one motor. ``step`` returns the 30 numbers of a window when it closes."""
 
     def __init__(self, detector: dict):
         self.lib = library()
@@ -214,22 +231,48 @@ class ResidualC:
         self.state = ctypes.create_string_buffer(self.lib.spade_sizeof_resid())
         self.lib.spade_resid_init(self.state)
 
-    def step(self, meas: np.ndarray, u_ab, omega_ref: float):
-        w = np.empty(27, dtype=np.float32)
-        closed = self.lib.spade_resid_step(self.state, ctypes.byref(self.cfg), meas.ctypes.data, float(u_ab[0]), float(u_ab[1]), float(omega_ref), w.ctypes.data)
+    def step(self, meas: np.ndarray, u_ab, omega_ref: float, i_ref):
+        """``i_ref`` is the pair (i_d, i_q) of references the controller has just used."""
+        w = np.empty(WINDOW_FLOATS, dtype=np.float32)
+        closed = self.lib.spade_resid_step(self.state, ctypes.byref(self.cfg), meas.ctypes.data, float(u_ab[0]), float(u_ab[1]), float(omega_ref), float(i_ref[0]), float(i_ref[1]), w.ctypes.data)
         return w if closed else None
 
 
+class ResidualBatch:
+    """The same accumulator for ``n`` motors: ``step`` returns (n, 30) when the windows close."""
+
+    def __init__(self, detector: dict, n: int):
+        self.lib, self.n, self.cfg = library(), n, ResidualC(detector).cfg
+        self.state = ctypes.create_string_buffer(n * self.lib.spade_sizeof_resid())
+        self.lib.spade_batch_resid_init(self.state, n)
+
+    def step(self, meas: np.ndarray, u_ab, omega_ref, i_ref):
+        f32 = lambda *v: np.ascontiguousarray(np.stack([np.broadcast_to(x, (self.n,)) for x in v], -1), dtype=np.float32)
+        u, ref, w = f32(*u_ab), f32(omega_ref, *i_ref), np.empty((self.n, WINDOW_FLOATS), dtype=np.float32)
+        closed = self.lib.spade_batch_resid(self.state, self.n, ctypes.byref(self.cfg), meas.ctypes.data, u.ctypes.data, ref.ctypes.data, w.ctypes.data)
+        return w if closed else None
+
+
+def c_net(net: dict | None) -> CDetNet:
+    """``spade_dnet_t`` from the plain values of an artifact; without them, a network that is not enabled."""
+    n = CDetNet()
+    for name, ctype in CDetNet._fields_ if net else ():
+        setattr(n, name, ctype(*net[name]) if isinstance(net[name], list) else net[name])
+    return n
+
+
 class DetectorC:
-    """``spade_detect_window`` for one motor: score above 1 is an alarm, -1 is "no reference yet"."""
+    """``spade_detect_run`` for one motor: score above 1 is an alarm, -1 is "no reference yet". The network answers
+    when the artifact has one; ``last`` keeps the whole verdict, with the thresholds as backup."""
 
     def __init__(self, detector: dict):
-        self.lib, self.cfg = library(), ResidualC(detector).cfg
+        self.lib, self.cfg, self.net, self.last = library(), ResidualC(detector).cfg, c_net(detector.get("net")), CVerdict(-1.0, -1.0, 0)
         self.state = ctypes.create_string_buffer(self.lib.spade_sizeof_detector())
         self.lib.spade_detect_init(self.state)
 
     def window(self, w: np.ndarray) -> float:
-        return float(self.lib.spade_detect_window(self.state, ctypes.byref(self.cfg), np.ascontiguousarray(w, dtype=np.float32).ctypes.data))
+        self.lib.spade_detect_run(self.state, ctypes.byref(self.cfg), ctypes.byref(self.net), np.ascontiguousarray(w, dtype=np.float32).ctypes.data, ctypes.byref(self.last))
+        return float(self.last.score)
 
 
 def link_encode(kind: int, sequence: int, payload) -> np.ndarray:

@@ -150,6 +150,10 @@ class DetectorNet:
     def alarm(self, z, context):
         return self.score(z, context) > self.threshold
 
+    def unit_score(self, z, context):
+        """The score the boards and the page give: 0 to 2, above 1 is an alarm, like the thresholds."""
+        return 2.0 / (1.0 + np.exp(self.threshold - self.score(z, context)))
+
     def calibrate(self, z_healthy, context, target: float) -> "DetectorNet":
         self.threshold = float(np.quantile(self.score(z_healthy, context), 1.0 - target))
         return self

@@ -47,9 +47,10 @@ def test_vectors_replay_bit_by_bit(foc_artifact):
 @pytest.mark.skipif(shutil.which("gcc") is None or shutil.which("make") is None, reason="needs gcc and make")
 @pytest.mark.parametrize("target", stage.TARGETS)
 def test_staged_project_is_self_contained_and_builds_on_a_pc(foc_artifact, tmp_path, target):
-    out = stage.stage(target, foc_artifact, tmp_path / target, steps=300)
+    out = stage.stage(target, foc_artifact, tmp_path / target, steps=300, episodes=0)
     text = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in out.rglob("*") if p.suffix in (".c", ".h", ".py", ".txt", ".cmd") or p.name == "Makefile")
     assert str(REPO_ROOT) not in text
+    assert bool(list(out.rglob("spade_dnet*"))) == (target != "c2000")          # the C2000 runs only the accumulator
     if target == "c2000":
         r = subprocess.run(["make", "host"], cwd=out, capture_output=True, text=True)
         assert r.returncode == 0 and "enable_mismatches=0" in r.stdout, r.stdout + r.stderr

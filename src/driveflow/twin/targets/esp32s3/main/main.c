@@ -6,6 +6,8 @@
  * NOT EXECUTED ON A BOARD. Host port, UART0 at 115200 8N1:
  *   "SPV1" + n (u32) + n x (7 float32, flags u32, speed reference float32)  ->  "SPR1" + n + n x (3 float32, u32)
  *       replays n control periods through the same core the C2000 runs (criterion C3, in QEMU);
+ *   "SPW1" + n (u32) + n x 30 float32               ->  "SPX1" + n + n x (score float32, backup float32, network u32)
+ *       runs a new detector over n residual windows (criterion D3, in QEMU);
  *   "SPS1" -> "SPT1" + 7 u32: counters of the tasks and the last detector score.
  */
 #include <string.h>
@@ -14,7 +16,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
-#include "spade_detect.h"
+#include "spade_dnet.h"
+#include "spade_dnet_table.h"
 #include "spade_link.h"
 #include "spade_params.h"
 
@@ -91,7 +94,10 @@ static void detector_task(void *arg)
         spade_window_t w;
 
         while (xQueueReceive(window_queue, &w, 0) == pdTRUE) {
-            detector_score = spade_detect_window(&det, &spade_det_cfg, &w);
+            spade_verdict_t v;
+
+            spade_detect_run(&det, &spade_det_cfg, &spade_dnet, &w, &v);
+            detector_score = v.score;
             windows_seen += 1;
         }
         detector_runs += 1;
@@ -132,6 +138,25 @@ static void replay(void)
     }
 }
 
+static void replay_windows(void)
+{
+    static spade_detector_t det;
+    uint32_t n, k;
+
+    read_all(&n, sizeof n);
+    uart_write_bytes(HOST_UART, "SPX1", 4);
+    uart_write_bytes(HOST_UART, &n, sizeof n);
+    spade_detect_init(&det);
+    for (k = 0; k < n; k++) {
+        spade_window_t w;
+        spade_verdict_t v;
+
+        read_all(&w, sizeof w);
+        spade_detect_run(&det, &spade_det_cfg, &spade_dnet, &w, &v);
+        uart_write_bytes(HOST_UART, &v, sizeof v);
+    }
+}
+
 static void host_task(void *arg)
 {
     char tag[4] = {0};
@@ -142,6 +167,8 @@ static void host_task(void *arg)
         read_all(&tag[3], 1);
         if (memcmp(tag, "SPV1", 4) == 0) {
             replay();
+        } else if (memcmp(tag, "SPW1", 4) == 0) {
+            replay_windows();
         } else if (memcmp(tag, "SPS1", 4) == 0) {
             uint32_t s[7] = {reference_runs, reference_late, detector_runs, windows_seen, link_rejected, SPADE_BUILD_MODE, 0};
             float score = detector_score;

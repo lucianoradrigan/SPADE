@@ -170,7 +170,7 @@ __interrupt void control_isr(void)
 
     spade_ctrl_step(&ctrl, &m, omega_ref, &o);
     spade_duty_to_ab(&o, m.v_dc, &u_al, &u_be);
-    if (spade_resid_step(&resid, &spade_det_cfg, &m, u_al, u_be, omega_ref, &w) != 0 && window_ready == 0) {
+    if (spade_resid_step(&resid, &spade_det_cfg, &m, u_al, u_be, omega_ref, ctrl.i_d_ref, ctrl.i_q_ref, &w) != 0 && window_ready == 0) {
         window = w;
         window_ready = 1;
     }

@@ -29,6 +29,8 @@ static void clear(spade_resid_t *s)
             s->re[i][k] = s->im[i][k] = 0.0f;
         s->sq[i] = 0.0f;
     }
+    for (k = 0; k < SPADE_DET_CONTEXT; k++)
+        s->ctx[k] = 0.0f;
     s->count = 0;
 }
 
@@ -52,7 +54,7 @@ static void rate(const spade_det_cfg_t *c, float i_d, float i_q, float u_d, floa
     *b = (u_q - c->r_s * i_q - we * (c->l_d * i_d + c->psi_p)) / c->l_q;
 }
 
-int32_t spade_resid_step(spade_resid_t *s, const spade_det_cfg_t *c, const spade_meas_t *m, float u_al, float u_be, float omega_ref, spade_window_t *w)
+int32_t spade_resid_step(spade_resid_t *s, const spade_det_cfg_t *c, const spade_meas_t *m, float u_al, float u_be, float omega_ref, float i_d_ref, float i_q_ref, spade_window_t *w)
 {
     float i_al = (2.0f * m->i_a - m->i_b - m->i_c) * (1.0f / 3.0f);
     float i_be = (m->i_b - m->i_c) * INV_SQRT3_F;
@@ -86,6 +88,9 @@ int32_t spade_resid_step(spade_resid_t *s, const spade_det_cfg_t *c, const spade
             }
             s->sq[i] += r[i] * r[i];
         }
+        s->ctx[0] += m->omega_m;
+        s->ctx[1] += i_d_ref;
+        s->ctx[2] += i_q_ref;
         s->count += 1;
         if (s->count == SPADE_DET_WINDOW) {
             const float inv = 1.0f / (float)SPADE_DET_WINDOW;
@@ -97,6 +102,8 @@ int32_t spade_resid_step(spade_resid_t *s, const spade_det_cfg_t *c, const spade
                 }
                 w->rms[i] = sqrtf(s->sq[i] * inv);
             }
+            for (k = 0; k < SPADE_DET_CONTEXT; k++)
+                w->ctx[k] = s->ctx[k] * inv;
             clear(s);
             closed = 1;
         }
@@ -117,76 +124,125 @@ int32_t spade_resid_step(spade_resid_t *s, const spade_det_cfg_t *c, const spade
     return closed;
 }
 
-void spade_detect_init(spade_detector_t *d)
+static void zero(spade_window_t *w)
 {
     int32_t i, k;
 
     for (i = 0; i < SPADE_DET_SIGNALS; i++) {
         for (k = 0; k < SPADE_DET_COMPONENTS; k++)
-            d->ref.re[i][k] = d->ref.im[i][k] = 0.0f;
-        d->ref.rms[i] = d->sigma[i] = 0.0f;
+            w->re[i][k] = w->im[i][k] = 0.0f;
+        w->rms[i] = 0.0f;
     }
+    for (k = 0; k < SPADE_DET_CONTEXT; k++)
+        w->ctx[k] = 0.0f;
+}
+
+void spade_detect_init(spade_detector_t *d)
+{
+    int32_t i;
+
+    zero(&d->first);
+    zero(&d->rest);
+    for (i = 0; i < SPADE_DET_SIGNALS; i++)
+        d->sigma[i] = 0.0f;
     d->seen = 0;
 }
 
-float spade_detect_window(spade_detector_t *d, const spade_det_cfg_t *c, const spade_window_t *w)
+static void reference(spade_detector_t *d, const spade_window_t *w)
 {
-    const float share = 1.0f / (float)SPADE_DET_REFERENCE;
-    float worst = 0.0f;
+    const float n = (float)SPADE_DET_REFERENCE;
+    int32_t i, k;
+
+    for (i = 0; i < SPADE_DET_SIGNALS; i++) {
+        for (k = 0; k < SPADE_DET_COMPONENTS; k++) {
+            d->rest.re[i][k] += (w->re[i][k] - d->first.re[i][k]) / n;
+            d->rest.im[i][k] += (w->im[i][k] - d->first.im[i][k]) / n;
+        }
+        d->rest.rms[i] += (w->rms[i] - d->first.rms[i]) / n;
+    }
+    for (k = 0; k < SPADE_DET_CONTEXT; k++)
+        d->rest.ctx[k] += (w->ctx[k] - d->first.ctx[k]) / n;
+}
+
+/* Noise of a window's mean: sqrt(rms^2 - mean^2) as a product, so that a large mean does not cancel it. */
+static float noise(const spade_detector_t *d, int32_t i)
+{
+    float side = d->first.re[i][0] < 0.0f ? -1.0f : 1.0f;
+    float less = (d->first.rms[i] - side * d->first.re[i][0]) + (d->rest.rms[i] - side * d->rest.re[i][0]);
+    float more = (d->first.rms[i] + side * d->first.re[i][0]) + (d->rest.rms[i] + side * d->rest.re[i][0]);
+    float v = less * more;
+
+    return sqrtf((v > 1e-12f ? v : 1e-12f) / (float)SPADE_DET_WINDOW);
+}
+
+void spade_detect_context(const spade_detector_t *d, float *ctx)
+{
+    int32_t k;
+
+    for (k = 0; k < SPADE_DET_CONTEXT; k++)
+        ctx[k] = d->first.ctx[k] + d->rest.ctx[k];
+}
+
+int32_t spade_detect_features(spade_detector_t *d, const spade_window_t *w, float *z)
+{
     int32_t scored, used, pass, i, k, j, f = 0;
 
     d->seen += 1;
     if (d->seen <= SPADE_DET_SETTLE)
-        return -1.0f;
+        return 0;
+    if (d->seen == SPADE_DET_SETTLE + 1)
+        d->first = *w;
     scored = d->seen - SPADE_DET_SETTLE - SPADE_DET_REFERENCE;
     if (scored <= 0) {
-        for (i = 0; i < SPADE_DET_SIGNALS; i++) {
-            for (k = 0; k < SPADE_DET_COMPONENTS; k++) {
-                d->ref.re[i][k] += share * w->re[i][k];
-                d->ref.im[i][k] += share * w->im[i][k];
-            }
-            d->ref.rms[i] += share * w->rms[i];
-        }
-        if (scored == 0) {
-            for (i = 0; i < SPADE_DET_SIGNALS; i++) {
-                float v = d->ref.rms[i] * d->ref.rms[i] - d->ref.re[i][0] * d->ref.re[i][0];
-
-                d->sigma[i] = sqrtf((v > 1e-12f ? v : 1e-12f) / (float)SPADE_DET_WINDOW);
-            }
-        }
-        return -1.0f;
+        reference(d, w);
+        if (scored == 0)
+            for (i = 0; i < SPADE_DET_SIGNALS; i++)
+                d->sigma[i] = noise(d, i);
+        return 0;
     }
     d->ring[(scored - 1) % SPADE_DET_HISTORY] = *w;
     used = scored < SPADE_DET_HISTORY ? scored : SPADE_DET_HISTORY;
     for (pass = 0; pass < 2; pass++) { /* this window, then the mean of the last ones */
         int32_t n = pass == 0 ? 1 : used;
-        float gain = sqrtf((float)n), inv = 1.0f / (float)n;
+        float gain = sqrtf((float)n), count = (float)n;
 
         for (i = 0; i < SPADE_DET_SIGNALS; i++) {
             for (k = 0; k <= SPADE_DET_COMPONENTS; k++, f++) {
-                float x = 0.0f, y = 0.0f, z;
+                float x = 0.0f, y = 0.0f;
 
                 for (j = 0; j < n; j++) {
                     const spade_window_t *r = pass == 0 ? w : &d->ring[j];
 
                     if (k < SPADE_DET_COMPONENTS) {
-                        x += r->re[i][k];
-                        y += r->im[i][k];
+                        x += r->re[i][k] - d->first.re[i][k];
+                        y += r->im[i][k] - d->first.im[i][k];
                     } else {
-                        x += r->rms[i];
+                        x += r->rms[i] - d->first.rms[i];
                     }
                 }
                 if (k < SPADE_DET_COMPONENTS) {
-                    x = x * inv - d->ref.re[i][k];
-                    y = y * inv - d->ref.im[i][k];
+                    x = x / count - d->rest.re[i][k];
+                    y = y / count - d->rest.im[i][k];
                 } else {
-                    x = x * inv - d->ref.rms[i];
+                    x = x / count - d->rest.rms[i];
                 }
-                z = gain * sqrtf(x * x + y * y) / d->sigma[i] / c->limits[f];
-                if (z > worst)
-                    worst = z;
+                z[f] = gain * sqrtf(x * x + y * y) / d->sigma[i];
             }
         }
+    }
+    return 1;
+}
+
+float spade_detect_thresholds(const spade_det_cfg_t *c, const float *z)
+{
+    float worst = 0.0f;
+    int32_t f;
+
+    for (f = 0; f < SPADE_DET_FEATURES; f++) {
+        float v = z[f] / c->limits[f];
+
+        if (v > worst)
+            worst = v;
     }
     return worst;
 }
