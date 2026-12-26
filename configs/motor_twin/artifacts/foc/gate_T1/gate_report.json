@@ -2,9 +2,14 @@
  "schema": "spade.motor_twin.gate/1",
  "label": "SIMULATED",
  "topology": "T1",
- "artifact": "foc-ce7661cc2285",
+ "artifact": "foc-d6e623ebc44e",
  "profile": "spade_pmsm_stock",
- "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "bus": {
+  "option": "stiff",
+  "capacitance_f": null,
+  "text": "stiff: constant voltage that absorbs all the braking energy; B2 is not judged"
+ },
+ "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
  "checks": [
   {
    "id": "P1",
@@ -70,7 +75,7 @@
    "id": "ART",
    "gate": 1,
    "text": "artifact complete and equal to its hashes",
-   "value": "foc-ce7661cc2285",
+   "value": "foc-d6e623ebc44e",
    "limit": "every hash",
    "status": "pass",
    "evidence": "manifest.json",
@@ -84,7 +89,7 @@
    "limit": "0",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/gate1.json",
-   "sha256": "27c8d590214fdcc9153ad975db7fff3ea31b8b50a8e2bdb8084ba7cf9cf1af32"
+   "sha256": "f6b7d5064fe9189c509ae43a69701e1c38cc6664f4bd49e870b96bc9fea9ac0a"
   },
   {
    "id": "E2",
@@ -94,7 +99,7 @@
    "limit": "276 A in 100 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/gate1.json",
-   "sha256": "27c8d590214fdcc9153ad975db7fff3ea31b8b50a8e2bdb8084ba7cf9cf1af32"
+   "sha256": "f6b7d5064fe9189c509ae43a69701e1c38cc6664f4bd49e870b96bc9fea9ac0a"
   },
   {
    "id": "E3",
@@ -104,7 +109,7 @@
    "limit": "≥ 99 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/gate1.json",
-   "sha256": "27c8d590214fdcc9153ad975db7fff3ea31b8b50a8e2bdb8084ba7cf9cf1af32"
+   "sha256": "f6b7d5064fe9189c509ae43a69701e1c38cc6664f4bd49e870b96bc9fea9ac0a"
   },
   {
    "id": "E4",
@@ -114,7 +119,7 @@
    "limit": "≥ 99 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/gate1.json",
-   "sha256": "27c8d590214fdcc9153ad975db7fff3ea31b8b50a8e2bdb8084ba7cf9cf1af32"
+   "sha256": "f6b7d5064fe9189c509ae43a69701e1c38cc6664f4bd49e870b96bc9fea9ac0a"
   },
   {
    "id": "E5",
@@ -124,7 +129,17 @@
    "limit": "155 °C in 100 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/gate1.json",
-   "sha256": "27c8d590214fdcc9153ad975db7fff3ea31b8b50a8e2bdb8084ba7cf9cf1af32"
+   "sha256": "f6b7d5064fe9189c509ae43a69701e1c38cc6664f4bd49e870b96bc9fea9ac0a"
+  },
+  {
+   "id": "B1",
+   "gate": 1,
+   "text": "link lost: time until the output is cut, inertia × 1 and × 10",
+   "value": "worst 0.715 s in 4,000 runs",
+   "limit": "0.715 s in 100 % of 4,000",
+   "status": "pass",
+   "evidence": "configs/motor_twin/artifacts/foc/evidence/braking.json",
+   "sha256": "e3fe71cac3ab0f3df7f18cbe8fb490caad2cc861f1329d7a040eed8d05105b34"
   },
   {
    "id": "M1",
@@ -134,7 +149,7 @@
    "limit": "none",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/parity.json",
-   "sha256": "4dfb1984faaa1b0d82decd3e2335ddd8eae76d98a3be1119937be179d7d88756"
+   "sha256": "fb00027cf1741f3985d60da60697f73ed8d8b7ce60fca5d8416cfae3cf87767f"
   },
   {
    "id": "M2",
@@ -144,7 +159,7 @@
    "limit": "100 MAC",
    "status": "pass",
    "evidence": "params.json",
-   "sha256": "ce7661cc2285f0eeb7bd6a2218791f9186fb71ed8cd69b853189450882389fa2"
+   "sha256": "d6e623ebc44e16e0f37f656ec0d86baf2e94e2df091ff82a1502f1ac6c39f75b"
   },
   {
    "id": "M3",
@@ -174,7 +189,7 @@
    "limit": "1e-5 per unit",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/parity.json",
-   "sha256": "4dfb1984faaa1b0d82decd3e2335ddd8eae76d98a3be1119937be179d7d88756"
+   "sha256": "fb00027cf1741f3985d60da60697f73ed8d8b7ce60fca5d8416cfae3cf87767f"
   },
   {
    "id": "C2",
@@ -184,7 +199,7 @@
    "limit": "0.5 %; 0.1 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/parity.json",
-   "sha256": "4dfb1984faaa1b0d82decd3e2335ddd8eae76d98a3be1119937be179d7d88756"
+   "sha256": "fb00027cf1741f3985d60da60697f73ed8d8b7ce60fca5d8416cfae3cf87767f"
   },
   {
    "id": "SIL",
@@ -194,7 +209,7 @@
    "limit": "1; 0",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/sil.json",
-   "sha256": "1ff0b3909a09d3af94ec68c128436402913d331cc7cc9dc7ac4b970ab6a95ee5"
+   "sha256": "457abf6571e6943d0e5033532e427f95bb6bb7e1fc330cab7926db301d97bd1d"
   },
   {
    "id": "PROF",
@@ -214,7 +229,7 @@
    "limit": "100 %; 0 in 1,000",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/trips.json",
-   "sha256": "3b92df544618d165b12de883a64b48676f9baf4333a092bb2dcb90135aee49d2"
+   "sha256": "74fb32c24714eae79280136f23aad1f0e308afcb4bf64f5c175896a528d9e7bf"
   },
   {
    "id": "G4-electrical",
@@ -244,7 +259,7 @@
    "limit": "coast only under V_dc; short circuit under i_abs",
    "status": "pass",
    "evidence": "params.json",
-   "sha256": "ce7661cc2285f0eeb7bd6a2218791f9186fb71ed8cd69b853189450882389fa2"
+   "sha256": "d6e623ebc44e16e0f37f656ec0d86baf2e94e2df091ff82a1502f1ac6c39f75b"
   },
   {
    "id": "G4-limits",
@@ -254,7 +269,7 @@
    "limit": "400 A, 419 rad/s, 155 °C",
    "status": "pass",
    "evidence": "params.json",
-   "sha256": "ce7661cc2285f0eeb7bd6a2218791f9186fb71ed8cd69b853189450882389fa2"
+   "sha256": "d6e623ebc44e16e0f37f656ec0d86baf2e94e2df091ff82a1502f1ac6c39f75b"
   },
   {
    "id": "G4-build",
@@ -263,6 +278,16 @@
    "value": "DRY_RUN",
    "limit": "DRY_RUN",
    "status": "pass",
+   "evidence": "",
+   "sha256": ""
+  },
+  {
+   "id": "G4-bus",
+   "gate": 4,
+   "text": "supply of the bench: can it absorb energy, and with what bus capacitance",
+   "value": "not declared",
+   "limit": "declared",
+   "status": "not_executed",
    "evidence": "",
    "sha256": ""
   },
@@ -291,6 +316,6 @@
   "simulation": "GO — SIMULATION ONLY",
   "bring_up": "INCOMPLETE"
  },
- "written_utc": "2026-12-26T19:23:34+00:00",
+ "written_utc": "2026-12-26T22:53:59+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1"
 }

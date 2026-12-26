@@ -1,18 +1,18 @@
 # MT10 — go/no-go gate and safety injections
 
-**SIMULATED.** Command: `python -m experiments.motor_twin.mt10_artifacts report` · code at `e578db9+uncommitted` · data: [`mt10_gate.json`](mt10_gate.json)
+**SIMULATED.** Command: `python -m experiments.motor_twin.mt10_artifacts report` · code at `48d96d4+uncommitted` · data: [`mt10_gate.json`](mt10_gate.json)
 
 | Artifact | Topology | Simulation | Bring-up | Not passed |
 |---|---|---|---|---|
-| `foc` | T1 | **GO — SIMULATION ONLY** | **INCOMPLETE** | M3 (not_executed), M3e (estimated), G4-motor (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
-| `foc` | T2 | **GO — SIMULATION ONLY** | **INCOMPLETE** | M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), G4-motor (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
-| `foc` | T3 | **GO — SIMULATION ONLY** | **INCOMPLETE** | M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), B-rpi5 (not_executed), G4-motor (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
-| `foc_tuned` | T1 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), C1 (fail), C2 (fail), G4-motor (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
-| `foc_tuned` | T2 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), C1 (fail), C2 (fail), C3 (not_executed), G4-motor (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
-| `foc_tuned` | T3 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), B-rpi5 (not_executed), C1 (fail), C2 (fail), C3 (not_executed), G4-motor (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
-| `residual` | T1 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), C1 (fail), C2 (fail), G4-motor (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
-| `residual` | T2 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), C1 (fail), C2 (fail), C3 (not_executed), G4-motor (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
-| `residual` | T3 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), B-rpi5 (not_executed), C1 (fail), C2 (fail), C3 (not_executed), G4-motor (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
+| `foc` | T1 | **GO — SIMULATION ONLY** | **INCOMPLETE** | M3 (not_executed), M3e (estimated), G4-motor (not_executed), G4-bus (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
+| `foc` | T2 | **GO — SIMULATION ONLY** | **INCOMPLETE** | M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), G4-motor (not_executed), G4-bus (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
+| `foc` | T3 | **GO — SIMULATION ONLY** | **INCOMPLETE** | M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), B-rpi5 (not_executed), G4-motor (not_executed), G4-bus (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
+| `foc_tuned` | T1 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), C1 (fail), C2 (fail), G4-motor (not_executed), G4-bus (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
+| `foc_tuned` | T2 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), C1 (fail), C2 (fail), C3 (not_executed), G4-motor (not_executed), G4-bus (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
+| `foc_tuned` | T3 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), B-rpi5 (not_executed), C1 (fail), C2 (fail), C3 (not_executed), G4-motor (not_executed), G4-bus (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
+| `residual` | T1 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), C1 (fail), C2 (fail), G4-motor (not_executed), G4-bus (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
+| `residual` | T2 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), C1 (fail), C2 (fail), C3 (not_executed), G4-motor (not_executed), G4-bus (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
+| `residual` | T3 | **NO-GO** | **NO-GO** | E2 (fail), M3 (not_executed), M3e (estimated), B-esp32s3 (not_executed), B-rpi5 (not_executed), C1 (fail), C2 (fail), C3 (not_executed), G4-motor (not_executed), G4-bus (not_executed), G4-hardware (not_executed), G4-approval (not_executed) |
 
 Full tables: `configs/motor_twin/artifacts/<name>/gate_<topology>/gate_report.md`. **No verdict allows a motor to be energized.**
 
@@ -38,7 +38,7 @@ Full tables: `configs/motor_twin/artifacts/<name>/gate_<topology>/gate_report.md
 
 - **False trips:** 0 in 1,000 healthy `validation` conditions.
 - **Frozen sensors:** in some motors another protection answered first (overcurrent, open phase or current sum). The output was disabled in all of them; which protection answers is reported, not required.
-- **Link loss:** the trip latches 200 periods (20 ms) after the last message and starts the ramp; the output goes off when the motor stops, at worst 0.33 s later (decision L10, open for Luciano).
+- **Link loss:** the trip latches 200 periods (20 ms) after the last message and starts the ramp; the output goes off when the motor stops, at worst 0.33 s later (decision L10, closed by T2: see `t2_braking.md`).
 
 ## Software in the loop, on `foc`
 

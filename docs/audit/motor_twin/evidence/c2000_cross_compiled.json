@@ -3,18 +3,18 @@
  "level": "Cross-compiled",
  "pass": true,
  "label": "SIMULATED",
- "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
- "commit": "e578db9",
- "written_utc": "2026-12-26T19:22:32+00:00",
+ "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+ "commit": "48d96d4",
+ "written_utc": "2026-12-26T22:53:05+00:00",
  "command": "python -m experiments.motor_twin.mt8_targets <artifact folder>",
- "summary": "cl2000 builds and links replay and dryrun; flash 27,320 B, RAM 2,862 B in dryrun",
+ "summary": "cl2000 builds and links replay and dryrun; flash 27,566 B, RAM 2,870 B in dryrun",
  "warnings": [],
  "flash_bytes": {
-  "replay": 129810,
-  "dryrun": 27320
+  "replay": 130056,
+  "dryrun": 27566
  },
  "ram_bytes": {
-  "replay": 2702,
-  "dryrun": 2862
+  "replay": 2710,
+  "dryrun": 2870
  }
 }

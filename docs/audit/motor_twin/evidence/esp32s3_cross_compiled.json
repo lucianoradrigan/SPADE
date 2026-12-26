@@ -3,11 +3,11 @@
  "level": "Cross-compiled",
  "pass": true,
  "label": "SIMULATED",
- "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
- "commit": "e578db9",
- "written_utc": "2026-12-26T19:23:07+00:00",
+ "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+ "commit": "48d96d4",
+ "written_utc": "2026-12-26T22:53:42+00:00",
  "command": "python -m experiments.motor_twin.mt9_pil <staged esp32s3 folder>",
- "summary": "ESP-IDF v5.5.5 builds the image, 169776 bytes",
+ "summary": "ESP-IDF v5.5.5 builds the image, 170144 bytes",
  "image": "espressif/idf@sha256:a9231d0697ab8f7517cc072e93b7c83e04907bfbfba80b6440d7dbbf90665cf2",
  "warnings": []
 }

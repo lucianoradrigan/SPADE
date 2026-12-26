@@ -3,9 +3,9 @@
  "level": "Host-tested",
  "pass": true,
  "label": "SIMULATED",
- "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
- "commit": "e578db9",
- "written_utc": "2026-12-26T19:22:30+00:00",
+ "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+ "commit": "48d96d4",
+ "written_utc": "2026-12-26T22:53:02+00:00",
  "command": "python -m experiments.motor_twin.mt8_targets <artifact folder>",
  "summary": "the core of the project compiles and replays the vectors on the PC"
 }
