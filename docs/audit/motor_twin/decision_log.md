@@ -70,3 +70,11 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 | Is anything that was not executed shown as `pass`? | No. M3 and everything that needs a board is `not_executed`, and the bring-up verdict cannot be `GO` |
 | Is there an approval file, or a `RUN` mode? | No |
 | Were `sim/`, `datagen/`, `control/`, `ai/` or `pyproject.toml` changed? | No: `git diff bfc15dc` is empty for them |
+
+## L22 — The default artifact is the designed FOC, not the tuned one (2026-12-26, after `test`)
+
+- **Seen:** on `test` the tuned FOC tracks the current 7.65 % better than the designed one, but it breaks E2 in 1 of 2,000 conditions, and its C core breaks C1 (5.8e-05 against 1e-05).
+- **Decision:** three artifacts are kept: `foc` (designed, the default), `foc_tuned` and `residual`. The last two keep their `NO-GO`.
+- **This choice was made after seeing `test`.** It selects nothing new: each controller has its own pre-registered verdict from its own single run, and only the designed FOC met every criterion. No gain, limit or threshold was changed.
+- **C1 of the tuned FOC:** not investigated further. The likely cause, not confirmed, is rounding in the current integrator with the larger gain.
+- **Detector:** its thresholds were fitted and tested with the motors driven by the designed FOC. With the other two controllers they were not evaluated.

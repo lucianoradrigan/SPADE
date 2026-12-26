@@ -1,0 +1,608 @@
+{
+ "evidence": "sil",
+ "label": "SIMULATED",
+ "artifact": "residual-0bd517b85abe",
+ "controller_sha256": "268638798dcc31719e10948570886bed84eafa2f234153f903df888b3177fca5",
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "commit": "bd71e39",
+ "written_utc": "2026-12-26T19:03:32+00:00",
+ "command": "python -m driveflow.twin gate --measure",
+ "topologies": {
+  "T1": {
+   "conditions": 10,
+   "worst_ratio": 0.06056338835852937,
+   "trips": 0
+  },
+  "T2": {
+   "conditions": 10,
+   "worst_ratio": 0.05347415851509253,
+   "trips": 0
+  },
+  "T3": {
+   "conditions": 10,
+   "worst_ratio": 0.05923553966094525,
+   "trips": 0
+  }
+ },
+ "cuts": [
+  {
+   "topology": "T2",
+   "index": 0,
+   "cut": "link",
+   "error_ratio": 59.04804936693466,
+   "trips": [
+    "link_loss"
+   ],
+   "messages": {
+    "sent": 459,
+    "lost": 459,
+    "rejected": 0
+   },
+   "scores": 0,
+   "output_off_after_s": 0.060862708388492254,
+   "stays_off": true
+  },
+  {
+   "topology": "T2",
+   "index": 1,
+   "cut": "link",
+   "error_ratio": 68.91307150934732,
+   "trips": [
+    "link_loss"
+   ],
+   "messages": {
+    "sent": 1238,
+    "lost": 506,
+    "rejected": 0
+   },
+   "scores": 7,
+   "output_off_after_s": 0.27807438049757627,
+   "stays_off": true
+  },
+  {
+   "topology": "T2",
+   "index": 2,
+   "cut": "link",
+   "error_ratio": 84.82427213571594,
+   "trips": [
+    "link_loss"
+   ],
+   "messages": {
+    "sent": 559,
+    "lost": 501,
+    "rejected": 0
+   },
+   "scores": 0,
+   "output_off_after_s": 0.050880952308827165,
+   "stays_off": true
+  },
+  {
+   "topology": "T3",
+   "index": 0,
+   "cut": "rpi",
+   "error_ratio": 18.242410755377424,
+   "trips": [],
+   "messages": {
+    "sent": 459,
+    "lost": 6,
+    "rejected": 1
+   },
+   "scores": 3,
+   "final_speed_rad_s": 0.476418650022928
+  },
+  {
+   "topology": "T3",
+   "index": 1,
+   "cut": "rpi",
+   "error_ratio": 50.00015932998724,
+   "trips": [],
+   "messages": {
+    "sent": 1238,
+    "lost": 9,
+    "rejected": 1
+   },
+   "scores": 11,
+   "final_speed_rad_s": 0.04556393721692272
+  },
+  {
+   "topology": "T3",
+   "index": 2,
+   "cut": "rpi",
+   "error_ratio": 30.124560244346334,
+   "trips": [],
+   "messages": {
+    "sent": 559,
+    "lost": 9,
+    "rejected": 0
+   },
+   "scores": 3,
+   "final_speed_rad_s": 0.05496508129408957
+  }
+ ],
+ "rows": [
+  {
+   "topology": "T1",
+   "index": 0,
+   "cut": null,
+   "error_ratio": 0.06056338835852937,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 0,
+   "cut": null,
+   "error_ratio": 0.05347415851509253,
+   "trips": [],
+   "messages": {
+    "sent": 459,
+    "lost": 7,
+    "rejected": 1
+   },
+   "scores": 3
+  },
+  {
+   "topology": "T3",
+   "index": 0,
+   "cut": null,
+   "error_ratio": 0.05923553966094525,
+   "trips": [],
+   "messages": {
+    "sent": 459,
+    "lost": 5,
+    "rejected": 1
+   },
+   "scores": 3
+  },
+  {
+   "topology": "T1",
+   "index": 1,
+   "cut": null,
+   "error_ratio": 0.003343633484853483,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 1,
+   "cut": null,
+   "error_ratio": 0.0033950568592759746,
+   "trips": [],
+   "messages": {
+    "sent": 1238,
+    "lost": 9,
+    "rejected": 1
+   },
+   "scores": 11
+  },
+  {
+   "topology": "T3",
+   "index": 1,
+   "cut": null,
+   "error_ratio": 0.003171771913439666,
+   "trips": [],
+   "messages": {
+    "sent": 1238,
+    "lost": 12,
+    "rejected": 0
+   },
+   "scores": 11
+  },
+  {
+   "topology": "T1",
+   "index": 2,
+   "cut": null,
+   "error_ratio": 0.04565835242601531,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 2,
+   "cut": null,
+   "error_ratio": 0.04425137724740272,
+   "trips": [],
+   "messages": {
+    "sent": 559,
+    "lost": 8,
+    "rejected": 0
+   },
+   "scores": 3
+  },
+  {
+   "topology": "T3",
+   "index": 2,
+   "cut": null,
+   "error_ratio": 0.04347854016194448,
+   "trips": [],
+   "messages": {
+    "sent": 559,
+    "lost": 8,
+    "rejected": 0
+   },
+   "scores": 4
+  },
+  {
+   "topology": "T1",
+   "index": 3,
+   "cut": null,
+   "error_ratio": 0.013915558804285922,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 3,
+   "cut": null,
+   "error_ratio": 0.01352244418008912,
+   "trips": [],
+   "messages": {
+    "sent": 1169,
+    "lost": 8,
+    "rejected": 0
+   },
+   "scores": 10
+  },
+  {
+   "topology": "T3",
+   "index": 3,
+   "cut": null,
+   "error_ratio": 0.013927173407115368,
+   "trips": [],
+   "messages": {
+    "sent": 1169,
+    "lost": 11,
+    "rejected": 1
+   },
+   "scores": 10
+  },
+  {
+   "topology": "T1",
+   "index": 4,
+   "cut": null,
+   "error_ratio": 0.0018550695254287539,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 4,
+   "cut": null,
+   "error_ratio": 0.002658549713384037,
+   "trips": [],
+   "messages": {
+    "sent": 1116,
+    "lost": 13,
+    "rejected": 1
+   },
+   "scores": 10
+  },
+  {
+   "topology": "T3",
+   "index": 4,
+   "cut": null,
+   "error_ratio": 0.002210752503620294,
+   "trips": [],
+   "messages": {
+    "sent": 1116,
+    "lost": 9,
+    "rejected": 1
+   },
+   "scores": 10
+  },
+  {
+   "topology": "T1",
+   "index": 5,
+   "cut": null,
+   "error_ratio": 0.010790479866946194,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 5,
+   "cut": null,
+   "error_ratio": 0.0111979995143247,
+   "trips": [],
+   "messages": {
+    "sent": 1050,
+    "lost": 11,
+    "rejected": 1
+   },
+   "scores": 9
+  },
+  {
+   "topology": "T3",
+   "index": 5,
+   "cut": null,
+   "error_ratio": 0.011610314051896624,
+   "trips": [],
+   "messages": {
+    "sent": 1050,
+    "lost": 11,
+    "rejected": 1
+   },
+   "scores": 9
+  },
+  {
+   "topology": "T1",
+   "index": 6,
+   "cut": null,
+   "error_ratio": 0.029936265068732884,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 6,
+   "cut": null,
+   "error_ratio": 0.04312068001454584,
+   "trips": [],
+   "messages": {
+    "sent": 428,
+    "lost": 2,
+    "rejected": 0
+   },
+   "scores": 3
+  },
+  {
+   "topology": "T3",
+   "index": 6,
+   "cut": null,
+   "error_ratio": 0.03126235608729388,
+   "trips": [],
+   "messages": {
+    "sent": 428,
+    "lost": 2,
+    "rejected": 0
+   },
+   "scores": 3
+  },
+  {
+   "topology": "T1",
+   "index": 7,
+   "cut": null,
+   "error_ratio": 0.00396178744793966,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 7,
+   "cut": null,
+   "error_ratio": 0.003633985213690383,
+   "trips": [],
+   "messages": {
+    "sent": 2144,
+    "lost": 21,
+    "rejected": 3
+   },
+   "scores": 20
+  },
+  {
+   "topology": "T3",
+   "index": 7,
+   "cut": null,
+   "error_ratio": 0.0042421797923456375,
+   "trips": [],
+   "messages": {
+    "sent": 2144,
+    "lost": 22,
+    "rejected": 4
+   },
+   "scores": 20
+  },
+  {
+   "topology": "T1",
+   "index": 8,
+   "cut": null,
+   "error_ratio": 0.0019163393986279978,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 8,
+   "cut": null,
+   "error_ratio": 0.0018651427121566333,
+   "trips": [],
+   "messages": {
+    "sent": 1490,
+    "lost": 25,
+    "rejected": 4
+   },
+   "scores": 13
+  },
+  {
+   "topology": "T3",
+   "index": 8,
+   "cut": null,
+   "error_ratio": 0.0021257505964866084,
+   "trips": [],
+   "messages": {
+    "sent": 1490,
+    "lost": 23,
+    "rejected": 3
+   },
+   "scores": 13
+  },
+  {
+   "topology": "T1",
+   "index": 9,
+   "cut": null,
+   "error_ratio": 0.006631709596819617,
+   "trips": [],
+   "messages": {
+    "sent": 0,
+    "lost": 0,
+    "rejected": 0
+   },
+   "scores": 0
+  },
+  {
+   "topology": "T2",
+   "index": 9,
+   "cut": null,
+   "error_ratio": 0.006289354750537021,
+   "trips": [],
+   "messages": {
+    "sent": 1070,
+    "lost": 11,
+    "rejected": 0
+   },
+   "scores": 9
+  },
+  {
+   "topology": "T3",
+   "index": 9,
+   "cut": null,
+   "error_ratio": 0.006248925425006529,
+   "trips": [],
+   "messages": {
+    "sent": 1070,
+    "lost": 11,
+    "rejected": 1
+   },
+   "scores": 9
+  },
+  {
+   "topology": "T2",
+   "index": 0,
+   "cut": "link",
+   "error_ratio": 59.04804936693466,
+   "trips": [
+    "link_loss"
+   ],
+   "messages": {
+    "sent": 459,
+    "lost": 459,
+    "rejected": 0
+   },
+   "scores": 0,
+   "output_off_after_s": 0.060862708388492254,
+   "stays_off": true
+  },
+  {
+   "topology": "T2",
+   "index": 1,
+   "cut": "link",
+   "error_ratio": 68.91307150934732,
+   "trips": [
+    "link_loss"
+   ],
+   "messages": {
+    "sent": 1238,
+    "lost": 506,
+    "rejected": 0
+   },
+   "scores": 7,
+   "output_off_after_s": 0.27807438049757627,
+   "stays_off": true
+  },
+  {
+   "topology": "T2",
+   "index": 2,
+   "cut": "link",
+   "error_ratio": 84.82427213571594,
+   "trips": [
+    "link_loss"
+   ],
+   "messages": {
+    "sent": 559,
+    "lost": 501,
+    "rejected": 0
+   },
+   "scores": 0,
+   "output_off_after_s": 0.050880952308827165,
+   "stays_off": true
+  },
+  {
+   "topology": "T3",
+   "index": 0,
+   "cut": "rpi",
+   "error_ratio": 18.242410755377424,
+   "trips": [],
+   "messages": {
+    "sent": 459,
+    "lost": 6,
+    "rejected": 1
+   },
+   "scores": 3,
+   "final_speed_rad_s": 0.476418650022928
+  },
+  {
+   "topology": "T3",
+   "index": 1,
+   "cut": "rpi",
+   "error_ratio": 50.00015932998724,
+   "trips": [],
+   "messages": {
+    "sent": 1238,
+    "lost": 9,
+    "rejected": 1
+   },
+   "scores": 11,
+   "final_speed_rad_s": 0.04556393721692272
+  },
+  {
+   "topology": "T3",
+   "index": 2,
+   "cut": "rpi",
+   "error_ratio": 30.124560244346334,
+   "trips": [],
+   "messages": {
+    "sent": 559,
+    "lost": 9,
+    "rejected": 0
+   },
+   "scores": 3,
+   "final_speed_rad_s": 0.05496508129408957
+  }
+ ],
+ "link_model": "assumed: no wiring exists yet"
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "spade.motor_twin.artifact/1",
+ "id": "foc-tuned-9fbc67587231",
+ "name": "foc-tuned",
+ "status": "candidate",
+ "label": "SIMULATED",
+ "created_utc": "2026-12-26T18:58:29+00:00",
+ "commit": "bd71e39",
+ "profile": {
+  "id": "spade_pmsm_stock",
+  "status": "SIMULATED",
+  "sha256": "58cda6c2e68653370ec36c0afe3ab42c23240ce1fe00f3107e3cef46f430814d"
+ },
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "files": {
+  "params.json": "9fbc675872316d0cb06d1e202f07b9da4996d7d0305fc96d7eed343c68c02844",
+  "profile.yaml": "aa018c908a49ad2f8e5984f003f5f5fc4d9cc056d1a07a9203d42a49c9bc0274",
+  "spade_params.c": "9653d5cf85bb20d9ae328d3f6cf440bd259a21e4e61131ffcc63cb80432d4857",
+  "spade_params.h": "e7fe3f38dd5cd26d66821901315cfc5bd91b31506efdede8ed34da61494b6804"
+ },
+ "controller": {
+  "kind": "foc",
+  "period_s": 0.0001,
+  "speed_divider": 10,
+  "macs": 0,
+  "residual_limit_frac_v_max": 0.0,
+  "inputs": [],
+  "in_scale": [],
+  "weights_sha256": null
+ },
+ "limits": {
+  "i_trip": 312.0,
+  "v_dc_max": 396.0,
+  "v_dc_min": 264.0,
+  "omega_trip": 418.87902047863906,
+  "temp_trip": 155.0,
+  "i_sum_trip": 50.0,
+  "omega_ref_max": 314.1592653589793,
+  "frozen_omega_min": 5.0,
+  "open_i_min": 40.0,
+  "open_ratio": 0.2,
+  "omega_stop": 2.0,
+  "ramp_step": 0.0904043468587989,
+  "frozen_periods": 100,
+  "link_periods": 200,
+  "safe_state_asc": 0,
+  "bringup_periods": 100000,
+  "bringup_omega_max": 31.415926535897935,
+  "bringup_t_max": 7.422977751795781,
+  "bringup_v_frac": 0.1
+ },
+ "detector": {
+  "fitted": true
+ },
+ "build_mode": "DRY_RUN",
+ "metrics": {
+  "r1": null,
+  "r1_pass": null
+ },
+ "training": {
+  "method": "bayesian_optimization",
+  "tuning_seed": 0,
+  "tuning_multipliers": [
+   0.8735195015144535,
+   0.8198074642422597,
+   22.430604085500114,
+   2.066563399075322,
+   19.354985141594376
+  ],
+  "tuning_config_sha256": "6dc35494b2d81deb4e394c8945d1e5321ffc3d7e67a74145902a26096db70735"
+ },
+ "manifest_sha256": "48f1a2e347a97c917efde45e763d630b545f50409cb0b04bfa02ea2777a862e4"
+}
