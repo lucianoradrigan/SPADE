@@ -120,7 +120,7 @@ def code_checks(art: dict, topology: str, evidence: Path) -> list[Check]:
     board = _board(art, "c2000", evidence)
     if board is None:
         out.insert(2, Check("M3", 2, "worst time measured on the C2000", "no board measurement of this artifact", "50 µs", "not_executed"))
-        out.insert(3, Check("M3e", 2, "network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included", f"{1e6 * macs * WORST_CYCLES_PER_MAC / CLOCK_HZ:.1f} µs", "50 µs", "estimated", "round document 2026-12-26, H8"))
+        out.insert(3, Check("M3e", 2, "network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included", f"network {1e6 * macs * WORST_CYCLES_PER_MAC / CLOCK_HZ:.1f} µs + FOC unknown" if macs else "no network; FOC time unknown", "50 µs", "estimated", "round document 2026-12-26, H8"))
     else:
         us = 1e6 * board["max_cycles"] / CLOCK_HZ
         out.insert(2, Check("M3", 2, "worst time measured on the C2000", f"{us:.1f} µs", "50 µs", _ok(us <= 50.0), *_file(levels.evidence_path("c2000", "Board-measured", evidence))))

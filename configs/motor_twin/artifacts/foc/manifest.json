@@ -1,0 +1,65 @@
+{
+ "schema": "spade.motor_twin.artifact/1",
+ "id": "foc-ce7661cc2285",
+ "name": "foc",
+ "status": "candidate",
+ "label": "SIMULATED",
+ "created_utc": "2026-12-26T19:04:11+00:00",
+ "commit": "a619a7c",
+ "profile": {
+  "id": "spade_pmsm_stock",
+  "status": "SIMULATED",
+  "sha256": "58cda6c2e68653370ec36c0afe3ab42c23240ce1fe00f3107e3cef46f430814d"
+ },
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "files": {
+  "params.json": "ce7661cc2285f0eeb7bd6a2218791f9186fb71ed8cd69b853189450882389fa2",
+  "profile.yaml": "aa018c908a49ad2f8e5984f003f5f5fc4d9cc056d1a07a9203d42a49c9bc0274",
+  "spade_params.c": "ecf756992768bf3fcb04dd499e7e930a9903da19a0db3aeca96682b0e5241c27",
+  "spade_params.h": "254b7cfc45ac135eee168b7c47d45dd4430813de96f78163e48c2749248b20f6"
+ },
+ "controller": {
+  "kind": "foc",
+  "period_s": 0.0001,
+  "speed_divider": 10,
+  "macs": 0,
+  "residual_limit_frac_v_max": 0.0,
+  "inputs": [],
+  "in_scale": [],
+  "weights_sha256": null
+ },
+ "limits": {
+  "i_trip": 312.0,
+  "v_dc_max": 396.0,
+  "v_dc_min": 264.0,
+  "omega_trip": 418.87902047863906,
+  "temp_trip": 155.0,
+  "i_sum_trip": 50.0,
+  "omega_ref_max": 314.1592653589793,
+  "frozen_omega_min": 5.0,
+  "open_i_min": 40.0,
+  "open_ratio": 0.2,
+  "omega_stop": 2.0,
+  "ramp_step": 0.0904043468587989,
+  "frozen_periods": 100,
+  "link_periods": 200,
+  "safe_state_asc": 0,
+  "bringup_periods": 100000,
+  "bringup_omega_max": 31.415926535897935,
+  "bringup_t_max": 7.422977751795781,
+  "bringup_v_frac": 0.1
+ },
+ "detector": {
+  "fitted": true
+ },
+ "build_mode": "DRY_RUN",
+ "metrics": {
+  "r1": null,
+  "r1_pass": null
+ },
+ "training": {
+  "method": "design",
+  "rule": "FOC of MT3, designed from the nominal profile"
+ },
+ "manifest_sha256": "930018d08f0b13f351f5058752855e81c03d75b27d7cc999b89844149a369969"
+}

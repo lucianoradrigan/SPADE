@@ -1,0 +1,96 @@
+{
+ "schema": "spade.motor_twin.artifact/1",
+ "id": "residual-0bd517b85abe",
+ "name": "residual",
+ "status": "candidate",
+ "label": "SIMULATED",
+ "created_utc": "2026-12-26T18:58:29+00:00",
+ "commit": "bd71e39",
+ "profile": {
+  "id": "spade_pmsm_stock",
+  "status": "SIMULATED",
+  "sha256": "58cda6c2e68653370ec36c0afe3ab42c23240ce1fe00f3107e3cef46f430814d"
+ },
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "files": {
+  "params.json": "0bd517b85abe912a70094fddbddabc8f244fa03bcfadf16a9ae147f2bdc2a065",
+  "profile.yaml": "aa018c908a49ad2f8e5984f003f5f5fc4d9cc056d1a07a9203d42a49c9bc0274",
+  "spade_params.c": "b35671afe8db29ffcaeb9af2138da22a92b02b9787377b875bf3217ed511ad0b",
+  "spade_params.h": "b88541978b8c146be0c1ebdbe709b7cd12c2abcc5ea4f1917738b2c79bb5b9f6"
+ },
+ "controller": {
+  "kind": "foc+residual",
+  "period_s": 0.0001,
+  "speed_divider": 10,
+  "macs": 96,
+  "residual_limit_frac_v_max": 0.1,
+  "inputs": [
+   "e_d_a",
+   "e_q_a",
+   "i_d_a",
+   "i_q_a",
+   "omega_e_rad_s",
+   "v_dc_v"
+  ],
+  "in_scale": [
+   0.016666666666666666,
+   0.016666666666666666,
+   0.004166666666666667,
+   0.004166666666666667,
+   0.001061032953945969,
+   0.0030303030303030303
+  ],
+  "weights_sha256": "00c2aca028992febf3153a212dc6edd4ec6fefd10d005bc3f2729567c76b5b0d"
+ },
+ "limits": {
+  "i_trip": 312.0,
+  "v_dc_max": 396.0,
+  "v_dc_min": 264.0,
+  "omega_trip": 418.87902047863906,
+  "temp_trip": 155.0,
+  "i_sum_trip": 50.0,
+  "omega_ref_max": 314.1592653589793,
+  "frozen_omega_min": 5.0,
+  "open_i_min": 40.0,
+  "open_ratio": 0.2,
+  "omega_stop": 2.0,
+  "ramp_step": 0.0904043468587989,
+  "frozen_periods": 100,
+  "link_periods": 200,
+  "safe_state_asc": 0,
+  "bringup_periods": 100000,
+  "bringup_omega_max": 31.415926535897935,
+  "bringup_t_max": 7.422977751795781,
+  "bringup_v_frac": 0.1
+ },
+ "detector": {
+  "fitted": true
+ },
+ "build_mode": "DRY_RUN",
+ "metrics": {
+  "r1": {
+   "median": 0.02438433409889562,
+   "low": 0.023418950880440215,
+   "high": 0.025304135921881354,
+   "better_fraction": 0.978,
+   "conditions": 2000
+  },
+  "r1_pass": false
+ },
+ "training": {
+  "method": "diff",
+  "run": "diff_12_seed1",
+  "seed": 1,
+  "config_sha256": "9091843e0350b2a31fd6f83fa32a6cd1b0e8af4e4a34f4c82571e0ea159a32d0",
+  "tuning_seed": 0,
+  "tuning_multipliers": [
+   0.8735195015144535,
+   0.8198074642422597,
+   22.430604085500114,
+   2.066563399075322,
+   19.354985141594376
+  ],
+  "tuning_config_sha256": "6dc35494b2d81deb4e394c8945d1e5321ffc3d7e67a74145902a26096db70735"
+ },
+ "manifest_sha256": "0ef41afcf2d1efd64a841dcbd1018ad3c61f295ac6b2e62a77c5a30a3b220c3d"
+}

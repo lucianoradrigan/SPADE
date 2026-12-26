@@ -1,0 +1,48 @@
+{
+ "evidence": "gate1",
+ "label": "SIMULATED",
+ "artifact": "foc-ce7661cc2285",
+ "controller_sha256": "033f7a4d6e08806cbacc80a9036b964b3c937066c6d2abd8b12b5a5ae69673fa",
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "commit": "a619a7c",
+ "written_utc": "2026-12-26T19:04:11+00:00",
+ "command": "python -m experiments.motor_twin.mt4_gate1 test",
+ "partition": "test",
+ "evaluation": {
+  "E1": {
+   "value": 0,
+   "limit": 0,
+   "beyond": 0,
+   "pass": true
+  },
+  "E2": {
+   "value": 254.0398166736675,
+   "limit": 276.0,
+   "beyond": 0,
+   "pass": true
+  },
+  "E3": {
+   "value": 1.0,
+   "limit": 0.99,
+   "beyond": 0,
+   "worst_ratio_to_limit": 0.39241036657865824,
+   "pass": true
+  },
+  "E4": {
+   "value": 1.0,
+   "limit": 0.99,
+   "beyond": 0,
+   "worst_a": 5.461487613107821,
+   "pass": true
+  },
+  "E5": {
+   "value": 78.50437600440036,
+   "limit": 155.0,
+   "beyond": 0,
+   "label": "uncalibrated",
+   "pass": true
+  },
+  "conditions": 2000
+ },
+ "source": "docs/audit/motor_twin/mt4_gate1_foc_test.json"
+}

@@ -1,0 +1,144 @@
+schema: spade.motor_twin.profile/1
+id: spade_pmsm_stock
+name: SPADE stock PMSM (gym-electric-motor default)
+status: SIMULATED
+motor_type: pmsm
+notes: 'Electrical values: control/classical/pmsm_foc.py MOTOR_PARAMS and U_SUPPLY,
+  and the limits of sim/motors/permanent_magnet_synchronous_motor.py (literature motor,
+  DOI 10.1109/TPEL.2020.3006779). Thermal values have no source: they are assumed,
+  and every thermal result is "uncalibrated".'
+parameters:
+  pole_pairs:
+    value: 3
+    unit: '1'
+    convention: count
+    source: derived
+    reference: pmsm_foc.MOTOR_PARAMS['p']
+  r_s:
+    value: 0.018
+    unit: ohm
+    convention: per_phase
+    source: derived
+    reference: pmsm_foc.MOTOR_PARAMS['r_s']
+    at_temperature: temp_reference
+  l_d:
+    value: 0.00037
+    unit: H
+    convention: per_phase
+    source: derived
+    reference: pmsm_foc.MOTOR_PARAMS['l_d']
+  l_q:
+    value: 0.0012
+    unit: H
+    convention: per_phase
+    source: derived
+    reference: pmsm_foc.MOTOR_PARAMS['l_q']
+  psi_p:
+    value: 0.066
+    unit: Wb
+    convention: phase_peak
+    source: derived
+    reference: pmsm_foc.MOTOR_PARAMS['psi_p']
+    at_temperature: temp_reference
+  j_rotor:
+    value: 0.03883
+    unit: kg*m^2
+    convention: rotor
+    source: derived
+    reference: PermanentMagnetSynchronousMotor._default_motor_parameter['j_rotor']
+  j_load:
+    value: 0.05
+    unit: kg*m^2
+    convention: at_shaft
+    source: assumed
+    reference: round 2026-12-26, section 5.2
+  b_viscous:
+    value: 0.001
+    unit: N*m*s/rad
+    convention: at_shaft
+    source: assumed
+    reference: small bearing friction; pmsm_v1 has none
+  v_dc:
+    value: 330.0
+    unit: V
+    convention: bus
+    source: derived
+    reference: pmsm_foc.U_SUPPLY
+  i_max:
+    value: 240.0
+    unit: A
+    convention: phase_peak
+    source: derived
+    reference: PermanentMagnetSynchronousMotor._default_nominal_values['i']
+  i_abs:
+    value: 400.0
+    unit: A
+    convention: phase_peak
+    source: derived
+    reference: pmsm_foc.I_LIM
+  omega_nominal:
+    value: 314.1592653589793
+    unit: rad/s
+    convention: mechanical
+    source: derived
+    reference: _default_nominal_values['omega'] (3000 rpm)
+  omega_max:
+    value: 418.87902047863906
+    unit: rad/s
+    convention: mechanical
+    source: derived
+    reference: _default_limits['omega'] (4000 rpm)
+  temp_limit:
+    value: 155.0
+    unit: degC
+    convention: winding
+    source: assumed
+    reference: insulation class F
+  temp_ambient:
+    value: 40.0
+    unit: degC
+    convention: ambient
+    source: assumed
+  temp_reference:
+    value: 20.0
+    unit: degC
+    convention: winding
+    source: assumed
+    reference: temperature at which r_s and psi_p are given
+  alpha_copper:
+    value: 0.00393
+    unit: 1/K
+    convention: r_s(T)
+    source: assumed
+    reference: copper at 20 degC
+  alpha_magnet:
+    value: -0.0011
+    unit: 1/K
+    convention: psi_p(T)
+    source: assumed
+    reference: order of magnitude for NdFeB
+  r_th_wh:
+    value: 0.0193
+    unit: K/W
+    convention: winding_to_housing
+    source: assumed
+  r_th_ha:
+    value: 0.029
+    unit: K/W
+    convention: housing_to_ambient
+    source: assumed
+  c_th_w:
+    value: 2000.0
+    unit: J/K
+    convention: winding
+    source: assumed
+  c_th_h:
+    value: 20000.0
+    unit: J/K
+    convention: housing
+    source: assumed
+declared_cycle:
+  type: S2
+  duration_s: 60.0
+  description: short-time duty at the load point, from ambient temperature
+  source: assumed

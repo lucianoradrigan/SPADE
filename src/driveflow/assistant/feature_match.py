@@ -167,7 +167,8 @@ def _alias_score(alias: list, req: list) -> tuple[float, bool, list]:
             used.append(at)
             sims.append(best)
     exact = bool(alias) and f" {' '.join(alias)} " in f" {' '.join(req)} "
-    return (1.0 if exact else (got / tot if tot else 0.0)), exact, used, sims
+    # rounded: a similarity of exactly CLEAR must not depend on the last bit of the word weights
+    return (1.0 if exact else (round(got / tot, 12) if tot else 0.0)), exact, used, sims
 
 
 @dataclass

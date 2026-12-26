@@ -57,3 +57,30 @@ One entry per technical decision: date, options, choice and reason. Luciano's de
 - **Why new synonyms could not fix it.** The rule reads the page's title, not its synonyms, and the title is fixed by D11.
 - **Change.** A new optional field `vague_name: false` in the new entry of `assistant_synonyms.yaml`. The page is found by its name and is not offered for a request that only says "motor". Every existing entry behaves as before; no threshold changed.
 - **Also.** The map must stay under 20,000 characters (existing test): the texts of the new entries are short and two lines of the map's preamble became one. The page has no entry in `configs/examples.yaml`: that file only accepts scenarios of the registered plants, or guides of registered features; the page's steps are in the map.
+
+## L21 — Self-review on closing MT6 and MT10 (2026-12-26)
+
+Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `experiments/motor_twin`:
+
+| Question | Answer |
+|---|---|
+| Does a controller or the detector receive a true value? | No. `out.true` is read only by metrics (`experiment`, `sweep`, `sil`, `gate`) and by the training losses and rewards (`diff_policy`, `rl_attempt`, `distill`), which do not exist at run time |
+| Was `test` used more than once per controller? | No. The scripts refuse a second run and refuse uncommitted code. The designed FOC used it in MT4; its stored result is reused, not repeated |
+| Is there a number without a command? | No: every report under `docs/audit/motor_twin/` names its command |
+| Is anything that was not executed shown as `pass`? | No. M3 and everything that needs a board is `not_executed`, and the bring-up verdict cannot be `GO` |
+| Is there an approval file, or a `RUN` mode? | No |
+| Were `sim/`, `datagen/`, `control/`, `ai/` or `pyproject.toml` changed? | No: `git diff bfc15dc` is empty for them |
+
+## L22 — The default artifact is the designed FOC, not the tuned one (2026-12-26, after `test`)
+
+- **Seen:** on `test` the tuned FOC tracks the current 7.65 % better than the designed one, but it breaks E2 in 1 of 2,000 conditions, and its C core breaks C1 (5.8e-05 against 1e-05) and C2 (i_q 0.85 % of I_max against 0.5 %).
+- **Decision:** three artifacts are kept: `foc` (designed, the default), `foc_tuned` and `residual`. The last two keep their `NO-GO`.
+- **This choice was made after seeing `test`.** It selects nothing new: each controller has its own pre-registered verdict from its own single run, and only the designed FOC met every criterion. No gain, limit or threshold was changed.
+- **C1 and C2 of the tuned FOC:** not investigated further. The likely cause, not confirmed, is rounding in the current integrator with the larger gain.
+- **Detector:** its thresholds were fitted and tested with the motors driven by the designed FOC. With the other two controllers they were not evaluated.
+
+## L23 — The typo "PLCS" and the last bit of a score (2026-12-26)
+
+- **Seen:** the first full suite of the closing commit had five failures, all caused by this round. Three were an encoding not declared and two hard-coded paths. The other two were the assistant's: "PLCS" was no longer a clear match for PLECS Plant Studio.
+- **Cause:** its similarity is exactly 0.80, the limit of a clear match. The new map entries change the word weights, and the weighted mean came out as 0.7999999999999999.
+- **Decision:** the score is rounded to 12 decimals before it is compared. The limits (`CLEAR`, `DOUBT`, `MARGIN`) and the existing synonyms were not touched. Coverage matrix: 882, the same as before the fix (881 on `dev`).
