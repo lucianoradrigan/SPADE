@@ -13,15 +13,17 @@ from pathlib import Path
 from driveflow.twin.control.limits import safe_state
 from driveflow.twin.export import artifact as art_mod
 from driveflow.twin.gate import approval as approval_mod
+from driveflow.twin.gate import braking
 from driveflow.twin.gate import evidence as ev
 from driveflow.twin.gate.injections import INJECTIONS
+from driveflow.twin.plant.twin_plant import BUS_CAPACITANCE_F, BUSES
 from driveflow.twin.profile import REPO_ROOT, MotorProfile, ProfileError
 from driveflow.twin.targets import levels
 
 AUDIT = REPO_ROOT / "docs" / "audit" / "motor_twin"
 STATUS = ("pass", "fail", "not_executed", "estimated")
 TOPOLOGIES = ("T1", "T2", "T3")
-SIMULATION = {"P1", "P2", "P3", "P4", "P5", "P6", "E1", "E2", "E3", "E4", "E5", "M1", "M2", "C1", "C2", "S1", "ART", "PROF"}  # decision D13
+SIMULATION = {"P1", "P2", "P3", "P4", "P5", "P6", "E1", "E2", "E3", "E4", "E5", "M1", "M2", "C1", "C2", "S1", "B1", "ART", "PROF"}  # decision D13; B1 since 2026-12-26
 WORST_CYCLES_PER_MAC = 81.1       # measured on the C2000 with SPADE's classifiers (round document, H8)
 CLOCK_HZ, PERIOD_S = 200e6, 1e-4
 
@@ -43,7 +45,7 @@ class Check:
 
     @property
     def simulation(self) -> bool:
-        return self.id in SIMULATION
+        return self.id in SIMULATION or self.id == "B2"
 
 
 def _ok(x: bool) -> str:
@@ -137,6 +139,25 @@ def code_checks(art: dict, topology: str, evidence: Path) -> list[Check]:
     return out
 
 
+def braking_checks(art: dict, bus: str, capacitance_f: float) -> list[Check]:
+    """B1 always; B2 only for the chosen capacitance: a stiff bus absorbs everything and cannot fail it."""
+    d, why, shown, h = _missing(art, "braking")
+    limit = art["controller"]["limits"]["ramp_periods"] * PERIOD_S + braking.MARGIN_S
+    t1, t2 = "link lost: time until the output is cut, inertia × 1 and × 10", f"braking to zero, one-quadrant bus of {1e3 * capacitance_f:g} mF (assumed)"
+    b1 = (d or {}).get("B1")
+    out = [Check("B1", 1, t1, f"worst {b1['worst_s']:.3f} s in {b1['runs']:,} runs" if b1 else why, f"{limit:.3f} s in 100 % of 4,000", _ok(0 < b1["worst_s"] <= limit + 1e-9 and b1["late"] == 0) if b1 and b1["runs"] >= 4000 else "not_executed", shown, h)]
+    if bus == "one_quadrant":
+        b2 = (d or {}).get("B2", {}).get(f"{1e3 * capacitance_f:g} mF")
+        out.append(Check("B2", 1, t2, f"{b2['overvoltage_trips']} overvoltage trips in {b2['runs']:,} runs" if b2 else why or "this capacitance was not run", "0 in 2,000", _ok(b2["overvoltage_trips"] == 0) if b2 and b2["runs"] >= 2000 else "not_executed", shown, h))
+    return out
+
+
+def bus_text(bus: str, capacitance_f: float) -> str:
+    if bus == "stiff":
+        return "stiff: constant voltage that absorbs all the braking energy; B2 is not judged"
+    return f"one-quadrant source with {1e3 * capacitance_f:g} mF (assumed): B2 is judged; the other closed-loop checks ran on the stiff bus"
+
+
 def _macs(values: dict) -> int:
     n, total = 6, 0
     for units in values["net_width"][: values["net_layers"]]:
@@ -179,6 +200,7 @@ def safety_checks(art: dict, profile: MotorProfile, approval_path=None) -> list[
     coherent = si["i_max"] < lim["i_trip"] <= si["i_abs"] and lim["omega_trip"] <= si["omega_max"] * (1 + 1e-9) and lim["temp_trip"] <= si["temp_limit"] and lim["v_dc_min"] < si["v_dc"] < lim["v_dc_max"]
     out.append(Check("G4-limits", 4, "trip limits inside the profile's own limits", f"{lim['i_trip']:.0f} A, {lim['v_dc_min']:.0f}–{lim['v_dc_max']:.0f} V, {lim['omega_trip']:.0f} rad/s, {lim['temp_trip']:.0f} °C", f"{si['i_abs']:.0f} A, {si['omega_max']:.0f} rad/s, {si['temp_limit']:.0f} °C", _ok(coherent), "params.json", art["manifest"]["files"]["params.json"]))
     out.append(Check("G4-build", 4, "build mode of the artifact", art["manifest"]["build_mode"], "DRY_RUN", _ok(art["manifest"]["build_mode"] == "DRY_RUN")))
+    out.append(Check("G4-bus", 4, "supply of the bench: can it absorb energy, and with what bus capacitance", "not declared", "declared", "not_executed"))
     out.append(Check("G4-hardware", 4, "watchdog and hardware trip (comparator to trip zone) tested on the board", "configured in dryrun, not executed on the board", "tested", "not_executed", "src/driveflow/twin/targets/c2000/main_dryrun.c"))
     bad = approval_mod.check(approval_mod.read(approval_path), art["manifest"])
     out.append(Check("G4-approval", 4, "approval file of the responsible person", "; ".join(bad) or "valid", "valid", _ok(not bad) if approval_path and Path(approval_path).is_file() else "not_executed"))
@@ -190,10 +212,13 @@ def _injection_ok(r: dict) -> bool:
     return bool(r["n"] > 0 and r["all_disabled"] and r["latched"] and timed)
 
 
-def run(artifact, topology: str = "T1", profile=None, approval_path=None, evidence: Path = levels.EVIDENCE, plant: Path = AUDIT) -> dict:
+def run(artifact, topology: str = "T1", profile=None, approval_path=None, evidence: Path = levels.EVIDENCE, plant: Path = AUDIT,
+        bus: str = "stiff", bus_capacitance_f: float = BUS_CAPACITANCE_F) -> dict:
     """All the checks and the two verdicts. Never raises for a bad artifact: that is a NO-GO."""
     if topology not in TOPOLOGIES:
         raise ValueError(f"topology must be one of {TOPOLOGIES}")
+    if bus not in BUSES:
+        raise ValueError(f"bus must be one of {BUSES}")
     checks, art, prof = plant_checks(plant), None, None
     try:
         art = art_mod.load(artifact)
@@ -209,17 +234,18 @@ def run(artifact, topology: str = "T1", profile=None, approval_path=None, eviden
         value = "TEMPLATE: it has no values" if prof.is_template else (f"{prof.id}" if same else f"{prof.id} is not the profile of the artifact")
         checks.append(Check("PROF", 4, "motor profile complete and the one of the artifact", value, "complete, same hash", _ok(same and not prof.is_template)))
     if art is not None:
-        checks += controller_checks(art) + code_checks(art, topology, evidence)
+        checks += controller_checks(art) + code_checks(art, topology, evidence) + braking_checks(art, bus, bus_capacitance_f)
         checks += safety_checks(art, prof or art["profile"], approval_path)
     sim, bring = verdicts(checks)
     return {"schema": "spade.motor_twin.gate/1", "label": "SIMULATED", "topology": topology, "artifact": art["manifest"]["id"] if art else str(Path(artifact).name), "profile": prof.id if prof else None,
+            "bus": {"option": bus, "capacitance_f": bus_capacitance_f if bus == "one_quadrant" else None, "text": bus_text(bus, bus_capacitance_f)},
             "core_sha256": art_mod.core_sha256(), "checks": [dataclasses.asdict(c) for c in sorted(checks, key=lambda c: c.gate)], "verdicts": {"simulation": sim, "bring_up": bring}}
 
 
 def verdicts(checks: list[Check]) -> tuple[str, str]:
-    """D13. Simulation: gates 0 and 1, M1, M2, C1, C2 and S1; it is the only one that can reach GO, and that
+    """D13. Simulation: gates 0 and 1, M1, M2, C1, C2, S1 and B1, and B2 on a one-quadrant bus; it is the only one that can reach GO, and that
     GO is for simulation only. Bring-up: everything, and there is no GO for a real motor."""
-    have = {c.id for c in checks if c.simulation}
+    have = {c.id for c in checks if c.id in SIMULATION}
     sim = [c for c in checks if c.simulation]
     if any(c.status == "fail" for c in sim):
         a = "NO-GO"

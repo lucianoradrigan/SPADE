@@ -24,6 +24,9 @@ PERIOD_S = 1e-4
 #: an open phase that never crosses zero (standstill) is forced open after this time
 OPEN_PHASE_FORCE_S = 0.02
 _NOISE_BLOCK = 512
+BUSES = ("stiff", "one_quadrant")
+#: ``assumed``: no supply is defined. The sweep of criterion B2 uses 1, 5 and 20 mF
+BUS_CAPACITANCE_F = 5e-3
 
 
 @dataclasses.dataclass(frozen=True)
@@ -37,6 +40,16 @@ class TwinOptions:
     sensor_errors: bool = True  # gain, offset, noise, quantization
     thermal: bool = True
     substeps: int = pmsm.SUBSTEPS
+    #: "stiff": constant voltage, absorbs any braking energy. "one_quadrant": a capacitor and a source that
+    #: supplies at the condition's voltage and absorbs nothing
+    bus: str = "stiff"
+    bus_capacitance_f: float = BUS_CAPACITANCE_F
+
+    def __post_init__(self):
+        if self.bus not in BUSES:
+            raise ValueError(f"bus must be one of {BUSES}, got {self.bus!r}")
+        if not self.bus_capacitance_f > 0:
+            raise ValueError("the bus capacitance must be positive")
 
     @classmethod
     def ideal(cls, hold: str = "ab") -> "TwinOptions":
@@ -129,6 +142,7 @@ class TwinPlant:
         self._r0, self._psi0 = self.p["r_s"].copy(), self.p["psi_p"].copy()
         self._r_abc_scale = np.ones((n, 3))
         self.v_dc = c.column("v_dc") if c.v_dc is not None else np.full(n, si["v_dc"])
+        self.v_source = self.v_dc
         self.load, self.t_load = c.column("load_nm"), c.column("t_load_s")
         self.gain, self.offset = c.three("current_gain"), c.three("current_offset_a")
         self.noise_a, self.enc_offset, self.dead_time = c.column("current_noise_a"), c.column("encoder_offset_rad"), c.column("dead_time_s")
@@ -198,6 +212,8 @@ class TwinPlant:
             x = self._abc_groups(x0, x, u, dt_s)
         self.x = (x[0], x[1], x[2], sensors.wrap(x[3] / p["pole_pairs"]) * p["pole_pairs"])
         self._u_applied = np.stack(u, -1)
+        if self.opt.bus == "one_quadrant":
+            self._charge_bus(x0, x, u, dt_s)
         self.k += 1
         self.t_s = self.k * dt_s
         if self.opt.thermal:
@@ -209,6 +225,16 @@ class TwinPlant:
         return self._output(dt_s=dt_s)
 
     # ------------------------------------------------------------------ pieces
+    def _charge_bus(self, x0, x, u, dt_s):
+        """Energy balance of the capacitor over one period. The inverter has no losses, so all the electrical
+        energy the motor returns arrives; the source keeps the bus from falling below its own voltage."""
+        if self.opt.hold == "ab":
+            (a0, b0), (a1, b1) = pmsm.dq_to_ab(*x0[:2], x0[3]), pmsm.dq_to_ab(*x[:2], x[3])
+        else:
+            (a0, b0), (a1, b1) = x0[:2], x[:2]
+        energy = 0.75 * (u[0] * (a0 + a1) + u[1] * (b0 + b1)) * dt_s
+        self.v_dc = np.sqrt(np.maximum(self.v_dc**2 - 2.0 * energy / self.opt.bus_capacitance_f, self.v_source**2))
+
     def _apply_temperature(self):
         demag = np.where(self.faults.on("demagnetization", self.t_s), self.faults.severity, 1.0) if self.faults.present["demagnetization"] else 1.0
         self.p["r_s"] = self._r0 * thermal.r_s_scale(self.t_w, self.si)

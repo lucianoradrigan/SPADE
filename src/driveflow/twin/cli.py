@@ -62,7 +62,7 @@ def cmd_run(args) -> int:
 
     from driveflow.twin.experiment import simulate
 
-    r = simulate(args.artifact or None, _profile(args), args.speed, args.load, args.duration, seed=args.seed, engine=args.engine, fault=args.fault)
+    r = simulate(args.artifact or None, _profile(args), args.speed, args.load, args.duration, seed=args.seed, engine=args.engine, fault=args.fault, bus=args.bus, bus_capacitance_f=1e-3 * args.bus_mf, brake=args.brake)
     print(json.dumps(r["metrics"], indent=1))
     if args.out:
         out = Path(args.out)
@@ -123,8 +123,8 @@ def cmd_gate(args) -> int:
     if args.measure:
         for f in evidence.measure(args.artifact):
             print(f"measured: {f}")
-    r = checks.run(args.artifact, args.topology, args.motor_profile, args.approval)
-    j, m = report.write(r, args.out or Path(args.artifact) / f"gate_{args.topology}", f"python -m driveflow.twin gate --artifact {Path(args.artifact).name} --topology {args.topology}")
+    r = checks.run(args.artifact, args.topology, args.motor_profile, args.approval, bus=args.bus, bus_capacitance_f=1e-3 * args.bus_mf)
+    j, m = report.write(r, args.out or Path(args.artifact) / f"gate_{args.topology}", f"python -m driveflow.twin gate --artifact {Path(args.artifact).name} --topology {args.topology}" + (f" --bus one_quadrant --bus-mf {args.bus_mf:g}" if args.bus == "one_quadrant" else ""))
     print(f"simulation: {r['verdicts']['simulation']}\nbring-up:   {r['verdicts']['bring_up']}\n{m}\n{j}")
     return 1 if "NO-GO" in r["verdicts"].values() else 0
 
@@ -144,6 +144,11 @@ def cmd_kit(args) -> int:
         return 2
     print(json.dumps(r, indent=1))
     return 0
+
+
+def _bus(s) -> None:
+    s.add_argument("--bus", choices=("stiff", "one_quadrant"), default="stiff", help="one_quadrant: a capacitor and a source that absorbs nothing")
+    s.add_argument("--bus-mf", type=float, default=5.0, help="capacitance of the one_quadrant bus in mF (assumed)")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -173,6 +178,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--engine", choices=("python", "c"), default="python")
     s.add_argument("--fault", help="fault kind, from the middle of the run")
     s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--brake", action="store_true", help="the reference goes to zero at 65 %% of the run")
+    _bus(s)
     s.add_argument("--out", help="write the signals to this .npz")
     s = add("tune", cmd_tune, "tune the FOC gains by Bayesian optimization on the partition `tuning`")
     s.add_argument("--config")
@@ -195,6 +202,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--artifact", required=True)
     s.add_argument("--profile", dest="motor_profile", help="default: the artifact's own profile")
     s.add_argument("--topology", choices=("T1", "T2", "T3"), default="T1")
+    _bus(s)
     s.add_argument("--approval", help="approval file, written by the responsible person")
     s.add_argument("--measure", action="store_true", help="run parity, static review and every trip first (a few minutes)")
     s.add_argument("--out")

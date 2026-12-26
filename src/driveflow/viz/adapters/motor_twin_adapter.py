@@ -18,6 +18,8 @@ from driveflow.twin.targets import levels
 PROFILE = "spade_pmsm_stock"
 DESIGNED = "FOC designed from the profile"
 NO_FAULT = "none"
+BUS_TEXT = {"stiff": "Stiff — absorbs all the braking energy", "one_quadrant": "Capacitor + source that absorbs nothing"}
+BUS_MF = (1.0, 5.0, 20.0)         # assumed: no supply is defined
 EVERY = 10                       # the charts and the 3D scene show one of every ten control periods
 FAULT_LABELS = {"open_phase": "Open phase", "resistance_asymmetry": "Phase resistance asymmetry", "demagnetization": "Partial demagnetization", "mechanical_ripple": "Mechanical ripple at 1x speed",
                 "current_gain": "Current sensor gain", "current_offset": "Current sensor offset", "encoder_offset": "Encoder offset"}
@@ -59,10 +61,10 @@ def missing_core() -> str | None:
     return None if ok else why
 
 
-def run(folder, speed, load, duration, fault=None, severity=None, phase=0, seed=0) -> dict:
+def run(folder, speed, load, duration, fault=None, severity=None, phase=0, seed=0, bus="stiff", bus_mf=5.0, brake=False) -> dict:
     """One simulated run, decimated for the screen: with the C core and its protections, or with the Python
     reference controller, which has no protections, where the core cannot be compiled (``metrics["engine"]``)."""
-    r = simulate(folder, profile(), speed, load, duration, seed=seed, engine="python" if missing_core() else "c", fault=fault, severity=severity, phase=phase)
+    r = simulate(folder, profile(), speed, load, duration, seed=seed, engine="python" if missing_core() else "c", fault=fault, severity=severity, phase=phase, bus=bus, bus_capacitance_f=1e-3 * bus_mf, brake=brake)
     r["signals"] = {k: np.asarray(v[EVERY - 1:: EVERY]) for k, v in r["signals"].items()}
     return r
 
@@ -99,8 +101,8 @@ def level(board: str) -> str:
     return levels.level(board)["level"]
 
 
-def gate(folder, topology: str) -> dict:
-    return checks.run(folder, topology)
+def gate(folder, topology: str, bus: str = "stiff", bus_mf: float = 5.0) -> dict:
+    return checks.run(folder, topology, bus=bus, bus_capacitance_f=1e-3 * bus_mf)
 
 
 def saved_gate(folder, topology: str) -> dict | None:
@@ -112,8 +114,8 @@ def sweep_spec(folder, conditions: int) -> ExperimentSpec:
     return ExperimentSpec.create("twin_sweep", params={"artifact": library.name(folder), "conditions": int(conditions), "partition": "validation"})
 
 
-def gate_spec(folder, topology: str, measure: bool) -> ExperimentSpec:
-    return ExperimentSpec.create("twin_gate", params={"artifact": library.name(folder), "topology": topology, "measure": bool(measure)})
+def gate_spec(folder, topology: str, measure: bool, bus: str = "stiff", bus_mf: float = 5.0) -> ExperimentSpec:
+    return ExperimentSpec.create("twin_gate", params={"artifact": library.name(folder), "topology": topology, "measure": bool(measure), "bus": bus, "bus_mf": float(bus_mf)})
 
 
 __all__ = ["DEFAULT_SEVERITY", "DESIGNED", "SYNTHETIC_LABEL"]

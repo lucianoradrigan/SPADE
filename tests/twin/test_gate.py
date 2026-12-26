@@ -17,6 +17,7 @@ GOOD = {"gate1": {"partition": "test", "evaluation": {"conditions": 2000, "E1": 
         "parity": {"C1": {"value": 5e-6}, "C2": {"i_q_rmse_pct_of_i_max": 0.3, "omega_rmse_pct_of_nominal": 0.01}, "conditions": 20, "static": {"forbidden": [], "recursion": []}},
         "trips": {"injections": [{"name": k, "n": 20, "all_disabled": True, "latched": True, "worst_periods": 1, "worst_electrical_periods": 0.5, "limit_periods": v.limit_periods} for k, v in INJECTIONS.items()]},
         "false_trips": {"conditions": 1000, "false_trips": 0},
+        "braking": {"B1": {"worst_s": 0.7, "runs": 4000, "late": 0}, "B2": {"5 mF": {"runs": 2000, "overvoltage_trips": 3}, "20 mF": {"runs": 2000, "overvoltage_trips": 0}}},
         "sil": {"topologies": {t: {"conditions": 10, "worst_ratio": 0.2, "trips": 0} for t in ("T1", "T2", "T3")}}}
 
 
@@ -68,6 +69,22 @@ def test_a_metric_out_of_range_is_no_go_even_if_the_file_says_pass(art, tmp_path
     fill(art, **{name: data})
     r = run(art, tmp_path)
     assert status(r, cid) == "fail" and r["verdicts"] == {"simulation": "NO-GO", "bring_up": "NO-GO"}
+
+
+def test_the_bus_option_decides_whether_b2_counts(art, tmp_path):
+    fill(art)
+    r = run(art, tmp_path)
+    assert "B2" not in {c["id"] for c in r["checks"]} and r["bus"]["option"] == "stiff" and "not judged" in r["bus"]["text"] and status(r, "G4-bus") == "not_executed"
+    for mf, want, verdict in ((5, "fail", "NO-GO"), (20, "pass", "GO — SIMULATION ONLY"), (7, "not_executed", "INCOMPLETE")):
+        r = run(art, tmp_path, bus="one_quadrant", bus_capacitance_f=1e-3 * mf)
+        assert status(r, "B2") == want and r["verdicts"]["simulation"] == verdict and f"{mf} mF (assumed)" in report.markdown(r | {"written_utc": ""})
+    for bad in ({"worst_s": 0.72, "runs": 4000, "late": 0}, {"worst_s": float("nan"), "runs": 4000, "late": 0}):
+        fill(art, braking=GOOD["braking"] | {"B1": bad})
+        assert status(run(art, tmp_path), "B1") == "fail"
+    fill(art, braking=GOOD["braking"] | {"B1": {"worst_s": 0.7, "runs": 40, "late": 0}})
+    assert status(run(art, tmp_path), "B1") == "not_executed"
+    with pytest.raises(ValueError, match="bus"):
+        run(art, tmp_path, bus="regenerative")
 
 
 def test_one_missing_or_late_injection_fails(art, tmp_path):

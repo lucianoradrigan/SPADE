@@ -798,12 +798,17 @@ def twin_sweep(ctx: JobContext) -> HandlerResult:
 
 
 def _validate_twin_gate(spec: ExperimentSpec) -> None:
-    from driveflow.twin.gate.checks import TOPOLOGIES
+    from driveflow.twin.gate.checks import BUSES, TOPOLOGIES
 
     if spec.params.get("topology", "T1") not in TOPOLOGIES:
         raise SpadeError(ErrorCode.INVALID_SPEC, f"topology must be one of {TOPOLOGIES}")
     if not isinstance(spec.params.get("measure", False), bool):
         raise SpadeError(ErrorCode.INVALID_SPEC, "measure must be true or false")
+    if spec.params.get("bus", "stiff") not in BUSES:
+        raise SpadeError(ErrorCode.INVALID_SPEC, f"bus must be one of {BUSES}")
+    mf = spec.params.get("bus_mf", 5.0)
+    if not (isinstance(mf, (int, float)) and 0 < mf <= 1000):
+        raise SpadeError(ErrorCode.INVALID_SPEC, "bus_mf must be a capacitance in mF, up to 1000")
     _twin_artifact(spec)
 
 
@@ -819,13 +824,13 @@ def twin_gate(ctx: JobContext) -> HandlerResult:
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / "artifact"          # the artifact of the repository is not written by a job
         shutil.copytree(art["folder"], folder)
-        steps = [("false trips", evidence.measure_false_trips), ("trip injections", evidence.measure_trips), ("parity of the C core", evidence.measure_parity), ("software in the loop", evidence.measure_sil)] if ctx.spec.params.get("measure") else []
+        steps = [("false trips", evidence.measure_false_trips), ("trip injections", evidence.measure_trips), ("parity of the C core", evidence.measure_parity), ("software in the loop", evidence.measure_sil), ("link loss and braking", evidence.measure_braking)] if ctx.spec.params.get("measure") else []
         for i, (name, fn) in enumerate(steps):
             if ctx.cancel_requested():
                 return HandlerResult(conditions=[{"index": j, "condition": {"step": s[0]}, "status": "ok" if j < i else "skipped", **({} if j < i else {"error": "Cancelled before this step started."})} for j, s in enumerate(steps)])
             ctx.progress(i, len(steps) + 1, name)
             fn(folder)
-        result = checks.run(folder, topology)
+        result = checks.run(folder, topology, bus=ctx.spec.params.get("bus", "stiff"), bus_capacitance_f=1e-3 * ctx.spec.params.get("bus_mf", 5.0))
         files = report.write(result, Path(tmp) / "out", f"job twin_gate, topology {topology}")
         for f in files:
             ctx.write_artifact(f.name, f.read_bytes())

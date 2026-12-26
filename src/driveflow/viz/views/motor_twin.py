@@ -28,9 +28,10 @@ ROWS = [("omega_rad_s", "Speed (rad/s)", "omega_ref_rad_s", "mechanical"), ("tor
         ("temp_winding_c", "Winding (°C)", None, "vibration"), ("voltage_use", "Voltage used (–)", None, "electrical")]
 
 
-def signals_figure(sig: dict, fault_at: float | None = None, other: dict | None = None, names=("run", "second run")) -> go.Figure:
+def signals_figure(sig: dict, fault_at: float | None = None, other: dict | None = None, names=("run", "second run"), bus_row: bool = False) -> go.Figure:
+    rows = [*ROWS[:-1], ("v_dc_v", "Bus voltage (V)", None, "electrical")] if bus_row else ROWS
     fig = make_subplots(rows=3, cols=2, shared_xaxes=True, vertical_spacing=0.07, horizontal_spacing=0.09)
-    for n, (col, label, ref, role) in enumerate(ROWS):
+    for n, (col, label, ref, role) in enumerate(rows):
         r, c = n // 2 + 1, n % 2 + 1
         fig.add_trace(go.Scatter(x=sig["t_s"], y=sig[col], mode="lines", name=names[0], legendgroup="a", showlegend=n == 0 and other is not None, line=dict(width=1.6, color=series_color(role if other is None else "electrical"))), row=r, col=c)
         if other is not None:
@@ -46,6 +47,18 @@ def signals_figure(sig: dict, fault_at: float | None = None, other: dict | None 
     return fig
 
 
+def _bus(key: str) -> dict:
+    bus = st.selectbox("DC bus", list(twin.BUS_TEXT), format_func=twin.BUS_TEXT.get, key=f"{key}_bus")
+    if bus == "stiff":
+        return {"bus": bus, "bus_mf": 5.0}
+    mf = st.select_slider("Bus capacitance (mF), assumed", twin.BUS_MF, value=5.0, key=f"{key}_bus_mf", help="No supply is defined yet. Above +13 % of the nominal bus voltage the controller brakes less, and not at all at +18 %. The protection trips at +20 %.")
+    return {"bus": bus, "bus_mf": float(mf)}
+
+
+def _bus_note(m: dict) -> str:
+    return "stiff (absorbs all the braking energy)" if m["bus"] == "stiff" else f"capacitor of {1e3 * m['bus_capacitance_f']:g} mF (assumed) and a source that absorbs nothing"
+
+
 def _operating_point(key: str, faults: bool = True) -> dict:
     lim = twin.limits()
     speed = slider_with_custom(st, "Speed reference (rad/s)", 20, int(lim["speed"]), 200, key=f"{key}_speed")
@@ -55,6 +68,8 @@ def _operating_point(key: str, faults: bool = True) -> dict:
         st.warning(f"At {speed:.0f} rad/s this motor can give at most {top:.0f} N·m with 5 % of voltage margin: the speed will not hold.", icon=":material/warning:")
     duration = st.select_slider("Run length (s)", [0.3, 0.6, 1.0, 2.0], value=0.6, key=f"{key}_duration")
     p = {"speed": float(speed), "load": float(load), "duration": float(duration), "fault": None, "severity": None, "phase": 0}
+    p.update(_bus(key))
+    p["brake"] = st.toggle("Brake to zero", key=f"{key}_brake", help="The speed reference goes to zero at 65 % of the run.")
     if faults:
         kind = st.selectbox("Injected fault", [twin.NO_FAULT, *twin.FAULT_LABELS], format_func=lambda k: "None" if k == twin.NO_FAULT else twin.FAULT_LABELS[k], key=f"{key}_fault", help="It starts at 65 % of the run.")
         if kind != twin.NO_FAULT:
@@ -94,7 +109,7 @@ def _simulate_tab() -> None:
         clicked = st.button("Run motor twin", type="primary", key="twin_run_button", width="stretch", disabled=unchanged, icon=":material/play_arrow:")
     if clicked:
         with view, st.spinner("Simulating the drive…"):
-            r = twin.run(folder, p["speed"], p["load"], p["duration"], p["fault"], p["severity"], p["phase"])
+            r = twin.run(folder, p["speed"], p["load"], p["duration"], p["fault"], p["severity"], p["phase"], bus=p["bus"], bus_mf=p["bus_mf"], brake=p["brake"])
         st.session_state["twin_result"] = {**r, "params": params, "run": record_run("motor_twin", params, {k: r["metrics"][k] for k in ("speed_error_rad_s", "peak_current_a")})}
         st.rerun()
     with view:
@@ -110,8 +125,8 @@ def _simulate_tab() -> None:
         kpi_row([{"label": "Speed error, last 50 ms", "value": f"{m['speed_error_rad_s']:.2f}", "unit": "rad/s"}, {"label": "Peak current", "value": f"{m['peak_current_a']:.0f}", "unit": "A"}, {"label": "Current tracking RMS", "value": f"{m['tracking_rms_a']:.2f}", "unit": "A"}, {"label": "Winding, uncalibrated", "value": f"{m['winding_c']:.1f}", "unit": "°C"}])
         fault = None if q["fault"] is None else {"kind": q["fault"], "name": twin.FAULT_LABELS[q["fault"]], "at_s": m["fault_at_s"], "phase": q["phase"]}
         _scene(res, board, fault)
-        st.plotly_chart(signals_figure(res["signals"], m["fault_at_s"]), width="stretch", config=PLOTLY_CONFIG, key="twin_signals")
-        provenance_table({"Run ID": res["run"]["run_id"], "Data origin": "SIMULATED — motor twin with the C core compiled for this computer" if m["engine"] == "c" else "SIMULATED — motor twin with the Python reference controller, without protections", "Controller": m["controller"], "Motor profile": m["profile"], "Configuration hash": res["run"]["config_hash"], "Timestamp (UTC)": res["run"]["utc"]})
+        st.plotly_chart(signals_figure(res["signals"], m["fault_at_s"], bus_row=m["bus"] != "stiff"), width="stretch", config=PLOTLY_CONFIG, key="twin_signals")
+        provenance_table({"Run ID": res["run"]["run_id"], "Data origin": "SIMULATED — motor twin with the C core compiled for this computer" if m["engine"] == "c" else "SIMULATED — motor twin with the Python reference controller, without protections", "Controller": m["controller"], "Motor profile": m["profile"], "DC bus": _bus_note(m), "Configuration hash": res["run"]["config_hash"], "Timestamp (UTC)": res["run"]["utc"]})
         _detector(folder, name, p)
 
 
@@ -174,7 +189,7 @@ def _compare_tab() -> None:
             style_figure(fig, height=380, x_title="Time (s)", y_title="Speed (rad/s)")
             st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, key="twin_boards_chart")
             st.dataframe([{"Topology": TOPOLOGY_TEXT[t], "Final speed error (rad/s)": round(abs(float(np.mean(r["omega_rad_s"][-50:])) - res["speed"]), 3), "Messages sent": r["sent"], "Messages lost": r["lost"], "Trips": ", ".join(r["trips"]) or "none"} for t, r in res["runs"].items()], hide_index=True, width="stretch")
-            st.caption(f"SIMULATED · {res['name']} · {res['speed']} rad/s · link: assumed delay, jitter and loss.")
+            st.caption(f"SIMULATED · {res['name']} · {res['speed']} rad/s · DC bus: stiff · link: assumed delay, jitter and loss.")
         return
     with ctrl:
         with st.container(border=True):
@@ -188,15 +203,16 @@ def _compare_tab() -> None:
         if clicked:
             with st.spinner("Simulating both controllers with the same motor, noise and load…"):
                 args = (p["speed"], p["load"], p["duration"])
-                st.session_state["twin_compare"] = {"a": twin.run(fa, *args), "b": twin.run(fb, *args), "names": (a, b), "p": p}
+                kw = {k: p[k] for k in ("bus", "bus_mf", "brake")}
+                st.session_state["twin_compare"] = {"a": twin.run(fa, *args, **kw), "b": twin.run(fb, *args, **kw), "names": (a, b), "p": p}
         res = st.session_state.get("twin_compare")
         if res is None:
             empty_state("Two controllers on the same simulated motor, with the same noise and the same load.")
             return
         rows = [("Speed error, last 50 ms (rad/s)", "speed_error_rad_s"), ("Peak current (A)", "peak_current_a"), ("i_q ripple (A)", "i_q_ripple_a"), ("Current tracking RMS (A)", "tracking_rms_a")]
         st.dataframe([{"Metric": t, res["names"][0]: round(res["a"]["metrics"][k], 3), res["names"][1]: round(res["b"]["metrics"][k], 3)} for t, k in rows], hide_index=True, width="stretch")
-        st.plotly_chart(signals_figure(res["a"]["signals"], other=res["b"]["signals"], names=res["names"]), width="stretch", config=PLOTLY_CONFIG, key="twin_compare_chart")
-        st.caption("SIMULATED · one operating point is an example, not a verdict: the pre-registered comparison over 2,000 conditions is in docs/audit/motor_twin/mt6_r1.md.")
+        st.plotly_chart(signals_figure(res["a"]["signals"], other=res["b"]["signals"], names=res["names"], bus_row=res["a"]["metrics"]["bus"] != "stiff"), width="stretch", config=PLOTLY_CONFIG, key="twin_compare_chart")
+        st.caption(f"SIMULATED · DC bus: {_bus_note(res['a']['metrics'])} · one operating point is an example, not a verdict: the pre-registered comparison over 2,000 conditions is in docs/audit/motor_twin/mt6_r1.md.")
 
 
 def _targets_tab() -> None:
@@ -223,10 +239,13 @@ def _gate_tab() -> None:
     left, right = st.columns([2, 1])
     name = left.selectbox("Artifact", list(options), key="twin_gate_artifact")
     topology = right.selectbox("Topology", list(TOPOLOGY_TEXT), format_func=TOPOLOGY_TEXT.get, key="twin_gate_topology")
-    r = twin.gate(options[name], topology)
+    with st.container(border=True):
+        bus = _bus("twin_gate")
+    r = twin.gate(options[name], topology, **bus)
     v = r["verdicts"]
     badges_row([badge_html(f"Simulation: {v['simulation']}", *VERDICT_TONE[v["simulation"]]), badge_html(f"Bring-up: {v['bring_up']}", *VERDICT_TONE[v["bring_up"]])])
     st.markdown("**No verdict on this page allows a motor to be energized.** The simulation verdict covers only the simulation checks. The bring-up verdict can only be INCOMPLETE or NO-GO: no board has been timed and no real motor is defined.")
+    st.markdown(f"**DC bus:** {r['bus']['text']}.")
     missing = [c for c in r["checks"] if c["status"] != "pass"]
     if missing:
         panel("Not passed", [f"{c['id']}: {c['text']} — {STATUS_TEXT[c['status']]}" for c in missing], "warning", "▲")
@@ -238,9 +257,9 @@ def _gate_tab() -> None:
         n = a.number_input("Simulated motors", 10, 1000, 200, step=10, key="twin_sweep_n", help="Conditions of the partition `validation`.")
         if a.button("Queue sweep", key="twin_sweep_button", icon=":material/work_history:"):
             _submit(twin.sweep_spec(options[name], int(n)))
-        measure = b.checkbox("Measure parity, trips and software in the loop again", key="twin_gate_measure", help="Several minutes.")
+        measure = b.checkbox("Measure parity, trips, software in the loop and braking again", key="twin_gate_measure", help="Several minutes.")
         if b.button("Queue gate report", key="twin_gate_button", icon=":material/work_history:"):
-            _submit(twin.gate_spec(options[name], topology, measure))
+            _submit(twin.gate_spec(options[name], topology, measure, **bus))
 
 
 def _submit(spec) -> None:
