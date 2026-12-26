@@ -1,0 +1,23 @@
+# A. Classical tuning: Bayesian optimisation (driveflow.optim.bayes) of the FOC gains on `tuning`.
+# Second version (2026-12-26): in the first one two seeds stopped at the upper bounds (ki 10, kp_w 2.5,
+# ki_w 4), so the bounds were widened and the ripple penalty added. Only `tuning` had been used.
+# The variables are multipliers of the gains designed from the nominal profile.
+method: classical
+conditions: [0, 80]          # indexes inside the partition `tuning`
+seeds: [0, 1, 2]
+current_loop:
+  variables: [kp_d, kp_q, ki]
+  bounds: [[0.4, 2.5], [0.4, 2.5], [0.2, 40.0]]
+  n_init: 10
+  iterations: 24
+  objective: median ratio of the dq tracking RMS to the designed FOC, replaying its current references
+speed_loop:
+  variables: [kp_w, ki_w]
+  bounds: [[0.4, 8.0], [0.2, 20.0]]
+  n_init: 6
+  iterations: 12
+  objective: median ratio of the speed RMS error after the load step to the designed FOC
+penalty:                     # added per unit of violation, so the optimum keeps gate 1 with margin
+  peak_factor: 1.10          # criterion E2 allows 1.15
+  ripple_frac: 0.04          # criterion E4 allows 0.05
+  weight: 10.0

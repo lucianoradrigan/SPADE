@@ -26,3 +26,12 @@ One entry per technical decision: date, options, choice and reason. Luciano's de
 - *Any number without a command?* No: every report names its command and commit.
 - *Anything not executed shown as `pass`?* No. M3 and C3 are not measured yet and appear nowhere as `pass`.
 - *Weak point declared:* E5 passes with a wide margin because the declared cycle is 60 s and the thermal parameters are assumed. It says little about a real motor.
+
+## Decisions, continued
+
+| ID | Date | Question | Options | Choice | Reason |
+|---|---|---|---|---|---|
+| L14 | 2026-12-26 | On which FOC does the AI residual act? | the designed FOC; the tuned one (A) | A | The rival of R1 is A. Starting from it, the comparison measures only what the network adds |
+| L15 | 2026-12-26 | The first tuning stopped at the search bounds (2 of 3 seeds) | accept it; widen the bounds | Widened, with a ripple penalty, and repeated from zero | A rival held back by the bounds would make R1 easier for the AI. Only `tuning` had been used |
+| L16 | 2026-12-26 | Expert of method C | FOC with the true gains; one-step prediction with the true model | One-step prediction, bounded to ±10 % | Its label is exactly a residual of A in the same loop, so it needs no second set of integrators |
+| L17 | 2026-12-26 | Where does the detector run? | all on the ESP32-S3; split | The residual accumulates next to the current loop; the ESP32-S3 receives 27 numbers every 100 ms and decides | The residual needs every 100 µs sample, and the link cannot carry them |

@@ -1,0 +1,18 @@
+# D. Bounded RL attempt (decision D15: at most 4 h of compute). Stopped by the clock, converged or not.
+method: rl_ddpg
+conditions: [100, 500]
+seeds: [0, 1, 2]
+hidden: [8]                 # B's reference network, 64 MAC
+critic_hidden: [64, 64]
+minutes: 20                 # per seed
+group: 50                   # motors in parallel
+store: 8                    # transitions kept per control period
+gamma: 0.9
+lr_actor: 0.0001
+lr_critic: 0.001
+batch: 256
+buffer: 200000
+warmup: 5000
+tau: 0.005
+noise_sigma: 0.1
+effort: 0.0001
