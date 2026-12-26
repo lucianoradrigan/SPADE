@@ -63,7 +63,7 @@ def c2000(artifact) -> dict:
     maps.mkdir(exist_ok=True)
     text = {b: (folder / "build" / f"{b}.map").read_text(encoding="utf-8", errors="replace") for b in used}
     for b, t in text.items():
-        (maps / f"c2000_{b}.map").write_text(re.sub(r"/home/\w+", "~", t), encoding="utf-8")
+        (maps / f"c2000_{b}.map").write_text(t.replace(str(Path.home()), "~"), encoding="utf-8")
     levels.write_evidence("c2000", "Cross-compiled", ok, {"summary": f"cl2000 builds and links replay and dryrun; flash {flash.get('dryrun', 0):,} B, RAM {ram.get('dryrun', 0):,} B in dryrun", "warnings": ours, "flash_bytes": flash, "ram_bytes": ram}, CMD)
     return {"host": m.group(0), "ok": ok, "flash_bytes": flash, "ram_bytes": ram, "warnings": ours}
 

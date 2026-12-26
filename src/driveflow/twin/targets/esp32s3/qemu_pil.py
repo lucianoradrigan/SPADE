@@ -10,21 +10,24 @@ import select
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 
 REC_IN, REC_OUT = 36, 16
+TMP = tempfile.gettempdir()
+FLASH, EFUSE, ERRORS = (os.path.join(TMP, f) for f in ("flash.bin", "efuse.bin", "qemu.err"))
 
 
 def main(vectors: str, outputs: str) -> int:
     data = open(vectors, "rb").read()
     n = len(data) // REC_IN
-    subprocess.run([sys.executable, "-m", "esptool", "--chip", "esp32s3", "merge_bin", "--fill-flash-size", "4MB", "-o", "/tmp/flash.bin", "@flash_args"], cwd="build", check=True, stdout=subprocess.DEVNULL)
-    with open("/tmp/efuse.bin", "wb") as f:
+    subprocess.run([sys.executable, "-m", "esptool", "--chip", "esp32s3", "merge_bin", "--fill-flash-size", "4MB", "-o", FLASH, "@flash_args"], cwd="build", check=True, stdout=subprocess.DEVNULL)
+    with open(EFUSE, "wb") as f:
         f.write(bytes(1024))
     q = subprocess.Popen(["qemu-system-xtensa", "-M", "esp32s3", "-nographic", "-monitor", "none", "-serial", "stdio", "-nic", "none",
-                          "-drive", "file=/tmp/flash.bin,if=mtd,format=raw", "-drive", "file=/tmp/efuse.bin,if=none,format=raw,id=efuse",
+                          "-drive", f"file={FLASH},if=mtd,format=raw", "-drive", f"file={EFUSE},if=none,format=raw,id=efuse",
                           "-global", "driver=nvram.esp32s3.efuse,property=drive,value=efuse", "-global", "driver=timer.esp32s3.timg,property=wdt_disable,value=true"],
-                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=open("/tmp/qemu.err", "wb"), bufsize=0)
+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=open(ERRORS, "wb"), bufsize=0)
     os.set_blocking(q.stdout.fileno(), False)
     buf = bytearray()
 
@@ -49,7 +52,7 @@ def main(vectors: str, outputs: str) -> int:
     try:
         first = status(30)
         if first is None:
-            print("the firmware did not answer", open("/tmp/qemu.err").read()[-500:], bytes(buf[-300:]))
+            print("the firmware did not answer", open(ERRORS, encoding="utf-8", errors="replace").read()[-500:], bytes(buf[-300:]))
             return 2
         time.sleep(0.6)
         pump(0.1)

@@ -291,6 +291,6 @@
   "simulation": "NO-GO",
   "bring_up": "NO-GO"
  },
- "written_utc": "2026-12-26T19:08:07+00:00",
+ "written_utc": "2026-12-26T19:23:34+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T1"
 }

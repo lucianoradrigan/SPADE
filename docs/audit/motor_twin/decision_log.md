@@ -78,3 +78,9 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **This choice was made after seeing `test`.** It selects nothing new: each controller has its own pre-registered verdict from its own single run, and only the designed FOC met every criterion. No gain, limit or threshold was changed.
 - **C1 and C2 of the tuned FOC:** not investigated further. The likely cause, not confirmed, is rounding in the current integrator with the larger gain.
 - **Detector:** its thresholds were fitted and tested with the motors driven by the designed FOC. With the other two controllers they were not evaluated.
+
+## L23 — The typo "PLCS" and the last bit of a score (2026-12-26)
+
+- **Seen:** the first full suite of the closing commit had five failures, all caused by this round. Three were an encoding not declared and two hard-coded paths. The other two were the assistant's: "PLCS" was no longer a clear match for PLECS Plant Studio.
+- **Cause:** its similarity is exactly 0.80, the limit of a clear match. The new map entries change the word weights, and the weighted mean came out as 0.7999999999999999.
+- **Decision:** the score is rounded to 12 decimals before it is compared. The limits (`CLEAR`, `DOUBT`, `MARGIN`) and the existing synonyms were not touched. Coverage matrix: 882, the same as before the fix (881 on `dev`).

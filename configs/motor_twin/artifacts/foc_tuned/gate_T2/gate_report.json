@@ -204,7 +204,7 @@
    "limit": "1e-5 per unit",
    "status": "not_executed",
    "evidence": "docs/audit/motor_twin/evidence/esp32s3_emulated.json",
-   "sha256": "bfb066e330e01a4311d843353a8165d75ed8933e5d0411cddeb0a52beca1cabd"
+   "sha256": "d6fae5dc1e26f832a36509a49a27bf5c17650c13324ce0be0b4ab679d77d526c"
   },
   {
    "id": "SIL",
@@ -311,6 +311,6 @@
   "simulation": "NO-GO",
   "bring_up": "NO-GO"
  },
- "written_utc": "2026-12-26T19:08:07+00:00",
+ "written_utc": "2026-12-26T19:23:34+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T2"
 }

@@ -7,7 +7,7 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `residual-0bd517b85abe` · profile `spade_pmsm_stock` · 2026-12-26T19:08:07+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T3`
+Artifact `residual-0bd517b85abe` · profile `spade_pmsm_stock` · 2026-12-26T19:23:34+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T3`
 
 **Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); B-esp32s3 (Espressif ESP32-S3: measured on the board); B-rpi5 (Raspberry Pi 5: measured on the board); C3 (ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU)); G4-motor (the profile is a real, measured motor); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
 
@@ -50,7 +50,7 @@ Artifact `residual-0bd517b85abe` · profile `spade_pmsm_stock` · 2026-12-26T19:
 |---|---|---|---|---|---|
 | C1 | C core against Python, same inputs | 7.6e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` c474d522495d |
 | C2 | closed loop, C against Python | i_q 0.858 %; ω 0.0156 % | 0.5 %; 0.1 % | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` c474d522495d |
-| C3 | ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU) | no evidence of this artifact | 1e-5 per unit | not executed | `docs/audit/motor_twin/evidence/esp32s3_emulated.json` bfb066e330e0 |
+| C3 | ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU) | no evidence of this artifact | 1e-5 per unit | not executed | `docs/audit/motor_twin/evidence/esp32s3_emulated.json` d6fae5dc1e26 |
 | SIL | multirate software-in-the-loop, T3: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/residual/evidence/sil.json` 7f28d447f2b2 |
 
 ## Gate 4 — safety and bring-up

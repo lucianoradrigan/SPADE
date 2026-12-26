@@ -7,7 +7,7 @@
 | Simulation | **GO — SIMULATION ONLY** | every simulation check passed. It says nothing about a real motor. |
 | Bring-up | **INCOMPLETE** | at least one check was not executed. |
 
-Artifact `foc-ce7661cc2285` · profile `spade_pmsm_stock` · 2026-12-26T19:08:07+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1`
+Artifact `foc-ce7661cc2285` · profile `spade_pmsm_stock` · 2026-12-26T19:23:34+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1`
 
 **Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); G4-motor (the profile is a real, measured motor); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
 

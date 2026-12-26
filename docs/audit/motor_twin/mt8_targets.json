@@ -2,8 +2,8 @@
  "task": "mt8_targets",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt8_targets <artifact folder>",
- "commit": "b6f9558+uncommitted",
- "written": "2026-12-26T19:05:14+00:00",
+ "commit": "e578db9+uncommitted",
+ "written": "2026-12-26T19:23:24+00:00",
  "artifact": "foc-ce7661cc2285",
  "results": {
   "c2000": {

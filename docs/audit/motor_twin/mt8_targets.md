@@ -1,6 +1,6 @@
 # MT8 — board adapters
 
-**SIMULATED.** Command: `python -m experiments.motor_twin.mt8_targets <artifact folder>` · code at `b6f9558+uncommitted` · data: [`mt8_targets.json`](mt8_targets.json)
+**SIMULATED.** Command: `python -m experiments.motor_twin.mt8_targets <artifact folder>` · code at `e578db9+uncommitted` · data: [`mt8_targets.json`](mt8_targets.json)
 
 Artifact `foc-ce7661cc2285` (foc, 0 MAC).
 

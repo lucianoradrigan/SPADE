@@ -2,8 +2,8 @@
  "task": "mt9_pil_esp32s3",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt9_pil <staged esp32s3 folder>",
- "commit": "b6f9558+uncommitted",
- "written": "2026-12-26T19:05:14+00:00",
+ "commit": "e578db9+uncommitted",
+ "written": "2026-12-26T19:23:24+00:00",
  "C3": {
   "value": 7.21027346916806e-07,
   "limit": 1e-05,
@@ -14,7 +14,7 @@
  "firmware": {
   "answers": 2000,
   "status_before": {
-   "reference_runs": 6,
+   "reference_runs": 5,
    "reference_late": 1,
    "detector_runs": 1,
    "windows_seen": 0,
@@ -23,7 +23,7 @@
    "detector_score": -1.0
   },
   "status_after": {
-   "reference_runs": 13114,
+   "reference_runs": 13108,
    "reference_late": 19,
    "detector_runs": 132,
    "windows_seen": 0,
