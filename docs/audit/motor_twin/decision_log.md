@@ -17,3 +17,12 @@ One entry per technical decision: date, options, choice and reason. Luciano's de
 | L11 | 2026-12-26 | Dense layer and ReLU in the core | new code; `ai/c2000_kit/spade_nn.c` | Reuse `spade_dense` and `spade_relu` from the kit | They are already measured on the C2000 |
 | L12 | 2026-12-26 | How does the twin run a DRY_RUN build in closed loop? | a special build; a separate output bit | `SPADE_OUT_VALID` (no trip) is separate from `SPADE_OUT_GATES`, which a DRY_RUN build never sets. The twin applies duties while VALID is set | One binary for the PC, the emulator and the board, with nothing that could energize a stage |
 | L13 | 2026-12-26 | Reference speed | step; slope | An internal slope of twice the nominal maximum acceleration | It only limits light machines, and keeps the speed PI out of deep saturation |
+
+## Self-reviews
+
+**MT4 (2026-12-26).** Diff reread from `bfc15dc`.
+- *Does the controller see a true value?* No. `FocController.step` and `CoreBatch.step` raise `TypeError` on anything but `Measured`; tested. The sweep passes `cond.omega_ref_rad_s` (the request) and nothing else. The episode length and the load instant do depend on the randomized motor, as pre-registered, and the controller does not receive them.
+- *Was `test` used more than once?* No. One run, at commit `f9b73c4`; the script refuses a second one while its report exists.
+- *Any number without a command?* No: every report names its command and commit.
+- *Anything not executed shown as `pass`?* No. M3 and C3 are not measured yet and appear nowhere as `pass`.
+- *Weak point declared:* E5 passes with a wide margin because the declared cycle is 60 s and the thermal parameters are assumed. It says little about a real motor.
