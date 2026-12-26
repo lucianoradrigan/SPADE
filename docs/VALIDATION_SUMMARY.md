@@ -806,3 +806,24 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **S-26** (found 2026-12-26 by criterion P1 of the motor twin, pre-existing): `SCMLSystem._system_equation` returns one shared array, which corrupts RK45's step control. Open; `sim/` was not modified (`docs/SIMULATION_STABILITY_REPORT.md`).
 
 **Next free IDs: S-27 and AI-N88.**
+
+## 18. Motor twin (round 2026-12-26, branch `round/v060-motor-twin`, not merged into `dev`)
+
+Everything is **SIMULATED**. No board was connected, flashed or energized, and no motor exists. Criteria were committed before measuring ([`criteria.md`](audit/motor_twin/criteria.md)); decisions are in [`decision_log.md`](audit/motor_twin/decision_log.md); the guide is [`MOTOR_TWIN.md`](MOTOR_TWIN.md).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| P1–P6, the twin against converged references | **pass** (P1 8.9e-08, P2 9.3e-08 NRMS) | `mt1_plant.md`, `mt2_effects.md` |
+| E1–E5, designed FOC on 2,000 `test` conditions, once | **pass**, 0 beyond every limit | `mt4_gate1_foc_test.md` |
+| C1, C2, M1, M2, C core of the designed FOC | **pass** (C1 4.2e-06) | `mt3_core.md` |
+| C3, ESP32-S3 binary in QEMU | **pass** | `mt9_pil_esp32s3.md` |
+| M3, worst time on the C2000 | **not executed**: needs the board | — |
+| S1, 15 injections and 1,000 healthy conditions | **pass**, 0 false trips | `mt10_gate.md` |
+| R1, AI residual against the tuned FOC | **not met**: 2.44 % [2.34, 2.53]; 5 % asked, and E2 worse | `mt6_r1.md` |
+| F1, residual detector | network **pass** (Python only); fixed thresholds, the exported version, **not met** (resistance asymmetry 50.7 %) | `mt7_f1.md` |
+| V1–V4, 3D scene | **pass** | `mt11b_scene.md` |
+
+- **The designed FOC is the default.** The tuned FOC fails E2 (1 of 2,000 conditions) and C1 (5.8e-05); it and the residual keep the gate verdict `NO-GO`.
+- **Verdicts of the default:** `mt10_gate.md`. The bring-up verdict is never `GO`.
+- **Not touched:** `sim/`, `datagen/`, `control/`, `ai/`, dependencies and defaults.
+

@@ -293,6 +293,18 @@ and is evaluated on every sample of the simulated run (telemetry time, not the t
 clicks) with a 10 ms on-delay and a 10 ms off-delay, so one "Run monitoring" pass with R < R*
 fires it (AI-N02/AI-N08).
 
+## Motor twin
+
+A simulated PMSM drive that runs the controller's own C code before a motor exists. **Everything is simulated; no board has been flashed and no motor energized.** Page: Design & Control -> Motor Twin. Guide, limits and what must be true before energizing anything: [`docs/MOTOR_TWIN.md`](docs/MOTOR_TWIN.md).
+
+```bash
+python -m driveflow.twin run --engine c --speed 200 --load 60 --duration 0.6      # needs gcc
+python -m driveflow.twin tune --quick --out workspace/motor_twin/tuning.json
+python -m driveflow.twin train --quick --tuning workspace/motor_twin/tuning.json --out workspace/motor_twin/residual_example
+python -m driveflow.twin export --target all --out workspace/motor_twin/export     # C2000, ESP32-S3, Raspberry Pi 5
+python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1
+```
+
 ## Installation, step by step
 
 > **v0.3.0 — stage 1 complete.** What was validated, how, and what was not: **[docs/STAGE1_CLOSURE.md](docs/STAGE1_CLOSURE.md)**. Everything is simulated; the assistant is experimental; cloud models are optional and not benchmarked; Windows and macOS are validated on CI runners following the guide, not yet on users' machines. One guide for Linux, Windows and macOS, with the `spade` command (`spade gui`, `spade doctor`, `spade mcp`): **[docs/INSTALL.md](docs/INSTALL.md)**. Measured hardware needs: [docs/HARDWARE.md](docs/HARDWARE.md). Testing SPADE and sending a report: [docs/BETA_TESTING.md](docs/BETA_TESTING.md).
