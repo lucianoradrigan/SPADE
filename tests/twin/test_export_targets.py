@@ -146,3 +146,24 @@ def test_the_kit_report_format_is_the_one_of_the_firmware():
     src = (TWIN / "targets/c2000/main_replay.c").read_text(encoding="utf-8")
     for token in ("SPADE-TWIN-BEGIN artifact=", " steps=", " sysclk=", " mode=", "max_cycles=", " at=", " min_cycles=", " mean_cycles=", "max_duty_err_bits=", " enable_mismatches=", "SPADE-TWIN-END"):
         assert token in src, token
+
+
+def test_a_missing_temperature_is_never_a_healthy_reading(foc_artifact, stock):
+    """T5: without a sensor the core is told so, and nobody fills the gap with a constant."""
+    from driveflow.twin.plant.twin_plant import Conditions, TwinPlant
+    from driveflow.twin.sil import _supervisor_module
+
+    if not cbridge.available()[0]:
+        pytest.skip(cbridge.available()[1])
+    a, m = artifact.load(foc_artifact), TwinPlant().reset(stock, Conditions(1, omega0_rad_s=50.0)).measured
+    for temp, flag, trips in ((np.nan, 0, ["nan"]), (np.nan, cbridge.FLAG_NO_TEMP, []), (900.0, 0, ["overtemperature"]), (900.0, cbridge.FLAG_NO_TEMP, [])):
+        core, meas = artifact.core(a), cbridge.pack_measured(m, flag)
+        meas["temp_c"] = temp
+        core.step_packed(meas, 50.0)
+        assert cbridge.trip_names(core.field("trips")[0]) == trips, (temp, flag)
+    board, dry = ((TWIN / "targets/c2000" / f).read_text(encoding="utf-8") for f in ("board_map.h", "main_dryrun.c"))
+    assert "#define MAP_TEMP_PRESENT 0" in board and "m.temp_c = NAN" in dry and "SPADE_FLAG_NO_TEMP" in dry and "overtemperature=protection_not_available" in dry
+    sup = _supervisor_module().Supervisor(None)
+    for _ in range(200):
+        sup.step(100.0, {"score": 0.2})
+    assert "protection not available" in sup.health["temperature"] and sup.health["temp_slope_c_per_s"] is None

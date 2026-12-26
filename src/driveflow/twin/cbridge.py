@@ -34,7 +34,7 @@ TABLE_POINTS, MAX_WEIGHTS, MAX_BIASES, MAX_LAYERS = 65, 100, 26, 3
 STATES = {0: "DRY_RUN", 1: "ARMED", 2: "SAFE_BRINGUP", 3: "TRIPPED"}
 TRIPS = {0x1: "overcurrent", 0x2: "overvoltage", 0x4: "undervoltage", 0x8: "overspeed", 0x10: "overtemperature", 0x20: "nan", 0x40: "current_sum",
          0x80: "frozen_sensor", 0x100: "open_phase", 0x200: "period_overrun", 0x400: "watchdog", 0x800: "link_loss", 0x1000: "bringup_time_limit"}
-FLAG_OVERRUN, FLAG_WATCHDOG, FLAG_LINK_USED, FLAG_LINK_FRESH, FLAG_START = 1, 2, 4, 8, 16
+FLAG_OVERRUN, FLAG_WATCHDOG, FLAG_LINK_USED, FLAG_LINK_FRESH, FLAG_START, FLAG_NO_TEMP = 1, 2, 4, 8, 16, 32
 OUT_GATES, OUT_VALID, OUT_ASC = 1, 2, 4
 
 F, I, U = ctypes.c_float, ctypes.c_int32, ctypes.c_uint32

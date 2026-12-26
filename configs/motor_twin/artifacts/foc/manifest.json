@@ -1,22 +1,24 @@
 {
- "schema": "spade.motor_twin.artifact/1",
- "id": "foc-d6e623ebc44e",
+ "schema": "spade.motor_twin.artifact/2",
+ "id": "foc-a3d4d50a4af9",
  "name": "foc",
  "status": "candidate",
  "label": "SIMULATED",
- "created_utc": "2026-12-26T22:27:42+00:00",
- "commit": "922f010",
+ "created_utc": "2026-12-26T22:59:26+00:00",
+ "commit": "3343609",
  "profile": {
   "id": "spade_pmsm_stock",
   "status": "SIMULATED",
   "sha256": "58cda6c2e68653370ec36c0afe3ab42c23240ce1fe00f3107e3cef46f430814d"
  },
- "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
  "files": {
-  "params.json": "d6e623ebc44e16e0f37f656ec0d86baf2e94e2df091ff82a1502f1ac6c39f75b",
+  "params.json": "a3d4d50a4af9630acf6c4ce5a76a4b8c3534b0c2539857a27d640369849015d6",
   "profile.yaml": "aa018c908a49ad2f8e5984f003f5f5fc4d9cc056d1a07a9203d42a49c9bc0274",
-  "spade_params.c": "96b6e4698c18b8005f698eea69b3c8d6fd5ebd8c9597dfad0603d22548bc1082",
-  "spade_params.h": "5dcfa04f262dd8033f63318b60c8ad16102fcacf8c03704506dc066f827b90b7"
+  "spade_params.c": "ca4f3aeb99cd5a292868e28dbc5437eb763eccfd65b95386bbc0dc99555f3b7d",
+  "spade_params.h": "87956369ceaff2c1f7c1ed50b95650219e3fb905b37ec58625f5006d8bfd674b",
+  "spade_dnet_table.c": "9752b986ef339f58568e13cf2f98d97bdcea993f164a5769d37fec7dc1606859",
+  "spade_dnet_table.h": "d41d36fb40c36abb44dfd0ffbc034518d9d5ad00a85e07f5f2f0ba2e9ca11e56"
  },
  "controller": {
   "kind": "foc",
@@ -53,7 +55,29 @@
   "bringup_v_frac": 0.1
  },
  "detector": {
-  "fitted": true
+  "fitted": true,
+  "kind": "network",
+  "macs": 1584,
+  "f1": {
+   "source": "docs/audit/motor_twin/mt7_f1.json",
+   "partition": "faults_test",
+   "pass": true,
+   "false_alarm": {
+    "k": 52,
+    "n": 8000,
+    "rate": 0.0065,
+    "low": 0.00496048066883965,
+    "high": 0.008513231852243832
+   },
+   "worst_fault": "resistance_asymmetry",
+   "worst_detection": {
+    "k": 131,
+    "n": 142,
+    "rate": 0.9225352112676056,
+    "low": 0.8666147313739987,
+    "high": 0.9561965660477516
+   }
+  }
  },
  "build_mode": "DRY_RUN",
  "metrics": {
@@ -64,5 +88,5 @@
   "method": "design",
   "rule": "FOC of MT3, designed from the nominal profile"
  },
- "manifest_sha256": "3c42672e02951a23524ad24bac7d077fb9cebffb029b71cf4f8268e85bc5140b"
+ "manifest_sha256": "3a1d7796d1037b0ba53c13bd3107f16a4fdd4cc5164f9f9ad2ddfdfe968b269e"
 }

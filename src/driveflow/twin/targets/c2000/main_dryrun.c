@@ -9,6 +9,7 @@
  *
  * The hardware overcurrent trip (comparators to the trip zone, works with the CPU stopped) is configured.
  */
+#include <math.h>
 #include "board.h"
 #include "board_map.h"
 #include "spade_detect.h"
@@ -154,7 +155,6 @@ __interrupt void control_isr(void)
     m.i_b = ((float)ADC_readResult(ADCBRESULT_BASE, ADC_SOC_NUMBER0) - MAP_AMPS_ZERO_CODE) * MAP_AMPS_PER_CODE;
     m.i_c = ((float)ADC_readResult(ADCCRESULT_BASE, ADC_SOC_NUMBER0) - MAP_AMPS_ZERO_CODE) * MAP_AMPS_PER_CODE;
     m.v_dc = (float)ADC_readResult(ADCARESULT_BASE, ADC_SOC_NUMBER1) * MAP_VOLTS_PER_CODE;
-    m.temp_c = (float)ADC_readResult(ADCBRESULT_BASE, ADC_SOC_NUMBER1) * MAP_DEGC_PER_CODE;
     m.theta_e = electrical_angle();
     if (speed_started == 0) {
         spade_speed_est_init(&speed, m.theta_e, 0.0f, &spade_params);
@@ -162,6 +162,12 @@ __interrupt void control_isr(void)
     }
     m.omega_m = spade_speed_est_step(&speed, m.theta_e, &spade_params);
     m.flags = 0UL;
+#if MAP_TEMP_PRESENT
+    m.temp_c = (float)ADC_readResult(ADCBRESULT_BASE, ADC_SOC_NUMBER1) * MAP_DEGC_PER_CODE;
+#else
+    m.temp_c = NAN; /* an unconnected pin would look like a healthy reading */
+    m.flags |= SPADE_FLAG_NO_TEMP;
+#endif
     if (ADC_getInterruptOverflowStatus(ADCA_BASE, ADC_INT_NUMBER1)) { /* the previous period did not end in time */
         m.flags |= SPADE_FLAG_OVERRUN;
         overruns += 1UL;
@@ -237,6 +243,9 @@ void main(void)
             sci_putu(worst_cycles);
             sci_puts(" overruns=");
             sci_putu(overruns);
+#if !MAP_TEMP_PRESENT
+            sci_puts(" overtemperature=protection_not_available");
+#endif
         }
     }
 }

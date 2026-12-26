@@ -2,8 +2,8 @@
  "task": "mt9_pil_esp32s3",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt9_pil <staged esp32s3 folder>",
- "commit": "48d96d4",
- "written": "2026-12-26T22:53:59+00:00",
+ "commit": "3343609+uncommitted",
+ "written": "2026-12-26T23:01:16+00:00",
  "C3": {
   "value": 7.21027346916806e-07,
   "limit": 1e-05,
@@ -11,11 +11,23 @@
   "enable_mismatches": 0,
   "steps": 2000
  },
+ "D3": {
+  "value": 4.76837158203125e-07,
+  "backup_relative": 0.0,
+  "limit": 1e-05,
+  "windows": 640,
+  "episodes": 40,
+  "scored": 320,
+  "from_network": 320,
+  "different_alarms": 0,
+  "alarms": 159,
+  "pass": true
+ },
  "firmware": {
   "answers": 2000,
   "status_before": {
-   "reference_runs": 8,
-   "reference_late": 1,
+   "reference_runs": 10,
+   "reference_late": 2,
    "detector_runs": 1,
    "windows_seen": 0,
    "link_rejected": 0,
@@ -23,26 +35,28 @@
    "detector_score": -1.0
   },
   "status_after": {
-   "reference_runs": 13125,
-   "reference_late": 73,
-   "detector_runs": 132,
+   "reference_runs": 26679,
+   "reference_late": 168,
+   "detector_runs": 267,
    "windows_seen": 0,
    "link_rejected": 0,
    "build_mode": 0,
    "detector_score": -1.0
   }
  },
- "artifact": "foc-d6e623ebc44e",
+ "artifact": "foc-a3d4d50a4af9",
  "artifact_files": {
-  "params.json": "d6e623ebc44e16e0f37f656ec0d86baf2e94e2df091ff82a1502f1ac6c39f75b",
+  "params.json": "a3d4d50a4af9630acf6c4ce5a76a4b8c3534b0c2539857a27d640369849015d6",
   "profile.yaml": "aa018c908a49ad2f8e5984f003f5f5fc4d9cc056d1a07a9203d42a49c9bc0274",
-  "spade_params.c": "96b6e4698c18b8005f698eea69b3c8d6fd5ebd8c9597dfad0603d22548bc1082",
-  "spade_params.h": "5dcfa04f262dd8033f63318b60c8ad16102fcacf8c03704506dc066f827b90b7"
+  "spade_params.c": "ca4f3aeb99cd5a292868e28dbc5437eb763eccfd65b95386bbc0dc99555f3b7d",
+  "spade_params.h": "87956369ceaff2c1f7c1ed50b95650219e3fb905b37ec58625f5006d8bfd674b",
+  "spade_dnet_table.c": "9752b986ef339f58568e13cf2f98d97bdcea993f164a5769d37fec7dc1606859",
+  "spade_dnet_table.h": "d41d36fb40c36abb44dfd0ffbc034518d9d5ad00a85e07f5f2f0ba2e9ca11e56"
  },
- "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
  "image": "espressif/idf@sha256:a9231d0697ab8f7517cc072e93b7c83e04907bfbfba80b6440d7dbbf90665cf2",
  "compiler_warnings_in_our_code": [],
- "bin_bytes": 170144,
+ "bin_bytes": 179248,
  "target": "esp32s3",
  "pass": true
 }

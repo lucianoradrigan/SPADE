@@ -1,6 +1,6 @@
 # T4 — the detector network in C
 
-**SIMULATED.** Command: `python -m experiments.motor_twin.t4_detector windows && python -m experiments.motor_twin.t4_detector report` · code at `b596f4f+uncommitted` · data: [`t4_detector_net.json`](t4_detector_net.json)
+**SIMULATED.** Command: `python -m experiments.motor_twin.t4_detector windows && python -m experiments.motor_twin.t4_detector report` · code at `3343609+uncommitted` · data: [`t4_detector_net.json`](t4_detector_net.json)
 
 Criteria: [`criteria.md`](criteria.md), section 5.4, committed at `b596f4f` before this code. The network is the one frozen in MT7 (seed 0, 1,584 MAC, float32 in C); it was not trained again and `faults_test` was not used.
 

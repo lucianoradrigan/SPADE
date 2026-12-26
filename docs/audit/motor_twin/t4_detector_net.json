@@ -2,8 +2,8 @@
  "task": "t4_detector_net",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.t4_detector windows && python -m experiments.motor_twin.t4_detector report",
- "commit": "b596f4f+uncommitted",
- "written": "2026-12-26T22:50:27+00:00",
+ "commit": "3343609+uncommitted",
+ "written": "2026-12-26T22:59:27+00:00",
  "D1": {
   "max_error": 1.9284317143153373e-06,
   "limit": 1e-05,
@@ -523,5 +523,5 @@
   },
   "pass": true
  },
- "core_sha256": "74c4b7219ad02e8785d3dd1f44a32cd9a2bec30c27a2e68c944f0768cc26c30a"
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970"
 }

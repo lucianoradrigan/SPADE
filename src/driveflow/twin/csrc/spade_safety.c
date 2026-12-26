@@ -125,11 +125,13 @@ static float check_link(spade_safety_t *s, const spade_limits_t *lim, const spad
 
 float spade_safety_step(spade_safety_t *s, const spade_limits_t *lim, const spade_meas_t *m, float omega_ref)
 {
+    int32_t has_temp = (m->flags & SPADE_FLAG_NO_TEMP) == 0UL;
+
     if (s->state == SPADE_STATE_TRIPPED)
         return 0.0f;
     if (!(spade_is_finite(m->i_a) && spade_is_finite(m->i_b) && spade_is_finite(m->i_c) &&
           spade_is_finite(m->theta_e) && spade_is_finite(m->omega_m) && spade_is_finite(m->v_dc) &&
-          spade_is_finite(m->temp_c) && spade_is_finite(omega_ref))) {
+          (has_temp == 0 || spade_is_finite(m->temp_c)) && spade_is_finite(omega_ref))) {
         trip(s, SPADE_TRIP_NAN); /* and stop here: the other checks need numbers */
         return 0.0f;
     }
@@ -154,7 +156,7 @@ float spade_safety_step(spade_safety_t *s, const spade_limits_t *lim, const spad
         trip(s, SPADE_TRIP_UNDERVOLTAGE);
     if (fabsf(m->omega_m) > lim->omega_trip)
         trip(s, SPADE_TRIP_OVERSPEED);
-    if (m->temp_c > lim->temp_trip)
+    if (has_temp != 0 && m->temp_c > lim->temp_trip)
         trip(s, SPADE_TRIP_OVERTEMP);
     if (fabsf(m->i_a + m->i_b + m->i_c) > lim->i_sum_trip)
         trip(s, SPADE_TRIP_CURRENT_SUM);
