@@ -74,7 +74,14 @@ def _controller(label: str, key: str, index: int = 0):
     return name, options[name]
 
 
+def _no_core_notice() -> None:
+    why = twin.missing_core()
+    if why:
+        st.info(f"On this computer {why}. Runs use the Python reference controller instead: the same control law, **without the protections**, so a fault never trips the drive.", icon=":material/info:")
+
+
 def _simulate_tab() -> None:
+    _no_core_notice()
     ctrl, view = st.columns([1, 3], gap="medium")
     with ctrl:
         with st.container(border=True):
@@ -86,7 +93,7 @@ def _simulate_tab() -> None:
         unchanged = current is not None and current["run"]["config_hash"] == config_hash(params)
         clicked = st.button("Run motor twin", type="primary", key="twin_run_button", width="stretch", disabled=unchanged, icon=":material/play_arrow:")
     if clicked:
-        with view, st.spinner("Simulating the drive with the C core…"):
+        with view, st.spinner("Simulating the drive…"):
             r = twin.run(folder, p["speed"], p["load"], p["duration"], p["fault"], p["severity"], p["phase"])
         st.session_state["twin_result"] = {**r, "params": params, "run": record_run("motor_twin", params, {k: r["metrics"][k] for k in ("speed_error_rad_s", "peak_current_a")})}
         st.rerun()
@@ -104,7 +111,7 @@ def _simulate_tab() -> None:
         fault = None if q["fault"] is None else {"kind": q["fault"], "name": twin.FAULT_LABELS[q["fault"]], "at_s": m["fault_at_s"], "phase": q["phase"]}
         _scene(res, board, fault)
         st.plotly_chart(signals_figure(res["signals"], m["fault_at_s"]), width="stretch", config=PLOTLY_CONFIG, key="twin_signals")
-        provenance_table({"Run ID": res["run"]["run_id"], "Data origin": "SIMULATED — motor twin with the C core compiled for this computer", "Controller": m["controller"], "Motor profile": m["profile"], "Configuration hash": res["run"]["config_hash"], "Timestamp (UTC)": res["run"]["utc"]})
+        provenance_table({"Run ID": res["run"]["run_id"], "Data origin": "SIMULATED — motor twin with the C core compiled for this computer" if m["engine"] == "c" else "SIMULATED — motor twin with the Python reference controller, without protections", "Controller": m["controller"], "Motor profile": m["profile"], "Configuration hash": res["run"]["config_hash"], "Timestamp (UTC)": res["run"]["utc"]})
         _detector(folder, name, p)
 
 
@@ -145,6 +152,10 @@ def _compare_tab() -> None:
     mode = st.segmented_control("Compare", ["Two controllers", "Boards"], default="Two controllers", key="twin_compare_mode") or "Two controllers"
     ctrl, view = st.columns([1, 3], gap="medium")
     if mode == "Boards":
+        if twin.missing_core():
+            with view:
+                empty_state(f"Not available here: the three boards run the C core, and {twin.missing_core()}.")
+            return
         with ctrl, st.container(border=True):
             name, folder = _controller("Controller", "twin_boards_controller")
             speed = st.slider("Speed reference (rad/s)", 20, 150, 60, key="twin_boards_speed")

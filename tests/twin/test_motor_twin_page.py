@@ -130,3 +130,21 @@ def test_v2_the_scene_changes_no_result(foc_artifact, tmp_path, monkeypatch):
     assert digest()[0] == before
     monkeypatch.setattr(scene, "SCENE", other)
     assert scene.scene_props(*args)["scene"]["models"]["motor"]["file"] == "drive_vfd.glb" and digest()[0] == before
+
+
+def test_without_a_compiler_the_page_works_and_says_what_changes(workspace_artifact, monkeypatch):
+    """Windows, or a computer without gcc: the Python controller runs, and nothing claims the C core or its protections."""
+    from driveflow.twin import cbridge
+
+    monkeypatch.setattr(cbridge, "available", lambda: (False, "gcc is not installed"))
+    monkeypatch.setattr(cbridge, "library", lambda: pytest.fail("the C core was used"))
+    at = open_page()
+    assert not at.exception and "without the protections" in text(at)
+    at.selectbox(key="twin_fault").set_value("open_phase").run()
+    at.button(key="twin_run_button").click().run()
+    assert not at.exception and "Python reference controller, without protections" in text(at) and "C core compiled for this computer" not in text(at)
+    assert not at.error
+    at.button(key="twin_detector_button").click().run()
+    assert not at.exception and "No diagnosis" in text(at) and "gcc is not installed" in text(at)
+    at.segmented_control(key="twin_compare_mode").set_value("Boards").run()
+    assert not at.exception and "Not available here" in text(at)

@@ -71,6 +71,7 @@ python -m driveflow.twin gate --artifact workspace/motor_twin/export/artifact --
 streamlit run src/driveflow/viz/app.py    # Design & Control -> Motor Twin
 ```
 
+- **Without `gcc` (Windows, for example)** the C core does not run. The page then uses the Python reference controller, which is the same control law **without the protections**, and says so. The board comparison and the detector are not available there.
 - `--quick` is a small example, not a real tuning or training.
 - `gate --measure` first runs the parity, the static review, every trip and the software in the loop (a few minutes). Without it, a new artifact is `INCOMPLETE`: nothing was measured on it.
 - Sweeps of up to 1,000 simulated motors run as a job from the page (tab **Gate report**). The partition `test` belongs to the experiment scripts and is used once per controller.

@@ -4,6 +4,7 @@
 
 import pytest
 
+from driveflow.twin import cbridge
 from tests.browser.test_motor_twin_scene import CHROME, env, url  # noqa: F401  (fixtures)
 
 pytest.importorskip("playwright.sync_api")
@@ -39,8 +40,11 @@ def test_open_simulate_compare_and_read_the_report(url, size):  # noqa: F811
         page.get_by_role("tab", name="Compare").click()
         page.get_by_role("button", name="Compare controllers").wait_for(timeout=30_000)
         page.get_by_text("Boards", exact=True).locator("visible=true").first.click()
-        page.get_by_role("button", name="Compare boards").click(timeout=30_000)
-        page.locator('[role="tabpanel"]:visible .js-plotly-plot').first.wait_for(timeout=90_000)
+        if cbridge.available()[0]:
+            page.get_by_role("button", name="Compare boards").click(timeout=30_000)
+            page.locator('[role="tabpanel"]:visible .js-plotly-plot').first.wait_for(timeout=90_000)
+        else:                    # Windows, or no gcc: the page says so
+            page.get_by_text("Not available here").locator("visible=true").first.wait_for(timeout=30_000)
         clean("compare")
         page.get_by_role("tab", name="Targets").click()
         page.get_by_text("Raspberry Pi 5").locator("visible=true").first.wait_for(timeout=30_000)

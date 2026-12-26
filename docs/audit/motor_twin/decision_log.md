@@ -84,3 +84,14 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **Seen:** the first full suite of the closing commit had five failures, all caused by this round. Three were an encoding not declared and two hard-coded paths. The other two were the assistant's: "PLCS" was no longer a clear match for PLECS Plant Studio.
 - **Cause:** its similarity is exactly 0.80, the limit of a clear match. The new map entries change the word weights, and the weighted mean came out as 0.7999999999999999.
 - **Decision:** the score is rounded to 12 decimals before it is compared. The limits (`CLEAR`, `DOUBT`, `MARGIN`) and the existing synonyms were not touched. Coverage matrix: 882, the same as before the fix (881 on `dev`).
+
+## L24 — The page on a computer without a C compiler (2026-12-26)
+
+- **Seen:** CI on Windows (`gui-browser`, run 51996591295). The page raised "the C core is built with gcc on Linux and macOS only" when a run was launched. The same would happen on Linux without gcc.
+- **Decision:** there the page simulates with the Python reference controller, which C1 and C2 tie to the C core, and states that it has no protections. The board comparison and the detector are declared unavailable, because they only exist in C. Provenance names the engine that ran.
+- **Not done:** building the core with another compiler on Windows.
+
+## L25 — A frame stamped before the click (2026-12-26)
+
+- **Seen:** while checking L24 in a real browser, Play from the start sometimes raised a JavaScript error: the first animation frame may carry a time earlier than the click, so the replay went to sample −1.
+- **Decision:** the step is never negative. The browser test V1/V4 now forces that case; it fails without the fix.
