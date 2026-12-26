@@ -1,0 +1,125 @@
+{
+ "task": "t3_parity",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.t3_parity",
+ "commit": "922f010",
+ "written": "2026-12-26T22:32:18+00:00",
+ "rows": [
+  {
+   "case": "designed",
+   "multipliers": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "C1": 1.1279256773716746e-06,
+   "integrator": {
+    "total_v": 7.646971970665106e-05,
+    "from_references_v": 5.6109734780042984e-05,
+    "from_measured_currents_v": 2.1071512087002416e-05,
+    "rest_v": 5.33550018595739e-06
+   },
+   "c_against_python_pct": 0.35077635769575555,
+   "python_against_python_pct": 0.2858434253172995
+  },
+  {
+   "case": "foc_tuned",
+   "multipliers": [
+    0.8735195015144535,
+    0.8198074642422597,
+    22.430604085500114,
+    2.066563399075322,
+    19.354985141594376
+   ],
+   "C1": 5.369379604935251e-05,
+   "integrator": {
+    "total_v": 0.0028676146584496465,
+    "from_references_v": 0.0029695980824234213,
+    "from_measured_currents_v": 0.0005228371418100442,
+    "rest_v": 0.0004964005083059255
+   },
+   "c_against_python_pct": 1.0082897361739127,
+   "python_against_python_pct": 0.48716552167390087
+  },
+  {
+   "case": "only its ki",
+   "multipliers": [
+    1,
+    1,
+    22.430604085500114,
+    1,
+    1
+   ],
+   "C1": 1.3301827817855787e-05,
+   "integrator": {
+    "total_v": 0.001793719829255025,
+    "from_references_v": 0.001487015002526481,
+    "from_measured_currents_v": 0.0004350495932364227,
+    "rest_v": 0.00010349072315306285
+   },
+   "c_against_python_pct": 0.4261866470946696,
+   "python_against_python_pct": 0.32415564443960293
+  },
+  {
+   "case": "only its speed gains",
+   "multipliers": [
+    1,
+    1,
+    1,
+    2.066563399075322,
+    19.354985141594376
+   ],
+   "C1": 1.4843647185220387e-06,
+   "integrator": {
+    "total_v": 0.00017911669674164354,
+    "from_references_v": 0.0001820236637304072,
+    "from_measured_currents_v": 2.3007430278397878e-05,
+    "rest_v": 6.717151686985155e-06
+   },
+   "c_against_python_pct": 1.1891821235555988,
+   "python_against_python_pct": 0.36848654130749064
+  },
+  {
+   "case": "ki x 5",
+   "multipliers": [
+    1,
+    1,
+    5,
+    1,
+    1
+   ],
+   "C1": 2.904805144595991e-06,
+   "integrator": {
+    "total_v": 0.0003598455837597325,
+    "from_references_v": 0.00029620409977764345,
+    "from_measured_currents_v": 0.00012656689183303398,
+    "rest_v": 2.0227531637923254e-05
+   },
+   "c_against_python_pct": 0.39548576408918595,
+   "python_against_python_pct": 7.767023318979567e-07
+  },
+  {
+   "case": "start of T3: ki x 5, kp_w x 3.6, ki_w x 10",
+   "multipliers": [
+    1,
+    1,
+    5,
+    3.6,
+    10
+   ],
+   "C1": 6.994105093274787e-06,
+   "integrator": {
+    "total_v": 0.0006192526361052941,
+    "from_references_v": 0.0007090216104685865,
+    "from_measured_currents_v": 0.00011124389174993627,
+    "rest_v": 4.372048639328775e-05
+   },
+   "c_against_python_pct": 1.5247153490858598,
+   "python_against_python_pct": 0.8474003995878809
+  }
+ ],
+ "steps": 4000,
+ "conditions": 20
+}

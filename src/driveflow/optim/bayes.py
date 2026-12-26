@@ -26,7 +26,7 @@ def expected_improvement(mu: np.ndarray, sigma: np.ndarray, f_best: float, xi: f
     return (f_best - mu - xi) * norm.cdf(z) + sigma * norm.pdf(z)
 
 
-def bayes_opt(f, bounds, n_init: int = 8, iterations: int = 24, seed: int = 0, n_candidates: int = 2000, xi: float = 0.01, callback=None) -> OptimResult:
+def bayes_opt(f, bounds, n_init: int = 8, iterations: int = 24, seed: int = 0, n_candidates: int = 2000, xi: float = 0.01, callback=None, x0=()) -> OptimResult:
     from scipy.stats import qmc
     from sklearn.gaussian_process import GaussianProcessRegressor
     from sklearn.gaussian_process.kernels import ConstantKernel, Matern, WhiteKernel
@@ -37,7 +37,10 @@ def bayes_opt(f, bounds, n_init: int = 8, iterations: int = 24, seed: int = 0, n
     rng = np.random.default_rng(seed)
     lo, span = b[:, 0], b[:, 1] - b[:, 0]
     d = len(lo)
-    U = list(qmc.LatinHypercube(d=d, seed=seed).random(n_init))
+    # x0: points evaluated before the Latin hypercube (none by default)
+    U = [(np.asarray(p, dtype=float) - lo) / span for p in x0] + list(qmc.LatinHypercube(d=d, seed=seed).random(n_init))
+    if any((u < -1e-9).any() or (u > 1 + 1e-9).any() for u in U):
+        raise ValueError("a point of x0 is outside the bounds")
     X, F = [], []
 
     def evaluate(u):
