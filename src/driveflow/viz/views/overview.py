@@ -60,7 +60,8 @@ _GROUPS = [
      "Controller design on top of the simulated plants. Tools here propose candidate controllers and benchmark them "
      "against the classical baseline; nothing replaces the default controller automatically.",
      [("app_pages/tuning_studio.py", "Tuning Studio", "Optimizes controller parameters on simulated scenarios and compares the candidate with the baseline on a separate evaluation grid."),
-      ("app_pages/rl_lab.py", "RL Lab", "Defines environment and reward, trains DQN or DDPG agents as jobs and benchmarks the policies against the classical controllers.")]),
+      ("app_pages/rl_lab.py", "RL Lab", "Defines environment and reward, trains DQN or DDPG agents as jobs and benchmarks the policies against the classical controllers."),
+      ("app_pages/motor_twin.py", "Motor Twin", "Tests a PMSM controller's own C code on a simulated drive before a real motor: faults, protections, three control boards and a go/no-go report.")]),
     ("Intelligence",
      "Data-driven models trained on simulated data: fault classification and forecasting, safe adaptation to new "
      "conditions, and the registry that records which model is promoted and why.",

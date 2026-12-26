@@ -36,6 +36,10 @@ Kinds:
   profile with the FMU and configuration hashes it covers. Origin SIMULATED · OPENMODELICA.
 - ``fmu_fetch`` (task B8): downloads prebuilt FMUs of a GitHub Release (driveflow.fmu.fetch),
   verifying SHA-256 and the model version; one condition per FMU.
+- ``twin_sweep`` (Motor Twin): an artifact's controller on the first ``params.conditions`` conditions of the
+  partition ``validation`` of the motor twin; one entry per condition. The partition ``test`` is refused.
+- ``twin_gate`` (Motor Twin): the go/no-go report of an artifact; with ``params.measure`` its parity, trips
+  and software-in-the-loop are measured first. One condition per check. It energizes nothing.
 - ``selftest.steps``: no physics; sleeps ``step_s`` per step. Used by the tests to exercise the
   worker (cancel, kill, recover) deterministically, and by "Check worker" in the GUI.
 """
@@ -743,6 +747,96 @@ def fmu_fetch(ctx: JobContext) -> HandlerResult:
     return HandlerResult(conditions=conds, metrics={"installed": [r["model"] for r in recs if r["status"] == "installed"]}, origin="SIMULATED · OPENMODELICA")
 
 
+# --------------------------------------------------------------------------- twin_sweep / twin_gate
+def _twin_artifact(spec: ExperimentSpec):
+    from driveflow.twin.export.artifact import ArtifactError, load
+    from driveflow.twin.library import find
+
+    try:
+        return load(find(str(spec.params.get("artifact") or "")))
+    except (ArtifactError, KeyError, ValueError) as exc:
+        raise SpadeError(ErrorCode.INVALID_SPEC, f"artifact: {exc}") from None
+
+
+def _validate_twin_sweep(spec: ExperimentSpec) -> None:
+    n = spec.params.get("conditions", 100)
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= 1000:
+        raise SpadeError(ErrorCode.INVALID_SPEC, "twin_sweep needs 1 <= conditions <= 1000")
+    if spec.params.get("partition", "validation") != "validation":
+        raise SpadeError(ErrorCode.INVALID_SPEC, "twin_sweep runs only on the partition 'validation': 'test' is used once per controller, from its own script")
+    _twin_artifact(spec)
+
+
+def twin_sweep(ctx: JobContext) -> HandlerResult:
+    from driveflow.twin import randomize, sweep
+    from driveflow.twin.control.foc import FocController
+    from driveflow.twin.gate.evidence import reference
+
+    art, n = _twin_artifact(ctx.spec), ctx.spec.params.get("conditions", 100)
+    foc, net = reference(art["controller"])
+    cond, si = randomize.conditions("validation", range(n)), art["profile"].si()
+    order, parts, done = list(sweep.groups(cond.duration_s, 50)), [], 0
+    entries = [{"index": i, "condition": {"validation": i}, "status": "skipped", "error": "Cancelled before this condition started."} for i in range(n)]
+    for g in order:
+        if ctx.cancel_requested():
+            break
+        ctx.progress(done, n, f"{done}/{n} simulated motors")
+        r = sweep.run_group(art["profile"], cond.take(g), lambda m: FocController(foc, m, net))
+        parts.append(r)
+        for j, i in enumerate(g):
+            i, bad = int(i), bool(r["bad"][j])
+            entries[i] = {"index": i, "condition": {"validation": i, "omega_ref_rad_s": float(cond.omega_ref_rad_s[i]), "load_nm": float(cond.load_nm[i])}, "status": "failed" if bad else "ok",
+                          **({"error": "the simulation diverged"} if bad else {"metrics": {"peak_current_a": float(r["peak_a"][j]), "speed_error_rad_s": float(r["speed_error_rad_s"][j]), "ripple_a": float(r["ripple_a"][j]), "tracking_rms_a": float(r["tracking_rms_a"][j])}})}
+        done += len(g)
+    metrics = {"artifact": art["manifest"]["id"], "partition": "validation", "simulated": done}
+    if done == n:
+        back = np.argsort(np.concatenate(order))
+        ev = sweep.evaluate({k: np.concatenate([r[k] for r in parts])[back] for k in parts[0]}, cond, sweep.Gate1Limits.from_profile(si))
+        metrics |= {f"{k}_beyond": int(ev[k]["beyond"]) for k in ("E1", "E2", "E3", "E4", "E5")} | {f"{k}_pass": bool(ev[k]["pass"]) for k in ("E1", "E2", "E3", "E4", "E5")}
+    ctx.progress(done, n, "finished")
+    return HandlerResult(conditions=entries, metrics=metrics)
+
+
+def _validate_twin_gate(spec: ExperimentSpec) -> None:
+    from driveflow.twin.gate.checks import TOPOLOGIES
+
+    if spec.params.get("topology", "T1") not in TOPOLOGIES:
+        raise SpadeError(ErrorCode.INVALID_SPEC, f"topology must be one of {TOPOLOGIES}")
+    if not isinstance(spec.params.get("measure", False), bool):
+        raise SpadeError(ErrorCode.INVALID_SPEC, "measure must be true or false")
+    _twin_artifact(spec)
+
+
+def twin_gate(ctx: JobContext) -> HandlerResult:
+    import json
+    import shutil
+    import tempfile
+    from pathlib import Path
+
+    from driveflow.twin.gate import checks, evidence, report
+
+    art, topology = _twin_artifact(ctx.spec), ctx.spec.params.get("topology", "T1")
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp) / "artifact"          # the artifact of the repository is not written by a job
+        shutil.copytree(art["folder"], folder)
+        steps = [("false trips", evidence.measure_false_trips), ("trip injections", evidence.measure_trips), ("parity of the C core", evidence.measure_parity), ("software in the loop", evidence.measure_sil)] if ctx.spec.params.get("measure") else []
+        for i, (name, fn) in enumerate(steps):
+            if ctx.cancel_requested():
+                return HandlerResult(conditions=[{"index": j, "condition": {"step": s[0]}, "status": "ok" if j < i else "skipped", **({} if j < i else {"error": "Cancelled before this step started."})} for j, s in enumerate(steps)])
+            ctx.progress(i, len(steps) + 1, name)
+            fn(folder)
+        result = checks.run(folder, topology)
+        files = report.write(result, Path(tmp) / "out", f"job twin_gate, topology {topology}")
+        for f in files:
+            ctx.write_artifact(f.name, f.read_bytes())
+        for f in sorted((folder / "evidence").glob("*.json")):
+            ctx.write_artifact(f"evidence_{f.name}", f.read_bytes())
+    ctx.progress(len(steps) + 1, len(steps) + 1, "finished")
+    # a check that did not pass is a result, not a failure of the job
+    entries = [{"index": i, "condition": {"check": c["id"]}, "status": "ok", "metrics": {"status": c["status"], "value": c["value"]}} for i, c in enumerate(result["checks"])]
+    return HandlerResult(conditions=entries, metrics={"artifact": result["artifact"], "topology": topology, **json.loads(json.dumps(result["verdicts"]))})
+
+
 # --------------------------------------------------------------------------- selftest.steps
 def _validate_selftest(spec: ExperimentSpec) -> None:
     steps, step_s = spec.params.get("steps", 3), spec.params.get("step_s", 0.1)
@@ -778,6 +872,8 @@ HANDLERS = {
     "classifier_training": HandlerInfo(classifier_training, _validate_classifier_training, "Classifier training (custom simulated grid)"),
     "fmu_fetch": HandlerInfo(fmu_fetch, _validate_fmu_fetch, "Download prebuilt OpenModelica FMUs (GitHub Release)", engine="fmu"),
     "fmu_verification": HandlerInfo(fmu_verification, _validate_fmu_verification, "OpenModelica FMU environment verification (Plant Studio)", engine="fmu"),
+    "twin_sweep": HandlerInfo(twin_sweep, _validate_twin_sweep, "Motor twin sweep (validation conditions)"),
+    "twin_gate": HandlerInfo(twin_gate, _validate_twin_gate, "Motor twin go/no-go report"),
     "selftest.steps": HandlerInfo(selftest_steps, _validate_selftest, "Worker self-test (no physics)", engine="selftest"),
 }
 

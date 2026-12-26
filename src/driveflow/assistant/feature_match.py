@@ -125,7 +125,7 @@ def features() -> dict:
             w = _words(a)
             if w and w not in aliases:
                 aliases.append(w)
-        out[e["id"]] = {"name": e["name"], "kind": e["kind"], "aliases": aliases, "what": e.get("what", ""), "url": e.get("url"),
+        out[e["id"]] = {"name": e["name"], "kind": e["kind"], "aliases": aliases, "what": e.get("what", ""), "url": e.get("url"), "vague_name": e.get("vague_name", True),
                         "host_title": e.get("where_page")}
     pages = {f["name"]: fid for fid, f in out.items() if f["kind"] == "page"}
     for f in out.values():  # a feature without a page of its own (kind feature) names the page that hosts it
@@ -205,7 +205,7 @@ def _shared_name_words(text: str) -> list:
     req = _words(text)
     hits: dict = {}
     for fid, f in features().items():
-        if f["kind"] != "page":
+        if f["kind"] != "page" or not f["vague_name"]:  # vague_name: false in assistant_synonyms.yaml (2026-12-26)
             continue
         for w in (f["aliases"][0] if f["aliases"] else []):
             if any(word_sim(w, u) for u in req):

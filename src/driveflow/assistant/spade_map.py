@@ -107,7 +107,7 @@ def build() -> list:
     def add(eid, kind, name, what, **where):
         s = syn.get(eid) or {}
         out.append({"id": eid, "kind": kind, "name": name, "es": list(s.get("es") or []), "en": list(s.get("en") or []),
-                    **({"match": list(s["match"])} if s.get("match") else {}), "what": what, **{k: v for k, v in where.items() if v}})
+                    **({"match": list(s["match"])} if s.get("match") else {}), **({"vague_name": False} if s.get("vague_name") is False else {}), "what": what, **{k: v for k, v in where.items() if v}})
 
     for section, path, title in _pages():
         k = by_page.get(path, f"page:{Path(path).stem}")
@@ -155,8 +155,7 @@ _TITLES = {"page": "Pages", "feature": "Features without a page of their own", "
 
 def render_md(entries: list) -> str:
     lines = ["# SPADE map", "",
-             "Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. The Spanish names (es) come from",
-             "`configs/assistant_synonyms.yaml`. Everything SPADE produces is simulated.", ""]
+             "Generated from the code. Names (es): `configs/assistant_synonyms.yaml`. All simulated.", ""]
     for kind in KINDS:
         rows = [e for e in entries if e["kind"] == kind]
         lines += [f"## {_TITLES[kind]}", ""]
