@@ -232,8 +232,7 @@ class SCMLSystem(PhysicalSystem, RandomComponent):
                 motor_state, u_in, state[self._omega_ode_idx]
             ).ravel()
 
-        # a copy: SciPy's explicit solvers keep a reference to the returned derivative (S-26)
-        return self._system_eq_placeholder.copy()
+        return self._system_eq_placeholder
 
     def _system_jacobian(self, t, state, u_in, **__):
         motor_state = state[self._motor_ode_idx]

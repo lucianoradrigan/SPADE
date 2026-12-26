@@ -21,8 +21,6 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 
 ## Fixed
 
-- **S-26:** SPADE's RK45 reference is now as accurate as its tolerance says, and faster. The default solvers do not
-  change.
 - **AI-N87:** the app sends nothing outside the computer by itself. The tab icon is a local file, Streamlit's usage
   statistics are off, and the video players of the Overview load only when you turn them on.
 
@@ -47,4 +45,6 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - `board_map.h` holds placeholders: no power stage is defined.
 - The stock motor is a 330 V, 400 A traction motor from the literature, not a bench motor. Inertia, friction and
   thermal values are assumed; temperatures are uncalibrated.
+- **S-26 (Low, open):** SPADE's reference integration with `ScipySolveIvpSolver` is less accurate than its tolerance
+  suggests (up to 3.4e-5 NRMS). GEM has the same defect. No default uses it.
 - The assistant explains the new page but cannot drive it.
