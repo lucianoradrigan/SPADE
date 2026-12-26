@@ -110,6 +110,11 @@ class FocController:
         self.torque_ref = torque
         self.i_d_ref, self.i_q_ref = self.references(torque)
 
+    def voltage_dq(self, e_d, e_q, i_d, i_q, omega_e):
+        """Current PI with decoupling, before the residual and the limit."""
+        p = self.par
+        return p.kp_d * e_d + self.int_d - omega_e * p.l_q * i_q, p.kp_q * e_q + self.int_q + omega_e * (p.l_d * i_d + p.psi_p)
+
     def step(self, m: Measured, omega_ref, i_ref=None):
         if not isinstance(m, Measured):
             raise TypeError("the controller only accepts the measured part of the twin's output")
@@ -127,8 +132,7 @@ class FocController:
         omega_e = p.pole_pairs * m.omega_rad_s
         e_d, e_q = self.i_d_ref - i_d, self.i_q_ref - i_q
         v_max = m.v_dc_v / SQRT3
-        u_d = p.kp_d * e_d + self.int_d - omega_e * p.l_q * i_q
-        u_q = p.kp_q * e_q + self.int_q + omega_e * (p.l_d * i_d + p.psi_p)
+        u_d, u_q = self.voltage_dq(e_d, e_q, i_d, i_q, omega_e)
         if self.residual is not None:
             du_d, du_q = self.residual(e_d, e_q, i_d, i_q, omega_e, m.v_dc_v)
             u_d, u_q = u_d + du_d * v_max, u_q + du_q * v_max

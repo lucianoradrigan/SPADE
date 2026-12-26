@@ -47,7 +47,8 @@ def run_group(profile, cond: Conditions, make_controller, window_s: float = 0.05
     out = plant.reset(profile, cond)
     peak, bad = np.zeros(n), np.zeros(n, dtype=bool)
     s_err, s_iq, s_iq2, s_i2 = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
-    track, sat = np.zeros(n), np.zeros(n)
+    track, sat, s_dip = np.zeros(n), np.zeros(n), np.zeros(n)
+    first_load = np.minimum(np.round(cond.column("t_load_s") / PERIOD_S).astype(int), last - 1)
     refs = np.zeros((2, steps, n), dtype=np.float32) if record_refs else None
     with np.errstate(over="ignore", invalid="ignore"):
         for k in range(steps):
@@ -63,6 +64,7 @@ def run_group(profile, cond: Conditions, make_controller, window_s: float = 0.05
             i2 = t.i_d_a**2 + t.i_q_a**2
             bad |= live & ~(np.isfinite(i2) & np.isfinite(t.omega_rad_s))
             peak = np.where(live, np.fmax(peak, i2), peak)
+            s_dip += (live & (k >= first_load)) * (cond.omega_ref_rad_s - t.omega_rad_s) ** 2
             steady = live & (k + 1 > last - win)
             if steady.any():
                 s_err += steady * np.abs(cond.omega_ref_rad_s - t.omega_rad_s)
@@ -72,7 +74,8 @@ def run_group(profile, cond: Conditions, make_controller, window_s: float = 0.05
             if progress is not None and k % 500 == 0:
                 progress(k / steps)
     res = {"peak_a": np.sqrt(peak), "bad": bad | ~np.isfinite(peak), "speed_error_rad_s": s_err / win, "ripple_a": np.sqrt(np.maximum(s_iq2 / win - (s_iq / win) ** 2, 0.0)),
-           "i_steady_a": np.sqrt(s_i2 / win), "tracking_rms_a": np.sqrt(track / last), "saturated_frac": sat / last}
+           "i_steady_a": np.sqrt(s_i2 / win), "tracking_rms_a": np.sqrt(track / last), "saturated_frac": sat / last,
+           "speed_rms_after_load_rad_s": np.sqrt(s_dip / (last - first_load))}
     si = profile.si()
     res["winding_c"] = thermal.winding_after(si, np.broadcast_to(cond.plant.get("r_s", si["r_s"]), (n,)), res["i_steady_a"], profile.cycle.get("duration_s", 60.0))
     if record_refs:
