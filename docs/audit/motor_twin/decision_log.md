@@ -57,3 +57,16 @@ One entry per technical decision: date, options, choice and reason. Luciano's de
 - **Why new synonyms could not fix it.** The rule reads the page's title, not its synonyms, and the title is fixed by D11.
 - **Change.** A new optional field `vague_name: false` in the new entry of `assistant_synonyms.yaml`. The page is found by its name and is not offered for a request that only says "motor". Every existing entry behaves as before; no threshold changed.
 - **Also.** The map must stay under 20,000 characters (existing test): the texts of the new entries are short and two lines of the map's preamble became one. The page has no entry in `configs/examples.yaml`: that file only accepts scenarios of the registered plants, or guides of registered features; the page's steps are in the map.
+
+## L21 — Self-review on closing MT6 and MT10 (2026-12-26)
+
+Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `experiments/motor_twin`:
+
+| Question | Answer |
+|---|---|
+| Does a controller or the detector receive a true value? | No. `out.true` is read only by metrics (`experiment`, `sweep`, `sil`, `gate`) and by the training losses and rewards (`diff_policy`, `rl_attempt`, `distill`), which do not exist at run time |
+| Was `test` used more than once per controller? | No. The scripts refuse a second run and refuse uncommitted code. The designed FOC used it in MT4; its stored result is reused, not repeated |
+| Is there a number without a command? | No: every report under `docs/audit/motor_twin/` names its command |
+| Is anything that was not executed shown as `pass`? | No. M3 and everything that needs a board is `not_executed`, and the bring-up verdict cannot be `GO` |
+| Is there an approval file, or a `RUN` mode? | No |
+| Were `sim/`, `datagen/`, `control/`, `ai/` or `pyproject.toml` changed? | No: `git diff bfc15dc` is empty for them |

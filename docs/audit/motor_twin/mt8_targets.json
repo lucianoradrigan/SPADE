@@ -1,0 +1,123 @@
+{
+ "task": "mt8_targets",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.mt8_targets <artifact folder>",
+ "commit": "0ccb7de+uncommitted",
+ "written": "2026-12-26T17:20:56+00:00",
+ "artifact": "foc-8d02a52baf63",
+ "results": {
+  "c2000": {
+   "host": "max_duty_error=0.000e+00 enable_mismatches=0",
+   "ok": true,
+   "flash_bytes": {
+    "replay": 129810,
+    "dryrun": 27320
+   },
+   "ram_bytes": {
+    "replay": 2702,
+    "dryrun": 2862
+   },
+   "warnings": []
+  },
+  "rpi5": {
+   "ok": true,
+   "worst": 0.0,
+   "aarch64": "not executed: this machine has no arm64 containers"
+  }
+ },
+ "levels": {
+  "c2000": {
+   "target": "c2000",
+   "level": "Cross-compiled",
+   "steps": [
+    {
+     "level": "Described",
+     "ok": true,
+     "reason": "board card"
+    },
+    {
+     "level": "Host-tested",
+     "ok": true,
+     "reason": "replay on the PC: largest duty error 0.000e+00",
+     "evidence": "c2000_host_tested.json"
+    },
+    {
+     "level": "Cross-compiled",
+     "ok": true,
+     "reason": "cl2000 builds and links replay and dryrun; flash 27,320 B, RAM 2,862 B in dryrun",
+     "evidence": "c2000_cross_compiled.json"
+    },
+    {
+     "level": "Board-measured",
+     "ok": false,
+     "reason": "not executed",
+     "evidence": null
+    }
+   ]
+  },
+  "esp32s3": {
+   "target": "esp32s3",
+   "level": "Described",
+   "steps": [
+    {
+     "level": "Described",
+     "ok": true,
+     "reason": "board card"
+    },
+    {
+     "level": "Host-tested",
+     "ok": false,
+     "reason": "not executed",
+     "evidence": null
+    },
+    {
+     "level": "Cross-compiled",
+     "ok": false,
+     "reason": "not executed",
+     "evidence": null
+    },
+    {
+     "level": "Emulated",
+     "ok": false,
+     "reason": "not executed",
+     "evidence": null
+    },
+    {
+     "level": "Board-measured",
+     "ok": false,
+     "reason": "not executed",
+     "evidence": null
+    }
+   ]
+  },
+  "rpi5": {
+   "target": "rpi5",
+   "level": "Host-tested",
+   "steps": [
+    {
+     "level": "Described",
+     "ok": true,
+     "reason": "board card"
+    },
+    {
+     "level": "Host-tested",
+     "ok": true,
+     "reason": "supervisor self-test and core replay on a PC: largest duty error 0.0e+00",
+     "evidence": "rpi5_host_tested.json"
+    },
+    {
+     "level": "Cross-compiled",
+     "ok": false,
+     "reason": "not executed",
+     "evidence": null
+    },
+    {
+     "level": "Board-measured",
+     "ok": false,
+     "reason": "not executed",
+     "evidence": null
+    }
+   ]
+  }
+ }
+}

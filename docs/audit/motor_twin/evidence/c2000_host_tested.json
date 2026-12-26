@@ -1,0 +1,12 @@
+{
+ "target": "c2000",
+ "level": "Host-tested",
+ "pass": true,
+ "label": "SIMULATED",
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "commit": "0ccb7de",
+ "written_utc": "2026-12-26T17:20:52+00:00",
+ "command": "python -m experiments.motor_twin.mt8_targets <artifact folder>",
+ "summary": "replay on the PC: largest duty error 0.000e+00",
+ "output": "artifact=foc-8d02a52baf63 steps=2000 max_duty_error=0.000e+00 enable_mismatches=0 mode=0"
+}

@@ -1,0 +1,550 @@
+******************************************************************************
+             TMS320C2000 Linker Unix v25.11.1                  
+******************************************************************************
+>> Linked Sat Dec 26 14:20:56 2026
+
+OUTPUT FILE NAME:   <build/dryrun.out>
+ENTRY POINT SYMBOL: "code_start"  address: 00080000
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+PAGE 0:
+  RAMM0                 00000123   000002dd  00000000  000002dd  RWIX
+  RAMLS0                00008000   00002800  00000128  000026d8  RWIX
+  BEGIN                 00080000   00000002  00000002  00000000  RWIX
+  FLASHB                00082000   00002000  0000001e  00001fe2  RWIX
+  FLASHCDE              00084000   0000c000  00002e76  0000918a  RWIX
+  FLASHDATA             00090000   00028000  000006c6  0002793a  RWIX
+  RESET                 003fffc0   00000002  00000000  00000002  RWIX
+
+PAGE 1:
+  BOOT_RSVD             00000002   00000121  00000000  00000121  RWIX
+  RAMM1                 00000400   000003f8  00000380  00000078  RWIX
+  RAMLS5                0000a800   00000800  00000000  00000800  RWIX
+  RAMD0                 0000b000   00001000  000000ef  00000f11  RWIX
+  ARENA                 0000c000   0000fff8  00000000  0000fff8  RWIX
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+codestart 
+*          0    00080000    00000002     
+                  00080000    00000002     F2837xD_CodeStartBranch.obj (codestart)
+
+.cinit     0    00082000    0000001e     
+                  00082000    0000000c     (.cinit..data.load) [load image, compression = lzss]
+                  0008200c    00000006     (__TI_handler_table)
+                  00082012    00000004     (.cinit..bss.load) [load image, compression = zero_init]
+                  00082016    00000008     (__TI_cinit_table)
+
+.init_array 
+*          0    00082000    00000000     UNINITIALIZED
+
+.text      0    00084128    00002d4e     
+                  00084128    000005ae     spade_detect.obj (.text)
+                  000846d6    000004f9     spade_nn.obj (.text)
+                  00084bcf    000004a7     spade_ctrl.obj (.text)
+                  00085076    0000038c     rts2800_fpu32_eabi.lib : e_powf.c.obj (.text)
+                  00085402    0000032f     spade_safety.obj (.text)
+                  00085731    0000032c     device.obj (.text)
+                  00085a5d    00000001     rts2800_fpu32_eabi.lib : startup.c.obj (.text)
+                  00085a5e    000002c7     main_dryrun.obj (.text)
+                  00085d25    00000209     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_setClock)
+                  00085f2e    0000014f     main_dryrun.obj (.text:retain)
+                  0008607d    0000011c     rts2800_fpu32_eabi.lib : e_expf.c.obj (.text)
+                  00086199    00000111     board.obj (.text)
+                  000862aa    000000de     rts2800_fpu32_eabi.lib : e_sqrt.c.obj (.text)
+                  00086388    0000009c                            : fd_add28.asm.obj (.text)
+                  00086424    00000090     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_selectXTAL)
+                  000864b4    0000008b     rts2800_fpu32_eabi.lib : fd_div28.asm.obj (.text)
+                  0008653f    00000088                            : fs_div28.asm.obj (.text)
+                  000865c7    00000083                            : fd_mpy28.asm.obj (.text)
+                  0008664a    0000006f     driverlib_eabi.lib : adc.obj (.text:ADC_setINLTrim)
+                  000866b9    00000068                        : sysctl.obj (.text:SysCtl_getDeviceParametric)
+                  00086721    00000060                        : adc.obj (.text:ADC_setOffsetTrim)
+                  00086781    00000058     rts2800_fpu32_eabi.lib : s_scalbnf.c.obj (.text)
+                  000867d9    00000052     driverlib_eabi.lib : gpio.obj (.text:GPIO_setPadConfig)
+                  0008682b    00000048                        : sysctl.obj (.text:SysCtl_selectOscSource)
+                  00086873    00000045                        : sci.obj (.text:SCI_clearInterruptStatus)
+                  000868b8    0000003e                        : sci.obj (.text:SCI_setConfig)
+                  000868f6    0000003d                        : interrupt.obj (.text:Interrupt_initModule)
+                  00086933    00000037                        : gpio.obj (.text:GPIO_setControllerCore)
+                  0008696a    00000037                        : gpio.obj (.text:GPIO_setPinConfig)
+                  000869a1    00000037                        : gpio.obj (.text:GPIO_setQualificationMode)
+                  000869d8    00000037                        : interrupt.obj (.text:Interrupt_enable)
+                  00086a0f    00000031                        : gpio.obj (.text:GPIO_setDirectionMode)
+                  00086a40    0000002f                        : adc.obj (.text:ADC_setMode)
+                  00086a6f    0000002f                        : xbar.obj (.text:XBAR_setEPWMMuxConfig)
+                  00086a9e    0000002e     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  00086acc    0000002b                            : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  00086af7    0000002a                            : fd_cmp28.asm.obj (.text)
+                  00086b21    00000029                            : exit.c.obj (.text)
+                  00086b4a    00000028     driverlib_eabi.lib : sysctl.obj (.text:CPUTimer_selectClockSource)
+                  00086b72    00000027     rts2800_fpu32_eabi.lib : e_sqrtf.c.obj (.text)
+                  00086b99    00000026     driverlib_eabi.lib : flash.obj (.text:Flash_setBankPowerUpDelay)
+                  00086bbf    00000023     rts2800_fpu32_eabi.lib : fd_tofsfpu32.asm.obj (.text)
+                  00086be2    00000020                            : memcpy.c.obj (.text)
+                  00086c02    0000001f     driverlib_eabi.lib : sysctl.obj (.text:CPUTimer_getTimerOverflowStatus)
+                  00086c21    0000001e                        : interrupt.obj (.text:Interrupt_initVectorTable)
+                  00086c3f    0000001c     rts2800_fpu32_eabi.lib : fs_tofdfpu32.asm.obj (.text)
+                  00086c5b    0000001c                            : l_tofd28.asm.obj (.text)
+                  00086c77    0000001b     driverlib_eabi.lib : adc.obj (.text:ADC_isBaseValid)
+                  00086c92    0000001b                        : sci.obj (.text:SCI_isBaseValid)
+                  00086cad    0000001a                        : sysctl.obj (.text:CPUTimer_startTimer)
+                  00086cc7    00000018                        : sci.obj (.text:SCI_disableModule)
+                  00086cdf    00000018                        : sci.obj (.text:SCI_performSoftwareReset)
+                  00086cf7    00000017                        : sysctl.obj (.text:CPUTimer_isBaseValid)
+                  00086d0e    00000017     rts2800_fpu32_eabi.lib : boot28.asm.obj (.text)
+                  00086d25    00000016     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_defaultHandler)
+                  00086d3b    00000014                        : sysctl.obj (.text:CPUTimer_stopTimer)
+                  00086d4f    00000013                        : sci.obj (.text:SCI_enableModule)
+                  00086d62    00000012                        : sysctl.obj (.text:CPUTimer_clearOverflowFlag)
+                  00086d74    00000012                        : sysctl.obj (.text:CPUTimer_disableInterrupt)
+                  00086d86    00000012     rts2800_fpu32_eabi.lib : args_main.c.obj (.text)
+                  00086d98    00000011     driverlib_eabi.lib : sysctl.obj (.text:CPUTimer_setPeriod)
+                  00086da9    00000011     rts2800_fpu32_eabi.lib : s_copysignf.c.obj (.text)
+                  00086dba    00000010     driverlib_eabi.lib : flash.obj (.text:Flash_isCtrlBaseValid)
+                  00086dca    00000010                        : flash.obj (.text:Flash_isECCBaseValid)
+                  00086dda    0000000f                        : sysctl.obj (.text:SysCtl_pollCpuTimer)
+                  00086de9    0000000e                        : gpio.obj (.text:GPIO_isPinValid)
+                  00086df7    0000000e     rts2800_fpu32_eabi.lib : fd_sub28.asm.obj (.text)
+                  00086e05    0000000d     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_disableGlobal)
+                  00086e12    0000000d                        : interrupt.obj (.text:Interrupt_enableGlobal)
+                  00086e1f    0000000d     rts2800_fpu32_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  00086e2c    0000000b     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_isMCDClockFailureDetected)
+                  00086e37    0000000a                        : interrupt.obj (.text:Interrupt_illegalOperationHandler)
+                  00086e41    0000000a                        : interrupt.obj (.text:Interrupt_nmiHandler)
+                  00086e4b    00000009                        : sysctl.obj (.text:SysCtl_serviceWatchdog)
+                  00086e54    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
+                  00086e5d    00000008     F2837xD_CodeStartBranch.obj (.text)
+                  00086e65    00000008     rts2800_fpu32_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none)
+                  00086e6d    00000007     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_resetMCD)
+                  00086e74    00000002     rts2800_fpu32_eabi.lib : pre_init.c.obj (.text)
+
+.const     0    00090000    000006c6     
+                  00090000    000002de     spade_params.obj (.const)
+                  000902de    000000c2     driverlib_eabi.lib : sysctl.obj (.const:.string)
+                  000903a0    000000bf                        : flash.obj (.const:.string)
+                  0009045f    00000001     --HOLE-- [fill = 0]
+                  00090460    000000bc                        : gpio.obj (.const:.string)
+                  0009051c    000000bb                        : sci.obj (.const:.string)
+                  000905d7    00000001     --HOLE-- [fill = 0]
+                  000905d8    0000005d                        : adc.obj (.const:.string)
+                  00090635    00000001     --HOLE-- [fill = 0]
+                  00090636    00000059     main_dryrun.obj (.const:.string)
+                  0009068f    00000001     --HOLE-- [fill = 0]
+                  00090690    0000000c     rts2800_fpu32_eabi.lib : e_sqrt.c.obj (.const)
+                  0009069c    00000006     main_dryrun.obj (.const:base$1)
+                  000906a2    00000006     main_dryrun.obj (.const:cmpss_base)
+                  000906a8    00000006     main_dryrun.obj (.const:pwm_base)
+                  000906ae    00000004     rts2800_fpu32_eabi.lib : e_powf.c.obj (.const:bp)
+                  000906b2    00000004                            : e_powf.c.obj (.const:dp_h)
+                  000906b6    00000004                            : e_powf.c.obj (.const:dp_l)
+                  000906ba    00000004                            : e_expf.c.obj (.const:halF)
+                  000906be    00000004                            : e_expf.c.obj (.const:ln2HI)
+                  000906c2    00000004                            : e_expf.c.obj (.const:ln2LO)
+
+.reset     0    003fffc0    00000000     DSECT
+
+.stack     1    00000400    00000380     UNINITIALIZED
+                  00000400    00000380     --HOLE--
+
+.bss       1    0000b000    000000da     UNINITIALIZED
+                  0000b000    000000da     main_dryrun.obj (.bss)
+
+.data      1    0000b0da    00000015     UNINITIALIZED
+                  0000b0da    00000006     device.obj (.data)
+                  0000b0e0    00000006     rts2800_fpu32_eabi.lib : exit.c.obj (.data)
+                  0000b0e6    00000004     main_dryrun.obj (.data)
+                  0000b0ea    00000002     rts2800_fpu32_eabi.lib : _lock.c.obj (.data:_lock)
+                  0000b0ec    00000002                            : _lock.c.obj (.data:_unlock)
+                  0000b0ee    00000001                            : errno.c.obj (.data)
+
+.TI.ramfunc 
+*          0    00084000    00000128     RUN ADDR = 00008000
+                  00084000    00000043     driverlib_eabi.lib : flash.obj (.TI.ramfunc:Flash_initModule)
+                  00084043    0000002c                        : flash.obj (.TI.ramfunc:Flash_setBankPowerMode)
+                  0008406f    00000024                        : flash.obj (.TI.ramfunc:Flash_setWaitstates)
+                  00084093    0000001d                        : flash.obj (.TI.ramfunc:Flash_setPumpPowerMode)
+                  000840b0    00000018                        : flash.obj (.TI.ramfunc:Flash_disableCache)
+                  000840c8    00000018                        : flash.obj (.TI.ramfunc:Flash_disablePrefetch)
+                  000840e0    00000017                        : flash.obj (.TI.ramfunc:Flash_enableCache)
+                  000840f7    00000017                        : flash.obj (.TI.ramfunc:Flash_enablePrefetch)
+                  0008410e    00000016                        : flash.obj (.TI.ramfunc:Flash_enableECC)
+                  00084124    00000004                        : sysctl.obj (.TI.ramfunc)
+
+MODULE SUMMARY
+
+       Module                        code    ro data   rw data
+       ------                        ----    -------   -------
+    build/dryrun/
+       spade_detect.obj              1454    0         0      
+       main_dryrun.obj               1046    107       222    
+       spade_nn.obj                  1273    0         0      
+       spade_ctrl.obj                1191    0         0      
+       device.obj                    812     0         6      
+       spade_safety.obj              815     0         0      
+       spade_params.obj              0       734       0      
+       board.obj                     273     0         0      
+       F2837xD_CodeStartBranch.obj   10      0         0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        6874    841       228    
+                                                              
+    ~/ti/src/c2000ware-core-sdk/driverlib/f2837xd/driverlib/ccs/Debug/driverlib_eabi.lib
+       sysctl.obj                    1084    194       0      
+       flash.obj                     654     191       0      
+       gpio.obj                      310     188       0      
+       sci.obj                       225     187       0      
+       adc.obj                       281     93        0      
+       interrupt.obj                 214     0         0      
+       xbar.obj                      47      0         0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        2815    853       0      
+                                                              
+    ~/ti/ti-cgt-c2000_25.11.1.LTS/lib/rts2800_fpu32_eabi.lib
+       e_powf.c.obj                  908     12        0      
+       e_expf.c.obj                  284     12        0      
+       e_sqrt.c.obj                  222     12        0      
+       fd_add28.asm.obj              156     0         0      
+       fd_div28.asm.obj              139     0         0      
+       fs_div28.asm.obj              136     0         0      
+       fd_mpy28.asm.obj              131     0         0      
+       s_scalbnf.c.obj               88      0         0      
+       exit.c.obj                    41      0         6      
+       copy_decompress_lzss.c.obj    46      0         0      
+       autoinit.c.obj                43      0         0      
+       fd_cmp28.asm.obj              42      0         0      
+       e_sqrtf.c.obj                 39      0         0      
+       fd_tofsfpu32.asm.obj          35      0         0      
+       memcpy.c.obj                  32      0         0      
+       fs_tofdfpu32.asm.obj          28      0         0      
+       l_tofd28.asm.obj              28      0         0      
+       boot28.asm.obj                23      0         0      
+       args_main.c.obj               18      0         0      
+       s_copysignf.c.obj             17      0         0      
+       fd_sub28.asm.obj              14      0         0      
+       _lock.c.obj                   9       0         4      
+       copy_zero_init.c.obj          13      0         0      
+       copy_decompress_none.c.obj    8       0         0      
+       pre_init.c.obj                2       0         0      
+       errno.c.obj                   0       0         1      
+       startup.c.obj                 1       0         0      
+    +--+-----------------------------+-------+---------+---------+
+       Total:                        2503    36        11     
+                                                              
+       Stack:                        0       0         896    
+       Linker Generated:             0       30        0      
+    +--+-----------------------------+-------+---------+---------+
+       Grand Total:                  12192   1760      1135   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 00082016 records: 2, size/record: 4, table size: 8
+	.data: load addr=00082000, load size=0000000c bytes, run addr=0000b0da, run size=00000015 bytes, compression=lzss
+	.bss: load addr=00082012, load size=00000004 bytes, run addr=0000b000, run size=000000da bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 0008200c records: 3, size/record: 2, table size: 6
+	index: 0, handler: __TI_zero_init
+	index: 1, handler: __TI_decompress_lzss
+	index: 2, handler: __TI_decompress_none
+
+
+GLOBAL DATA SYMBOLS: SORTED BY DATA PAGE
+
+address     data page           name
+--------    ----------------    ----
+00000400      10 (00000400)     __stack
+
+0000b0da     2c3 (0000b0c0)     Example_Result
+0000b0dc     2c3 (0000b0c0)     Example_PassCount
+0000b0de     2c3 (0000b0c0)     Example_Fail
+0000b0e0     2c3 (0000b0c0)     __TI_enable_exit_profile_output
+0000b0e2     2c3 (0000b0c0)     __TI_cleanup_ptr
+0000b0e4     2c3 (0000b0c0)     __TI_dtors_ptr
+0000b0ea     2c3 (0000b0c0)     _lock
+0000b0ec     2c3 (0000b0c0)     _unlock
+0000b0ee     2c3 (0000b0c0)     errno
+
+00090000    2400 (00090000)     spade_det_cfg
+
+00090080    2402 (00090080)     spade_params
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+page  address   name                                     
+----  -------   ----                                     
+0     0008664a  ADC_setINLTrim                           
+0     00086a40  ADC_setMode                              
+0     00086721  ADC_setOffsetTrim                        
+0     00086b21  C$$EXIT                                  
+0     000858ed  Device_bootCPU2                          
+0     0008579d  Device_configureTMXAnalogTrim            
+0     000857d0  Device_enableAllPeripherals              
+0     0008576f  Device_enableUnbondedGPIOPullups         
+0     00085752  Device_enableUnbondedGPIOPullupsFor100Pin
+0     0008573f  Device_enableUnbondedGPIOPullupsFor176Pin
+0     000858ae  Device_init                              
+0     0008577f  Device_initGPIO                          
+1     0000b0de  Example_Fail                             
+1     0000b0dc  Example_PassCount                        
+1     0000b0da  Example_Result                           
+0     0008573e  Example_done                             
+0     00085739  Example_setResultFail                    
+0     00085734  Example_setResultPass                    
+0     00008000  Flash_initModule                         
+0     00086933  GPIO_setControllerCore                   
+0     00086a0f  GPIO_setDirectionMode                    
+0     000867d9  GPIO_setPadConfig                        
+0     0008696a  GPIO_setPinConfig                        
+0     000869a1  GPIO_setQualificationMode                
+0     00086d25  Interrupt_defaultHandler                 
+0     000869d8  Interrupt_enable                         
+0     00086e37  Interrupt_illegalOperationHandler        
+0     000868f6  Interrupt_initModule                     
+0     00086c21  Interrupt_initVectorTable                
+0     00086e41  Interrupt_nmiHandler                     
+0     00084128  RamfuncsLoadEnd                          
+abs   00000128  RamfuncsLoadSize                         
+0     00084000  RamfuncsLoadStart                        
+0     00008128  RamfuncsRunEnd                           
+abs   00000128  RamfuncsRunSize                          
+0     00008000  RamfuncsRunStart                         
+0     00086873  SCI_clearInterruptStatus                 
+0     000868b8  SCI_setConfig                            
+0     00008124  SysCtl_delay                             
+0     000866b9  SysCtl_getDeviceParametric               
+0     0008682b  SysCtl_selectOscSource                   
+0     00086424  SysCtl_selectXTAL                        
+0     00085d25  SysCtl_setClock                          
+0     00086a6f  XBAR_setEPWMMuxConfig                    
+0     00082016  __TI_CINIT_Base                          
+0     0008201e  __TI_CINIT_Limit                         
+0     0008201e  __TI_CINIT_Warm                          
+0     0008200c  __TI_Handler_Table_Base                  
+0     00082012  __TI_Handler_Table_Limit                 
+1     00000780  __TI_STACK_END                           
+abs   00000380  __TI_STACK_SIZE                          
+0     00086acc  __TI_auto_init_nobinit_nopinit           
+1     0000b0e2  __TI_cleanup_ptr                         
+0     00086a9e  __TI_decompress_lzss                     
+0     00086e65  __TI_decompress_none                     
+1     0000b0e4  __TI_dtors_ptr                           
+1     0000b0e0  __TI_enable_exit_profile_output          
+abs   ffffffff  __TI_pprof_out_hndl                      
+abs   ffffffff  __TI_prof_data_size                      
+abs   ffffffff  __TI_prof_data_start                     
+0     00086e1f  __TI_zero_init_nomemset                  
+0     00086388  __c28xabi_addd                           
+0     00086af7  __c28xabi_cmpd                           
+0     000864b4  __c28xabi_divd                           
+0     0008653f  __c28xabi_divf                           
+0     00086bbf  __c28xabi_dtof                           
+0     00086c3f  __c28xabi_ftod                           
+0     00086c5b  __c28xabi_ltod                           
+0     000865c7  __c28xabi_mpyd                           
+0     00086df7  __c28xabi_subd                           
+abs   ffffffff  __c_args__                               
+0     00085731  __error__                                
+1     00000400  __stack                                  
+0     00086d86  _args_main                               
+0     00086d0e  _c_int00                                 
+1     0000b0ea  _lock                                    
+0     00086e5c  _nop                                     
+0     00086e58  _register_lock                           
+0     00086e54  _register_unlock                         
+0     00085a5d  _system_post_cinit                       
+0     00086e74  _system_pre_init                         
+1     0000b0ec  _unlock                                  
+0     00086b21  abort                                    
+0     0008629b  board_init                               
+0     00080000  code_start                               
+0     00085f2e  control_isr                              
+0     00086da9  copysignf                                
+1     0000b0ee  errno                                    
+0     00086b23  exit                                     
+0     0008607d  expf                                     
+0     00086781  ldexpf                                   
+0     00085c25  main                                     
+0     00086be2  memcpy                                   
+0     00085076  powf                                     
+0     00086781  scalbnf                                  
+0     00086201  sci_init                                 
+0     000861c9  sci_puts                                 
+0     00086199  sci_putu                                 
+0     00084bbc  spade_add                                
+0     00084b82  spade_batchnorm                          
+0     0008504d  spade_ctrl_init                          
+0     00085026  spade_ctrl_step                          
+0     00084f2c  spade_ctrl_step_current                  
+0     00084ae2  spade_decide                             
+0     00084aab  spade_dense                              
+0     00090000  spade_det_cfg                            
+0     00084675  spade_detect_init                        
+0     00084483  spade_detect_window                      
+0     00084455  spade_duty_to_ab                         
+0     00084a01  spade_gap1d                              
+0     00085402  spade_is_finite                          
+0     0008498c  spade_maxpool1d                          
+0     00084943  spade_mul                                
+0     00084771  spade_normalize                          
+0     00090080  spade_params                             
+0     00084761  spade_relu                               
+0     00084438  spade_resid_init                         
+0     000841e6  spade_resid_step                         
+0     00085725  spade_safety_enable                      
+0     000856ef  spade_safety_init                        
+0     000855d7  spade_safety_step                        
+0     00084741  spade_sigmoid                            
+0     000846d6  spade_softmax                            
+0     00084c32  spade_speed_est_init                     
+0     00084c03  spade_speed_est_step                     
+0     000862aa  sqrt                                     
+0     00086b72  sqrtf                                    
+0     000862aa  sqrtl                                    
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+page  address   name                                     
+----  -------   ----                                     
+0     00008000  Flash_initModule                         
+0     00008000  RamfuncsRunStart                         
+0     00008124  SysCtl_delay                             
+0     00008128  RamfuncsRunEnd                           
+0     00080000  code_start                               
+0     0008200c  __TI_Handler_Table_Base                  
+0     00082012  __TI_Handler_Table_Limit                 
+0     00082016  __TI_CINIT_Base                          
+0     0008201e  __TI_CINIT_Limit                         
+0     0008201e  __TI_CINIT_Warm                          
+0     00084000  RamfuncsLoadStart                        
+0     00084128  RamfuncsLoadEnd                          
+0     000841e6  spade_resid_step                         
+0     00084438  spade_resid_init                         
+0     00084455  spade_duty_to_ab                         
+0     00084483  spade_detect_window                      
+0     00084675  spade_detect_init                        
+0     000846d6  spade_softmax                            
+0     00084741  spade_sigmoid                            
+0     00084761  spade_relu                               
+0     00084771  spade_normalize                          
+0     00084943  spade_mul                                
+0     0008498c  spade_maxpool1d                          
+0     00084a01  spade_gap1d                              
+0     00084aab  spade_dense                              
+0     00084ae2  spade_decide                             
+0     00084b82  spade_batchnorm                          
+0     00084bbc  spade_add                                
+0     00084c03  spade_speed_est_step                     
+0     00084c32  spade_speed_est_init                     
+0     00084f2c  spade_ctrl_step_current                  
+0     00085026  spade_ctrl_step                          
+0     0008504d  spade_ctrl_init                          
+0     00085076  powf                                     
+0     00085402  spade_is_finite                          
+0     000855d7  spade_safety_step                        
+0     000856ef  spade_safety_init                        
+0     00085725  spade_safety_enable                      
+0     00085731  __error__                                
+0     00085734  Example_setResultPass                    
+0     00085739  Example_setResultFail                    
+0     0008573e  Example_done                             
+0     0008573f  Device_enableUnbondedGPIOPullupsFor176Pin
+0     00085752  Device_enableUnbondedGPIOPullupsFor100Pin
+0     0008576f  Device_enableUnbondedGPIOPullups         
+0     0008577f  Device_initGPIO                          
+0     0008579d  Device_configureTMXAnalogTrim            
+0     000857d0  Device_enableAllPeripherals              
+0     000858ae  Device_init                              
+0     000858ed  Device_bootCPU2                          
+0     00085a5d  _system_post_cinit                       
+0     00085c25  main                                     
+0     00085d25  SysCtl_setClock                          
+0     00085f2e  control_isr                              
+0     0008607d  expf                                     
+0     00086199  sci_putu                                 
+0     000861c9  sci_puts                                 
+0     00086201  sci_init                                 
+0     0008629b  board_init                               
+0     000862aa  sqrt                                     
+0     000862aa  sqrtl                                    
+0     00086388  __c28xabi_addd                           
+0     00086424  SysCtl_selectXTAL                        
+0     000864b4  __c28xabi_divd                           
+0     0008653f  __c28xabi_divf                           
+0     000865c7  __c28xabi_mpyd                           
+0     0008664a  ADC_setINLTrim                           
+0     000866b9  SysCtl_getDeviceParametric               
+0     00086721  ADC_setOffsetTrim                        
+0     00086781  ldexpf                                   
+0     00086781  scalbnf                                  
+0     000867d9  GPIO_setPadConfig                        
+0     0008682b  SysCtl_selectOscSource                   
+0     00086873  SCI_clearInterruptStatus                 
+0     000868b8  SCI_setConfig                            
+0     000868f6  Interrupt_initModule                     
+0     00086933  GPIO_setControllerCore                   
+0     0008696a  GPIO_setPinConfig                        
+0     000869a1  GPIO_setQualificationMode                
+0     000869d8  Interrupt_enable                         
+0     00086a0f  GPIO_setDirectionMode                    
+0     00086a40  ADC_setMode                              
+0     00086a6f  XBAR_setEPWMMuxConfig                    
+0     00086a9e  __TI_decompress_lzss                     
+0     00086acc  __TI_auto_init_nobinit_nopinit           
+0     00086af7  __c28xabi_cmpd                           
+0     00086b21  C$$EXIT                                  
+0     00086b21  abort                                    
+0     00086b23  exit                                     
+0     00086b72  sqrtf                                    
+0     00086bbf  __c28xabi_dtof                           
+0     00086be2  memcpy                                   
+0     00086c21  Interrupt_initVectorTable                
+0     00086c3f  __c28xabi_ftod                           
+0     00086c5b  __c28xabi_ltod                           
+0     00086d0e  _c_int00                                 
+0     00086d25  Interrupt_defaultHandler                 
+0     00086d86  _args_main                               
+0     00086da9  copysignf                                
+0     00086df7  __c28xabi_subd                           
+0     00086e1f  __TI_zero_init_nomemset                  
+0     00086e37  Interrupt_illegalOperationHandler        
+0     00086e41  Interrupt_nmiHandler                     
+0     00086e54  _register_unlock                         
+0     00086e58  _register_lock                           
+0     00086e5c  _nop                                     
+0     00086e65  __TI_decompress_none                     
+0     00086e74  _system_pre_init                         
+0     00090000  spade_det_cfg                            
+0     00090080  spade_params                             
+1     00000400  __stack                                  
+1     00000780  __TI_STACK_END                           
+1     0000b0da  Example_Result                           
+1     0000b0dc  Example_PassCount                        
+1     0000b0de  Example_Fail                             
+1     0000b0e0  __TI_enable_exit_profile_output          
+1     0000b0e2  __TI_cleanup_ptr                         
+1     0000b0e4  __TI_dtors_ptr                           
+1     0000b0ea  _lock                                    
+1     0000b0ec  _unlock                                  
+1     0000b0ee  errno                                    
+abs   00000128  RamfuncsLoadSize                         
+abs   00000128  RamfuncsRunSize                          
+abs   00000380  __TI_STACK_SIZE                          
+abs   ffffffff  __TI_pprof_out_hndl                      
+abs   ffffffff  __TI_prof_data_size                      
+abs   ffffffff  __TI_prof_data_start                     
+abs   ffffffff  __c_args__                               
+
+[128 symbols]
