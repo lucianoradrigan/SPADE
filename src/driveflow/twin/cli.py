@@ -56,6 +56,96 @@ def cmd_compare_csv(args) -> int:
     return 0
 
 
+def cmd_run(args) -> int:
+    """One simulated run of the FOC, or of an artifact, at a chosen operating point."""
+    import numpy as np
+
+    from driveflow.twin.experiment import simulate
+
+    r = simulate(args.artifact or None, _profile(args), args.speed, args.load, args.duration, seed=args.seed, engine=args.engine, fault=args.fault)
+    print(json.dumps(r["metrics"], indent=1))
+    if args.out:
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(out, **r["signals"])
+        print(f"signals: {out}")
+    return 0
+
+
+def cmd_tune(args) -> int:
+    import yaml
+
+    from driveflow.twin.profile import REPO_ROOT
+    from driveflow.twin.train import tune
+
+    cfg = yaml.safe_load(Path(args.config or REPO_ROOT / "configs/motor_twin/training/tune_classical.yaml").read_text(encoding="utf-8"))
+    if args.quick:
+        cfg["conditions"], cfg["current_loop"]["n_init"], cfg["current_loop"]["iterations"], cfg["speed_loop"]["n_init"], cfg["speed_loop"]["iterations"] = [0, 6], 3, 2, 2, 1
+    r = tune.tune(_profile(args), cfg, args.seed)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(r, indent=1) + "\n", encoding="utf-8")
+    print(f"{out}: multipliers {[round(m, 3) for m in r['multipliers']]}, objective {r['current_objective']:.3f} (current), {r['speed_objective']:.3f} (speed); 1 = the designed FOC")
+    return 0
+
+
+def _params(args, profile):
+    from driveflow.twin.control.foc import design
+
+    foc = design(profile)
+    return foc.scaled(json.loads(Path(args.tuning).read_text(encoding="utf-8"))["multipliers"]) if args.tuning else foc
+
+
+def cmd_train(args) -> int:
+    """Residual policy by the differentiable twin. The output is a candidate artifact."""
+    from driveflow.twin.train import pipeline
+
+    p = _profile(args)
+    folder, info = pipeline.train_residual(p, _params(args, p), Path(args.out), seed=args.seed, config=args.config, quick=args.quick)
+    print(json.dumps({"artifact": str(folder), **info}, indent=1))
+    return 0
+
+
+def cmd_export(args) -> int:
+    from driveflow.twin.export import artifact
+    from driveflow.twin.targets.stage import TARGETS, stage
+
+    folder = Path(args.artifact) if args.artifact else artifact.create(Path(args.out) / "artifact", _profile(args), _params(args, _profile(args)), name="foc")
+    for t in TARGETS if args.target == "all" else [args.target]:
+        print(f"{t}: {stage(t, folder, Path(args.out) / t)}")
+    print(f"artifact: {folder}")
+    return 0
+
+
+def cmd_gate(args) -> int:
+    from driveflow.twin.gate import checks, evidence, report
+
+    if args.measure:
+        for f in evidence.measure(args.artifact):
+            print(f"measured: {f}")
+    r = checks.run(args.artifact, args.topology, args.motor_profile, args.approval)
+    j, m = report.write(r, args.out or Path(args.artifact) / f"gate_{args.topology}", f"python -m driveflow.twin gate --artifact {Path(args.artifact).name} --topology {args.topology}")
+    print(f"simulation: {r['verdicts']['simulation']}\nbring-up:   {r['verdicts']['bring_up']}\n{m}\n{j}")
+    return 1 if "NO-GO" in r["verdicts"].values() else 0
+
+
+def cmd_kit(args) -> int:
+    from driveflow.twin.targets import kit
+
+    if args.target != "c2000":
+        print("error: only the C2000 has a measurement kit", file=sys.stderr)
+        return 2
+    if args.log:
+        r = kit.read_log(args.out, args.log)
+    elif args.artifact:
+        r = kit.create(args.artifact, args.out)
+    else:
+        print("error: --artifact is needed to make a kit", file=sys.stderr)
+        return 2
+    print(json.dumps(r, indent=1))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m driveflow.twin", description="Motor twin of SPADE. Everything is SIMULATED.")
     sub = ap.add_subparsers(dest="command", required=True)
@@ -75,6 +165,45 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--write-example", action="store_true", help="write the twin's own response to this file instead")
     for flag, default in (("--u-d", -4.0), ("--u-q", 12.0), ("--omega0", 0.0), ("--load", 0.0), ("--duration", 0.05)):
         s.add_argument(flag, type=float, default=default)
+    s = add("run", cmd_run, "simulate one operating point and print its metrics")
+    s.add_argument("--artifact", help="artifact folder; default: the FOC designed from the profile")
+    s.add_argument("--speed", type=float, default=200.0, help="rad/s")
+    s.add_argument("--load", type=float, default=60.0, help="N·m, applied in the middle of the run")
+    s.add_argument("--duration", type=float, default=0.6)
+    s.add_argument("--engine", choices=("python", "c"), default="python")
+    s.add_argument("--fault", help="fault kind, from the middle of the run")
+    s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--out", help="write the signals to this .npz")
+    s = add("tune", cmd_tune, "tune the FOC gains by Bayesian optimization on the partition `tuning`")
+    s.add_argument("--config")
+    s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--quick", action="store_true", help="a small example, not a real tuning")
+    s.add_argument("--out", default="workspace/motor_twin/tuning.json")
+    s = add("train", cmd_train, "train the bounded residual on the differentiable twin; writes a candidate artifact")
+    s.add_argument("--config")
+    s.add_argument("--tuning", help="JSON of `tune`; default: the designed FOC")
+    s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--quick", action="store_true", help="a small example, not a real training")
+    s.add_argument("--out", default="workspace/motor_twin/residual")
+    s = add("export", cmd_export, "write the project folder of one board, or of the three")
+    s.add_argument("--artifact", help="artifact folder; default: make one with the designed FOC")
+    s.add_argument("--tuning", help="JSON of `tune`, used when no artifact is given")
+    s.add_argument("--target", choices=("c2000", "esp32s3", "rpi5", "all"), default="all")
+    s.add_argument("--out", default="workspace/motor_twin/export")
+    s = sub.add_parser("gate", help="go/no-go report of an artifact", description="go/no-go report of an artifact")
+    s.set_defaults(func=cmd_gate)
+    s.add_argument("--artifact", required=True)
+    s.add_argument("--profile", dest="motor_profile", help="default: the artifact's own profile")
+    s.add_argument("--topology", choices=("T1", "T2", "T3"), default="T1")
+    s.add_argument("--approval", help="approval file, written by the responsible person")
+    s.add_argument("--measure", action="store_true", help="run parity, static review and every trip first (a few minutes)")
+    s.add_argument("--out")
+    s = sub.add_parser("kit", help="measurement kit of the C2000 (builds files, never loads a board)", description="measurement kit of the C2000")
+    s.set_defaults(func=cmd_kit)
+    s.add_argument("--target", default="c2000")
+    s.add_argument("--artifact")
+    s.add_argument("--out", required=True)
+    s.add_argument("--log", help="serial text of the replay: turns it into evidence")
     return ap
 
 
