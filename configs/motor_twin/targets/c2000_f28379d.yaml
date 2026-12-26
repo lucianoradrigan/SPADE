@@ -1,0 +1,28 @@
+# Board card. Every fact has its source; "not documented" when none was found on this machine.
+# The support level is NOT written here: driveflow.twin.targets.levels computes it from evidence files.
+schema: spade.motor_twin.target/1
+id: c2000
+name: TI LAUNCHXL-F28379D
+role: Inner loop (100 µs) - FOC, bounded residual, protections
+facts:
+  mcu: {value: "TMS320F28379D, CPU1 (C28x)", source: "round document 2026-12-26, D6"}
+  clock_mhz: {value: 200, source: "C2000Ware device.h, DEVICE_SYSCLK_FREQ"}
+  fpu: {value: "32-bit, with TMU (sine and cosine)", source: "cl2000 --float_support=fpu32 --tmu_support=tmu0 builds"}
+  ram_kb: {value: 164, source: "sum of the CPU1 regions of lnk_spade_f28379d.cmd (RAMM0, RAMLS, RAMM1, RAMD0, ARENA), rounded"}
+  toolchain: {value: "cl2000 25.11.1.LTS, C2000Ware core SDK 699b8c6", source: "docs/audit/motor_twin/mt0_machine.json"}
+budget: {period_us: 100, cycles_per_period: 20000, max_share: 0.5, network_macs: 100}
+levels: [Described, Host-tested, Cross-compiled, Board-measured]   # no emulator is used
+topologies: [T1, T2, T3]
+interfaces:
+  - {name: ePWM, state: partial, note: "configured in DRY_RUN; pins never connected, trip forced; not executed on the board"}
+  - {name: ADC, state: partial, note: "channels are placeholders: no power stage is defined"}
+  - {name: Encoder (eQEP), state: partial, note: "needs an alignment procedure"}
+  - {name: Hardware trip (CMPSS to trip zone), state: partial, note: "configured, not executed on the board"}
+  - {name: Watchdog, state: partial, note: "serviced only while the control interrupt is alive; not executed on the board"}
+  - {name: Link to the ESP32-S3, state: missing, note: "framing tested on the PC; no port or pins assigned"}
+  - {name: SCI-A report, state: ok, note: "same code as the 2026-10-30 measurement"}
+safety:
+  - "Build mode is DRY_RUN; RUN does not compile, and SAFE_BRINGUP needs an approval file"
+  - "PWM pins are left as inputs and a one-shot trip is forced before the counters start"
+  - "The software protections are not enough: the comparator trip must be tested on the bench first"
+  - "Review board_map.h against the real schematic before connecting anything"

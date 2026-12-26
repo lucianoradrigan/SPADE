@@ -1,0 +1,23 @@
+schema: spade.motor_twin.target/1
+id: esp32s3
+name: Espressif ESP32-S3
+role: Middle loop (1 ms) and diagnosis (100 ms) - speed reference, residual detector, telemetry
+facts:
+  mcu: {value: "ESP32-S3, 2 x Xtensa LX7", source: "ESP-IDF v5.5.5 soc_caps.h, SOC_CPU_CORES_NUM"}
+  clock_mhz: {value: 240, source: "ESP-IDF v5.5.5 Kconfig.cpu, ESP_DEFAULT_CPU_FREQ_MHZ_240"}
+  fpu: {value: "32-bit", source: "ESP-IDF v5.5.5 soc_caps.h, SOC_CPU_HAS_FPU"}
+  ram_kb: {value: 512, source: "FirmLab 10fefa5, packs/mcus/esp32s3/mcu.json"}
+  toolchain: {value: "espressif/idf:v5.5.5, pinned by digest", source: "docs/audit/motor_twin/mt0_machine.json"}
+budget: {period_us: 1000, detector_period_ms: 100}
+levels: [Described, Host-tested, Cross-compiled, Emulated, Board-measured]
+topologies: [T2, T3]
+interfaces:
+  - {name: Host port (UART0), state: ok, note: "used in QEMU"}
+  - {name: Link to the C2000 (UART1), state: partial, note: "driver and framing present; pins not assigned"}
+  - {name: Link to the Raspberry Pi 5, state: missing, note: "only simulated"}
+  - {name: Wi-Fi and Bluetooth, state: missing, note: "not used on purpose"}
+safety:
+  - "It has no path to the gates: it can only send a speed reference"
+  - "No message can raise a limit of the C2000"
+  - "If it stops, the C2000 detects the loss in 20 ms and ramps to zero by itself"
+  - "The detector's output is a suggestion and never trips the inverter"

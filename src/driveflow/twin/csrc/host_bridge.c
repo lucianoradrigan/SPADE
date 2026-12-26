@@ -1,5 +1,7 @@
 /* host_bridge.c - batch entry points for ctypes on the PC. Not part of the firmware core. */
 #include "spade_ctrl.h"
+#include "spade_detect.h"
+#include "spade_link.h"
 
 #if defined(_WIN32)
 #define API __declspec(dllexport)
@@ -10,6 +12,9 @@
 API int32_t spade_abi(void) { return SPADE_ABI_VERSION; }
 API int32_t spade_sizeof_ctrl(void) { return (int32_t)sizeof(spade_ctrl_t); }
 API int32_t spade_sizeof_params(void) { return (int32_t)sizeof(spade_params_t); }
+API int32_t spade_sizeof_resid(void) { return (int32_t)sizeof(spade_resid_t); }
+API int32_t spade_sizeof_detector(void) { return (int32_t)sizeof(spade_detector_t); }
+API int32_t spade_sizeof_link_rx(void) { return (int32_t)sizeof(spade_link_rx_t); }
 API int32_t spade_build_mode(void) { return SPADE_BUILD_MODE; }
 
 API void spade_batch_init(spade_ctrl_t *c, int32_t n, const spade_params_t *p)

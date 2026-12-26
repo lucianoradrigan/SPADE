@@ -86,3 +86,41 @@ def test_network_budget():
 def test_healthy_and_faulted_partitions_are_whole_conditions():
     c = randomize.fault_conditions("tuning", range(2000, 2004))
     assert [f is None for f in c.faults] == [True, False, True, False] and (c.duration_s == 1.6).all()
+
+
+def test_c_detector_gives_the_scores_of_python(stock):
+    """The code of the boards against the one the limits are fitted with, on the same float32 inputs."""
+    import numpy as np
+
+    from driveflow.twin import cbridge
+    from driveflow.twin.control.foc import FocController, design
+    from driveflow.twin.export import artifact
+    from driveflow.twin.plant import pmsm
+    from driveflow.twin.plant.faults import Fault
+    from driveflow.twin.plant.twin_plant import PERIOD_S, Conditions, Measured, TwinPlant
+    from driveflow.twin.train import detector as det
+
+    si = stock.si()
+    limits = np.full(len(det.FEATURES), 4.0)
+    values = artifact.detector_values(si, PERIOD_S, limits)
+    c = Conditions(1, omega_ref_rad_s=100.0, load_nm=40.0, duration_s=1.2, current_noise_a=1.0, faults=[Fault("current_gain", 0.95, 0.10, 0)])
+    plant, foc = TwinPlant(), FocController(design(stock), 1)
+    out, res, score_c, py, sums, rms = plant.reset(stock, c, 0), cbridge.ResidualC(values), cbridge.DetectorC(values), det.ResidualAccumulator(si, 1), [], []
+    scores = []
+    for _ in range(12_000):
+        packed = cbridge.pack_measured(out.measured)
+        m = Measured(0.0, np.stack([packed[k] for k in ("i_a", "i_b", "i_c")], -1).astype(float), *(packed[k].astype(float) for k in ("theta_e", "omega_m", "v_dc", "temp_c")))
+        u = foc.step(m, 100.0)
+        w, p = res.step(packed, (u[0][0], u[1][0]), 100.0), py.step(m, u, 100.0)
+        assert (w is None) == (p is None)
+        if w is not None:
+            scores.append(score_c.window(w))
+            sums.append(p[0])
+            rms.append(p[1])
+        out = plant.step(u)
+    skip = det.SETTLE + det.REFERENCE
+    z = det.statistics(np.array(sums[det.SETTLE:]), np.array(rms[det.SETTLE:]))
+    want = (z / limits).max(-1)[:, 0]
+    assert scores[:skip] == [-1.0] * skip
+    np.testing.assert_allclose(scores[skip:], want, rtol=0.02)
+    assert want[-1] > 1.0                      # the fault is in the last windows
