@@ -139,3 +139,18 @@ its requested speed; the event is at 0.1 s.
 - **Gate:** the bus option is an input of the gate and is written in its report. With `stiff` (default) the simulation
   verdict covers B1 and says that B2 is not judged. With `one_quadrant` and a capacitance, B2 of that capacitance counts.
 - The capacitance and the supply of the bench are undefined, so the bring-up verdict asks for them.
+
+### 5.4 Added on 2026-12-26 for task T4 of the closing round, before porting the network
+
+The network is the one frozen in MT7 (seed 0, 33 → 32 → 16 → 1, 1,584 MAC, threshold included). It is not trained
+again and `faults_test` is not used.
+
+| Item | Definition |
+|---|---|
+| Score | 2 / (1 + e^-(logit - threshold)): from 0 to 2, above 1 is an alarm, exactly when the logit is above its threshold. -1 while the healthy reference is incomplete. The same scale the thresholds use |
+| Inputs | The window message grows from 27 to 30 numbers: the mean speed and the mean current references of the window. Their average over the five reference windows is the operating point the network was trained with. The training averaged samples 3,000 to 7,999 of the episode; the windows cover 3,001 to 8,000 |
+| **D1, parity of the network** | C against Python float64 on the same windows of the 2,000 `faults_validation` episodes (16,000 scored windows): largest error of the score ≤ 1e-5 and the same alarm in 100 % of the windows |
+| D2, whole chain (reported, no limit) | The windows also computed in C, sample by sample: largest score error and alarms that differ |
+| D3, emulated | The ESP32-S3 binary in QEMU on recorded windows against the C core on the PC: ≤ 1e-5, same alarms. No latency |
+| Rate check | False alarms and detection of the C network on `faults_validation`, next to those of MT7 on the same partition. It is a check of the port, not a new measurement of F1 |
+| Memory | Static. The weights go only to the ESP32-S3 and the PC; the C2000 runs the accumulator |
