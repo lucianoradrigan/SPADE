@@ -1,0 +1,95 @@
+# Motor twin — pre-registered criteria
+
+Round 2026-12-26, branch `round/v060-motor-twin`. Source: section 5 of `INSTRUCCIONES_CLAUDE_CODE_2026-12-26_GEMELO_MOTOR.md` (Luciano, 2026-12-26), translated with every number unchanged. **Committed before any measurement of this round**; the commit date is the evidence. The criteria do not move after results are seen. A later change is declared and evaluated on new conditions.
+
+Everything is **SIMULATED**. The numbers of the planning spike (facts H2–H9 of the source document) are informative only and its seeds (`default_rng(0)`) are burned: nothing below cites them as evidence.
+
+## 1. Partitions
+
+| Partition | Seeds | Conditions | Use |
+|---|---|---|---|
+| `tuning` | 10000–19999 | as many as needed | Tuning and training |
+| `validation` | 20000–20999 | 1,000 | Choosing models and fixing defects |
+| `test` | 30000–31999 | 2,000 | **Once per frozen controller:** the FOC of MT3, the tuned FOC (A) and the final candidate |
+| `faults` | 50000–51999 (`validation`), 52000–53999 (`test`) | 2,000 + 2,000, half of them healthy | Only the detector of MT7 |
+| reserve | 40000–41999 | 2,000 | Only if `test` was burned by an error, which must be declared |
+
+## 2. Randomization (`spade_pmsm_stock`)
+
+| Parameter | Range relative to nominal |
+|---|---|
+| L_d | ×0.7 to ×1.3 |
+| L_q | ×0.6 to ×1.2 |
+| r_s | ×0.7 to ×1.6 |
+| ψ_p | ×0.8 to ×1.05 |
+| Inertia (nominal: rotor 0.03883 + load 0.05 kg·m²) | ×0.5 to ×2 |
+| V_dc | ±10 % |
+| Current noise | 0.2 to 2 A rms |
+| Current offset | ±1 % of full scale (500 A) |
+| Current gain error | ±2 % |
+| Encoder offset | ±2° electrical |
+| Dead time | 0 to 2 µs |
+| Requested speed | 20 to 280 rad/s |
+| Load step | 0 to 70 % of the MTPA torque at 240 A |
+
+The controller always uses the nominal values. Controller current limit: I_max = 240 A. Machine-readable copy: `configs/motor_twin/randomization.yaml`.
+
+## 3. Criteria
+
+| ID | Gate | Criterion | Passes when |
+|---|---|---|---|
+| P1 | 0 | Twin with `hold="dq"` against `pmsm_v1` with RK45 at 1e-9 | NRMS ≤ 1e-6 |
+| P2 | 0 | RK4 ×4 against DOP853 at 1e-11 | NRMS ≤ 1e-5 on the whole grid |
+| P3 | 0 | Residual of the energy balance, with the energy integrated together with the state | ≤ 0.1 % of the input energy |
+| P4 | 0 | Thermal model against the analytic solution | ≤ 0.1 % |
+| P5 | 0 | Healthy abc model against dq; current in the open phase | NRMS ≤ 1e-6; ≤ 1e-9 A |
+| P6 | 0 | Same seed, same machine | Bit-for-bit identical |
+| E1 | 1 | Divergences or NaN | 0 of 2,000 |
+| E2 | 1 | True peak current | ≤ 1.15 × I_max in 100 % |
+| E3 | 1 | Steady-state speed error (mean over the last 50 ms) | ≤ max(2 %, 2 rad/s) in ≥ 99 % |
+| E4 | 1 | Steady-state i_q ripple, no faults (standard deviation) | ≤ 5 % of I_max in ≥ 99 % |
+| E5 | 1 | Winding temperature over the declared cycle | ≤ profile limit in 100 % |
+| M1 | 2 | `malloc`, `free`, `printf` or recursion in the core | None |
+| M2 | 2 | Network inside the ISR | ≤ 100 MAC |
+| M3 | 2 | Worst time **measured** on the C2000 | ≤ 50 % of the period (50 µs). Without the board: `not_executed` |
+| C1 | 3 | C core in float32 against Python in float64, same input sequence | Maximum error ≤ 1e-5 per unit of voltage |
+| C2 | 3 | Closed loop, C against Python | RMSE of i_q ≤ 0.5 % of I_max; of ω ≤ 0.1 % of nominal |
+| C3 | 3 | ESP32-S3 binary in QEMU against the PC | ≤ 1e-5 per unit |
+| S1 | 4 | Injected trip for every fault of §3.5 of the source document | 100 % disable the output, within ≤ 2 periods after the measured threshold is crossed, and stay latched. Exceptions: link and frozen sensor, ≤ 20 ms; open phase, ≤ 1.5 electrical periods. **Zero false trips** in the 1,000 healthy conditions of `validation` |
+| R1 | — | AI candidate against the tuned FOC: RMS error between requested and true dq current, per condition, with the same reference profile for both | Median improvement ≥ 5 %, with the 95 % CI (bootstrap) above 0, and no criterion E1–E5 worse |
+| F1 | — | Detector: false alarms and detection | ≤ 1 % of healthy windows; ≥ 90 % per fault at the declared severity |
+| V1 | — | 3D scene: angle and values shown against the run, at 20 instants | Angle ≤ 1°; values identical to those of the chart |
+| V2 | — | Results and gate report with and without the scene, and with another 3D model | Identical hashes |
+| V3 | — | Without WebGL, with `prefers-reduced-motion` and at 390 px | Still image and readable data, no error |
+| V4 | — | Network requests of the scene outside `localhost` | 0 |
+
+- **Estimated M3:** with 81.1 cycles per MAC as the worst measured case, the report may show an estimate, with status `estimated`.
+- **R1 and F1 do not block the round.** If they are not met, the FOC or the thresholds stay as the default and the negative result is the deliverable.
+
+## 4. Fault severities for F1
+
+Total open phase; resistance of one phase +50 %; ψ_p ×0.8; mechanical ripple of 5 % of the nominal torque; gain of one sensor +10 %; offset of one sensor 2 % of full scale; encoder offset 10° electrical.
+
+## 5. Operational definitions
+
+The source document fixes the numbers above but leaves some measurements open. These definitions were written by Claude Code **before measuring**, in the same commit. They add no tolerance to any criterion.
+
+| Applies to | Definition |
+|---|---|
+| NRMS | √mean(‖error‖²) / √mean(‖reference‖²) over the whole trajectory, for the current vector (i_d, i_q) and, separately, for ω. A criterion takes the worst signal of the worst case |
+| P1, P2 grid | ω₀ ∈ {0, 100, 200, 300, 400} rad/s × i_s ∈ {50, 120, 200, 280, 390} A × both torque signs. Constant voltage equal to the steady state of the MTPA point at ω₀, from zero current, 30 ms. Combinations whose voltage modulus reaches 165 V are listed and left out (per-phase clipping of `pmsm_v1`) |
+| P3 | \|E_in − (copper + friction + load + Δmagnetic + Δkinetic)\| / ∫\|p_in\|dt, worst case of a driven run, a braking run and a free run-down |
+| Conditions | One seed is one condition. Its draws are uniform in the ranges of section 2; an infeasible draw is discarded and redrawn from the same generator, and discards are counted |
+| Feasible | T_load + friction ≤ 0.9 × T_env(ω) for the **randomized** motor, where T_env is the constant-torque (MTPA) envelope at I_max with 95 % of V_dc/√3. The margins are fixed here |
+| Episode | From rest: speed reference step at t = 0 with friction only; the load step enters at t_L = 1.5·J·ω/T_env + 0.05 s; it ends at t_L + 0.15 s + 0.5·J·ω/(T_env − T_load) |
+| E2 | Largest √(i_d² + i_q²) of the **true** current in the whole episode |
+| E3 | Mean of \|ω_ref − ω\| (true ω) over the last 50 ms |
+| E4 | Standard deviation of the true i_q over the last 50 ms |
+| E5 | Declared cycle: S2, 60 s at the final load point of the condition, starting at the profile's ambient temperature. Thermal parameters are `assumed`, so the result is "uncalibrated" |
+| C1 | Error of the αβ voltage command (rebuilt from the duties) divided by V_dc/√3, on input sequences recorded in closed loop and rounded to float32 for both |
+| C2 | 20 conditions of `validation` (seeds 20000–20019), same noise; worst condition |
+| S1 | "Period" is the 100 µs control period. "Crossing" is the first sample whose *measured* value is beyond the threshold |
+| R1 | The reference profile of a condition is the dq current reference recorded from the untuned FOC of MT3 in closed speed loop on that condition; the tuned FOC and the candidate both replay it. Improvement = 1 − rms_candidate / rms_tuned. Bootstrap: 10,000 resamples of the median, seed 0. "No criterion worse" is judged on E1–E5 in closed speed loop, as pass/fail and as the count of conditions beyond each limit |
+| F1 | Windows of 100 ms at a constant operating point; the fault enters at half of the episode. **False alarms:** alarmed windows / all scored windows without a fault. **Detection:** faulted episodes with at least one alarm in the first 5 windows after onset / faulted episodes, per fault. The per-window rate is reported too |
+
+Definitions that a later task still needs are added to this section, dated, in a commit made before that task measures anything.
