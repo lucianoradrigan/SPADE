@@ -139,7 +139,9 @@ Luciano decides when to commit and when to configure git; if he said to wait, do
 - **`TwinOutput.measured` and `TwinOutput.true` are separate.** A controller or a detector receives only `measured`; `true` is for metrics.
 - **Safety, never relaxed:** `DRY_RUN` is the default; `RUN` is not implemented; `SAFE_BRINGUP` does not compile without an approval file that a person writes by hand. No SPADE command loads, flashes or energizes a board. The bring-up verdict is never `GO`.
 - **The gate trusts evidence, not flags.** Evidence belongs to one artifact and to the hash of the C sources: after any change under `twin/csrc/`, parity, trips, SiL, board builds and QEMU must be measured again. `estimated` and `not_executed` never count as `pass`.
-- **Partitions by seed:** `tuning`, `validation`, `test`, `faults_*`. `test` is used once per controller, from its experiment script; jobs and the GUI refuse it.
+- **Detector:** the network answers and the thresholds are the backup; always *AI SUGGESTION — REQUIRES VERIFICATION*, with its margin (92.3 %, 86.7–95.6), and never connected to a trip. The C2000 gets only the accumulator.
+- **A missing sensor is declared** (`SPADE_FLAG_NO_TEMP`), never replaced by a constant.
+- **Partitions by seed:** `tuning`, `validation`, `test`, `test_b`, `faults_*`. `test` and `test_b` are used once per controller, from its experiment script; jobs and the GUI refuse it.
 - **Support levels are computed** (`twin/targets/levels.py`), never written by hand. QEMU gives no latency.
 - **Braking:** the torque opposed to the speed falls to zero between +13 % and +18 % of V_dc; a lost link is ramped with a maximum time. The bus option (`stiff`, default, or `one_quadrant`) is always stated. S-27 is open.
 - **Thermal results are always "uncalibrated"**, and the profile's `assumed` values are shown as such. `board_map.h` is a placeholder until the power stage exists.

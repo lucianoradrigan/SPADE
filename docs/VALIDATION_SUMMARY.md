@@ -822,7 +822,8 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 | M3, worst time on the C2000 | **not executed**: needs the board | — |
 | S1, 15 injections and 1,000 healthy conditions | **pass**, 0 false trips | `mt10_gate.md` |
 | R1, AI residual against the tuned FOC | **not met**: 2.44 % [2.34, 2.53]; 5 % asked, and E2 worse | `mt6_r1.md` |
-| F1, residual detector | network **pass** (Python only); fixed thresholds, the exported version, **not met** (resistance asymmetry 50.7 %) | `mt7_f1.md` |
+| F1, residual detector | network **pass** by its point value (weakest fault 92.3 %, 95 % interval 86.7 to 95.6; limit 90 %); fixed thresholds, now the backup, **not met** (50.7 %) | `mt7_f1.md` |
+| D1, D3, the network in C and in the ESP32-S3 binary (QEMU) | **pass**: score error 1.9e-06 and 4.8e-07, no different alarm | `t4_detector_net.md`, `mt9_pil_esp32s3.md` |
 | B1, lost link: output cut within 0.715 s | **pass**, 0 late of 4,000 (inertia × 1 and × 10) | `t2_braking.md` |
 | B2, braking on a bus that absorbs nothing | 20 mF **pass**; 5 mF (1,009 of 2,000) and 1 mF (1,944 of 2,000) **not met** | `t2_braking.md` |
 | B3, regression of T2 on the bus `stiff` | **pass**, metrics bit-identical | `t2_braking.md` |
