@@ -95,3 +95,8 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 
 - **Seen:** while checking L24 in a real browser, Play from the start sometimes raised a JavaScript error: the first animation frame may carry a time earlier than the click, so the replay went to sample −1.
 - **Decision:** the step is never negative. The browser test V1/V4 now forces that case; it fails without the fix.
+
+## L26 — Line ends are not a change (2026-12-26)
+
+- **Seen:** CI on Windows (run 52001644897). Git checks text files out with CRLF there, so the hashes of the shipped artifacts and of the C sources did not match, and the page offered no artifact.
+- **Decision:** the hashes of text files are taken with LF line ends. On Linux and macOS every hash is the same as before, so no evidence changes. A changed number still makes the artifact fail (test).
