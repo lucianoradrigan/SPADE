@@ -1,6 +1,6 @@
 # MT10 — go/no-go gate and safety injections
 
-**SIMULATED.** Command: `python -m experiments.motor_twin.mt10_artifacts report` · code at `48d96d4+uncommitted` · data: [`mt10_gate.json`](mt10_gate.json)
+**SIMULATED.** Command: `python -m experiments.motor_twin.mt10_artifacts report` · code at `ace850d+uncommitted` · data: [`mt10_gate.json`](mt10_gate.json)
 
 | Artifact | Topology | Simulation | Bring-up | Not passed |
 |---|---|---|---|---|
