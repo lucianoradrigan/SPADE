@@ -32,6 +32,8 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 
 - **No board was connected.** Execution time on the C2000 is not measured. The ESP32-S3 binary ran only in QEMU, which
   gives no timing. The Raspberry Pi 5 code ran only on a PC.
+- **On Windows, or without `gcc`, the C core does not run.** The page uses the Python reference controller, without the
+  protections, and says so; the board comparison and the detector are not available.
 - `board_map.h` holds placeholders: no power stage is defined.
 - The stock motor is a 330 V, 400 A traction motor from the literature, not a bench motor. Inertia, friction and
   thermal values are assumed; temperatures are uncalibrated.

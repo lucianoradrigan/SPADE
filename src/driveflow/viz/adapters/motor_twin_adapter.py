@@ -7,7 +7,7 @@ import json
 import numpy as np
 
 from driveflow.runs.schemas import ExperimentSpec
-from driveflow.twin import library
+from driveflow.twin import cbridge, library
 from driveflow.twin.experiment import DEFAULT_SEVERITY, diagnose, feasible_torque, simulate
 from driveflow.twin.export.artifact import ArtifactError, load
 from driveflow.twin.gate import checks
@@ -53,9 +53,16 @@ def limits() -> dict:
     return {"speed": si["omega_nominal"], "torque": lambda w: feasible_torque(si, w)}
 
 
+def missing_core() -> str | None:
+    """Why the C core cannot run on this computer (no compiler, Windows), or ``None``."""
+    ok, why = cbridge.available()
+    return None if ok else why
+
+
 def run(folder, speed, load, duration, fault=None, severity=None, phase=0, seed=0) -> dict:
-    """One simulated run with the C core and its protections, decimated for the screen."""
-    r = simulate(folder, profile(), speed, load, duration, seed=seed, engine="c", fault=fault, severity=severity, phase=phase)
+    """One simulated run, decimated for the screen: with the C core and its protections, or with the Python
+    reference controller, which has no protections, where the core cannot be compiled (``metrics["engine"]``)."""
+    r = simulate(folder, profile(), speed, load, duration, seed=seed, engine="python" if missing_core() else "c", fault=fault, severity=severity, phase=phase)
     r["signals"] = {k: np.asarray(v[EVERY - 1:: EVERY]) for k, v in r["signals"].items()}
     return r
 
@@ -79,6 +86,8 @@ def topologies(folder, speed, duration) -> dict:
 
 
 def detector(folder, speed, load_nm, fault, severity=None, phase=0) -> dict:
+    if missing_core():
+        return {"unavailable": f"the detector is C code and {missing_core()}"}
     return {"unavailable": "choose a candidate artifact: the designed FOC has no fitted detector"} if folder is None else diagnose(load(folder), speed, load_nm, fault, severity, phase)
 
 

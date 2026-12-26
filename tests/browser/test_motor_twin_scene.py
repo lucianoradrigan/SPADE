@@ -11,6 +11,7 @@ import sys
 import numpy as np
 import pytest
 
+from driveflow.twin import cbridge
 from tests.browser.test_gui_cross_os import CHROME, _free_port, _start, _stop, env  # noqa: F401  (fixture)
 
 pytest.importorskip("playwright.sync_api")
@@ -82,6 +83,8 @@ def test_v1_angle_and_values_are_those_of_the_run_and_v4_no_outside_request(url,
                 assert shown[k] == float(sig[k][i]), (k, i)
             worst = max(worst, abs(float(d["angleDeg"]) - math.degrees(sig["theta_m_rad"][i])))
         assert worst <= 1.0 and d["rotor"] == "node" and d["missing"] == ""
+        # frames stamped 50 ms before the click: the first step must not go back to sample -1
+        page.evaluate("() => { const f = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (g) => f((t) => g(t - 50)); }")
         page.get_by_role("button", name="Play", exact=True).click()
         page.wait_for_timeout(1200)
         d = page.locator(".twin-scene").evaluate("e => ({...e.dataset})")
@@ -116,6 +119,7 @@ def test_v3_reduced_motion_never_animates_and_390_px_fits(url):
         browser.close()
 
 
+@pytest.mark.skipif(not cbridge.available()[0], reason=cbridge.available()[1])
 def test_a_fault_is_named_and_a_trip_reaches_the_screen(url):
     with sync_playwright() as p:
         browser, page, *_ = open_scene(p, url, fault="Open phase")

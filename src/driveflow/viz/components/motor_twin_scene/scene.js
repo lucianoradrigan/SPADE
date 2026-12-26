@@ -52,7 +52,8 @@ function createScene(root) {
   function frame(now) {
     S.raf = 0;
     if (S.dead || !root.isConnected) return;
-    const dt = Math.min(0.1, (now - S.last) / 1000); S.last = now;
+    const dt = Math.max(0, Math.min(0.1, (now - S.last) / 1000));  // a frame may be stamped before the click that started it
+    S.last = now;
     if (S.playing) {
       const dtSample = run().t_s[1] - run().t_s[0];
       let pos = S.i + S.frac + dt / Number($(".twin-factor").value) / dtSample;

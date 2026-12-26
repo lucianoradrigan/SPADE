@@ -30,10 +30,15 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def text_bytes(path: Path) -> bytes:
+    """A text file with LF line ends: Git on Windows may check it out with CRLF, which is not a change."""
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
 def core_sha256() -> str:
     """Hash of the portable C sources, in a fixed order: evidence of a board refers to it."""
     files = sorted([*cbridge.CSRC.glob("spade_*.[ch]"), *cbridge.NN_SOURCES, *cbridge.NN_HEADERS], key=lambda p: p.name)
-    return sha256(b"".join(p.name.encode() + b"\0" + p.read_bytes() for p in files))
+    return sha256(b"".join(p.name.encode() + b"\0" + text_bytes(p) for p in files))
 
 
 def manifest_sha256(manifest: dict) -> str:
@@ -89,7 +94,7 @@ def create(out, profile: MotorProfile, foc: FocParams, residual: ResidualPolicy 
     active = residual is not None and residual.enabled
     manifest = {
         "schema": SCHEMA, "id": ident, "name": name, "status": "candidate", "label": "SIMULATED", "created_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "commit": _commit(),
-        "profile": {"id": profile.id, "status": profile.status, "sha256": profile.sha256}, "core_sha256": core_sha256(), "files": {f: sha256((out / f).read_bytes()) for f in FILES},
+        "profile": {"id": profile.id, "status": profile.status, "sha256": profile.sha256}, "core_sha256": core_sha256(), "files": {f: sha256(text_bytes(out / f)) for f in FILES},
         "controller": {"kind": "foc+residual" if active else "foc", "period_s": foc.period_s, "speed_divider": foc.speed_divider, "macs": residual.macs if active else 0,
                        "residual_limit_frac_v_max": residual.limit if active else 0.0, "inputs": list(INPUTS) if active else [], "in_scale": residual.in_scale.tolist() if active else [],
                        "weights_sha256": sha256(np.concatenate([a.ravel() for layer in residual.weights for a in layer]).astype("<f4").tobytes()) if active else None},
@@ -116,7 +121,7 @@ def load(folder) -> dict:
     for f in FILES:
         if not (folder / f).is_file():
             raise ArtifactError(f"{f} is missing")
-        if sha256((folder / f).read_bytes()) != manifest["files"].get(f):
+        if sha256(text_bytes(folder / f)) != manifest["files"].get(f):
             raise ArtifactError(f"{f} does not match its hash: it changed after the artifact was written")
     profile = MotorProfile.load(folder / "profile.yaml")
     if profile.sha256 != manifest["profile"]["sha256"]:
