@@ -35,6 +35,7 @@ PAGES = {
     "Design & Control": [
         ("app_pages/tuning_studio.py", "Tuning Studio", ":material/tune:"),
         ("app_pages/rl_lab.py", "RL Lab", ":material/smart_toy:"),
+        ("app_pages/motor_twin.py", "Motor Twin", ":material/view_in_ar:"),
     ],
     "Intelligence": [
         ("app_pages/ai_diagnostics.py", "AI Diagnostics", ":material/psychology:"),

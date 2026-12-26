@@ -14,12 +14,12 @@ def test_no_pages_folder_next_to_the_main_script():
     # "Page not found". `spade gui` warns about it (tests/test_ai_n59_stale_pages.py); here only a tracked page script
     # is checked.
     assert not list((ROOT / "src/driveflow/viz/pages").glob("*.py"))
-    assert len(list((ROOT / "src/driveflow/viz/app_pages").glob("*.py"))) == 18
+    assert len(list((ROOT / "src/driveflow/viz/app_pages").glob("*.py"))) == 19
 
 
 def test_every_page_has_its_url_fixed_to_its_file_name():
     from driveflow.viz.app import PAGES
 
     paths = [p for items in PAGES.values() for p, _, _ in items]
-    assert len(paths) == 18 and all(p.startswith("app_pages/") and (ROOT / "src/driveflow/viz" / p).exists() for p in paths)
+    assert len(paths) == 19 and all(p.startswith("app_pages/") and (ROOT / "src/driveflow/viz" / p).exists() for p in paths)
     assert "url_path=Path(path).stem" in (ROOT / "src/driveflow/viz/app.py").read_text(encoding="utf-8")

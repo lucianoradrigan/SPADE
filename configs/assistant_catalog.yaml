@@ -74,6 +74,18 @@ entries:
     implemented_by: [driveflow.viz.views.dcdc_converters, driveflow.sim.buck_system]
     assistant_can_drive: true
     docs: [README.md]
+  motor_twin:
+    kind: page
+    page: app_pages/motor_twin.py
+    title: Motor Twin
+    what: "Simulated PMSM drive with the controller's C code. It has faults, protections, three control boards, a 3D scene and a go/no-go report."
+    when: "To test a PMSM controller and its firmware code in simulation before a real motor is defined."
+    limitations:
+      - "Everything is simulated: no board has been flashed and no motor has been energized."
+      - "The thermal model is uncalibrated, and the bring-up verdict can only be INCOMPLETE or NO-GO."
+    implemented_by: [driveflow.viz.views.motor_twin, driveflow.twin.experiment]
+    assistant_can_drive: false
+    docs: [docs/MOTOR_TWIN.md]
   plecs_plant_studio:
     kind: page
     page: app_pages/plecs_plant_studio.py
@@ -371,6 +383,20 @@ entries:
     implemented_by: [driveflow.jobs.handlers, driveflow.integrations.fmu.gym_profile]
     assistant_can_drive: false
     docs: [README.md]
+  job_twin_sweep:
+    kind: job
+    job_kind: twin_sweep
+    what: "Motor twin sweep. It runs a controller on simulated motors of the validation partition, one condition per motor."
+    implemented_by: [driveflow.jobs.handlers, driveflow.twin.sweep]
+    assistant_can_drive: false
+    docs: [docs/MOTOR_TWIN.md]
+  job_twin_gate:
+    kind: job
+    job_kind: twin_gate
+    what: "Go/no-go report. It covers one motor twin controller and energizes nothing."
+    implemented_by: [driveflow.jobs.handlers, driveflow.twin.gate.checks]
+    assistant_can_drive: false
+    docs: [docs/MOTOR_TWIN.md]
   job_selftest:
     kind: job
     job_kind: selftest.steps

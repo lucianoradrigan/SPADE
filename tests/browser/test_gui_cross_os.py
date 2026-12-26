@@ -1,6 +1,6 @@
 """C3 (round 2026-12-01): the whole interface in a real browser (Chromium, Playwright) on Linux, Windows and macOS.
 
-- `spade gui` is started; every one of the 18 pages opens without an exception, and every page with a simulation
+- `spade gui` is started; every one of the 19 pages opens without an exception, and every page with a simulation
   action runs one simulation; the result is labelled SIMULATED, and the pages with a prediction show
   "AI SUGGESTION — REQUIRES VERIFICATION";
 - AI Diagnostics at 350 rad/s shows the "Outside the trained range … no diagnosis" box and no prediction (AI-N40);
@@ -40,6 +40,7 @@ ACTIONS = {
     "pmsm": "Generate PMSM cloud",
     "vsc_dpc": "Generate DPC scenario",
     "dcdc_converters": "Generate Buck scenario",
+    "motor_twin": "Run motor twin",
     "plecs_plant_studio": None,  # needs a PLECS export or an FMU (not on the runners)
     "tuning_studio": None,  # queues a tuning job for the worker
     "rl_lab": ("Reward", "Preview on baseline episode"),  # one baseline episode with the reward terms
@@ -180,7 +181,7 @@ def test_the_table_covers_every_page():
     from driveflow.viz.app import PAGES
 
     stems = [Path(f).stem for items in PAGES.values() for f, _, _ in items]
-    assert len(stems) == 18 and set(stems) == set(ACTIONS)
+    assert len(stems) == 19 and set(stems) == set(ACTIONS)
 
 
 @pytest.mark.parametrize("name", list(ACTIONS))

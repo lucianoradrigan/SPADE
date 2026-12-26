@@ -50,3 +50,10 @@ One entry per technical decision: date, options, choice and reason. Luciano's de
 - E1–E5 count only from the complete `test` partition (2,000 conditions).
 - The manifest has its own hash. It detects an accidental change; it is not a signature.
 - Bring-up has no `GO` in the code: with every check passed it is still `INCOMPLETE`.
+
+## L20 — The new page and the assistant's coverage matrix (2026-12-26)
+
+- **What happened.** With the page "Motor Twin" the matrix went from 881 to 878 correct answers: the word "motor" was now in the name of two pages, so four questions that only share that word (thermal analysis of the motor, the magnet motor with different inductances) got "DC Motor or Motor Twin?".
+- **Why new synonyms could not fix it.** The rule reads the page's title, not its synonyms, and the title is fixed by D11.
+- **Change.** A new optional field `vague_name: false` in the new entry of `assistant_synonyms.yaml`. The page is found by its name and is not offered for a request that only says "motor". Every existing entry behaves as before; no threshold changed.
+- **Also.** The map must stay under 20,000 characters (existing test): the texts of the new entries are short and two lines of the map's preamble became one. The page has no entry in `configs/examples.yaml`: that file only accepts scenarios of the registered plants, or guides of registered features; the page's steps are in the map.

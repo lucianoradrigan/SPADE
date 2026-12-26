@@ -30,7 +30,7 @@ def test_the_map_covers_every_page_plant_controller_job_and_tool():
     tree = ast.parse((REPO / "src/driveflow/viz/app.py").read_text(encoding="utf-8"))
     pages = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "PAGES")
     assert [x["file"] for x in e if x["kind"] == "page"] == [f"src/driveflow/viz/{p}" for items in pages.values() for p, _t, _i in items]
-    assert len([x for x in e if x["kind"] == "page"]) == 18
+    assert len([x for x in e if x["kind"] == "page"]) == 19
     assert {x["name"] for x in e if x["kind"] == "plant"} == set(NATIVE_PLANTS)
     assert {x["name"] for x in e if x["kind"] == "controller"} == {c for c, _p in Scenario._VALID_PAIRS}
     assert {x["name"] for x in e if x["kind"] == "job"} == set(HANDLERS)
@@ -90,4 +90,4 @@ def test_evaluation_reports_are_not_searched():
 def test_the_map_json_lists_its_counts():
     d = json.loads(spade_map.MAP_JSON.read_text(encoding="utf-8"))
     # hotfix v0.4.1 (H6): the features without a page of their own (catalog kind "feature") are in the map too
-    assert d["counts"] == {"page": 18, "feature": 11, "module": d["counts"]["module"], "plant": 7, "controller": 5, "job": 9, "tool": 18}
+    assert d["counts"] == {"page": 19, "feature": 11, "module": d["counts"]["module"], "plant": 7, "controller": 5, "job": 11, "tool": 18}
