@@ -1,0 +1,45 @@
+# Domain randomization of the motor twin. Pre-registered with docs/audit/motor_twin/criteria.md
+# (sections 1, 2, 4 and 5) before any measurement; not to be edited after results are seen.
+schema: spade.motor_twin.randomization/1
+profile: spade_pmsm_stock
+controller:
+  parameters: nominal
+  i_max_a: 240.0
+partitions:            # one seed = one condition; both ends included
+  tuning: {seeds: [10000, 19999]}
+  validation: {seeds: [20000, 20999], conditions: 1000}
+  test: {seeds: [30000, 31999], conditions: 2000, uses: once per frozen controller}
+  faults_validation: {seeds: [50000, 51999], conditions: 2000}
+  faults_test: {seeds: [52000, 53999], conditions: 2000, uses: once per frozen detector}
+  reserve: {seeds: [40000, 41999], conditions: 2000, uses: only if test was burned by a declared error}
+ranges:                # uniform; "scale" multiplies the nominal value
+  l_d: {scale: [0.7, 1.3]}
+  l_q: {scale: [0.6, 1.2]}
+  r_s: {scale: [0.7, 1.6]}
+  psi_p: {scale: [0.8, 1.05]}
+  inertia: {scale: [0.5, 2.0], nominal_rotor_kg_m2: 0.03883, nominal_load_kg_m2: 0.05}
+  v_dc: {scale: [0.9, 1.1]}
+  current_noise_a_rms: {value: [0.2, 2.0]}
+  current_offset_frac_fs: {value: [-0.01, 0.01], full_scale_a: 500.0}
+  current_gain_error: {value: [-0.02, 0.02]}
+  encoder_offset_deg_e: {value: [-2.0, 2.0]}
+  dead_time_us: {value: [0.0, 2.0]}
+  omega_ref_rad_s: {value: [20.0, 280.0]}
+  load_frac_of_mtpa_torque: {value: [0.0, 0.7]}
+feasibility:
+  torque_margin: 0.9   # T_load + friction <= margin * T_env(omega)
+  voltage_margin: 0.95 # of V_dc / sqrt(3)
+episode:
+  accel_factor: 1.5
+  accel_extra_s: 0.05
+  after_load_s: 0.15
+  after_load_factor: 0.5
+  steady_window_s: 0.05
+fault_severity:        # relative to that same machine, not to the nominal one
+  open_phase: {severity: 1.0, unit: total}
+  resistance_asymmetry: {severity: 0.5, unit: fraction added to one phase}
+  demagnetization: {severity: 0.8, unit: scale of psi_p}
+  mechanical_ripple: {severity: 0.05, unit: fraction of the nominal torque}
+  current_gain: {severity: 0.10, unit: fraction added to one sensor}
+  current_offset: {severity: 0.02, unit: fraction of full scale, one sensor}
+  encoder_offset: {severity: 10.0, unit: electrical degrees}

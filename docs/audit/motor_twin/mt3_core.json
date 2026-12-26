@@ -1,0 +1,121 @@
+{
+ "task": "mt3_core",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.mt3_core",
+ "commit": "29027c5+uncommitted",
+ "written": "2026-12-26T16:51:57+00:00",
+ "C1": {
+  "foc": 4.246933940052975e-06,
+  "foc_plus_residual_demo_network": 9.927518496824087e-07,
+  "steps": 281760,
+  "limit": 1e-05,
+  "pass": true,
+  "per_condition": [
+   3.3167043707017324e-06,
+   7.631575175795492e-07,
+   2.7991195429662846e-06,
+   4.246933940052975e-06,
+   1.1321940140370721e-06,
+   2.7349378558739136e-06,
+   6.927006359658418e-07,
+   4.235297596985414e-06,
+   1.8812178428279764e-06,
+   1.193468106939351e-06,
+   2.65732970931283e-06,
+   1.6741432785223998e-06,
+   3.6759416040652397e-06,
+   2.239795609296998e-06,
+   3.241932523626828e-06,
+   2.0042829891891014e-06,
+   2.2852010047743986e-06,
+   2.613592823747295e-06,
+   7.372593945645303e-07,
+   7.785485198681229e-07
+  ]
+ },
+ "C2": {
+  "i_q_rmse_pct_of_i_max": 0.29728608813670065,
+  "omega_rmse_pct_of_nominal": 0.003082434781904051,
+  "limits": [
+   0.5,
+   0.1
+  ],
+  "pass": true
+ },
+ "M1": {
+  "forbidden_symbols": [],
+  "recursion": [],
+  "pass": true
+ },
+ "M2": {
+  "reference_network_mac": 64,
+  "limit": 100,
+  "pass": true
+ },
+ "static": {
+  "spade_ctrl.c": {
+   "undefined": [
+    "__stack_chk_fail",
+    "memcpy",
+    "sincosf",
+    "spade_dense",
+    "spade_relu",
+    "spade_safety_enable",
+    "spade_safety_init",
+    "spade_safety_step"
+   ],
+   "text": 3179,
+   "data": 0,
+   "bss": 0,
+   "largest_frame_bytes": 320,
+   "frames": {
+    "current_loop": 320,
+    "spade_ctrl_init": 8,
+    "spade_ctrl_step": 48,
+    "spade_ctrl_step_current": 64,
+    "spade_speed_est_init": 8,
+    "spade_speed_est_step": 8
+   }
+  },
+  "spade_safety.c": {
+   "undefined": [],
+   "text": 2082,
+   "data": 0,
+   "bss": 0,
+   "largest_frame_bytes": 8,
+   "frames": {
+    "spade_is_finite": 8,
+    "spade_safety_init": 8,
+    "spade_safety_step": 8,
+    "spade_safety_enable": 8
+   }
+  },
+  "spade_nn.c": {
+   "undefined": [
+    "expf",
+    "powf",
+    "sqrt"
+   ],
+   "text": 4738,
+   "data": 0,
+   "bss": 0,
+   "largest_frame_bytes": 112,
+   "frames": {
+    "spade_conv1d": 56,
+    "spade_depthwise1d": 56,
+    "spade_dense": 16,
+    "spade_batchnorm": 32,
+    "spade_relu": 8,
+    "spade_sigmoid": 32,
+    "spade_softmax": 80,
+    "spade_gap1d": 8,
+    "spade_maxpool1d": 56,
+    "spade_mul": 48,
+    "spade_add": 8,
+    "spade_normalize": 112,
+    "spade_decide": 80
+   }
+  },
+  "recursion": []
+ }
+}

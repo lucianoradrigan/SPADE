@@ -1,0 +1,146 @@
+# Motor twin
+
+**Status: in development (round 2026-12-26, branch `round/v060-motor-twin`). Everything here is SIMULATED.** No board has been flashed and no motor has been energized. The pre-registered criteria are in [`audit/motor_twin/criteria.md`](audit/motor_twin/criteria.md) and the technical decisions in [`audit/motor_twin/decision_log.md`](audit/motor_twin/decision_log.md).
+
+The motor twin simulates a PMSM drive with its non-idealities, tunes or trains a controller on it, exports the controller to portable C for three boards and writes a go/no-go report **before** a real motor is touched.
+
+## 1. Architecture
+
+```
+profile ──> plant (PMSM, inverter, sensors, thermal, faults) ──measured──> controller (Python float64 | C float32)
+                │                                                              │
+                └──true──> metrics only                                        └──> duties, enable
+randomization ──> gate 1 (envelope)    C core ──> gate 2 (code) ──> gate 3 (parity) ──> targets/ ──> gate 4 (commissioning)
+```
+
+| Piece | Path | What it does |
+|---|---|---|
+| Profile | `twin/profile.py`, `configs/motor_twin/profiles/` | Motor parameters with unit, convention and source |
+| Plant | `twin/plant/` | One right-hand side `f(x, u, p, xp)` for NumPy and TensorFlow; RK4; batched |
+| Control | `twin/control/` | FOC reference (speed PI, MTPA, current PI) and the bounded residual policy |
+| C core | `twin/csrc/`, `twin/cbridge.py` | The same controller in C99 float32, called from Python through `ctypes` |
+| Training | `twin/train/` | Classical tuning, differentiable twin, distillation, bounded RL attempt, fault detector |
+| Targets | `twin/targets/`, `configs/motor_twin/targets/` | Adapters for the C2000, the ESP32-S3 and the Raspberry Pi 5: I/O, timing and safety only |
+| Gate | `twin/gate/` | Checks, report and the two verdicts |
+
+**Contract.** `TwinPlant.step(u_ab_v, dt_s)` returns a `TwinOutput` with two separate parts: `measured` (what a firmware sees) and `true` (metrics only). The controller only receives `measured`.
+
+## 2. How it fits in SPADE
+
+| SPADE module | Use |
+|---|---|
+| `control/classical/pmsm_foc.py`, `sim/` | Source of the stock parameters and of the reference `pmsm_v1`. **Not modified** |
+| `optim/` | PSO and Bayesian optimisation for the classical tuning |
+| `ai/c2000_kit/` | Board bring-up, linker map and Makefile style |
+| `integrations/plecs/manifest.py` | Validates the exported PLECS template (**not executed in PLECS**) |
+| `jobs/`, `runs/`, `viz/components/` | Long sweeps and the "Motor Twin" page |
+
+## 3. Differences from `pmsm_v1`
+
+`pmsm_v1` is a current-step bench: fixed inertia of 5 kg·m², voltage held in the **rotor** frame, no delay, no sensor model, no thermal model and no faults. The twin holds the voltage in the **stator** frame, as an inverter does; `hold="dq"` exists only to compare both.
+
+## 4. Ideas taken from FirmLab
+
+FirmLab (`10fefa5`, MIT) was read as a reference; no code is copied or imported.
+
+| Idea | Here |
+|---|---|
+| The support level is computed, never declared (`levelOf()`) | `Described` → `Host-tested` → `Cross-compiled` → `Emulated` → `Board-measured`, each with its evidence file |
+| Declarative board file | `configs/motor_twin/targets/*.yaml`; every fact carries its source or `not documented` |
+| State per peripheral, only what was actually tried | `ok`, `partial`, `missing` |
+
+## 5. Commands
+
+Run from the repository with the environment active (`uv pip install -e ".[dev,viz]"`). They write under `workspace/`, which is not committed.
+
+```bash
+# 1. Run the twin with the controller's C core (needs gcc)
+python -m driveflow.twin run --engine c --speed 200 --load 60 --duration 0.6
+
+# 2. A small training example: tune the FOC, then train the bounded residual on it
+python -m driveflow.twin tune --quick --out workspace/motor_twin/tuning.json
+python -m driveflow.twin train --quick --tuning workspace/motor_twin/tuning.json --out workspace/motor_twin/residual_example
+
+# 3. Export a controller to the three boards
+python -m driveflow.twin export --target all --out workspace/motor_twin/export
+
+# 4. Go/no-go report of that controller
+python -m driveflow.twin gate --artifact workspace/motor_twin/export/artifact --topology T1
+
+# 5. The page
+streamlit run src/driveflow/viz/app.py    # Design & Control -> Motor Twin
+```
+
+- **Without `gcc` (Windows, for example)** the C core does not run. The page then uses the Python reference controller, which is the same control law **without the protections**, and says so. The board comparison and the detector are not available there.
+- `--quick` is a small example, not a real tuning or training.
+- `gate --measure` first runs the parity, the static review, every trip and the software in the loop (a few minutes). Without it, a new artifact is `INCOMPLETE`: nothing was measured on it.
+- Sweeps of up to 1,000 simulated motors run as a job from the page (tab **Gate report**). The partition `test` belongs to the experiment scripts and is used once per controller.
+- Long runs of this round: `experiments/motor_twin/` (each script states its command).
+
+## 6. Controllers
+
+| | What it is | Where |
+|---|---|---|
+| FOC | Speed PI (1 ms), MTPA table, current PI with feed-forward and circular voltage limit (100 µs) | `twin/control/foc.py` |
+| FOC, tuned | The same with multipliers found by Bayesian optimization on `tuning` | `twin/train/tune.py` |
+| FOC + residual | A network of at most 100 MAC adds at most ±10 % of the voltage limit. With zero weights it is the FOC | `twin/control/residual.py` |
+
+**The designed FOC is the default** (`configs/motor_twin/artifacts/foc`): it is the only one that met every simulation criterion. The other two are kept as measured, with the gate verdict `NO-GO`:
+
+- **`foc_tuned`** follows the current 7.65 % better than the designed FOC, but one of 2,000 conditions exceeds the peak-current limit (E2) and its C core exceeds the parity limits (C1 and C2).
+- **`residual`** (the AI) improves the tuned FOC by 2.44 %, below the 5 % asked, and exceeds the peak-current limit in 60 of 2,000 conditions and the same parity limits. **The AI did not earn its place** ([`mt6_r1.md`](audit/motor_twin/mt6_r1.md)).
+
+An artifact is a folder with the numbers, the generated C tables, the profile and their hashes; nothing is registered in `ai/registry.py`.
+
+**Protections** (`csrc/spade_safety.c`): overcurrent, bus over- and undervoltage, overspeed, overtemperature, NaN, current sum, frozen encoder, frozen current, open phase, link loss, period overrun and watchdog. A trip latches: only a reset clears it.
+
+**Residual detector.** It compares the machine with its own healthy reference at a constant point, in windows of 100 ms. Its output is an *AI SUGGESTION — REQUIRES VERIFICATION* and never trips the drive. Without a healthy reference it says nothing. Results on 2,000 simulated episodes: [`mt7_f1.md`](audit/motor_twin/mt7_f1.md).
+
+- **What is exported and shown on the page is the version with fixed thresholds. It does not meet F1:** it finds 50.7 % of the resistance asymmetries (+50 % in one phase); the other six faults are above 95 %.
+- **The network version (1,584 MAC) meets F1**, by a small margin (92.3 % for that fault), and exists only in Python: it is not in the C core.
+- Both were measured with the designed FOC and at a constant operating point.
+
+## 7. Boards
+
+| Board | Loop | Topologies |
+|---|---|---|
+| TI C2000 F28379D | Current and speed, protections, 100 µs | T1, T2, T3 |
+| ESP32-S3 | Speed reference 1 ms, detector 100 ms | T2, T3 |
+| Raspberry Pi 5 | Supervision 10 ms | T3 |
+
+- The level each board has reached is computed from evidence files: [`mt8_targets.md`](audit/motor_twin/mt8_targets.md) and the tab **Targets**.
+- **C2000:** `replay` repeats stored vectors and counts cycles; it does not configure PWM. `dryrun` configures ePWM, ADC, the comparator trip and the interrupt with the gates forced off and the pins never connected. **Neither has been executed on a board.**
+- **Channels, scales and dead time in `board_map.h` are placeholders.** No power stage is defined.
+- `python -m driveflow.twin kit --target c2000 --artifact <folder> --out <folder>` prepares the measurement: binary, vectors, expected values and an empty sheet. No SPADE command loads a board.
+
+## 8. The go/no-go report
+
+Four gates and two verdicts. A check is `pass` only with evidence of that same artifact and of the present C sources. `estimated` and `not executed` never count as `pass`.
+
+| Verdict | Covers | Can be |
+|---|---|---|
+| Simulation | Gates 0 and 1, code, parity and trips | `GO — SIMULATION ONLY`, `INCOMPLETE`, `NO-GO` |
+| Bring-up | Everything | `INCOMPLETE`, `NO-GO`. There is no `GO` for a real motor |
+
+## 9. Before energizing a motor
+
+**SPADE has no path to do it today.** `RUN` does not exist in the code. `SAFE_BRINGUP` does not compile without an approval file, which no part of SPADE writes. These are the conditions that must be met first, by people present at the bench:
+
+1. The motor is defined: a profile with status `BENCH`, measured parameters and no `assumed` electrical value.
+2. The power stage is defined, and `board_map.h` was reviewed against its real schematic.
+3. The worst time of the control step was measured on the board (criterion M3).
+4. The hardware trip (comparator to trip zone) was tested with the motor disconnected. The software protections are not enough.
+5. The safe state after a trip was checked for that motor. Coasting is safe only if the back-EMF at top speed stays under the bus voltage; the active short circuit has its own current.
+6. There is a limited supply, an emergency stop within reach and a guard on the shaft.
+7. The approval file was written by the responsible person, by hand, for that artifact and that profile.
+
+## 10. Limits
+
+- Everything is simulated. No parameter was identified on a real machine.
+- The stock profile is a 330 V, 400 A traction motor from the literature, **not a desktop bench**. The load inertia and the friction are assumed.
+- The thermal model is uncalibrated.
+- Demagnetization and mechanical ripple have synthetic-only, uncalibrated amplitudes.
+- The delays and losses of the links between boards are assumed: no wiring exists.
+- QEMU runs the real ESP32-S3 binary, but it does not reproduce the chip's timing: no latency comes from it.
+- The exported PLECS template was not executed in PLECS.
+- The 3D scene replays a stored run with generic models; it defines no parameter.

@@ -1,4 +1,4 @@
-"""R1 (2026-11-15, hotfix v0.2.1): the 18 pages never claim what SPADE has not done, and keep the provenance labels.
+"""R1 (2026-11-15, hotfix v0.2.1): the 19 pages never claim what SPADE has not done, and keep the provenance labels.
 
 For every page of the app (driveflow.viz.app.PAGES), rendered as a user opens it and, on the pages that show model
 predictions, after their primary action:
@@ -64,8 +64,8 @@ def _banned(page: str, text: str) -> list:
     return hits
 
 
-def test_the_check_covers_the_18_pages():
-    assert len(PAGES) == 18 and set(PREDICTION_PAGES) <= set(PAGES) and set(NO_RESULTS) <= set(PAGES)
+def test_the_check_covers_the_19_pages():
+    assert len(PAGES) == 19 and set(PREDICTION_PAGES) <= set(PAGES) and set(NO_RESULTS) <= set(PAGES)
 
 
 @pytest.mark.parametrize("page", PAGES)

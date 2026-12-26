@@ -1,0 +1,7 @@
+# MT7. Residual detector. Training conditions come from `tuning` (whole conditions), thresholds from
+# `faults_validation`, and the result from `faults_test`, once.
+method: residual_detector
+train_conditions: [2000, 4000]     # indexes inside `tuning`; A used 0-79 and B 100-499
+seeds: [0, 1, 2]
+target_false_alarm: 0.006          # of the healthy validation windows; the criterion allows 0.01
+net: {hidden: [32, 16], lr: 0.002, l2: 0.0001, epochs: 120, batch: 256, patience: 12, held_out: 0.2}

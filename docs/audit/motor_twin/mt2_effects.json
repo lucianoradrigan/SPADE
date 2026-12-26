@@ -1,0 +1,99 @@
+{
+ "task": "mt2_effects",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.mt2_effects",
+ "commit": "10b9006+uncommitted",
+ "written": "2026-12-26T16:44:16+00:00",
+ "P4": {
+  "relative_error": {
+   "dt=0.0001s": 2.0847986922553305e-11,
+   "dt=0.1s": 4.713766235792225e-14,
+   "dt=10s": 7.463485618918854e-15
+  },
+  "limit": 0.001,
+  "pass": true,
+  "label": "uncalibrated"
+ },
+ "P5": {
+  "healthy_nrms": 7.54973019130652e-07,
+  "cases": 36,
+  "open_phase_current_a": 1.4210854715202004e-13,
+  "limits": [
+   1e-06,
+   1e-09
+  ],
+  "pass": true,
+  "longest_wait_for_zero_crossing_s": 0.0051
+ },
+ "P6": {
+  "sha256": [
+   "21a8996f74e792ec913a7bef66ee63358c42d33ea3f09ae7afb6952ca0a815ca",
+   "21a8996f74e792ec913a7bef66ee63358c42d33ea3f09ae7afb6952ca0a815ca"
+  ],
+  "pass": true
+ },
+ "effects": {
+  "SVPWM and limit only": {
+   "mean_i_d_a": -75.6460110041975,
+   "mean_i_q_a": 101.34917892279996,
+   "std_i_q_a": 1.6149161923520414
+  },
+  "one-period delay": {
+   "mean_i_d_a": -60.506209760559074,
+   "mean_i_q_a": 100.16597916505988,
+   "std_i_q_a": 1.6223658435351744
+  },
+  "dead time 2 µs": {
+   "mean_i_d_a": -106.23382646487921,
+   "mean_i_q_a": 88.23089459002607,
+   "std_i_q_a": 0.5519759506659724
+  },
+  "temperature (40 °C at start)": {
+   "mean_i_d_a": -72.45440553416795,
+   "mean_i_q_a": 101.22334662286133,
+   "std_i_q_a": 1.2096762194701036
+  },
+  "ideal": {
+   "mean_i_d_a": -75.64601100419749,
+   "mean_i_q_a": 101.34917892279996,
+   "std_i_q_a": 1.614916192352001
+  }
+ },
+ "faults": {
+  "healthy": {
+   "mean_torque_nm": 58.73686981662912,
+   "std_torque_nm": 2.2769920702357833,
+   "measured_current_modulus_std_a": 3.5494586820476512
+  },
+  "resistance_asymmetry": {
+   "mean_torque_nm": 59.06537537393179,
+   "std_torque_nm": 2.3325226304047293,
+   "measured_current_modulus_std_a": 3.6572167016503547
+  },
+  "demagnetization": {
+   "mean_torque_nm": 39.73784753127916,
+   "std_torque_nm": 2.0429825759940883,
+   "measured_current_modulus_std_a": 2.305154448152646
+  },
+  "mechanical_ripple": {
+   "mean_torque_nm": 58.73686981031453,
+   "std_torque_nm": 2.276992067273882,
+   "measured_current_modulus_std_a": 3.5494586820476512
+  },
+  "current_gain": {
+   "mean_torque_nm": 58.73686981662912,
+   "std_torque_nm": 2.2769920702357833,
+   "measured_current_modulus_std_a": 4.8151006532883835
+  },
+  "current_offset": {
+   "mean_torque_nm": 58.73686981662912,
+   "std_torque_nm": 2.2769920702357833,
+   "measured_current_modulus_std_a": 8.005793730631305
+  },
+  "open_phase": {
+   "mean_torque_nm": 25.807037679707218,
+   "std_torque_nm": 23.000221144048982,
+   "measured_current_modulus_std_a": 37.251994388962615
+  }
+ }
+}

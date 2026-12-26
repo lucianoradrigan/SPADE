@@ -1,0 +1,44 @@
+# SPADE v0.6.0 — DRAFT
+
+**DRAFT. Not released:** no version bump, no tag, not merged into `dev`. Luciano decides.
+
+Everything SPADE produces is simulated. The assistant is experimental: it runs on a local model (`qwen3.5:9b` through
+Ollama) and can be wrong; nothing is launched without your confirmation.
+
+v0.6.0 adds the **motor twin**: a simulated PMSM drive that runs the controller's own C code before a motor exists.
+The earlier simulations, plants, defaults, models and trained envelopes are unchanged.
+
+## New
+
+- **Motor Twin page** (Design & Control): simulate, compare, targets and gate report, with an optional 3D scene that
+  replays the run. The scene works offline.
+- **PMSM twin with non-idealities:** delay, dead time, ADC, encoder, offsets, thermal model and seven faults.
+- **Controller core in C99** (float32) with latched protections, each tested by injection. `DRY_RUN` is the default and `RUN` does not
+  exist.
+- **Three board projects:** TI C2000 F28379D, ESP32-S3 and Raspberry Pi 5, each with a computed support level.
+- **Go/no-go report.** It never allows a motor to be energized.
+- **Command line:** `python -m driveflow.twin` (`docs/MOTOR_TWIN.md`).
+
+## Results (simulated)
+
+- **Designed FOC, the default:** meets E1–E5 in 2,000 of 2,000 unseen conditions, and the C core matches Python.
+- **AI residual: did not meet its criterion.** It improves the current tracking of the tuned FOC by 2.44 % (95 %
+  interval 2.34–2.53 %; 5 % was asked) and exceeds the peak-current limit more often. It is not used.
+- **Tuned FOC: not used either.** It exceeds the peak-current limit in 1 of 2,000 conditions.
+- **Fault detector:** the network meets its criterion (0.7 % false alarms; worst fault 92.3 %). The fixed thresholds do
+  not (resistance asymmetry 50.7 %), and they are the version that is exported.
+
+## Known issues
+
+- **No board was connected.** Execution time on the C2000 is not measured. The ESP32-S3 binary ran only in QEMU, which
+  gives no timing. The Raspberry Pi 5 code ran only on a PC.
+- **On Windows, or without `gcc`, the C core does not run.** The page uses the Python reference controller, without the
+  protections, and says so; the board comparison and the detector are not available.
+- `board_map.h` holds placeholders: no power stage is defined.
+- The stock motor is a 330 V, 400 A traction motor from the literature, not a bench motor. Inertia, friction and
+  thermal values are assumed; temperatures are uncalibrated.
+- **S-26 (Low, open):** SPADE's reference integration with `ScipySolveIvpSolver` is less accurate than its tolerance
+  says. The twin does not use it.
+- **AI-N87 (Low, open):** the app asks `fonts.gstatic.com` for its tab icon, and the direct command `streamlit run`
+  leaves Streamlit's usage statistics on.
+- The assistant explains the new page but cannot drive it.

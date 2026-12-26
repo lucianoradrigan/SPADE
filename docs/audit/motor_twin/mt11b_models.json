@@ -1,0 +1,119 @@
+{
+ "task": "mt11b_models",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.mt11b_models",
+ "commit": "47f23d1+uncommitted",
+ "written": "2026-12-26T17:45:14+00:00",
+ "models": [
+  {
+   "file": "motor_industrial.glb",
+   "bytes": 2445216,
+   "sha256": "e0c96810fc4ca2f075c855e9cb64fd9cbd0d80aaf393ade6f7658112ad9ec908",
+   "nodes": 14,
+   "size_mm": [
+    506.6,
+    332.1,
+    268.0
+   ],
+   "extensions": [
+    "KHR_mesh_quantization"
+   ],
+   "outside_uris": [],
+   "model": "motor",
+   "missing_nodes": [],
+   "licence": "MIT, (c) 2026 Luciano Radrigan",
+   "same_as_delivered": true,
+   "within_3_mb": true,
+   "shaft_end_off_axis_mm": 0.0
+  },
+  {
+   "file": "drive_vfd.glb",
+   "bytes": 1083016,
+   "sha256": "b1ec0f1a75557ca4dcafe3399822ca7411ee29ae05c4731ea51665caa9a073fe",
+   "nodes": 23,
+   "size_mm": [
+    171.4,
+    386.0,
+    211.4
+   ],
+   "extensions": [
+    "KHR_materials_emissive_strength",
+    "KHR_mesh_quantization"
+   ],
+   "outside_uris": [],
+   "model": "drive",
+   "missing_nodes": [],
+   "licence": "MIT, (c) 2026 Luciano Radrigan",
+   "same_as_delivered": true,
+   "within_3_mb": true
+  },
+  {
+   "file": "control_c2000.glb",
+   "bytes": 1404980,
+   "sha256": "28edfc880cdf694009f2f114e6d82a21b2150e63413d23c4230513ca1c99c677",
+   "nodes": 12,
+   "size_mm": [
+    130.4,
+    13.1,
+    59.0
+   ],
+   "extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_emissive_strength",
+    "KHR_mesh_quantization"
+   ],
+   "outside_uris": [],
+   "model": "c2000",
+   "missing_nodes": [],
+   "licence": "MIT, (c) 2026 Luciano Radrigan",
+   "same_as_delivered": true,
+   "within_3_mb": true
+  },
+  {
+   "file": "control_esp32s3.glb",
+   "bytes": 610376,
+   "sha256": "5373243fccf6b915a9b3f6734c0c4ef6b6a4ec68472b4092ba4dd2a904a55fad",
+   "nodes": 10,
+   "size_mm": [
+    27.0,
+    15.6,
+    69.4
+   ],
+   "extensions": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_emissive_strength",
+    "KHR_mesh_quantization"
+   ],
+   "outside_uris": [],
+   "model": "esp32s3",
+   "missing_nodes": [],
+   "licence": "MIT, (c) 2026 Luciano Radrigan",
+   "same_as_delivered": true,
+   "within_3_mb": true
+  },
+  {
+   "file": "control_rpi5.glb",
+   "bytes": 2251772,
+   "sha256": "f497730f63f8026cd837911f30a4b2a83a947012d0fc72f73d1a3205576b26ae",
+   "nodes": 60,
+   "size_mm": [
+    88500.0,
+    18977.0,
+    57627.9
+   ],
+   "extensions": [
+    "KHR_mesh_quantization",
+    "EXT_meshopt_compression",
+    "KHR_texture_transform",
+    "KHR_materials_clearcoat"
+   ],
+   "outside_uris": [],
+   "model": "rpi5",
+   "missing_nodes": [],
+   "licence": "MIT, (c) 2026 Raspberry Pi Ltd",
+   "same_as_delivered": true,
+   "within_3_mb": true
+  }
+ ],
+ "pass": true
+}

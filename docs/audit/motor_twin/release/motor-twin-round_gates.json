@@ -1,0 +1,43 @@
+{
+  "label": "motor-twin-round",
+  "commit": "6e76c921cdb3e882da1cd6bd8e7803ee32899822",
+  "branch": "round/v060-motor-twin",
+  "previous_tag": "v0.5.1",
+  "started": "2026-12-26T18:06:16-03:00",
+  "finished": "2026-12-26T18:06:22-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label motor-twin-round --only G2,G7,G8 --out docs/audit/motor_twin/release --work /tmp/claude-1000/s/843102507032/scratchpad/gates",
+  "gates": [
+    {
+      "gate": "G2",
+      "status": "pass",
+      "command": "scripts/smoke_test.py --launch",
+      "summary": "2026-12-26 18:06:19.360 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.",
+      "time": "2026-12-26T18:06:22-03:00",
+      "exit_code": 0
+    },
+    {
+      "gate": "G7",
+      "status": "pass",
+      "command": "git diff --stat v0.5.1 6e76c921cdb3e882da1cd6bd8e7803ee32899822 -- tests/test_datagen.py tests/test_scml_system_regression.py tests/test_patch3_regression.py tests/test_r2_sensitivity_regression.py tests/data",
+      "summary": "unchanged since v0.5.1",
+      "time": "2026-12-26T18:06:22-03:00"
+    },
+    {
+      "gate": "G8",
+      "status": "pass",
+      "command": "git grep -l /home/ 6e76c921cdb3e882da1cd6bd8e7803ee32899822 -- *.py *.yaml *.toml *.sh",
+      "summary": "none outside the documented files",
+      "time": "2026-12-26T18:06:22-03:00",
+      "allowed": {
+        "scripts/fmu/om.sh": "documents where OpenModelica is found on the author's machine (comment)",
+        "scripts/release_gates.py": "this list and the G8 pattern",
+        "tests/compat/test_smoke.py": "asserts that no home path leaks into the output",
+        "tests/runs/test_store.py": "asserts that a home path is rejected"
+      },
+      "offending": []
+    }
+  ],
+  "all_pass": false
+}

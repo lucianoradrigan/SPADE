@@ -1,7 +1,6 @@
 # SPADE map
 
-Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. The Spanish names (es) come from
-`configs/assistant_synonyms.yaml`. Everything SPADE produces is simulated.
+Generated from the code. Names (es): `configs/assistant_synonyms.yaml`. All simulated.
 
 ## Pages
 
@@ -22,6 +21,8 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 - **Tuning Studio** (es: Estudio de sintonía; sintonizar controlador; ajuste de ganancias; sintonía) — URL /tuning_studio · src/driveflow/viz/app_pages/tuning_studio.py. PSO, Bayesian and NSGA-II tuning of the DC-motor speed PI, and PSO / Bayesian tuning of the buck PI, on a tuning grid, compared with the baseline on… Steps: Open the Tuning Studio page (menu, or the URL /tuning_studio). Choose «Plant and controller» and «Method». Press «Start tuning».
 
 - **RL Lab** (es: Laboratorio de RL; aprendizaje por refuerzo) — URL /rl_lab · src/driveflow/viz/app_pages/rl_lab.py. DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. Steps: Open the RL Lab page (menu, or the URL /rl_lab). Choose «Environment (registered Gymnasium ID)» and «Algorithm». Press «Preview on baseline episode». See the result in «Environment», «Reward», «Training» and «Benchmark».
+
+- **Motor Twin** (es: Gemelo de motor) — URL /motor_twin · src/driveflow/viz/app_pages/motor_twin.py. Simulated PMSM drive with the controller's C code. Steps: Open the Motor Twin page (menu, or the URL /motor_twin). Choose «Run length (s)» and «Injected fault». Press «Run motor twin».
 
 - **AI Diagnostics** (es: Diagnóstico con IA; clasificador de fallas) — URL /ai_diagnostics · src/driveflow/viz/app_pages/ai_diagnostics.py. Evaluate a fault classifier (the promoted one or another on this machine) on a sample run or an uploaded file, or train a classifier on a custom… Steps: Open the AI Diagnostics page (menu, or the URL /ai_diagnostics). Choose «Controller» and «Fault condition». Press «Example (CSV)». See the result in «Evaluate a model» and «Train a model».
 
@@ -97,6 +98,8 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 
 - **driveflow.sim** (es: simulación física) — src/driveflow/sim/. Physical simulation layer: motors, converters, loads, supplies, solvers, SCMLSystem.
 
+- **driveflow.twin** (es: paquete del gemelo) — src/driveflow/twin/. Motor twin of a PMSM drive.
+
 - **driveflow.validation** (es: banco de validación) — src/driveflow/validation/. Validation bench: reusable building blocks for the stability/performance test battery (tests/simulation, tests/control) and…
 
 - **driveflow.viz** (es: interfaz gráfica) — src/driveflow/viz/. Visualization/interface layer -- Fase E (INSTRUCTIONS.md Sec. 7), pulled forward and scoped down to Fase A + B in dashboard.py. Not a library import…
@@ -146,6 +149,10 @@ Generated from the code by `scripts/build_spade_map.py`; do not edit by hand. Th
 - **fmu_fetch** (es: descarga de FMU). Downloads prebuilt OpenModelica FMUs from a GitHub Release, verifying SHA-256 and the model version.
 
 - **fmu_verification** (es: verificación de FMU). Runs the Plant Studio stage-6 checks of an OpenModelica FMU profile, one condition per check.
+
+- **twin_sweep** (es: barrido del gemelo). Motor twin sweep.
+
+- **twin_gate** (es: informe go/no-go). Go/no-go report.
 
 - **selftest.steps** (es: autoprueba; autoprueba del worker). Worker self-test without physics, used by the tests and by 'Check worker' in the GUI.
 

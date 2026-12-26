@@ -2,12 +2,12 @@
  "generated_by": "scripts/build_spade_map.py",
  "sources": "code; Spanish names from configs/assistant_synonyms.yaml",
  "counts": {
-  "page": 18,
+  "page": 19,
   "feature": 11,
-  "module": 17,
+  "module": 18,
   "plant": 7,
   "controller": 5,
-  "job": 9,
+  "job": 11,
   "tool": 18
  },
  "entries": [
@@ -282,6 +282,27 @@
     "Choose «Environment (registered Gymnasium ID)» and «Algorithm».",
     "Press «Preview on baseline episode».",
     "See the result in «Environment», «Reward», «Training» and «Benchmark»."
+   ]
+  },
+  {
+   "id": "motor_twin",
+   "kind": "page",
+   "name": "Motor Twin",
+   "es": [
+    "Gemelo de motor"
+   ],
+   "en": [
+    "Motor Twin"
+   ],
+   "vague_name": false,
+   "what": "Simulated PMSM drive with the controller's C code.",
+   "section": "Design & Control",
+   "url": "/motor_twin",
+   "file": "src/driveflow/viz/app_pages/motor_twin.py",
+   "steps": [
+    "Open the Motor Twin page (menu, or the URL /motor_twin).",
+    "Choose «Run length (s)» and «Injected fault».",
+    "Press «Run motor twin»."
    ]
   },
   {
@@ -954,6 +975,19 @@
    "file": "src/driveflow/sim/"
   },
   {
+   "id": "module:twin",
+   "kind": "module",
+   "name": "driveflow.twin",
+   "es": [
+    "paquete del gemelo"
+   ],
+   "en": [
+    "motor twin package"
+   ],
+   "what": "Motor twin of a PMSM drive.",
+   "file": "src/driveflow/twin/"
+  },
+  {
    "id": "module:validation",
    "kind": "module",
    "name": "driveflow.validation",
@@ -1327,6 +1361,30 @@
     "checks before an external model is published"
    ],
    "what": "Runs the Plant Studio stage-6 checks of an OpenModelica FMU profile, one condition per check."
+  },
+  {
+   "id": "job_twin_sweep",
+   "kind": "job",
+   "name": "twin_sweep",
+   "es": [
+    "barrido del gemelo"
+   ],
+   "en": [
+    "motor twin sweep"
+   ],
+   "what": "Motor twin sweep."
+  },
+  {
+   "id": "job_twin_gate",
+   "kind": "job",
+   "name": "twin_gate",
+   "es": [
+    "informe go/no-go"
+   ],
+   "en": [
+    "motor twin go/no-go report"
+   ],
+   "what": "Go/no-go report."
   },
   {
    "id": "job_selftest",

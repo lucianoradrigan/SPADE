@@ -1,0 +1,33 @@
+# Profile of the real bench motor, TO BE FILLED IN by Luciano. Nothing here may be guessed: a value goes in with its
+# convention (per_phase or line_to_line; phase_peak or phase_rms; ...) and its source (datasheet, measured, derived).
+# While status is TEMPLATE the profile cannot be simulated and gate 4 rejects it.
+schema: spade.motor_twin.profile/1
+id: bench_template
+name: Bench motor (not defined yet)
+status: TEMPLATE
+motor_type: pmsm
+notes: Fill in the values, change status to BENCH and run the whole gate again with this profile.
+parameters:
+  pole_pairs: {value: null, unit: "1", convention: null, source: null}
+  r_s: {value: null, unit: ohm, convention: null, source: null}
+  l_d: {value: null, unit: H, convention: null, source: null}
+  l_q: {value: null, unit: H, convention: null, source: null}
+  psi_p: {value: null, unit: Wb, convention: null, source: null}
+  j_rotor: {value: null, unit: kg*m^2, convention: null, source: null}
+  j_load: {value: null, unit: kg*m^2, convention: null, source: null}
+  b_viscous: {value: null, unit: N*m*s/rad, convention: null, source: null}
+  v_dc: {value: null, unit: V, convention: null, source: null}
+  i_max: {value: null, unit: A, convention: null, source: null}
+  i_abs: {value: null, unit: A, convention: null, source: null}
+  omega_nominal: {value: null, unit: rad/s, convention: null, source: null}
+  omega_max: {value: null, unit: rad/s, convention: null, source: null}
+  temp_limit: {value: null, unit: degC, convention: null, source: null}
+  temp_ambient: {value: null, unit: degC, convention: null, source: null}
+  temp_reference: {value: null, unit: degC, convention: null, source: null}
+  alpha_copper: {value: null, unit: 1/K, convention: null, source: null}
+  alpha_magnet: {value: null, unit: 1/K, convention: null, source: null}
+  r_th_wh: {value: null, unit: K/W, convention: null, source: null}
+  r_th_ha: {value: null, unit: K/W, convention: null, source: null}
+  c_th_w: {value: null, unit: J/K, convention: null, source: null}
+  c_th_h: {value: null, unit: J/K, convention: null, source: null}
+declared_cycle: null

@@ -1,0 +1,19 @@
+<div class="twin-scene" data-ready="0">
+  <div class="twin-stage">
+    <canvas class="twin-gl" role="img" aria-label="3D view of the simulated motor, drive and control board. Every value is also shown as text below."></canvas>
+    <img class="twin-still" alt="Still image of the motor, the drive and the control board" hidden>
+    <span class="twin-badge">SIMULATED</span>
+    <span class="twin-slow"></span>
+    <p class="twin-msg" role="status">Loading the 3D models…</p>
+  </div>
+  <div class="twin-controls">
+    <button type="button" class="twin-play">Play</button>
+    <label class="twin-time">Time <input type="range" class="twin-seek" min="0" max="0" step="1" value="0"></label>
+    <label>Slow motion <select class="twin-factor"><option value="20">1:20</option><option value="50" selected>1:50</option><option value="200">1:200</option><option value="1000">1:1000</option></select></label>
+    <button type="button" class="twin-inside" aria-pressed="false">See inside</button>
+    <span class="twin-views"><button type="button" data-view="all">All</button><button type="button" data-view="motor">Motor</button><button type="button" data-view="drive">Drive</button><button type="button" data-view="board">Board</button></span>
+  </div>
+  <dl class="twin-values"></dl>
+  <p class="twin-scale"><span>Case colour: winding temperature, uncalibrated</span> <b class="twin-t0"></b><i aria-hidden="true"></i><b class="twin-t1"></b></p>
+  <p class="twin-note"></p>
+</div>

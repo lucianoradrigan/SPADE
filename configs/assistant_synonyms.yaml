@@ -9,6 +9,9 @@
 # - match (hotfix v0.4.1, H6): descriptive phrases, in either language, used only by the tolerant feature match
 #   (assistant/feature_match.py); kept in SPADE_MAP.json, not shown in SPADE_MAP.md.
 #
+# - vague_name: false (2026-12-26): the page's name is not offered for a request that only shares one common word with
+#   it ("motor"); the page is still found by its name.
+#
 # Keys are the ids of the map: assistant_catalog.yaml keys for pages, plants, controllers and jobs; module:<package>
 # and tool:<name> for the rest. tests/assistant/test_spade_map.py fails when an entry of the map has no Spanish name
 # here, or when a key here is not in the map.
@@ -23,6 +26,7 @@ entries:
   pmsm: {es: [PMSM / FOC, motor síncrono de imanes permanentes, control por orientación de campo], en: [permanent magnet synchronous motor, field oriented control]}
   vsc_dpc: {es: [VSC / DPC, convertidor fuente de tensión, inversor de red, control predictivo diferenciable], en: [voltage source converter, grid inverter, differentiable predictive control], match: [convertidor de red, grid converter]}
   dcdc_converters: {es: [Convertidores DC-DC, convertidor reductor, convertidor buck, buck], en: [buck converter, step-down converter, DAB, buck], match: [tensión de salida de un reductor, output voltage of a step-down]}
+  motor_twin: {es: [Gemelo de motor], en: [Motor Twin], vague_name: false}
   plecs_plant_studio: {es: [Estudio de plantas PLECS, importar modelo PLECS, plantas PLECS, FMU, PLECS, OpenModelica, importar FMU], en: [PLECS, PLECS import, PLECS model, surrogate plants, OpenModelica, OpenModelica FMU, FMU import], match: [modelo hecho en otro simulador, otro simulador, circuitos de otro programa, model made in another simulator, another simulator, circuits made in another tool]}
   tuning_studio: {es: [Estudio de sintonía, sintonizar controlador, ajuste de ganancias, sintonía], en: [controller tuning, gain tuning, tune controller], match: [mejores ganancias, optimizar ganancias, better controller gains, optimise the gains, searches better gains, PSO, NSGA-II, optimización bayesiana, Bayesian optimization]}
   rl_lab: {es: [Laboratorio de RL, aprendizaje por refuerzo], en: [reinforcement learning, RL training], match: [agente que aprende por prueba y error, agent learns by trial and error, agente DQN, agente DDPG, DQN agent, DDPG agent, prueba y error, trial and error]}
@@ -70,6 +74,8 @@ entries:
   job_classifier_training: {es: [entrenamiento de clasificador], en: [classifier training], match: [entrenar un clasificador mío, train a classifier of my own]}
   job_fmu_fetch: {es: [descarga de FMU], en: [FMU download], match: [modelos ya compilados, prebuilt models]}
   job_fmu_verification: {es: [verificación de FMU], en: [FMU check], match: [checks before an external model is published]}
+  job_twin_sweep: {es: [barrido del gemelo], en: [motor twin sweep]}
+  job_twin_gate: {es: [informe go/no-go], en: [motor twin go/no-go report]}
   job_selftest: {es: [autoprueba, autoprueba del worker], en: [self test, worker self-test, worker selftest], match: [comprobar que el worker responde, background process works, proceso de fondo, sin física, without physics]}
   # ---------------------------------------------------------------- modules (src/driveflow/<package>)
   module:agents: {es: [agentes de detección de anomalías], en: [anomaly agents]}
@@ -88,6 +94,7 @@ entries:
   module:runs: {es: [experimentos y corridas persistentes], en: [persistent runs]}
   module:sim: {es: [simulación física], en: [physical simulation]}
   module:validation: {es: [banco de validación], en: [validation bench]}
+  module:twin: {es: [paquete del gemelo], en: [motor twin package]}
   module:viz: {es: [interfaz gráfica], en: [graphical interface, GUI]}
   # ---------------------------------------------------------------- assistant tools
   tool:set_mode: {es: [fijar modo], en: [set mode]}

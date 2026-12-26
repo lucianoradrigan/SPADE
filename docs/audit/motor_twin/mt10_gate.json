@@ -1,0 +1,517 @@
+{
+ "task": "mt10_gate",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.mt10_artifacts report",
+ "commit": "e578db9+uncommitted",
+ "written": "2026-12-26T19:23:34+00:00",
+ "verdicts": {
+  "foc_T1": {
+   "simulation": "GO — SIMULATION ONLY",
+   "bring_up": "INCOMPLETE",
+   "not_passed": {
+    "M3": "not_executed",
+    "M3e": "estimated",
+    "G4-motor": "not_executed",
+    "G4-hardware": "not_executed",
+    "G4-approval": "not_executed"
+   }
+  },
+  "foc_T2": {
+   "simulation": "GO — SIMULATION ONLY",
+   "bring_up": "INCOMPLETE",
+   "not_passed": {
+    "M3": "not_executed",
+    "M3e": "estimated",
+    "B-esp32s3": "not_executed",
+    "G4-motor": "not_executed",
+    "G4-hardware": "not_executed",
+    "G4-approval": "not_executed"
+   }
+  },
+  "foc_T3": {
+   "simulation": "GO — SIMULATION ONLY",
+   "bring_up": "INCOMPLETE",
+   "not_passed": {
+    "M3": "not_executed",
+    "M3e": "estimated",
+    "B-esp32s3": "not_executed",
+    "B-rpi5": "not_executed",
+    "G4-motor": "not_executed",
+    "G4-hardware": "not_executed",
+    "G4-approval": "not_executed"
+   }
+  },
+  "foc_tuned_T1": {
+   "simulation": "NO-GO",
+   "bring_up": "NO-GO",
+   "not_passed": {
+    "E2": "fail",
+    "M3": "not_executed",
+    "M3e": "estimated",
+    "C1": "fail",
+    "C2": "fail",
+    "G4-motor": "not_executed",
+    "G4-hardware": "not_executed",
+    "G4-approval": "not_executed"
+   }
+  },
+  "foc_tuned_T2": {
+   "simulation": "NO-GO",
+   "bring_up": "NO-GO",
+   "not_passed": {
+    "E2": "fail",
+    "M3": "not_executed",
+    "M3e": "estimated",
+    "B-esp32s3": "not_executed",
+    "C1": "fail",
+    "C2": "fail",
+    "C3": "not_executed",
+    "G4-motor": "not_executed",
+    "G4-hardware": "not_executed",
+    "G4-approval": "not_executed"
+   }
+  },
+  "foc_tuned_T3": {
+   "simulation": "NO-GO",
+   "bring_up": "NO-GO",
+   "not_passed": {
+    "E2": "fail",
+    "M3": "not_executed",
+    "M3e": "estimated",
+    "B-esp32s3": "not_executed",
+    "B-rpi5": "not_executed",
+    "C1": "fail",
+    "C2": "fail",
+    "C3": "not_executed",
+    "G4-motor": "not_executed",
+    "G4-hardware": "not_executed",
+    "G4-approval": "not_executed"
+   }
+  },
+  "residual_T1": {
+   "simulation": "NO-GO",
+   "bring_up": "NO-GO",
+   "not_passed": {
+    "E2": "fail",
+    "M3": "not_executed",
+    "M3e": "estimated",
+    "C1": "fail",
+    "C2": "fail",
+    "G4-motor": "not_executed",
+    "G4-hardware": "not_executed",
+    "G4-approval": "not_executed"
+   }
+  },
+  "residual_T2": {
+   "simulation": "NO-GO",
+   "bring_up": "NO-GO",
+   "not_passed": {
+    "E2": "fail",
+    "M3": "not_executed",
+    "M3e": "estimated",
+    "B-esp32s3": "not_executed",
+    "C1": "fail",
+    "C2": "fail",
+    "C3": "not_executed",
+    "G4-motor": "not_executed",
+    "G4-hardware": "not_executed",
+    "G4-approval": "not_executed"
+   }
+  },
+  "residual_T3": {
+   "simulation": "NO-GO",
+   "bring_up": "NO-GO",
+   "not_passed": {
+    "E2": "fail",
+    "M3": "not_executed",
+    "M3e": "estimated",
+    "B-esp32s3": "not_executed",
+    "B-rpi5": "not_executed",
+    "C1": "fail",
+    "C2": "fail",
+    "C3": "not_executed",
+    "G4-motor": "not_executed",
+    "G4-hardware": "not_executed",
+    "G4-approval": "not_executed"
+   }
+  }
+ },
+ "s1": {
+  "evidence": "trips",
+  "label": "SIMULATED",
+  "artifact": "foc-ce7661cc2285",
+  "controller_sha256": "033f7a4d6e08806cbacc80a9036b964b3c937066c6d2abd8b12b5a5ae69673fa",
+  "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+  "commit": "b6f9558",
+  "written_utc": "2026-12-26T19:05:18+00:00",
+  "command": "python -m driveflow.twin gate --measure",
+  "injections": [
+   {
+    "name": "overcurrent",
+    "trip": "overcurrent",
+    "text": "the measured current of one phase is scaled up through the limit",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013245046634500145,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "overvoltage",
+    "trip": "overvoltage",
+    "text": "the bus rises through its upper limit",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013257639732627384,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "undervoltage",
+    "trip": "undervoltage",
+    "text": "the bus falls through its lower limit",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013264643737048085,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "overspeed",
+    "trip": "overspeed",
+    "text": "the measured speed rises through the limit",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.01318626971600574,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "overtemperature",
+    "trip": "overtemperature",
+    "text": "the measured winding temperature rises through the limit",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013260495918371338,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "nan_current",
+    "trip": "nan",
+    "text": "a phase current is NaN",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013256898047210395,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "nan_angle",
+    "trip": "nan",
+    "text": "the angle is NaN",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013256898047210395,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "nan_bus",
+    "trip": "nan",
+    "text": "the bus voltage is infinite",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013256898047210395,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "current_sum",
+    "trip": "current_sum",
+    "text": "one current sensor drifts away: the three no longer add up to zero",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013267117071040791,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "frozen_encoder",
+    "trip": "frozen_sensor",
+    "text": "the angle repeats its last value",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 101,
+    "limit_periods": 200,
+    "worst_electrical_periods": 0.9520020625159521,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 10,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "frozen_current",
+    "trip": "frozen_sensor",
+    "text": "one current sensor repeats its last value",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 52,
+    "limit_periods": 200,
+    "worst_electrical_periods": 0.21320238216760395,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 0,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "open_phase",
+    "trip": "open_phase",
+    "text": "one phase opens at its next zero crossing",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 237,
+    "limit_periods": null,
+    "worst_electrical_periods": 0.9945312228418991,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "period_overrun",
+    "trip": "period_overrun",
+    "text": "the adapter reports that a period did not finish in time",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013256898047210395,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "watchdog",
+    "trip": "watchdog",
+    "text": "the adapter reports that the watchdog was not serviced",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 1,
+    "limit_periods": 2,
+    "worst_electrical_periods": 0.013256898047210395,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": null,
+    "motors_off": 20,
+    "pass": true
+   },
+   {
+    "name": "link_loss",
+    "trip": "link_loss",
+    "text": "no reference arrives any more",
+    "n": 20,
+    "not_judged": 0,
+    "worst_periods": 200,
+    "limit_periods": 200,
+    "worst_electrical_periods": 2.6513796094420785,
+    "all_disabled": true,
+    "latched": true,
+    "answered_by_this_trip": 20,
+    "output_off_after_s": 0.3265,
+    "motors_off": 20,
+    "pass": true
+   }
+  ]
+ },
+ "false_trips": {
+  "evidence": "false_trips",
+  "label": "SIMULATED",
+  "artifact": "foc-ce7661cc2285",
+  "controller_sha256": "033f7a4d6e08806cbacc80a9036b964b3c937066c6d2abd8b12b5a5ae69673fa",
+  "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+  "commit": "a619a7c",
+  "written_utc": "2026-12-26T19:04:45+00:00",
+  "command": "python -m driveflow.twin gate --measure",
+  "conditions": 1000,
+  "false_trips": 0,
+  "which": [],
+  "pass": true
+ },
+ "sil": {
+  "T1": {
+   "conditions": 10,
+   "worst_ratio": 0.21876615155375526,
+   "trips": 0
+  },
+  "T2": {
+   "conditions": 10,
+   "worst_ratio": 0.2460538436187632,
+   "trips": 0
+  },
+  "T3": {
+   "conditions": 10,
+   "worst_ratio": 0.2203279813237939,
+   "trips": 0
+  }
+ },
+ "sil_cuts": [
+  {
+   "topology": "T2",
+   "index": 0,
+   "cut": "link",
+   "error_ratio": 59.04978547999365,
+   "trips": [
+    "link_loss"
+   ],
+   "messages": {
+    "sent": 459,
+    "lost": 459,
+    "rejected": 0
+   },
+   "scores": 0,
+   "output_off_after_s": 0.060862708388492254,
+   "stays_off": true
+  },
+  {
+   "topology": "T2",
+   "index": 1,
+   "cut": "link",
+   "error_ratio": 60.195777696220155,
+   "trips": [
+    "link_loss"
+   ],
+   "messages": {
+    "sent": 1238,
+    "lost": 506,
+    "rejected": 0
+   },
+   "scores": 7,
+   "output_off_after_s": 0.3596743804975764,
+   "stays_off": true
+  },
+  {
+   "topology": "T2",
+   "index": 2,
+   "cut": "link",
+   "error_ratio": 83.67447917362259,
+   "trips": [
+    "link_loss"
+   ],
+   "messages": {
+    "sent": 559,
+    "lost": 501,
+    "rejected": 0
+   },
+   "scores": 0,
+   "output_off_after_s": 0.06508095230882716,
+   "stays_off": true
+  },
+  {
+   "topology": "T3",
+   "index": 0,
+   "cut": "rpi",
+   "error_ratio": 19.63454504659269,
+   "trips": [],
+   "messages": {
+    "sent": 459,
+    "lost": 6,
+    "rejected": 1
+   },
+   "scores": 3,
+   "final_speed_rad_s": 2.8329207056002637
+  },
+  {
+   "topology": "T3",
+   "index": 1,
+   "cut": "rpi",
+   "error_ratio": 49.99840674986914,
+   "trips": [],
+   "messages": {
+    "sent": 1238,
+    "lost": 9,
+    "rejected": 1
+   },
+   "scores": 11,
+   "final_speed_rad_s": 0.01131474473330547
+  },
+  {
+   "topology": "T3",
+   "index": 2,
+   "cut": "rpi",
+   "error_ratio": 30.179391327507194,
+   "trips": [],
+   "messages": {
+    "sent": 559,
+    "lost": 9,
+    "rejected": 0
+   },
+   "scores": 3,
+   "final_speed_rad_s": 0.19303496203775922
+  }
+ ]
+}

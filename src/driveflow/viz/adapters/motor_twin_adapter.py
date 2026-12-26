@@ -1,0 +1,119 @@
+"""What the Motor Twin page asks from ``driveflow.twin``. No numerics here, only selection and shape."""
+
+from __future__ import annotations
+
+import json
+
+import numpy as np
+
+from driveflow.runs.schemas import ExperimentSpec
+from driveflow.twin import cbridge, library
+from driveflow.twin.experiment import DEFAULT_SEVERITY, diagnose, feasible_torque, simulate
+from driveflow.twin.export.artifact import ArtifactError, load
+from driveflow.twin.gate import checks
+from driveflow.twin.plant.faults import KINDS, SYNTHETIC_LABEL
+from driveflow.twin.profile import MotorProfile
+from driveflow.twin.targets import levels
+
+PROFILE = "spade_pmsm_stock"
+DESIGNED = "FOC designed from the profile"
+NO_FAULT = "none"
+EVERY = 10                       # the charts and the 3D scene show one of every ten control periods
+FAULT_LABELS = {"open_phase": "Open phase", "resistance_asymmetry": "Phase resistance asymmetry", "demagnetization": "Partial demagnetization", "mechanical_ripple": "Mechanical ripple at 1x speed",
+                "current_gain": "Current sensor gain", "current_offset": "Current sensor offset", "encoder_offset": "Encoder offset"}
+WITH_PHASE = {k for k, v in KINDS.items() if v[1]}
+SYNTHETIC = {k for k, v in KINDS.items() if v[2]}
+BOARDS = {"c2000": ("T1", "current and speed loop", "100 µs"), "esp32s3": ("T2", "speed reference and residual detector", "1 ms and 100 ms"), "rpi5": ("T3", "supervision", "10 ms")}
+
+
+def profile() -> MotorProfile:
+    return MotorProfile.load(PROFILE)
+
+
+def controllers() -> dict:
+    """{label: folder or None}. The FOC designed from the profile is always there; artifacts are candidates."""
+    out = {DESIGNED: None}
+    for folder in library.folders():
+        try:
+            m = load(folder)["manifest"]
+        except (ArtifactError, OSError, ValueError, KeyError):
+            continue             # a damaged artifact is reported by the gate, not offered here
+        if m["profile"]["id"] == PROFILE:
+            out[f"{folder.name} — {m['controller']['kind']} ({m['controller']['macs']} MAC), candidate"] = folder
+    return out
+
+
+def scales() -> dict:
+    si = profile().si()
+    return {"current_a": si["i_max"], "temp_c": [si["temp_ambient"], si["temp_limit"]]}
+
+
+def limits() -> dict:
+    si = profile().si()
+    return {"speed": si["omega_nominal"], "torque": lambda w: feasible_torque(si, w)}
+
+
+def missing_core() -> str | None:
+    """Why the C core cannot run on this computer (no compiler, Windows), or ``None``."""
+    ok, why = cbridge.available()
+    return None if ok else why
+
+
+def run(folder, speed, load, duration, fault=None, severity=None, phase=0, seed=0) -> dict:
+    """One simulated run, decimated for the screen: with the C core and its protections, or with the Python
+    reference controller, which has no protections, where the core cannot be compiled (``metrics["engine"]``)."""
+    r = simulate(folder, profile(), speed, load, duration, seed=seed, engine="python" if missing_core() else "c", fault=fault, severity=severity, phase=phase)
+    r["signals"] = {k: np.asarray(v[EVERY - 1:: EVERY]) for k, v in r["signals"].items()}
+    return r
+
+
+def topologies(folder, speed, duration) -> dict:
+    """The same controller alone (T1), under an ESP32-S3 (T2) and under a Raspberry Pi 5 too (T3)."""
+    import tempfile
+
+    from driveflow.twin import sil
+    from driveflow.twin.control.foc import design
+    from driveflow.twin.export import artifact
+    from driveflow.twin.plant.twin_plant import Conditions
+
+    with tempfile.TemporaryDirectory() as tmp:
+        art = load(folder) if folder else load(artifact.create(tmp, profile(), design(profile()), name="foc"))
+        out = {}
+        for t in sil.TOPOLOGIES:
+            r = sil.run(art, t, Conditions(1, omega_ref_rad_s=float(speed), load_nm=20.0, t_load_s=0.0, duration_s=float(duration)))
+            out[t] = {"t_s": r["t_s"][EVERY - 1:: EVERY], "omega_rad_s": r["omega"][EVERY - 1:: EVERY], "ref": r["ref"][EVERY - 1:: EVERY], "i_q_a": r["i_q"][EVERY - 1:: EVERY], "trips": r["trips"], "lost": r["messages"]["lost"], "sent": r["messages"]["sent"]}
+    return out
+
+
+def detector(folder, speed, load_nm, fault, severity=None, phase=0) -> dict:
+    if missing_core():
+        return {"unavailable": f"the detector is C code and {missing_core()}"}
+    return {"unavailable": "choose a candidate artifact: the designed FOC has no fitted detector"} if folder is None else diagnose(load(folder), speed, load_nm, fault, severity, phase)
+
+
+def cards() -> list[dict]:
+    return [{**levels.card(t), "computed": levels.level(t)} for t in levels.FILES]
+
+
+def level(board: str) -> str:
+    return levels.level(board)["level"]
+
+
+def gate(folder, topology: str) -> dict:
+    return checks.run(folder, topology)
+
+
+def saved_gate(folder, topology: str) -> dict | None:
+    path = folder / f"gate_{topology}" / "gate_report.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def sweep_spec(folder, conditions: int) -> ExperimentSpec:
+    return ExperimentSpec.create("twin_sweep", params={"artifact": library.name(folder), "conditions": int(conditions), "partition": "validation"})
+
+
+def gate_spec(folder, topology: str, measure: bool) -> ExperimentSpec:
+    return ExperimentSpec.create("twin_gate", params={"artifact": library.name(folder), "topology": topology, "measure": bool(measure)})
+
+
+__all__ = ["DEFAULT_SEVERITY", "DESIGNED", "SYNTHETIC_LABEL"]

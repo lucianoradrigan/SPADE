@@ -1,0 +1,48 @@
+{
+ "evidence": "gate1",
+ "label": "SIMULATED",
+ "artifact": "residual-0bd517b85abe",
+ "controller_sha256": "268638798dcc31719e10948570886bed84eafa2f234153f903df888b3177fca5",
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "commit": "bd71e39",
+ "written_utc": "2026-12-26T18:58:29+00:00",
+ "command": "python -m experiments.motor_twin.mt6_train test",
+ "partition": "test",
+ "evaluation": {
+  "E1": {
+   "value": 0,
+   "limit": 0,
+   "beyond": 0,
+   "pass": true
+  },
+  "E2": {
+   "value": 284.4128604466476,
+   "limit": 276.0,
+   "beyond": 60,
+   "pass": false
+  },
+  "E3": {
+   "value": 1.0,
+   "limit": 0.99,
+   "beyond": 0,
+   "worst_ratio_to_limit": 0.18621352173158584,
+   "pass": true
+  },
+  "E4": {
+   "value": 0.9995,
+   "limit": 0.99,
+   "beyond": 1,
+   "worst_a": 12.087372739332304,
+   "pass": true
+  },
+  "E5": {
+   "value": 78.29665770095197,
+   "limit": 155.0,
+   "beyond": 0,
+   "label": "uncalibrated",
+   "pass": true
+  },
+  "conditions": 2000
+ },
+ "source": "docs/audit/motor_twin/mt6_r1.json"
+}

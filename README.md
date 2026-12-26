@@ -68,6 +68,7 @@ with native navigation; the five original macro-phases map onto its sections:
 | Simulation · **PLECS Plant Studio** | -- | Datasets from PLECS Standalone RPC sweeps (needs a local PLECS licence), surrogate plants fitted to them, comparison with SPADE's native buck. **Use as a Gymnasium plant** with an FMU exported by OpenModelica or PLECS (FMI 2.0/3.0, Co-Simulation or Model Exchange, uploaded): six stages (goal, engine, circuit, signals, Gym behavior, validate & publish), a 13-check verification job, and publication as `SPADE/Fmu<Profile>-v0`; FMUs with a NO-GO feasibility verdict cannot be published. Researchers with PLECS: [PLECS researcher kit](docs/guides/PLECS_RESEARCHER_KIT.md) |
 | Design & Control · **Tuning Studio** | -- | PSO / Bayesian / NSGA-II tuning of the DC-motor PI speed loop, and PSO / Bayesian tuning of the buck PI on any available buck environment (native, surrogate or OpenModelica FMU), on a tuning grid compared with the baseline on a separate evaluation grid. Systems are listed by capability. Results are candidates |
 | Design & Control · **RL Lab** | -- | DQN / DDPG on SPADE's environments (listed by capability, including `SPADE/OmBuck-v0`), benchmarked against the classical controllers on the same grid. Policies are candidates |
+| Design & Control · **Motor Twin** | -- | **Everything simulated; no motor has been energized.** A PMSM drive with non-idealities, faults and protections that runs the controller's own C code: simulate (with a 3D scene that replays the run), compare controllers or boards, see the computed support level of the C2000, ESP32-S3 and Raspberry Pi 5 adapters, and read the go/no-go report. See [docs/MOTOR_TWIN.md](docs/MOTOR_TWIN.md) |
 | Intelligence · **AI Diagnostics** | IA | **Evaluate a model**: the promoted classifier, or any other classifier on this machine, on a sample run (same options as the simulation pages) or an uploaded file. **Train a model**: a classifier over several fault classes and a custom simulated grid -- see below |
 | Intelligence · **Transfer Learning** | TL | 4-step gated wizard (Data → Setup → Validate → Promote) starting from the promoted model, any other model on this machine or an imported Keras model; full or feature transfer -- see below |
 | Intelligence · **Edge Deployment** | IA | One tab per board (ESP32, Raspberry Pi 5, TI C2000): scope and limits, model download, C2000 export (float32 C kits, measured on a LAUNCHXL-F28379D replaying simulated windows from flash), inference code generated from the run at the run's own sample rate, and a tutorial |
@@ -291,6 +292,18 @@ open-loop-unstable region; it used to watch only [1, 3] ohm -- docs/AI_TECHNICAL
 and is evaluated on every sample of the simulated run (telemetry time, not the time between
 clicks) with a 10 ms on-delay and a 10 ms off-delay, so one "Run monitoring" pass with R < R*
 fires it (AI-N02/AI-N08).
+
+## Motor twin
+
+A simulated PMSM drive that runs the controller's own C code before a motor exists. **Everything is simulated; no board has been flashed and no motor energized.** Page: Design & Control -> Motor Twin. Guide, limits and what must be true before energizing anything: [`docs/MOTOR_TWIN.md`](docs/MOTOR_TWIN.md).
+
+```bash
+python -m driveflow.twin run --engine c --speed 200 --load 60 --duration 0.6      # needs gcc
+python -m driveflow.twin tune --quick --out workspace/motor_twin/tuning.json
+python -m driveflow.twin train --quick --tuning workspace/motor_twin/tuning.json --out workspace/motor_twin/residual_example
+python -m driveflow.twin export --target all --out workspace/motor_twin/export     # C2000, ESP32-S3, Raspberry Pi 5
+python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1 --out workspace/motor_twin/gate_T1
+```
 
 ## Installation, step by step
 

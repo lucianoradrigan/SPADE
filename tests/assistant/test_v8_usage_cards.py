@@ -111,4 +111,4 @@ def test_every_page_of_the_map_has_usage_steps():
     from driveflow.assistant import spade_map
 
     pages = [e for e in json.loads(spade_map.MAP_JSON.read_text(encoding="utf-8"))["entries"] if e["kind"] == "page"]
-    assert len(pages) == 18 and all(e.get("steps") and e["steps"][0].startswith("Open the ") for e in pages)
+    assert len(pages) == 19 and all(e.get("steps") and e["steps"][0].startswith("Open the ") for e in pages)

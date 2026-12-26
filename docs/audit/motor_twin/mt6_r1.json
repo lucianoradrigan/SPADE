@@ -1,0 +1,117 @@
+{
+ "task": "mt6_r1",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.mt6_train test",
+ "commit": "bd71e39",
+ "written": "2026-12-26T18:58:29+00:00",
+ "r1": {
+  "median": 0.02438433409889562,
+  "low": 0.023418950880440215,
+  "high": 0.025304135921881354,
+  "better_fraction": 0.978,
+  "conditions": 2000
+ },
+ "r1_pass": false,
+ "a_vs_designed": {
+  "median": 0.07651322764798552,
+  "low": 0.07311415643261863,
+  "high": 0.08039156519799673,
+  "better_fraction": 0.9015,
+  "conditions": 2000
+ },
+ "worse": [
+  "E2"
+ ],
+ "gate1_a": {
+  "E1": {
+   "value": 0,
+   "limit": 0,
+   "beyond": 0,
+   "pass": true
+  },
+  "E2": {
+   "value": 283.9360614903792,
+   "limit": 276.0,
+   "beyond": 1,
+   "pass": false
+  },
+  "E3": {
+   "value": 1.0,
+   "limit": 0.99,
+   "beyond": 0,
+   "worst_ratio_to_limit": 0.18873868717948653,
+   "pass": true
+  },
+  "E4": {
+   "value": 0.9995,
+   "limit": 0.99,
+   "beyond": 1,
+   "worst_a": 12.39281188038692,
+   "pass": true
+  },
+  "E5": {
+   "value": 78.33735862445997,
+   "limit": 155.0,
+   "beyond": 0,
+   "label": "uncalibrated",
+   "pass": true
+  },
+  "conditions": 2000
+ },
+ "gate1_candidate": {
+  "E1": {
+   "value": 0,
+   "limit": 0,
+   "beyond": 0,
+   "pass": true
+  },
+  "E2": {
+   "value": 284.4128604466476,
+   "limit": 276.0,
+   "beyond": 60,
+   "pass": false
+  },
+  "E3": {
+   "value": 1.0,
+   "limit": 0.99,
+   "beyond": 0,
+   "worst_ratio_to_limit": 0.18621352173158584,
+   "pass": true
+  },
+  "E4": {
+   "value": 0.9995,
+   "limit": 0.99,
+   "beyond": 1,
+   "worst_a": 12.087372739332304,
+   "pass": true
+  },
+  "E5": {
+   "value": 78.29665770095197,
+   "limit": 155.0,
+   "beyond": 0,
+   "label": "uncalibrated",
+   "pass": true
+  },
+  "conditions": 2000
+ },
+ "candidate": {
+  "name": "diff_12_seed1",
+  "file": "run_diff_12_seed1.json",
+  "weights_key": "weights",
+  "method": "diff",
+  "macs": 96,
+  "diverged": false,
+  "median": 0.022973731937078246,
+  "low": 0.021960777863262892,
+  "high": 0.024291103755869847,
+  "better_fraction": 0.966,
+  "conditions": 1000,
+  "gate1": {
+   "E1": 0,
+   "E2": 36,
+   "E3": 0,
+   "E4": 1,
+   "E5": 0
+  }
+ }
+}

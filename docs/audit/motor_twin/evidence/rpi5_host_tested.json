@@ -1,0 +1,12 @@
+{
+ "target": "rpi5",
+ "level": "Host-tested",
+ "pass": true,
+ "label": "SIMULATED",
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "commit": "e578db9",
+ "written_utc": "2026-12-26T19:22:29+00:00",
+ "command": "python -m experiments.motor_twin.mt8_targets <artifact folder>",
+ "summary": "supervisor self-test and core replay on a PC: largest duty error 0.0e+00",
+ "selftest": "{'ok': True, 'max_speed': 200.0, 'max_accel': 400.0, 'max_jerk': 8000.000000000114, 'health': {'alarm_share': 0.0, 'temp_slope_c_per_s': 0.9999999999999986, 'seconds_to_temp_limit': 125.10000000000018, 'label': 'AI SUGGESTION - REQUIRES VERIFICATION'}}"
+}

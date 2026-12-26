@@ -1,0 +1,14 @@
+{
+ "evidence": "false_trips",
+ "label": "SIMULATED",
+ "artifact": "residual-0bd517b85abe",
+ "controller_sha256": "268638798dcc31719e10948570886bed84eafa2f234153f903df888b3177fca5",
+ "core_sha256": "b8e5ad294a431ad0597d9ebf4bd5b833d6f177eef2401e9eb5c3f5a3f6c2b9b7",
+ "commit": "bd71e39",
+ "written_utc": "2026-12-26T18:59:18+00:00",
+ "command": "python -m driveflow.twin gate --measure",
+ "conditions": 1000,
+ "false_trips": 0,
+ "which": [],
+ "pass": true
+}
