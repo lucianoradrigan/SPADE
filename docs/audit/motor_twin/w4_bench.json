@@ -1,9 +1,9 @@
 {
  "task": "w4_bench",
  "label": "SIMULATED",
- "command": "python -m experiments.motor_twin.w4_bench --only k10",
- "commit": "c3f10a4",
- "written": "2026-12-27T17:18:42+00:00",
+ "command": "python -m experiments.motor_twin.w4_bench --only k9",
+ "commit": "ff482fc",
+ "written": "2026-12-27T17:19:44+00:00",
  "K8": {
   "runs": [
    {
@@ -392,6 +392,24 @@
   "with_wrong_text": 0,
   "angle_error_max_deg": 0.0,
   "same_final_state": true,
+  "pass": true
+ },
+ "K9": {
+  "median_fps": 59.880239520968516,
+  "p5_fps": 59.523809523824994,
+  "frames": 1801,
+  "seconds": 30.0,
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.329 (NVIDIA NVIDIA GeForce RTX 5060 Ti (0x00002D04)), NVIDIA)",
+  "canvas_px": [
+   1116,
+   620
+  ],
+  "low_quality": false,
+  "machine": {
+   "load_average_1min": 2.0205078125,
+   "cores": 12,
+   "gpu": "NVIDIA GeForce RTX 5060 Ti, 87 %"
+  },
   "pass": true
  },
  "K10": {
