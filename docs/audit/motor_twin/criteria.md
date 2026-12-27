@@ -202,3 +202,18 @@ float32 already differ by 0.29 %, and C and Python by 0.35 %).
 (`foc_retuned` passed it, and failed B2); the candidates that T3 discarded; the C sources and the artifacts.
 
 Nothing had been measured with this definition on `validation` when this section was committed.
+
+### 5.7 Added on 2026-12-27 for task U4: gate 1 with other encoders
+
+The bench will have an incremental encoder with index (Luciano, 2026-12-27) whose model is not known. The twin used
+16,384 counts per turn, an assumption. A measurement for the choice of the part, not a change of any criterion.
+
+| Item | Definition |
+|---|---|
+| Runs | E1–E5 with their limits of section 3, the 1,000 `validation` conditions, the designed FOC in Python, everything else as in gate 1 |
+| Encoders | 4,000, 10,000 and 16,384 counts per mechanical turn, after quadrature (1,000, 2,500 and 4,096 lines) |
+| Check | 16,384 must give again, bit by bit, the metrics of gate 1 on `validation` |
+| What does not change | The default stays at 16,384 counts, the gains and the speed observer are not tuned to each encoder, and the verdict of the artifact keeps its `test` run |
+
+The index is not modelled: the twin's angle is absolute from the start. No result with 4,000 or 10,000 counts was known
+when this section was committed.
