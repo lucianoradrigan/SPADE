@@ -1,0 +1,430 @@
+{
+ "task": "w4_bench",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.w4_bench --only k8",
+ "commit": "12ad119",
+ "written": "2026-12-27T15:45:20+00:00",
+ "K8": {
+  "runs": [
+   {
+    "run": "by hand, T1",
+    "instants": [
+     {
+      "how": "timeline",
+      "k": 3862,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 7426,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 13082,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 13244,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 15303,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 19294,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 26105,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 27872,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 29685,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 33218,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38861,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38891,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38911,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38931,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38961,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38981,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 39001,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 39031,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 39051,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 39071,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     }
+    ],
+    "seconds": 3.9085,
+    "same_final_state": true
+   },
+   {
+    "run": "S5 with the braking resistor, T2",
+    "instants": [
+     {
+      "how": "timeline",
+      "k": 33973,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 66833,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 149379,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 170021,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 189392,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 294471,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 355321,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 359007,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 369655,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 419222,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466751,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466781,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466801,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466821,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466851,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466871,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466891,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466921,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466941,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 466961,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     }
+    ],
+    "seconds": 46.697500000000005,
+    "same_final_state": true
+   },
+   {
+    "run": "open phase in S1, T3",
+    "instants": [
+     {
+      "how": "timeline",
+      "k": 4159,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 6689,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 13284,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 18300,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 19314,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 19488,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 27007,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 27308,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 31072,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 33026,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36137,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36157,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36177,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36207,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36227,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36247,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36277,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36297,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36317,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 36347,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     }
+    ],
+    "seconds": 3.6354,
+    "same_final_state": true
+   }
+  ],
+  "instants": 60,
+  "with_wrong_text": 0,
+  "angle_error_max_deg": 0.0,
+  "same_final_state": true,
+  "pass": true
+ },
+ "K9": {
+  "median_fps": 59.880239520962,
+  "p5_fps": 59.88023952094243,
+  "frames": 1801,
+  "seconds": 30.0,
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.329 (NVIDIA NVIDIA GeForce RTX 5060 Ti (0x00002D04)), NVIDIA)",
+  "canvas_px": [
+   1116,
+   620
+  ],
+  "low_quality": false,
+  "machine": {
+   "load_average_1min": 5.8642578125,
+   "cores": 12,
+   "gpu": "NVIDIA GeForce RTX 5060 Ti, 83 %"
+  },
+  "pass": true
+ },
+ "K11": {
+  "conditions": 100,
+  "good": 100,
+  "bad": [],
+  "pass": true
+ },
+ "K12": {
+  "requests": 124,
+  "hosts": [
+   "127.0.0.1"
+  ],
+  "outside": [],
+  "pass": true
+ },
+ "engine_sha256": "fa8556a10489455d442f4981d976ae65b21aa86812e09d07f2eda65c0dea1f1a"
+}

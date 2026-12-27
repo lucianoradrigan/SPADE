@@ -72,7 +72,7 @@ function createBench(root, component) {
       if (v.phase !== S.phase && !m.review) { S.phase = v.phase; controls.phase(v.phase); }
     }
     else if (m.type === "paused") { play(false); }
-    else if (m.type === "saved") { component.setTriggerValue("saved", { setup: S.setup(), commands: m.commands, periods: m.periods, state_hash: m.hash, engine_sha256: data.engine_sha256, overview: { bin_s: m.overview.bin_s, n: m.overview.n, signals: S.signals, data: Array.from(m.overview.data, (x) => +x.toPrecision(6)) }, seconds: m.periods * 1e-4 }); $(".tb-saved").textContent = "Sent to the list of runs, below."; }
+    else if (m.type === "saved") { S.saved = m; component.setTriggerValue("saved", { setup: S.setup(), commands: m.commands, periods: m.periods, state_hash: m.hash, engine_sha256: data.engine_sha256, overview: { bin_s: m.overview.bin_s, n: m.overview.n, signals: S.signals, data: Array.from(m.overview.data, (x) => +x.toPrecision(6)) }, seconds: m.periods * 1e-4 }); $(".tb-saved").textContent = "Sent to the list of runs, below."; }
     else if (m.type === "loading") say(`Computing the saved run again… ${(100 * m.share).toFixed(0)} %`);
     else if (m.type === "loaded") { say(S.still || ""); S.powered = true; const same = m.hash === S.opening.state_hash; $(".tb-saved").textContent = same ? `Saved run opened: ${S.opening.name}. Computed again here with the same final state, bit by bit.` : `Saved run opened: ${S.opening.name}. Its final state is NOT the same: it was made with another version of the engine.`; root.dataset.loaded = same ? "same" : "different"; play(false); }
     else if (m.type === "error") { S.error = m.message; root.dataset.error = m.message; say(`The engine could not run: ${m.message}`); }
@@ -143,7 +143,7 @@ function createBench(root, component) {
   }
   const boardButtons = $(".tb-views"); for (const [id, name] of [["c2000", "C2000 card"], ["esp32s3", "ESP32-S3 card"], ["rpi5", "Pi 5 card"]]) { const b = document.createElement("button"); b.type = "button"; b.dataset.card = id; b.textContent = name; b.addEventListener("click", () => press(id)); boardButtons.append(b); }
   $(".tb-note").textContent = data.note; $(".tb-h0").textContent = `${data.scene.heat.housing[0]} °C`; $(".tb-h1").textContent = `${data.scene.heat.housing[1]} °C`;
-  root.__bench = { S, act, press, get world() { return S.world; } };                                  // for the browser tests
+  root.__bench = { S, act, press, root, get world() { return S.world; } };                                  // for the browser tests
 
   (async () => {
     try { const wasm = await (await fetch(data.wasm)).arrayBuffer(); send("init", { wasm, config: configBytes(base, data.fields, controls.setup(), data.tables).buffer, layout: data.layout }, [wasm]); }
