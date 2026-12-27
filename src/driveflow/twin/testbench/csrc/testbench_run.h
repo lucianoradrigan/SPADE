@@ -129,7 +129,7 @@ typedef struct {
     double setpoint, target, reference, segment_from, load_target, load_from;
     double duty_a, duty_b, duty_c;
     int32_t k, phase, next_command, segment, segment_k, cycle, run_k, stopped_for;
-    int32_t trips, first_trip, link_warned, steady_for, runs_ctrl;
+    int32_t trips, first_trip, link_warned, steady_for, runs_ctrl, even; /* even: the controller must start at a multiple of 8 octets */
     spade_meas_t meas;
     spade_out_t out;
     spade_ctrl_t ctrl; /* last: its first member is a pointer, whose size depends on the platform */

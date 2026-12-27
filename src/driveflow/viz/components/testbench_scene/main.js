@@ -72,7 +72,7 @@ function createBench(root, component) {
       if (v.phase !== S.phase && !m.review) { S.phase = v.phase; controls.phase(v.phase); }
     }
     else if (m.type === "paused") { play(false); }
-    else if (m.type === "saved") { S.saved = m; component.setTriggerValue("saved", { setup: S.setup(), commands: m.commands, periods: m.periods, state_hash: m.hash, engine_sha256: data.engine_sha256, overview: { bin_s: m.overview.bin_s, n: m.overview.n, signals: S.signals, data: Array.from(m.overview.data, (x) => +x.toPrecision(6)) }, seconds: m.periods * 1e-4 }); $(".tb-saved").textContent = "Sent to the list of runs, below."; }
+    else if (m.type === "saved") { S.saved = m; component.setTriggerValue("saved", { setup: S.setup(), commands: m.commands, periods: m.periods, state_hash: m.hash, engine_sha256: data.engine_sha256, overview: { bin_s: m.overview.bin_s, n: m.overview.n, signals: S.signals, data: Array.from(m.overview.data, (x) => +x.toPrecision(6)) }, events: timeline.events(), values: Object.fromEntries(S.names.map((n, i) => [n, m.values[i]])) }); $(".tb-saved").textContent = "Sent to the list of runs, below."; }
     else if (m.type === "loading") say(`Computing the saved run again… ${(100 * m.share).toFixed(0)} %`);
     else if (m.type === "loaded") { say(S.still || ""); S.powered = true; const same = m.hash === S.opening.state_hash; $(".tb-saved").textContent = same ? `Saved run opened: ${S.opening.name}. Computed again here with the same final state, bit by bit.` : `Saved run opened: ${S.opening.name}. Its final state is NOT the same: it was made with another version of the engine.`; root.dataset.loaded = same ? "same" : "different"; play(false); }
     else if (m.type === "error") { S.error = m.message; root.dataset.error = m.message; say(`The engine could not run: ${m.message}`); }
@@ -80,7 +80,7 @@ function createBench(root, component) {
   S.setup = () => S.applied || (S.applied = controls.setup());
   const applied = controls.applied; controls.applied = () => { S.applied = controls.setup(); applied(); };
   function open(load) {                                         // a saved run: its set-up, and its commands computed again
-    S.opened = load.id; S.opening = load; root.dataset.loaded = ""; timeline.clear(); controls.open(load.setup); S.applied = controls.setup(); S.overview = null; S.phase = -1; S.review = false;
+    S.opened = S.lastLoad = load.id; S.opening = load; root.dataset.loaded = ""; timeline.clear(); controls.open(load.setup); S.applied = controls.setup(); S.overview = null; S.phase = -1; S.review = false;
     send("load", { config: configBytes(base, data.fields, S.applied, data.tables), commands: load.commands, periods: load.periods });
   }
 
@@ -163,7 +163,7 @@ function createBench(root, component) {
   })();
   start3d();
   return {
-    update(next) { if (next.load && next.load.id !== S.opened && S.ready) open(next.load); },
+    update(next) { if (next.load && next.load.id !== S.lastLoad && S.ready) open(next.load); },
     dispose() { S.dead = true; clearInterval(clockwork); if (S.raf) cancelAnimationFrame(S.raf); engine.stop(); timeline.dispose(); if (S.world) S.world.dispose(); },
   };
 }

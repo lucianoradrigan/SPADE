@@ -180,7 +180,10 @@ def _detector_note(d: dict) -> str:
 
 
 def _compare_tab() -> None:
-    mode = st.segmented_control("Compare", ["Two controllers", "Boards"], default="Two controllers", key="twin_compare_mode") or "Two controllers"
+    mode = st.segmented_control("Compare", ["Two controllers", "Boards", "Test bench runs"], default="Two controllers", key="twin_compare_mode") or "Two controllers"
+    if mode == "Test bench runs":
+        motor_twin_bench.compare()
+        return
     ctrl, view = st.columns([1, 3], gap="medium")
     if mode == "Boards":
         if twin.missing_core():

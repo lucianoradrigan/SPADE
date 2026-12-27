@@ -451,6 +451,10 @@ TB_API(tb_sizeof) int32_t tb_sizeof(int32_t what)
     }
 }
 
+/* The state has the same octets in WebAssembly (pointers of 4) and here (pointers of 8) only if the controller, whose first
+ * member is a pointer, starts at a multiple of 8. */
+_Static_assert(__builtin_offsetof(tb_state_t, ctrl) % 8 == 0, "add or remove one int32_t before ctrl");
+
 TB_API(tb_start) void tb_start(tb_sim_t *m)
 {
     const tb_cfg_t *c = &m->cfg;

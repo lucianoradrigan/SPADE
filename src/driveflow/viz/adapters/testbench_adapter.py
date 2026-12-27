@@ -109,15 +109,31 @@ def check_saved(d: dict) -> dict:
         o, state = d["overview"], str(d["state_hash"])
         n, signals = int(o["n"]), list(o["signals"])
         table = np.asarray(o["data"], dtype=np.float32).reshape(n, len(signals), 3)
+        events = [{"t_s": float(e["t_s"]), "event": str(e["event"]), "a": float(e["a"]), "b": float(e["b"])} for e in d["events"]]
+        values = {str(k): float(np.nan if v is None else v) for k, v in d["values"].items()}
     except (KeyError, TypeError, ValueError, IndexError) as exc:
         raise SavedRunError(f"the run could not be read: {exc}") from exc
     if not (0 <= periods <= 3600 * runner.MAX_HOURS / PERIOD_S + 10**6 and len(commands) <= 4096 and all(0 <= c[0] <= periods and c[1] in engine.COMMANDS.values() and np.isfinite(c[2:]).all() for c in commands) and re.fullmatch(r"[0-9a-f]{16}", state)):
         raise SavedRunError("the run has values out of range")
     if tuple(signals) != engine.SIGNALS or not np.isfinite(table).all():
         raise SavedRunError("the run has another list of signals")
+    if len(events) > 2048 or not all(e["event"] in EVENT_TEXT and np.isfinite([e["t_s"], e["a"], e["b"]]).all() for e in events):
+        raise SavedRunError("the run has unknown events")
     bin_s = float(o["bin_s"])
+    overview = {"t_s": (np.arange(n) + 0.5) * bin_s, "bin_s": bin_s, "signals": {k: {"lo": table[:, i, 0], "hi": table[:, i, 1], "mean": table[:, i, 2]} for i, k in enumerate(signals)}}
+    try:
+        summary = runner.summary(values, overview, engine.PHASES[int(values["phase"])])
+    except (KeyError, ValueError, IndexError, OverflowError) as exc:
+        raise SavedRunError(f"the last values of the run could not be read: {exc}") from exc
+    if not np.isfinite([summary["seconds"], *summary["energy_j"].values()]).all():
+        raise SavedRunError("the last values of the run are not numbers")
     return {"schema": runner.SCHEMA, "label": "SIMULATED", "setup": s, "commands": commands, "periods": periods, "state_hash": state, "engine_sha256": str(d["engine_sha256"]), "core_sha256": artifact.core_sha256(),
-            "overview": {"t_s": (np.arange(n) + 0.5) * bin_s, "bin_s": bin_s, "signals": {k: {"lo": table[:, i, 0], "hi": table[:, i, 1], "mean": table[:, i, 2]} for i, k in enumerate(signals)}}}
+            "events": events, "summary": summary, "overview": overview}
+
+
+def opening(record: dict, name: str, count: int) -> dict:
+    """What the browser needs to open a run: it computes it again from the setup and the commands."""
+    return {"id": f"{record['state_hash']}-{count}", "name": name, **{k: record[k] for k in ("setup", "commands", "periods", "state_hash")}}
 
 
 def to_json(record: dict) -> str:

@@ -49,7 +49,7 @@ export function createTimeline(root, style, texts, onSeek) {
   const seen = new ResizeObserver(draw); seen.observe(c);
   return {
     set(o, end) { if (o) S.o = o; S.end = end; draw(); },
-    at(t) { S.at = t; draw(); }, cursor: () => S.at, last: () => S.events[S.events.length - 1], describe,
+    at(t) { S.at = t; draw(); }, cursor: () => S.at, events: () => S.events, describe,
     add(events) { if (!events.length) return; S.events.push(...events); if (S.events.length > 2048) S.events.splice(0, S.events.length - 2048); for (const e of events) { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = describe(e); b.addEventListener("click", () => seek(e.t_s)); li.append(b); list.prepend(li); while (list.children.length > 60) list.lastChild.remove(); } },
     clear() { Object.assign(S, { o: null, events: [], end: 0, at: null }); list.replaceChildren(); draw(); },
     dispose() { seen.disconnect(); },

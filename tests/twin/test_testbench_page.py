@@ -11,7 +11,7 @@ import subprocess
 import pytest
 
 from driveflow.twin import cbridge
-from driveflow.twin.testbench import engine, runner
+from driveflow.twin.testbench import engine, report, runner
 from driveflow.viz.adapters import testbench_adapter as adapter
 from driveflow.viz.components import testbench_scene as scene
 
@@ -84,14 +84,42 @@ def test_the_page_says_what_is_simulated_assumed_and_not_measured():
     assert not re.search(r"\blive\b|real[- ]time|production ready|hardware verified", words, re.I)
 
 
+VALUES = {"t": 3.0, "phase": 3, "trips": 0, "first_trip": 0, "windows_scored": 2, "windows_over": 0, "det_alarm": 0, **{f"e_{k}": 1.0 for k in ("source", "returned", "resistor", "copper", "load", "friction")}, "reference_age": None}
+
+
 def _saved(**change) -> dict:
     n = len(engine.SIGNALS)
-    return {"setup": runner.setup(mode="s5"), "commands": [[0, 1, 1, 0, 0], [15000, 2, 0, 0, 0]], "periods": 30000, "state_hash": "0" * 16, "engine_sha256": "x", "overview": {"bin_s": 0.1, "n": 2, "signals": list(engine.SIGNALS), "data": [0.0] * (2 * n * 3)}, **change}
+    return {"setup": runner.setup(mode="s5"), "commands": [[0, 1, 1, 0, 0], [15000, 2, 0, 0, 0]], "periods": 30000, "state_hash": "0" * 16, "engine_sha256": "x", "overview": {"bin_s": 0.1, "n": 2, "signals": list(engine.SIGNALS), "data": [0.0] * (2 * n * 3)},
+            "events": [{"t_s": 0.0, "event": "power_on", "a": 0, "b": 0}], "values": VALUES, **change}
 
 
 def test_a_saved_run_is_checked_before_anything_uses_it():
     r = adapter.check_saved(_saved())
     assert r["commands"][1] == [15000, 2, 0.0, 0.0, 0.0] and len(r["overview"]["t_s"]) == 2
-    for bad in ({"periods": -1}, {"periods": 10**12}, {"commands": [[0, 99, 0, 0, 0]]}, {"commands": [[0, 1, float("nan"), 0, 0]]}, {"commands": [[40000, 1, 1, 0, 0]]}, {"state_hash": "../../etc"}, {"setup": {"mode": "nope"}}, {"overview": {"bin_s": 0.1, "n": 3, "signals": list(engine.SIGNALS), "data": [0.0]}}):
+    for bad in ({"periods": -1}, {"periods": 10**12}, {"commands": [[0, 99, 0, 0, 0]]}, {"commands": [[0, 1, float("nan"), 0, 0]]}, {"commands": [[40000, 1, 1, 0, 0]]}, {"state_hash": "../../etc"}, {"setup": {"mode": "nope"}}, {"overview": {"bin_s": 0.1, "n": 3, "signals": list(engine.SIGNALS), "data": [0.0]}},
+                {"events": [{"t_s": 0, "event": "<script>", "a": 0, "b": 0}]}, {"values": {}}, {"values": {**VALUES, "phase": 77}}, {"values": {**VALUES, "e_source": None}}):
         with pytest.raises(adapter.SavedRunError):
             adapter.check_saved(_saved(**bad))
+
+
+def test_the_examples_are_those_of_the_present_engine():
+    runs = {r["name"]: r for r in report.examples()}
+    assert list(runs) == ["S5 with braking resistor", "Open phase at full load", "Link lost while running"]
+    for r in runs.values():
+        assert r["engine_sha256"] == engine.sources_sha256(), "run scripts/build_testbench_examples.py"
+        assert runner.reproduce(r)["status"] == ("reproduced on this computer" if engine.available()[0] else "not checked here")
+    assert runs["S5 with braking resistor"]["summary"]["energy_j"]["resistor"] > 1000 and not runs["S5 with braking resistor"]["summary"]["trips"]
+    assert runs["Open phase at full load"]["summary"]["trips"] == ["open_phase"] and runs["Link lost while running"]["summary"]["trips"] == ["link_loss"]
+
+
+def test_a_changed_run_is_not_reproduced():
+    r = report.examples()[1]
+    assert runner.reproduce({**r, "engine_sha256": "other"})["status"] == "not checked here"
+    if engine.available()[0]:
+        assert runner.reproduce({**r, "setup": {**r["setup"], "seed": 99}})["status"] == "different"
+
+
+def test_the_report_says_what_was_assumed_and_what_is_not_modelled():
+    text = report.markdown(report.examples()[2], "Test", "not checked")
+    for words in ("**SIMULATED.**", "uncalibrated", "What is assumed", "What is not modelled", "vibration", "link cut", "trip: link loss", "AI SUGGESTION — REQUIRES VERIFICATION", "nothing is certified", "Repetition: not checked"):
+        assert words in text, words

@@ -164,6 +164,25 @@ def test_a_fault_trips_the_drive_and_the_past_can_be_seen_again(bench):
         assert runner.reproduce({**r, "setup": s, "engine_sha256": engine.sources_sha256()})["status"] == "reproduced on this computer"
 
 
+def test_a_run_is_saved_repeated_and_opened_again(bench):
+    b = bench()
+    b.start(topology="T2", mode="s5")
+    b.page.locator('[data-rate="10"]').click()
+    b.until("v.t > 14 && v.e_returned > 0")
+    b.do("play")
+    b.until("S.frame.running === false")
+    b.do("save")
+    b.page.wait_for_function("() => [...document.querySelectorAll('input')].some((x) => x.value.startsWith('testbench-001 · S5')) || document.body.innerText.includes('testbench-001 · S5')")
+    if engine.available()[0]:
+        b.page.get_by_role("button", name="Repeat and compare").click()
+        b.page.get_by_text("Reproduced on this computer: the same final state").wait_for()
+    b.page.get_by_role("button", name="Open it in the bench").click()
+    b.page.locator('.tb[data-loaded="same"]').wait_for()                   # the browser computed it again, with the same hash
+    assert "same final state" in b.page.locator(".tb-saved").inner_text()
+    assert b.page.locator(".tb-events li").count() >= 4
+    assert b.page.locator('[data-testid="stException"]').count() == 0
+
+
 def test_the_cards_say_what_was_not_measured_and_show_the_code(bench):
     b = bench()
     b.start(topology="T3")
