@@ -61,8 +61,17 @@ def cmd_run(args) -> int:
     import numpy as np
 
     from driveflow.twin.experiment import simulate
+    from driveflow.twin.gate import bench
 
-    r = simulate(args.artifact or None, _profile(args), args.speed, args.load, args.duration, seed=args.seed, engine=args.engine, fault=args.fault, bus=args.bus, bus_capacitance_f=1e-3 * args.bus_mf, brake=args.brake)
+    counts = args.encoder_counts
+    if counts == "bench":
+        try:
+            counts = bench.encoder_counts()
+        except bench.BenchError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
+    r = simulate(args.artifact or None, _profile(args), args.speed, args.load, args.duration, seed=args.seed, engine=args.engine, fault=args.fault, bus=args.bus, bus_capacitance_f=1e-3 * args.bus_mf, brake=args.brake, encoder_counts=counts)
     print(json.dumps(r["metrics"], indent=1))
     if args.out:
         out = Path(args.out)
@@ -146,6 +155,15 @@ def cmd_kit(args) -> int:
     return 0
 
 
+def _counts(text: str):
+    if text == "bench":
+        return text
+    n = int(text)
+    if n < 4:
+        raise argparse.ArgumentTypeError("the encoder counts per turn must be at least 4")
+    return n
+
+
 def _bus(s) -> None:
     s.add_argument("--bus", choices=("stiff", "one_quadrant"), default="stiff", help="one_quadrant: a capacitor and a source that absorbs nothing")
     s.add_argument("--bus-mf", type=float, default=5.0, help="capacitance of the one_quadrant bus in mF (assumed)")
@@ -178,6 +196,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--engine", choices=("python", "c"), default="python")
     s.add_argument("--fault", help="fault kind, from the middle of the run")
     s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--encoder-counts", type=_counts, help="counts per turn after quadrature, or `bench` for the value of bench/sensors.yaml; default: 16384, assumed")
     s.add_argument("--brake", action="store_true", help="the reference goes to zero at 65 %% of the run")
     _bus(s)
     s.add_argument("--out", help="write the signals to this .npz")

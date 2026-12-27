@@ -217,3 +217,18 @@ that only opposes the motion). The result with the second load on `validation` i
 | Constant torque | As in T2: the torque keeps its value and sign when the motor stops and turns back, as a hanging weight does. It must give again the counts of T2 |
 | Load that only opposes the motion | Same magnitude, sign always against the speed, as friction does; proportional to the speed under 0.5 rad/s, so it is zero at standstill |
 | Reported | Overspeed and overvoltage trips with their 95 % Wilson interval, motors that stopped, and the highest speed backwards |
+
+### 5.7 Added on 2026-12-27 for task U4: gate 1 with other encoders
+
+The bench will have an incremental encoder with index (Luciano, 2026-12-27) whose model is not known. The twin used
+16,384 counts per turn, an assumption. A measurement for the choice of the part, not a change of any criterion.
+
+| Item | Definition |
+|---|---|
+| Runs | E1–E5 with their limits of section 3, the 1,000 `validation` conditions, the designed FOC in Python, everything else as in gate 1 |
+| Encoders | 4,000, 10,000 and 16,384 counts per mechanical turn, after quadrature (1,000, 2,500 and 4,096 lines) |
+| Check | 16,384 must give again, bit by bit, the metrics of gate 1 on `validation` |
+| What does not change | The default stays at 16,384 counts, the gains and the speed observer are not tuned to each encoder, and the verdict of the artifact keeps its `test` run |
+
+The index is not modelled: the twin's angle is absolute from the start. No result with 4,000 or 10,000 counts was known
+when this section was committed.

@@ -1,0 +1,139 @@
+{
+ "task": "u4_encoder",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.u4_encoder report",
+ "commit": "96e459d",
+ "written": "2026-12-27T05:03:29+00:00",
+ "partition": "validation",
+ "evaluation": {
+  "4000": {
+   "E1": {
+    "value": 0,
+    "limit": 0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E2": {
+    "value": 254.92198033743523,
+    "limit": 276.0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E3": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_ratio_to_limit": 0.3752135417929896,
+    "pass": true
+   },
+   "E4": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_a": 8.342134084330667,
+    "pass": true
+   },
+   "E5": {
+    "value": 81.33295004390851,
+    "limit": 155.0,
+    "beyond": 0,
+    "label": "uncalibrated",
+    "pass": true
+   },
+   "conditions": 1000
+  },
+  "10000": {
+   "E1": {
+    "value": 0,
+    "limit": 0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E2": {
+    "value": 254.87851942524577,
+    "limit": 276.0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E3": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_ratio_to_limit": 0.37342873243350216,
+    "pass": true
+   },
+   "E4": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_a": 4.647113500278329,
+    "pass": true
+   },
+   "E5": {
+    "value": 81.27754391219875,
+    "limit": 155.0,
+    "beyond": 0,
+    "label": "uncalibrated",
+    "pass": true
+   },
+   "conditions": 1000
+  },
+  "16384": {
+   "E1": {
+    "value": 0,
+    "limit": 0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E2": {
+    "value": 254.73848232998301,
+    "limit": 276.0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E3": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_ratio_to_limit": 0.37396129377584986,
+    "pass": true
+   },
+   "E4": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_a": 4.959807315184207,
+    "pass": true
+   },
+   "E5": {
+    "value": 81.29043010348224,
+    "limit": 155.0,
+    "beyond": 0,
+    "label": "uncalibrated",
+    "pass": true
+   },
+   "conditions": 1000
+  }
+ },
+ "medians": {
+  "4000": {
+   "ripple_a": 2.8071017716824285,
+   "speed_error_rad_s": 0.035232085173827074,
+   "tracking_rms_a": 6.357940030361853,
+   "speed_rms_after_load_rad_s": 2.0003069273172387
+  },
+  "10000": {
+   "ripple_a": 2.4173178283048533,
+   "speed_error_rad_s": 0.030343391934830537,
+   "tracking_rms_a": 6.149318411218099,
+   "speed_rms_after_load_rad_s": 1.9929805776415923
+  },
+  "16384": {
+   "ripple_a": 2.351956412719016,
+   "speed_error_rad_s": 0.02905384321894918,
+   "tracking_rms_a": 6.123434660309613,
+   "speed_rms_after_load_rad_s": 1.9967065165972802
+  }
+ },
+ "bit_identical_16384": true
+}

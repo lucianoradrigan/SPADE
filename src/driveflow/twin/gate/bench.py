@@ -34,7 +34,18 @@ def load(path=None) -> dict:
             raise BenchError(f"{name}: a declared sensor names who declared it, and only a declared one does")
         if s["state"] == "not_declared" and any(s.get(f) is not None for f in FIELDS):
             raise BenchError(f"{name}: it has data but it is not declared")
+    n = d["sensors"]["rotor_position"].get("counts_per_turn")
+    if n is not None and (isinstance(n, bool) or not isinstance(n, int) or n < 4):
+        raise BenchError(f"rotor_position: counts_per_turn must be a whole number of at least 4, got {n!r}")
     return d
+
+
+def encoder_counts(path=None) -> int:
+    """Counts per turn of the bench's encoder. While it is not known nothing is assumed: it raises."""
+    n = load(path)["sensors"]["rotor_position"].get("counts_per_turn")
+    if n is None:
+        raise BenchError("the encoder of the bench is not chosen: counts_per_turn is null in sensors.yaml")
+    return n
 
 
 def missing(d: dict, name: str) -> list[str]:

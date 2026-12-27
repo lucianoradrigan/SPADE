@@ -54,3 +54,33 @@ def test_a_wrong_file_is_refused_and_passes_nothing(tmp_path, change):
     with pytest.raises(bench.BenchError):
         bench.load(p)
     assert not any(done for *_, done in bench.rows(p))
+
+
+def test_the_encoder_counts_are_null_until_a_person_writes_them(tmp_path, capsys):
+    from driveflow.twin import cli
+
+    assert bench.load()["sensors"]["rotor_position"]["counts_per_turn"] is None
+    with pytest.raises(bench.BenchError, match="not chosen"):
+        bench.encoder_counts()
+    assert cli.main(["run", "--encoder-counts", "bench"]) == 2 and "not chosen" in capsys.readouterr().err
+    d = copy.deepcopy(bench.load())
+    d["sensors"]["rotor_position"].update(state="declared", source="test", counts_per_turn=4000)
+    assert bench.encoder_counts(_write(tmp_path, d)) == 4000
+    for wrong in (0, 2.5, "4000", True):
+        d["sensors"]["rotor_position"]["counts_per_turn"] = wrong
+        with pytest.raises(bench.BenchError):
+            bench.load(_write(tmp_path, d))
+
+
+def test_a_run_uses_the_counts_it_is_given_and_16384_by_default():
+    import numpy as np
+
+    from driveflow.twin.experiment import simulate
+    from driveflow.twin.profile import MotorProfile
+
+    p = MotorProfile.load("spade_pmsm_stock")
+    r = {n: simulate(None, p, 150.0, 20.0, 0.1, encoder_counts=n) for n in (None, 16384, 4000)}
+    assert r[None]["metrics"]["encoder_counts"] == 16384 and r[4000]["metrics"]["encoder_counts"] == 4000
+    assert np.array_equal(r[None]["signals"]["i_q_a"], r[16384]["signals"]["i_q_a"]) and not np.array_equal(r[None]["signals"]["i_q_a"], r[4000]["signals"]["i_q_a"])
+    with pytest.raises(ValueError):
+        simulate(None, p, 150.0, 20.0, 0.1, encoder_counts=2)
