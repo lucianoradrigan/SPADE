@@ -93,7 +93,7 @@ def main() -> None:
     a = a.parse_args()
     b = a.criterion == "K4b"
     r = k4(workers=a.workers, partition="testbench_b" if b else "testbench", from_s=braking.EVENT_S if b else 0.0)
-    common.write("w1_braking_resistor" + ("_b" if b else ""), f"W1: braking resistor of the test bench, {a.criterion}", {a.criterion: r}, table(r, a.criterion), "python -m experiments.motor_twin.w1_braking_resistor" + (" --criterion K4b" if b else ""))
+    common.write("w1_braking_resistor" + ("_b" if b else ""), f"W1: braking resistor of the test bench, {a.criterion}", {a.criterion: r, "engine_sha256": engine.sources_sha256()}, table(r, a.criterion), "python -m experiments.motor_twin.w1_braking_resistor" + (" --criterion K4b" if b else ""))
 
 
 if __name__ == "__main__":
