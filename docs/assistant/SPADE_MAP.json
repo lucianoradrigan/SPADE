@@ -1402,7 +1402,7 @@
    "en": [
     "bench long run"
    ],
-   "what": "Bench run. It repeats an operating mode for hours."
+   "what": "Test bench."
   },
   {
    "id": "job_selftest",

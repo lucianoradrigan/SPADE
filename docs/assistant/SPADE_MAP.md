@@ -154,7 +154,7 @@ Generated from the code. Names (es): `configs/assistant_synonyms.yaml`. All simu
 
 - **twin_gate** (es: informe go/no-go). Go/no-go report.
 
-- **twin_testbench** (es: banco largo). Bench run. It repeats an operating mode for hours.
+- **twin_testbench** (es: banco largo). Test bench.
 
 - **selftest.steps** (es: autoprueba; autoprueba del worker). Worker self-test without physics, used by the tests and by 'Check worker' in the GUI.
 
