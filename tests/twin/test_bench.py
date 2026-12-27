@@ -21,8 +21,8 @@ def test_the_shipped_file_is_a_template_that_invents_nothing():
     assert d["status"] == "TEMPLATE" and all(s[f] is None for s in d["sensors"].values() for f in bench.FIELDS)
     s, b = d["sensors"], d["supply"]["braking_resistor"]
     assert all(x["state"] == "declared" for x in s.values())                                     # Luciano, 2026-12-26 and 2026-12-27
-    assert s["voltage"]["measures"] == "bus" and s["voltage"]["phases"] is None and s["temperature"]["measures"] is None
-    assert s["rotor_position"]["type"] == "incremental encoder with index" and s["rotor_position"]["counts_per_turn"] is None
+    assert s["voltage"]["measures"] == "bus" and s["voltage"]["phases"] is False and s["temperature"]["measures"] == "winding"
+    assert s["rotor_position"]["type"] == "incremental encoder with index" and s["rotor_position"]["counts_per_turn"] is None and s["rotor_position"]["preferred_counts"] == 10000
     assert b["state"] == "declared" and b["acts_below_overvoltage_pct"] == 13 and all(b[f] is None for f in bench.RESISTOR)
     assert d["supply"]["absorbs_energy"] is None and d["supply"]["bus_capacitance_f"] is None
 
@@ -32,7 +32,7 @@ def test_gate_4_says_what_is_missing_and_stays_incomplete(foc_artifact, tmp_path
     c = {x["id"]: x for x in r["checks"] if x["id"] in SENSOR_CHECKS}
     assert set(c) == SENSOR_CHECKS and all(x["gate"] == 4 and x["status"] == "not_executed" for x in c.values())
     assert "counts per turn" in c["G4-position"]["value"] and "incremental encoder" in c["G4-position"]["value"]
-    assert c["G4-temperature"]["value"].startswith("protection not available yet") and "winding or the housing" in c["G4-temperature"]["value"]
+    assert c["G4-temperature"]["value"].startswith("protection not available yet") and "model" in c["G4-temperature"]["value"]
     assert "model" in c["G4-voltage"]["value"] and "model" in c["G4-current"]["value"]
     assert all(x in c["G4-bus"]["value"] for x in ("braking resistor declared", "activation voltage", "resistance", "power", "bus capacitance")) and "under 373 V" in c["G4-bus"]["limit"]
     assert next(x for x in r["checks"] if x["id"] == "G4-alignment")["status"] == "not_executed"
@@ -77,7 +77,7 @@ def test_one_missing_or_wrong_part_blocks_only_its_check(tmp_path, cid, change):
 def test_a_supply_that_absorbs_energy_needs_no_resistor_and_the_phases_are_optional(tmp_path):
     d = _complete() | {"status": "BENCH"}
     d["supply"].update(absorbs_energy=True, braking_resistor={"state": "not_declared", "source": None})
-    assert all(_done(tmp_path, d).values()) and d["sensors"]["voltage"]["phases"] is None
+    assert all(_done(tmp_path, d).values()) and d["sensors"]["voltage"]["phases"] is False
 
 
 @pytest.mark.parametrize("change", [lambda d: d.update(status="READY"), lambda d: d["sensors"].pop("rotor_position"), lambda d: d["sensors"]["rotor_position"].update(source=None), lambda d: d["sensors"]["temperature"].update(state="not_declared", source=None, model="x"),

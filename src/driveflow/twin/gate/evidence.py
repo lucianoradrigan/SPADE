@@ -27,11 +27,15 @@ class CoreTripped(RuntimeError):
     """The protections of the core acted on a machine that is healthy: this controller has no parity to report."""
 
 
-C_CONDITIONS = 20          # criteria.md, section 5: seeds 20000-20019
-#: C2 since 2026-12-27 (criteria.md, section 5.5): RMSE of i_q in % of I_max and of the speed in % of nominal, with an
-#: encoder that is not quantized
-C2_LIMITS_PCT = (0.1, 0.1)
+#: C1 and C2 since 2026-12-27 (criteria.md, sections 5.5 and 5.8): 1,000 conditions that nothing else uses
+C_PARTITION, C_CONDITIONS = "parity_b", 1000
+C_SHARE = 0.98             # of the conditions must be inside the first limit, and all of them inside the second
+C1_LIMITS = (1e-5, 2.3e-4)  # of V_dc/sqrt(3); the second is one step of a PWM of 5,000 counts in one phase
+C2_IQ_LIMITS_PCT = (0.1, 0.5)  # RMSE of i_q in % of I_max
+C2_OMEGA_LIMIT_PCT = 0.1    # RMSE of the speed in % of nominal, in all of them
 C2_ENCODER = "not quantized"
+BRAKING_CONDITIONS = 20    # criterion B3, section 5.2
+_BATCH = 50
 
 
 def controller_sha256(values: dict) -> str:
@@ -68,9 +72,14 @@ def record(profile, conditions, steps: int, foc: FocParams, residual=None) -> np
     return np.array(rows)
 
 
-def open_loop_error(meas, omega_ref, values: dict, foc: FocParams, residual=None) -> np.ndarray:
+def last_periods(c) -> np.ndarray:
+    """How many control periods each condition lasts."""
+    return np.ceil(c.duration_s / PERIOD_S).astype(int)
+
+
+def open_loop_error(meas, omega_ref, values: dict, foc: FocParams, residual=None, last=None) -> np.ndarray:
     """C1: both controllers over the same float32 inputs; worst voltage error of each motor in units of
-    V_dc/sqrt(3)."""
+    V_dc/sqrt(3). ``last``: periods of each motor that count (default: all the recorded ones)."""
     steps, n = meas.shape
     ctrl, core = FocController(foc, n, residual), cbridge.CoreBatch(values, n)
     refs, worst = np.float32(omega_ref).astype(np.float64), np.zeros(n)
@@ -82,7 +91,8 @@ def open_loop_error(meas, omega_ref, values: dict, foc: FocParams, residual=None
         ca, cb = pmsm.abc_to_ab(*(duty.T * m.v_dc_v))
         if not (enable & cbridge.OUT_VALID).all():
             raise CoreTripped(f"the core tripped during a healthy replay: {[cbridge.trip_names(t) for t in core.field('trips')]}")
-        worst = np.maximum(worst, np.hypot(ca - ua, cb - ub) / (m.v_dc_v / np.sqrt(3.0)))
+        error = np.hypot(ca - ua, cb - ub) / (m.v_dc_v / np.sqrt(3.0))
+        worst = np.maximum(worst, error if last is None else np.where(k < last, error, 0.0))
     return worst
 
 
@@ -100,29 +110,76 @@ def closed_loop(profile, conditions, steps: int, ctrl, sensor: SensorConfig | No
     return np.array(rows)
 
 
-def parity(profile, values: dict, index=range(C_CONDITIONS), max_steps: int | None = None, partition: str = "validation") -> dict:
-    """Criteria C1 and C2. ``C2_quantized`` is the same comparison with the quantized encoder: it has no limit."""
-    foc, residual = reference(values)
-    c = randomize.conditions(partition, index)
-    steps = int(np.ceil(c.duration_s / PERIOD_S).max()) if max_steps is None else max_steps
-    per = open_loop_error(record(profile, c, steps, foc, residual), c.omega_ref_rad_s, values, foc, residual)
-    return {"C1": {"value": float(per.max()), "per_condition": per.tolist(), "steps": int(steps * c.n_env)},
-            "C2": loop_difference(profile, values, c, steps, None), "C2_quantized": loop_difference(profile, values, c, steps, SensorConfig().encoder_counts), "conditions": c.n_env}
-
-
-def loop_difference(profile, values: dict, c, steps: int, encoder_counts: int | None, core_values: dict | None = None) -> dict:
-    """Largest RMSE over the conditions between the closed loop of the Python controller and that of the C core, each
-    with its own twin. ``core_values`` gives the core other numbers, to see what a defect does to the result."""
+def loop_rmse(profile, values: dict, c, steps: int, encoder_counts: int | None, core_values: dict | None = None) -> np.ndarray:
+    """(n, 2): RMSE of i_q in % of I_max and of the speed in % of nominal between the closed loop of the Python
+    controller and that of the C core, each with its own twin. ``core_values`` gives the core other numbers, to see what
+    a defect does to the result."""
     si, (foc, residual) = profile.si(), reference(values)
-    sensor, last = SensorConfig(encoder_counts=encoder_counts), np.minimum(np.ceil(c.duration_s / PERIOD_S).astype(int), steps)
+    sensor, last = SensorConfig(encoder_counts=encoder_counts), np.minimum(last_periods(c), steps)
     a = closed_loop(profile, c, steps, FocController(foc, c.n_env, residual), sensor)
     b = closed_loop(profile, c, steps, cbridge.CoreBatch(core_values or values, c.n_env), sensor)
     rmse = np.array([np.sqrt(np.mean((a[: last[k], k] - b[: last[k], k]) ** 2, axis=0)) for k in range(c.n_env)])
-    return {"i_q_rmse_pct_of_i_max": float(100 * rmse[:, 0].max() / si["i_max"]), "omega_rmse_pct_of_nominal": float(100 * rmse[:, 1].max() / si["omega_nominal"]),
-            "encoder": C2_ENCODER if encoder_counts is None else f"{encoder_counts} counts per turn"}
+    return 100.0 * rmse / (si["i_max"], si["omega_nominal"])
 
 
-def braking_parity(profile, values: dict, index=range(C_CONDITIONS), steps: int = 6000, capacitance_f: float = 5e-3) -> dict:
+def loop_difference(profile, values: dict, c, steps: int, encoder_counts: int | None, core_values: dict | None = None) -> dict:
+    """The worst condition of ``loop_rmse``."""
+    worst = loop_rmse(profile, values, c, steps, encoder_counts, core_values).max(0)
+    return {"i_q_rmse_pct_of_i_max": float(worst[0]), "omega_rmse_pct_of_nominal": float(worst[1]), "encoder": C2_ENCODER if encoder_counts is None else f"{encoder_counts} counts per turn"}
+
+
+def _parity_batch(args) -> tuple:
+    profile, values, core_values, partition, index, max_steps, quantized = args
+    foc, residual = reference(values)
+    c = randomize.conditions(partition, index)
+    steps = int(last_periods(c).max()) if max_steps is None else max_steps
+    c1 = open_loop_error(record(profile, c, steps, foc, residual), c.omega_ref_rad_s, core_values or values, foc, residual, last_periods(c))
+    return c1, loop_rmse(profile, values, c, steps, None, core_values), loop_rmse(profile, values, c, steps, quantized, core_values) if quantized else None, int(np.minimum(last_periods(c), steps).sum())
+
+
+def parity(profile, values: dict, index=None, max_steps: int | None = None, partition: str = C_PARTITION, core_values: dict | None = None, quantized: bool = True, workers: int = 1) -> dict:
+    """Criteria C1 and C2 (default: over the 1,000 conditions of the gate). ``C2_quantized`` is the same comparison with
+    the quantized encoder: it has no limit. ``core_values``: a defect of the C core, to test the criteria themselves."""
+    import concurrent.futures as cf
+
+    index = list(range(C_CONDITIONS) if index is None else index)
+    jobs = [(profile, values, core_values, partition, index[k: k + _BATCH], max_steps, SensorConfig().encoder_counts if quantized else None) for k in range(0, len(index), _BATCH)]
+    if workers == 1:
+        parts = [_parity_batch(j) for j in jobs]
+    else:
+        with cf.ProcessPoolExecutor(workers) as pool:
+            parts = list(pool.map(_parity_batch, jobs))
+    c1, loop = (np.concatenate([p[k] for p in parts]) for k in (0, 1))
+    pack = lambda r, encoder: {"i_q_rmse_pct_of_i_max": float(r[:, 0].max()), "omega_rmse_pct_of_nominal": float(r[:, 1].max()), "encoder": encoder}
+    out = {"partition": partition, "conditions": len(index), "C1": {"value": float(c1.max()), "per_condition": c1.tolist(), "steps": sum(p[3] for p in parts)},
+           "C2": pack(loop, C2_ENCODER) | {"per_condition": {"i_q": loop[:, 0].tolist(), "omega": loop[:, 1].tolist()}}}
+    if quantized:
+        out["C2_quantized"] = pack(np.concatenate([p[2] for p in parts]), f"{SensorConfig().encoder_counts} counts per turn")
+    return out
+
+
+def _inside(x, limits) -> tuple[bool, int, float]:
+    """(met, conditions inside the first limit, worst value)."""
+    x = np.asarray(x, dtype=float)
+    n = int((x <= limits[0]).sum())
+    return bool(len(x) and (x >= 0).all() and n >= C_SHARE * len(x) and (x <= limits[1]).all()), n, float(x.max(initial=0.0))
+
+
+def present_definition(d: dict) -> bool:
+    """Whether a parity file was measured as criteria.md, section 5.8, asks: evidence with an older rule does not count."""
+    c1, c2 = (d.get(k, {}).get("per_condition") for k in ("C1", "C2"))
+    full = lambda x: isinstance(x, list) and len(x) == C_CONDITIONS
+    return bool(d.get("partition") == C_PARTITION and d.get("conditions") == C_CONDITIONS and d.get("C2", {}).get("encoder") == C2_ENCODER and full(c1) and isinstance(c2, dict) and full(c2.get("i_q")) and full(c2.get("omega")))
+
+
+def judge(d: dict) -> dict:
+    """C1 and C2 from the value of every condition; the summary of the file is not trusted."""
+    c1, iq = _inside(d["C1"]["per_condition"], C1_LIMITS), _inside(d["C2"]["per_condition"]["i_q"], C2_IQ_LIMITS_PCT)
+    w = _inside(d["C2"]["per_condition"]["omega"], (C2_OMEGA_LIMIT_PCT,) * 2)
+    return {"C1": c1, "C2": (iq[0] and w[0], iq[1], iq[2], w[2])}
+
+
+def braking_parity(profile, values: dict, index=range(BRAKING_CONDITIONS), steps: int = 6000, capacitance_f: float = 5e-3) -> dict:
     """C1 where the voltage limit acts (B3): motors that brake to zero on a one-quadrant bus, recorded with the
     Python controller. The recorded bus is held under the trip limit: here the protections are not judged."""
     from driveflow.twin.gate import braking
@@ -195,9 +252,9 @@ def read(art: dict, name: str) -> tuple[dict | None, str]:
     return d, ""
 
 
-def measure_parity(folder) -> Path:
+def measure_parity(folder, workers: int = 4) -> Path:
     art = art_mod.load(folder)
-    return write(art, "parity", {**parity(art["profile"], art["controller"]), "static": static_review()}, "python -m driveflow.twin gate --measure")
+    return write(art, "parity", {**parity(art["profile"], art["controller"], workers=workers), "static": static_review()}, "python -m driveflow.twin gate --measure")
 
 
 def measure_trips(folder, n: int = 20) -> Path:

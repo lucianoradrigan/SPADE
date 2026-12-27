@@ -157,10 +157,25 @@ def test_c2_without_the_quantization_of_the_encoder():
     from driveflow.twin.gate import evidence
 
     values = cbridge.params_values(PARAMS, SI)
-    r = evidence.parity(PROFILE, values, range(3), 1500)
+    r = evidence.parity(PROFILE, values, range(3), 1500, partition="validation")
     assert r["C2"]["encoder"] == evidence.C2_ENCODER and r["C2_quantized"]["encoder"] == "16384 counts per turn"
-    assert r["C2"]["i_q_rmse_pct_of_i_max"] <= evidence.C2_LIMITS_PCT[0] and r["C2"]["omega_rmse_pct_of_nominal"] <= evidence.C2_LIMITS_PCT[1]
+    assert evidence.judge(r)["C1"][:2] == (True, 3) and evidence.judge(r)["C2"][:2] == (True, 3)
+    assert len(r["C1"]["per_condition"]) == 3 and max(r["C2"]["per_condition"]["i_q"]) == r["C2"]["i_q_rmse_pct_of_i_max"]
     assert r["C2"]["i_q_rmse_pct_of_i_max"] < r["C2_quantized"]["i_q_rmse_pct_of_i_max"]
+
+
+@needs_gcc
+def test_each_condition_counts_over_its_own_duration_and_a_defect_of_the_core_is_seen():
+    from driveflow.twin import randomize
+    from driveflow.twin.gate import evidence
+
+    values = cbridge.params_values(PARAMS, SI)
+    c = randomize.conditions("validation", range(2))
+    meas = evidence.record(PROFILE, c, 400, PARAMS)
+    broken = values | {"kp_w": 1.01 * values["kp_w"]}
+    whole = evidence.open_loop_error(meas, c.omega_ref_rad_s, broken, PARAMS)
+    some = evidence.open_loop_error(meas, c.omega_ref_rad_s, broken, PARAMS, last=np.array([5, 400]))
+    assert some[0] < whole[0] and some[1] == whole[1] > evidence.C1_LIMITS[0]
 
 
 @needs_gcc

@@ -24,7 +24,8 @@ from driveflow.twin.plant.twin_plant import PERIOD_S
 from experiments.motor_twin import common
 
 NAMES = ("foc", "foc_tuned", "residual")
-FRESH, STANDARD = range(20, 120), range(evidence.C_CONDITIONS)
+FRESH, STANDARD = range(20, 120), range(20)
+LIMITS_PCT = (0.1, 0.1)   # the rule of that round: the worst condition (criteria.md, section 5.5)
 WRONG = {"none": {}, "kp_q 1 % higher": {"kp_q": 1.01}, "ki_q 1 % higher": {"ki_q_ts": 1.01}, "kp_w 1 % higher": {"kp_w": 1.01}}
 HEAVY = common.HEAVY / "u2"
 
@@ -59,7 +60,9 @@ def report():
         par[n], why = evidence.read(artifact.load(SHIPPED / n), "parity")
         if par[n] is None:
             sys.exit(f"{n}: {why}")
-    ok = lambda r: r["i_q_rmse_pct_of_i_max"] <= evidence.C2_LIMITS_PCT[0] and r["omega_rmse_pct_of_nominal"] <= evidence.C2_LIMITS_PCT[1]
+        if par[n].get("partition"):
+            sys.exit("closed round: this report was written with the parity evidence of 20 `validation` conditions; now see v1_parity")
+    ok = lambda r: r["i_q_rmse_pct_of_i_max"] <= LIMITS_PCT[0] and r["omega_rmse_pct_of_nominal"] <= LIMITS_PCT[1]
     pair = lambda r: f"{r['i_q_rmse_pct_of_i_max']:.3f} %; {r['omega_rmse_pct_of_nominal']:.4f} %"
     row = lambda name, seeds, a, b: f"| `{name}` | {seeds} | {pair(a)} | {common.verdict(ok(a))} | {pair(b)} |"
     met = ok(par["foc"]["C2"]) and ok(new)
@@ -92,7 +95,7 @@ Designed FOC, seeds 20000–20019, with one number of the C core changed. Report
 - **One condition of 100 is above the limit (seed 20089); the next one is at 0.047 %.** See [`u2_diagnosis.md`](u2_diagnosis.md), post-hoc. That motor also differs by 0.156 % between two Python controllers of which one rounds its voltage to float32, so C2 there measures how sensitive the loop is.
 - **The same condition is above the limit of C1**, and it is not the only one: 10 of 1,000 are (finding **S-28**). C1 had only been measured on 20 conditions.
 - **The gate keeps its definition**, 20 conditions, and `foc` keeps its verdict. Whether the gate should use more conditions, and with what rule, is a decision for Luciano. No limit was moved after seeing this."""
-    common.write("u2_c2", "U2 — C2 without the quantization of the encoder", {"met": met, "limits_pct": evidence.C2_LIMITS_PCT, "gate": {n: {"C1": par[n]["C1"]["value"], "C2": par[n]["C2"], "C2_quantized": par[n]["C2_quantized"]} for n in NAMES}, "confirmation": new, "confirmation_quantized": old, "sensitivity": wrong}, body, "python -m experiments.motor_twin.u2_c2 report")
+    common.write("u2_c2", "U2 — C2 without the quantization of the encoder", {"met": met, "limits_pct": LIMITS_PCT, "gate": {n: {"C1": par[n]["C1"]["value"], "C2": par[n]["C2"], "C2_quantized": par[n]["C2_quantized"]} for n in NAMES}, "confirmation": new, "confirmation_quantized": old, "sensitivity": wrong}, body, "python -m experiments.motor_twin.u2_c2 report")
 
 
 if __name__ == "__main__":

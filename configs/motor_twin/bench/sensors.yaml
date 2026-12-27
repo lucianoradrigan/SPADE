@@ -15,7 +15,7 @@ sensors:
     state: declared
     source: "Luciano, 2026-12-26; the bus is mandatory, 2026-12-27"
     measures: bus           # bus, or bus and phase. The controller cannot work without the bus
-    phases: null            # true or false: Luciano will confirm whether the phases are measured too. Not needed by the controller
+    phases: false           # the phase voltages are not measured (Luciano, 2026-12-27). Not needed by the controller
     model: null
     range: null
     bandwidth_hz: null
@@ -31,6 +31,8 @@ sensors:
     state: declared
     source: "Luciano, 2026-12-27"
     type: incremental encoder with index
+    preferred_counts: 10000 # or more. A preference of Luciano (2026-12-27), not a measured value
+    acceptable_counts: 4000 # with the designed FOC: it meets E1-E5 (docs/audit/motor_twin/u4_encoder.md)
     counts_per_turn: null   # per mechanical turn, after quadrature (4 x the lines). `run --encoder-counts bench` uses it
     model: null             # until the motor is defined
     range: null
@@ -39,7 +41,7 @@ sensors:
   temperature:
     state: declared
     source: "Luciano, 2026-12-27"
-    measures: null          # winding or housing: must be declared. The trip limit is the one of the winding
+    measures: winding       # winding or housing. The trip limit is the one of the winding
     model: null
     range: null
     bandwidth_hz: null
