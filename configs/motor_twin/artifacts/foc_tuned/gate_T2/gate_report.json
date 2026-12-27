@@ -312,6 +312,46 @@
    "sha256": ""
   },
   {
+   "id": "G4-current",
+   "gate": 4,
+   "text": "phase currents: current loop, overcurrent and open phase",
+   "value": "declared (Luciano, 2026-12-26); not known: model, range, bandwidth, channel, the file is a TEMPLATE",
+   "limit": "declared and complete",
+   "status": "not_executed",
+   "evidence": "configs/motor_twin/bench/sensors.yaml",
+   "sha256": "43de114fe659d4e3129701c570fceb6bf15cd853b96bb1aa4cc05f8594813ea4"
+  },
+  {
+   "id": "G4-voltage",
+   "gate": 4,
+   "text": "bus voltage: modulation, over- and undervoltage, braking limit",
+   "value": "declared (Luciano, 2026-12-26); not known: whether it measures the bus (mandatory) or only a phase, model, range, bandwidth, channel, the file is a TEMPLATE",
+   "limit": "declared and complete",
+   "status": "not_executed",
+   "evidence": "configs/motor_twin/bench/sensors.yaml",
+   "sha256": "43de114fe659d4e3129701c570fceb6bf15cd853b96bb1aa4cc05f8594813ea4"
+  },
+  {
+   "id": "G4-position",
+   "gate": 4,
+   "text": "rotor position: the FOC does not work without it",
+   "value": "not declared: it needs an encoder, a resolver or a sensorless estimator, and SPADE has no estimator",
+   "limit": "declared and complete",
+   "status": "not_executed",
+   "evidence": "configs/motor_twin/bench/sensors.yaml",
+   "sha256": "43de114fe659d4e3129701c570fceb6bf15cd853b96bb1aa4cc05f8594813ea4"
+  },
+  {
+   "id": "G4-temperature",
+   "gate": 4,
+   "text": "winding temperature: overtemperature protection",
+   "value": "protection not available: no temperature sensor is declared",
+   "limit": "declared and complete",
+   "status": "not_executed",
+   "evidence": "configs/motor_twin/bench/sensors.yaml",
+   "sha256": "43de114fe659d4e3129701c570fceb6bf15cd853b96bb1aa4cc05f8594813ea4"
+  },
+  {
    "id": "G4-hardware",
    "gate": 4,
    "text": "watchdog and hardware trip (comparator to trip zone) tested on the board",
@@ -336,6 +376,6 @@
   "simulation": "NO-GO",
   "bring_up": "NO-GO"
  },
- "written_utc": "2026-12-26T23:48:36+00:00",
+ "written_utc": "2026-12-26T23:50:02+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T2"
 }

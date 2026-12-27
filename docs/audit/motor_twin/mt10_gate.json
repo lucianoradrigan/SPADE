@@ -2,8 +2,8 @@
  "task": "mt10_gate",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt10_artifacts report",
- "commit": "ace850d+uncommitted",
- "written": "2026-12-26T23:48:36+00:00",
+ "commit": "096d28a+uncommitted",
+ "written": "2026-12-26T23:50:02+00:00",
  "verdicts": {
   "foc_T1": {
    "simulation": "GO — SIMULATION ONLY",
@@ -13,6 +13,10 @@
     "M3e": "estimated",
     "G4-motor": "not_executed",
     "G4-bus": "not_executed",
+    "G4-current": "not_executed",
+    "G4-voltage": "not_executed",
+    "G4-position": "not_executed",
+    "G4-temperature": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -26,6 +30,10 @@
     "B-esp32s3": "not_executed",
     "G4-motor": "not_executed",
     "G4-bus": "not_executed",
+    "G4-current": "not_executed",
+    "G4-voltage": "not_executed",
+    "G4-position": "not_executed",
+    "G4-temperature": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -40,6 +48,10 @@
     "B-rpi5": "not_executed",
     "G4-motor": "not_executed",
     "G4-bus": "not_executed",
+    "G4-current": "not_executed",
+    "G4-voltage": "not_executed",
+    "G4-position": "not_executed",
+    "G4-temperature": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -55,6 +67,10 @@
     "C2": "fail",
     "G4-motor": "not_executed",
     "G4-bus": "not_executed",
+    "G4-current": "not_executed",
+    "G4-voltage": "not_executed",
+    "G4-position": "not_executed",
+    "G4-temperature": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -72,6 +88,10 @@
     "C3": "not_executed",
     "G4-motor": "not_executed",
     "G4-bus": "not_executed",
+    "G4-current": "not_executed",
+    "G4-voltage": "not_executed",
+    "G4-position": "not_executed",
+    "G4-temperature": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -90,6 +110,10 @@
     "C3": "not_executed",
     "G4-motor": "not_executed",
     "G4-bus": "not_executed",
+    "G4-current": "not_executed",
+    "G4-voltage": "not_executed",
+    "G4-position": "not_executed",
+    "G4-temperature": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -105,6 +129,10 @@
     "C2": "fail",
     "G4-motor": "not_executed",
     "G4-bus": "not_executed",
+    "G4-current": "not_executed",
+    "G4-voltage": "not_executed",
+    "G4-position": "not_executed",
+    "G4-temperature": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -122,6 +150,10 @@
     "C3": "not_executed",
     "G4-motor": "not_executed",
     "G4-bus": "not_executed",
+    "G4-current": "not_executed",
+    "G4-voltage": "not_executed",
+    "G4-position": "not_executed",
+    "G4-temperature": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -140,6 +172,10 @@
     "C3": "not_executed",
     "G4-motor": "not_executed",
     "G4-bus": "not_executed",
+    "G4-current": "not_executed",
+    "G4-voltage": "not_executed",
+    "G4-position": "not_executed",
+    "G4-temperature": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }

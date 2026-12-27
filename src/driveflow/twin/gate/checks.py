@@ -13,7 +13,7 @@ from pathlib import Path
 from driveflow.twin.control.limits import safe_state
 from driveflow.twin.export import artifact as art_mod
 from driveflow.twin.gate import approval as approval_mod
-from driveflow.twin.gate import braking
+from driveflow.twin.gate import bench, braking
 from driveflow.twin.gate import evidence as ev
 from driveflow.twin.gate.injections import INJECTIONS
 from driveflow.twin.plant.twin_plant import BUS_CAPACITANCE_F, BUSES
@@ -179,7 +179,7 @@ def _board(art, target, evidence) -> dict | None:
     return d if d.get("params_sha256") == art["manifest"]["files"]["params.json"] and d.get("core_sha256") == art_mod.core_sha256() and "max_cycles" in d else None
 
 
-def safety_checks(art: dict, profile: MotorProfile, approval_path=None) -> list[Check]:
+def safety_checks(art: dict, profile: MotorProfile, approval_path=None, sensors=None) -> list[Check]:
     """Gate 4: protections, profile, safe state, build mode and approval."""
     out, (d, why, shown, h), (f, why_f, shown_f, h_f) = [], _missing(art, "trips"), _missing(art, "false_trips")
     if d is None or f is None:
@@ -207,6 +207,8 @@ def safety_checks(art: dict, profile: MotorProfile, approval_path=None) -> list[
     out.append(Check("G4-limits", 4, "trip limits inside the profile's own limits", f"{lim['i_trip']:.0f} A, {lim['v_dc_min']:.0f}–{lim['v_dc_max']:.0f} V, {lim['omega_trip']:.0f} rad/s, {lim['temp_trip']:.0f} °C", f"{si['i_abs']:.0f} A, {si['omega_max']:.0f} rad/s, {si['temp_limit']:.0f} °C", _ok(coherent), "params.json", art["manifest"]["files"]["params.json"]))
     out.append(Check("G4-build", 4, "build mode of the artifact", art["manifest"]["build_mode"], "DRY_RUN", _ok(art["manifest"]["build_mode"] == "DRY_RUN")))
     out.append(Check("G4-bus", 4, "supply of the bench: can it absorb energy, and with what bus capacitance", "not declared", "declared", "not_executed"))
+    path = Path(sensors or bench.SENSORS)
+    out += [Check(cid, 4, text, value, lim, "pass" if done else "not_executed", *_file(path)) for cid, text, value, lim, done in bench.rows(path)]
     out.append(Check("G4-hardware", 4, "watchdog and hardware trip (comparator to trip zone) tested on the board", "configured in dryrun, not executed on the board", "tested", "not_executed", "src/driveflow/twin/targets/c2000/main_dryrun.c"))
     bad = approval_mod.check(approval_mod.read(approval_path), art["manifest"])
     out.append(Check("G4-approval", 4, "approval file of the responsible person", "; ".join(bad) or "valid", "valid", _ok(not bad) if approval_path and Path(approval_path).is_file() else "not_executed"))
@@ -219,7 +221,7 @@ def _injection_ok(r: dict) -> bool:
 
 
 def run(artifact, topology: str = "T1", profile=None, approval_path=None, evidence: Path = levels.EVIDENCE, plant: Path = AUDIT,
-        bus: str = "stiff", bus_capacitance_f: float = BUS_CAPACITANCE_F) -> dict:
+        bus: str = "stiff", bus_capacitance_f: float = BUS_CAPACITANCE_F, sensors=None) -> dict:
     """All the checks and the two verdicts. Never raises for a bad artifact: that is a NO-GO."""
     if topology not in TOPOLOGIES:
         raise ValueError(f"topology must be one of {TOPOLOGIES}")
@@ -241,7 +243,7 @@ def run(artifact, topology: str = "T1", profile=None, approval_path=None, eviden
         checks.append(Check("PROF", 4, "motor profile complete and the one of the artifact", value, "complete, same hash", _ok(same and not prof.is_template)))
     if art is not None:
         checks += controller_checks(art) + code_checks(art, topology, evidence) + braking_checks(art, bus, bus_capacitance_f)
-        checks += safety_checks(art, prof or art["profile"], approval_path)
+        checks += safety_checks(art, prof or art["profile"], approval_path, sensors)
     sim, bring = verdicts(checks)
     return {"schema": "spade.motor_twin.gate/1", "label": "SIMULATED", "topology": topology, "artifact": art["manifest"]["id"] if art else str(Path(artifact).name), "profile": prof.id if prof else None,
             "bus": {"option": bus, "capacitance_f": bus_capacitance_f if bus == "one_quadrant" else None, "text": bus_text(bus, bus_capacitance_f)},
