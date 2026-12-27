@@ -78,7 +78,7 @@ entries:
     kind: page
     page: app_pages/motor_twin.py
     title: Motor Twin
-    what: "PMSM drive. The controller's C code runs on a simulated motor. It has an interactive 3D test bench, faults, protections, three control boards and a go/no-go report."
+    what: "PMSM drive. The controller's C code runs on a simulated motor. Interactive 3D test bench, faults, protections, three control boards and a go/no-go report."
     when: "To test a PMSM controller and its firmware code in simulation before a real motor is defined."
     limitations:
       - "Everything is simulated: no board has been flashed and no motor has been energized."
@@ -401,7 +401,7 @@ entries:
   job_twin_testbench:
     kind: job
     job_kind: twin_testbench
-    what: "Test bench. It repeats an operating mode for hours and touches no board."
+    what: "Bench run. It repeats an operating mode for hours."
     implemented_by: [driveflow.jobs.handlers, driveflow.twin.testbench.runner]
     assistant_can_drive: false
     docs: [docs/MOTOR_TWIN.md]
