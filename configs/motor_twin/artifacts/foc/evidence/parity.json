@@ -4,8 +4,8 @@
  "artifact": "foc-a3d4d50a4af9",
  "controller_sha256": "033f7a4d6e08806cbacc80a9036b964b3c937066c6d2abd8b12b5a5ae69673fa",
  "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
- "commit": "ace850d",
- "written_utc": "2026-12-26T23:27:30+00:00",
+ "commit": "262edb6",
+ "written_utc": "2026-12-27T04:49:53+00:00",
  "command": "python -m driveflow.twin gate --measure",
  "C1": {
   "value": 4.246933940052975e-06,
@@ -34,8 +34,14 @@
   "steps": 281760
  },
  "C2": {
+  "i_q_rmse_pct_of_i_max": 0.0237833454454242,
+  "omega_rmse_pct_of_nominal": 0.0005422602134440893,
+  "encoder": "not quantized"
+ },
+ "C2_quantized": {
   "i_q_rmse_pct_of_i_max": 0.29728608813670065,
-  "omega_rmse_pct_of_nominal": 0.003082434781904051
+  "omega_rmse_pct_of_nominal": 0.003082434781904051,
+  "encoder": "16384 counts per turn"
  },
  "conditions": 20,
  "static": {

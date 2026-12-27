@@ -153,6 +153,17 @@ def test_c2_closed_loop():
 
 
 @needs_gcc
+def test_c2_without_the_quantization_of_the_encoder():
+    from driveflow.twin.gate import evidence
+
+    values = cbridge.params_values(PARAMS, SI)
+    r = evidence.parity(PROFILE, values, range(3), 1500)
+    assert r["C2"]["encoder"] == evidence.C2_ENCODER and r["C2_quantized"]["encoder"] == "16384 counts per turn"
+    assert r["C2"]["i_q_rmse_pct_of_i_max"] <= evidence.C2_LIMITS_PCT[0] and r["C2"]["omega_rmse_pct_of_nominal"] <= evidence.C2_LIMITS_PCT[1]
+    assert r["C2"]["i_q_rmse_pct_of_i_max"] < r["C2_quantized"]["i_q_rmse_pct_of_i_max"]
+
+
+@needs_gcc
 def test_speed_observer_in_c_equals_the_sensor_model():
     import ctypes
 

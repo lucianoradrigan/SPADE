@@ -803,11 +803,12 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N86** (Low, found 2026-12-24 by release gate G5): G5's browser test sent a request the v0.5.0 direct path answers without the model, so the avatar showed no turn. Fixed in the test (§13.57).
 
 - **AI-N87** (Low, found 2026-12-26 by criterion V4 of the motor twin, pre-existing): Streamlit fetches the tab icon from `fonts.gstatic.com`, and the direct command `streamlit run` leaves its usage statistics on. **Fixed 2026-12-26** (round 2026-12-27, T1), with the Overview's YouTube players, which now wait for the user.
-- **S-26** (found 2026-12-26 by criterion P1 of the motor twin, pre-existing): `SCMLSystem._system_equation` returns one shared array, which corrupts RK45's step control. **Open:** the one-line correction was tried on 2026-12-26 and reverted, because it breaks the bit-for-bit comparison with GEM, which has the same defect (`docs/audit/motor_twin/t1_s26.md`).
+- **S-26** (found 2026-12-26 by criterion P1 of the motor twin, pre-existing): `SCMLSystem._system_equation` returned one shared array, which corrupted RK45's step control. **Fixed on 2026-12-27** with Luciano's OK: it returns a copy, and P1 is 8.87e-08 with the solver as SPADE calls it (`docs/audit/motor_twin/u1_s26.md`). The GEM test restores GEM's shared array in its two `solve_ivp` cases.
 
 - **S-27** (Medium, found 2026-12-26 by T2 of the motor twin's closing round): on a bus that absorbs nothing, the voltage limit leaves the drive without holding torque and a load that keeps pushing turns the stopped motor backwards. It depends on the load: 329 of 1,000 with a constant torque, 0 of 1,000 with one that only opposes the motion (`docs/audit/motor_twin/u3_s27.md`). Open (`docs/SIMULATION_STABILITY_REPORT.md`).
+- **S-28** (Low, found 2026-12-27 by U2): C1 is above its limit in 10 of the 1,000 `validation` conditions, up to 1.2e-4; the gate only looks at 20. Open: the correction changes the C sources (`docs/audit/motor_twin/u2_diagnosis.md`).
 
-**Next free IDs: S-28 and AI-N88.**
+**Next free IDs: S-29 and AI-N88.**
 
 ## 18. Motor twin (round 2026-12-26, and its closing round of 2026-12-27, merged into `dev`)
 
@@ -818,6 +819,8 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 | P1–P6, the twin against converged references | **pass** (P1 8.9e-08, P2 9.3e-08 NRMS) | `mt1_plant.md`, `mt2_effects.md` |
 | E1–E5, designed FOC on 2,000 `test` conditions, once | **pass**, 0 beyond every limit | `mt4_gate1_foc_test.md` |
 | C1, C2, M1, M2, C core of the designed FOC | **pass** (C1 4.2e-06) | `mt3_core.md` |
+| C2 changed on 2026-12-27 (encoder not quantized, 0.1 %; declared: decided after T3) | **pass** on the gate's 20 conditions (0.024 %); **not met** on 100 new ones (0.133 % in one) | `u2_c2.md` |
+| C1 over the 1,000 `validation` conditions | 10 above 1e-5, worst 1.2e-4 (S-28) | `u2_diagnosis.md` |
 | C3, ESP32-S3 binary in QEMU | **pass** | `mt9_pil_esp32s3.md` |
 | M3, worst time on the C2000 | **not executed**: needs the board | — |
 | S1, 15 injections and 1,000 healthy conditions | **pass**, 0 false trips | `mt10_gate.md` |
@@ -831,7 +834,7 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 | Detector with that FOC, `faults_validation` | 0.65 % false alarms; no fault under 95 % detected | `t3_detector.md` |
 | V1–V4, 3D scene | **pass** | `mt11b_scene.md` |
 
-- **The designed FOC is the default.** The tuned FOC fails E2 (1 of 2,000 conditions), C1 (5.8e-05) and C2 (0.85 % of i_q); it and the residual keep the gate verdict `NO-GO`.
+- **The designed FOC is the default.** The tuned FOC fails E2 (1 of 2,000 conditions), C1 (5.8e-05) and the C2 of that round (0.85 % of i_q); it and the residual keep the gate verdict `NO-GO`.
 - **Verdicts of the default, T1, T2 and T3:** simulation `GO — SIMULATION ONLY`; bring-up `INCOMPLETE`. The bring-up verdict is never `GO`.
 - **Not touched:** `sim/`, `datagen/`, `control/`, `ai/`, dependencies and defaults.
 

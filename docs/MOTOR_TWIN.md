@@ -87,10 +87,10 @@ streamlit run src/driveflow/viz/app.py    # Design & Control -> Motor Twin
 
 **The designed FOC is the default** (`configs/motor_twin/artifacts/foc`): it is the only one that met every simulation criterion. The other two are kept as measured, with the gate verdict `NO-GO`:
 
-- **`foc_tuned`** follows the current 7.65 % better than the designed FOC, but one of 2,000 conditions exceeds the peak-current limit (E2) and its C core exceeds the parity limits (C1 and C2).
-- **`residual`** (the AI) improves the tuned FOC by 2.44 %, below the 5 % asked, and exceeds the peak-current limit in 60 of 2,000 conditions and the same parity limits. **The AI did not earn its place** ([`mt6_r1.md`](audit/motor_twin/mt6_r1.md)).
+- **`foc_tuned`** follows the current 7.65 % better than the designed FOC, but one of 2,000 conditions exceeds the peak-current limit (E2) and its C core exceeds the parity limit C1 (it also exceeded C2 as it was defined until 2026-12-26).
+- **`residual`** (the AI) improves the tuned FOC by 2.44 %, below the 5 % asked, and exceeds the peak-current limit in 60 of 2,000 conditions and the same parity limit. **The AI did not earn its place** ([`mt6_r1.md`](audit/motor_twin/mt6_r1.md)).
 
-**A second tuning, with the peak and the parity as hard constraints, was not delivered either** (T3, [`t3_verdict.md`](audit/motor_twin/t3_verdict.md)). It lowers the speed error after a load step by 37 % on 2,000 new conditions and meets E1–E5, C1, C2, S1 and B1. It does not meet B2: on a one-quadrant bus of 20 mF it gives 1 overvoltage trip in 2,000 brakings, and the designed FOC none. The faster candidates fail the parity criterion C2, because high speed gains amplify the quantization of the encoder ([`t3_parity.md`](audit/motor_twin/t3_parity.md)).
+**A second tuning, with the peak and the parity as hard constraints, was not delivered either** (T3, [`t3_verdict.md`](audit/motor_twin/t3_verdict.md)). It lowers the speed error after a load step by 37 % on 2,000 new conditions and meets E1–E5, C1, C2, S1 and B1. It does not meet B2: on a one-quadrant bus of 20 mF it gives 1 overvoltage trip in 2,000 brakings, and the designed FOC none. The faster candidates failed the parity criterion C2 of that round, because high speed gains amplify the quantization of the encoder ([`t3_parity.md`](audit/motor_twin/t3_parity.md)).
 
 An artifact is a folder with the numbers, the generated C tables, the profile and their hashes; nothing is registered in `ai/registry.py`.
 
@@ -153,6 +153,7 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 
 ## 10. Limits
 
+- **Parity of the C core (S-28).** The gate judges C1 and C2 on 20 conditions, where they pass. Over the 1,000 `validation` conditions, 10 exceed the limit of C1 (up to 1.2e-4 against 1e-5: 0.023 V of 191 V), and C2 fails in 1 of 100 new conditions (0.133 % against 0.1 %). Since 2026-12-27 C2 compares both loops without the quantization of the encoder ([`u2_c2.md`](audit/motor_twin/u2_c2.md)).
 - Everything is simulated. No parameter was identified on a real machine.
 - The stock profile is a 330 V, 400 A traction motor from the literature, **not a desktop bench**. The load inertia and the friction are assumed.
 - The thermal model is uncalibrated.

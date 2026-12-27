@@ -293,7 +293,7 @@ class TwinPlant:
         if not self.opt.sensor_errors:
             return sensors.wrap(theta)
         theta = theta + self.enc_offset
-        if self.sensor.quantize:
+        if self.sensor.quantize and self.sensor.encoder_counts is not None:
             theta = sensors.quantize(theta, sensors.TWO_PI * self.p["pole_pairs"] / self.sensor.encoder_counts)
         return sensors.wrap(theta)
 

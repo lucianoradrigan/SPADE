@@ -53,7 +53,7 @@ The controller always uses the nominal values. Controller current limit: I_max =
 | M2 | 2 | Network inside the ISR | ≤ 100 MAC |
 | M3 | 2 | Worst time **measured** on the C2000 | ≤ 50 % of the period (50 µs). Without the board: `not_executed` |
 | C1 | 3 | C core in float32 against Python in float64, same input sequence | Maximum error ≤ 1e-5 per unit of voltage |
-| C2 | 3 | Closed loop, C against Python | RMSE of i_q ≤ 0.5 % of I_max; of ω ≤ 0.1 % of nominal |
+| C2 | 3 | Closed loop, C against Python | RMSE of i_q ≤ 0.5 % of I_max; of ω ≤ 0.1 % of nominal. **Changed on 2026-12-27: section 5.5** |
 | C3 | 3 | ESP32-S3 binary in QEMU against the PC | ≤ 1e-5 per unit |
 | S1 | 4 | Injected trip for every fault of §3.5 of the source document | 100 % disable the output, within ≤ 2 periods after the measured threshold is crossed, and stay latched. Exceptions: link and frozen sensor, ≤ 20 ms; open phase, ≤ 1.5 electrical periods. **Zero false trips** in the 1,000 healthy conditions of `validation` |
 | R1 | — | AI candidate against the tuned FOC: RMS error between requested and true dq current, per condition, with the same reference profile for both | Median improvement ≥ 5 %, with the 95 % CI (bootstrap) above 0, and no criterion E1–E5 worse |
@@ -177,6 +177,31 @@ again and `faults_test` is not used.
 | D3, emulated | The ESP32-S3 binary in QEMU on recorded windows against the C core on the PC: ≤ 1e-5, same alarms. No latency |
 | Rate check | False alarms and detection of the C network on `faults_validation`, next to those of MT7 on the same partition. It is a check of the port, not a new measurement of F1 |
 | Memory | Static. The weights go only to the ESP32-S3 and the PC; the C2000 runs the accumulator |
+
+### 5.5 Added on 2026-12-27 for task U2: C2 without the quantization of the encoder
+
+**This changes a rule after seeing results, and it is declared as such.** Luciano decided it on 2026-12-27, after T3
+and after an exploration with the `tuning` seeds 17000–17019 (i_q: 0.40 % with the quantization, 0.02 % without it).
+Reason: with the quantized encoder a difference of one float32 rounding moves an encoder edge by one period, and from
+there the two loops are two different noisy runs. C2 then measured the noise of the encoder and not the port
+([`t3_parity.md`](t3_parity.md): with the designed gains, two Python controllers of which one rounds its voltage to
+float32 already differ by 0.29 %, and C and Python by 0.35 %).
+
+| Item | Definition |
+|---|---|
+| **C2, from now on** | As before (closed loop, C against Python, each with its own twin, same conditions and noise), with the encoder angle not quantized in both twins. Everything else stays on: ADC quantization of currents, voltage and temperature, noise, offsets, encoder offset, speed observer, delay and dead time |
+| Limit | RMSE of i_q ≤ **0.1 %** of I_max (it was 0.5 %) and of ω ≤ 0.1 % of nominal (as before), in the worst condition |
+| Value with the quantized encoder | 16,384 counts, reported next to it, **without a limit** |
+| Conditions of the gate | The same 20 of `validation`, seeds 20000–20019 |
+| Confirmation | 100 conditions of `validation` that no parity measurement has used, seeds 20020–20119, same limits. Both sets must pass for `foc` |
+| Sensitivity (reported, no limit) | The same comparison with one gain of the C core 1 % wrong, to show whether the criterion still sees a defect |
+| Artifacts | `foc`, `foc_tuned` and `residual` are measured again |
+| Old evidence | Evidence that does not say that its encoder was not quantized does not count for C2: `not_executed` |
+
+**What does not change:** C1, its limit and its conditions; the verdict of T3, which was judged with the previous C2
+(`foc_retuned` passed it, and failed B2); the candidates that T3 discarded; the C sources and the artifacts.
+
+Nothing had been measured with this definition on `validation` when this section was committed.
 
 ### 5.6 Added on 2026-12-27 for task U3: does S-27 depend on the kind of load?
 

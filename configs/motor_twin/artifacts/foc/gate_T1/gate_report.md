@@ -7,7 +7,7 @@
 | Simulation | **GO — SIMULATION ONLY** | every simulation check passed. It says nothing about a real motor. |
 | Bring-up | **INCOMPLETE** | at least one check was not executed. |
 
-Artifact `foc-a3d4d50a4af9` · profile `spade_pmsm_stock` · 2026-12-26T23:50:01+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1`
+Artifact `foc-a3d4d50a4af9` · profile `spade_pmsm_stock` · 2026-12-27T05:04:00+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 
@@ -17,9 +17,9 @@ Artifact `foc-a3d4d50a4af9` · profile `spade_pmsm_stock` · 2026-12-26T23:50:01
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| P1 | twin against pmsm_v1 with RK45 | 8.9e-08 | 1e-06 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` 531317f9d271 |
-| P2 | RK4 against DOP853 | 9.3e-08 | 1e-05 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` 531317f9d271 |
-| P3 | energy balance | 1.4e-09 | 0.001 of the input energy | pass | `docs/audit/motor_twin/mt1_plant.json` 531317f9d271 |
+| P1 | twin against pmsm_v1 with RK45 | 8.9e-08 | 1e-06 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` b7252bd90358 |
+| P2 | RK4 against DOP853 | 9.3e-08 | 1e-05 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` b7252bd90358 |
+| P3 | energy balance | 1.4e-09 | 0.001 of the input energy | pass | `docs/audit/motor_twin/mt1_plant.json` b7252bd90358 |
 | P4 | thermal network against the analytic solution, uncalibrated | 2.1e-11 | 0.001 relative | pass | `docs/audit/motor_twin/mt2_effects.json` 267a96813726 |
 | P5 | abc model against dq; open-phase current | 7.5e-07; 1.4e-13 | 1e-06; 1e-09 NRMS; A | pass | `docs/audit/motor_twin/mt2_effects.json` 267a96813726 |
 | P6 | same seed, same result | identical hash | bit by bit | pass | `docs/audit/motor_twin/mt2_effects.json` 267a96813726 |
@@ -40,7 +40,7 @@ Artifact `foc-a3d4d50a4af9` · profile `spade_pmsm_stock` · 2026-12-26T23:50:01
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc/evidence/parity.json` 363f0f978a48 |
+| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc/evidence/parity.json` 8e3a3511c735 |
 | M2 | network inside the interrupt | 0 MAC | 100 MAC | pass | `params.json` a3d4d50a4af9 |
 | M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
 | M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | no network; FOC time unknown | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
@@ -49,8 +49,8 @@ Artifact `foc-a3d4d50a4af9` · profile `spade_pmsm_stock` · 2026-12-26T23:50:01
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| C1 | C core against Python, same inputs | 4.2e-06 | 1e-5 per unit | pass | `configs/motor_twin/artifacts/foc/evidence/parity.json` 363f0f978a48 |
-| C2 | closed loop, C against Python | i_q 0.297 %; ω 0.0031 % | 0.5 %; 0.1 % | pass | `configs/motor_twin/artifacts/foc/evidence/parity.json` 363f0f978a48 |
+| C1 | C core against Python, same inputs, worst of 20 conditions | 4.2e-06 | 1e-5 per unit | pass | `configs/motor_twin/artifacts/foc/evidence/parity.json` 8e3a3511c735 |
+| C2 | closed loop, C against Python, encoder not quantized, worst of 20 conditions | i_q 0.024 %; ω 0.0005 %; with the quantized encoder, no limit: 0.297 %; 0.0031 % | 0.1 %; 0.1 % | pass | `configs/motor_twin/artifacts/foc/evidence/parity.json` 8e3a3511c735 |
 | SIL | multirate software-in-the-loop, T1: steady speed inside the E3 limit and no trip | 0.22 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/foc/evidence/sil.json` dad347c07699 |
 
 ## Gate 4 — safety and bring-up

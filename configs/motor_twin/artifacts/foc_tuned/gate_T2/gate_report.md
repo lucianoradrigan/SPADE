@@ -7,7 +7,7 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-26T23:50:02+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T2`
+Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-27T05:04:00+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T2`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 
@@ -17,9 +17,9 @@ Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-26T23
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| P1 | twin against pmsm_v1 with RK45 | 8.9e-08 | 1e-06 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` 531317f9d271 |
-| P2 | RK4 against DOP853 | 9.3e-08 | 1e-05 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` 531317f9d271 |
-| P3 | energy balance | 1.4e-09 | 0.001 of the input energy | pass | `docs/audit/motor_twin/mt1_plant.json` 531317f9d271 |
+| P1 | twin against pmsm_v1 with RK45 | 8.9e-08 | 1e-06 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` b7252bd90358 |
+| P2 | RK4 against DOP853 | 9.3e-08 | 1e-05 NRMS | pass | `docs/audit/motor_twin/mt1_plant.json` b7252bd90358 |
+| P3 | energy balance | 1.4e-09 | 0.001 of the input energy | pass | `docs/audit/motor_twin/mt1_plant.json` b7252bd90358 |
 | P4 | thermal network against the analytic solution, uncalibrated | 2.1e-11 | 0.001 relative | pass | `docs/audit/motor_twin/mt2_effects.json` 267a96813726 |
 | P5 | abc model against dq; open-phase current | 7.5e-07; 1.4e-13 | 1e-06; 1e-09 NRMS; A | pass | `docs/audit/motor_twin/mt2_effects.json` 267a96813726 |
 | P6 | same seed, same result | identical hash | bit by bit | pass | `docs/audit/motor_twin/mt2_effects.json` 267a96813726 |
@@ -40,7 +40,7 @@ Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-26T23
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` 09a7998a5a33 |
+| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d6f70513511a |
 | M2 | network inside the interrupt | 0 MAC | 100 MAC | pass | `params.json` 476c674cecc1 |
 | M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
 | M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | no network; FOC time unknown | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
@@ -50,8 +50,8 @@ Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-26T23
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| C1 | C core against Python, same inputs | 5.8e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` 09a7998a5a33 |
-| C2 | closed loop, C against Python | i_q 0.846 %; ω 0.0176 % | 0.5 %; 0.1 % | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` 09a7998a5a33 |
+| C1 | C core against Python, same inputs, worst of 20 conditions | 5.8e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d6f70513511a |
+| C2 | closed loop, C against Python, encoder not quantized, worst of 20 conditions | i_q 0.021 %; ω 0.0007 %; with the quantized encoder, no limit: 0.846 %; 0.0176 % | 0.1 %; 0.1 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d6f70513511a |
 | C3 | ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU) | no evidence of this artifact | 1e-5 per unit | not executed | `docs/audit/motor_twin/evidence/esp32s3_emulated.json` a34775656930 |
 | SIL | multirate software-in-the-loop, T2: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/sil.json` 003ae41565ca |
 

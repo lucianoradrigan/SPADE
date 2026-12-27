@@ -1,9 +1,10 @@
-"""T1 of the round 2026-12-27: S-26, what returning a copy would give. P1 with the solver as SPADE calls it, the
+"""T1 of the round 2026-12-27: S-26, what returning a copy would give. P1 with the solver as SPADE called it, the
 cost of the copy, and the distance to GEM. The change was made, broke a bit-for-bit test and was reverted.
+Later the same day Luciano authorized it: see ``u1_s26``, which uses the functions of this file.
 
     python -m experiments.motor_twin.t1_s26
 
-The corrected code is the present method with ``.copy()`` in its return, compiled from the same source."""
+``OLD`` is the present method without the ``.copy()`` of its return, compiled from the same source."""
 
 from __future__ import annotations
 
@@ -22,18 +23,18 @@ from driveflow.twin.plant import pmsm
 from driveflow.twin.profile import MotorProfile
 from experiments.motor_twin import common, mt1_plant
 
-OLD = scml_system.SCMLSystem._system_equation
+NOW = scml_system.SCMLSystem._system_equation
 
 
-def corrected():
-    src = textwrap.dedent(inspect.getsource(OLD))
-    assert src.count("return self._system_eq_placeholder\n") == 1
+def before():
+    src = textwrap.dedent(inspect.getsource(NOW))
+    assert src.count("return self._system_eq_placeholder.copy()\n") == 1
     scope = {"np": np}
-    exec(src.replace("return self._system_eq_placeholder\n", "return self._system_eq_placeholder.copy()\n"), scope)
+    exec(src.replace("return self._system_eq_placeholder.copy()\n", "return self._system_eq_placeholder\n"), scope)
     return scope["_system_equation"]
 
 
-NOW = corrected()
+OLD = before()
 
 
 def with_method(method, fn):
@@ -41,7 +42,7 @@ def with_method(method, fn):
     try:
         return fn()
     finally:
-        scml_system.SCMLSystem._system_equation = OLD
+        scml_system.SCMLSystem._system_equation = NOW
 
 
 def paired(fn, repeats: int):
@@ -67,8 +68,8 @@ def gem_distance() -> float:
     return worst
 
 
-def main():
-    warnings.simplefilter("ignore")
+def p1() -> tuple[float, int]:
+    """Criterion P1 with the solver as SPADE calls it: (worst NRMS, cases)."""
     si = MotorProfile.load("spade_pmsm_stock").si()
     ok, _ = mt1_plant.grid(pmsm.params_from_si(si))
     n = len(ok)
@@ -76,15 +77,16 @@ def main():
     zero = np.zeros(n)
     twin = mt1_plant.twin_run(p, (zero, zero, np.array([g[0] for g in ok]), zero), (np.array([g[3] for g in ok]), np.array([g[4] for g in ok])), "dq")
 
-    def p1():
-        worst = 0.0
-        for k, g in enumerate(ok):
-            ref = mt1_plant.spade_run(g[0], g[3], g[4], copy_rhs=False)   # the solver as SPADE calls it
-            worst = max(worst, mt1_plant.nrms(twin[:, k, :2] - ref[:, :2], ref[:, :2]), mt1_plant.nrms(twin[:, k, 2:3] - ref[:, 2:3], ref[:, 2:3]))
-        return worst
+    worst = 0.0
+    for k, g in enumerate(ok):
+        ref = mt1_plant.spade_run(g[0], g[3], g[4])   # the solver as SPADE calls it
+        worst = max(worst, mt1_plant.nrms(twin[:, k, :2] - ref[:, :2], ref[:, :2]), mt1_plant.nrms(twin[:, k, 2:3] - ref[:, 2:3], ref[:, 2:3]))
+    return worst, n
 
-    old, new = with_method(OLD, p1), with_method(NOW, p1)
 
+def main():
+    warnings.simplefilter("ignore")
+    (old, n), (new, _) = with_method(OLD, p1), with_method(NOW, p1)
     gem = with_method(NOW, gem_distance)
     system = pmsm_foc.build_pmsm_system()
     system.reset()
@@ -96,9 +98,11 @@ def main():
 
     call = {k: 1e6 * v / 20_000 for k, v in paired(calls, 9).items()}
     dc = lambda solver: lambda: run_scenario(Scenario("t1", plant_config_id="dc_perm_ex_v1", controller_type="PI", omega_ref_rad_s=150.0, duration_s=0.15, seed=3, dc_plant_solver=solver))
-    runs = {"DC motor, Euler (default), 0.15 s": paired(dc("euler"), 9), "DC motor, RK45, 0.15 s": paired(dc("rk45"), 5), "PMSM, RK45, 30 ms": paired(lambda: mt1_plant.spade_run(100.0, -37.0, 14.1, copy_rhs=False), 5)}
+    runs = {"DC motor, Euler (default), 0.15 s": paired(dc("euler"), 9), "DC motor, RK45, 0.15 s": paired(dc("rk45"), 5), "PMSM, RK45, 30 ms": paired(lambda: mt1_plant.spade_run(100.0, -37.0, 14.1), 5)}
     pct = lambda r: 100 * (r["now"] / r["before"] - 1)
-    body = f"""**The correction was reverted; S-26 stays open.** With `_system_equation` returning a copy, the solver is right, but SPADE no longer reproduces GEM 3.0.3 to the last bit: `tests/simulation/test_gem_equivalence.py::test_same_solver_reproduces_gem` fails in `dc_solve_ivp` and `pmsm_solve_ivp` (largest difference {gem:.1e} of the signal's peak; the test asks for 1e-8, relative). GEM has the same defect. The instructions say to revert when a bit-for-bit test changes; its tolerance was not touched.
+    body = f"""**Later:** on 2026-12-27 Luciano authorized the correction, and S-26 is fixed: [`u1_s26.md`](u1_s26.md). What follows is the state of 2026-12-26.
+
+**The correction was reverted; S-26 stays open.** With `_system_equation` returning a copy, the solver is right, but SPADE no longer reproduces GEM 3.0.3 to the last bit: `tests/simulation/test_gem_equivalence.py::test_same_solver_reproduces_gem` fails in `dc_solve_ivp` and `pmsm_solve_ivp` (largest difference {gem:.1e} of the signal's peak; the test asks for 1e-8, relative). GEM has the same defect. The instructions say to revert when a bit-for-bit test changes; its tolerance was not touched.
 
 | P1, twin against `pmsm_v1` with RK45 at 1e-9 **as SPADE calls it**, {n} cases | Worst NRMS | Limit |
 |---|---|---|
