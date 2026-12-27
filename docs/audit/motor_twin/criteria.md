@@ -177,3 +177,27 @@ again and `faults_test` is not used.
 | D3, emulated | The ESP32-S3 binary in QEMU on recorded windows against the C core on the PC: ≤ 1e-5, same alarms. No latency |
 | Rate check | False alarms and detection of the C network on `faults_validation`, next to those of MT7 on the same partition. It is a check of the port, not a new measurement of F1 |
 | Memory | Static. The weights go only to the ESP32-S3 and the PC; the C2000 runs the accumulator |
+
+### 5.5 Added on 2026-12-27 for task U2: C2 without the quantization of the encoder
+
+**This changes a rule after seeing results, and it is declared as such.** Luciano decided it on 2026-12-27, after T3
+and after an exploration with the `tuning` seeds 17000–17019 (i_q: 0.40 % with the quantization, 0.02 % without it).
+Reason: with the quantized encoder a difference of one float32 rounding moves an encoder edge by one period, and from
+there the two loops are two different noisy runs. C2 then measured the noise of the encoder and not the port
+([`t3_parity.md`](t3_parity.md): two Python controllers differ as much as C and Python do).
+
+| Item | Definition |
+|---|---|
+| **C2, from now on** | As before (closed loop, C against Python, each with its own twin, same conditions and noise), with the encoder angle not quantized in both twins. Everything else stays on: ADC quantization of currents, voltage and temperature, noise, offsets, encoder offset, speed observer, delay and dead time |
+| Limit | RMSE of i_q ≤ **0.1 %** of I_max (it was 0.5 %) and of ω ≤ 0.1 % of nominal (as before), in the worst condition |
+| Value with the quantized encoder | 16,384 counts, reported next to it, **without a limit** |
+| Conditions of the gate | The same 20 of `validation`, seeds 20000–20019 |
+| Confirmation | 100 conditions of `validation` that no parity measurement has used, seeds 20020–20119, same limits. Both sets must pass for `foc` |
+| Sensitivity (reported, no limit) | The same comparison with one gain of the C core 1 % wrong, to show whether the criterion still sees a defect |
+| Artifacts | `foc`, `foc_tuned` and `residual` are measured again |
+| Old evidence | Evidence that does not say that its encoder was not quantized does not count for C2: `not_executed` |
+
+**What does not change:** C1, its limit and its conditions; the verdict of T3, which was judged with the previous C2
+(`foc_retuned` passed it, and failed B2); the candidates that T3 discarded; the C sources and the artifacts.
+
+Nothing had been measured with this definition on `validation` when this section was committed.
