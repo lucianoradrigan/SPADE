@@ -20,7 +20,7 @@ export function createCards(root, data, trips) {
   const board = (id, v) => { const b = data.boards[id]; return [el("h4", "About this board"), table(null, [["Support level", b.level], ["Time per step", b.timing], ["Controller", data.artifact], ["C sources", `SHA-256 ${data.core_sha256.slice(0, 12)}…`]]), el("p", b.fixed || sameC)]; };
   const CARDS = {
     c2000: (v) => ["TI C2000", [
-      table(["Task", "Every", "Times"], [["Field-oriented control and protections (spade_ctrl_step)", "100 µs", v.runs_c2000], ["Accumulator of the detector", "100 µs", v.runs_c2000]]),
+      table(["Task", "Every", "Times"], [["Field-oriented control and protections (spade_ctrl_step)", "100 µs", v.runs_ctrl], ["Accumulator of the detector", "100 µs", v.runs_c2000]]),
       el("h4", "What it measures, and the truth of the twin"),
       table(["", "Measured", "True"], [["i_a", `${fixed(v.meas_i_a, 1)} A`, `${fixed(v.i_a, 1)} A`], ["i_b", `${fixed(v.meas_i_b, 1)} A`, `${fixed(v.i_b, 1)} A`], ["i_c", `${fixed(v.meas_i_c, 1)} A`, `${fixed(v.i_c, 1)} A`], ["Electrical angle", `${fixed(deg(v.meas_theta), 1)}°`, `${fixed(deg(v.theta_e), 1)}°`], ["Speed", `${fixed(v.meas_omega, 2)} rad/s`, `${fixed(v.omega, 2)} rad/s`], ["Bus", `${fixed(v.meas_v_dc, 1)} V`, `${fixed(v.v_dc, 1)} V`], ["Winding", `${fixed(v.meas_temp, 1)} °C`, `${fixed(v.t_winding, 1)} °C`]]),
       el("h4", "What it decides"),

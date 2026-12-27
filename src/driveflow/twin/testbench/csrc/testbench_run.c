@@ -350,6 +350,7 @@ static void period(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l, const tb_log_t
     s->out.enable = 0U;
     if (s->phase == TB_PHASE_RUNNING || s->phase == TB_PHASE_STOPPING) {
         s->meas.flags = flags;
+        s->runs_ctrl += 1;
         if (c->torque_control != 0 && s->phase == TB_PHASE_RUNNING) {
             float i_d, i_q;
 
@@ -589,7 +590,8 @@ TB_API(tb_review) int32_t tb_review(tb_sim_t *m, int32_t n)
     X(runs_reference, BOARD(runs_reference)) X(runs_detector, BOARD(runs_detector)) X(runs_rpi, BOARD(runs_rpi))  \
     X(det_state, BOARD(det_state)) X(score, BOARD(score)) X(thresholds, BOARD(thresholds))                        \
     X(from_network, BOARD(from_network)) X(det_alarm, BOARD(det_alarm)) X(windows_scored, BOARD(windows_scored))    \
-    X(windows_over, BOARD(windows_over)) X(ctrl_count, s->ctrl.count)
+    X(windows_over, BOARD(windows_over)) X(ctrl_count, s->ctrl.count)          \
+    X(runs_ctrl, s->runs_ctrl)
 
 TB_API(tb_read) int32_t tb_read(tb_sim_t *m, int32_t review, double *out)
 {

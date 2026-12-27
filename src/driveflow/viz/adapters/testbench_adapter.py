@@ -31,7 +31,6 @@ EVENT_TEXT = {"power_on": "Power on", "ready": "Bus charged", "run": "Run", "sto
 SUGGESTION = "AI SUGGESTION — REQUIRES VERIFICATION"
 SAME_C = "Same C sources as the board. Compiled here for this computer, not running on the board."
 RPI_NOTE = "The supervisor of the bench is a C version of the ramp the Raspberry Pi would run; no Raspberry Pi has run it."
-TIMING = {"c2000": "not measured on the board", "esp32s3": "not measured on the board", "rpi5": "not measured on the board"}
 
 
 def scene() -> dict:
@@ -82,7 +81,14 @@ def _fixed(name: str) -> dict:
 
 def boards() -> dict:
     """Support level and what was not measured, from the evidence files."""
-    return {b: {"level": levels.level(b)["level"], "timing": TIMING[b], "fixed": RPI_NOTE if b == "rpi5" else SAME_C} for b in ("c2000", "esp32s3", "rpi5")}
+    out = {}
+    for b in ("c2000", "esp32s3", "rpi5"):
+        got, timing = levels.level(b), "not measured on the board"
+        if got["level"] == "Board-measured":              # only a measurement of the present C sources reaches this level
+            e = json.loads(levels.evidence_path(b, "Board-measured").read_text(encoding="utf-8"))
+            timing = f"{e.get('summary') or 'measured'} (on the board, {e['written_utc'][:10]})"
+        out[b] = {"level": got["level"], "timing": timing, "fixed": RPI_NOTE if b == "rpi5" else SAME_C}
+    return out
 
 
 def data(name: str = "foc") -> dict:
