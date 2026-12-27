@@ -43,15 +43,17 @@ def open_scene(p, url, args=GL, fault=None, **context):
     page.on("pageerror", lambda e: page.errors.append(str(e)))
     page.goto(url, wait_until="domcontentloaded")
     page.goto(url + "/motor_twin", wait_until="domcontentloaded")
+    page.get_by_role("tab", name="Simulate").click(timeout=90_000)
     page.get_by_role("button", name="Run motor twin").wait_for(timeout=90_000)
     if fault:
         page.get_by_role("combobox", name="Injected fault").click()
         page.get_by_role("option", name=fault).click()
         page.wait_for_timeout(1500)
     page.get_by_role("button", name="Run motor twin").click()
-    page.get_by_text("Show the 3D scene").wait_for(timeout=90_000)
+    page.get_by_text("Show the 3D scene", exact=True).wait_for(timeout=90_000)
     before = list(seen)
-    page.get_by_text("Show the 3D scene").click()
+    assert page.locator(".twin-scene").count() == 0, "the scene was loaded before it was opened"
+    page.get_by_text("Show the 3D scene", exact=True).click()
     page.locator(".twin-scene[data-ready='1']").wait_for(timeout=90_000)
     page.wait_for_timeout(300)
     return browser, page, seen, before
@@ -73,7 +75,8 @@ def test_v1_angle_and_values_are_those_of_the_run_and_v4_no_outside_request(url,
     sig = expected()
     with sync_playwright() as p:
         browser, page, seen, before = open_scene(p, url)
-        assert not [u for u in before if u.endswith(".glb") or "three.bundle" in u or u.endswith(".js") and "/media/" in u], "the scene was loaded before it was opened"
+        # since 2026-12-27 the first tab of the page, the test bench, loads the same three.js and models: what must
+        # wait until the person asks for it is this scene (open_scene checks that it was not on the page)
         worst = 0.0
         for i in np.linspace(0, len(sig["t_s"]) - 1, 20).astype(int):
             d = seek(page, int(i))

@@ -248,3 +248,51 @@ def test_the_same_commands_and_seed_repeat_the_run_bit_by_bit():
 def test_python_and_c_agree_on_the_layout():
     lib = engine.library()
     assert lib.tb_sizeof(1) == ctypes.sizeof(engine.CConfig) and lib.tb_sizeof(14) == len(engine.SIGNALS)
+
+
+# ------------------------------------------------------------------ the boards, against sil.py
+@needs_gcc
+@pytest.mark.parametrize("topology", ["T1", "T2", "T3"])
+def test_the_boards_follow_the_software_in_the_loop_of_python(topology, monkeypatch):
+    """The link without loss and with a fixed delay: the same references, to the bit, and the same scores of the same windows."""
+    from driveflow.twin import sil
+    from experiments.motor_twin.w1_engine import config_of
+
+    for name in ("C2000_ESP32", "ESP32_RPI"):
+        monkeypatch.setattr(sil, name, sil.LinkModel(getattr(sil, name).delay_s, 0.0, 0.0, 0.0))
+    cond = randomize.conditions("validation", [4])
+    cond.current_noise_a = np.zeros(1)
+    cond.omega0_rad_s = np.zeros(1)
+    cond.duration_s = np.full(1, 1.6)
+    want = sil.run(ART, topology, cond)
+    rig = engine.rig()
+    for link in rig["links"].values():
+        link.update({k: 0.0 for k in ("jitter_s", "loss", "corrupt") if k in link})
+    b = engine.Bench(config_of(ART, cond, 0, noise=False, bus="stiff", resistor=False, load_type="constant", start_running=True, topology=topology, rig_values=rig, options={"detector": 2 if topology != "T1" else 0}))
+    b.command("setpoint", want["target"])
+    b.schedule(int(np.ceil(float(cond.t_load_s[0]) / PERIOD_S - 1e-9)), engine.COMMANDS["load"], float(cond.load_nm[0]), engine.LOAD_TYPES["constant"], 0.0)
+    steps, scores, refs = len(want["ref"]), [], []
+    for k in range(steps):
+        b.run_periods(1)
+        r = b.read()
+        refs.append(r["reference"])
+        if r["windows_scored"] > len(scores):
+            scores.append((k * PERIOD_S, r["score"]))
+    np.testing.assert_array_equal(np.float32(refs), np.float32(want["ref"]))
+    ours, theirs = scores, [s for s in want["scores"] if s[1] >= 0]
+    assert [round(t, 6) for t, _ in ours] == [round(t, 6) for t, _ in theirs]
+    if topology != "T1":
+        assert len(ours) >= 3
+        np.testing.assert_allclose([s for _, s in ours], [s for _, s in theirs], rtol=2e-3)
+    assert b.trips() == want["trips"]
+
+
+@needs_gcc
+def test_the_controller_counts_only_the_periods_it_ran():
+    b = engine.Bench(engine.configure(PROFILE, ART))
+    b.command("power", 1)
+    b.run(1.5)
+    assert b.read()["runs_ctrl"] == 0 and b.read()["runs_c2000"] == 15000
+    b.command("run")
+    b.run(0.5)
+    assert b.read()["runs_ctrl"] == 5000

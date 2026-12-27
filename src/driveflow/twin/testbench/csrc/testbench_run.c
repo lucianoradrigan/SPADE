@@ -350,6 +350,7 @@ static void period(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l, const tb_log_t
     s->out.enable = 0U;
     if (s->phase == TB_PHASE_RUNNING || s->phase == TB_PHASE_STOPPING) {
         s->meas.flags = flags;
+        s->runs_ctrl += 1;
         if (c->torque_control != 0 && s->phase == TB_PHASE_RUNNING) {
             float i_d, i_q;
 
@@ -449,6 +450,10 @@ TB_API(tb_sizeof) int32_t tb_sizeof(int32_t what)
     default: return -1;
     }
 }
+
+/* The state has the same octets in WebAssembly (pointers of 4) and here (pointers of 8) only if the controller, whose first
+ * member is a pointer, starts at a multiple of 8. */
+_Static_assert(__builtin_offsetof(tb_state_t, ctrl) % 8 == 0, "add or remove one int32_t before ctrl");
 
 TB_API(tb_start) void tb_start(tb_sim_t *m)
 {
@@ -589,7 +594,8 @@ TB_API(tb_review) int32_t tb_review(tb_sim_t *m, int32_t n)
     X(runs_reference, BOARD(runs_reference)) X(runs_detector, BOARD(runs_detector)) X(runs_rpi, BOARD(runs_rpi))  \
     X(det_state, BOARD(det_state)) X(score, BOARD(score)) X(thresholds, BOARD(thresholds))                        \
     X(from_network, BOARD(from_network)) X(det_alarm, BOARD(det_alarm)) X(windows_scored, BOARD(windows_scored))    \
-    X(windows_over, BOARD(windows_over))
+    X(windows_over, BOARD(windows_over)) X(ctrl_count, s->ctrl.count)          \
+    X(runs_ctrl, s->runs_ctrl)
 
 TB_API(tb_read) int32_t tb_read(tb_sim_t *m, int32_t review, double *out)
 {
@@ -706,7 +712,7 @@ TB_API(tb_hash) uint32_t tb_hash(tb_sim_t *m, int32_t review, int32_t half)
 
 #if defined(__wasm__)
 static tb_sim_t THE;
-static double SHARED[512];
+static double SHARED[4096]; /* for what tb_read and tb_export write */
 
 TB_API(tb_instance) tb_sim_t *tb_instance(void) { return &THE; }
 TB_API(tb_shared) double *tb_shared(void) { return SHARED; }

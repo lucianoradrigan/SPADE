@@ -1,0 +1,757 @@
+{
+ "schema": "spade.motor_twin.testbench_examples/1",
+ "label": "SIMULATED",
+ "runs": [
+  {
+   "name": "S5 with braking resistor",
+   "text": "Starts, works and brakes electrically every 20 s. The braking raises the bus and the resistor burns the energy.",
+   "schema": "spade.motor_twin.testbench_run/1",
+   "label": "SIMULATED",
+   "setup": {
+    "artifact": "foc",
+    "mode": "s5",
+    "total_s": 120.0,
+    "segments": [
+     {
+      "name": "start",
+      "s": 1.0,
+      "speed": 250.0,
+      "load": 0.0,
+      "kind": "opposing",
+      "ramp_s": 0.3
+     },
+     {
+      "name": "load",
+      "s": 9.0,
+      "speed": 250.0,
+      "load": 100.0,
+      "kind": "opposing",
+      "ramp_s": 0.2
+     },
+     {
+      "name": "brake",
+      "s": 1.0,
+      "speed": 0.0,
+      "load": 0.0,
+      "kind": "opposing",
+      "ramp_s": 0.1
+     },
+     {
+      "name": "rest",
+      "s": 9.0,
+      "speed": 0.0,
+      "load": 0.0,
+      "kind": "opposing",
+      "ramp_s": 0.0
+     }
+    ],
+    "topology": "T2",
+    "bus": "one_quadrant",
+    "resistor": true,
+    "control": "speed",
+    "noise": true,
+    "seed": 1,
+    "source": 1.0,
+    "load_type": "opposing",
+    "ageing": {
+     "kind": "none"
+    }
+   },
+   "commands": [
+    [
+     0,
+     1,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     15000,
+     2,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "periods": 1237000,
+   "state_hash": "48bb32bdb9050412",
+   "engine_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e",
+   "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
+   "events": [
+    {
+     "t_s": 0.0,
+     "event": "power_on",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.151,
+     "event": "ready",
+     "a": 330.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.5,
+     "event": "run",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.5,
+     "event": "segment",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.5,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 2.0007,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 2.0697,
+     "event": "resistor_on",
+     "a": 365.87458664320314,
+     "b": 0.0
+    },
+    {
+     "t_s": 2.5,
+     "event": "segment",
+     "a": 1.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 2.7001,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 11.3,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 11.5,
+     "event": "segment",
+     "a": 2.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 11.580400000000001,
+     "event": "resistor_on",
+     "a": 365.946297645193,
+     "b": 0.0
+    },
+    {
+     "t_s": 12.0004,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 12.5,
+     "event": "segment",
+     "a": 3.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 21.5,
+     "event": "segment",
+     "a": 0.0,
+     "b": 1.0
+    },
+    {
+     "t_s": 22.000500000000002,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 22.0695,
+     "event": "resistor_on",
+     "a": 365.85460650674526,
+     "b": 0.0
+    },
+    {
+     "t_s": 22.5,
+     "event": "segment",
+     "a": 1.0,
+     "b": 1.0
+    },
+    {
+     "t_s": 22.700100000000003,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 31.5,
+     "event": "segment",
+     "a": 2.0,
+     "b": 1.0
+    },
+    {
+     "t_s": 31.5804,
+     "event": "resistor_on",
+     "a": 365.9659183952194,
+     "b": 0.0
+    },
+    {
+     "t_s": 32.0008,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 32.5,
+     "event": "segment",
+     "a": 3.0,
+     "b": 1.0
+    },
+    {
+     "t_s": 41.5,
+     "event": "segment",
+     "a": 0.0,
+     "b": 2.0
+    },
+    {
+     "t_s": 42.0005,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 42.069500000000005,
+     "event": "resistor_on",
+     "a": 365.8855816949274,
+     "b": 0.0
+    },
+    {
+     "t_s": 42.5,
+     "event": "segment",
+     "a": 1.0,
+     "b": 2.0
+    },
+    {
+     "t_s": 42.7001,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 51.5,
+     "event": "segment",
+     "a": 2.0,
+     "b": 2.0
+    },
+    {
+     "t_s": 51.5801,
+     "event": "resistor_on",
+     "a": 365.8752261298292,
+     "b": 0.0
+    },
+    {
+     "t_s": 52.0005,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 52.5,
+     "event": "segment",
+     "a": 3.0,
+     "b": 2.0
+    },
+    {
+     "t_s": 61.5,
+     "event": "segment",
+     "a": 0.0,
+     "b": 3.0
+    },
+    {
+     "t_s": 62.000800000000005,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 62.069300000000005,
+     "event": "resistor_on",
+     "a": 365.848223699354,
+     "b": 0.0
+    },
+    {
+     "t_s": 62.5,
+     "event": "segment",
+     "a": 1.0,
+     "b": 3.0
+    },
+    {
+     "t_s": 62.700100000000006,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 71.5,
+     "event": "segment",
+     "a": 2.0,
+     "b": 3.0
+    },
+    {
+     "t_s": 71.5805,
+     "event": "resistor_on",
+     "a": 365.90379036903283,
+     "b": 0.0
+    },
+    {
+     "t_s": 72.0005,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 72.5,
+     "event": "segment",
+     "a": 3.0,
+     "b": 3.0
+    },
+    {
+     "t_s": 81.5,
+     "event": "segment",
+     "a": 0.0,
+     "b": 4.0
+    },
+    {
+     "t_s": 82.0004,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 82.0694,
+     "event": "resistor_on",
+     "a": 365.8898494262356,
+     "b": 0.0
+    },
+    {
+     "t_s": 82.5,
+     "event": "segment",
+     "a": 1.0,
+     "b": 4.0
+    },
+    {
+     "t_s": 82.7001,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 91.5,
+     "event": "segment",
+     "a": 2.0,
+     "b": 4.0
+    },
+    {
+     "t_s": 91.5802,
+     "event": "resistor_on",
+     "a": 365.9266218586345,
+     "b": 0.0
+    },
+    {
+     "t_s": 92.0004,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 92.5,
+     "event": "segment",
+     "a": 3.0,
+     "b": 4.0
+    },
+    {
+     "t_s": 101.5,
+     "event": "segment",
+     "a": 0.0,
+     "b": 5.0
+    },
+    {
+     "t_s": 102.0006,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 102.06960000000001,
+     "event": "resistor_on",
+     "a": 365.8555275031537,
+     "b": 0.0
+    },
+    {
+     "t_s": 102.5,
+     "event": "segment",
+     "a": 1.0,
+     "b": 5.0
+    },
+    {
+     "t_s": 102.7001,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 111.5,
+     "event": "segment",
+     "a": 2.0,
+     "b": 5.0
+    },
+    {
+     "t_s": 111.58030000000001,
+     "event": "resistor_on",
+     "a": 366.0036308703282,
+     "b": 0.0
+    },
+    {
+     "t_s": 112.0006,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 112.5,
+     "event": "segment",
+     "a": 3.0,
+     "b": 5.0
+    },
+    {
+     "t_s": 121.5,
+     "event": "mode_complete",
+     "a": 5.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 121.55000000000001,
+     "event": "stopped",
+     "a": -0.0036268041367142918,
+     "b": 0.0
+    }
+   ],
+   "summary": {
+    "phase": "ready",
+    "seconds": 123.7,
+    "trips": [],
+    "first_trip": [],
+    "speed_max_rad_s": 254.2856903076172,
+    "speed_min_rad_s": -4.327391624450684,
+    "current_peak_a": 187.62460327148438,
+    "torque_peak_nm": 106.62676239013672,
+    "bus_max_v": 367.9499206542969,
+    "winding_max_c": 50.36357879638672,
+    "housing_max_c": 41.72417449951172,
+    "resistor_max_c": 44.83856964111328,
+    "energy_j": {
+     "source": 1410140.1451885775,
+     "returned": 12429.122464265478,
+     "resistor": 11374.145444279497,
+     "copper": 53739.43521798639,
+     "load": 1341935.3724977004,
+     "friction": 3688.4706133339064
+    },
+    "detector_windows": 473,
+    "detector_windows_over": 0,
+    "detector_alarm": false
+   }
+  },
+  {
+   "name": "Open phase at full load",
+   "text": "Phase b opens after 6 s at 100 N·m. The protection of the C controller opens the output and the motor coasts.",
+   "schema": "spade.motor_twin.testbench_run/1",
+   "label": "SIMULATED",
+   "setup": {
+    "artifact": "foc",
+    "mode": "s1",
+    "total_s": 20.0,
+    "segments": [
+     {
+      "name": "steady",
+      "s": 3600.0,
+      "speed": 200.0,
+      "load": 100.0,
+      "kind": "opposing",
+      "ramp_s": 1.0
+     }
+    ],
+    "topology": "T2",
+    "bus": "one_quadrant",
+    "resistor": true,
+    "control": "speed",
+    "noise": true,
+    "seed": 2,
+    "source": 1.0,
+    "load_type": "opposing",
+    "ageing": {
+     "kind": "none"
+    }
+   },
+   "commands": [
+    [
+     0,
+     1,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     15000,
+     2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     75000,
+     8,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "periods": 247000,
+   "state_hash": "3781e714f4516acb",
+   "engine_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e",
+   "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
+   "events": [
+    {
+     "t_s": 0.0,
+     "event": "power_on",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.151,
+     "event": "ready",
+     "a": 330.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.5,
+     "event": "run",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.5,
+     "event": "segment",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.5,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 2.5004,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 7.5,
+     "event": "fault_injected",
+     "a": 1.0,
+     "b": 1.0
+    },
+    {
+     "t_s": 7.5071,
+     "event": "trip",
+     "a": 256.0,
+     "b": 196.137638334028
+    }
+   ],
+   "summary": {
+    "phase": "tripped",
+    "seconds": 24.700000000000003,
+    "trips": [
+     "open_phase"
+    ],
+    "first_trip": [
+     "open_phase"
+    ],
+    "speed_max_rad_s": 201.33551025390625,
+    "speed_min_rad_s": -7.334148540394381e-05,
+    "current_peak_a": 201.46456909179688,
+    "torque_peak_nm": 119.65215301513672,
+    "bus_max_v": 337.768798828125,
+    "winding_max_c": 42.491695404052734,
+    "housing_max_c": 40.1036376953125,
+    "resistor_max_c": 40.0,
+    "energy_j": {
+     "source": 114305.39585486856,
+     "returned": 26.015463422339206,
+     "resistor": 0.0,
+     "copper": 5353.712202348563,
+     "load": 108497.10539957402,
+     "friction": 215.78226029760685
+    },
+    "detector_windows": 42,
+    "detector_windows_over": 0,
+    "detector_alarm": false
+   }
+  },
+  {
+   "name": "Link lost while running",
+   "text": "The cable between the C2000 and the ESP32-S3 is cut after 8 s. The C2000 brings the motor down with its own ramp.",
+   "schema": "spade.motor_twin.testbench_run/1",
+   "label": "SIMULATED",
+   "setup": {
+    "artifact": "foc",
+    "mode": "s1",
+    "total_s": 20.0,
+    "segments": [
+     {
+      "name": "steady",
+      "s": 3600.0,
+      "speed": 200.0,
+      "load": 100.0,
+      "kind": "opposing",
+      "ramp_s": 1.0
+     }
+    ],
+    "topology": "T3",
+    "bus": "one_quadrant",
+    "resistor": true,
+    "control": "speed",
+    "noise": true,
+    "seed": 3,
+    "source": 1.0,
+    "load_type": "opposing",
+    "ageing": {
+     "kind": "none"
+    }
+   },
+   "commands": [
+    [
+     0,
+     1,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     15000,
+     2,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     95000,
+     10,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "periods": 237000,
+   "state_hash": "a7ec075e7b5419d0",
+   "engine_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e",
+   "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
+   "events": [
+    {
+     "t_s": 0.0,
+     "event": "power_on",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.151,
+     "event": "ready",
+     "a": 330.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.5,
+     "event": "run",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.5,
+     "event": "segment",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 1.5,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 2.5336000000000003,
+     "event": "detector_reference",
+     "a": 0.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 9.5,
+     "event": "link_cut",
+     "a": 1.0,
+     "b": 0.0
+    },
+    {
+     "t_s": 9.5197,
+     "event": "link_lost",
+     "a": 199.98534750471913,
+     "b": 0.0
+    },
+    {
+     "t_s": 9.7408,
+     "event": "trip",
+     "a": 2048.0,
+     "b": 0.10131476350827744
+    }
+   ],
+   "summary": {
+    "phase": "tripped",
+    "seconds": 23.700000000000003,
+    "trips": [
+     "link_loss"
+    ],
+    "first_trip": [
+     "link_loss"
+    ],
+    "speed_max_rad_s": 201.35826110839844,
+    "speed_min_rad_s": 0.0,
+    "current_peak_a": 208.4324951171875,
+    "torque_peak_nm": 126.42467498779297,
+    "bus_max_v": 331.56494140625,
+    "winding_max_c": 43.3098258972168,
+    "housing_max_c": 40.13058853149414,
+    "resistor_max_c": 40.0,
+    "energy_j": {
+     "source": 156838.040191672,
+     "returned": 19.269970322030535,
+     "resistor": 0.0,
+     "copper": 7308.318121083982,
+     "load": 149024.17952544775,
+     "friction": 296.1360044176241
+    },
+    "detector_windows": 60,
+    "detector_windows_over": 0,
+    "detector_alarm": false
+   }
+  }
+ ]
+}

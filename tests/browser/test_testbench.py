@@ -1,0 +1,299 @@
+"""The test bench of the Motor Twin page in a real browser: its engine, its scene and its controls (round 2026-12-27).
+
+    pytest tests/browser/test_testbench.py --run-browser
+
+The bench runs in the browser. Where gcc exists, what the page shows is compared with the native engine that repeats
+the same commands; without gcc (Windows) the tests check the page alone. The speed is not checked: these machines draw
+without a GPU (criterion K9 is measured with ``experiments/motor_twin/w4_bench.py``)."""
+
+from __future__ import annotations
+
+import base64
+import json
+import os
+import sys
+from pathlib import Path
+from urllib.parse import urlparse
+
+import pytest
+
+from driveflow.twin.testbench import engine, runner
+from driveflow.viz.adapters import testbench_adapter as adapter
+from driveflow.viz.components import testbench_scene as scene
+from tests.browser.test_gui_cross_os import CHROME, _free_port, _start, _stop, env  # noqa: F401  (fixture)
+from tests.browser.test_motor_twin_scene import GL, NO_GL
+from tests.twin.test_testbench_page import SETUPS
+
+pytest.importorskip("playwright.sync_api")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+pytestmark = pytest.mark.browser
+
+
+@pytest.fixture(scope="module")
+def url(env):  # noqa: F811
+    cmd = [sys.executable, "-m", "streamlit", "run", "src/driveflow/viz/app.py", "--server.headless", "true", "--server.fileWatcherType", "none", "--browser.gatherUsageStats", "false", "--server.port", str(_free_port())]
+    proc, base = _start(cmd, env)
+    yield base
+    _stop(proc)
+
+
+@pytest.fixture(scope="module")
+def play():
+    with sync_playwright() as p:
+        yield p
+
+
+class Bench:
+    def __init__(self, play, url, args=GL, **context):
+        try:
+            self.browser = play.chromium.launch(args=args)
+        except Exception:  # no Playwright browser of this version: the system Chrome
+            self.browser = play.chromium.launch(args=args, executable_path=CHROME)
+        self.page = self.browser.new_context(**{"viewport": {"width": 1300, "height": 1000}, **context}).new_page()
+        self.page.set_default_timeout(60_000)
+        self.seen, self.errors = [], []
+        self.page.on("request", lambda r: self.seen.append(r.url))
+        self.page.on("pageerror", lambda e: self.errors.append(str(e)))
+        self.page.goto(url, wait_until="domcontentloaded")
+        self.page.goto(url + "/motor_twin", wait_until="domcontentloaded")
+        self.page.locator('.tb[data-ready="1"][data-engine]').wait_for(timeout=120_000)
+        self.root = self.page.locator(".tb")
+        self.root.evaluate("e => { window.__tb = e.__bench; }")
+
+    def do(self, name):
+        self.page.locator(f'.tb [data-do="{name}"]').click()
+
+    def choose(self, field, value):
+        self.page.locator(f'.tb [data-set="{field}"]').evaluate("(e, v) => { e.value = v; e.dispatchEvent(new Event('change')); }", value)
+
+    def put(self, name, value):
+        self.page.locator(f'.tb [data-live="{name}"]').evaluate("(e, v) => { e.value = v; e.dispatchEvent(new Event('input')); }", str(value))
+
+    def until(self, what):
+        self.page.wait_for_function(f"() => ((v, S) => v && {what})(window.__tb.S.v, window.__tb.S)")
+
+    def values(self):
+        self.page.wait_for_timeout(400)
+        return json.loads(self.root.get_attribute("data-values"))
+
+    def state(self):
+        return self.page.locator(".tb-state b").inner_text()
+
+    def start(self, **setup):
+        for k, v in setup.items():
+            self.choose(k, v)
+        self.do("power")
+        self.until("v.phase === 2")
+        self.do("run")
+        self.until("v.phase === 3")
+
+
+@pytest.fixture
+def bench(play, url):
+    opened = []
+
+    def make(**kw):
+        opened.append(Bench(play, url, **kw))
+        return opened[-1]
+
+    yield make
+    for b in opened:
+        assert b.errors == []
+        b.browser.close()
+
+
+def press(b, name: str) -> None:
+    """While Streamlit draws the page again, a slow computer shows the old button and the new one for a moment."""
+    from playwright.sync_api import expect
+
+    button = b.page.get_by_role("button", name=name)
+    expect(button).to_have_count(1, timeout=60_000)
+    button.click()
+
+
+def test_the_whole_story_of_a_person(bench):
+    """Chooses S5, runs, goes to 60 times, sees the heat and the resistor, breaks a phase, sees the trip, goes back to it in
+    slow motion, rearms, and saves the run with its report. ``SPADE_PICTURES=<folder>`` keeps a picture of each step, with
+    the graphics card if there is one."""
+    folder = os.environ.get("SPADE_PICTURES")
+    b = bench(args=["--use-angle=gl", "--ignore-gpu-blocklist", "--enable-gpu"] if folder else GL, viewport={"width": 1600, "height": 1500} if folder else {"width": 1300, "height": 1000})
+
+    def picture(name, all_of_it=True):
+        if folder:
+            Path(folder).mkdir(parents=True, exist_ok=True)
+            b.page.wait_for_timeout(900)
+            (b.root if all_of_it else b.page.locator(".tb-stage")).screenshot(path=Path(folder) / f"{name}.jpg", type="jpeg", quality=82)
+
+    b.page.locator('[data-set="mode"]').select_option("s5")
+    b.do("power")
+    b.until("v.phase === 2")
+    b.do("run")
+    b.until("v.omega > 240")
+    picture("1_s5_running")
+    b.page.locator('[data-rate="60"]').click()
+    b.until("v.t > 130 && v.e_resistor > 0 && v.t_winding > 41 && v.t_resistor > 40.5")
+    picture("2_sixty_times_faster")
+    b.page.locator('[data-rate="1"]').click()
+    b.until("v.omega > 240 && Math.abs(v.torque) > 60")
+    b.page.locator(".tb summary", has_text="Faults").click()
+    b.page.locator('[data-fault="kind"]').select_option("1")
+    b.do("inject")
+    b.until("v.phase === 5")
+    b.page.locator('[data-view="drive"]').click()
+    b.page.wait_for_function("() => { const s = JSON.parse(window.__tb.root.dataset.values).screens; return s && s.state === 'TRIPPED'; }")
+    picture("3_trip_on_the_drive")
+    b.page.locator('[data-view="bench"]').click()
+    picture("4_trip_on_the_tower")
+    b.page.locator(".tb-event-box summary").click()
+    b.page.locator(".tb-events button", has_text="TRIP").first.click()                     # back to that instant
+    b.until("S.review")
+    b.do("zoom")
+    b.until("S.frame.review && S.frame.running && S.rate === 0.01")
+    assert "The rotation is the simulated one" in b.page.locator(".tb-pace").inner_text()
+    picture("5_the_trip_in_slow_motion")
+    b.page.locator('button[data-card="c2000"]').click()
+    picture("6_card_of_the_c2000", all_of_it=False)
+    b.page.keyboard.press("Escape")
+    b.page.locator('[data-view="boards"]').click()
+    picture("7_boards", all_of_it=False)
+    b.do("present")
+    b.until("!S.review && v.phase === 5")
+    b.do("rearm")
+    b.until("v.phase === 2")
+    b.do("save")
+    b.page.get_by_text("Run saved in this session").wait_for()
+    with b.page.expect_download() as d:
+        press(b, "Report (Markdown)")
+    text = Path(d.value.path()).read_text(encoding="utf-8")
+    assert "trip: open phase" in text and "| Trips during the run | open phase at " in text and "**SIMULATED.**" in text and "S5" in text
+    if folder:
+        (Path(folder) / "report.md").write_text(text, encoding="utf-8")
+
+
+def test_the_browser_writes_the_same_configuration_as_python(bench):
+    b, d = bench(args=NO_GL), adapter.data()
+    jobs = [runner.setup(**s) for s in SETUPS.values()]
+    out = b.page.evaluate("""async ({ js, config, fields, tables, jobs }) => {
+      const m = await import(URL.createObjectURL(new Blob([js], { type: "text/javascript" }))), base = Uint8Array.from(atob(config), (c) => c.charCodeAt(0));
+      return jobs.map((s) => { let t = ""; for (const x of m.configBytes(base, fields, s, tables)) t += String.fromCharCode(x); return btoa(t); });
+    }""", {"js": scene.module("engine.js"), "config": d["config"], "fields": d["fields"], "tables": d["tables"], "jobs": jobs})
+    for name, s, got in zip(SETUPS, jobs, out):
+        assert base64.b64decode(got) == engine.config_bytes(runner.configure(s)), name
+
+
+def test_the_sequence_of_a_real_drive_and_the_emergency_stop(bench):
+    b = bench()
+    assert b.root.get_attribute("data-mode") == "3d" and b.state() == "OFF"
+    assert b.root.evaluate("e => e.__bench.world.isLow()")                 # no graphics card in this test: low from the start
+    assert b.page.locator('[data-do="run"]').is_disabled()                 # the bus is not charged
+    b.start(topology="T2")
+    b.put("setpoint", 150), b.put("load", 40)
+    b.until("v.omega > 140")
+    b.do("estop")
+    b.until("v.phase === 6 && v.gates === 0")
+    b.page.wait_for_timeout(300)
+    assert b.state() == "E-STOP" and b.page.locator('[data-do="run"]').is_disabled()
+    b.do("rearm")
+    b.until("v.phase === 2")
+    b.page.wait_for_timeout(500)
+    assert b.values()["phase"] == 2                                        # rearming does not start it
+    b.do("run")
+    b.until("v.phase === 3")
+    outside = [u for u in b.seen if urlparse(u).scheme in ("http", "https", "ws", "wss") and urlparse(u).hostname not in ("127.0.0.1", "localhost")]
+    assert outside == []
+
+
+def test_a_fault_trips_the_drive_and_the_past_can_be_seen_again(bench):
+    b = bench()
+    b.start(topology="T3", mode="s1")
+    b.until("v.omega > 150")
+    b.page.locator('[data-fault="kind"]').evaluate("e => { e.value = 1; e.dispatchEvent(new Event('change')); }")
+    b.page.locator('[data-do="inject"]').evaluate("e => e.click()")
+    b.until("v.phase === 5")
+    b.page.wait_for_function("() => { const s = JSON.parse(window.__tb.root.dataset.values).screens; return s && s.state === 'TRIPPED'; }")
+    v = b.values()
+    assert v["rows"]["Active trip"] == "open phase" and v["screens"]["state"] == "TRIPPED" and v["screens"]["cause"] == "open phase"
+    b.do("play")
+    b.until("S.frame.running === false")
+    at = b.root.evaluate("e => e.__bench.S.v.k")
+    line = b.page.locator(".tb-line")
+    line.click(position={"x": 0.75 * line.bounding_box()["width"], "y": 40})
+    b.until(f"S.review && v.k < {at}")
+    b.page.wait_for_function("() => { const d = JSON.parse(window.__tb.root.dataset.values); return d.screens.k === d.k && d.k === window.__tb.S.v.k; }")
+    past = b.values()
+    assert past["angle"] == pytest.approx(6.283185307179586 * (past["turns"] % 1.0), abs=1e-9)
+    b.do("present")
+    b.until(f"!S.review && v.k === {at}")
+    if engine.available()[0]:
+        b.do("save")
+        b.until("S.saved")
+        r = b.root.evaluate("e => ({ setup: e.__bench.S.applied, commands: e.__bench.S.saved.commands, periods: e.__bench.S.saved.periods, state_hash: e.__bench.S.saved.hash })")
+        s = runner.setup(**{k: x for k, x in r["setup"].items() if k in runner.SETUP})
+        assert runner.reproduce({**r, "setup": s, "engine_sha256": engine.sources_sha256()})["status"] == "reproduced on this computer"
+
+
+def test_a_run_is_saved_repeated_and_opened_again(bench):
+    b = bench()
+    b.start(topology="T2", mode="s5")
+    b.page.locator('[data-rate="10"]').click()
+    b.until("v.t > 14 && v.e_returned > 0")
+    b.do("play")
+    b.until("S.frame.running === false")
+    b.do("save")
+    b.page.wait_for_function("() => [...document.querySelectorAll('input')].some((x) => x.value.startsWith('testbench-001 · S5')) || document.body.innerText.includes('testbench-001 · S5')")
+    if engine.available()[0]:
+        press(b, "Repeat and compare")
+        b.page.get_by_text("Reproduced on this computer: the same final state").wait_for()
+    press(b, "Open it in the bench")
+    b.page.locator('.tb[data-loaded="same"]').wait_for()                   # the browser computed it again, with the same hash
+    assert "same final state" in b.page.locator(".tb-saved").inner_text()
+    assert b.page.locator(".tb-events li").count() >= 4
+    assert b.page.locator('[data-testid="stException"]').count() == 0
+
+
+def test_the_cards_say_what_was_not_measured_and_show_the_code(bench):
+    b = bench()
+    b.start(topology="T3")
+    b.page.locator('button[data-card="c2000"]').click()
+    card = b.page.locator(".tb-card")
+    text = card.inner_text()
+    assert "not measured on the board" in text and "not running on the board" in text and "SHA-256" in text
+    press(b, "Show the code running")
+    b.page.locator(".tb-card pre mark").wait_for()
+    assert "current_loop" in b.page.locator(".tb-card pre mark").inner_text() or "speed_loop" in b.page.locator(".tb-card pre mark").inner_text()
+    b.page.locator('button[data-card="esp32s3"]').click()
+    assert adapter.SUGGESTION in card.inner_text()
+    b.page.keyboard.press("Escape")
+    b.root.evaluate("e => e.__bench.press('accelerometer')")
+    assert "Not modelled" in card.inner_text()
+
+
+def test_without_webgl_the_bench_works_the_same(bench):
+    b = bench(args=NO_GL)
+    assert b.root.get_attribute("data-mode") == "still" and b.page.locator(".tb-still").is_visible()
+    b.start()
+    b.put("setpoint", 100)
+    b.until("v.omega > 95")
+    assert float(b.values()["rows"]["Speed"].split()[0]) > 95
+
+
+def test_a_phone_width_has_no_sideways_scroll_and_every_control_has_a_name(bench):
+    b = bench(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    assert b.root.evaluate("e => e.scrollWidth - e.clientWidth") <= 0
+    assert b.page.evaluate("document.documentElement.scrollWidth") <= 390
+    nameless = b.root.evaluate("""e => [...e.querySelectorAll("button, input, select")].filter((x) => !(x.textContent.trim() && x.tagName === "BUTTON") && !x.getAttribute("aria-label") && !(x.labels && x.labels.length && x.labels[0].textContent.trim())).map((x) => x.outerHTML)""")
+    assert nameless == []
+    turned = b.root.evaluate("async e => { const w = e.__bench.world, a = w.angle(); await new Promise((r) => setTimeout(r, 300)); return w.angle() - a; }")
+    assert turned == 0
+
+
+def test_the_pictures_of_the_views_are_not_empty(bench, tmp_path):
+    b = bench()
+    b.start(topology="T3", mode="s1")
+    for v in adapter.scene()["views"]:
+        b.page.locator(f'[data-view="{v}"]').click()
+        b.page.wait_for_timeout(1200)
+        f = Path(tmp_path) / f"{v}.png"
+        b.page.locator(".tb-stage").screenshot(path=f)
+        assert f.stat().st_size > 40_000, v

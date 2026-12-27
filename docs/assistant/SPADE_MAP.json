@@ -294,6 +294,12 @@
    "en": [
     "Motor Twin"
    ],
+   "match": [
+    "banco de pruebas",
+    "banco de ensayo",
+    "banco 3D",
+    "test bench"
+   ],
    "vague_name": false,
    "what": "PMSM drive.",
    "section": "Design & Control",
@@ -1394,7 +1400,7 @@
     "banco largo"
    ],
    "en": [
-    "test bench long run"
+    "bench long run"
    ],
    "what": "Test bench."
   },

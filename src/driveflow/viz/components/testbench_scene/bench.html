@@ -1,0 +1,68 @@
+<div class="tb" data-ready="0" data-mode="">
+  <div class="tb-top">
+    <div class="tb-stage">
+      <canvas class="tb-gl" role="img" aria-label="3D view of the simulated test bench: motor, torque meter, load machine, drive, boards, supply and screen. Every value is also text below."></canvas>
+      <img class="tb-still" alt="Still image of the simulated motor, its drive and the control board" hidden>
+      <span class="tb-badge">SIMULATED</span>
+      <span class="tb-pace" role="note"></span>
+      <div class="tb-views" role="group" aria-label="Camera"></div>
+      <p class="tb-msg" role="status">Loading the engine…</p>
+      <section class="tb-card" hidden aria-label="Equipment card"><header><h3></h3><button type="button" class="tb-close" aria-label="Close the card">×</button></header><div class="tb-card-body"></div></section>
+    </div>
+    <div class="tb-panel" aria-label="Controls of the simulated bench">
+      <p class="tb-state" role="status"><b></b> <span></span></p>
+      <div class="tb-row tb-drive">
+        <button type="button" data-do="power">Power on</button>
+        <button type="button" data-do="run" class="tb-main">Run</button>
+        <button type="button" data-do="stop">Stop</button>
+        <button type="button" data-do="rearm">Rearm</button>
+        <button type="button" data-do="estop" class="tb-estop">Emergency stop</button>
+      </div>
+      <label class="tb-wide">Operating mode <select data-set="mode"></select></label>
+      <p class="tb-hint tb-mode-text"></p>
+      <div class="tb-manual">
+        <label class="tb-wide"><span class="tb-setpoint-name">Speed setpoint (rad/s)</span> <span class="tb-pair"><input type="range" data-live="setpoint" min="-280" max="280" step="5" value="0"><input type="number" data-live-n="setpoint" min="-280" max="280" step="5" value="0" aria-label="Setpoint, as a number"></span></label>
+        <label class="tb-wide">Load torque (N·m) <span class="tb-pair"><input type="range" data-live="load" min="0" max="160" step="5" value="0"><input type="number" data-live-n="load" min="0" max="160" step="5" value="0" aria-label="Load torque, as a number"></span></label>
+        <label class="tb-wide">Kind of load <select data-live-kind></select></label>
+        <p class="tb-hint tb-feasible" role="status"></p>
+      </div>
+      <div class="tb-duration"><label>Length of the run (min) <input type="number" data-set="minutes" min="0.1" max="1440" step="any"></label></div>
+      <details class="tb-custom"><summary>Your segments</summary><div class="tb-table"></div><button type="button" data-do="add-segment">Add a segment</button><p class="tb-hint tb-custom-warning" role="status"></p></details>
+      <details><summary>Faults and links</summary>
+        <label class="tb-wide">Fault <select data-fault="kind"></select></label>
+        <div class="tb-row"><label>Severity <input type="number" data-fault="severity" step="any"></label><label>Phase <select data-fault="phase"><option value="0">a</option><option value="1">b</option><option value="2">c</option></select></label></div>
+        <p class="tb-hint tb-fault-text"></p>
+        <div class="tb-row"><button type="button" data-do="inject">Inject the fault</button><button type="button" data-do="remove">Remove it</button></div>
+        <div class="tb-row"><button type="button" data-do="link" aria-pressed="false">Cut C2000 ↔ ESP32-S3</button><button type="button" data-do="link_rpi" aria-pressed="false">Cut ESP32-S3 ↔ Pi 5</button><button type="button" data-do="resistor" aria-pressed="false">Disconnect the resistor</button></div>
+      </details>
+      <details class="tb-setup"><summary>Set-up of the run</summary>
+        <label class="tb-wide">Boards <select data-set="topology"></select></label>
+        <label class="tb-wide">Control <select data-set="control"><option value="speed">Speed</option><option value="torque">Torque (Manual and Custom modes)</option></select></label>
+        <label class="tb-wide">Supply <select data-set="bus"><option value="one_quadrant">Capacitor; the source absorbs nothing</option><option value="stiff">Ideal; it absorbs everything</option></select></label>
+        <label class="tb-check"><input type="checkbox" data-set="resistor"> Braking resistor (assumed values)</label>
+        <label class="tb-wide">Source voltage (% of nominal) <input type="number" data-set="source" min="90" max="110" step="1"></label>
+        <label class="tb-wide">Slow ageing <select data-set="ageing"></select></label>
+        <div class="tb-row tb-ageing"><label>Final value <input type="number" data-set="ageing_final" step="any" min="0"></label><label>In (h) <input type="number" data-set="ageing_hours" step="any" min="0.01" max="24"></label></div>
+        <p class="tb-hint tb-ageing-text"></p>
+        <label class="tb-wide">Seed of the noise <input type="number" data-set="seed" min="0" step="1"></label>
+      </details>
+      <p class="tb-pending" role="status" hidden>These settings start with a new run.</p>
+      <div class="tb-row"><button type="button" data-do="new">New run</button><button type="button" data-do="save">Save run</button></div>
+      <p class="tb-hint tb-saved" role="status"></p>
+    </div>
+  </div>
+  <div class="tb-time" role="group" aria-label="Time of the simulation">
+    <button type="button" data-do="play">Pause</button><button type="button" data-do="step" title="One period of the controller: 100 µs">Step 100 µs</button>
+    <span class="tb-rates" role="group" aria-label="Speed of the clock"></span>
+    <button type="button" data-do="xray" aria-pressed="false">X-ray</button><button type="button" data-do="guard" aria-pressed="false">Hide the guard</button>
+    <label>Quality <select data-quality><option value="auto">Automatic</option><option value="high">High</option><option value="low">Low</option></select></label>
+  </div>
+  <div class="tb-timeline">
+    <div class="tb-row"><label>Timeline <select class="tb-signal"></select></label><button type="button" data-do="zoom">Zoom here in slow motion</button><button type="button" data-do="present">Back to the last instant</button><span class="tb-hint tb-where" role="status"></span></div>
+    <canvas class="tb-line" tabindex="0" role="slider" aria-label="Instant of the run shown"></canvas>
+    <details class="tb-event-box"><summary>Events</summary><ol class="tb-events" aria-label="Events, the last one first"></ol></details>
+  </div>
+  <dl class="tb-values"></dl>
+  <p class="tb-legend"><span>Case: housing temperature, uncalibrated</span> <b class="tb-h0"></b><i class="tb-ramp" aria-hidden="true"></i><b class="tb-h1"></b> <span class="tb-key"><i style="background:#c8452f"></i>phase a</span> <span class="tb-key"><i style="background:#d9a21b"></i>phase b</span> <span class="tb-key"><i style="background:#2f6fb5"></i>phase c</span></p>
+  <p class="tb-note"></p>
+</div>

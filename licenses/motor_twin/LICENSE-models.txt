@@ -1,3 +1,6 @@
+The motor, the drive, the control boards and the test bench (bench_frame, bench_shaftline, bench_aux, load_machine)
+in src/driveflow/viz/assets/motor_twin/. testbench.wasm is SPADE's own C code, under the licence of the repository.
+
 MIT License
 
 Copyright (c) 2026 Luciano Radrigan

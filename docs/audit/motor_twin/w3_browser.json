@@ -1,0 +1,226 @@
+{
+ "task": "w3_browser",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.w3_browser",
+ "commit": "7ee6b2c",
+ "written": "2026-12-27T16:25:10+00:00",
+ "K2": {
+  "rows": [
+   {
+    "index": 0,
+    "fault": "none",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "841d2e736e2186d0",
+    "same_hash": true
+   },
+   {
+    "index": 1,
+    "fault": "none",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "c0d9f1273a1a9559",
+    "same_hash": true
+   },
+   {
+    "index": 2,
+    "fault": "open_phase",
+    "phase": "tripped",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "dff85a658d3af875",
+    "same_hash": true
+   },
+   {
+    "index": 3,
+    "fault": "open_phase",
+    "phase": "tripped",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "0b65fb7379b775f6",
+    "same_hash": true
+   },
+   {
+    "index": 4,
+    "fault": "resistance_asymmetry",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "5ca06fda2534bfa4",
+    "same_hash": true
+   },
+   {
+    "index": 5,
+    "fault": "resistance_asymmetry",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "4980f5ca89fafe98",
+    "same_hash": true
+   },
+   {
+    "index": 6,
+    "fault": "demagnetization",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "11d658d459e5d71d",
+    "same_hash": true
+   },
+   {
+    "index": 7,
+    "fault": "demagnetization",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "82749be156e9b6a3",
+    "same_hash": true
+   },
+   {
+    "index": 8,
+    "fault": "mechanical_ripple",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "6213025c41aacf88",
+    "same_hash": true
+   },
+   {
+    "index": 9,
+    "fault": "mechanical_ripple",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "29fae1926bc16187",
+    "same_hash": true
+   },
+   {
+    "index": 10,
+    "fault": "current_gain",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "3cca6d11a076591d",
+    "same_hash": true
+   },
+   {
+    "index": 11,
+    "fault": "current_gain",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "9fb1627045a10e13",
+    "same_hash": true
+   },
+   {
+    "index": 12,
+    "fault": "current_offset",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "c61a265649900ef3",
+    "same_hash": true
+   },
+   {
+    "index": 13,
+    "fault": "current_offset",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "09f6656666e96362",
+    "same_hash": true
+   },
+   {
+    "index": 14,
+    "fault": "encoder_offset",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "3e8034b67e99f400",
+    "same_hash": true
+   },
+   {
+    "index": 15,
+    "fault": "encoder_offset",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "89722521b8af01a5",
+    "same_hash": true
+   },
+   {
+    "index": 16,
+    "fault": "none",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "2337a141ce45dbd6",
+    "same_hash": true
+   },
+   {
+    "index": 17,
+    "fault": "none",
+    "phase": "running",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "955fc8c326beacf1",
+    "same_hash": true
+   },
+   {
+    "index": 18,
+    "fault": "open_phase",
+    "phase": "tripped",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "30cc7495d6f4a9ff",
+    "same_hash": true
+   },
+   {
+    "index": 19,
+    "fault": "open_phase",
+    "phase": "tripped",
+    "bytes": 11132,
+    "different_bytes": 0,
+    "hash": "c94758b8c3bde745",
+    "same_hash": true
+   }
+  ],
+  "same": 20,
+  "pass": true
+ },
+ "K7": {
+  "simulated_s": 3600.0,
+  "wall_s": 22.744099999994038,
+  "times_real": 158.28280740943558,
+  "worker": true,
+  "machine_load": 2.787109375,
+  "cores": 12,
+  "browser": "159.0.8154.58",
+  "pass": true
+ },
+ "wasm_sha256": "f4161e058c907627cac18da60c174bb822d088c0a8541442a593b2d900046915",
+ "engine_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e",
+ "browser": "159.0.8154.58",
+ "wasm_info": {
+  "sources_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e",
+  "wasm_sha256": "f4161e058c907627cac18da60c174bb822d088c0a8541442a593b2d900046915",
+  "bytes": 42357,
+  "compiler": "ziglang 0.17.1",
+  "flags": [
+   "-O3",
+   "-ffp-contract=off",
+   "-target",
+   "wasm32-freestanding",
+   "-nostdlib",
+   "-ffunction-sections",
+   "-fdata-sections",
+   "-Wl,--no-entry",
+   "-Wl,--gc-sections",
+   "-Wl,-z,stack-size=262144",
+   "-s",
+   "-fno-sanitize=all"
+  ]
+ }
+}

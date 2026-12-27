@@ -2,148 +2,148 @@
  "task": "w2_return",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.w2_return",
- "commit": "8f944bb",
- "written": "2026-12-27T15:22:37+00:00",
+ "commit": "3e4d320",
+ "written": "2026-12-27T16:51:10+00:00",
  "K5": {
   "instants": [
    {
     "k": 1383898,
     "t_s": 138.3898,
     "computed_periods": 7898,
-    "wall_ms": 6.4720560039859265,
+    "wall_ms": 5.684740986907855,
     "same": true
    },
    {
     "k": 1434875,
     "t_s": 143.4875,
     "computed_periods": 26875,
-    "wall_ms": 21.901147993048653,
+    "wall_ms": 19.681303994730115,
     "same": true
    },
    {
     "k": 1517929,
     "t_s": 151.7929,
     "computed_periods": 13929,
-    "wall_ms": 11.287367990007624,
+    "wall_ms": 10.241105017485097,
     "same": true
    },
    {
     "k": 2005192,
     "t_s": 200.5192,
     "computed_periods": 21192,
-    "wall_ms": 17.218875989783555,
+    "wall_ms": 15.399388008518144,
     "same": true
    },
    {
     "k": 2215168,
     "t_s": 221.51680000000002,
     "computed_periods": 7168,
-    "wall_ms": 5.8701380039565265,
+    "wall_ms": 3.986317024100572,
     "same": true
    },
    {
     "k": 3295321,
     "t_s": 329.5321,
     "computed_periods": 31321,
-    "wall_ms": 25.758353003766388,
+    "wall_ms": 17.227072006789967,
     "same": true
    },
    {
     "k": 3411765,
     "t_s": 341.17650000000003,
     "computed_periods": 19765,
-    "wall_ms": 24.403930001426488,
+    "wall_ms": 11.102452001068741,
     "same": true
    },
    {
     "k": 3510399,
     "t_s": 351.0399,
     "computed_periods": 22399,
-    "wall_ms": 22.601395001402125,
+    "wall_ms": 12.5125179765746,
     "same": true
    },
    {
     "k": 4120352,
     "t_s": 412.03520000000003,
     "computed_periods": 24352,
-    "wall_ms": 46.14483698969707,
+    "wall_ms": 13.440114998957142,
     "same": true
    },
    {
     "k": 5868341,
     "t_s": 586.8341,
     "computed_periods": 12341,
-    "wall_ms": 18.20789198973216,
+    "wall_ms": 6.8269869952928275,
     "same": true
    },
    {
     "k": 6523991,
     "t_s": 652.3991,
     "computed_periods": 27991,
-    "wall_ms": 27.406458015320823,
+    "wall_ms": 15.589107002597302,
     "same": true
    },
    {
     "k": 7047890,
     "t_s": 704.789,
     "computed_periods": 7890,
-    "wall_ms": 6.234447006136179,
+    "wall_ms": 4.3523560161702335,
     "same": true
    },
    {
     "k": 7939744,
     "t_s": 793.9744000000001,
     "computed_periods": 3744,
-    "wall_ms": 2.218162000644952,
+    "wall_ms": 2.0547029853332788,
     "same": true
    },
    {
     "k": 8245634,
     "t_s": 824.5634,
     "computed_periods": 21634,
-    "wall_ms": 14.557096001226455,
+    "wall_ms": 11.835470999358222,
     "same": true
    },
    {
     "k": 8951630,
     "t_s": 895.163,
     "computed_periods": 23630,
-    "wall_ms": 13.655449991347268,
+    "wall_ms": 13.272735988721251,
     "same": true
    },
    {
     "k": 9816319,
     "t_s": 981.6319000000001,
     "computed_periods": 24319,
-    "wall_ms": 18.106962990714237,
+    "wall_ms": 21.246077987598255,
     "same": true
    },
    {
     "k": 10065998,
     "t_s": 1006.5998000000001,
     "computed_periods": 17998,
-    "wall_ms": 13.955817994428799,
+    "wall_ms": 13.609604007797316,
     "same": true
    },
    {
     "k": 10840844,
     "t_s": 1084.0844,
     "computed_periods": 24844,
-    "wall_ms": 18.78725999267772,
+    "wall_ms": 18.631837010616437,
     "same": true
    },
    {
     "k": 10955693,
     "t_s": 1095.5693,
     "computed_periods": 11693,
-    "wall_ms": 8.762468001805246,
+    "wall_ms": 8.88040999416262,
     "same": true
    },
    {
     "k": 11667716,
     "t_s": 1166.7716,
     "computed_periods": 19716,
-    "wall_ms": 15.162654017331079,
+    "wall_ms": 15.142499003559351,
     "same": true
    }
   ],
@@ -152,5 +152,5 @@
   "run_untouched": true,
   "pass": true
  },
- "engine_sha256": "acd6412f4931ff75340ebc21e2e7c2f19d7295a7e180bec5614060dba9561de2"
+ "engine_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e"
 }

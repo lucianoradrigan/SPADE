@@ -2,15 +2,15 @@
  "task": "w1_engine",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.w1_engine",
- "commit": "811f9a1",
- "written": "2026-12-27T15:22:34+00:00",
+ "commit": "3e4d320",
+ "written": "2026-12-27T16:50:10+00:00",
  "K7": {
   "simulated_s": 3600.0,
-  "wall_s": 19.709911434998503,
-  "times_real": 182.64922254331142,
+  "wall_s": 16.863820052996743,
+  "times_real": 213.47476364705818,
   "machine_load": [
-   20.67138671875,
-   17.2275390625
+   2.6005859375,
+   2.78271484375
   ],
   "cores": 12,
   "phase": "running",
@@ -19,7 +19,7 @@
   "limit_s": 60.0,
   "pass": true
  },
- "engine_sha256": "bf203f3de9d4c29adf45bf545e0580efd35d44bebdd3399db332fcdefa7849c7",
+ "engine_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e",
  "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
  "K6": {
   "rows": [

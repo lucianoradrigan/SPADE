@@ -2,8 +2,8 @@
  "task": "w1_braking_resistor_b",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.w1_braking_resistor --criterion K4b",
- "commit": "8f944bb",
- "written": "2026-12-27T15:22:44+00:00",
+ "commit": "3e4d320",
+ "written": "2026-12-27T16:50:54+00:00",
  "K4b": {
   "rows": [
    {
@@ -88,5 +88,6 @@
   "partition": "testbench_b",
   "counted_from_s": 0.1,
   "pass": true
- }
+ },
+ "engine_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e"
 }

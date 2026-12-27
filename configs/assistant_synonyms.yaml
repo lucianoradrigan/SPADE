@@ -26,7 +26,7 @@ entries:
   pmsm: {es: [PMSM / FOC, motor síncrono de imanes permanentes, control por orientación de campo], en: [permanent magnet synchronous motor, field oriented control]}
   vsc_dpc: {es: [VSC / DPC, convertidor fuente de tensión, inversor de red, control predictivo diferenciable], en: [voltage source converter, grid inverter, differentiable predictive control], match: [convertidor de red, grid converter]}
   dcdc_converters: {es: [Convertidores DC-DC, convertidor reductor, convertidor buck, buck], en: [buck converter, step-down converter, DAB, buck], match: [tensión de salida de un reductor, output voltage of a step-down]}
-  motor_twin: {es: [Gemelo de motor], en: [Motor Twin], vague_name: false}
+  motor_twin: {es: [Gemelo de motor], en: [Motor Twin], match: [banco de pruebas, banco de ensayo, banco 3D, test bench], vague_name: false}
   plecs_plant_studio: {es: [Estudio de plantas PLECS, importar modelo PLECS, plantas PLECS, FMU, PLECS, OpenModelica, importar FMU], en: [PLECS, PLECS import, PLECS model, surrogate plants, OpenModelica, OpenModelica FMU, FMU import], match: [modelo hecho en otro simulador, otro simulador, circuitos de otro programa, model made in another simulator, another simulator, circuits made in another tool]}
   tuning_studio: {es: [Estudio de sintonía, sintonizar controlador, ajuste de ganancias, sintonía], en: [controller tuning, gain tuning, tune controller], match: [mejores ganancias, optimizar ganancias, better controller gains, optimise the gains, searches better gains, PSO, NSGA-II, optimización bayesiana, Bayesian optimization]}
   rl_lab: {es: [Laboratorio de RL, aprendizaje por refuerzo], en: [reinforcement learning, RL training], match: [agente que aprende por prueba y error, agent learns by trial and error, agente DQN, agente DDPG, DQN agent, DDPG agent, prueba y error, trial and error]}
@@ -76,7 +76,7 @@ entries:
   job_fmu_verification: {es: [verificación de FMU], en: [FMU check], match: [checks before an external model is published]}
   job_twin_sweep: {es: [barrido del gemelo], en: [motor twin sweep]}
   job_twin_gate: {es: [informe go/no-go], en: [motor twin go/no-go report]}
-  job_twin_testbench: {es: [banco largo], en: [test bench long run]}
+  job_twin_testbench: {es: [banco largo], en: [bench long run]}
   job_selftest: {es: [autoprueba, autoprueba del worker], en: [self test, worker self-test, worker selftest], match: [comprobar que el worker responde, background process works, proceso de fondo, sin física, without physics]}
   # ---------------------------------------------------------------- modules (src/driveflow/<package>)
   module:agents: {es: [agentes de detección de anomalías], en: [anomaly agents]}

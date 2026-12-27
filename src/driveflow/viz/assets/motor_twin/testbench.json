@@ -1,0 +1,20 @@
+{
+ "sources_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e",
+ "wasm_sha256": "f4161e058c907627cac18da60c174bb822d088c0a8541442a593b2d900046915",
+ "bytes": 42357,
+ "compiler": "ziglang 0.17.1",
+ "flags": [
+  "-O3",
+  "-ffp-contract=off",
+  "-target",
+  "wasm32-freestanding",
+  "-nostdlib",
+  "-ffunction-sections",
+  "-fdata-sections",
+  "-Wl,--no-entry",
+  "-Wl,--gc-sections",
+  "-Wl,-z,stack-size=262144",
+  "-s",
+  "-fno-sanitize=all"
+ ]
+}
