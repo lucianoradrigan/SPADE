@@ -153,6 +153,7 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 
 ## 10. Limits
 
+- **The encoder is assumed:** 16,384 counts per turn. The designed FOC also meets E1–E5 with 4,000 and 10,000 on 1,000 simulated conditions ([`u4_encoder.md`](audit/motor_twin/u4_encoder.md)). `python -m driveflow.twin run --encoder-counts 4000` simulates another one. The index is not modelled.
 - **Parity of the C core (S-28).** The gate judges C1 and C2 on 20 conditions, where they pass. Over the 1,000 `validation` conditions, 10 exceed the limit of C1 (up to 1.2e-4 against 1e-5: 0.023 V of 191 V), and C2 fails in 1 of 100 new conditions (0.133 % against 0.1 %). Since 2026-12-27 C2 compares both loops without the quantization of the encoder ([`u2_c2.md`](audit/motor_twin/u2_c2.md)).
 - Everything is simulated. No parameter was identified on a real machine.
 - The stock profile is a 330 V, 400 A traction motor from the literature, **not a desktop bench**. The load inertia and the friction are assumed.
