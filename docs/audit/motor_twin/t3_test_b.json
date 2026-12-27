@@ -1,0 +1,99 @@
+{
+ "task": "t3_test_b",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.t3_retune test_b",
+ "commit": "b8a1d08",
+ "written": "2026-12-27T00:46:38+00:00",
+ "designed": {
+  "multipliers": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "evaluation": {
+   "E1": {
+    "value": 0,
+    "limit": 0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E2": {
+    "value": 254.07576767259198,
+    "limit": 276.0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E3": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_ratio_to_limit": 0.39814853524857785,
+    "pass": true
+   },
+   "E4": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_a": 5.182787542408851,
+    "pass": true
+   },
+   "E5": {
+    "value": 79.97813484697629,
+    "limit": 155.0,
+    "beyond": 0,
+    "label": "uncalibrated",
+    "pass": true
+   },
+   "conditions": 2000
+  }
+ },
+ "retuned": {
+  "multipliers": [
+   1.483147396256445,
+   0.802380981261719,
+   0.6682640524926005,
+   0.9224808062002351,
+   3.7502571269425458
+  ],
+  "evaluation": {
+   "E1": {
+    "value": 0,
+    "limit": 0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E2": {
+    "value": 260.84854765679535,
+    "limit": 276.0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E3": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_ratio_to_limit": 0.4710881592965877,
+    "pass": true
+   },
+   "E4": {
+    "value": 0.9995,
+    "limit": 0.99,
+    "beyond": 1,
+    "worst_a": 13.679779477844377,
+    "pass": true
+   },
+   "E5": {
+    "value": 79.92711607883979,
+    "limit": 155.0,
+    "beyond": 0,
+    "label": "uncalibrated",
+    "pass": true
+   },
+   "conditions": 2000
+  }
+ },
+ "speed_ratio_median": 0.6288241635240517,
+ "closed_loop_tracking_ratio_median": 1.0798776476466916
+}
