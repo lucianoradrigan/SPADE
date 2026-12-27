@@ -171,6 +171,26 @@ def test_the_whole_story_of_a_person(bench):
         (Path(folder) / "report.md").write_text(text, encoding="utf-8")
 
 
+def test_the_start_with_alignment_is_shown_as_a_study(bench):
+    b = bench()
+    b.choose("mode", "s1")
+    b.page.locator(".tb summary", has_text="Set-up of the run").click()
+    b.page.get_by_text("Start by finding the angle (study, not in the firmware)").click()
+    b.do("power")
+    b.until("v.phase === 2")
+    b.do("run")
+    b.until("v.phase === 7 && v.align_stage >= 2")
+    b.page.locator(".tb-state", has_text="ALIGNING").wait_for()
+    assert "A study, not in the firmware" in b.page.locator(".tb-state").inner_text()
+    b.page.locator('[data-rate="10"]').click()
+    b.until("v.phase === 3 && v.angle_known === 1 && v.omega > 50")
+    b.page.locator('button[data-card="c2000"]').click()
+    assert "a study, not in the firmware" in b.page.locator(".tb-card").inner_text()
+    b.page.locator(".tb-event-box summary").click()
+    assert "Angle found; its true error is" in b.page.locator(".tb-events").inner_text()
+    assert not b.errors
+
+
 def test_the_browser_writes_the_same_configuration_as_python(bench):
     b, d = bench(args=NO_GL), adapter.data()
     jobs = [runner.setup(**s) for s in SETUPS.values()]

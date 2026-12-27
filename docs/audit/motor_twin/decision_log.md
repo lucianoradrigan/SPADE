@@ -136,3 +136,11 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **An older test changed its premise:** `test_motor_twin_scene.py` required that no model was loaded before opening the scene of *Simulate*. The first tab now loads the same files; the test checks that the scene itself is not on the page.
 - **A picture of the bench can be blank** in Chrome without a window and with its Vulkan path when most of the scene is outside the window. It does not happen with the OpenGL path; it is not a defect of the page.
 - **Comparing two saved runs** is a third option of the tab Compare, not a new tab.
+
+## L31 — X1: the start with alignment lives only in the test bench (2026-12-27)
+
+- **Where:** `twin/testbench/csrc/testbench_align.c`, around the unchanged controller, with a second set of parameters. Nothing under `twin/csrc/` changed, so the C2000 kit is still valid.
+- **Off by default.** A run without it has the same results as before; the hash of the state changed, because the state has new fields, and all the evidence was measured again.
+- **Two declared differences** with the Python study (criteria 5.13): the voltage is measured, not limited to 10 %, and the speed reference of the search grows from zero.
+- **When it does not find the angle the drive does not start.** It goes back to "ready" and gives the reason. After the power goes off, the angle is not known any more.
+- **A stop during the sequence opens the output**: 20 A and 5 rad/s at most do not need a controlled stop.

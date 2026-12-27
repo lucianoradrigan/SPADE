@@ -62,7 +62,8 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
   phase resistances. The test bench does not.
 - **AI-N88 (Medium, open):** without load, the fault detector gives false alarms on a healthy machine. The test bench says
   "not evaluated" there.
-- **The test bench does not model** vibration, the switching of the inverter or the alignment of the encoder. Its braking
+- **The test bench does not model** vibration, or the switching of the inverter. It assumes the angle of the rotor is known; its option
+  to find it first is a study that the firmware does not have. Its braking
   resistor avoided every trip in 2,000 simulated brakings, but one part of its criterion failed: in 7 of 1,000 motors it
   burnt more than 1 % of the energy without braking, in the first 0.1 s.
 - **On Windows, or without `gcc`, the C core does not run in Python.** Outside the test bench, the page uses the Python reference controller, without the

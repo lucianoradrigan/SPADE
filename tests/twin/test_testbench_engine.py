@@ -317,14 +317,15 @@ def test_the_start_with_alignment_finds_the_angle_and_then_runs():
     b.run(6.0)
     e = {x["event"]: x for x in b.events()}
     assert b.phase == "running" and abs(e["angle_found"]["a"]) < 1.0 and e["run"]["t_s"] >= e["angle_found"]["t_s"]
-    assert abs(b.read()["omega"] - 100) < 1 and not b.trips
+    assert abs(b.read()["omega"] - 100) < 1 and not b.trips()
     b.command("stop"), b.run(3)
     b.command("run"), b.run(0.2)
     assert b.phase == "running", "the angle is known until the power goes off"
     b.command("power", 0), b.run(1)
     b.command("power", 1), b.run(3)
     b.command("run"), b.run(0.2)
-    assert b.phase == "aligning", "without power the counter forgets"
+    last = [x for x in b.events() if x["event"] == "angle_not_found"][-1]
+    assert b.phase == "ready" and engine.ALIGN_REASONS[int(last["a"])] == "the rotor ran away", "without power the counter forgets, and this shaft still turns"
 
 
 def test_without_the_index_the_drive_does_not_start_and_says_why():

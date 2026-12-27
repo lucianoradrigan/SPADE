@@ -864,8 +864,9 @@ The plant of the twin in C with the controller of the boards, for long runs. Cri
 | K10, 10 min of clock at 60× | see `w4_bench.md` | `w4_bench.md` |
 | K11, emergency stop and rearm | **pass**: 100 of 100 | `w4_bench.md` |
 | K12, without a network | **pass**: 0 requests outside this computer | `w4_bench.md` |
+| K13 and K13b (extra X1), start with alignment in C: **a study, not in the firmware** | **pass**: 1,000 of 1,000 find the angle, worst error 2.04°, 22.8 A; without the index, 0 of 1,000 say they found it | `x1_alignment.md` |
 
 - **Page:** Motor Twin, tab *Test bench*, the first one. It is operated while it runs, in the browser; WebAssembly built from the same C files. The whole story of one person, with its pictures: [`testbench/`](audit/motor_twin/testbench/).
 - **New findings:** S-30 (Low) and AI-N88 (Medium), both pre-existing and open. S-27 stays open: the resistor mitigates it in simulation.
-- **Not done:** no board or bench took part; the time of the C2000 is still not measured; vibration, switching ripple and encoder alignment are not modelled.
+- **Not done:** no board or bench took part; the time of the C2000 is still not measured; vibration and switching ripple are not modelled; the firmware has no encoder alignment, and `G4-alignment` stays `not_executed`.
 - Closing table, all with the final C sources: [`w7_closing.md`](audit/motor_twin/w7_closing.md).
