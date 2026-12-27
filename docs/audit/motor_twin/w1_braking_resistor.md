@@ -1,6 +1,6 @@
 # W1: braking resistor of the test bench, K4
 
-**SIMULATED.** Command: `python -m experiments.motor_twin.w1_braking_resistor` · code at `3e4d320` · data: [`w1_braking_resistor.json`](w1_braking_resistor.json)
+**SIMULATED.** Command: `python -m experiments.motor_twin.w1_braking_resistor` · code at `983da37` · data: [`w1_braking_resistor.json`](w1_braking_resistor.json)
 
 **K4: FAIL**, 1000 conditions of `testbench`. 3.5 Ω with 5 mF, on at 1.115 and off at 1.105 times the nominal voltage. **All these values are assumed**: the supply and the resistor of the bench do not exist yet.
 
