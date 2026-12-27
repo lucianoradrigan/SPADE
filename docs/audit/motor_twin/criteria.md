@@ -53,7 +53,7 @@ The controller always uses the nominal values. Controller current limit: I_max =
 | M2 | 2 | Network inside the ISR | ≤ 100 MAC |
 | M3 | 2 | Worst time **measured** on the C2000 | ≤ 50 % of the period (50 µs). Without the board: `not_executed` |
 | C1 | 3 | C core in float32 against Python in float64, same input sequence | Maximum error ≤ 1e-5 per unit of voltage |
-| C2 | 3 | Closed loop, C against Python | RMSE of i_q ≤ 0.5 % of I_max; of ω ≤ 0.1 % of nominal |
+| C2 | 3 | Closed loop, C against Python | RMSE of i_q ≤ 0.5 % of I_max; of ω ≤ 0.1 % of nominal. **Changed on 2026-12-27: section 5.5** |
 | C3 | 3 | ESP32-S3 binary in QEMU against the PC | ≤ 1e-5 per unit |
 | S1 | 4 | Injected trip for every fault of §3.5 of the source document | 100 % disable the output, within ≤ 2 periods after the measured threshold is crossed, and stay latched. Exceptions: link and frozen sensor, ≤ 20 ms; open phase, ≤ 1.5 electrical periods. **Zero false trips** in the 1,000 healthy conditions of `validation` |
 | R1 | — | AI candidate against the tuned FOC: RMS error between requested and true dq current, per condition, with the same reference profile for both | Median improvement ≥ 5 %, with the 95 % CI (bootstrap) above 0, and no criterion E1–E5 worse |
@@ -184,7 +184,8 @@ again and `faults_test` is not used.
 and after an exploration with the `tuning` seeds 17000–17019 (i_q: 0.40 % with the quantization, 0.02 % without it).
 Reason: with the quantized encoder a difference of one float32 rounding moves an encoder edge by one period, and from
 there the two loops are two different noisy runs. C2 then measured the noise of the encoder and not the port
-([`t3_parity.md`](t3_parity.md): two Python controllers differ as much as C and Python do).
+([`t3_parity.md`](t3_parity.md): with the designed gains, two Python controllers of which one rounds its voltage to
+float32 already differ by 0.29 %, and C and Python by 0.35 %).
 
 | Item | Definition |
 |---|---|
