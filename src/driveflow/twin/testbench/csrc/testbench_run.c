@@ -589,7 +589,7 @@ TB_API(tb_review) int32_t tb_review(tb_sim_t *m, int32_t n)
     X(runs_reference, BOARD(runs_reference)) X(runs_detector, BOARD(runs_detector)) X(runs_rpi, BOARD(runs_rpi))  \
     X(det_state, BOARD(det_state)) X(score, BOARD(score)) X(thresholds, BOARD(thresholds))                        \
     X(from_network, BOARD(from_network)) X(det_alarm, BOARD(det_alarm)) X(windows_scored, BOARD(windows_scored))    \
-    X(windows_over, BOARD(windows_over))
+    X(windows_over, BOARD(windows_over)) X(ctrl_count, s->ctrl.count)
 
 TB_API(tb_read) int32_t tb_read(tb_sim_t *m, int32_t review, double *out)
 {

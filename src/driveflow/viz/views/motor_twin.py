@@ -18,6 +18,7 @@ from driveflow.viz.components.metric_cards import kpi_row
 from driveflow.viz.components.motor_twin_scene import motor_twin_scene, scene_config, scene_props
 from driveflow.viz.components.page_header import badge_html, badges_row, empty_state, page_header, provenance_table, source_badge_html
 from driveflow.viz.theme.plotly import PLOTLY_CONFIG, series_color, style_figure
+from driveflow.viz.views import motor_twin_bench
 
 SUGGESTION = "AI SUGGESTION — REQUIRES VERIFICATION"
 BOARD_NAMES = {"c2000": "TI C2000", "esp32s3": "ESP32-S3", "rpi5": "Raspberry Pi 5"}
@@ -290,7 +291,7 @@ def render() -> None:
     page_header("Design & Control / Motor Twin", "Motor twin: test the controller before the motor",
                 "A simulated PMSM drive with its non-idealities, the controller's own C code, three control boards and a go/no-go report.",
                 [source_badge_html("simulated"), badge_html("NO MOTOR ENERGIZED", "warning", "▲", "No board has been flashed and no motor has been connected.")])
-    tabs = {"Simulate": _simulate_tab, "Compare": _compare_tab, "Targets": _targets_tab, "Gate report": _gate_tab}
+    tabs = {"Test bench": motor_twin_bench.render_tab, "Simulate": _simulate_tab, "Compare": _compare_tab, "Targets": _targets_tab, "Gate report": _gate_tab}
     for tab, fn in zip(st.tabs(list(tabs)), tabs.values()):
         with tab:
             fn()
