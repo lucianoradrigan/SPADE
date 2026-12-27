@@ -1,9 +1,399 @@
 {
  "task": "w4_bench",
  "label": "SIMULATED",
- "command": "python -m experiments.motor_twin.w4_bench --only k9",
- "commit": "7ee6b2c",
- "written": "2026-12-27T16:24:37+00:00",
+ "command": "python -m experiments.motor_twin.w4_bench --only k8 k11 k12",
+ "commit": "914b942+uncommitted",
+ "written": "2026-12-27T16:35:45+00:00",
+ "K8": {
+  "runs": [
+   {
+    "run": "by hand, T1",
+    "instants": [
+     {
+      "how": "timeline",
+      "k": 3868,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 7435,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 13098,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 13260,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 15321,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 19317,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 26136,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 27906,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 29721,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 33258,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38908,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38928,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38958,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38978,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38998,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 39028,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 39048,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 39068,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 39098,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 39118,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     }
+    ],
+    "seconds": 3.9132000000000002,
+    "same_final_state": true
+   },
+   {
+    "run": "S5 with the braking resistor, T2",
+    "instants": [
+     {
+      "how": "timeline",
+      "k": 34370,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 67615,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 151128,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 172011,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 191610,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 297919,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 359481,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 363210,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 373983,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 424130,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472212,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472232,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472262,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472282,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472312,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472332,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472362,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472382,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472402,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 472432,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     }
+    ],
+    "seconds": 47.2442,
+    "same_final_state": true
+   },
+   {
+    "run": "open phase in S1, T3",
+    "instants": [
+     {
+      "how": "timeline",
+      "k": 4350,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 6998,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 13896,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 19144,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 20204,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 20386,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 28252,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 28566,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 32504,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "timeline",
+      "k": 34547,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 37804,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 37824,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 37844,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 37874,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 37894,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 37924,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 37944,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 37964,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 37994,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     },
+     {
+      "how": "slow motion",
+      "k": 38015,
+      "wrong": {},
+      "angle_error_deg": 0.0
+     }
+    ],
+    "seconds": 3.8029,
+    "same_final_state": true
+   }
+  ],
+  "instants": 60,
+  "with_wrong_text": 0,
+  "angle_error_max_deg": 0.0,
+  "same_final_state": true,
+  "pass": true
+ },
  "K9": {
   "median_fps": 59.880239520968516,
   "p5_fps": 59.523809523824994,
@@ -20,6 +410,20 @@
    "cores": 12,
    "gpu": "NVIDIA GeForce RTX 5060 Ti, 86 %"
   },
+  "pass": true
+ },
+ "K11": {
+  "conditions": 100,
+  "good": 100,
+  "bad": [],
+  "pass": true
+ },
+ "K12": {
+  "requests": 126,
+  "hosts": [
+   "127.0.0.1"
+  ],
+  "outside": [],
   "pass": true
  },
  "engine_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e"

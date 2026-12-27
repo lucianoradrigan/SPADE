@@ -2,8 +2,8 @@
  "task": "w1_braking_resistor",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.w1_braking_resistor",
- "commit": "811f9a1",
- "written": "2026-12-27T15:13:21+00:00",
+ "commit": "914b942",
+ "written": "2026-12-27T16:34:07+00:00",
  "K4": {
   "rows": [
    {
@@ -19,7 +19,8 @@
     "stop_s_max": 0.4446,
     "t_resistor_max_c": 42.60796071085036,
     "e_resistor_max_j": 5240.455281642375,
-    "share_without_braking_max": 0.0967967969120859
+    "share_without_braking_max": 0.0967967969120859,
+    "share_over_limit": 7
    },
    {
     "load": "opposing",
@@ -34,7 +35,8 @@
     "stop_s_max": 0.4446,
     "t_resistor_max_c": 42.6079607108504,
     "e_resistor_max_j": 5240.455281642468,
-    "share_without_braking_max": 0.0967967969120859
+    "share_without_braking_max": 0.0967967969120859,
+    "share_over_limit": 7
    },
    {
     "load": "constant",
@@ -52,7 +54,8 @@
     "stop_s_max": 1.4042000000000001,
     "t_resistor_max_c": 40.0,
     "e_resistor_max_j": 0.0,
-    "share_without_braking_max": null
+    "share_without_braking_max": null,
+    "share_over_limit": null
    },
    {
     "load": "opposing",
@@ -69,7 +72,8 @@
     "stop_s_max": 1.4684000000000001,
     "t_resistor_max_c": 40.0,
     "e_resistor_max_j": 0.0,
-    "share_without_braking_max": null
+    "share_without_braking_max": null,
+    "share_over_limit": null
    }
   ],
   "capacitance_f": 0.005,
@@ -81,6 +85,9 @@
    "c_th_j_per_k": 2000.0,
    "r_th_k_per_w": 0.15
   },
+  "partition": "testbench",
+  "counted_from_s": 0.0,
   "pass": false
- }
+ },
+ "engine_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e"
 }
