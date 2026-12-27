@@ -284,12 +284,12 @@
   {
    "id": "G4-bus",
    "gate": 4,
-   "text": "supply of the bench: can it absorb energy, and with what bus capacitance",
-   "value": "not declared",
-   "limit": "declared",
+   "text": "supply of the bench: where the braking energy goes",
+   "value": "braking resistor declared (Luciano, 2026-12-27); not known: bus capacitance, activation voltage, resistance, power, the file is a TEMPLATE",
+   "limit": "absorbs the braking energy, or a braking resistor that acts under 373 V; capacitance known",
    "status": "not_executed",
-   "evidence": "",
-   "sha256": ""
+   "evidence": "configs/motor_twin/bench/sensors.yaml",
+   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
   },
   {
    "id": "G4-current",
@@ -299,37 +299,47 @@
    "limit": "declared and complete",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "43de114fe659d4e3129701c570fceb6bf15cd853b96bb1aa4cc05f8594813ea4"
+   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
   },
   {
    "id": "G4-voltage",
    "gate": 4,
    "text": "bus voltage: modulation, over- and undervoltage, braking limit",
-   "value": "declared (Luciano, 2026-12-26); not known: whether it measures the bus (mandatory) or only a phase, model, range, bandwidth, channel, the file is a TEMPLATE",
+   "value": "declared (Luciano, 2026-12-26; the bus is mandatory, 2026-12-27); not known: model, range, bandwidth, channel, the file is a TEMPLATE",
    "limit": "declared and complete",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "43de114fe659d4e3129701c570fceb6bf15cd853b96bb1aa4cc05f8594813ea4"
+   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
   },
   {
    "id": "G4-position",
    "gate": 4,
    "text": "rotor position: the FOC does not work without it",
-   "value": "not declared: it needs an encoder, a resolver or a sensorless estimator, and SPADE has no estimator",
+   "value": "declared: incremental encoder with index (Luciano, 2026-12-27); not known: counts per turn, model, range, bandwidth, channel, the file is a TEMPLATE",
    "limit": "declared and complete",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "43de114fe659d4e3129701c570fceb6bf15cd853b96bb1aa4cc05f8594813ea4"
+   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
   },
   {
    "id": "G4-temperature",
    "gate": 4,
-   "text": "winding temperature: overtemperature protection",
-   "value": "protection not available: no temperature sensor is declared",
+   "text": "temperature: overtemperature protection",
+   "value": "protection not available yet: declared (Luciano, 2026-12-27); not known: whether it measures the winding or the housing, model, range, bandwidth, channel, the file is a TEMPLATE",
    "limit": "declared and complete",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "43de114fe659d4e3129701c570fceb6bf15cd853b96bb1aa4cc05f8594813ea4"
+   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
+  },
+  {
+   "id": "G4-alignment",
+   "gate": 4,
+   "text": "initial rotor angle with an incremental encoder: search of the index",
+   "value": "not implemented: the dry-run project does not read the index and has no alignment procedure; the twin starts with the angle known",
+   "limit": "implemented and tested on the board",
+   "status": "not_executed",
+   "evidence": "configs/motor_twin/bench/sensors.yaml",
+   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
   },
   {
    "id": "G4-hardware",
@@ -356,6 +366,6 @@
   "simulation": "GO — SIMULATION ONLY",
   "bring_up": "INCOMPLETE"
  },
- "written_utc": "2026-12-27T05:04:00+00:00",
+ "written_utc": "2026-12-27T05:07:08+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1"
 }

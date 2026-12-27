@@ -821,6 +821,7 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 | C1, C2, M1, M2, C core of the designed FOC | **pass** (C1 4.2e-06) | `mt3_core.md` |
 | C2 changed on 2026-12-27 (encoder not quantized, 0.1 %; declared: decided after T3) | **pass** on the gate's 20 conditions (0.024 %); **not met** on 100 new ones (0.133 % in one) | `u2_c2.md` |
 | E1–E5 with 4,000, 10,000 and 16,384 encoder counts, 1,000 `validation` conditions | **pass** with the three; 16,384, assumed, stays the default | `u4_encoder.md` |
+| Bench decisions of 2026-12-27 in Gate 4 | declared, without values: `not_executed`; new check `G4-alignment`, not implemented | `configs/motor_twin/bench/sensors.yaml` |
 | C1 over the 1,000 `validation` conditions | 10 above 1e-5, worst 1.2e-4 (S-28) | `u2_diagnosis.md` |
 | C3, ESP32-S3 binary in QEMU | **pass** | `mt9_pil_esp32s3.md` |
 | M3, worst time on the C2000 | **not executed**: needs the board | — |

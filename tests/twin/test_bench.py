@@ -7,7 +7,7 @@ import yaml
 
 from driveflow.twin.gate import bench, checks
 
-SENSOR_CHECKS = {"G4-current", "G4-voltage", "G4-position", "G4-temperature"}
+SENSOR_CHECKS = {"G4-current", "G4-voltage", "G4-position", "G4-temperature", "G4-bus"}
 
 
 def _write(tmp_path, d):
@@ -19,41 +19,76 @@ def _write(tmp_path, d):
 def test_the_shipped_file_is_a_template_that_invents_nothing():
     d = bench.load()
     assert d["status"] == "TEMPLATE" and all(s[f] is None for s in d["sensors"].values() for f in bench.FIELDS)
-    declared = {k for k, s in d["sensors"].items() if s["state"] == "declared"}
-    assert declared == {"phase_current", "voltage", "accelerometer_triaxial"} and d["sensors"]["voltage"]["measures"] is None
+    s, b = d["sensors"], d["supply"]["braking_resistor"]
+    assert all(x["state"] == "declared" for x in s.values())                                     # Luciano, 2026-12-26 and 2026-12-27
+    assert s["voltage"]["measures"] == "bus" and s["voltage"]["phases"] is None and s["temperature"]["measures"] is None
+    assert s["rotor_position"]["type"] == "incremental encoder with index" and s["rotor_position"]["counts_per_turn"] is None
+    assert b["state"] == "declared" and b["acts_below_overvoltage_pct"] == 13 and all(b[f] is None for f in bench.RESISTOR)
+    assert d["supply"]["absorbs_energy"] is None and d["supply"]["bus_capacitance_f"] is None
 
 
 def test_gate_4_says_what_is_missing_and_stays_incomplete(foc_artifact, tmp_path):
     r = checks.run(foc_artifact, "T1", evidence=tmp_path)
     c = {x["id"]: x for x in r["checks"] if x["id"] in SENSOR_CHECKS}
     assert set(c) == SENSOR_CHECKS and all(x["gate"] == 4 and x["status"] == "not_executed" for x in c.values())
-    assert "no estimator" in c["G4-position"]["value"] and c["G4-temperature"]["value"].startswith("protection not available")
-    assert "bus (mandatory)" in c["G4-voltage"]["value"] and "model" in c["G4-current"]["value"]
+    assert "counts per turn" in c["G4-position"]["value"] and "incremental encoder" in c["G4-position"]["value"]
+    assert c["G4-temperature"]["value"].startswith("protection not available yet") and "winding or the housing" in c["G4-temperature"]["value"]
+    assert "model" in c["G4-voltage"]["value"] and "model" in c["G4-current"]["value"]
+    assert all(x in c["G4-bus"]["value"] for x in ("braking resistor declared", "activation voltage", "resistance", "power", "bus capacitance")) and "under 373 V" in c["G4-bus"]["limit"]
+    assert next(x for x in r["checks"] if x["id"] == "G4-alignment")["status"] == "not_executed"
     assert r["verdicts"]["bring_up"] == "INCOMPLETE"
 
 
-def test_a_complete_bench_passes_its_checks_and_still_gives_no_go(foc_artifact, tmp_path):
+def _complete():
     d = copy.deepcopy(bench.load())
     for s in d["sensors"].values():
         s.update(state="declared", source="test", model="m", range="r", bandwidth_hz=1.0, channel="c")
-    d["sensors"]["voltage"]["measures"] = "bus"
-    template = bench.rows(_write(tmp_path, d))
-    assert not any(done for *_, done in template)                       # everything filled in, but still a TEMPLATE
+    d["sensors"]["rotor_position"]["counts_per_turn"], d["sensors"]["temperature"]["measures"] = 4000, "winding"
+    d["supply"]["bus_capacitance_f"] = 1e-3
+    d["supply"]["braking_resistor"].update(activation_v=360.0, resistance_ohm=1.0, power_w=1.0)
+    return d
+
+
+def _done(tmp_path, d):
+    p = _write(tmp_path, d)
+    return {k: done for k, *_, done in bench.rows(p)} | {"G4-bus": bench.bus_row(373.0, p)[2]}
+
+
+def test_a_complete_bench_passes_its_checks_and_still_gives_no_go(foc_artifact, tmp_path):
+    d = _complete()
+    assert not any(_done(tmp_path, d).values())                         # everything filled in, but still a TEMPLATE
     d["status"] = "BENCH"
     r = checks.run(foc_artifact, "T1", evidence=tmp_path, sensors=_write(tmp_path, d))
     assert all(x["status"] == "pass" for x in r["checks"] if x["id"] in SENSOR_CHECKS) and r["verdicts"]["bring_up"] == "INCOMPLETE"
-    d["sensors"]["voltage"]["measures"] = "phase"
-    assert not {k: done for k, *_, done in bench.rows(_write(tmp_path, d))}["G4-voltage"]
+    assert next(x for x in r["checks"] if x["id"] == "G4-alignment")["status"] == "not_executed"   # no file can declare it done
 
 
-@pytest.mark.parametrize("change", [lambda d: d.update(status="READY"), lambda d: d["sensors"].pop("rotor_position"), lambda d: d["sensors"]["rotor_position"].update(state="declared"), lambda d: d["sensors"]["winding_temperature"].update(model="x")])
+@pytest.mark.parametrize("cid, change", [
+    ("G4-voltage", lambda d: d["sensors"]["voltage"].update(measures="phase")), ("G4-temperature", lambda d: d["sensors"]["temperature"].update(measures=None)),
+    ("G4-temperature", lambda d: d["sensors"]["temperature"].update(measures="housing")), ("G4-position", lambda d: d["sensors"]["rotor_position"].update(counts_per_turn=None)),
+    ("G4-bus", lambda d: d["supply"]["braking_resistor"].update(activation_v=373.0)), ("G4-bus", lambda d: d["supply"]["braking_resistor"].update(power_w=None)), ("G4-bus", lambda d: d["supply"].update(bus_capacitance_f=None)),
+    ("G4-bus", lambda d: d["supply"].update(absorbs_energy=False, braking_resistor={"state": "not_declared", "source": None}))])
+def test_one_missing_or_wrong_part_blocks_only_its_check(tmp_path, cid, change):
+    d = _complete() | {"status": "BENCH"}
+    change(d)
+    assert [k for k, done in _done(tmp_path, d).items() if not done] == [cid]
+
+
+def test_a_supply_that_absorbs_energy_needs_no_resistor_and_the_phases_are_optional(tmp_path):
+    d = _complete() | {"status": "BENCH"}
+    d["supply"].update(absorbs_energy=True, braking_resistor={"state": "not_declared", "source": None})
+    assert all(_done(tmp_path, d).values()) and d["sensors"]["voltage"]["phases"] is None
+
+
+@pytest.mark.parametrize("change", [lambda d: d.update(status="READY"), lambda d: d["sensors"].pop("rotor_position"), lambda d: d["sensors"]["rotor_position"].update(source=None), lambda d: d["sensors"]["temperature"].update(state="not_declared", source=None, model="x"),
+                                    lambda d: d["sensors"]["temperature"].update(measures="air"), lambda d: d.pop("supply"), lambda d: d["supply"]["braking_resistor"].update(resistance_ohm=-1.0), lambda d: d["supply"]["braking_resistor"].update(source=None)])
 def test_a_wrong_file_is_refused_and_passes_nothing(tmp_path, change):
     d = copy.deepcopy(bench.load())
     change(d)
     p = _write(tmp_path, d)
     with pytest.raises(bench.BenchError):
         bench.load(p)
-    assert not any(done for *_, done in bench.rows(p))
+    assert not any(done for *_, done in bench.rows(p)) and not bench.bus_row(373.0, p)[2]
 
 
 def test_the_encoder_counts_are_null_until_a_person_writes_them(tmp_path, capsys):

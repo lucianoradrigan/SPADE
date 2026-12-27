@@ -143,7 +143,9 @@ Luciano decides when to commit and when to configure git; if he said to wait, do
 - **A missing sensor is declared** (`SPADE_FLAG_NO_TEMP`), never replaced by a constant.
 - **Partitions by seed:** `tuning`, `validation`, `test`, `test_b`, `faults_*`. `test` and `test_b` are used once per controller, from its experiment script; jobs and the GUI refuse it.
 - **Support levels are computed** (`twin/targets/levels.py`), never written by hand. QEMU gives no latency.
-- **Braking:** the torque opposed to the speed falls to zero between +13 % and +18 % of V_dc; a lost link is ramped with a maximum time. The bus option (`stiff`, default, or `one_quadrant`) is always stated. S-27 is open.
+- **Braking:** the torque opposed to the speed falls to zero between +13 % and +18 % of V_dc; a lost link is ramped with a maximum time. The bus option (`stiff`, default, or `one_quadrant`) is always stated. S-27 is open and depends on the load (a torque that keeps pushing).
+- **Bench decisions (Luciano, 2026-12-27)** are in `configs/motor_twin/bench/sensors.yaml`: braking resistor that acts before +13 % of V_dc, incremental encoder with index, temperature sensor (winding or housing must be declared), bus voltage mandatory. Unknown values stay `null`.
+- **C2 since 2026-12-27:** encoder not quantized, 0.1 % for i_q and ω; the quantized value is reported without a limit. S-28 (C1 above its limit in 10 of 1,000 conditions) is open.
 - **Thermal results are always "uncalibrated"**, and the profile's `assumed` values are shown as such. `board_map.h` is a placeholder until the power stage exists.
 - **Artifacts** live in `configs/motor_twin/artifacts/` with status `candidate`; they are not in `ai/registry.py`.
 - **Tests:** `tests/twin/`; the 3D scene, `tests/browser/test_motor_twin_scene.py --run-browser`.
