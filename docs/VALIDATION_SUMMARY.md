@@ -805,7 +805,7 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N87** (Low, found 2026-12-26 by criterion V4 of the motor twin, pre-existing): Streamlit fetches the tab icon from `fonts.gstatic.com`, and the direct command `streamlit run` leaves its usage statistics on. **Fixed 2026-12-26** (round 2026-12-27, T1), with the Overview's YouTube players, which now wait for the user.
 - **S-26** (found 2026-12-26 by criterion P1 of the motor twin, pre-existing): `SCMLSystem._system_equation` returned one shared array, which corrupted RK45's step control. **Fixed on 2026-12-27** with Luciano's OK: it returns a copy, and P1 is 8.87e-08 with the solver as SPADE calls it (`docs/audit/motor_twin/u1_s26.md`). The GEM test restores GEM's shared array in its two `solve_ivp` cases.
 
-- **S-27** (Medium, found 2026-12-26 by T2 of the motor twin's closing round): on a bus that absorbs nothing, the voltage limit leaves the drive without holding torque and a load that pushes turns the stopped motor backwards. Open (`docs/SIMULATION_STABILITY_REPORT.md`).
+- **S-27** (Medium, found 2026-12-26 by T2 of the motor twin's closing round): on a bus that absorbs nothing, the voltage limit leaves the drive without holding torque and a load that keeps pushing turns the stopped motor backwards. It depends on the load: 329 of 1,000 with a constant torque, 0 of 1,000 with one that only opposes the motion (`docs/audit/motor_twin/u3_s27.md`). Open (`docs/SIMULATION_STABILITY_REPORT.md`).
 - **S-28** (Low, found 2026-12-27 by U2): C1 is above its limit in 10 of the 1,000 `validation` conditions, up to 1.2e-4; the gate only looks at 20. Open: the correction changes the C sources (`docs/audit/motor_twin/u2_diagnosis.md`).
 
 **Next free IDs: S-29 and AI-N88.**

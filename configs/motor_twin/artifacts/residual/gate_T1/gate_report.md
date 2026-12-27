@@ -7,7 +7,7 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T05:03:37+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T1`
+Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T05:04:01+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T1`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 

@@ -174,3 +174,15 @@ def test_s27_a_pushing_load_turns_the_stopped_motor_backwards_on_a_charged_bus()
             out = plant.step_duty(duty, enable & cbridge.OUT_VALID)
         speed[name] = float(out.true.omega_rad_s[0])
     assert abs(speed["stiff"]) < 1.0 and speed["capacitor"] < -20.0
+
+
+@needs_gcc
+def test_s27_appears_with_a_constant_torque_and_not_with_one_that_only_opposes_the_motion():
+    from driveflow.twin.plant.twin_plant import TwinOptions
+    from experiments.motor_twin import u3_s27
+
+    trips = {}
+    for name, plant in (("constant", u3_s27.TwinPlant), ("opposing", u3_s27.OpposingLoad)):
+        r = braking.episode(PROFILE, VALUES, braking.running("validation", range(12), True), TwinOptions(bus="one_quadrant", bus_capacitance_f=20e-3), 1.5, False, plant_class=plant)
+        trips[name] = int(((r["trips"] & u3_s27.OVERSPEED) > 0).sum())
+    assert trips["constant"] > 0 == trips["opposing"]
