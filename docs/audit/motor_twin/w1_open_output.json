@@ -1,0 +1,45 @@
+{
+ "task": "w1_open_output",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.w1_open_output",
+ "commit": "8f944bb",
+ "written": "2026-12-27T15:24:23+00:00",
+ "rows": [
+  {
+   "fault": "none",
+   "omega0_rad_s": 0.0,
+   "twin_plant_a": 0.0,
+   "bench_a": 0.0
+  },
+  {
+   "fault": "none",
+   "omega0_rad_s": 60.0,
+   "twin_plant_a": 0.0,
+   "bench_a": 0.0
+  },
+  {
+   "fault": "resistance_asymmetry",
+   "omega0_rad_s": 0.0,
+   "twin_plant_a": 29.39218599794647,
+   "bench_a": 0.0
+  },
+  {
+   "fault": "resistance_asymmetry",
+   "omega0_rad_s": 60.0,
+   "twin_plant_a": 28.671016072805752,
+   "bench_a": 0.0
+  },
+  {
+   "fault": "open_phase",
+   "omega0_rad_s": 0.0,
+   "twin_plant_a": 11.193789674235875,
+   "bench_a": 0.0
+  },
+  {
+   "fault": "open_phase",
+   "omega0_rad_s": 60.0,
+   "twin_plant_a": 14.252131724930045,
+   "bench_a": 0.0
+  }
+ ]
+}

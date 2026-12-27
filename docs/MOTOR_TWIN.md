@@ -67,7 +67,11 @@ python -m driveflow.twin export --target all --out workspace/motor_twin/export
 # 4. Go/no-go report of that controller
 python -m driveflow.twin gate --artifact workspace/motor_twin/export/artifact --topology T1
 
-# 5. The page
+# 5. One hour of duty S5 on the simulated test bench, in about 20 s (needs gcc)
+python -m driveflow.twin testbench --mode S5 --hours 1
+python -m driveflow.twin testbench --list
+
+# 6. The page
 streamlit run src/driveflow/viz/app.py    # Design & Control -> Motor Twin
 ```
 
@@ -165,3 +169,15 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 - The exported PLECS template was not executed in PLECS.
 - Vibration is not modelled. [`motor_twin_vibration_plan.md`](motor_twin_vibration_plan.md) is a design, not a detector.
 - The 3D scene replays a stored run with generic models; it defines no parameter.
+
+## 11. The simulated test bench
+
+`driveflow.twin.testbench` is a second engine: the plant of the twin in C, with the controller, the protections, the detector and the links of `twin/csrc/`, unchanged. It runs some 180 times faster than the motor would, so hours of duty are possible. **No bench exists**: every value around the motor is assumed ([`rig.yaml`](../configs/motor_twin/testbench/rig.yaml)).
+
+- **What it adds to `TwinPlant`:** a load that opposes the motion, quadratic or from a table; a one-quadrant bus with a braking resistor; the torque of the shaft (rigid shaft, derived); energies; an assumed holding brake; precharge, controlled stop, emergency stop and rearm.
+- **Operating modes** ([`modes.yaml`](../configs/motor_twin/testbench/modes.yaml)): thirteen, inspired by the duty types of IEC 60034-1. Nothing is certified.
+- **Slow ageing** ramps one parameter over hours. It is synthetic, not a life prediction.
+- **Record:** up to 4,000 stretches with the lowest, mean and highest value of each signal, the events with their hour, and saved states to return to any instant with the same bits.
+- **A run is repeatable:** its setup, seed and commands give the same final state, bit by bit.
+- **The detector** has an opinion only where it was measured: a constant point, 20 to 280 rad/s and at least 30 A of i_q. Without load it gives false alarms on a healthy machine (AI-N88).
+- **Evidence:** criteria K1–K12 in [`criteria.md`](audit/motor_twin/criteria.md), section 5.11, and the table of [`VALIDATION_SUMMARY.md`](VALIDATION_SUMMARY.md), section 18.1.

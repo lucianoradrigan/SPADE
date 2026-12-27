@@ -1,0 +1,263 @@
+{
+ "task": "w1_detector_no_load",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.w1_detector_no_load",
+ "commit": "8f944bb+uncommitted",
+ "written": "2026-12-27T15:26:29+00:00",
+ "by_load": [
+  {
+   "load_nm": 0.0,
+   "runs": 8,
+   "runs_with_alarm": 6,
+   "windows": 248,
+   "over": 36
+  },
+  {
+   "load_nm": 5.0,
+   "runs": 8,
+   "runs_with_alarm": 0,
+   "windows": 248,
+   "over": 0
+  },
+  {
+   "load_nm": 20.0,
+   "runs": 8,
+   "runs_with_alarm": 0,
+   "windows": 248,
+   "over": 0
+  },
+  {
+   "load_nm": 60.0,
+   "runs": 8,
+   "runs_with_alarm": 0,
+   "windows": 248,
+   "over": 0
+  }
+ ],
+ "rows": [
+  {
+   "load_nm": 0.0,
+   "speed_rad_s": 60.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 12
+  },
+  {
+   "load_nm": 0.0,
+   "speed_rad_s": 60.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 11
+  },
+  {
+   "load_nm": 0.0,
+   "speed_rad_s": 130.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 6
+  },
+  {
+   "load_nm": 0.0,
+   "speed_rad_s": 130.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 1
+  },
+  {
+   "load_nm": 0.0,
+   "speed_rad_s": 200.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 1
+  },
+  {
+   "load_nm": 0.0,
+   "speed_rad_s": 200.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 5
+  },
+  {
+   "load_nm": 0.0,
+   "speed_rad_s": 270.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 0.0,
+   "speed_rad_s": 270.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 5.0,
+   "speed_rad_s": 60.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 5.0,
+   "speed_rad_s": 60.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 5.0,
+   "speed_rad_s": 130.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 5.0,
+   "speed_rad_s": 130.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 5.0,
+   "speed_rad_s": 200.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 5.0,
+   "speed_rad_s": 200.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 5.0,
+   "speed_rad_s": 270.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 5.0,
+   "speed_rad_s": 270.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 20.0,
+   "speed_rad_s": 60.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 20.0,
+   "speed_rad_s": 60.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 20.0,
+   "speed_rad_s": 130.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 20.0,
+   "speed_rad_s": 130.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 20.0,
+   "speed_rad_s": 200.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 20.0,
+   "speed_rad_s": 200.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 20.0,
+   "speed_rad_s": 270.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 20.0,
+   "speed_rad_s": 270.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 60.0,
+   "speed_rad_s": 60.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 60.0,
+   "speed_rad_s": 60.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 60.0,
+   "speed_rad_s": 130.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 60.0,
+   "speed_rad_s": 130.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 60.0,
+   "speed_rad_s": 200.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 60.0,
+   "speed_rad_s": 200.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 60.0,
+   "speed_rad_s": 270.0,
+   "seed": 19900,
+   "windows": 31,
+   "over": 0
+  },
+  {
+   "load_nm": 60.0,
+   "speed_rad_s": 270.0,
+   "seed": 19901,
+   "windows": 31,
+   "over": 0
+  }
+ ]
+}

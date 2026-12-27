@@ -22,7 +22,7 @@ Generated from the code. Names (es): `configs/assistant_synonyms.yaml`. All simu
 
 - **RL Lab** (es: Laboratorio de RL; aprendizaje por refuerzo) — URL /rl_lab · src/driveflow/viz/app_pages/rl_lab.py. DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. Steps: Open the RL Lab page (menu, or the URL /rl_lab). Choose «Environment (registered Gymnasium ID)» and «Algorithm». Press «Preview on baseline episode». See the result in «Environment», «Reward», «Training» and «Benchmark».
 
-- **Motor Twin** (es: Gemelo de motor) — URL /motor_twin · src/driveflow/viz/app_pages/motor_twin.py. Simulated PMSM drive with the controller's C code. Steps: Open the Motor Twin page (menu, or the URL /motor_twin). Choose «Run length (s)» and «Injected fault». Press «Run motor twin».
+- **Motor Twin** (es: Gemelo de motor) — URL /motor_twin · src/driveflow/viz/app_pages/motor_twin.py. PMSM drive. Steps: Open the Motor Twin page (menu, or the URL /motor_twin). Choose «Run length (s)» and «Injected fault». Press «Run motor twin».
 
 - **AI Diagnostics** (es: Diagnóstico con IA; clasificador de fallas) — URL /ai_diagnostics · src/driveflow/viz/app_pages/ai_diagnostics.py. Evaluate a fault classifier (the promoted one or another on this machine) on a sample run or an uploaded file, or train a classifier on a custom… Steps: Open the AI Diagnostics page (menu, or the URL /ai_diagnostics). Choose «Controller» and «Fault condition». Press «Example (CSV)». See the result in «Evaluate a model» and «Train a model».
 
@@ -98,7 +98,7 @@ Generated from the code. Names (es): `configs/assistant_synonyms.yaml`. All simu
 
 - **driveflow.sim** (es: simulación física) — src/driveflow/sim/. Physical simulation layer: motors, converters, loads, supplies, solvers, SCMLSystem.
 
-- **driveflow.twin** (es: paquete del gemelo) — src/driveflow/twin/. Motor twin of a PMSM drive.
+- **driveflow.twin** (es: paquete del gemelo) — src/driveflow/twin/. PMSM motor twin.
 
 - **driveflow.validation** (es: banco de validación) — src/driveflow/validation/. Validation bench: reusable building blocks for the stability/performance test battery (tests/simulation, tests/control) and…
 
@@ -150,9 +150,11 @@ Generated from the code. Names (es): `configs/assistant_synonyms.yaml`. All simu
 
 - **fmu_verification** (es: verificación de FMU). Runs the Plant Studio stage-6 checks of an OpenModelica FMU profile, one condition per check.
 
-- **twin_sweep** (es: barrido del gemelo). Motor twin sweep.
+- **twin_sweep** (es: barrido del gemelo). Twin sweep.
 
 - **twin_gate** (es: informe go/no-go). Go/no-go report.
+
+- **twin_testbench** (es: banco largo). Test bench.
 
 - **selftest.steps** (es: autoprueba; autoprueba del worker). Worker self-test without physics, used by the tests and by 'Check worker' in the GUI.
 

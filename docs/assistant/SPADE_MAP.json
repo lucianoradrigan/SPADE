@@ -7,7 +7,7 @@
   "module": 18,
   "plant": 7,
   "controller": 5,
-  "job": 11,
+  "job": 12,
   "tool": 18
  },
  "entries": [
@@ -295,7 +295,7 @@
     "Motor Twin"
    ],
    "vague_name": false,
-   "what": "Simulated PMSM drive with the controller's C code.",
+   "what": "PMSM drive.",
    "section": "Design & Control",
    "url": "/motor_twin",
    "file": "src/driveflow/viz/app_pages/motor_twin.py",
@@ -984,7 +984,7 @@
    "en": [
     "motor twin package"
    ],
-   "what": "Motor twin of a PMSM drive.",
+   "what": "PMSM motor twin.",
    "file": "src/driveflow/twin/"
   },
   {
@@ -1372,7 +1372,7 @@
    "en": [
     "motor twin sweep"
    ],
-   "what": "Motor twin sweep."
+   "what": "Twin sweep."
   },
   {
    "id": "job_twin_gate",
@@ -1385,6 +1385,18 @@
     "motor twin go/no-go report"
    ],
    "what": "Go/no-go report."
+  },
+  {
+   "id": "job_twin_testbench",
+   "kind": "job",
+   "name": "twin_testbench",
+   "es": [
+    "banco largo"
+   ],
+   "en": [
+    "test bench long run"
+   ],
+   "what": "Test bench."
   },
   {
    "id": "job_selftest",
