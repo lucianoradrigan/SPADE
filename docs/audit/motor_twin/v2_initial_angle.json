@@ -1,0 +1,641 @@
+{
+ "task": "v2_initial_angle",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.v2_initial_angle report",
+ "commit": "23e3441+uncommitted",
+ "written": "2026-12-27T12:41:48+00:00",
+ "seeds": [
+  65000,
+  65999
+ ],
+ "cases": {
+  "none": {
+   "align": {
+    "n": 1000,
+    "completed": 1000,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.22907957948550017,
+    "error_deg_p95": 0.6747801488000056,
+    "error_deg_worst": 1.2755307559203,
+    "peak_a": 23.002205178662805,
+    "speed": 9.671844503923948,
+    "volts": 0.07021401278431944,
+    "travel": 1.6857376973057487,
+    "back": 1.5041314137150332,
+    "time_s": 4.05,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": true
+   },
+   "index": {
+    "n": 1000,
+    "completed": 1000,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.95048474096587,
+    "error_deg_p95": 1.8787238660590797,
+    "error_deg_worst": 2.0181501863445153,
+    "peak_a": 23.002205178662805,
+    "speed": 9.671844503923948,
+    "volts": 0.07936556616449046,
+    "travel": 8.147739684909551,
+    "back": 1.5041314137150332,
+    "time_s": 5.5282,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": true
+   }
+  },
+  "friction": {
+   "align": {
+    "n": 1000,
+    "completed": 470,
+    "reasons": {
+     "the rotor did not follow the field": 529,
+     "the rotor did not settle": 1,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 6.925412407971545,
+    "error_deg_p95": 39.424264323950695,
+    "error_deg_worst": 57.578613684080956,
+    "peak_a": 22.998414209031544,
+    "speed": 9.451685845595401,
+    "volts": 0.06947685875196928,
+    "travel": 1.6449630144904386,
+    "back": 1.4528010814187562,
+    "time_s": 4.05,
+    "silent": 268,
+    "inside_limits": true,
+    "pass": false
+   },
+   "index": {
+    "n": 1000,
+    "completed": 764,
+    "reasons": {
+     "the rotor did not follow the field": 214,
+     "the rotor did not settle": 1,
+     "no index in the travel allowed": 0,
+     "the search took too long": 21,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.9575733769156147,
+    "error_deg_p95": 1.8877666033851246,
+    "error_deg_worst": 2.0235342929965707,
+    "peak_a": 22.998414209031544,
+    "speed": 9.451685845595401,
+    "volts": 0.07915033011767375,
+    "travel": 8.061581080324432,
+    "back": 1.4528010814187562,
+    "time_s": 6.550000000000001,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": false
+   }
+  },
+  "constant": {
+   "align": {
+    "n": 1000,
+    "completed": 909,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 91
+    },
+    "error_deg_median": 24.561801321172826,
+    "error_deg_p95": 50.97412044410476,
+    "error_deg_worst": 63.28814375408081,
+    "peak_a": 22.86935559151852,
+    "speed": 11.758673383677252,
+    "volts": 0.07109296987376525,
+    "travel": 2.096866508297579,
+    "back": 2.096866508297579,
+    "time_s": 4.05,
+    "silent": 823,
+    "inside_limits": true,
+    "pass": false
+   },
+   "index": {
+    "n": 1000,
+    "completed": 854,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 35,
+     "the search took too long": 20,
+     "the rotor ran away": 91
+    },
+    "error_deg_median": 0.97050383288746,
+    "error_deg_p95": 1.8818162939678682,
+    "error_deg_worst": 2.031789910243098,
+    "peak_a": 22.86935559151852,
+    "speed": 20.781236826540376,
+    "volts": 0.09520599375794098,
+    "travel": 8.264455669752566,
+    "back": 7.554545633274178,
+    "time_s": 6.550000000000001,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": false
+   }
+  },
+  "none, no index": {
+   "align": {
+    "n": 1000,
+    "completed": 1000,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.22907957948550017,
+    "error_deg_p95": 0.6747801488000056,
+    "error_deg_worst": 1.2755307559203,
+    "peak_a": 23.002205178662805,
+    "speed": 9.671844503923948,
+    "volts": 0.07021401278431944,
+    "travel": 1.6857376973057487,
+    "back": 1.5041314137150332,
+    "time_s": 4.05,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": true
+   },
+   "index": {
+    "n": 1000,
+    "completed": 0,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 1000,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": null,
+    "error_deg_p95": null,
+    "error_deg_worst": null,
+    "peak_a": 23.002205178662805,
+    "speed": 9.671844503923948,
+    "volts": 0.07936556616449046,
+    "travel": 8.48843266314957,
+    "back": 1.5041314137150332,
+    "time_s": 5.5571,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": false
+   }
+  },
+  "friction, no index": {
+   "align": {
+    "n": 1000,
+    "completed": 470,
+    "reasons": {
+     "the rotor did not follow the field": 529,
+     "the rotor did not settle": 1,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 6.925412407971545,
+    "error_deg_p95": 39.424264323950695,
+    "error_deg_worst": 57.578613684080956,
+    "peak_a": 22.998414209031544,
+    "speed": 9.451685845595401,
+    "volts": 0.06947685875196928,
+    "travel": 1.6449630144904386,
+    "back": 1.4528010814187562,
+    "time_s": 4.05,
+    "silent": 268,
+    "inside_limits": true,
+    "pass": false
+   },
+   "index": {
+    "n": 1000,
+    "completed": 0,
+    "reasons": {
+     "the rotor did not follow the field": 214,
+     "the rotor did not settle": 1,
+     "no index in the travel allowed": 758,
+     "the search took too long": 27,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": null,
+    "error_deg_p95": null,
+    "error_deg_worst": null,
+    "peak_a": 22.998414209031544,
+    "speed": 9.451685845595401,
+    "volts": 0.07915033011767375,
+    "travel": 8.475463733439698,
+    "back": 1.4528010814187562,
+    "time_s": 6.550000000000001,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": false
+   }
+  },
+  "no offset average": {
+   "align": {
+    "n": 250,
+    "completed": 161,
+    "reasons": {
+     "the rotor did not follow the field": 88,
+     "the rotor did not settle": 1,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 4.044260593305203,
+    "error_deg_p95": 10.511667450147934,
+    "error_deg_worst": 13.390254095864838,
+    "peak_a": 27.30614187484828,
+    "speed": 9.35917046247848,
+    "volts": 0.06873340217671856,
+    "travel": 1.9486299809097596,
+    "back": 1.5712800663858486,
+    "time_s": 4.05,
+    "silent": 59,
+    "inside_limits": false,
+    "pass": false
+   },
+   "index": {
+    "n": 250,
+    "completed": 249,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 1,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.881688614231523,
+    "error_deg_p95": 1.8545141929194535,
+    "error_deg_worst": 2.0254471893236246,
+    "peak_a": 27.30614187484828,
+    "speed": 9.35917046247848,
+    "volts": 0.0767539686101651,
+    "travel": 7.703687442740902,
+    "back": 1.5712800663858486,
+    "time_s": 5.521,
+    "silent": 0,
+    "inside_limits": false,
+    "pass": false
+   }
+  },
+  "no damping": {
+   "align": {
+    "n": 250,
+    "completed": 0,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 250,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": null,
+    "error_deg_p95": null,
+    "error_deg_worst": null,
+    "peak_a": 22.686026649341862,
+    "speed": 10.633254191323456,
+    "volts": 0.06960063257469096,
+    "travel": 2.0055467118962094,
+    "back": 1.9985585392395548,
+    "time_s": 4.05,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": false
+   },
+   "index": {
+    "n": 250,
+    "completed": 0,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 250,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": null,
+    "error_deg_p95": null,
+    "error_deg_worst": null,
+    "peak_a": 22.686026649341862,
+    "speed": 10.633254191323456,
+    "volts": 0.06960063257469096,
+    "travel": 2.0055467118962094,
+    "back": 1.9985585392395548,
+    "time_s": 4.05,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": false
+   }
+  },
+  "4000 counts": {
+   "align": {
+    "n": 250,
+    "completed": 250,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.252885360121935,
+    "error_deg_p95": 0.7339409916872737,
+    "error_deg_worst": 1.0635339745437202,
+    "peak_a": 23.016414951272,
+    "speed": 8.55066750092911,
+    "volts": 0.06845940765585445,
+    "travel": 1.6856247435013256,
+    "back": 1.5028410525078213,
+    "time_s": 4.05,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": true
+   },
+   "index": {
+    "n": 250,
+    "completed": 250,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.8979695386337592,
+    "error_deg_p95": 1.8435209247185211,
+    "error_deg_worst": 2.124521162920335,
+    "peak_a": 23.016414951272,
+    "speed": 8.55066750092911,
+    "volts": 0.07713293318919176,
+    "travel": 7.7288681274654,
+    "back": 1.5028410525078213,
+    "time_s": 5.5293,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": true
+   }
+  },
+  "10000 counts": {
+   "align": {
+    "n": 250,
+    "completed": 250,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.23588076689038762,
+    "error_deg_p95": 0.6786888208852142,
+    "error_deg_worst": 1.0426344754104793,
+    "peak_a": 23.017079057010015,
+    "speed": 8.513704904986861,
+    "volts": 0.06880079985831658,
+    "travel": 1.6856769605917399,
+    "back": 1.5024564239993714,
+    "time_s": 4.05,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": true
+   },
+   "index": {
+    "n": 250,
+    "completed": 250,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.8579387172877874,
+    "error_deg_p95": 1.840215961891537,
+    "error_deg_worst": 2.0001780085171887,
+    "peak_a": 23.017079057010015,
+    "speed": 8.513704904986861,
+    "volts": 0.07713127197681112,
+    "travel": 7.728301585577922,
+    "back": 1.5024564239993714,
+    "time_s": 5.5288,
+    "silent": 0,
+    "inside_limits": true,
+    "pass": true
+   }
+  }
+ },
+ "first_version": {
+  "none": {
+   "align": {
+    "n": 1000,
+    "completed": 1000,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.22140006338919316,
+    "error_deg_p95": 0.6195558429733663,
+    "error_deg_worst": 1.774165067061535,
+    "peak_a": 25.56002714917454,
+    "speed": 9.798612697662959,
+    "volts": 0.1,
+    "travel": 1.660934788252116,
+    "back": 1.513335929316107,
+    "time_s": 4.05,
+    "silent": 0,
+    "inside_limits": false,
+    "pass": false
+   },
+   "index": {
+    "n": 1000,
+    "completed": 1000,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.9704845363366537,
+    "error_deg_p95": 1.9018108018261788,
+    "error_deg_worst": 2.0437872142645737,
+    "peak_a": 25.56002714917454,
+    "speed": 9.798612697662959,
+    "volts": 0.10000000000000003,
+    "travel": 8.143025519531623,
+    "back": 1.513335929316107,
+    "time_s": 5.5282,
+    "silent": 0,
+    "inside_limits": false,
+    "pass": false
+   }
+  },
+  "friction": {
+   "align": {
+    "n": 1000,
+    "completed": 457,
+    "reasons": {
+     "the rotor did not follow the field": 543,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 6.368993340645929,
+    "error_deg_p95": 36.66922469721712,
+    "error_deg_worst": 58.31832634461486,
+    "peak_a": 25.02343468267401,
+    "speed": 9.00862946078645,
+    "volts": 0.1,
+    "travel": 1.6151072571934482,
+    "back": 1.4414906926960611,
+    "time_s": 4.05,
+    "silent": 253,
+    "inside_limits": false,
+    "pass": false
+   },
+   "index": {
+    "n": 1000,
+    "completed": 768,
+    "reasons": {
+     "the rotor did not follow the field": 208,
+     "the rotor did not settle": 0,
+     "no index in the travel allowed": 0,
+     "the search took too long": 24,
+     "the rotor ran away": 0
+    },
+    "error_deg_median": 0.9656385194601949,
+    "error_deg_p95": 1.9150807307629802,
+    "error_deg_worst": 2.0182078542525725,
+    "peak_a": 25.02343468267401,
+    "speed": 9.00862946078645,
+    "volts": 0.10000000000000003,
+    "travel": 8.068428374751763,
+    "back": 1.4414906926960611,
+    "time_s": 6.6433,
+    "silent": 0,
+    "inside_limits": false,
+    "pass": false
+   }
+  },
+  "constant": {
+   "align": {
+    "n": 1000,
+    "completed": 922,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 1,
+     "no index in the travel allowed": 0,
+     "the search took too long": 0,
+     "the rotor ran away": 77
+    },
+    "error_deg_median": 24.608398233478123,
+    "error_deg_p95": 51.53320238188399,
+    "error_deg_worst": 65.3906111215801,
+    "peak_a": 24.65212970056034,
+    "speed": 11.268243157083301,
+    "volts": 0.09823699494359106,
+    "travel": 2.096523783795819,
+    "back": 2.096289889413849,
+    "time_s": 4.05,
+    "silent": 833,
+    "inside_limits": false,
+    "pass": false
+   },
+   "index": {
+    "n": 1000,
+    "completed": 867,
+    "reasons": {
+     "the rotor did not follow the field": 0,
+     "the rotor did not settle": 1,
+     "no index in the travel allowed": 41,
+     "the search took too long": 14,
+     "the rotor ran away": 77
+    },
+    "error_deg_median": 0.9455217487509839,
+    "error_deg_p95": 1.9126945793640235,
+    "error_deg_worst": 2.0406916126981134,
+    "peak_a": 24.65212970056034,
+    "speed": 22.515044310430433,
+    "volts": 0.10000000000000003,
+    "travel": 9.268054920612004,
+    "back": 7.4606917332262235,
+    "time_s": 6.550000000000001,
+    "silent": 0,
+    "inside_limits": false,
+    "pass": false
+   }
+  }
+ },
+ "missing_index_stops": {
+  "none, no index": true,
+  "friction, no index": true
+ },
+ "check_5_deg": {
+  "+5": {
+   "E1": {
+    "value": 0.0,
+    "pass": true
+   },
+   "E2": {
+    "value": 255.05660459512976,
+    "pass": true
+   },
+   "E3": {
+    "value": 0.999,
+    "pass": true
+   },
+   "E4": {
+    "value": 1.0,
+    "pass": true
+   },
+   "E5": {
+    "value": 83.13623258825119,
+    "pass": true
+   }
+  },
+  "-5": {
+   "E1": {
+    "value": 0.0,
+    "pass": true
+   },
+   "E2": {
+    "value": 254.22552720471674,
+    "pass": true
+   },
+   "E3": {
+    "value": 1.0,
+    "pass": true
+   },
+   "E4": {
+    "value": 1.0,
+    "pass": true
+   },
+   "E5": {
+    "value": 80.47822807822583,
+    "pass": true
+   }
+  }
+ }
+}

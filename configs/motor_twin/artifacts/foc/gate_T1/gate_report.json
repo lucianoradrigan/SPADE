@@ -366,6 +366,6 @@
   "simulation": "GO — SIMULATION ONLY",
   "bring_up": "INCOMPLETE"
  },
- "written_utc": "2026-12-27T12:27:32+00:00",
+ "written_utc": "2026-12-27T12:41:48+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T1"
 }

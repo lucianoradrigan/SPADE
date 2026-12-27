@@ -822,6 +822,7 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 | C2 changed on 2026-12-27 (encoder not quantized, 0.1 %; declared: decided after T3) | **pass** on the gate's 20 conditions (0.024 %); **not met** on 100 new ones (0.133 % in one) | `u2_c2.md` |
 | E1–E5 with 4,000, 10,000 and 16,384 encoder counts, 1,000 `validation` conditions | **pass** with the three; 16,384, assumed, stays the default | `u4_encoder.md` |
 | Bench decisions of 2026-12-27 in Gate 4 | declared, without values: `not_executed`; new check `G4-alignment`, not implemented | `configs/motor_twin/bench/sensors.yaml` |
+| V2, initial angle with an incremental encoder, Python only, second version of the sequence (the first one went over 24 A in 27 of 1,000) | without load **pass**: worst error 1.3° aligning, 2.0° with the index. With load up to 3.7 N·m **not met**: aligning only ends wrong without noticing in 268 (friction) and 823 (constant torque) of 1,000; with the index, never. `G4-alignment` pending | `v2_initial_angle.md`, `docs/motor_twin_initial_angle.md` |
 | C1 and C2 on 1,000 new conditions, `parity_b` (V1; rule of 2026-12-27, fixed after seeing earlier results) | **pass**: 997 of 1,000 inside the first limit of each; worst C1 4.7e-5, i_q 0.300 %, ω 0.026 %. A 1 % error in `kp_q`, `ki_q` or `kp_w` is found | `v1_parity.md` |
 | C1 over the 1,000 `validation` conditions | 10 above 1e-5, worst 1.2e-4 (S-28) | `u2_diagnosis.md` |
 | C3, ESP32-S3 binary in QEMU | **pass** | `mt9_pil_esp32s3.md` |

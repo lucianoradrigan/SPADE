@@ -7,7 +7,7 @@
 | Simulation | **GO — SIMULATION ONLY** | every simulation check passed. It says nothing about a real motor. |
 | Bring-up | **INCOMPLETE** | at least one check was not executed. |
 
-Artifact `foc-a3d4d50a4af9` · profile `spade_pmsm_stock` · 2026-12-27T12:27:32+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T2`
+Artifact `foc-a3d4d50a4af9` · profile `spade_pmsm_stock` · 2026-12-27T12:41:48+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T2`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 

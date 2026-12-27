@@ -7,7 +7,7 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-27T12:27:32+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T2`
+Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-27T12:41:49+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T2`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 
