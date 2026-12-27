@@ -36,6 +36,12 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
   the simulated cases (95 % interval 86.7 to 95.6; the limit is 90 %), with 0.7 % false alarms. It is a suggestion that
   requires verification and never trips the drive.
 
+## Fixed
+
+- **S-26:** the reference integration with `ScipySolveIvpSolver` (`RK45`, `DOP853`) was less accurate than its tolerance
+  suggests (up to 3.4e-5 NRMS). It now returns a new array from each call. GEM 3.0.3 has the same defect, so these two
+  solvers no longer follow GEM bit by bit. No default uses them.
+
 ## Known issues
 
 - **No board was connected.** Execution time on the C2000 is not measured. The ESP32-S3 binary ran only in QEMU, which
@@ -50,6 +56,4 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - `board_map.h` holds placeholders: no power stage is defined.
 - The stock motor is a 330 V, 400 A traction motor from the literature, not a bench motor. Inertia, friction and
   thermal values are assumed; temperatures are uncalibrated.
-- **S-26 (Low, open):** SPADE's reference integration with `ScipySolveIvpSolver` is less accurate than its tolerance
-  suggests (up to 3.4e-5 NRMS). GEM has the same defect. No default uses it.
 - The assistant explains the new page but cannot drive it.
