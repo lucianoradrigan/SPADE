@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -100,6 +101,65 @@ def bench(play, url):
     for b in opened:
         assert b.errors == []
         b.browser.close()
+
+
+def test_the_whole_story_of_a_person(bench):
+    """Chooses S5, runs, goes to 60 times, sees the heat and the resistor, breaks a phase, sees the trip, goes back to it in
+    slow motion, rearms, and saves the run with its report. ``SPADE_PICTURES=<folder>`` keeps a picture of each step, with
+    the graphics card if there is one."""
+    folder = os.environ.get("SPADE_PICTURES")
+    b = bench(args=["--use-angle=gl", "--ignore-gpu-blocklist", "--enable-gpu"] if folder else GL, viewport={"width": 1600, "height": 1500} if folder else {"width": 1300, "height": 1000})
+
+    def picture(name, all_of_it=True):
+        if folder:
+            Path(folder).mkdir(parents=True, exist_ok=True)
+            b.page.wait_for_timeout(900)
+            (b.root if all_of_it else b.page.locator(".tb-stage")).screenshot(path=Path(folder) / f"{name}.jpg", type="jpeg", quality=82)
+
+    b.page.locator('[data-set="mode"]').select_option("s5")
+    b.do("power")
+    b.until("v.phase === 2")
+    b.do("run")
+    b.until("v.omega > 240")
+    picture("1_s5_running")
+    b.page.locator('[data-rate="60"]').click()
+    b.until("v.t > 130 && v.e_resistor > 0 && v.t_winding > 41 && v.t_resistor > 40.5")
+    picture("2_sixty_times_faster")
+    b.page.locator('[data-rate="1"]').click()
+    b.until("v.omega > 240 && Math.abs(v.torque) > 60")
+    b.page.locator(".tb summary", has_text="Faults").click()
+    b.page.locator('[data-fault="kind"]').select_option("1")
+    b.do("inject")
+    b.until("v.phase === 5")
+    b.page.locator('[data-view="drive"]').click()
+    b.page.wait_for_function("() => { const s = JSON.parse(window.__tb.root.dataset.values).screens; return s && s.state === 'TRIPPED'; }")
+    picture("3_trip_on_the_drive")
+    b.page.locator('[data-view="bench"]').click()
+    picture("4_trip_on_the_tower")
+    b.page.locator(".tb-event-box summary").click()
+    b.page.locator(".tb-events button", has_text="TRIP").first.click()                     # back to that instant
+    b.until("S.review")
+    b.do("zoom")
+    b.until("S.frame.review && S.frame.running && S.rate === 0.01")
+    assert "The rotation is the simulated one" in b.page.locator(".tb-pace").inner_text()
+    picture("5_the_trip_in_slow_motion")
+    b.page.locator('button[data-card="c2000"]').click()
+    picture("6_card_of_the_c2000", all_of_it=False)
+    b.page.keyboard.press("Escape")
+    b.page.locator('[data-view="boards"]').click()
+    picture("7_boards", all_of_it=False)
+    b.do("present")
+    b.until("!S.review && v.phase === 5")
+    b.do("rearm")
+    b.until("v.phase === 2")
+    b.do("save")
+    b.page.get_by_text("Run saved in this session").wait_for()
+    with b.page.expect_download() as d:
+        b.page.get_by_role("button", name="Report (Markdown)").click()
+    text = Path(d.value.path()).read_text(encoding="utf-8")
+    assert "trip: open phase" in text and "**SIMULATED.**" in text and "S5" in text
+    if folder:
+        (Path(folder) / "report.md").write_text(text, encoding="utf-8")
 
 
 def test_the_browser_writes_the_same_configuration_as_python(bench):

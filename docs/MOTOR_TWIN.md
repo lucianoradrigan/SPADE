@@ -179,5 +179,13 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 - **Slow ageing** ramps one parameter over hours. It is synthetic, not a life prediction.
 - **Record:** up to 4,000 stretches with the lowest, mean and highest value of each signal, the events with their hour, and saved states to return to any instant with the same bits.
 - **A run is repeatable:** its setup, seed and commands give the same final state, bit by bit.
+- **In the page (tab Test bench, the first one):** the same C files run in the browser as WebAssembly, in a Web Worker, with the bytes of the configuration that Python prepares. Nothing is sent to Python until a run is saved. It needs no compiler, so it also works on Windows, and it asks nothing from another computer.
+  - **Operate it:** power on, run, stop, emergency stop, rearm, setpoint, load, faults, links. The red button and the keypad of the drive answer to a click; clicking a piece opens its card.
+  - **Time:** 1:1000 to 60×, or as fast as the computer can; pause and single steps of 100 µs. Up to 1:10 the rotation is the simulated one; from 1× on it is shown slower and the scene says so.
+  - **Timeline:** drag it to see any past instant; *Zoom here in slow motion* repeats the 0.2 s before it.
+  - **Boards:** each card has its tasks and how many times they ran, its messages, what it measures next to the true value, its support level, and "not measured on the board" until a board is measured.
+  - **Saved runs:** repeat them in Python and compare the final state, open them again, download the report, or compare two in the tab Compare. Three examples come with SPADE.
+  - **Without WebGL** there is a still image and everything else works. Without a graphics card the picture is light and slow; the numbers are not.
+- **After changing any C file of the engine or of `twin/csrc/`:** `python scripts/build_testbench_wasm.py --compiler "<python with ziglang> -m ziglang cc"` and then `python scripts/build_testbench_examples.py`. Two tests fail until both are done.
 - **The detector** has an opinion only where it was measured: a constant point, 20 to 280 rad/s and at least 30 A of i_q. Without load it gives false alarms on a healthy machine (AI-N88).
 - **Evidence:** criteria K1–K12 in [`criteria.md`](audit/motor_twin/criteria.md), section 5.11, and the table of [`VALIDATION_SUMMARY.md`](VALIDATION_SUMMARY.md), section 18.1.

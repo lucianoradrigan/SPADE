@@ -24,7 +24,7 @@ export function createTimeline(root, style, texts, onSeek) {
       g.fillStyle = ink; g.textAlign = "right"; g.fillText(hi.toFixed(0), left - 6, top + 12); g.fillText(lo.toFixed(0), left - 6, top + h);
     }
     for (const e of S.events) { const l = LEVEL[e.event]; if (!l) continue; g.fillStyle = l === "bad" ? "#ef4444" : l === "warn" ? "#f59e0b" : "#22c55e"; g.fillRect(X(e.t_s) - 1, top, 2, l === "good" ? 8 : h); }
-    g.fillStyle = ink; g.textAlign = "left"; g.fillText("0", left, S.h - 6); g.textAlign = "right"; g.fillText(clock(S.end), S.w - right, S.h - 6);
+    g.fillStyle = ink; g.textAlign = "left"; if (S.at === null || X(S.at) > left + 90) g.fillText("0", left, S.h - 6); if (S.at === null || X(S.at) < S.w - 190) { g.textAlign = "right"; g.fillText(clock(S.end), S.w - right, S.h - 6); }
     if (S.at !== null) { const p = X(S.at); g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(p, top - 4); g.lineTo(p, top + h + 4); g.stroke(); g.lineWidth = 1; g.textAlign = p > S.w / 2 ? "right" : "left"; g.fillText(clock(S.at), p + (p > S.w / 2 ? -6 : 6), S.h - 6); }
     const now = S.at === null ? S.end : S.at; c.setAttribute("aria-valuemin", "0"); c.setAttribute("aria-valuemax", S.end.toFixed(1)); c.setAttribute("aria-valuenow", now.toFixed(1)); c.setAttribute("aria-valuetext", `${clock(now)} of ${clock(S.end)}`);
   }

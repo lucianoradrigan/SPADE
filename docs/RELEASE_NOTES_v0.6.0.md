@@ -1,6 +1,6 @@
 # SPADE v0.6.0 — DRAFT
 
-**DRAFT. Not released:** no version bump, no tag, not merged into `dev`. Luciano decides.
+**DRAFT. Not released:** no version bump and no tag. Luciano decides.
 
 Everything SPADE produces is simulated. The assistant is experimental: it runs on a local model (`qwen3.5:9b` through
 Ollama) and can be wrong; nothing is launched without your confirmation.
@@ -12,6 +12,11 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 
 - **Motor Twin page** (Design & Control): simulate, compare, targets and gate report, with an optional 3D scene that
   replays the run. The scene works offline.
+- **Test bench, the first tab of Motor Twin:** a 3D bench that you operate while it runs. It has a motor, a torque meter, a
+  load, a drive with its supply and braking resistor, three control boards, a screen and an emergency stop. The controller
+  is the C code of the boards. It has thirteen operating modes, hours of duty in seconds, faults, slow synthetic ageing, a
+  timeline to go back to any instant, and runs that can be saved, repeated bit by bit and reported. It runs in the browser,
+  offline and without a compiler. The bench is assumed and generic; no bench exists.
 - **PMSM twin with non-idealities:** delay, dead time, ADC, encoder, offsets, thermal model and seven faults.
 - **Controller core in C99** (float32) with latched protections, each tested by injection. `DRY_RUN` is the default and `RUN` does not
   exist.
@@ -53,7 +58,14 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **S-28 (Low, open):** the C core matches the Python controller within 1e-5 of the available voltage in 990 of 1,000
   simulated conditions; in the other 10 the difference reaches 1.2e-4. The gate accepts up to 2 % of the conditions over
   1e-5 and none over 2.3e-4, one step of the PWM.
-- **On Windows, or without `gcc`, the C core does not run.** The page uses the Python reference controller, without the
+- **S-30 (Low, open):** with the output open, the Python twin keeps 11 to 29 A in a motor with an open phase or unequal
+  phase resistances. The test bench does not.
+- **AI-N88 (Medium, open):** without load, the fault detector gives false alarms on a healthy machine. The test bench says
+  "not evaluated" there.
+- **The test bench does not model** vibration, the switching of the inverter or the alignment of the encoder. Its braking
+  resistor avoided every trip in 2,000 simulated brakings, but one part of its criterion failed: in 7 of 1,000 motors it
+  burnt more than 1 % of the energy without braking, in the first 0.1 s.
+- **On Windows, or without `gcc`, the C core does not run in Python.** Outside the test bench, the page uses the Python reference controller, without the
   protections, and says so; the board comparison and the detector are not available.
 - `board_map.h` holds placeholders: no power stage is defined.
 - The stock motor is a 330 V, 400 A traction motor from the literature, not a bench motor. Inertia, friction and

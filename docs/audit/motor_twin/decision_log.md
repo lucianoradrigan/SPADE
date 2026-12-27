@@ -124,3 +124,15 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **Seen:** no trips, but 7 of 1,000 motors burnt more than 1 % without braking, all in the first 0.1 s of a run that starts already turning (35 J at most).
 - **Decision:** K4 stays failed. The change of what is counted is declared as K4b and was measured on 1,000 new seeds. S-27 stays open; its status is Luciano's to decide.
 
+
+## L30 — Test bench: choices made without asking (2026-12-27, W3 to W7)
+
+- **Blocks B and C are merged together.** W5 and W6 were ready before the suite of block B could run; one suite and one CI cover both. Block A has its own merge.
+- **The angle on the screen from 1× on** turns at a fortieth of the real speed, and the scene says "rotation shown slower than simulated". Up to 1:10, paused or looking back, it is the angle of the engine.
+- **The controller's count of periods** counts only the periods in which it ran. A first version of the card counted every period since the start; it was corrected before the merge.
+- **The state has the same octets in both builds.** That counter moved the pointer of the controller by 4 octets and the hash of the browser stopped matching the native one, with the same simulated values. A browser test found it; a check at compile time prevents it now.
+- **K8, the checker:** in the first measurement 1 of 60 texts differed because Python rounds an exact tie to the even digit and the browser does not. The checker was corrected, not the page or the limit, and everything was measured again.
+- **Without a graphics card** the scene starts in low quality and draws at most five pictures per second. The numbers and the controls do not wait for it.
+- **An older test changed its premise:** `test_motor_twin_scene.py` required that no model was loaded before opening the scene of *Simulate*. The first tab now loads the same files; the test checks that the scene itself is not on the page.
+- **A picture of the bench can be blank** in Chrome without a window and with its Vulkan path when most of the scene is outside the window. It does not happen with the OpenGL path; it is not a defect of the page.
+- **Comparing two saved runs** is a third option of the tab Compare, not a new tab.
