@@ -40,6 +40,7 @@
         <label class="tb-wide">Control <select data-set="control"><option value="speed">Speed</option><option value="torque">Torque (Manual and Custom modes)</option></select></label>
         <label class="tb-wide">Supply <select data-set="bus"><option value="one_quadrant">Capacitor; the source absorbs nothing</option><option value="stiff">Ideal; it absorbs everything</option></select></label>
         <label class="tb-check"><input type="checkbox" data-set="resistor"> Braking resistor (assumed values)</label>
+        <label class="tb-check"><input type="checkbox" data-set="alignment"> Start by finding the angle (study, not in the firmware)</label>
         <label class="tb-wide">Source voltage (% of nominal) <input type="number" data-set="source" min="90" max="110" step="1"></label>
         <label class="tb-wide">Slow ageing <select data-set="ageing"></select></label>
         <div class="tb-row tb-ageing"><label>Final value <input type="number" data-set="ageing_final" step="any" min="0"></label><label>In (h) <input type="number" data-set="ageing_hours" step="any" min="0.01" max="24"></label></div>

@@ -20,6 +20,7 @@ import yaml
 
 from driveflow.twin import cbridge
 from driveflow.twin.control import limits as lim
+from driveflow.twin.control import startup
 from driveflow.twin.control.foc import design
 from driveflow.twin.plant import thermal
 from driveflow.twin.plant.sensors import SensorConfig, observer_gains
@@ -27,7 +28,7 @@ from driveflow.twin.plant.twin_plant import PERIOD_S, _mtpa_torque
 from driveflow.twin.profile import REPO_ROOT, MotorProfile
 
 CSRC = Path(__file__).resolve().parent / "csrc"
-SOURCES = (*(CSRC / f"testbench_{n}.c" for n in ("run", "boards", "plant")), *cbridge.CORE_SOURCES, *cbridge.WATCH_SOURCES, *cbridge.NN_SOURCES)
+SOURCES = (*(CSRC / f"testbench_{n}.c" for n in ("run", "align", "boards", "plant")), *cbridge.CORE_SOURCES, *cbridge.WATCH_SOURCES, *cbridge.NN_SOURCES)
 HEADERS = (CSRC / "testbench_run.h", CSRC / "testbench_plant.h", CSRC / "testbench_math.h", CSRC / "shim" / "math.h", *cbridge.CORE_HEADERS, *cbridge.WATCH_HEADERS, *cbridge.NN_HEADERS)
 INCLUDES = (CSRC / "shim", CSRC, cbridge.CSRC, cbridge.KIT)
 FLAGS = ("-O3", "-ffp-contract=off")           # the same two in WebAssembly: no fused operation, no fast math
@@ -36,7 +37,8 @@ LOAD_TYPES = {"constant": 0, "opposing": 1, "quadratic": 2, "table": 3}
 FAULTS = ("none", "open_phase", "resistance_asymmetry", "demagnetization", "mechanical_ripple", "current_gain", "current_offset", "encoder_offset")
 AGEING = ("none", "phase_resistance", "magnet", "current_offset")
 COMMANDS = {"power": 1, "run": 2, "stop": 3, "estop": 4, "rearm": 5, "setpoint": 6, "load": 7, "fault": 8, "resistor": 9, "link": 10, "link_rpi": 11}
-PHASES = ("off", "precharge", "ready", "running", "stopping", "tripped", "estop")
+PHASES = ("off", "precharge", "ready", "running", "stopping", "tripped", "estop", "aligning")
+ALIGN_REASONS = ("", *startup.REASONS[1:])
 TOPOLOGIES = {"T1": 1, "T2": 2, "T3": 3}
 D, F, I = ctypes.c_double, ctypes.c_float, ctypes.c_int32
 
@@ -69,7 +71,7 @@ class CSegment(ctypes.Structure):
 
 class CConfig(ctypes.Structure):
     _fields_ = [("plant", CPlant)] + [(n, D) for n in _names("testbench_run.h", "TB_RUN_PARAMS")] + [(n, I) for n in _names("testbench_run.h", "TB_RUN_OPTIONS")] + [
-        ("seed", ctypes.c_uint64), ("segment", CSegment * MAX_SEGMENTS), ("ctrl", cbridge.CParams), ("det", cbridge.CDetCfg), ("net", cbridge.CDetNet)]
+        ("seed", ctypes.c_uint64), ("segment", CSegment * MAX_SEGMENTS), ("ctrl", cbridge.CParams), ("align_ctrl", cbridge.CParams), ("det", cbridge.CDetCfg), ("net", cbridge.CDetNet)]
 
 
 BIN = np.dtype([("lo", "f4"), ("hi", "f4"), ("sum", "f4")])
@@ -99,7 +101,7 @@ def controller(artifact: dict | None, profile: MotorProfile) -> dict:
 
 
 def configure(profile: MotorProfile, artifact: dict | None = None, *, rig_values: dict | None = None, mode: dict | None = None, topology: str = "T1", bus: str | None = None, resistor: bool | None = None,
-              control: str = "speed", noise: bool = True, seed: int = 0, v_source: float | None = None, load_type: str = "opposing", ageing: dict | None = None, start_running: bool = False, plant: dict | None = None, options: dict | None = None) -> CConfig:
+              control: str = "speed", noise: bool = True, seed: int = 0, v_source: float | None = None, load_type: str = "opposing", ageing: dict | None = None, start_running: bool = False, alignment: bool = False, plant: dict | None = None, options: dict | None = None) -> CConfig:
     """Everything a run needs, as the C structure. ``mode`` is an entry of ``modes.py`` (``None``: manual). ``plant``
     and ``options`` override single fields, for the measurements against the Python twin."""
     si, r = profile.si(), rig_values or rig()
@@ -137,10 +139,26 @@ def configure(profile: MotorProfile, artifact: dict | None = None, *, rig_values
     for k, g in enumerate(segments):
         c.segment[k] = CSegment(float(g["duration_s"]), float(g["value"]), float(g["load_nm"]), float(g.get("ramp_s", 0.0)), LOAD_TYPES[g.get("load_type", "opposing")], 0)
     c.ctrl = cbridge.c_params(ctrl)
+    _fill_alignment(c, profile, r["encoder"], alignment)
     if det:
         c.det = cbridge.CDetCfg(*[det[k] for k in ("r_s", "l_d", "l_q", "psi_p", "pole_pairs", "period_s")], (F * 30)(*det["limits"]))
         c.net = cbridge.c_net(det.get("net"))
     return c
+
+
+def _fill_alignment(c: CConfig, profile: MotorProfile, encoder: dict, on: bool) -> None:
+    """The start of ``control/startup.py``, a study that the firmware does not have. Its numbers always travel, so the page
+    can turn it on; its currents and gains belong to the stock motor."""
+    si, cfg, foc = profile.si(), startup.StartupConfig(), design(profile)
+    possible = cfg.current_a <= lim.BRINGUP_FRACTION * si["i_max"] and cfg.search_rad_s <= lim.BRINGUP_FRACTION * si["omega_nominal"]
+    if on and not possible:
+        raise ValueError("the start with alignment was studied only with the stock motor: its current is over 10 % of this one's")
+    _fill(c, {"alignment": int(on), "index_present": 1, "al_index": np.deg2rad(encoder["index_deg"]), "al_current": cfg.current_a, "al_calibrate_s": cfg.calibrate_s, "al_ramp_s": cfg.ramp_s, "al_hold_s": cfg.hold_s, "al_move_s": cfg.move_s, "al_settle_s": cfg.settle_s,
+              "al_window_s": cfg.window_s, "al_damping": cfg.damping_a_s, "al_damping_share": cfg.damping_share, "al_follow": cfg.follow_tol_index_rad, "al_still": cfg.still_rad, "al_speed": cfg.search_rad_s, "al_accel": cfg.search_accel_rad_s2, "al_turns": cfg.search_turns, "al_search_s": cfg.search_s,
+              "al_runaway_speed": cfg.runaway_rad_s, "al_runaway_turns": cfg.runaway_turns, "al_after_s": cfg.after_s})
+    if on:
+        c.plant.theta0 = np.deg2rad(encoder["initial_angle_deg_e"])
+    c.align_ctrl = cbridge.c_params(cbridge.params_values(startup.startup_params(foc, si, cfg), si))
 
 
 def _fill(struct, values: dict) -> None:
@@ -203,7 +221,7 @@ def library():
         f = getattr(lib, name)
         f.argtypes, f.restype = args, res
     want = {1: ctypes.sizeof(CConfig), 2: ctypes.sizeof(CPlant), 3: ctypes.sizeof(CSegment), 4: ctypes.sizeof(cbridge.CParams), 5: ctypes.sizeof(cbridge.CDetNet), 6: CConfig.seed.offset, 7: CConfig.segment.offset, 8: CConfig.ctrl.offset, 9: CConfig.det.offset, 10: CConfig.net.offset,
-            11: BIN.itemsize, 12: EVENT.itemsize, 13: COMMAND.itemsize, 14: len(SIGNALS), 15: ABI, 16: RING}
+            11: BIN.itemsize, 12: EVENT.itemsize, 13: COMMAND.itemsize, 14: len(SIGNALS), 15: ABI, 16: RING, 17: CConfig.align_ctrl.offset}
     bad = {k: (v, lib.tb_sizeof(k)) for k, v in want.items() if lib.tb_sizeof(k) != v}
     if bad:
         raise RuntimeError(f"the ctypes structures do not match the C headers: {bad}")

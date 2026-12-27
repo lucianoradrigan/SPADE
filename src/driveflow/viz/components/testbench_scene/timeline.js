@@ -1,7 +1,7 @@
 // The whole run under the scene: lowest, mean and highest value of one signal, the events, and a cursor that takes the
 // bench back to any instant.
 export const clock = (t) => { const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t - 3600 * h - 60 * m; return `${h}:${String(m).padStart(2, "0")}:${s.toFixed(s % 1 && t < 600 ? 2 : 0).padStart(t < 600 && s % 1 ? 5 : 2, "0")}`; };
-const LEVEL = { trip: "bad", emergency_stop: "bad", fault_injected: "bad", link_cut: "bad", link_lost: "bad", detector_alarm: "warn", resistor_on: "warn", refused: "warn", run: "good", ready: "good", stopped: "good", mode_complete: "good", rearm: "good" };
+const LEVEL = { trip: "bad", emergency_stop: "bad", fault_injected: "bad", link_cut: "bad", link_lost: "bad", detector_alarm: "warn", resistor_on: "warn", refused: "warn", run: "good", ready: "good", stopped: "good", mode_complete: "good", rearm: "good", angle_found: "good", angle_not_found: "bad" };
 
 export function createTimeline(root, style, texts, onSeek) {
   const c = root.querySelector(".tb-line"), g = c.getContext("2d"), pick = root.querySelector(".tb-signal"), S = { o: null, events: [], end: 0, at: null, drag: false, w: 0, h: 0 };
@@ -42,6 +42,8 @@ export function createTimeline(root, style, texts, onSeek) {
     else if (e.event === "segment") more = `: ${texts.segment(e.a)}, cycle ${e.b + 1}`;
     else if (e.event === "setpoint" || e.event === "load") more = `: ${e.a}`;
     else if (e.event === "refused") more = `: ${texts.refused(e.a, e.b)}`;
+    else if (e.event === "angle_found") more = `; its true error is ${e.a.toFixed(1)}° electrical`;
+    else if (e.event === "angle_not_found") more = `: ${texts.align[e.a]}`;
     else if (e.event === "resistor_on") more = ` at ${e.a.toFixed(0)} V`;
     else if (e.event === "link_cut" || e.event === "link_restored") more = `: ${e.a === 1 ? "C2000 to ESP32-S3" : "ESP32-S3 to Raspberry Pi 5"}`;
     return `${clock(e.t_s)}  ${t}${more}`;

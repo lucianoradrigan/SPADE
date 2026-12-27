@@ -54,20 +54,24 @@ def in_browser(jobs: list[dict]) -> tuple[list[dict], str]:
     return r, version
 
 
-def k2_job(art: dict, cond, i: int) -> dict:
-    """10 s with noise; bus with its resistor in the odd ones; the cycle of faults at 5 s."""
+def k2_job(art: dict, cond, i: int, alignment: bool = False) -> dict:
+    """10 s with noise; bus with its resistor in the odd ones; the cycle of faults at 5 s. With ``alignment`` (X1) the bench
+    starts without power, looks for the angle and then runs; the fault comes at 8 s."""
     kind, odd = FAULT_CYCLE[(i // 2) % len(FAULT_CYCLE)], bool(i % 2)
-    c = config_of(art, cond, i, bus="one_quadrant" if odd else "stiff", resistor=odd, load_type="opposing", start_running=True, topology=("T1", "T2", "T3")[i % 3])
+    c = config_of(art, cond, i, bus="one_quadrant" if odd else "stiff", resistor=odd, load_type="opposing", start_running=not alignment, topology=("T1", "T2", "T3")[i % 3])
     at = lambda s: int(round(s / PERIOD_S))
     commands = [[0, engine.COMMANDS["setpoint"], float(cond.omega_ref_rad_s[i]), 0.0, 0.0], [at(cond.t_load_s[i]), engine.COMMANDS["load"], float(cond.load_nm[i]), 1.0, 0.0]]
+    if alignment:
+        c.alignment, commands[1][0] = 1, at(7)
+        commands += [[0, engine.COMMANDS["power"], 1.0, 0.0, 0.0], [at(1.5), engine.COMMANDS["run"], 0.0, 0.0, 0.0]]
     if kind:
-        commands.append([at(5), engine.COMMANDS["fault"], float(engine.FAULTS.index(kind)), randomize.config()["fault_severity"][kind]["severity"], float(i % 3)])
+        commands.append([at(8 if alignment else 5), engine.COMMANDS["fault"], float(engine.FAULTS.index(kind)), randomize.config()["fault_severity"][kind]["severity"], float(i % 3)])
     return {"config": engine.config_bytes(c), "commands": sorted(commands), "periods": at(SECONDS), "fault": kind or "none", "_c": c}
 
 
 def k2(n: int = 20) -> tuple[dict, str]:
     art, cond = foc(), randomize.conditions("validation", range(n))
-    jobs, rows = [k2_job(art, cond, i) for i in range(n)], []
+    jobs, rows = [k2_job(art, cond, i) for i in range(n)] + [k2_job(art, cond, i, True) for i in range(n // 2)], []
     configs = [j.pop("_c") for j in jobs]
     got, version = in_browser(jobs)
     for i, (j, c, g) in enumerate(zip(jobs, configs, got)):
@@ -76,7 +80,7 @@ def k2(n: int = 20) -> tuple[dict, str]:
             b.schedule(*m)
         b.run_periods(j["periods"])
         mine, theirs = np.frombuffer(b.state(), np.uint8), np.frombuffer(base64.b64decode(g["state"]), np.uint8)
-        rows.append({"index": i, "fault": j["fault"], "phase": b.phase, "bytes": len(mine), "different_bytes": int((mine != theirs).sum()) if len(mine) == len(theirs) else -1, "hash": b.hash(), "same_hash": b.hash() == g["hash"]})
+        rows.append({"index": i % n, "alignment": bool(c.alignment), "angle_known": bool(b.read()["angle_known"]), "fault": j["fault"], "phase": b.phase, "bytes": len(mine), "different_bytes": int((mine != theirs).sum()) if len(mine) == len(theirs) else -1, "hash": b.hash(), "same_hash": b.hash() == g["hash"]})
     return {"rows": rows, "same": sum(r["different_bytes"] == 0 and r["same_hash"] for r in rows), "pass": all(r["different_bytes"] == 0 and r["same_hash"] for r in rows)}, version
 
 
@@ -98,7 +102,7 @@ def table(r: dict) -> str:
 | K2 | {a['same']} of {len(a['rows'])} conditions with the same {a['rows'][0]['bytes']} bytes of state after {SECONDS:g} s | {len(a['rows'])} of {len(a['rows'])} | {common.verdict(a['pass'])} |
 | K7, browser | {b['times_real']:.0f} times real time; 1 h of motor in {b['wall_s'] * 3600 / b['simulated_s']:.1f} s, with a machine load of {b['machine_load']:.0f} on {b['cores']} cores | 50 times; 60 s | {common.verdict(b['pass'])} |
 
-Chrome {b['browser']}, in a Web Worker, with the committed `testbench.wasm` ({WASM.stat().st_size} bytes, SHA-256 {r['wasm_sha256'][:12]}…). K2 has noise, the three topologies and the cycle of faults at 5 s; {sum(x['phase'] == 'tripped' for x in a['rows'])} of its runs end tripped, as they should. The state is compared byte by byte without the one pointer of the controller."""
+Chrome {b['browser']}, in a Web Worker, with the committed `testbench.wasm` ({WASM.stat().st_size} bytes, SHA-256 {r['wasm_sha256'][:12]}…). K2 has noise, the three topologies and the cycle of faults at 5 s; {sum(x['alignment'] for x in a['rows'])} of its conditions are repeated with the start with alignment of X1 ({sum(x['angle_known'] for x in a['rows'])} find the angle); {sum(x['phase'] == 'tripped' for x in a['rows'])} of its runs end tripped, as they should. The state is compared byte by byte without the one pointer of the controller."""
 
 
 def main() -> None:

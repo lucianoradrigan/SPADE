@@ -80,7 +80,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
     const h = share(v.t_housing, cfg.heat.housing); for (const [m, c] of tint) m.color.copy(c).lerp(h < 0.5 ? warm : hot, 0.75 * h);
     const r = share(v.t_resistor, cfg.heat.resistor); glow(element, r > 0, "#ff5a1f", 2.5 * r);
     const running = v.phase === 3 || v.phase === 4, stopped = v.phase === 5 || v.phase === 6, powered = v.phase !== 0;
-    glow(lamp.green, running, "#2fe07a"); glow(lamp.amber, v.phase === 1 || v.phase === 2 || look.linkLost, "#ffb43a", 1.6); glow(lamp.red, stopped, "#ff4030");
+    glow(lamp.green, running, "#2fe07a"); glow(lamp.amber, v.phase === 1 || v.phase === 2 || v.phase === 7 || look.linkLost, "#ffb43a", 1.6); glow(lamp.red, stopped, "#ff4030");
     glow(lamp.run, running, "#4fe08a"); glow(lamp.fault, stopped, "#f0604c"); glow(lamp.power, powered, "#dfe9ee");
     glow(lamp.c2000, powered && Math.floor(v.runs_c2000 / 2500) % 2 === 0, "#ff5a45", 3); glow(lamp.c2000_fault, v.phase === 5, "#ff3020", 3); glow(lamp.esp32s3, powered && v.topology > 1 && Math.floor(v.runs_reference / 250) % 2 === 0, "#5aa0ff", 3);
     for (const [name, key] of Object.entries(LINKS)) { const used = v.topology >= (name === "link_esp32_rpi" ? 3 : 2), up = used && v[key] > 0.5, m = cables[name].material; m.color.set(up ? cfg.cables[name].color : used ? "#5a1f1a" : "#4d555b"); m.emissive.set(cfg.cables[name].color); m.emissiveIntensity = up && powered ? 0.5 : 0; }

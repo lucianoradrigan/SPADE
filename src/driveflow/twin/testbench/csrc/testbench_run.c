@@ -153,6 +153,7 @@ static void apply(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l, const tb_comman
     case TB_CMD_POWER:
         if (m->a != 0.0 && s->phase == TB_PHASE_OFF) {
             s->phase = TB_PHASE_PRECHARGE;
+            tb_align_power(c, &s->align, &s->plant);
             event(l, s, dt, 1, 0.0, 0.0);
         } else if (m->a == 0.0 && s->phase != TB_PHASE_OFF) {
             s->phase = TB_PHASE_OFF;
@@ -162,14 +163,24 @@ static void apply(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l, const tb_comman
         }
         break;
     case TB_CMD_RUN: /* only with the bus charged and, after a trip or a stop button, with the rearm done */
-        if (s->phase == TB_PHASE_READY)
-            start(c, s, l);
-        else
+        if (s->phase != TB_PHASE_READY) {
             refused = 1;
+        } else if (c->alignment != 0 && s->align.known == 0) {
+            spade_ctrl_init(&s->ctrl, &c->align_ctrl);
+            s->trips = s->first_trip = s->link_warned = 0;
+            tb_align_begin(&s->align);
+            s->phase = TB_PHASE_ALIGNING;
+            event(l, s, dt, 25, 0.0, 0.0);
+        } else {
+            start(c, s, l);
+        }
         break;
     case TB_CMD_STOP:
         if (s->phase == TB_PHASE_RUNNING) {
             stop(c, s);
+            event(l, s, dt, 4, 0.0, 0.0);
+        } else if (s->phase == TB_PHASE_ALIGNING) { /* 20 A and 5 rad/s at most: the output opens */
+            s->phase = TB_PHASE_READY;
             event(l, s, dt, 4, 0.0, 0.0);
         } else {
             refused = 1;
@@ -241,7 +252,7 @@ static void mode(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l)
 
     if (s->phase != TB_PHASE_RUNNING) {
         s->target = 0.0;                    /* the load does not vanish when the drive stops */
-        if (s->phase == TB_PHASE_READY || s->phase == TB_PHASE_OFF || s->phase == TB_PHASE_PRECHARGE)
+        if (s->phase == TB_PHASE_READY || s->phase == TB_PHASE_OFF || s->phase == TB_PHASE_PRECHARGE || s->phase == TB_PHASE_ALIGNING)
             s->load_target = c->manual != 0 ? s->load_from : 0.0;
         s->steady_for = 0;
         return;
@@ -348,10 +359,20 @@ static void period(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l, const tb_log_t
     watch(c, s, l, watched);
     s->out.duty_a = s->out.duty_b = s->out.duty_c = 0.5f;
     s->out.enable = 0U;
-    if (s->phase == TB_PHASE_RUNNING || s->phase == TB_PHASE_STOPPING) {
+    if (c->alignment != 0 && s->phase != TB_PHASE_OFF)
+        tb_align_encoder(c, &s->align, p);
+    s->ctrl.p = s->phase == TB_PHASE_ALIGNING ? &c->align_ctrl : &c->ctrl;
+    if (s->phase == TB_PHASE_RUNNING || s->phase == TB_PHASE_STOPPING || s->phase == TB_PHASE_ALIGNING) {
         s->meas.flags = flags;
         s->runs_ctrl += 1;
-        if (c->torque_control != 0 && s->phase == TB_PHASE_RUNNING) {
+        if (s->align.known != 0) { /* from here on, the angle of the counter and the currents without their offset */
+            s->align.used = tb_wrap(s->align.turned + s->align.zero);
+            s->meas.theta_e = (float)s->align.used;
+            tb_align_currents(&s->align, &s->meas, p);
+        }
+        if (s->phase == TB_PHASE_ALIGNING) {
+            tb_align_step(c, &s->align, &s->ctrl, &s->meas, p, &s->out);
+        } else if (c->torque_control != 0 && s->phase == TB_PHASE_RUNNING) {
             float i_d, i_q;
 
             torque_references(&c->ctrl, tb_clip((double)reference, -c->torque_limit, c->torque_limit), &i_d, &i_q);
@@ -371,7 +392,16 @@ static void period(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l, const tb_log_t
             s->link_warned = 1;
             event(l, s, dt, 14, p->omega, 0.0);
         }
-        if (gates == 0) {
+        if (s->phase == TB_PHASE_ALIGNING && s->trips == 0) {
+            if (s->align.stage == TB_ALIGN_FAILED) { /* it says so, and the drive does not start */
+                gates = 0;
+                s->phase = TB_PHASE_READY;
+                event(l, s, dt, 27, (double)s->align.reason, p->omega);
+            } else if (s->align.stage == TB_ALIGN_DONE) {
+                event(l, s, dt, 26, tb_wrap(s->align.used - p->theta) * (180.0 / TB_PI), p->turns);
+                start(c, s, l);
+            }
+        } else if (gates == 0) {
             s->phase = TB_PHASE_TRIPPED;
             event(l, s, dt, 7, (double)s->trips, p->omega);
         } else if (s->phase == TB_PHASE_STOPPING) {
@@ -441,6 +471,7 @@ TB_API(tb_sizeof) int32_t tb_sizeof(int32_t what)
     case 8: return (int32_t)__builtin_offsetof(tb_cfg_t, ctrl);
     case 9: return (int32_t)__builtin_offsetof(tb_cfg_t, det);
     case 10: return (int32_t)__builtin_offsetof(tb_cfg_t, net);
+    case 17: return (int32_t)__builtin_offsetof(tb_cfg_t, align_ctrl);
     case 11: return (int32_t)sizeof(tb_bin_t);
     case 12: return (int32_t)sizeof(tb_event_t);
     case 13: return (int32_t)sizeof(tb_command_t);
@@ -569,6 +600,14 @@ TB_API(tb_review) int32_t tb_review(tb_sim_t *m, int32_t n)
 }
 
 /* ---- reading ---- */
+/* The angle the controller will receive for the present measurement: the counter with its zero, the field, or the absolute angle. */
+static double angle_used(const tb_state_t *s)
+{
+    if (s->align.known != 0 || s->align.stage == TB_ALIGN_SEARCH || s->align.stage == TB_ALIGN_FOUND)
+        return tb_wrap(s->align.turned + s->align.zero + tb_wrap(s->plant.meas_theta - s->align.last_theta));
+    return s->phase == TB_PHASE_ALIGNING ? s->align.used : s->plant.meas_theta;
+}
+
 #define BOARD(n) (double)s->boards.n
 #define TB_READ(X)                                                                                                \
     X(t, s->k * m->cfg.plant.dt) X(k, s->k) X(phase, s->phase) X(omega, p->omega) X(reference, s->reference)      \
@@ -595,7 +634,9 @@ TB_API(tb_review) int32_t tb_review(tb_sim_t *m, int32_t n)
     X(det_state, BOARD(det_state)) X(score, BOARD(score)) X(thresholds, BOARD(thresholds))                        \
     X(from_network, BOARD(from_network)) X(det_alarm, BOARD(det_alarm)) X(windows_scored, BOARD(windows_scored))    \
     X(windows_over, BOARD(windows_over)) X(ctrl_count, s->ctrl.count)          \
-    X(runs_ctrl, s->runs_ctrl)
+    X(runs_ctrl, s->runs_ctrl)                                                                                    \
+    X(theta_used, angle_used(s)) X(angle_known, s->align.known)             \
+    X(align_stage, s->align.stage) X(align_reason, s->align.reason)
 
 TB_API(tb_read) int32_t tb_read(tb_sim_t *m, int32_t review, double *out)
 {

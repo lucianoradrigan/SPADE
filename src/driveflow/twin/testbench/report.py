@@ -34,6 +34,10 @@ def event_text(e: dict) -> str:
         return f"segment {int(a) + 1}, cycle {int(e['b']) + 1}"
     if e["event"] in ("setpoint", "load"):
         return f"{name} {a:g}"
+    if e["event"] == "angle_found":
+        return f"angle found; its true error is {a:.1f}° electrical"
+    if e["event"] == "angle_not_found":
+        return f"angle not found: {engine.ALIGN_REASONS[int(a)]}"
     if e["event"] == "refused":
         return f"refused: {COMMAND_NAMES.get(int(a), int(a))} while {engine.PHASES[int(e['b'])]}"
     return name
@@ -69,7 +73,7 @@ def markdown(r: dict, title: str = "Test bench run", checked: str = "not checked
     e, m, ageing = v["energy_j"], modes.get(s["mode"]), s["ageing"]
     conditions = [("Mode", m["title"]), ("Length", f"{hms(v['seconds'])} (h:mm:ss)"), ("Boards", s["topology"]), ("Control", s["control"]), ("Supply", "a capacitor, and a source that absorbs nothing" if s["bus"] == "one_quadrant" else "ideal: it absorbs the braking energy"),
                   ("Braking resistor", "connected" if s["resistor"] and s["bus"] == "one_quadrant" else "not used"), ("Source voltage", f"{100 * s['source']:.0f} % of nominal"), ("Slow ageing", "none" if ageing["kind"] == "none" else f"{ageing['kind'].replace('_', ' ')} to {ageing['final']:g} in {ageing['hours']:g} h ({modes.AGEING_NOTE})"),
-                  ("Noise of the sensors", f"seed {s['seed']}" if s["noise"] else "off"), ("State at the end", v["phase"])]
+                  ("Noise of the sensors", f"seed {s['seed']}" if s["noise"] else "off"), ("Start", "it aligns and searches the index: a study, not in the firmware" if s.get("alignment") else "the absolute angle is assumed known"), ("State at the end", v["phase"])]
     results = [("Highest and lowest speed", f"{_value(v['speed_max_rad_s'], 'rad/s')}, {_value(v['speed_min_rad_s'], 'rad/s')}"), ("Highest current", _value(v["current_peak_a"], "A")), ("Highest torque", _value(v["torque_peak_nm"], "N·m")), ("Highest bus voltage", _value(v["bus_max_v"], "V")),
                ("Highest winding temperature, uncalibrated", _value(v["winding_max_c"], "°C")), ("Highest housing temperature, uncalibrated", _value(v["housing_max_c"], "°C")), ("Highest resistor temperature, assumed", _value(v["resistor_max_c"], "°C")),
                ("Energy from the source", _value(e["source"] * WH, "Wh")), ("Energy returned by braking", _value(e["returned"] * WH, "Wh")), ("Energy burnt in the resistor", _value(e["resistor"] * WH, "Wh")), ("Copper losses", _value(e["copper"] * WH, "Wh")), ("Energy taken by the load", _value(e["load"] * WH, "Wh")),
