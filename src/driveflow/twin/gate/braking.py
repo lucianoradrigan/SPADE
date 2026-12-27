@@ -27,14 +27,16 @@ def running(partition: str = "validation", index=None, load: bool = True, inerti
     return c
 
 
-def episode(profile, values: dict, c: Conditions, options: TwinOptions, observe_s: float, link: bool, coast: bool = False) -> dict:
+def episode(profile, values: dict, c: Conditions, options: TwinOptions, observe_s: float, link: bool, coast: bool = False, plant_class=TwinPlant) -> dict:
     """``link``: the messages stop at 0.1 s. Otherwise the reference goes to zero there. ``coast``: the
-    output is cut at once, as a comparison. Ends early when every output is off."""
+    output is cut at once, as a comparison. Ends early when every output is off. ``plant_class`` may be
+    a :class:`TwinPlant` with another load."""
     n, on = c.n_env, int(round(EVENT_S / PERIOD_S))
-    plant, core = TwinPlant(options), cbridge.CoreBatch(values, n)
+    plant, core = plant_class(options), cbridge.CoreBatch(values, n)
     out = plant.reset(profile, c)
     off, stop, energy, back = np.full(n, -1), np.full(n, -1), np.zeros(n), np.zeros(n)
-    peak_v, peak_i, omega_off = np.zeros(n), np.zeros(n), np.full(n, np.nan)
+    peak_v, peak_i, omega_off, reverse = np.zeros(n), np.zeros(n), np.full(n, np.nan), np.zeros(n)
+    way = np.sign(c.omega_ref_rad_s)
     last_message = on - MESSAGE_PERIODS
     for k in range(on + int(round(observe_s / PERIOD_S))):
         flags = (cbridge.FLAG_LINK_USED | (cbridge.FLAG_LINK_FRESH if k <= last_message and k % MESSAGE_PERIODS == 0 else 0)) if link else 0
@@ -51,13 +53,14 @@ def episode(profile, values: dict, c: Conditions, options: TwinOptions, observe_
             # electrical power into the motor; the energy it returned is the largest net amount
             energy += 1.5 * PERIOD_S * (t.u_ab_v * 0.5 * (_ab(before) + _ab(t))).sum(1)
             back = np.maximum(back, -energy)
+            reverse = np.maximum(reverse, -way * t.omega_rad_s)
             peak_v, peak_i = np.maximum(peak_v, t.v_dc_v), np.maximum(peak_i, np.hypot(t.i_d_a, t.i_q_a))
         stop[(np.abs(t.omega_rad_s) < values["limits"]["omega_stop"]) & (stop < 0) & (k >= last_message)] = k
         if link and not coast and (off >= 0).all():
             break
     trips = core.field("trips")
     seconds = lambda v: np.where(v >= 0, (v - last_message) * PERIOD_S, np.nan)
-    return {"off_s": seconds(off), "stop_s": seconds(stop), "returned_j": back, "peak_v": peak_v, "peak_a": peak_i, "omega_at_cut": omega_off, "trips": trips}
+    return {"off_s": seconds(off), "stop_s": seconds(stop), "returned_j": back, "peak_v": peak_v, "peak_a": peak_i, "omega_at_cut": omega_off, "reverse_rad_s": reverse, "trips": trips}
 
 
 def _ab(t):
