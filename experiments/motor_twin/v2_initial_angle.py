@@ -123,8 +123,8 @@ def check():
     (HEAVY / "check.json").write_text(json.dumps({f"{s * ADMISSIBLE_DEG:+g}": {k: {"value": float(e["value"]), "pass": bool(e["pass"])} for k, e in sweep.evaluate(r, c, lim).items() if k[0] == "E"} for s, r in out.items()}) + "\n", encoding="utf-8")
 
 
-def _case(name: str) -> dict:
-    parts = [np.load(HEAVY / f"{name.replace(' ', '_').replace(',', '')}_{k}.npz") for k in range(0, 1000 if name in MAIN else 250, 125)]
+def _case(name: str, folder=HEAVY) -> dict:
+    parts = [np.load(folder / f"{name.replace(' ', '_').replace(',', '')}_{k}.npz") for k in range(0, 1000 if name in MAIN else 250, 125)]
     return {k: np.concatenate([p[k] for p in parts]) for k in parts[0].files}
 
 
@@ -158,11 +158,24 @@ def report():
             out.append(f"| {names[load]} | {100 * lo:.0f}–{100 * hi:.0f} % | " + " | ".join(cell) + " |")
         return out
 
+    def highest(load, m):
+        share, best = np.abs(data[load]["load_nm"]) / bringup_torque(FOC), 0.0
+        for hi in edges[1:]:
+            k = share < hi
+            done, e = data[load][f"{m}_reason"][k] == 0, np.abs(data[load][f"{m}_error"][k])
+            if done.mean() < 0.99 or (e[done] > ADMISSIBLE_DEG).any():
+                break
+            best = hi
+        return f"{100 * best:.0f} % ({best * bringup_torque(FOC):.1f} N·m)" if best else "none of the levels"
+
+    first = {n: {m: verdict(_case(n, HEAVY / "first"), m) for m in ("align", "index")} for n in LOADS}
+    over = int((_case("none", HEAVY / "first")["index_peak_a"] > CURRENT_A).sum())
+    old = lambda load, m: (lambda s: f"| {names[load]} | `{m}` | {s['completed']} | {s['silent']} | {deg(s['error_deg_worst'])} | {s['peak_a']:.1f} A | {common.verdict(s['pass'])} |")(first[load][m])
     missing = {n: v[n]["index"] for n in ("none, no index", "friction, no index")}
     stops = {n: s["completed"] == 0 and s["inside_limits"] for n, s in missing.items()}
     why = lambda s: ", ".join(f"{k} {n}" for k, n in s["reasons"].items() if n) or "—"
     extra = lambda n: (lambda s: f"| {n} | {s['completed']} of {s['n']} | {s['silent']} | {deg(s['error_deg_worst'])} | {s['peak_a']:.1f} A | {why(s)} |")(v[n]["align"])
-    body = f"""Definition: [`criteria.md`](criteria.md), section 5.9, committed before measuring. 1,000 machines of the new partition `startup` (seeds 64000–64999) per load. Python only: **the firmware has none of this**, and `G4-alignment` stays `not_executed`. What it means for the firmware: [`motor_twin_initial_angle.md`](../../motor_twin_initial_angle.md).
+    body = f"""Definition: [`criteria.md`](criteria.md), sections 5.9 and 5.10, committed before measuring. 1,000 machines of the new partition `startup_b` (seeds 65000–65999) per load. **This is the second version of the sequence**; the first one is at the end. Python only: **the firmware has none of this**, and `G4-alignment` stays `not_executed`. What it means for the firmware: [`motor_twin_initial_angle.md`](../../motor_twin_initial_angle.md).
 
 `align`: a field turns the rotor to a known angle. `index`: the same, then a slow turn until the index. Loads up to 50 % of the bring-up torque (3.7 N·m).
 
@@ -188,11 +201,13 @@ Without load, `align` turns the shaft backwards by more than 5° mechanical in {
 |---|---|---|---|---|---|
 {chr(10).join(level("friction") + level("constant"))}
 
+Highest load level, starting from zero, under which a method still finishes in ≥ 99 % with no error over 5°: {'; '.join(f"{names[n]}, `{m}`: **{highest(n, m)}**" for n in ("friction", "constant") for m in ("align", "index"))}.
+
 ## If the index does not appear
 
-| Load | Says it has finished | Longest search and stop | Why it stopped | Result |
+| Load | Says it has finished | Longest attempt; furthest turn of the shaft, alignment included | Why it stopped | Result |
 |---|---|---|---|---|
-{chr(10).join(f"| {n.split(',')[0]} | {s['completed']} of 1,000 | {s['time_s']:.2f} s, {np.rad2deg(s['travel']) / 360:.2f} turns | {why(s)} | {common.verdict(stops[n])} |" for n, s in missing.items())}
+{chr(10).join(f"| {n.split(',')[0]} | {s['completed']} of 1,000 | {s['time_s']:.2f} s; {np.rad2deg(s['travel']) / 360:.2f} turns | {why(s)} | {common.verdict(stops[n])} |" for n, s in missing.items())}
 
 ## What the sequence needs (first 250 seeds, without load, method `align`)
 
@@ -208,8 +223,16 @@ E1–E5 of the designed FOC on the 1,000 `validation` conditions with that error
 |---|{'---|' * len(five['+5'])}
 {chr(10).join(f"| {a}° | " + " | ".join(f"{e['value']:.4g}: {common.verdict(e['pass'])}" for e in r.values()) + " |" for a, r in five.items())}
 
+## The first version of the sequence, seeds 64000–64999
+
+It failed the current limit: {over} of 1,000 machines without load went over 24 A. The noise of the current sensors passed through too high a gain. The second version halves the current gains and changes nothing else.
+
+| Load | Method | Finished, of 1,000 | Over 5° | Worst error | True current | Verdict |
+|---|---|---|---|---|---|---|
+{chr(10).join(old(n, m) for n in LOADS for m in ("align", "index"))}
+
 **Not covered:** cogging torque, a compliant shaft, a noisy index, a wrong phase order, the C core, a real motor."""
-    common.write("v2_initial_angle", "V2 — the initial angle with an incremental encoder", {"seeds": [64000, 64999], "cases": v, "missing_index_stops": stops, "check_5_deg": five}, body, "python -m experiments.motor_twin.v2_initial_angle report")
+    common.write("v2_initial_angle", "V2 — the initial angle with an incremental encoder", {"seeds": [65000, 65999], "cases": v, "first_version": first, "missing_index_stops": stops, "check_5_deg": five}, body, "python -m experiments.motor_twin.v2_initial_angle report")
 
 
 if __name__ == "__main__":
