@@ -1,0 +1,99 @@
+{
+ "schema": "spade.motor_twin.artifact/2",
+ "id": "foc-retuned-f5d824eafe92",
+ "name": "foc-retuned",
+ "status": "candidate",
+ "label": "SIMULATED",
+ "created_utc": "2026-12-27T00:47:09+00:00",
+ "commit": "acfb53b",
+ "profile": {
+  "id": "spade_pmsm_stock",
+  "status": "SIMULATED",
+  "sha256": "58cda6c2e68653370ec36c0afe3ab42c23240ce1fe00f3107e3cef46f430814d"
+ },
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
+ "files": {
+  "params.json": "f5d824eafe921284bffd26194f8567a247ec64ace8df25561a06321befaa375d",
+  "profile.yaml": "aa018c908a49ad2f8e5984f003f5f5fc4d9cc056d1a07a9203d42a49c9bc0274",
+  "spade_params.c": "40964f45f8c76aec46705f737102819eb6dc73e74eaab5cf35549784df012610",
+  "spade_params.h": "22dffb9600f23633afab89ce1175eed380d7ce466d398173862a8843b2bccdad",
+  "spade_dnet_table.c": "74e466a4e6e07dc6183c7526b72dc8de6b5ff5bbef022d6c2f746cce6a7fe949",
+  "spade_dnet_table.h": "7fb14d4c1056ed9c8abe4b078c26ccf859dd62f7f169b7a6a4080fdda86dfc46"
+ },
+ "controller": {
+  "kind": "foc",
+  "period_s": 0.0001,
+  "speed_divider": 10,
+  "macs": 0,
+  "residual_limit_frac_v_max": 0.0,
+  "inputs": [],
+  "in_scale": [],
+  "weights_sha256": null
+ },
+ "limits": {
+  "i_trip": 312.0,
+  "v_dc_max": 396.0,
+  "v_dc_min": 264.0,
+  "omega_trip": 418.87902047863906,
+  "temp_trip": 155.0,
+  "i_sum_trip": 50.0,
+  "omega_ref_max": 314.1592653589793,
+  "frozen_omega_min": 5.0,
+  "open_i_min": 40.0,
+  "open_ratio": 0.2,
+  "omega_stop": 2.0,
+  "ramp_step": 0.0904043468587989,
+  "v_brake_lo": 372.9,
+  "v_brake_hi": 389.4,
+  "frozen_periods": 100,
+  "link_periods": 200,
+  "ramp_periods": 6950,
+  "safe_state_asc": 0,
+  "bringup_periods": 100000,
+  "bringup_omega_max": 31.415926535897935,
+  "bringup_t_max": 7.422977751795781,
+  "bringup_v_frac": 0.1
+ },
+ "detector": {
+  "fitted": true,
+  "kind": "network",
+  "macs": 1584,
+  "f1": {
+   "source": "docs/audit/motor_twin/mt7_f1.json",
+   "partition": "faults_test",
+   "pass": true,
+   "false_alarm": {
+    "k": 52,
+    "n": 8000,
+    "rate": 0.0065,
+    "low": 0.00496048066883965,
+    "high": 0.008513231852243832
+   },
+   "worst_fault": "resistance_asymmetry",
+   "worst_detection": {
+    "k": 131,
+    "n": 142,
+    "rate": 0.9225352112676056,
+    "low": 0.8666147313739987,
+    "high": 0.9561965660477516
+   }
+  }
+ },
+ "build_mode": "DRY_RUN",
+ "metrics": {
+  "r1": null,
+  "r1_pass": null
+ },
+ "training": {
+  "method": "bayesian_optimization, peak and parity as hard constraints",
+  "criteria": "docs/audit/motor_twin/criteria.md, section 5.3",
+  "multipliers": [
+   1.483147396256445,
+   0.802380981261719,
+   0.6682640524926005,
+   0.9224808062002351,
+   3.7502571269425458
+  ]
+ },
+ "manifest_sha256": "f062c636916d7bf6f6c5603ac0394aea4659b8dcaf0bacc1bbf3d5d8dfa7a12a"
+}

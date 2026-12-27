@@ -1,8 +1,10 @@
 # T3 — the FOC tuned again
 
-**SIMULATED.** Command: `python -m experiments.motor_twin.t3_retune report` · code at `7b99f2d+uncommitted` · data: [`t3_retune.json`](t3_retune.json)
+**SIMULATED.** Command: `python -m experiments.motor_twin.t3_retune report` · code at `acfb53b+uncommitted` · data: [`t3_retune.json`](t3_retune.json)
 
 54 evaluations of 1,000 `tuning` conditions; 9 feasible, 6 of them better than the designed FOC. In 2 of them the protections of the C core tripped a healthy motor, so there is no parity: they are not feasible. Ratios: 1 = designed FOC, lower is better. The peak limit of the search is 264 A.
+
+The run stopped once, at the 14th point: the code did not expect a candidate that trips the protections. It was corrected and continued from the 13 stored points, with the same criteria, seed and bounds; the first point was measured again and gave the same numbers.
 
 ## The two given points
 

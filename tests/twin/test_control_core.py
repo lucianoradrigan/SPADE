@@ -199,7 +199,7 @@ def test_the_default_build_never_enables_the_gates():
 def test_core_sources_follow_the_portability_rules():
     import re
 
-    for path in (*cbridge.CORE_SOURCES, *cbridge.CORE_HEADERS):
+    for path in (*cbridge.CORE_SOURCES, *cbridge.CORE_HEADERS, *cbridge.WATCH_SOURCES, *cbridge.WATCH_HEADERS):
         text = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
         assert not re.search(r"\b(uint8_t|int8_t|double|malloc|free|printf|stdio)\b", text), path.name
         assert not re.search(r"^static (?!const)[\w ]+\w+\s*(=|;|\[)", text, flags=re.M), f"{path.name}: mutable global"

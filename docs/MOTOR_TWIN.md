@@ -104,8 +104,9 @@ An artifact is a folder with the numbers, the generated C tables, the profile an
 
 **Residual detector.** It compares the machine with its own healthy reference at a constant point, in windows of 100 ms. Its output is an *AI SUGGESTION — REQUIRES VERIFICATION* and never trips the drive. Without a healthy reference it says nothing. Results on 2,000 simulated episodes: [`mt7_f1.md`](audit/motor_twin/mt7_f1.md).
 
-- **What is exported and shown on the page is the version with fixed thresholds. It does not meet F1:** it finds 50.7 % of the resistance asymmetries (+50 % in one phase); the other six faults are above 95 %.
-- **The network version (1,584 MAC) meets F1**, by a small margin (92.3 % for that fault), and exists only in Python: it is not in the C core.
+- **What answers is a small network (1,584 MAC, float32 C)**, on the ESP32-S3 every 100 ms and on the PC. The C2000 runs only the accumulator. On the same windows C and Python differ by at most 1.9e-06 in the score and never in the alarm ([`t4_detector_net.md`](audit/motor_twin/t4_detector_net.md)).
+- **It meets F1 by a small margin.** Its weakest fault is the resistance asymmetry (+50 % in one phase): 92.3 % detected, with a 95 % interval of 86.7 to 95.6 %. The limit is 90 %, so the lower end is below it.
+- **The fixed thresholds are the backup.** They answer when the artifact has no network or when it gives no finite number. They do not meet F1: they find 50.7 % of those asymmetries.
 - Both were measured with the designed FOC and at a constant operating point.
 
 ## 7. Boards
@@ -135,13 +136,18 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 **SPADE has no path to do it today.** `RUN` does not exist in the code. `SAFE_BRINGUP` does not compile without an approval file, which no part of SPADE writes. These are the conditions that must be met first, by people present at the bench:
 
 1. The motor is defined: a profile with status `BENCH`, measured parameters and no `assumed` electrical value.
-2. The power stage is defined, and `board_map.h` was reviewed against its real schematic.
-3. The worst time of the control step was measured on the board (criterion M3).
-4. The hardware trip (comparator to trip zone) was tested with the motor disconnected. The software protections are not enough.
-5. The supply is defined: whether it absorbs energy, and the bus capacitance. If it does not absorb, there is a braking resistor (S-27).
-6. The safe state after a trip was checked for that motor. Coasting is safe only if the back-EMF at top speed stays under the bus voltage; the active short circuit has its own current.
-7. There is a limited supply, an emergency stop within reach and a guard on the shaft.
-8. The approval file was written by the responsible person, by hand, for that artifact and that profile.
+2. The sensors are defined in [`sensors.yaml`](../configs/motor_twin/bench/sensors.yaml), which is a template today:
+   - phase current, voltage and a triaxial accelerometer are declared, without model, range, bandwidth or channel;
+   - **rotor position is not declared, and the FOC does not work without it.** SPADE has no sensorless estimator;
+   - **winding temperature is not declared: the overtemperature protection is not available.** The core is told so with a flag; no constant takes its place;
+   - it is not stated whether the voltage is the one of the bus, which is mandatory.
+3. The power stage is defined, and `board_map.h` was reviewed against its real schematic.
+4. The worst time of the control step was measured on the board (criterion M3).
+5. The hardware trip (comparator to trip zone) was tested with the motor disconnected. The software protections are not enough.
+6. The supply is defined: whether it absorbs energy, and the bus capacitance. If it does not absorb, there is a braking resistor (S-27).
+7. The safe state after a trip was checked for that motor. Coasting is safe only if the back-EMF at top speed stays under the bus voltage; the active short circuit has its own current.
+8. There is a limited supply, an emergency stop within reach and a guard on the shaft.
+9. The approval file was written by the responsible person, by hand, for that artifact and that profile.
 
 ## 10. Limits
 
@@ -153,4 +159,5 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 - The delays and losses of the links between boards are assumed: no wiring exists.
 - QEMU runs the real ESP32-S3 binary, but it does not reproduce the chip's timing: no latency comes from it.
 - The exported PLECS template was not executed in PLECS.
+- Vibration is not modelled. [`motor_twin_vibration_plan.md`](motor_twin_vibration_plan.md) is a design, not a detector.
 - The 3D scene replays a stored run with generic models; it defines no parameter.

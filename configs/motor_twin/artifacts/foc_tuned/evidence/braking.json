@@ -1,11 +1,11 @@
 {
  "evidence": "braking",
  "label": "SIMULATED",
- "artifact": "foc-tuned-1b1a03d0940e",
+ "artifact": "foc-tuned-476c674cecc1",
  "controller_sha256": "63ccefea2086c7242ccab647fd5af748a73276264d26032f716ea6f965f3276a",
- "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
- "commit": "922f010",
- "written_utc": "2026-12-26T22:44:40+00:00",
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
+ "commit": "ace850d",
+ "written_utc": "2026-12-26T23:35:45+00:00",
  "command": "python -m driveflow.twin gate --measure",
  "B1": {
   "cells": [
@@ -16,7 +16,7 @@
     "limit_s": 0.7150000000000001,
     "worst_s": 0.7150000000000001,
     "late": 0,
-    "cut_by_time": 547,
+    "cut_by_time": 545,
     "speed_at_cut_max_rad_s": 275.2633959540392,
     "returned_j_max": 26210.88556735741,
     "other_trips": {
@@ -30,7 +30,7 @@
     "limit_s": 0.7150000000000001,
     "worst_s": 0.7150000000000001,
     "late": 0,
-    "cut_by_time": 689,
+    "cut_by_time": 683,
     "speed_at_cut_max_rad_s": 275.57891458402867,
     "returned_j_max": 27368.55458717344,
     "other_trips": {
@@ -44,7 +44,7 @@
     "limit_s": 0.7150000000000001,
     "worst_s": 0.3962,
     "late": 0,
-    "cut_by_time": 17,
+    "cut_by_time": 0,
     "speed_at_cut_max_rad_s": 268.2835800019751,
     "returned_j_max": 4903.09683953023,
     "other_trips": {
@@ -59,7 +59,7 @@
     "limit_s": 0.7150000000000001,
     "worst_s": 0.47400000000000003,
     "late": 0,
-    "cut_by_time": 8,
+    "cut_by_time": 0,
     "speed_at_cut_max_rad_s": 274.82353559621276,
     "returned_j_max": 5901.48614091175,
     "other_trips": {

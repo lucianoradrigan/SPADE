@@ -7,11 +7,11 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `foc-tuned-1b1a03d0940e` · profile `spade_pmsm_stock` · 2026-12-26T22:53:59+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T1`
+Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-26T23:50:02+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T1`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 
-**Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); G4-motor (the profile is a real, measured motor); G4-bus (supply of the bench: can it absorb energy, and with what bus capacitance); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
+**Not executed or only estimated:** M3 (worst time measured on the C2000); M3e (network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included); G4-motor (the profile is a real, measured motor); G4-bus (supply of the bench: can it absorb energy, and with what bus capacitance); G4-current (phase currents: current loop, overcurrent and open phase); G4-voltage (bus voltage: modulation, over- and undervoltage, braking limit); G4-position (rotor position: the FOC does not work without it); G4-temperature (winding temperature: overtemperature protection); G4-hardware (watchdog and hardware trip (comparator to trip zone) tested on the board); G4-approval (approval file of the responsible person).
 
 ## Gate 0 — the twin
 
@@ -28,20 +28,20 @@ Artifact `foc-tuned-1b1a03d0940e` · profile `spade_pmsm_stock` · 2026-12-26T22
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| ART | artifact complete and equal to its hashes | foc-tuned-1b1a03d0940e | every hash | pass | `manifest.json` |
-| E1 | divergences or NaN | 0 of 2,000 | 0 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 8beb33c1c80f |
-| E2 | largest true current | 283.9 A | 276 A in 100 % | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 8beb33c1c80f |
-| E3 | speed error in steady state | 100.00 % inside max(2 %, 2 rad/s) | ≥ 99 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 8beb33c1c80f |
-| E4 | i_q ripple | 99.95 % under 5 % of I_max | ≥ 99 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 8beb33c1c80f |
-| E5 | winding temperature, uncalibrated | 78 °C | 155 °C in 100 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 8beb33c1c80f |
-| B1 | link lost: time until the output is cut, inertia × 1 and × 10 | worst 0.715 s in 4,000 runs | 0.715 s in 100 % of 4,000 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/braking.json` 0f2f778d1b70 |
+| ART | artifact complete and equal to its hashes | foc-tuned-476c674cecc1 | every hash | pass | `manifest.json` |
+| E1 | divergences or NaN | 0 of 2,000 | 0 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 02fe64f8083c |
+| E2 | largest true current | 283.9 A | 276 A in 100 % | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 02fe64f8083c |
+| E3 | speed error in steady state | 100.00 % inside max(2 %, 2 rad/s) | ≥ 99 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 02fe64f8083c |
+| E4 | i_q ripple | 99.95 % under 5 % of I_max | ≥ 99 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 02fe64f8083c |
+| E5 | winding temperature, uncalibrated | 78 °C | 155 °C in 100 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/gate1.json` 02fe64f8083c |
+| B1 | link lost: time until the output is cut, inertia × 1 and × 10 | worst 0.715 s in 4,000 runs | 0.715 s in 100 % of 4,000 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/braking.json` 4c6cdef75d2f |
 
 ## Gate 2 — the code
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` a593a7a10c13 |
-| M2 | network inside the interrupt | 0 MAC | 100 MAC | pass | `params.json` 1b1a03d0940e |
+| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` 09a7998a5a33 |
+| M2 | network inside the interrupt | 0 MAC | 100 MAC | pass | `params.json` 476c674cecc1 |
 | M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
 | M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | no network; FOC time unknown | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
 
@@ -49,22 +49,26 @@ Artifact `foc-tuned-1b1a03d0940e` · profile `spade_pmsm_stock` · 2026-12-26T22
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| C1 | C core against Python, same inputs | 5.8e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` a593a7a10c13 |
-| C2 | closed loop, C against Python | i_q 0.846 %; ω 0.0176 % | 0.5 %; 0.1 % | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` a593a7a10c13 |
-| SIL | multirate software-in-the-loop, T1: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/sil.json` 3355fc01360e |
+| C1 | C core against Python, same inputs | 5.8e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` 09a7998a5a33 |
+| C2 | closed loop, C against Python | i_q 0.846 %; ω 0.0176 % | 0.5 %; 0.1 % | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` 09a7998a5a33 |
+| SIL | multirate software-in-the-loop, T1: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/sil.json` 003ae41565ca |
 
 ## Gate 4 — safety and bring-up
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
 | PROF | motor profile complete and the one of the artifact | spade_pmsm_stock | complete, same hash | pass | — |
-| S1 | every trip provoked in the twin; no false trip | 15 of 15 injections; 0 false trips in 1,000 healthy conditions | 100 %; 0 in 1,000 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/trips.json` 41b4503952ab |
+| S1 | every trip provoked in the twin; no false trip | 15 of 15 injections; 0 false trips in 1,000 healthy conditions | 100 %; 0 in 1,000 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/trips.json` a0b91cfffdcf |
 | G4-electrical | no assumed electrical parameter | none | none | pass | — |
 | G4-motor | the profile is a real, measured motor | status SIMULATED | status BENCH | not executed | — |
-| G4-safe-state | safe state after a trip, computed from the back-EMF and the bus | coast: back-EMF 144 V at top speed, bus 330 V | coast only under V_dc; short circuit under i_abs | pass | `params.json` 1b1a03d0940e |
-| G4-limits | trip limits inside the profile's own limits | 312 A, 264–396 V, 419 rad/s, 155 °C | 400 A, 419 rad/s, 155 °C | pass | `params.json` 1b1a03d0940e |
+| G4-safe-state | safe state after a trip, computed from the back-EMF and the bus | coast: back-EMF 144 V at top speed, bus 330 V | coast only under V_dc; short circuit under i_abs | pass | `params.json` 476c674cecc1 |
+| G4-limits | trip limits inside the profile's own limits | 312 A, 264–396 V, 419 rad/s, 155 °C | 400 A, 419 rad/s, 155 °C | pass | `params.json` 476c674cecc1 |
 | G4-build | build mode of the artifact | DRY_RUN | DRY_RUN | pass | — |
 | G4-bus | supply of the bench: can it absorb energy, and with what bus capacitance | not declared | declared | not executed | — |
+| G4-current | phase currents: current loop, overcurrent and open phase | declared (Luciano, 2026-12-26); not known: model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 43de114fe659 |
+| G4-voltage | bus voltage: modulation, over- and undervoltage, braking limit | declared (Luciano, 2026-12-26); not known: whether it measures the bus (mandatory) or only a phase, model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 43de114fe659 |
+| G4-position | rotor position: the FOC does not work without it | not declared: it needs an encoder, a resolver or a sensorless estimator, and SPADE has no estimator | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 43de114fe659 |
+| G4-temperature | winding temperature: overtemperature protection | protection not available: no temperature sensor is declared | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 43de114fe659 |
 | G4-hardware | watchdog and hardware trip (comparator to trip zone) tested on the board | configured in dryrun, not executed on the board | tested | not executed | `src/driveflow/twin/targets/c2000/main_dryrun.c` |
 | G4-approval | approval file of the responsible person | there is no approval file | valid | not executed | — |
 

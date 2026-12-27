@@ -66,6 +66,8 @@
 #define SPADE_FLAG_LINK_USED 0x4UL  /* the speed reference comes from another board (T2, T3) */
 #define SPADE_FLAG_LINK_FRESH 0x8UL /* a new reference arrived in this period */
 #define SPADE_FLAG_START 0x10UL     /* operator command, only read in the ARMED state */
+#define SPADE_FLAG_NO_TEMP 0x20UL   /* there is no temperature channel: temp_c is not read and the overtemperature
+                                     * protection is NOT AVAILABLE. An adapter never fills temp_c with a constant */
 
 /* spade_out_t.enable */
 #define SPADE_OUT_GATES 0x1UL /* drive the power stage. Never set in a DRY_RUN build */

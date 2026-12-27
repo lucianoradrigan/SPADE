@@ -148,3 +148,18 @@ def test_without_a_compiler_the_page_works_and_says_what_changes(workspace_artif
     assert not at.exception and "No diagnosis" in text(at) and "gcc is not installed" in text(at)
     at.segmented_control(key="twin_compare_mode").set_value("Boards").run()
     assert not at.exception and "Not available here" in text(at)
+
+
+def test_the_detector_of_the_shipped_artifact_is_the_network_and_states_its_margin():
+    from driveflow.twin import cbridge
+
+    if not cbridge.available()[0]:
+        pytest.skip(cbridge.available()[1])
+    at = open_page()
+    at.selectbox(key="twin_controller").set_value(next(o for o in at.selectbox(key="twin_controller").options if o.startswith("foc") and "tuned" not in o)).run()
+    at.selectbox(key="twin_fault").set_value("open_phase").run()
+    at.button(key="twin_run_button").click().run()
+    at.button(key="twin_detector_button").click().run()
+    t = text(at)
+    assert not at.exception and "AI SUGGESTION" in t and "Change detected" in t
+    assert "detector network (C code, 1,584 MAC)" in t and "92.3 %" in t and "86.7 to 95.6 %" in t and "backup thresholds" in t

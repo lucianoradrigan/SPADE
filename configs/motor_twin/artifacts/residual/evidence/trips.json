@@ -1,11 +1,11 @@
 {
  "evidence": "trips",
  "label": "SIMULATED",
- "artifact": "residual-1582cf08aac5",
+ "artifact": "residual-289d9d6a66fe",
  "controller_sha256": "268638798dcc31719e10948570886bed84eafa2f234153f903df888b3177fca5",
- "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
- "commit": "922f010",
- "written_utc": "2026-12-26T22:46:22+00:00",
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
+ "commit": "ace850d",
+ "written_utc": "2026-12-26T23:27:38+00:00",
  "command": "python -m driveflow.twin gate --measure",
  "injections": [
   {

@@ -76,7 +76,8 @@ def simulate(artifact, profile, speed: float, load: float, duration: float, seed
 
 def diagnose(artifact: dict, speed: float, load: float, fault: str | None, severity: float | None = None, phase: int = 0, seed: int = 0, windows_after: int = 6) -> dict:
     """The residual detector (C code) on one machine that runs at a constant point: healthy reference first,
-    then the fault. ``{"scores": [(t_s, score)], "alarm_s", "fault_at_s"}``, or ``{"unavailable": reason}``.
+    then the fault. ``{"scores": [(t_s, score)], "kind", "f1", "thresholds", "alarm_s", "fault_at_s"}``, or
+    ``{"unavailable": reason}``. ``kind`` says which detector answered; ``thresholds`` is the backup's score.
     Above 1 is an alarm; it is a suggestion that requires verification and never trips the inverter."""
     from driveflow.twin.gate.evidence import reference
     from driveflow.twin.train import detector as det
@@ -93,13 +94,16 @@ def diagnose(artifact: dict, speed: float, load: float, fault: str | None, sever
     plant, (foc, net) = TwinPlant(), reference(artifact["controller"])
     out, ctrl = plant.reset(artifact["profile"], c, seed), FocController(foc, 1, net)
     residual, detector, scores = cbridge.ResidualC(artifact["detector"]), cbridge.DetectorC(artifact["detector"]), []
+    backup = []
     for k in range(steps):
         packed, u = cbridge.pack_measured(out.measured), ctrl.step(out.measured, float(speed))
-        w = residual.step(packed, (u[0][0], u[1][0]), float(speed))
+        w = residual.step(packed, (u[0][0], u[1][0]), float(speed), (ctrl.i_d_ref[0], ctrl.i_q_ref[0]))
         if w is not None:
             s = detector.window(w)
             if s >= 0:
                 scores.append(((k + 1) * PERIOD_S, s))
+                backup.append(detector.last.thresholds)
         out = plant.step(u)
     alarms = [t for t, s in scores if s > 1.0]
-    return {"scores": scores, "alarm_s": alarms[0] if alarms else None, "fault_at_s": on if fault else None, "window_s": window_s}
+    info = artifact["manifest"]["detector"]
+    return {"scores": scores, "kind": info["kind"], "macs": info["macs"], "f1": info["f1"], "thresholds": backup, "alarm_s": alarms[0] if alarms else None, "fault_at_s": on if fault else None, "window_s": window_s}

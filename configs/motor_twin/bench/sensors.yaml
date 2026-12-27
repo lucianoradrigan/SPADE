@@ -1,0 +1,42 @@
+# Sensors of the bench. TEMPLATE: no sensor, power stage or motor has been chosen.
+# `declared` means that a person said this signal will be measured. It does not mean that the sensor exists.
+# null = not known. Nobody fills it in with a typical value: Gate 4 stays INCOMPLETE until a person does.
+schema: spade.motor_twin.bench_sensors/1
+status: TEMPLATE            # BENCH when every field below comes from the real parts and their data sheets
+sensors:
+  phase_current:
+    state: declared
+    source: "Luciano, 2026-12-26"
+    model: null
+    range: null
+    bandwidth_hz: null
+    channel: null
+  voltage:
+    state: declared
+    source: "Luciano, 2026-12-26"
+    measures: null          # bus, phase or both: not stated. The bus is mandatory for the controller
+    model: null
+    range: null
+    bandwidth_hz: null
+    channel: null
+  accelerometer_triaxial:   # not used by the controller nor by its protections: docs/motor_twin_vibration_plan.md
+    state: declared
+    source: "Luciano, 2026-12-26"
+    model: null
+    range: null
+    bandwidth_hz: null
+    channel: null
+  rotor_position:           # encoder or resolver. SPADE has no sensorless estimator
+    state: not_declared
+    source: null
+    model: null
+    range: null
+    bandwidth_hz: null
+    channel: null
+  winding_temperature:
+    state: not_declared
+    source: null
+    model: null
+    range: null
+    bandwidth_hz: null
+    channel: null

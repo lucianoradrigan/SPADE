@@ -180,6 +180,8 @@ def report():
     free = min(loose, key=lambda r: r["J"])
     body = f"""{len(rows)} evaluations of 1,000 `tuning` conditions; {sel['feasible']} feasible, {sel['better']} of them better than the designed FOC. In {sum(not np.isfinite(r['C1']) for r in rows)} of them the protections of the C core tripped a healthy motor, so there is no parity: they are not feasible. Ratios: 1 = designed FOC, lower is better. The peak limit of the search is {PEAK_A:.0f} A.
 
+The run stopped once, at the 14th point: the code did not expect a candidate that trips the protections. It was corrected and continued from the 13 stored points, with the same criteria, seed and bounds; the first point was measured again and gave the same numbers.
+
 ## The two given points
 
 {head}{line(rows[0])}

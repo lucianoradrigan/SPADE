@@ -128,7 +128,7 @@ def run(art: dict, topology: str, cond: Conditions, seed: int = 0, cut_link_s: f
         packed = cbridge.pack_measured(m, flags)
         duty, en = ctrl.step_packed(packed, ref)
         u = pmsm.abc_to_ab(*(duty[0] * float(m.v_dc_v[0])))
-        w = residual.step(packed, u, ref)
+        w = residual.step(packed, u, ref, (ctrl.ctrl[0].i_d_ref, ctrl.ctrl[0].i_q_ref))
         if linked and w is not None:
             up.send(t, cbridge.link_encode(cbridge.LINK_WINDOW, k, w))
         enable[k] = en[0]

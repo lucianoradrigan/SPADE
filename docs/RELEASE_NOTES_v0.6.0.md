@@ -30,8 +30,9 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **AI residual: did not meet its criterion.** It improves the current tracking of the tuned FOC by 2.44 % (95 %
   interval 2.34–2.53 %; 5 % was asked) and exceeds the peak-current limit more often. It is not used.
 - **Tuned FOC: not used either.** It exceeds the peak-current limit in 1 of 2,000 conditions.
-- **Fault detector:** the network meets its criterion (0.7 % false alarms; worst fault 92.3 %). The fixed thresholds do
-  not (resistance asymmetry 50.7 %), and they are the version that is exported.
+- **Fault detector:** a small network in C, with fixed thresholds as backup. Its weakest fault is detected in 92.3 % of
+  the simulated cases (95 % interval 86.7 to 95.6; the limit is 90 %), with 0.7 % false alarms. It is a suggestion that
+  requires verification and never trips the drive.
 
 ## Known issues
 

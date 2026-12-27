@@ -2,8 +2,8 @@
  "task": "t3_retune",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.t3_retune report",
- "commit": "7b99f2d+uncommitted",
- "written": "2026-12-27T00:45:38+00:00",
+ "commit": "acfb53b+uncommitted",
+ "written": "2026-12-27T00:47:08+00:00",
  "search": [
   {
    "multipliers": [

@@ -15,6 +15,7 @@
 #define MAP_IC_CHANNEL ADC_CH_ADCIN2 /* ADCINC2 */
 #define MAP_VDC_CHANNEL ADC_CH_ADCIN3 /* ADCINA3 */
 #define MAP_TEMP_CHANNEL ADC_CH_ADCIN3 /* ADCINB3 */
+#define MAP_TEMP_PRESENT 0 /* no temperature sensor is declared for the bench: the overtemperature protection is not available */
 
 /* Scales of the twin's sensor model (500 A and 500 V full scale). ASSUMED. */
 #define MAP_AMPS_PER_CODE (1000.0f / 4096.0f)
