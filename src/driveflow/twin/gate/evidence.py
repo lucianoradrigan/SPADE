@@ -19,6 +19,7 @@ from driveflow.twin.control.foc import FocController, FocParams
 from driveflow.twin.control.residual import ResidualPolicy
 from driveflow.twin.export import artifact as art_mod
 from driveflow.twin.plant import pmsm
+from driveflow.twin.plant.sensors import SensorConfig
 from driveflow.twin.plant.twin_plant import PERIOD_S, Measured, TwinOptions, TwinPlant
 
 BANNED = {"malloc", "calloc", "realloc", "free", "printf", "puts", "sprintf", "fprintf"}
@@ -27,6 +28,10 @@ class CoreTripped(RuntimeError):
 
 
 C_CONDITIONS = 20          # criteria.md, section 5: seeds 20000-20019
+#: C2 since 2026-12-27 (criteria.md, section 5.5): RMSE of i_q in % of I_max and of the speed in % of nominal, with an
+#: encoder that is not quantized
+C2_LIMITS_PCT = (0.1, 0.1)
+C2_ENCODER = "not quantized"
 
 
 def controller_sha256(values: dict) -> str:
@@ -81,9 +86,9 @@ def open_loop_error(meas, omega_ref, values: dict, foc: FocParams, residual=None
     return worst
 
 
-def closed_loop(profile, conditions, steps: int, ctrl) -> np.ndarray:
+def closed_loop(profile, conditions, steps: int, ctrl, sensor: SensorConfig | None = None) -> np.ndarray:
     """(steps, n, (i_q, omega)) with a ``FocController`` or a ``CoreBatch``."""
-    plant = TwinPlant()
+    plant = TwinPlant(sensor=sensor)
     out, rows = plant.reset(profile, conditions), []
     for _ in range(steps):
         if isinstance(ctrl, cbridge.CoreBatch):
@@ -96,17 +101,25 @@ def closed_loop(profile, conditions, steps: int, ctrl) -> np.ndarray:
 
 
 def parity(profile, values: dict, index=range(C_CONDITIONS), max_steps: int | None = None, partition: str = "validation") -> dict:
-    """Criteria C1 and C2."""
-    si, (foc, residual) = profile.si(), reference(values)
+    """Criteria C1 and C2. ``C2_quantized`` is the same comparison with the quantized encoder: it has no limit."""
+    foc, residual = reference(values)
     c = randomize.conditions(partition, index)
-    last = np.ceil(c.duration_s / PERIOD_S).astype(int)
-    steps = int(last.max()) if max_steps is None else max_steps
-    last = np.minimum(last, steps)
+    steps = int(np.ceil(c.duration_s / PERIOD_S).max()) if max_steps is None else max_steps
     per = open_loop_error(record(profile, c, steps, foc, residual), c.omega_ref_rad_s, values, foc, residual)
-    a, b = closed_loop(profile, c, steps, FocController(foc, c.n_env, residual)), closed_loop(profile, c, steps, cbridge.CoreBatch(values, c.n_env))
-    rmse = np.array([np.sqrt(np.mean((a[: last[k], k] - b[: last[k], k]) ** 2, axis=0)) for k in range(c.n_env)])
     return {"C1": {"value": float(per.max()), "per_condition": per.tolist(), "steps": int(steps * c.n_env)},
-            "C2": {"i_q_rmse_pct_of_i_max": float(100 * rmse[:, 0].max() / si["i_max"]), "omega_rmse_pct_of_nominal": float(100 * rmse[:, 1].max() / si["omega_nominal"])}, "conditions": c.n_env}
+            "C2": loop_difference(profile, values, c, steps, None), "C2_quantized": loop_difference(profile, values, c, steps, SensorConfig().encoder_counts), "conditions": c.n_env}
+
+
+def loop_difference(profile, values: dict, c, steps: int, encoder_counts: int | None, core_values: dict | None = None) -> dict:
+    """Largest RMSE over the conditions between the closed loop of the Python controller and that of the C core, each
+    with its own twin. ``core_values`` gives the core other numbers, to see what a defect does to the result."""
+    si, (foc, residual) = profile.si(), reference(values)
+    sensor, last = SensorConfig(encoder_counts=encoder_counts), np.minimum(np.ceil(c.duration_s / PERIOD_S).astype(int), steps)
+    a = closed_loop(profile, c, steps, FocController(foc, c.n_env, residual), sensor)
+    b = closed_loop(profile, c, steps, cbridge.CoreBatch(core_values or values, c.n_env), sensor)
+    rmse = np.array([np.sqrt(np.mean((a[: last[k], k] - b[: last[k], k]) ** 2, axis=0)) for k in range(c.n_env)])
+    return {"i_q_rmse_pct_of_i_max": float(100 * rmse[:, 0].max() / si["i_max"]), "omega_rmse_pct_of_nominal": float(100 * rmse[:, 1].max() / si["omega_nominal"]),
+            "encoder": C2_ENCODER if encoder_counts is None else f"{encoder_counts} counts per turn"}
 
 
 def braking_parity(profile, values: dict, index=range(C_CONDITIONS), steps: int = 6000, capacitance_f: float = 5e-3) -> dict:

@@ -7,7 +7,7 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-27T04:45:13+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T1`
+Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-27T05:03:37+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc_tuned --topology T1`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 
@@ -40,7 +40,7 @@ Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-27T04
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` 09a7998a5a33 |
+| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d6f70513511a |
 | M2 | network inside the interrupt | 0 MAC | 100 MAC | pass | `params.json` 476c674cecc1 |
 | M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
 | M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | no network; FOC time unknown | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
@@ -49,8 +49,8 @@ Artifact `foc-tuned-476c674cecc1` · profile `spade_pmsm_stock` · 2026-12-27T04
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| C1 | C core against Python, same inputs | 5.8e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` 09a7998a5a33 |
-| C2 | closed loop, C against Python | i_q 0.846 %; ω 0.0176 % | 0.5 %; 0.1 % | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` 09a7998a5a33 |
+| C1 | C core against Python, same inputs, worst of 20 conditions | 5.8e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d6f70513511a |
+| C2 | closed loop, C against Python, encoder not quantized, worst of 20 conditions | i_q 0.021 %; ω 0.0007 %; with the quantized encoder, no limit: 0.846 %; 0.0176 % | 0.1 %; 0.1 % | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/parity.json` d6f70513511a |
 | SIL | multirate software-in-the-loop, T1: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/foc_tuned/evidence/sil.json` 003ae41565ca |
 
 ## Gate 4 — safety and bring-up

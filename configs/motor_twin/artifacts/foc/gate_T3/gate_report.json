@@ -149,7 +149,7 @@
    "limit": "none",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/parity.json",
-   "sha256": "363f0f978a48e4edd6e23d55be72a0af04b7619e8bd24eb84beb67325925f52a"
+   "sha256": "8e3a3511c735a9eed22857803fd480a90f6d6800e2bbb3c81ff416664fbb509e"
   },
   {
    "id": "M2",
@@ -204,22 +204,22 @@
   {
    "id": "C1",
    "gate": 3,
-   "text": "C core against Python, same inputs",
+   "text": "C core against Python, same inputs, worst of 20 conditions",
    "value": "4.2e-06",
    "limit": "1e-5 per unit",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/parity.json",
-   "sha256": "363f0f978a48e4edd6e23d55be72a0af04b7619e8bd24eb84beb67325925f52a"
+   "sha256": "8e3a3511c735a9eed22857803fd480a90f6d6800e2bbb3c81ff416664fbb509e"
   },
   {
    "id": "C2",
    "gate": 3,
-   "text": "closed loop, C against Python",
-   "value": "i_q 0.297 %; ω 0.0031 %",
-   "limit": "0.5 %; 0.1 %",
+   "text": "closed loop, C against Python, encoder not quantized, worst of 20 conditions",
+   "value": "i_q 0.024 %; ω 0.0005 %; with the quantized encoder, no limit: 0.297 %; 0.0031 %",
+   "limit": "0.1 %; 0.1 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/parity.json",
-   "sha256": "363f0f978a48e4edd6e23d55be72a0af04b7619e8bd24eb84beb67325925f52a"
+   "sha256": "8e3a3511c735a9eed22857803fd480a90f6d6800e2bbb3c81ff416664fbb509e"
   },
   {
    "id": "C3",
@@ -386,6 +386,6 @@
   "simulation": "GO — SIMULATION ONLY",
   "bring_up": "INCOMPLETE"
  },
- "written_utc": "2026-12-27T04:45:13+00:00",
+ "written_utc": "2026-12-27T05:03:36+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T3"
 }

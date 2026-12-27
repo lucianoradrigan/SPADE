@@ -20,10 +20,15 @@ class SensorConfig:
     adc_bits: int = 12
     current_full_scale_a: float = 500.0
     vdc_full_scale_v: float = 500.0
-    encoder_counts: int = 16384          # per mechanical turn (4096 lines, quadrature)
+    #: per mechanical turn, after quadrature (4096 lines). ``None``: the angle is not quantized
+    encoder_counts: int | None = 16384
     speed_bandwidth_rad_s: float = 1500.0  # natural frequency of the tracking observer
     temp_resolution_c: float = 0.5
     quantize: bool = True
+
+    def __post_init__(self):
+        if self.encoder_counts is not None and (isinstance(self.encoder_counts, bool) or not isinstance(self.encoder_counts, int) or self.encoder_counts < 4):
+            raise ValueError(f"the encoder counts per turn must be a whole number of at least 4, or None, got {self.encoder_counts!r}")
 
 
 def quantize(x, step):

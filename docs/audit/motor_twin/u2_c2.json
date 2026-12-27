@@ -1,0 +1,143 @@
+{
+ "task": "u2_c2",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.u2_c2 report",
+ "commit": "262edb6+uncommitted",
+ "written": "2026-12-27T04:59:41+00:00",
+ "met": false,
+ "limits_pct": [
+  0.1,
+  0.1
+ ],
+ "gate": {
+  "foc": {
+   "C1": 4.246933940052975e-06,
+   "C2": {
+    "i_q_rmse_pct_of_i_max": 0.0237833454454242,
+    "omega_rmse_pct_of_nominal": 0.0005422602134440893,
+    "encoder": "not quantized"
+   },
+   "C2_quantized": {
+    "i_q_rmse_pct_of_i_max": 0.29728608813670065,
+    "omega_rmse_pct_of_nominal": 0.003082434781904051,
+    "encoder": "16384 counts per turn"
+   }
+  },
+  "foc_tuned": {
+   "C1": 5.8110601044218855e-05,
+   "C2": {
+    "i_q_rmse_pct_of_i_max": 0.02067220933115506,
+    "omega_rmse_pct_of_nominal": 0.000667541634544416,
+    "encoder": "not quantized"
+   },
+   "C2_quantized": {
+    "i_q_rmse_pct_of_i_max": 0.8464927924831611,
+    "omega_rmse_pct_of_nominal": 0.01758204452075265,
+    "encoder": "16384 counts per turn"
+   }
+  },
+  "residual": {
+   "C1": 7.601668053809482e-05,
+   "C2": {
+    "i_q_rmse_pct_of_i_max": 0.02227898963769866,
+    "omega_rmse_pct_of_nominal": 0.0007501505087561281,
+    "encoder": "not quantized"
+   },
+   "C2_quantized": {
+    "i_q_rmse_pct_of_i_max": 0.8580078645963896,
+    "omega_rmse_pct_of_nominal": 0.015642849960306945,
+    "encoder": "16384 counts per turn"
+   }
+  }
+ },
+ "confirmation": {
+  "artifact": "foc",
+  "seeds": [
+   20020,
+   20119
+  ],
+  "core_defect": "none",
+  "i_q_rmse_pct_of_i_max": 0.13290281225137146,
+  "omega_rmse_pct_of_nominal": 0.0022124917153854133,
+  "encoder": "not quantized"
+ },
+ "confirmation_quantized": {
+  "artifact": "foc",
+  "seeds": [
+   20020,
+   20119
+  ],
+  "core_defect": "none",
+  "i_q_rmse_pct_of_i_max": 0.5462047971941623,
+  "omega_rmse_pct_of_nominal": 0.015112229945762468,
+  "encoder": "16384 counts per turn"
+ },
+ "sensitivity": [
+  {
+   "artifact": "foc",
+   "seeds": [
+    20000,
+    20019
+   ],
+   "core_defect": "kp_q 1 % higher",
+   "i_q_rmse_pct_of_i_max": 0.031223238844610146,
+   "omega_rmse_pct_of_nominal": 0.0007502583016598193,
+   "encoder": "not quantized"
+  },
+  {
+   "artifact": "foc",
+   "seeds": [
+    20000,
+    20019
+   ],
+   "core_defect": "kp_q 1 % higher",
+   "i_q_rmse_pct_of_i_max": 0.34119715058396693,
+   "omega_rmse_pct_of_nominal": 0.003543078683002807,
+   "encoder": "16384 counts per turn"
+  },
+  {
+   "artifact": "foc",
+   "seeds": [
+    20000,
+    20019
+   ],
+   "core_defect": "ki_q 1 % higher",
+   "i_q_rmse_pct_of_i_max": 0.046313135842824885,
+   "omega_rmse_pct_of_nominal": 0.004684818882795534,
+   "encoder": "not quantized"
+  },
+  {
+   "artifact": "foc",
+   "seeds": [
+    20000,
+    20019
+   ],
+   "core_defect": "ki_q 1 % higher",
+   "i_q_rmse_pct_of_i_max": 0.3028208349408892,
+   "omega_rmse_pct_of_nominal": 0.0051754853068124215,
+   "encoder": "16384 counts per turn"
+  },
+  {
+   "artifact": "foc",
+   "seeds": [
+    20000,
+    20019
+   ],
+   "core_defect": "kp_w 1 % higher",
+   "i_q_rmse_pct_of_i_max": 0.3018414915112763,
+   "omega_rmse_pct_of_nominal": 0.03224444931854477,
+   "encoder": "not quantized"
+  },
+  {
+   "artifact": "foc",
+   "seeds": [
+    20000,
+    20019
+   ],
+   "core_defect": "kp_w 1 % higher",
+   "i_q_rmse_pct_of_i_max": 0.409725455191413,
+   "omega_rmse_pct_of_nominal": 0.03249964234021171,
+   "encoder": "16384 counts per turn"
+  }
+ ]
+}

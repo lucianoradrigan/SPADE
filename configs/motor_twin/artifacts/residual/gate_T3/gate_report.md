@@ -7,7 +7,7 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T04:45:14+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T3`
+Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T05:03:37+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T3`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 
@@ -40,7 +40,7 @@ Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T04:
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/residual/evidence/parity.json` ca99f811b414 |
+| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/residual/evidence/parity.json` 4f7966386dc4 |
 | M2 | network inside the interrupt | 96 MAC | 100 MAC | pass | `params.json` 289d9d6a66fe |
 | M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
 | M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | network 38.9 µs + FOC unknown | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
@@ -51,8 +51,8 @@ Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T04:
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| C1 | C core against Python, same inputs | 7.6e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` ca99f811b414 |
-| C2 | closed loop, C against Python | i_q 0.858 %; ω 0.0156 % | 0.5 %; 0.1 % | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` ca99f811b414 |
+| C1 | C core against Python, same inputs, worst of 20 conditions | 7.6e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` 4f7966386dc4 |
+| C2 | closed loop, C against Python, encoder not quantized, worst of 20 conditions | i_q 0.022 %; ω 0.0008 %; with the quantized encoder, no limit: 0.858 %; 0.0156 % | 0.1 %; 0.1 % | pass | `configs/motor_twin/artifacts/residual/evidence/parity.json` 4f7966386dc4 |
 | C3 | ESP32-S3 binary in QEMU against the PC, emulated firmware (QEMU) | no evidence of this artifact | 1e-5 per unit | not executed | `docs/audit/motor_twin/evidence/esp32s3_emulated.json` a34775656930 |
 | SIL | multirate software-in-the-loop, T3: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/residual/evidence/sil.json` 1e44684909a5 |
 
