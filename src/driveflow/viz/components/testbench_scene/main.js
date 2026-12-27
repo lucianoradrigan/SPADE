@@ -12,7 +12,7 @@ const from64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
 function createBench(root, component) {
   const $ = (s) => root.querySelector(s), data = component.data, reduced = matchMedia("(prefers-reduced-motion: reduce)").matches, base = from64(data.config);
-  const S = { names: [], v: null, frame: null, overview: null, phase: -1, rate: 1, playing: true, review: false, stepped: false, waiting: false, ready: false, shown: 0, turns: 0, lastPaint: 0, lastText: 0, lastOverview: 0, world: null, screens: null, look: { guard: true, xray: false }, fps: { t: 0, n: 0, low: 0 }, quality: "auto", dead: false, raf: 0, opened: null, opening: null, powered: false, error: "" };
+  const S = { names: [], v: null, frame: null, overview: null, phase: -1, rate: 1, playing: true, review: false, stepped: false, waiting: false, ready: false, shown: 0, turns: 0, lastPaint: 0, lastText: 0, lastScene: 0, every: 0, lastOverview: 0, world: null, screens: null, look: { guard: true, xray: false }, fps: { t: 0, n: 0, low: 0 }, quality: "auto", dead: false, raf: 0, opened: null, opening: null, powered: false, error: "" };
   const trips = (mask) => Object.entries(data.trips).filter(([b]) => mask & Number(b)).map(([, n]) => n.replaceAll("_", " "));
   const say = (t) => { const m = $(".tb-msg"); m.textContent = t || ""; m.hidden = !t; };
   const engine = startEngine(receive);
@@ -116,7 +116,7 @@ function createBench(root, component) {
     const slow = !S.playing || (S.rate > 0 && S.rate < 1);
     if (slow) S.turns = v.turns; else if (!reduced) S.turns += (v.omega / 40) * dt * 0.35;   // from 1× on a slower turn is shown, and the scene says so
     const visible = S.world && $(".tb-gl").offsetParent !== null, text = now - S.lastText > 90;
-    if (visible) { S.world.apply(v, { turns: S.turns, blur: slow || reduced ? 0 : Math.min(0.32, Math.abs(v.omega) / 700), guard: S.look.guard, xray: S.look.xray, linkLost: v.topology > 1 && !(v.link_up > 0.5) }); if (text) S.screens.draw(v, S.frame.scope, S.overview); S.world.render(); speed(now); }
+    if (visible && now - S.lastScene >= S.every) { S.lastScene = now; S.world.apply(v, { turns: S.turns, blur: slow || reduced ? 0 : Math.min(0.32, Math.abs(v.omega) / 700), guard: S.look.guard, xray: S.look.xray, linkLost: v.topology > 1 && !(v.link_up > 0.5) }); if (text || S.every) S.screens.draw(v, S.frame.scope, S.overview); S.world.render(); speed(now); }
     if (text) texts(now);
   }
   // without a graphics card a picture can take a second: the numbers and the controls do not wait for it
@@ -132,12 +132,15 @@ function createBench(root, component) {
     const canvas = $(".tb-gl"); let gl = null; try { gl = document.createElement("canvas").getContext("webgl2"); } catch { /* no WebGL */ }
     const still = (why) => { S.still = why; canvas.hidden = true; const i = $(".tb-still"); i.hidden = false; if (data.still) i.src = data.still; for (const b of root.querySelectorAll("[data-view], [data-do=xray], [data-do=guard], [data-quality]")) b.disabled = true; root.dataset.mode = "still"; root.dataset.ready = "1"; say(why); };
     if (!gl || !data.three) return still("This browser cannot show the 3D scene. The bench works the same: its controls and values are here.");
+    const named = gl.getExtension("WEBGL_debug_renderer_info"), software = /SwiftShader|llvmpipe|softpipe|Basic Render|Software/i.test(named ? gl.getParameter(named.UNMASKED_RENDERER_WEBGL) : "");
     const lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
     try {
       say("Loading the 3D models…");
-      const T = await import(new URL(data.three, document.baseURI).href), w = await buildWorld(T, canvas, $(".tb-stage"), data, (n, all) => say(`Loading the 3D models… ${n} of ${all}`), reduced);
+      const T = await import(new URL(data.three, document.baseURI).href), w = await buildWorld(T, canvas, $(".tb-stage"), data, (n, all) => say(`Loading the 3D models… ${n} of ${all}`), reduced, software);
       if (S.dead) return w.dispose();
-      S.screens = createScreens(w, trips); S.world = w; root.dataset.mode = "3d"; root.dataset.gpu = w.info(); controls.pressed("view", "bench");
+      S.screens = createScreens(w, trips); S.world = w; S.every = software ? 200 : 0;          // no graphics card: low quality and five pictures per second from the start
+      if (software) { w.quality(true); w.coarse(); $("[data-quality] option").textContent = "Automatic (now low)"; }
+      root.dataset.mode = "3d"; root.dataset.gpu = w.info(); controls.pressed("view", "bench");
       let down = null; canvas.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
       canvas.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; press(w.pick(e)); });
       say(w.missing.length ? `Models missing: ${w.missing.join(", ")}. The rest of the bench works.` : S.error ? `The engine could not run: ${S.error}` : ""); root.dataset.ready = "1";

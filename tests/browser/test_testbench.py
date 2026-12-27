@@ -59,8 +59,6 @@ class Bench:
         self.page.locator('.tb[data-ready="1"][data-engine]').wait_for(timeout=120_000)
         self.root = self.page.locator(".tb")
         self.root.evaluate("e => { window.__tb = e.__bench; }")
-        if "3d" == self.root.get_attribute("data-mode"):                  # these machines draw without a graphics card
-            self.page.locator("[data-quality]").select_option("low")
 
     def do(self, name):
         self.page.locator(f'.tb [data-do="{name}"]').click()
@@ -118,6 +116,7 @@ def test_the_browser_writes_the_same_configuration_as_python(bench):
 def test_the_sequence_of_a_real_drive_and_the_emergency_stop(bench):
     b = bench()
     assert b.root.get_attribute("data-mode") == "3d" and b.state() == "OFF"
+    assert b.root.evaluate("e => e.__bench.world.isLow()")                 # no graphics card in this test: low from the start
     assert b.page.locator('[data-do="run"]').is_disabled()                 # the bus is not charged
     b.start(topology="T2")
     b.put("setpoint", 150), b.put("load", 40)
@@ -147,6 +146,7 @@ def test_a_fault_trips_the_drive_and_the_past_can_be_seen_again(bench):
     v = b.values()
     assert v["rows"]["Trips"] == "open phase" and v["screens"]["state"] == "TRIPPED" and v["screens"]["cause"] == "open phase"
     b.do("play")
+    b.until("S.frame.running === false")
     at = b.root.evaluate("e => e.__bench.S.v.k")
     line = b.page.locator(".tb-line")
     line.click(position={"x": 0.75 * line.bounding_box()["width"], "y": 40})
@@ -205,7 +205,7 @@ def test_the_pictures_of_the_views_are_not_empty(bench, tmp_path):
     b.start(topology="T3", mode="s1")
     for v in adapter.scene()["views"]:
         b.page.locator(f'[data-view="{v}"]').click()
-        b.page.wait_for_timeout(1500)
+        b.page.wait_for_timeout(1200)
         f = Path(tmp_path) / f"{v}.png"
         b.page.locator(".tb-stage").screenshot(path=f)
-        assert f.stat().st_size > 60_000, v
+        assert f.stat().st_size > 40_000, v

@@ -5,9 +5,9 @@ const SHELL = ["frame", "end_shield_de", "end_shield_nde", "terminal_box", "fan_
 const HEATED = ["frame", "end_shield_de", "end_shield_nde"];
 const LINKS = { link_c2000_esp32: "link_up", link_esp32_rpi: "link_up_rpi" };
 
-export async function buildWorld(T, canvas, stage, data, progress, reduced) {
+export async function buildWorld(T, canvas, stage, data, progress, reduced, software) {
   const cfg = data.scene, V = (...a) => new T.Vector3(...a), missing = [];
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  const renderer = new T.WebGLRenderer({ canvas, antialias: !software, powerPreference: "high-performance" });
   Object.assign(renderer.shadowMap, { enabled: true, type: T.PCFShadowMap, autoUpdate: false });
   renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 0.95;
   const scene = new T.Scene(), G = new T.Group(), sky = "#b4bcc2";
@@ -30,7 +30,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced) {
     let g;
     try { g = (await loader.loadAsync(data.models[name])).scene; }
     catch { missing.push(name); g = new T.Group(); }
-    g.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = name !== "rpi5"; o.material = o.material.clone(); if (o.material.map) o.material.map.anisotropy = 8; });
+    g.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = name !== "rpi5"; o.material = o.material.clone(); if (o.material.map) o.material.map.anisotropy = software ? 1 : 8; });
     parts[name] = g; progress(++loaded, names.length);
   }));
   const find = (model, node) => (parts[model] && parts[model].getObjectByName(node)) || null;
@@ -64,7 +64,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced) {
   const warm = new T.Color("#e0a13a"), hot = new T.Color("#c8321f"), share = (x, [lo, hi]) => Math.max(0, Math.min(1, (x - lo) / (hi - lo)));
   function screen(model, node, w, h) {
     const o = find(model, node), c = document.createElement("canvas"); c.width = w; c.height = h;
-    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.anisotropy = 8;
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.anisotropy = software ? 1 : 8; if (software) { t.generateMipmaps = false; t.minFilter = T.LinearFilter; }
     if (o) { o.material = new T.MeshBasicMaterial({ map: t, toneMapped: false }); o.castShadow = false; }
     return { g: c.getContext("2d"), w, h, done() { t.needsUpdate = true; } };
   }

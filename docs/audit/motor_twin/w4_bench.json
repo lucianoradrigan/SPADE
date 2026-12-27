@@ -1,9 +1,9 @@
 {
  "task": "w4_bench",
  "label": "SIMULATED",
- "command": "python -m experiments.motor_twin.w4_bench --only k10",
- "commit": "fc5ba50",
- "written": "2026-12-27T15:58:22+00:00",
+ "command": "python -m experiments.motor_twin.w4_bench --only k8 k9",
+ "commit": "6e71650",
+ "written": "2026-12-27T16:01:19+00:00",
  "K8": {
   "runs": [
    {
@@ -11,126 +11,126 @@
     "instants": [
      {
       "how": "timeline",
-      "k": 3862,
+      "k": 4237,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 7426,
+      "k": 8144,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 13082,
+      "k": 14347,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 13244,
+      "k": 14524,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 15303,
+      "k": 16782,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 19294,
+      "k": 21159,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 26105,
+      "k": 28629,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 27872,
+      "k": 30567,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 29685,
+      "k": 32556,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 33218,
+      "k": 36430,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 38861,
+      "k": 42619,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 38891,
+      "k": 42649,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 38911,
+      "k": 42669,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 38931,
+      "k": 42699,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 38961,
+      "k": 42719,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 38981,
+      "k": 42749,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 39001,
+      "k": 42769,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 39031,
+      "k": 42799,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 39051,
+      "k": 42819,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 39071,
+      "k": 42849,
       "wrong": {},
       "angle_error_deg": 0.0
      }
     ],
-    "seconds": 3.9085,
+    "seconds": 4.2864,
     "same_final_state": true
    },
    {
@@ -138,126 +138,126 @@
     "instants": [
      {
       "how": "timeline",
-      "k": 33973,
+      "k": 34906,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 66833,
+      "k": 68668,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 149379,
+      "k": 153482,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 170021,
+      "k": 174690,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 189392,
+      "k": 194593,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 294471,
+      "k": 302558,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 355321,
+      "k": 365079,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 359007,
+      "k": 368866,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 369655,
+      "k": 379807,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 419222,
+      "k": 430735,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466751,
+      "k": 479548,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466781,
+      "k": 479578,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466801,
+      "k": 479598,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466821,
+      "k": 479628,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466851,
+      "k": 479658,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466871,
+      "k": 479678,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466891,
+      "k": 479708,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466921,
+      "k": 479728,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466941,
+      "k": 479758,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 466961,
+      "k": 479778,
       "wrong": {},
       "angle_error_deg": 0.0
      }
     ],
-    "seconds": 46.697500000000005,
+    "seconds": 47.9799,
     "same_final_state": true
    },
    {
@@ -265,126 +265,126 @@
     "instants": [
      {
       "how": "timeline",
-      "k": 4159,
+      "k": 4714,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 6689,
+      "k": 7582,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 13284,
+      "k": 15056,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 18300,
+      "k": 20742,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 19314,
+      "k": 21891,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 19488,
+      "k": 22088,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 27007,
+      "k": 30611,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 27308,
+      "k": 30952,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 31072,
+      "k": 35218,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "timeline",
-      "k": 33026,
+      "k": 37433,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36137,
+      "k": 40974,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36157,
+      "k": 40994,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36177,
+      "k": 41024,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36207,
+      "k": 41044,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36227,
+      "k": 41074,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36247,
+      "k": 41094,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36277,
+      "k": 41124,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36297,
+      "k": 41144,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36317,
+      "k": 41164,
       "wrong": {},
       "angle_error_deg": 0.0
      },
      {
       "how": "slow motion",
-      "k": 36347,
+      "k": 41195,
       "wrong": {},
       "angle_error_deg": 0.0
      }
     ],
-    "seconds": 3.6354,
+    "seconds": 4.1205,
     "same_final_state": true
    }
   ],
@@ -396,8 +396,8 @@
  },
  "K9": {
   "median_fps": 59.880239520962,
-  "p5_fps": 59.88023952094243,
-  "frames": 1801,
+  "p5_fps": 30.030030030030687,
+  "frames": 1658,
   "seconds": 30.0,
   "renderer": "ANGLE (NVIDIA, Vulkan 1.4.329 (NVIDIA NVIDIA GeForce RTX 5060 Ti (0x00002D04)), NVIDIA)",
   "canvas_px": [
@@ -406,9 +406,9 @@
   ],
   "low_quality": false,
   "machine": {
-   "load_average_1min": 5.8642578125,
+   "load_average_1min": 20.71533203125,
    "cores": 12,
-   "gpu": "NVIDIA GeForce RTX 5060 Ti, 83 %"
+   "gpu": "NVIDIA GeForce RTX 5060 Ti, 71 %"
   },
   "pass": true
  },
