@@ -41,7 +41,8 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **No board was connected.** Execution time on the C2000 is not measured. The ESP32-S3 binary ran only in QEMU, which
   gives no timing. The Raspberry Pi 5 code ran only on a PC.
 - **S-27 (Medium, open):** on a supply that absorbs nothing, the voltage limit leaves the drive without holding torque
-  while the bus capacitor is charged: a load that pushes turns the stopped motor backwards. With less than 20 mF some
+  while the bus capacitor is charged: a load that keeps pushing, such as a hanging weight, turns the stopped motor
+  backwards. A load that only opposes the motion, such as friction, does not. With less than 20 mF some
   brakings also trip by overvoltage. The default bus of the twin absorbs all the energy and does not show either.
 - **On Windows, or without `gcc`, the C core does not run.** The page uses the Python reference controller, without the
   protections, and says so; the board comparison and the detector are not available.

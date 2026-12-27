@@ -69,6 +69,7 @@ def main():
 """ + "\n".join(f"| {LOADS[k].capitalize()} | **{r['overspeed_trips']} of {r['runs']:,}** {pc(r['overspeed_wilson'])} | {r['overvoltage_trips']} {pc(r['overvoltage_wilson'])} | {r['stopped']} | {r['reversed_over_1_rad_s']} | {r['reverse_max_rad_s']:.1f} rad/s |" for k, r in out.items()) + f"""
 
 - **S-27 depends on the kind of load.** With a torque that keeps pushing after the stop, the motor turns backwards until the overspeed trip in {a['overspeed_trips']} of {a['runs']:,} runs. With a load that only opposes the motion, in {b['overspeed_trips']}.
+- After the trip the output is off and the constant torque keeps accelerating the motor: that is the highest speed backwards of the first row.
 - **Same counts as T2 for the constant torque:** {'yes' if same else '**no**'}.
 - **Exploration before this run** (Luciano, `tuning` seeds 17000–17299): 104 of 300 and 0 of 300.
 - **What it means for the bench:** a fan, a brake or friction does not show it; a hanging weight, a crane or a second machine that keeps its torque does. The braking resistor decided for the bench keeps the bus under the +13 % where the limit starts, so the drive would keep its holding torque. **That was not simulated here:** the twin has no braking resistor and its value is not defined.
