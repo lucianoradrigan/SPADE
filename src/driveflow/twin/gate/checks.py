@@ -90,11 +90,11 @@ def _missing(art, name):
 
 
 def controller_checks(art: dict) -> list[Check]:
-    """Gate 1 (E1–E5), on the evidence of the single ``test`` run."""
+    """Gate 1 (E1–E5), on the evidence of the single run on ``test``, or on ``test_b`` for a controller tuned after it."""
     si, (d, why, shown, h) = art["profile"].si(), _missing(art, "gate1")
     text = {"E1": "divergences or NaN", "E2": "largest true current", "E3": "speed error in steady state", "E4": "i_q ripple", "E5": "winding temperature, uncalibrated"}
-    if d is None or d.get("partition") != "test" or d["evaluation"].get("conditions") != 2000:
-        why = why or "the evidence is not the complete `test` partition"
+    if d is None or d.get("partition") not in ("test", "test_b") or d["evaluation"].get("conditions") != 2000:
+        why = why or "the evidence is not a complete test partition"
         return [Check(k, 1, t, why, "", "not_executed", shown, h) for k, t in text.items()]
     e, n = d["evaluation"], 2000
     i_lim = 1.15 * si["i_max"]

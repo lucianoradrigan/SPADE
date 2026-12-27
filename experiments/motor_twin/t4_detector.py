@@ -40,10 +40,11 @@ def values() -> dict:
     return artifact.detector_values(mt7_detector.PROFILE.si(), 1e-4, limits, net)
 
 
-def _run(idx):
+def _run(job):
+    idx, mult = job
     c = randomize.fault_conditions("faults_validation", idx)
     n = c.n_env
-    plant, foc = TwinPlant(), FocController(design(mt7_detector.PROFILE), n)
+    plant, foc = TwinPlant(), FocController(design(mt7_detector.PROFILE).scaled(mult), n)
     py, cc = det.ResidualAccumulator(mt7_detector.PROFILE.si(), n), cbridge.ResidualBatch(values(), n)
     out, sums, rms, win, ctx, k = plant.reset(mt7_detector.PROFILE, c), [], [], [], np.zeros((3, n)), 0
     while len(win) < WINDOWS:
@@ -62,12 +63,12 @@ def _run(idx):
     return np.stack(win), z, ctx.T, [f.kind if f else "" for f in c.faults], c.omega_ref_rad_s
 
 
-def windows():
+def windows(mult=(1.0,) * 5, name="windows"):
     t0 = time.time()
     with cf.ProcessPoolExecutor(2) as pool:
-        parts = list(pool.map(_run, [range(k, k + GROUP) for k in range(0, 2000, GROUP)]))
+        parts = list(pool.map(_run, [(range(k, k + GROUP), mult) for k in range(0, 2000, GROUP)]))
     join = lambda k, axis: np.concatenate([p[k] for p in parts], axis)
-    np.savez_compressed(HEAVY / "windows.npz", win=join(0, 1), z=join(1, 1), context=join(2, 0), kinds=join(3, 0), omega=join(4, 0))
+    np.savez_compressed(HEAVY / f"{name}.npz", win=join(0, 1), z=join(1, 1), context=join(2, 0), kinds=join(3, 0), omega=join(4, 0))
     print(f"2,000 episodes, {time.time() - t0:.0f} s")
 
 
@@ -132,6 +133,35 @@ The output is an *AI SUGGESTION — REQUIRES VERIFICATION* and is not connected 
     common.write("t4_detector_net", "T4 — the detector network in C", {"D1": d1, "D2": d2, "thresholds": thr, "silent_before_reference": silent, "macs": net.macs, "validation_c": ev, "validation_mt7": was, "core_sha256": artifact.core_sha256()}, body, CMD)
 
 
+def retuned():
+    """T3, point 7: the frozen network with ``foc_retuned``, on `faults_validation`. Reported as a limit."""
+    from experiments.motor_twin import t3_retune
+
+    path = HEAVY / "windows_retuned.npz"
+    if not path.exists():
+        windows(t3_retune.frozen(), "windows_retuned")
+    d, base = np.load(path), json.loads((common.OUT / "t4_detector_net.json").read_text(encoding="utf-8"))["validation_c"]
+    skip = det.SETTLE + det.REFERENCE
+    ans = vectors.answers({"detector": values()}, d["win"].transpose(1, 0, 2)).transpose(1, 0, 2)[skip:]
+    kinds = np.array([k or None for k in d["kinds"]], dtype=object)
+    ev, thr = (det.evaluate(ans[..., k] > 1.0, kinds, d["omega"]) for k in (0, 1))
+    pc = lambda w: f"{100 * w['rate']:.2f} % [{100 * w['low']:.2f}, {100 * w['high']:.2f}]"
+    line = lambda text, get: f"| {text} | {pc(get(base))} | {pc(get(ev))} | {pc(get(thr))} |"
+    rows = [line("False alarms, healthy windows", lambda e: e["false_alarm"]), line("Healthy episodes with any alarm", lambda e: e["healthy_episodes_alarmed"])] + [line(f"`{k}` detected in 5 windows", lambda e, k=k: e["faults"][k]["detection"]) for k in ev["faults"]]
+    fa, low = ev["false_alarm"]["rate"], [k for k, f in ev["faults"].items() if f["detection"]["rate"] < 0.90]
+    body = f"""The detector was trained and calibrated with the designed FOC. This is the same frozen network, in C, watching the same 2,000 `faults_validation` machines driven by `foc_retuned`. 95 % Wilson intervals.
+
+| | Designed FOC, network | `foc_retuned`, network | `foc_retuned`, backup thresholds |
+|---|---|---|---|
+{chr(10).join(rows)}
+
+- **False alarms with `foc_retuned`:** {100 * fa:.2f} %, {'inside' if fa <= 0.01 else '**above**'} the 1 % of criterion F1.
+- **Faults under 90 %:** {', '.join(f'`{k}`' for k in low) or 'none'}.
+- This is a measurement of a limit and not criterion F1: the partition is the one the threshold was calibrated on, with the other controller. Nothing was adjusted after seeing it.
+- It holds for a constant operating point only."""
+    common.write("t3_detector", "T3 — the detector with the retuned FOC", {"designed_c": base, "retuned_network": ev, "retuned_thresholds": thr}, body, "python -m experiments.motor_twin.t4_detector retuned")
+
+
 if __name__ == "__main__":
     HEAVY.mkdir(parents=True, exist_ok=True)
-    {"windows": windows, "report": report}[sys.argv[1]]()
+    {"windows": windows, "report": report, "retuned": retuned}[sys.argv[1]]()

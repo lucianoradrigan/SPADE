@@ -90,6 +90,8 @@ streamlit run src/driveflow/viz/app.py    # Design & Control -> Motor Twin
 - **`foc_tuned`** follows the current 7.65 % better than the designed FOC, but one of 2,000 conditions exceeds the peak-current limit (E2) and its C core exceeds the parity limits (C1 and C2).
 - **`residual`** (the AI) improves the tuned FOC by 2.44 %, below the 5 % asked, and exceeds the peak-current limit in 60 of 2,000 conditions and the same parity limits. **The AI did not earn its place** ([`mt6_r1.md`](audit/motor_twin/mt6_r1.md)).
 
+**A second tuning, with the peak and the parity as hard constraints, was not delivered either** (T3, [`t3_verdict.md`](audit/motor_twin/t3_verdict.md)). It lowers the speed error after a load step by 37 % on 2,000 new conditions and meets E1–E5, C1, C2, S1 and B1. It does not meet B2: on a one-quadrant bus of 20 mF it gives 1 overvoltage trip in 2,000 brakings, and the designed FOC none. The faster candidates fail the parity criterion C2, because high speed gains amplify the quantization of the encoder ([`t3_parity.md`](audit/motor_twin/t3_parity.md)).
+
 An artifact is a folder with the numbers, the generated C tables, the profile and their hashes; nothing is registered in `ai/registry.py`.
 
 **Protections** (`csrc/spade_safety.c`): overcurrent, bus over- and undervoltage, overspeed, overtemperature, NaN, current sum, frozen encoder, frozen current, open phase, link loss, period overrun and watchdog. A trip latches: only a reset clears it.

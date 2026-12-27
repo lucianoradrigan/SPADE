@@ -59,3 +59,11 @@ def test_sorting_and_crowding():
 def test_bad_bounds(bounds):
     with pytest.raises(ValueError):
         check_bounds(bounds)
+
+
+def test_bayes_evaluates_the_given_points_first():
+    seen = []
+    bayes_opt(lambda x: seen.append(list(x)) or sphere(x), [[-5, 5]] * 2, n_init=3, iterations=1, seed=1, n_candidates=50, x0=[(1.0, 2.0), (-3.0, 0.5)])
+    assert np.allclose(seen[:2], [(1.0, 2.0), (-3.0, 0.5)]) and len(seen) == 6
+    with pytest.raises(ValueError, match="x0"):
+        bayes_opt(sphere, [[-5, 5]] * 2, n_init=3, iterations=0, x0=[(9.0, 0.0)])

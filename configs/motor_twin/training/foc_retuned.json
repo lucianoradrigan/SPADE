@@ -1,0 +1,12 @@
+{
+ "multipliers": {
+  "kp_d": 1.483147396256445,
+  "kp_q": 0.802380981261719,
+  "ki": 0.6682640524926005,
+  "kp_w": 0.9224808062002351,
+  "ki_w": 3.7502571269425458
+ },
+ "of": "the FOC designed from spade_pmsm_stock",
+ "method": "docs/audit/motor_twin/criteria.md, section 5.3",
+ "J_tuning": 0.8189034512346084
+}

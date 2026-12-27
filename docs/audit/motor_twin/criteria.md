@@ -140,6 +140,29 @@ its requested speed; the event is at 0.1 s.
   verdict covers B1 and says that B2 is not judged. With `one_quadrant` and a capacitance, B2 of that capacitance counts.
 - The capacitance and the supply of the bench are undefined, so the bring-up verdict asks for them.
 
+### 5.3 Added on 2026-12-26 for task T3 of the closing round, before the search
+
+`foc_tuned` failed E2 in 1 of 2,000 conditions although its objective penalized the peak: it saw 80 conditions. The
+instructions of 2026-12-27 ask for a new search with the peak as a hard constraint.
+
+**Known before writing this:** the exploratory sweep in the instructions (seeds 15000–15999) and the parity diagnosis
+([`t3_parity.md`](t3_parity.md), 20 `validation` conditions). The diagnosis shows that the gains of the suggested start
+probably fail C2, so parity is a constraint of the search and not only a filter at the end.
+
+| Item | Definition |
+|---|---|
+| New partition `test_b` | Seeds 60000–61999, 2,000 conditions, one use per frozen controller. The reserve 40000–41999 is not used |
+| Variables | Multipliers of the designed gains, searched in logarithmic scale: kp_d and kp_q 0.5 to 1.5, ki 0.5 to 10, kp_w 0.5 to 5, ki_w 0.5 to 12 |
+| Tuning set | Seeds 15000–15999 (1,000 conditions, already seen: never evidence). Parity: seeds 16000–16019 |
+| Objective J | Mean of two medians of ratios to the designed FOC on the same conditions: RMS speed error after the load step; RMS current tracking error replaying the designed FOC's references, on the first 250 conditions. 1 = the designed FOC |
+| Hard constraints | True peak ≤ 1.10 × I_max = 264 A in 1,000 of 1,000; no divergence; E3 and E4 met; C1 ≤ 1e-5; C2 ≤ 0.5 % and 0.1 %. A candidate that breaks one is never chosen. A term proportional to the excess only guides the search |
+| Search | `optim.bayes` with two given points (the designed FOC and ki × 5, kp_w × 3.6, ki_w × 10), 12 Latin-hypercube points and 40 iterations, seed 0. One run |
+| Selection | Feasible candidates with J < 1, in increasing order of J, at most ten. The first that meets E1–E5, C1 and C2 on `validation` is frozen and committed |
+| Final run | The frozen candidate and the designed FOC, once each, on `test_b`: E1–E5. Then C1, C2, S1, B1 and B2 of the candidate's artifact |
+| Outcome | All of E1–E5, C1, C2, S1, B1 and B3 met, and B2 no worse than the designed FOC in any capacitance: it is delivered as `foc_retuned`, status `candidate`, and the decision is Luciano's. Otherwise the negative result is the deliverable. **The default does not change** |
+
+B2 is written as "no worse" because the designed FOC may itself fail it with a small capacitance (section 5.2).
+
 ### 5.4 Added on 2026-12-26 for task T4 of the closing round, before porting the network
 
 The network is the one frozen in MT7 (seed 0, 33 → 32 → 16 → 1, 1,584 MAC, threshold included). It is not trained
