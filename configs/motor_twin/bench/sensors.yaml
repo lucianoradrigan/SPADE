@@ -29,6 +29,7 @@ sensors:
   rotor_position:           # encoder or resolver. SPADE has no sensorless estimator
     state: not_declared
     source: null
+    counts_per_turn: null   # per mechanical turn, after quadrature (4 x the lines). `run --encoder-counts bench` uses it
     model: null
     range: null
     bandwidth_hz: null

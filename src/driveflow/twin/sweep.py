@@ -36,13 +36,14 @@ def groups(duration_s: np.ndarray, size: int = GROUP):
     return [order[k: k + size] for k in range(0, len(order), size)]
 
 
-def run_group(profile, cond: Conditions, make_controller, window_s: float = 0.05, record_refs: bool = False, i_ref=None, progress=None) -> dict:
+def run_group(profile, cond: Conditions, make_controller, window_s: float = 0.05, record_refs: bool = False, i_ref=None, progress=None, sensor=None) -> dict:
     """One group in closed speed loop, or in current control when ``i_ref`` ((steps, n), (steps, n)) is
-    given. Per-motor metrics over its own episode; samples after its end are ignored."""
+    given. Per-motor metrics over its own episode; samples after its end are ignored. ``sensor`` is a
+    :class:`SensorConfig`; default: that of the twin."""
     n = cond.n_env
     last = np.round(cond.duration_s / PERIOD_S).astype(int)
     steps, win = int(last.max()), int(round(window_s / PERIOD_S))
-    plant = TwinPlant()
+    plant = TwinPlant(sensor=sensor)
     ctrl = make_controller(n)
     out = plant.reset(profile, cond)
     peak, bad = np.zeros(n), np.zeros(n, dtype=bool)
