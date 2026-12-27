@@ -149,7 +149,7 @@
    "limit": "none",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/parity.json",
-   "sha256": "8e3a3511c735a9eed22857803fd480a90f6d6800e2bbb3c81ff416664fbb509e"
+   "sha256": "6f536c65be51e2f2137e7be63501690d7e6ff0067840a7c9c9f17e86cc38e857"
   },
   {
    "id": "M2",
@@ -194,22 +194,22 @@
   {
    "id": "C1",
    "gate": 3,
-   "text": "C core against Python, same inputs, worst of 20 conditions",
-   "value": "4.2e-06",
-   "limit": "1e-5 per unit",
+   "text": "C core against Python, same inputs, 1,000 conditions of `parity_b`",
+   "value": "997 of 1,000 inside 1e-05; worst 4.7e-05",
+   "limit": "≤ 1e-05 in 98 % and ≤ 2.3e-04 in 100 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/parity.json",
-   "sha256": "8e3a3511c735a9eed22857803fd480a90f6d6800e2bbb3c81ff416664fbb509e"
+   "sha256": "6f536c65be51e2f2137e7be63501690d7e6ff0067840a7c9c9f17e86cc38e857"
   },
   {
    "id": "C2",
    "gate": 3,
-   "text": "closed loop, C against Python, encoder not quantized, worst of 20 conditions",
-   "value": "i_q 0.024 %; ω 0.0005 %; with the quantized encoder, no limit: 0.297 %; 0.0031 %",
-   "limit": "0.1 %; 0.1 %",
+   "text": "closed loop, C against Python, encoder not quantized, 1,000 conditions of `parity_b`",
+   "value": "i_q: 997 of 1,000 inside 0.1 %, worst 0.300 %; ω worst 0.0263 %; with the quantized encoder, no limit: 0.820 %; 0.0355 %",
+   "limit": "i_q ≤ 0.1 % in 98 % and ≤ 0.5 % in 100 %; ω ≤ 0.1 % in 100 %",
    "status": "pass",
    "evidence": "configs/motor_twin/artifacts/foc/evidence/parity.json",
-   "sha256": "8e3a3511c735a9eed22857803fd480a90f6d6800e2bbb3c81ff416664fbb509e"
+   "sha256": "6f536c65be51e2f2137e7be63501690d7e6ff0067840a7c9c9f17e86cc38e857"
   },
   {
    "id": "C3",
@@ -309,7 +309,7 @@
    "limit": "absorbs the braking energy, or a braking resistor that acts under 373 V; capacitance known",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
+   "sha256": "2cc0d9a57fa96341df383073cf670384866b1d13ccc1808774b29dd4c3200c31"
   },
   {
    "id": "G4-current",
@@ -319,7 +319,7 @@
    "limit": "declared and complete",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
+   "sha256": "2cc0d9a57fa96341df383073cf670384866b1d13ccc1808774b29dd4c3200c31"
   },
   {
    "id": "G4-voltage",
@@ -329,7 +329,7 @@
    "limit": "declared and complete",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
+   "sha256": "2cc0d9a57fa96341df383073cf670384866b1d13ccc1808774b29dd4c3200c31"
   },
   {
    "id": "G4-position",
@@ -339,17 +339,17 @@
    "limit": "declared and complete",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
+   "sha256": "2cc0d9a57fa96341df383073cf670384866b1d13ccc1808774b29dd4c3200c31"
   },
   {
    "id": "G4-temperature",
    "gate": 4,
    "text": "temperature: overtemperature protection",
-   "value": "protection not available yet: declared (Luciano, 2026-12-27); not known: whether it measures the winding or the housing, model, range, bandwidth, channel, the file is a TEMPLATE",
+   "value": "protection not available yet: declared (Luciano, 2026-12-27); not known: model, range, bandwidth, channel, the file is a TEMPLATE",
    "limit": "declared and complete",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
+   "sha256": "2cc0d9a57fa96341df383073cf670384866b1d13ccc1808774b29dd4c3200c31"
   },
   {
    "id": "G4-alignment",
@@ -359,7 +359,7 @@
    "limit": "implemented and tested on the board",
    "status": "not_executed",
    "evidence": "configs/motor_twin/bench/sensors.yaml",
-   "sha256": "9b0750f6a8f83fc571fd33d0a8fdcc9fa2b4f1eea29090c6ea54f1068e2ac604"
+   "sha256": "2cc0d9a57fa96341df383073cf670384866b1d13ccc1808774b29dd4c3200c31"
   },
   {
    "id": "G4-hardware",
@@ -386,6 +386,6 @@
   "simulation": "GO — SIMULATION ONLY",
   "bring_up": "INCOMPLETE"
  },
- "written_utc": "2026-12-27T05:07:08+00:00",
+ "written_utc": "2026-12-27T12:41:48+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T2"
 }

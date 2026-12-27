@@ -1,6 +1,6 @@
 # V2 — the initial angle with an incremental encoder
 
-**SIMULATED.** Command: `python -m experiments.motor_twin.v2_initial_angle report` · code at `e38ea49` · data: [`v2_initial_angle.json`](v2_initial_angle.json)
+**SIMULATED.** Command: `python -m experiments.motor_twin.v2_initial_angle report` · code at `23e3441+uncommitted` · data: [`v2_initial_angle.json`](v2_initial_angle.json)
 
 Definition: [`criteria.md`](criteria.md), sections 5.9 and 5.10, committed before measuring. 1,000 machines of the new partition `startup_b` (seeds 65000–65999) per load. **This is the second version of the sequence**; the first one is at the end. Python only: **the firmware has none of this**, and `G4-alignment` stays `not_executed`. What it means for the firmware: [`motor_twin_initial_angle.md`](../../motor_twin_initial_angle.md).
 
@@ -16,6 +16,7 @@ Definition: [`criteria.md`](criteria.md), sections 5.9 and 5.10, committed befor
 | constant torque | `index` | 854 | 146 | **0** | 0.97° | 1.88° | 2.03° | **FAIL** |
 
 - Passes with ≥ 99 % finished, none of them over 5° electrical, and every limit below held.
+- The sequence also gives up if the rotor runs away (15 rad/s, or one electrical turn while aligning). That was in the code committed before measuring, but section 5.9 does not mention it.
 - **The error of `index` is the error of the stored angle, ±2°, which is an assumption.** Nobody has commissioned an encoder.
 - Reasons for giving up: dry friction, `align`: the rotor did not follow the field 529, the rotor did not settle 1; dry friction, `index`: the rotor did not follow the field 214, the rotor did not settle 1, the search took too long 21; constant torque, `align`: the rotor ran away 91; constant torque, `index`: no index in the travel allowed 35, the search took too long 20, the rotor ran away 91.
 
@@ -51,10 +52,10 @@ Highest load level, starting from zero, under which a method still finishes in �
 
 ## If the index does not appear
 
-| Load | Says it has finished | Longest search and stop | Why it stopped | Result |
+| Load | Says it has finished | Longest attempt; furthest turn of the shaft, alignment included | Why it stopped | Result |
 |---|---|---|---|---|
-| none | 0 of 1,000 | 5.56 s, 1.35 turns | no index in the travel allowed 1000 | **pass** |
-| friction | 0 of 1,000 | 6.55 s, 1.35 turns | the rotor did not follow the field 214, the rotor did not settle 1, no index in the travel allowed 758, the search took too long 27 | **pass** |
+| none | 0 of 1,000 | 5.56 s; 1.35 turns | no index in the travel allowed 1000 | **pass** |
+| friction | 0 of 1,000 | 6.55 s; 1.35 turns | the rotor did not follow the field 214, the rotor did not settle 1, no index in the travel allowed 758, the search took too long 27 | **pass** |
 
 ## What the sequence needs (first 250 seeds, without load, method `align`)
 

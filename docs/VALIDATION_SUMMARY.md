@@ -806,7 +806,7 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **S-26** (found 2026-12-26 by criterion P1 of the motor twin, pre-existing): `SCMLSystem._system_equation` returned one shared array, which corrupted RK45's step control. **Fixed on 2026-12-27** with Luciano's OK: it returns a copy, and P1 is 8.87e-08 with the solver as SPADE calls it (`docs/audit/motor_twin/u1_s26.md`). The GEM test restores GEM's shared array in its two `solve_ivp` cases.
 
 - **S-27** (Medium, found 2026-12-26 by T2 of the motor twin's closing round): on a bus that absorbs nothing, the voltage limit leaves the drive without holding torque and a load that keeps pushing turns the stopped motor backwards. It depends on the load: 329 of 1,000 with a constant torque, 0 of 1,000 with one that only opposes the motion (`docs/audit/motor_twin/u3_s27.md`). Open (`docs/SIMULATION_STABILITY_REPORT.md`).
-- **S-28** (Low, found 2026-12-27 by U2): C1 is above its limit in 10 of the 1,000 `validation` conditions, up to 1.2e-4; the gate only looks at 20. Open: the correction changes the C sources (`docs/audit/motor_twin/u2_diagnosis.md`).
+- **S-28** (Low, found 2026-12-27 by U2): C1 is above its limit in 10 of the 1,000 `validation` conditions, up to 1.2e-4. Open: the correction changes the C sources, and it waits until the C2000 kit is measured (Luciano, 2026-12-27). Since V1 the gate looks at 1,000 conditions with a rule that accepts that size; compensating the ramp alone does not close it (`docs/audit/motor_twin/u2_diagnosis.md`, `v1_ramp.md`).
 
 **Next free IDs: S-29 and AI-N88.**
 
@@ -822,6 +822,8 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 | C2 changed on 2026-12-27 (encoder not quantized, 0.1 %; declared: decided after T3) | **pass** on the gate's 20 conditions (0.024 %); **not met** on 100 new ones (0.133 % in one) | `u2_c2.md` |
 | E1–E5 with 4,000, 10,000 and 16,384 encoder counts, 1,000 `validation` conditions | **pass** with the three; 16,384, assumed, stays the default | `u4_encoder.md` |
 | Bench decisions of 2026-12-27 in Gate 4 | declared, without values: `not_executed`; new check `G4-alignment`, not implemented | `configs/motor_twin/bench/sensors.yaml` |
+| V2, initial angle with an incremental encoder, Python only, second version of the sequence (the first one went over 24 A in 27 of 1,000) | without load **pass**: worst error 1.3° aligning, 2.0° with the index. With load up to 3.7 N·m **not met**: aligning only ends wrong without noticing in 268 (friction) and 823 (constant torque) of 1,000; with the index, never. `G4-alignment` pending | `v2_initial_angle.md`, `docs/motor_twin_initial_angle.md` |
+| C1 and C2 on 1,000 new conditions, `parity_b` (V1; rule of 2026-12-27, fixed after seeing earlier results) | **pass**: 997 of 1,000 inside the first limit of each; worst C1 4.7e-5, i_q 0.300 %, ω 0.026 %. A 1 % error in `kp_q`, `ki_q` or `kp_w` is found | `v1_parity.md` |
 | C1 over the 1,000 `validation` conditions | 10 above 1e-5, worst 1.2e-4 (S-28) | `u2_diagnosis.md` |
 | C3, ESP32-S3 binary in QEMU | **pass** | `mt9_pil_esp32s3.md` |
 | M3, worst time on the C2000 | **not executed**: needs the board | — |

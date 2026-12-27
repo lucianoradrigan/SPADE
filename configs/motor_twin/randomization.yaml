@@ -13,6 +13,8 @@ partitions:            # one seed = one condition; both ends included
   faults_test: {seeds: [52000, 53999], conditions: 2000, uses: once per frozen detector}
   # added on 2026-12-26 for task T3 of the closing round, before any use (criteria.md, section 5.3)
   test_b: {seeds: [60000, 61999], conditions: 2000, uses: once per frozen controller}
+  # added on 2026-12-27 for task V1, before any use (criteria.md, section 5.8)
+  parity_b: {seeds: [62000, 62999], conditions: 1000, uses: C1 and C2 of the gate; never to tune or to select}
   # added on 2026-12-27 for task V2, before any use (criteria.md, section 5.9)
   startup: {seeds: [64000, 64999], conditions: 1000, uses: the initial angle with an incremental encoder}
   startup_b: {seeds: [65000, 65999], conditions: 1000, uses: the second version of that sequence (criteria.md, section 5.10)}

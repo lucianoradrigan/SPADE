@@ -184,6 +184,7 @@ def report():
 {chr(10).join(row(n, m) for n in LOADS for m in ("align", "index"))}
 
 - Passes with ≥ 99 % finished, none of them over 5° electrical, and every limit below held.
+- The sequence also gives up if the rotor runs away (15 rad/s, or one electrical turn while aligning). That was in the code committed before measuring, but section 5.9 does not mention it.
 - **The error of `index` is the error of the stored angle, ±2°, which is an assumption.** Nobody has commissioned an encoder.
 - Reasons for giving up: {'; '.join(f"{names[n]}, `{m}`: {why(v[n][m])}" for n in LOADS for m in ("align", "index") if v[n][m]["completed"] < 1000)}.
 

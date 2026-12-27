@@ -2,8 +2,8 @@
  "task": "v2_initial_angle",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.v2_initial_angle report",
- "commit": "e38ea49",
- "written": "2026-12-27T12:41:14+00:00",
+ "commit": "23e3441+uncommitted",
+ "written": "2026-12-27T12:41:48+00:00",
  "seeds": [
   65000,
   65999

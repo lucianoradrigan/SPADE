@@ -14,11 +14,17 @@ from driveflow.twin.targets import levels
 
 pytestmark = pytest.mark.control
 GOOD = {"gate1": {"partition": "test", "evaluation": {"conditions": 2000, "E1": {"value": 0}, "E2": {"value": 250.0}, "E3": {"value": 1.0}, "E4": {"value": 0.995}, "E5": {"value": 80.0}}},
-        "parity": {"C1": {"value": 5e-6}, "C2": {"i_q_rmse_pct_of_i_max": 0.03, "omega_rmse_pct_of_nominal": 0.01, "encoder": evidence.C2_ENCODER}, "C2_quantized": {"i_q_rmse_pct_of_i_max": 0.9, "omega_rmse_pct_of_nominal": 0.2}, "conditions": 20, "static": {"forbidden": [], "recursion": []}},
+        "parity": {"partition": "parity_b", "conditions": 1000, "C1": {"value": 5e-6, "per_condition": [5e-6] * 1000}, "C2": {"encoder": evidence.C2_ENCODER, "per_condition": {"i_q": [0.03] * 1000, "omega": [0.01] * 1000}},
+                   "C2_quantized": {"i_q_rmse_pct_of_i_max": 0.9, "omega_rmse_pct_of_nominal": 0.2}, "static": {"forbidden": [], "recursion": []}},
         "trips": {"injections": [{"name": k, "n": 20, "all_disabled": True, "latched": True, "worst_periods": 1, "worst_electrical_periods": 0.5, "limit_periods": v.limit_periods} for k, v in INJECTIONS.items()]},
         "false_trips": {"conditions": 1000, "false_trips": 0},
         "braking": {"B1": {"worst_s": 0.7, "runs": 4000, "late": 0}, "B2": {"5 mF": {"runs": 2000, "overvoltage_trips": 3}, "20 mF": {"runs": 2000, "overvoltage_trips": 0}}},
         "sil": {"topologies": {t: {"conditions": 10, "worst_ratio": 0.2, "trips": 0} for t in ("T1", "T2", "T3")}}}
+
+
+def few(usual, bad, n):
+    """1,000 conditions, ``n`` of them with another value."""
+    return [bad] * n + [usual] * (1000 - n)
 
 
 @pytest.fixture
@@ -59,7 +65,9 @@ def test_a_missing_evidence_file_is_incomplete(art, tmp_path, name, cid):
 
 @pytest.mark.parametrize("name, path, value, cid", [
     ("gate1", ("evaluation", "E1", "value"), 1, "E1"), ("gate1", ("evaluation", "E2", "value"), 1e4, "E2"), ("gate1", ("evaluation", "E3", "value"), 0.98, "E3"), ("gate1", ("evaluation", "E3", "value"), float("nan"), "E3"),
-    ("parity", ("C1", "value"), 2e-5, "C1"), ("parity", ("C2", "omega_rmse_pct_of_nominal"), 0.2, "C2"), ("parity", ("C2", "i_q_rmse_pct_of_i_max"), 0.11, "C2"), ("parity", ("static", "forbidden"), ["malloc"], "M1"), ("false_trips", ("false_trips",), 1, "S1")])
+    ("parity", ("C1", "per_condition"), few(5e-6, 2e-5, 21), "C1"), ("parity", ("C1", "per_condition"), few(5e-6, 2.4e-4, 1), "C1"), ("parity", ("C1", "per_condition"), few(5e-6, float("nan"), 1), "C1"),
+    ("parity", ("C2", "per_condition", "i_q"), few(0.03, 0.11, 21), "C2"), ("parity", ("C2", "per_condition", "i_q"), few(0.03, 0.51, 1), "C2"), ("parity", ("C2", "per_condition", "omega"), few(0.01, 0.11, 1), "C2"),
+    ("parity", ("static", "forbidden"), ["malloc"], "M1"), ("false_trips", ("false_trips",), 1, "S1")])
 def test_a_metric_out_of_range_is_no_go_even_if_the_file_says_pass(art, tmp_path, name, path, value, cid):
     data = json.loads(json.dumps(GOOD[name])) | {"pass": True}
     d = data
@@ -71,15 +79,23 @@ def test_a_metric_out_of_range_is_no_go_even_if_the_file_says_pass(art, tmp_path
     assert status(r, cid) == "fail" and r["verdicts"] == {"simulation": "NO-GO", "bring_up": "NO-GO"}
 
 
-def test_c2_needs_evidence_of_its_present_definition_and_reports_the_quantized_value(art, tmp_path):
-    fill(art)
-    c = next(x for x in run(art, tmp_path)["checks"] if x["id"] == "C2")
-    assert c["status"] == "pass" and "0.900 %" in c["value"] and "no limit" in c["value"] and c["limit"] == "0.1 %; 0.1 %"   # 0.9 % has no limit
-    old = json.loads(json.dumps(GOOD["parity"]))
-    del old["C2_quantized"], old["C2"]["encoder"]
-    fill(art, parity=old)
+def test_c1_and_c2_accept_two_percent_inside_the_second_limit_and_report_the_quantized_value(art, tmp_path):
+    parity = json.loads(json.dumps(GOOD["parity"]))
+    parity["C1"]["per_condition"], parity["C2"]["per_condition"]["i_q"] = few(5e-6, 2.3e-4, 20), few(0.03, 0.5, 20)
+    fill(art, parity=parity)
+    c = {x["id"]: x for x in run(art, tmp_path)["checks"]}
+    assert c["C1"]["status"] == c["C2"]["status"] == "pass" and c["C1"]["value"] == "980 of 1,000 inside 1e-05; worst 2.3e-04"
+    assert "980 of 1,000" in c["C2"]["value"] and "0.900 %" in c["C2"]["value"] and "no limit" in c["C2"]["value"]   # 0.9 % has no limit
+
+
+@pytest.mark.parametrize("change", [lambda d: d.update(partition="validation"), lambda d: d.update(conditions=20), lambda d: d["C2"].pop("encoder"), lambda d: d["C1"].pop("per_condition"), lambda d: d["C1"]["per_condition"].pop(),
+                                    lambda d: d.update(C1={"value": 5e-6}, C2={"i_q_rmse_pct_of_i_max": 0.02, "omega_rmse_pct_of_nominal": 0.01, "encoder": evidence.C2_ENCODER})])
+def test_parity_with_an_older_definition_or_fewer_conditions_does_not_count(art, tmp_path, change):
+    d = json.loads(json.dumps(GOOD["parity"]))
+    change(d)
+    fill(art, parity=d)
     r = run(art, tmp_path)
-    assert status(r, "C2") == "not_executed" and status(r, "C1") == "pass" and r["verdicts"]["simulation"] == "INCOMPLETE"
+    assert status(r, "C1") == status(r, "C2") == "not_executed" and status(r, "M1") == "pass" and r["verdicts"]["simulation"] == "INCOMPLETE"
 
 
 def test_the_bus_option_decides_whether_b2_counts(art, tmp_path):

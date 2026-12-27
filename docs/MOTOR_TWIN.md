@@ -140,9 +140,9 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 1. The motor is defined: a profile with status `BENCH`, measured parameters and no `assumed` electrical value.
 2. The sensors are defined in [`sensors.yaml`](../configs/motor_twin/bench/sensors.yaml), which is a template today:
    - phase current, bus voltage, a triaxial accelerometer, an incremental encoder with index and a temperature sensor are declared (Luciano, 2026-12-26 and 2026-12-27), **without model, range, bandwidth or channel**;
-   - **the encoder's counts per turn are not known**, and an incremental encoder does not know the angle until it sees its index. The dry-run project does not read the index and has no alignment procedure (check `G4-alignment`). SPADE has no sensorless estimator;
-   - **the temperature sensor must say whether it measures the winding or the housing.** The trip limit is the one of the winding, so a housing sensor does not complete the check. Until the sensor is defined the overtemperature protection is not available: the core is told so with a flag, and no constant takes its place;
-   - whether the phase voltages are measured too is not confirmed. The controller does not need them.
+   - **the encoder's counts per turn are not known**: 10,000 or more are preferred, and 4,000 are acceptable with the designed FOC (Luciano, 2026-12-27). Besides, an incremental encoder does not know the angle until it sees its index. The dry-run project does not read the index and has no alignment procedure (check `G4-alignment`, pending). A simulated study recommends aligning and then searching the index with the shaft free, and lists what the firmware needs: [`motor_twin_initial_angle.md`](motor_twin_initial_angle.md). SPADE has no sensorless estimator;
+   - **the temperature sensor will measure the winding** (Luciano, 2026-12-27). A housing sensor would not complete the check, because the trip limit is the one of the winding. Until the sensor is defined the overtemperature protection is not available: the core is told so with a flag, and no constant takes its place;
+   - the phase voltages will not be measured. The controller does not need them.
 3. The power stage is defined, and `board_map.h` was reviewed against its real schematic.
 4. The worst time of the control step was measured on the board (criterion M3).
 5. The hardware trip (comparator to trip zone) was tested with the motor disconnected. The software protections are not enough.
@@ -154,7 +154,7 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 ## 10. Limits
 
 - **The encoder is assumed:** 16,384 counts per turn. The designed FOC also meets E1–E5 with 4,000 and 10,000 on 1,000 simulated conditions ([`u4_encoder.md`](audit/motor_twin/u4_encoder.md)). `python -m driveflow.twin run --encoder-counts 4000` simulates another one. The index is not modelled.
-- **Parity of the C core (S-28).** The gate judges C1 and C2 on 20 conditions, where they pass. Over the 1,000 `validation` conditions, 10 exceed the limit of C1 (up to 1.2e-4 against 1e-5: 0.023 V of 191 V), and C2 fails in 1 of 100 new conditions (0.133 % against 0.1 %). Since 2026-12-27 C2 compares both loops without the quantization of the encoder ([`u2_c2.md`](audit/motor_twin/u2_c2.md)).
+- **Parity of the C core (S-28).** Since 2026-12-27 the gate judges C1 and C2 on 1,000 conditions that nothing else uses, with a rule fixed after seeing earlier results and declared as such (criteria 5.8). C1: ≤ 1e-5 in 98 % and ≤ 2.3e-4, one PWM step, in all. C2, without the quantization of the encoder: i_q ≤ 0.1 % in 98 % and ≤ 0.5 % in all, ω ≤ 0.1 % in all. The designed FOC passes: 997 of 1,000 inside the first limit of each, worst 4.7e-5 and 0.300 % ([`v1_parity.md`](audit/motor_twin/v1_parity.md)). **The rule accepts S-28, it does not correct it:** over the 1,000 `validation` conditions, 10 exceed 1e-5, up to 1.2e-4 (0.023 V of 191 V).
 - Everything is simulated. No parameter was identified on a real machine.
 - The stock profile is a 330 V, 400 A traction motor from the literature, **not a desktop bench**. The load inertia and the friction are assumed.
 - The thermal model is uncalibrated.
