@@ -40,6 +40,8 @@ Kinds:
   partition ``validation`` of the motor twin; one entry per condition. The partition ``test`` is refused.
 - ``twin_gate`` (Motor Twin): the go/no-go report of an artifact; with ``params.measure`` its parity, trips
   and software-in-the-loop are measured first. One condition per check. It energizes nothing.
+- ``twin_testbench`` (Motor Twin, Test bench): hours of an operating mode of the simulated bench, in C; one
+  condition. Its record (``run.json``) repeats the run bit by bit. It touches no board.
 - ``selftest.steps``: no physics; sleeps ``step_s`` per step. Used by the tests to exercise the
   worker (cancel, kill, recover) deterministically, and by "Check worker" in the GUI.
 """
@@ -842,6 +844,42 @@ def twin_gate(ctx: JobContext) -> HandlerResult:
     return HandlerResult(conditions=entries, metrics={"artifact": result["artifact"], "topology": topology, **json.loads(json.dumps(result["verdicts"]))})
 
 
+# --------------------------------------------------------------------------- twin_testbench
+def _testbench_setup(spec: ExperimentSpec) -> dict:
+    from driveflow.twin.testbench import runner
+
+    p = dict(spec.params)
+    hours = p.pop("hours", None)
+    if hours is not None and (isinstance(hours, bool) or not isinstance(hours, (int, float)) or not 0 < hours <= runner.MAX_HOURS):
+        raise SpadeError(ErrorCode.INVALID_SPEC, f"hours must be a number, more than 0 and up to {runner.MAX_HOURS:g}")
+    try:
+        s = runner.setup(**p, **({} if hours is None else {"total_s": 3600.0 * hours}))
+        runner.configure(s)
+    except (TypeError, ValueError, KeyError) as exc:
+        raise SpadeError(ErrorCode.INVALID_SPEC, f"test bench: {exc}") from None
+    if s["mode"] == "manual" or s["total_s"] <= 0:
+        raise SpadeError(ErrorCode.INVALID_SPEC, "twin_testbench needs an operating mode, not manual, and a duration")
+    return s
+
+
+def twin_testbench(ctx: JobContext) -> HandlerResult:
+    import json
+
+    from driveflow.twin.testbench import runner
+
+    s = _testbench_setup(ctx.spec)
+    shown = lambda k, n: ctx.progress(int(100 * k / n), 100, f"{k / 36e6:.2f} of {n / 36e6:.2f} h simulated")
+    r = runner.run(s, progress=shown, cancelled=ctx.cancel_requested, slice_s=30.0)
+    r.pop("bench")
+    overview = r.pop("overview")
+    ctx.write_artifact("run.json", (json.dumps(r, indent=1) + "\n").encode())
+    ctx.write_artifact("overview.csv", runner.overview_csv(overview).encode())
+    ctx.progress(100, 100, "finished")
+    tripped = r["summary"]["phase"] in ("tripped", "estop")
+    metrics = {"mode": s["mode"], "complete": r["complete"], "simulated_s": r["periods"] * 1e-4, "state_hash": r["state_hash"], **{k: r["summary"][k] for k in ("phase", "current_peak_a", "bus_max_v", "winding_max_c", "resistor_max_c")}}
+    return HandlerResult(conditions=[{"index": 0, "condition": {"mode": s["mode"], "hours": s["total_s"] / 3600}, "status": "ok", "metrics": {**metrics, "trips": ", ".join(r["summary"]["trips"]) if tripped else "none"}}], metrics=metrics)
+
+
 # --------------------------------------------------------------------------- selftest.steps
 def _validate_selftest(spec: ExperimentSpec) -> None:
     steps, step_s = spec.params.get("steps", 3), spec.params.get("step_s", 0.1)
@@ -879,6 +917,7 @@ HANDLERS = {
     "fmu_verification": HandlerInfo(fmu_verification, _validate_fmu_verification, "OpenModelica FMU environment verification (Plant Studio)", engine="fmu"),
     "twin_sweep": HandlerInfo(twin_sweep, _validate_twin_sweep, "Motor twin sweep (validation conditions)"),
     "twin_gate": HandlerInfo(twin_gate, _validate_twin_gate, "Motor twin go/no-go report"),
+    "twin_testbench": HandlerInfo(twin_testbench, lambda spec: _testbench_setup(spec) and None, "Motor twin test bench, long run"),
     "selftest.steps": HandlerInfo(selftest_steps, _validate_selftest, "Worker self-test (no physics)", engine="selftest"),
 }
 

@@ -1,0 +1,250 @@
+"""W1 (2026-12-27): the C engine of the test bench: parity with TwinPlant, energy, loads, faults, resistor, stop button."""
+
+import ctypes
+
+import numpy as np
+import pytest
+
+from driveflow.twin import cbridge, randomize
+from driveflow.twin.control import limits as lim
+from driveflow.twin.library import SHIPPED
+from driveflow.twin.export import artifact
+from driveflow.twin.plant import thermal
+from driveflow.twin.plant.faults import Fault
+from driveflow.twin.plant.twin_plant import PERIOD_S, TwinOptions, TwinPlant
+from driveflow.twin.testbench import engine
+
+pytestmark = pytest.mark.control
+needs_gcc = pytest.mark.skipif(not engine.available()[0], reason=f"C engine not built: {engine.available()[1]}")
+ART = artifact.load(SHIPPED / "foc")
+PROFILE, SI = ART["profile"], ART["profile"].si()
+
+
+def bench(**kw) -> engine.Bench:
+    return engine.Bench(engine.configure(PROFILE, ART, **{"start_running": True, "noise": False, **kw}))
+
+
+def turning(speed=200.0, load=60.0, seconds=1.0, load_type="opposing", **kw) -> engine.Bench:
+    b = bench(**kw)
+    b.command("setpoint", speed)
+    b.command("load", load, engine.LOAD_TYPES[load_type])
+    return b.run(seconds)
+
+
+# ------------------------------------------------------------------ configuration, without a compiler
+def test_the_structures_are_read_from_the_headers():
+    assert engine.SIGNALS[:3] == ("omega", "reference", "torque") and engine.EVENTS[8] == "emergency_stop"
+    assert engine.CPlant._fields_[0][0] == "dt" and {"res_on_v", "brake_nm"} <= {f[0] for f in engine.CPlant._fields_}
+
+
+def test_every_configuration_of_the_same_run_has_the_same_bytes():
+    a, b = (engine.config_bytes(engine.configure(PROFILE, ART, seed=3)) for _ in range(2))
+    assert a == b and len(a) == engine.layout()["config"] and a != engine.config_bytes(engine.configure(PROFILE, ART, seed=4))
+
+
+@pytest.mark.parametrize("on, off", [(1.08, 1.07), (1.14, 1.12), (1.11, 1.12)])
+def test_a_resistor_that_burns_with_a_high_source_or_acts_too_late_is_rejected(on, off):
+    r = engine.rig()
+    r["braking_resistor"].update(turn_on=on, turn_off=off)
+    with pytest.raises(engine.RigError, match="resistor must switch between"):
+        engine.check_rig(r)
+    assert engine.rig()["braking_resistor"]["turn_on"] < lim.BRAKE_BAND[0]
+
+
+def test_unknown_fields_are_not_ignored():
+    with pytest.raises(KeyError, match="unknown field"):
+        engine.configure(PROFILE, ART, plant={"r_z": 1.0})
+
+
+# ------------------------------------------------------------------ parity with the Python twin (K1, reduced)
+def _replay(kind, bus, steps=5000, phase=1):
+    """The two plants with the same duties and gates: start, load, fault, gates open."""
+    cond = randomize.conditions("tuning", [150])
+    severity = randomize.config()["fault_severity"][kind]["severity"] if kind else 0.0
+    cond.current_noise_a = np.zeros(1)
+    cond.t_load_s, cond.faults = np.array([0.1]), [Fault(kind, 0.2, severity, phase)] if kind else None
+    plant, core = TwinPlant(TwinOptions(bus=bus, bus_capacitance_f=5e-3)), cbridge.CoreBatch(ART["controller"], 1)
+    out, duty, gates = plant.reset(PROFILE, cond), np.empty((steps, 3)), np.empty(steps, dtype=np.int32)
+    load, want, got = np.where(np.arange(steps) >= 1000, float(cond.load_nm[0]), 0.0), np.empty((steps, 8)), np.empty((steps, 8))
+    for k in range(steps):
+        d, enable = core.step(out.measured, float(cond.omega_ref_rad_s[0]) * (1 if k < 3000 else -1))
+        gates[k] = bool(enable[0] & cbridge.OUT_VALID) and k < 4500
+        duty[k] = d[0] if gates[k] else 0.5
+        out = plant.step_duty(duty[k: k + 1], [bool(gates[k])])
+        s = out.true
+        want[k] = s.i_d_a[0], s.i_q_a[0], s.omega_rad_s[0], s.theta_e_rad[0], s.temp_winding_c[0], s.temp_housing_c[0], np.asarray(s.v_dc_v)[0], out.measured.omega_rad_s[0]
+    p = {k: float(v[0]) for k, v in cond.plant.items()}
+    off, gain = cond.three("current_offset_a")[0], cond.three("current_gain")[0]
+    c = engine.configure(PROFILE, ART, noise=False, bus=bus, resistor=False, load_type="constant", start_running=True, v_source=float(cond.v_dc[0]),
+                         plant={"r_s": p["r_s"], "l_d": p["l_d"], "l_q": p["l_q"], "psi": p["psi_p"], "j": p["j"], "enc_offset": float(cond.encoder_offset_rad[0]), "dead_time": float(cond.dead_time_s[0]), "theta0": float(cond.theta0_rad[0]),
+                                "brake_nm": 0.0, "block_faulted": 0, **{f"off_{x}": off[n] for n, x in enumerate("abc")}, **{f"gain_{x}": gain[n] for n, x in enumerate("abc")}})
+    b = engine.Bench(c)
+    b.lib.tb_replay_fault(b.at, engine.FAULTS.index(kind or "none"), severity, phase, 0.2)
+    b.lib.tb_replay(b.at, steps, duty.ctypes.data, gates.ctypes.data, load.ctypes.data, got.ctypes.data)
+    return np.abs(got - want).max(0)
+
+
+@needs_gcc
+@pytest.mark.parametrize("bus", ["stiff", "one_quadrant"])
+@pytest.mark.parametrize("kind", [None, "open_phase", "resistance_asymmetry", "mechanical_ripple", "encoder_offset"])
+def test_the_plant_in_c_repeats_twin_plant(kind, bus):
+    e = _replay(kind, bus)
+    assert max(e[0], e[1]) <= 1e-6 and e[2] <= 1e-7 and max(e[4], e[5]) <= 1e-6 and e[6] <= 1e-6 and e[7] <= 1e-6
+
+
+@needs_gcc
+def test_one_hour_of_heat_is_the_analytic_solution():
+    b = bench()
+    b.lib.tb_heat(b.at, 36_000_000 // 10, 300.0)
+    want = np.ravel(thermal.ThermalModel(SI, PERIOD_S).analytic(360.0, 300.0))
+    assert abs(b.read()["t_winding"] - want[0]) < 1e-3 and abs(b.read()["t_housing"] - want[1]) < 1e-3
+
+
+# ------------------------------------------------------------------ energy
+@needs_gcc
+@pytest.mark.parametrize("load_type", engine.LOAD_TYPES)
+def test_the_energy_of_the_source_goes_somewhere(load_type):
+    """Source = copper + load + friction + resistor + what is still stored. Without dead time, which is a loss nobody counts."""
+    b = turning(220.0, 70.0, 1.5, load_type, plant={"dead_time": 0.0, "omega0": 1e-9})
+    b.command("setpoint", 0)
+    b.run(1.0)
+    r = b.read()
+    c = b.config.plant
+    stored = 0.5 * c.j * r["omega"] ** 2 + 0.5 * c.bus_c * (r["v_dc"] ** 2 - c.v_source**2) + 0.75 * (c.l_d * r["i_d"] ** 2 + c.l_q * r["i_q"] ** 2)
+    spent = r["e_copper"] + r["e_load"] + r["e_friction"] + r["e_resistor"] + stored
+    assert r["e_resistor"] > 100 and r["e_source"] == pytest.approx(spent, rel=0.005)
+
+
+# ------------------------------------------------------------------ loads
+@needs_gcc
+def test_each_load_is_what_it_says():
+    assert turning(150, 50, load_type="constant").read()["load"] == 50
+    assert turning(-150, 50, load_type="constant").read()["load"] == 50          # it keeps pushing the same way
+    assert turning(-150, 50, load_type="opposing").read()["load"] == pytest.approx(-50)
+    assert turning(100, 60, load_type="quadratic").read()["load"] == pytest.approx(60 * (100 / 200) ** 2, rel=0.01)
+    rig = engine.rig()["load_machine"]
+    assert turning(rig["table_w_max_rad_s"] / 2, 50, load_type="table").read()["load"] == pytest.approx(50 * rig["table"][4], rel=0.01)
+
+
+@needs_gcc
+def test_the_torque_of_the_shaft_is_the_load_plus_its_own_inertia():
+    b = turning(200, 0, 0.0)
+    b.command("load", 40, 0)
+    tr = b.trace(0.05)
+    dw = np.diff(tr["omega"].astype(float)) / PERIOD_S
+    assert np.allclose(tr["torque_shaft"][101:], 40 + SI["j_load"] * dw[100:], atol=0.5) and tr["torque"].max() > tr["torque_shaft"].max() + 20
+
+
+@needs_gcc
+def test_the_holding_brake_acts_only_with_the_output_open_and_a_load_that_pushes():
+    b = turning(100, 60, load_type="constant")
+    assert b.read()["braked"] == 0
+    b.command("stop")
+    b.run(1.5)
+    r = b.read()
+    assert (b.phase, r["braked"], r["gates"]) == ("ready", 1, 0) and abs(r["omega"]) < 0.5
+    b = turning(100, 60, load_type="opposing")
+    b.command("stop")
+    assert b.run(1.5).read()["braked"] == 0
+
+
+# ------------------------------------------------------------------ braking resistor
+@needs_gcc
+def test_the_resistor_avoids_the_overvoltage_and_heats_up():
+    out = {}
+    for res in (True, False):
+        b = turning(270, 0, 1.0, resistor=res, v_source=1.1 * SI["v_dc"])
+        b.command("setpoint", 0)
+        out[res] = b.run(1.0)
+    with_, without = out[True].read(), out[False].read()
+    assert "overvoltage" not in out[True].trips() and with_["t_resistor"] > 40.5 and with_["e_resistor"] > 1000 and abs(with_["omega"]) < 2
+    assert without["e_resistor"] == 0 and (out[False].trips() or abs(without["omega"]) > 2 or without["v_dc"] > with_["v_dc"])
+
+
+@needs_gcc
+def test_the_resistor_does_not_burn_when_nobody_brakes():
+    assert turning(200, 60, 1.0, v_source=1.1 * SI["v_dc"]).read()["e_resistor"] == 0
+
+
+# ------------------------------------------------------------------ faults
+@needs_gcc
+@pytest.mark.parametrize("kind", engine.FAULTS[1:])
+def test_each_fault_changes_the_run_and_can_be_removed(kind):
+    severity = randomize.config()["fault_severity"][kind]["severity"]
+    a, b = turning(), turning()
+    b.fault(kind, severity, 1)
+    b.run_periods(1), a.run_periods(1)                  # `trace` keeps no record of events
+    assert not np.array_equal(a.trace(0.2)["i_q"], b.trace(0.2)["i_q"])
+    b.fault("none")
+    b.run(0.1)
+    assert b.read()["fault"] == 0 and b.read()["phase_open"] == 0 and {"fault_injected", "fault_removed"} <= {e["event"] for e in b.events()}
+
+
+@needs_gcc
+def test_an_open_phase_trips_the_drive_and_its_current_stays_at_zero():
+    b = turning()
+    b.fault("open_phase", 1.0, 1)
+    b.run(0.5)
+    assert b.phase == "tripped" and "open_phase" in b.trips() and abs(b.read()["i_b"]) < 1e-9
+
+
+# ------------------------------------------------------------------ sequence
+@needs_gcc
+def test_the_drive_starts_only_from_ready_and_the_bus_charges_before():
+    b = engine.Bench(engine.configure(PROFILE, ART))
+    b.command("run")
+    b.run(0.01)
+    assert b.phase == "off" and b.read()["v_dc"] == 0 and b.events()[-1]["event"] == "refused"
+    b.command("power", 1)
+    b.run(0.2)
+    assert b.phase == "precharge" and 0 < b.read()["v_dc"] < 330
+    b.run(2.0)
+    assert b.phase == "ready" and b.read()["gates"] == 0
+    b.command("setpoint", 100)
+    b.command("run")
+    b.run(1.0)
+    assert b.phase == "running" and b.read()["omega"] == pytest.approx(100, abs=2)
+
+
+@needs_gcc
+def test_the_stop_button_opens_the_output_in_the_next_period_and_needs_rearm_and_run():
+    b = turning()
+    b.command("estop")
+    b.run_periods(1)
+    assert b.read()["gates"] == 0 and b.phase == "estop"
+    b.run(0.5)
+    b.command("run")
+    b.run(0.1)
+    assert b.phase == "estop" and b.read()["gates"] == 0
+    b.command("rearm")
+    b.run(0.5)
+    assert b.phase == "ready" and b.read()["gates"] == 0
+    b.command("run")
+    b.run(1.0)
+    assert b.phase == "running" and not b.trips() and b.read()["omega"] == pytest.approx(200, abs=4)
+
+
+@needs_gcc
+def test_stop_brakes_and_then_opens_the_output():
+    b = turning()
+    b.command("stop")
+    b.run(1.0)
+    assert b.phase == "ready" and b.read()["gates"] == 0 and abs(b.read()["omega"]) < 2 and not b.trips()
+
+
+@needs_gcc
+def test_the_same_commands_and_seed_repeat_the_run_bit_by_bit():
+    b = turning(noise=True, topology="T3")
+    b.fault("current_offset", 0.02, 2)
+    b.run(1.0)
+    again = engine.Bench(b.config)
+    for c in b.commands():
+        again.schedule(*c)
+    again.run_periods(b.k)
+    assert again.hash() == b.hash() and again.state() == b.state() and again.events() == b.events()
+
+
+@needs_gcc
+def test_python_and_c_agree_on_the_layout():
+    lib = engine.library()
+    assert lib.tb_sizeof(1) == ctypes.sizeof(engine.CConfig) and lib.tb_sizeof(14) == len(engine.SIGNALS)

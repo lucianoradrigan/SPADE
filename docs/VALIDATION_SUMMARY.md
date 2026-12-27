@@ -808,7 +808,10 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **S-27** (Medium, found 2026-12-26 by T2 of the motor twin's closing round): on a bus that absorbs nothing, the voltage limit leaves the drive without holding torque and a load that keeps pushing turns the stopped motor backwards. It depends on the load: 329 of 1,000 with a constant torque, 0 of 1,000 with one that only opposes the motion (`docs/audit/motor_twin/u3_s27.md`). Open (`docs/SIMULATION_STABILITY_REPORT.md`).
 - **S-28** (Low, found 2026-12-27 by U2): C1 is above its limit in 10 of the 1,000 `validation` conditions, up to 1.2e-4. Open: the correction changes the C sources, and it waits until the C2000 kit is measured (Luciano, 2026-12-27). Since V1 the gate looks at 1,000 conditions with a rule that accepts that size; compensating the ramp alone does not close it (`docs/audit/motor_twin/u2_diagnosis.md`, `v1_ramp.md`).
 
-**Next free IDs: S-29 and AI-N88.**
+- **S-30** (Low, found 2026-12-27 by the test bench, pre-existing): with the output open, `TwinPlant` keeps 11 to 29 A in a motor with an open phase or unequal resistances. Open there; not present in the test bench (`docs/audit/motor_twin/w1_open_output.md`).
+- **AI-N88** (Medium, found 2026-12-27 by the test bench, pre-existing): the detector of the motor twin gives false alarms on a healthy machine without load. Open; the test bench declares "not evaluated" there (`docs/audit/motor_twin/w1_detector_no_load.md`).
+
+**Next free IDs: S-31 (S-29 is proposed for the vibration finding) and AI-N89.**
 
 ## 18. Motor twin (round 2026-12-26, and its closing round of 2026-12-27, merged into `dev`)
 
@@ -842,3 +845,16 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 - **Verdicts of the default, T1, T2 and T3:** simulation `GO — SIMULATION ONLY`; bring-up `INCOMPLETE`. The bring-up verdict is never `GO`.
 - **Not touched:** `sim/`, `datagen/`, `control/`, `ai/`, dependencies and defaults.
 
+### 18.1 Interactive test bench (round `BANCO_3D`, 2026-12-27)
+
+The plant of the twin in C with the controller of the boards, for long runs. Criteria K1–K12: section 5.11 of [`criteria.md`](audit/motor_twin/criteria.md). Every value of the bench around the motor is assumed.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| K1, plant in C against `TwinPlant`, 200 conditions with the 7 faults | **pass**: 7.5e-10 A, 5.8e-11 rad/s | `w1_engine.md` |
+| K3, E1–E5 with the plant in C, 1,000 `testbench` conditions | **pass**, 0 beyond every limit | `w1_engine.md` |
+| K4, braking resistor | **not met** in one of its parts: 0 overvoltage and 0 overspeed trips, but 9.7 % burnt without braking in the worst motor (limit 1 %) | `w1_braking_resistor.md` |
+| K4b, the same without the first 0.1 s, on 1,000 new conditions (declared after seeing K4) | **pass**: 0 trips, 0.000 % | `w1_braking_resistor_b.md` |
+| K5, return to an instant | **pass**: 20 of 20 with the same bits | `w2_return.md` |
+| K6, one hour of heat | **pass**: 1.7e-08 °C against the analytic solution | `w1_engine.md` |
+| K7, native | **pass**: 183 times real time; 1 h in 20 s | `w1_engine.md` |

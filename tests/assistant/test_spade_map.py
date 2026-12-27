@@ -90,4 +90,4 @@ def test_evaluation_reports_are_not_searched():
 def test_the_map_json_lists_its_counts():
     d = json.loads(spade_map.MAP_JSON.read_text(encoding="utf-8"))
     # hotfix v0.4.1 (H6): the features without a page of their own (catalog kind "feature") are in the map too
-    assert d["counts"] == {"page": 19, "feature": 11, "module": d["counts"]["module"], "plant": 7, "controller": 5, "job": 11, "tool": 18}
+    assert d["counts"] == {"page": 19, "feature": 11, "module": d["counts"]["module"], "plant": 7, "controller": 5, "job": 12, "tool": 18}

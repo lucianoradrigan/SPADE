@@ -76,6 +76,7 @@ entries:
   job_fmu_verification: {es: [verificación de FMU], en: [FMU check], match: [checks before an external model is published]}
   job_twin_sweep: {es: [barrido del gemelo], en: [motor twin sweep]}
   job_twin_gate: {es: [informe go/no-go], en: [motor twin go/no-go report]}
+  job_twin_testbench: {es: [banco largo], en: [test bench long run]}
   job_selftest: {es: [autoprueba, autoprueba del worker], en: [self test, worker self-test, worker selftest], match: [comprobar que el worker responde, background process works, proceso de fondo, sin física, without physics]}
   # ---------------------------------------------------------------- modules (src/driveflow/<package>)
   module:agents: {es: [agentes de detección de anomalías], en: [anomaly agents]}

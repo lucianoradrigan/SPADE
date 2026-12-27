@@ -1,0 +1,92 @@
+{
+ "task": "w1_braking_resistor_b",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.w1_braking_resistor --criterion K4b",
+ "commit": "8f944bb",
+ "written": "2026-12-27T15:22:44+00:00",
+ "K4b": {
+  "rows": [
+   {
+    "load": "constant",
+    "resistor": true,
+    "runs": 1000,
+    "overvoltage_trips": 0,
+    "overspeed_trips": 0,
+    "all_trips": {},
+    "peak_v_max": 385.84027099609375,
+    "stopped": 1000,
+    "stop_s_median": 0.08360000000000001,
+    "stop_s_max": 0.41300000000000003,
+    "t_resistor_max_c": 43.0171042216028,
+    "e_resistor_max_j": 6062.505693805815,
+    "share_without_braking_max": 0.0,
+    "share_over_limit": 0
+   },
+   {
+    "load": "opposing",
+    "resistor": true,
+    "runs": 1000,
+    "overvoltage_trips": 0,
+    "overspeed_trips": 0,
+    "all_trips": {},
+    "peak_v_max": 385.84027099609375,
+    "stopped": 1000,
+    "stop_s_median": 0.08360000000000001,
+    "stop_s_max": 0.41300000000000003,
+    "t_resistor_max_c": 43.01327257053004,
+    "e_resistor_max_j": 6054.81203994369,
+    "share_without_braking_max": 0.0,
+    "share_over_limit": 0
+   },
+   {
+    "load": "constant",
+    "resistor": false,
+    "runs": 1000,
+    "overvoltage_trips": 463,
+    "overspeed_trips": 175,
+    "all_trips": {
+     "overspeed": 175,
+     "overvoltage": 463
+    },
+    "peak_v_max": 430.26116943359375,
+    "stopped": 967,
+    "stop_s_median": 0.0874,
+    "stop_s_max": 1.3987,
+    "t_resistor_max_c": 40.0,
+    "e_resistor_max_j": 0.0,
+    "share_without_braking_max": null,
+    "share_over_limit": null
+   },
+   {
+    "load": "opposing",
+    "resistor": false,
+    "runs": 1000,
+    "overvoltage_trips": 460,
+    "overspeed_trips": 0,
+    "all_trips": {
+     "overvoltage": 460
+    },
+    "peak_v_max": 430.3009338378906,
+    "stopped": 905,
+    "stop_s_median": 0.22590000000000002,
+    "stop_s_max": 1.4919,
+    "t_resistor_max_c": 40.0,
+    "e_resistor_max_j": 0.0,
+    "share_without_braking_max": null,
+    "share_over_limit": null
+   }
+  ],
+  "capacitance_f": 0.005,
+  "braking_resistor": {
+   "installed": true,
+   "resistance_ohm": 3.5,
+   "turn_on": 1.115,
+   "turn_off": 1.105,
+   "c_th_j_per_k": 2000.0,
+   "r_th_k_per_w": 0.15
+  },
+  "partition": "testbench_b",
+  "counted_from_s": 0.1,
+  "pass": true
+ }
+}

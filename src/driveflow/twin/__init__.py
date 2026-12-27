@@ -1,4 +1,4 @@
-"""Motor twin of a PMSM drive.
+"""PMSM motor twin.
 
 The drive with its non-idealities, the controllers tuned or trained on it, their portable C export and
 the go/no-go gate (round 2026-12-26, docs/MOTOR_TWIN.md).

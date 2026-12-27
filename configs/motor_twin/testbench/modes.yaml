@@ -1,0 +1,133 @@
+# Operating modes of the test bench. A mode is a list of segments that repeats until `total_s`; it ends with a controlled stop.
+# The letters S are INSPIRED BY the duty types of IEC 60034-1; nothing here is certified or follows the standard to the letter.
+# Every number is `assumed`: chosen for the 330 V, 240 A machine of the stock profile, not for a real application.
+# segment: seconds, speed in rad/s, load in N m, kind of load, ramp in seconds of both. "Rest" keeps the output on at zero speed.
+# kinds of load: constant (always pushes the same way), opposing (friction), quadratic (fan: the value is the torque at 200 rad/s), table
+schema: spade.motor_twin.testbench_modes/1
+modes:
+  manual:
+    title: Manual
+    text: You move the setpoint and the load.
+    total_s: 0
+    segments: []
+  s1:
+    title: S1 · continuous
+    text: Constant speed and load until the temperatures settle.
+    total_s: 3600
+    segments:
+      - {name: steady, s: 3600, speed: 200, load: 100, kind: opposing, ramp_s: 1}
+  s2:
+    title: S2 · short time
+    text: A short high load, then cooling at rest.
+    total_s: 2400
+    segments:
+      - {name: load, s: 600, speed: 180, load: 125, kind: opposing, ramp_s: 1}
+      - {name: rest, s: 1800, speed: 0, load: 0, kind: opposing, ramp_s: 1}
+  s3:
+    title: S3 · intermittent
+    text: Work 40 % of each 10 min, rest 60 %.
+    total_s: 3600
+    segments:
+      - {name: work, s: 240, speed: 200, load: 120, kind: opposing, ramp_s: 1}
+      - {name: rest, s: 360, speed: 0, load: 0, kind: opposing, ramp_s: 1}
+  s5:
+    title: S5 · start, load and electric braking
+    text: Starts, works and brakes electrically every 20 s. The braking resistor takes the energy.
+    total_s: 1200
+    segments:
+      - {name: start, s: 1, speed: 250, load: 0, kind: opposing, ramp_s: 0.3}
+      - {name: load, s: 9, speed: 250, load: 100, kind: opposing, ramp_s: 0.2}
+      - {name: brake, s: 1, speed: 0, load: 0, kind: opposing, ramp_s: 0.1}
+      - {name: rest, s: 9, speed: 0, load: 0, kind: opposing}
+  s6:
+    title: S6 · continuous with intermittent load
+    text: Always turning; the load comes 4 min and goes 6 min.
+    total_s: 3600
+    segments:
+      - {name: load, s: 240, speed: 200, load: 120, kind: opposing, ramp_s: 0.5}
+      - {name: no load, s: 360, speed: 200, load: 0, kind: opposing, ramp_s: 0.5}
+  s8:
+    title: S8 · three speeds, three loads
+    text: Three speeds with three loads, 30 s each.
+    total_s: 1800
+    segments:
+      - {name: low speed, s: 30, speed: 80, load: 130, kind: opposing, ramp_s: 0.5}
+      - {name: middle speed, s: 30, speed: 170, load: 90, kind: opposing, ramp_s: 0.5}
+      - {name: high speed, s: 30, speed: 280, load: 50, kind: opposing, ramp_s: 0.5}
+  reversing:
+    title: Reversing
+    text: Turns one way and then the other, every 6 s.
+    total_s: 600
+    segments:
+      - {name: forward, s: 6, speed: 180, load: 50, kind: opposing, ramp_s: 0.5}
+      - {name: backward, s: 6, speed: -180, load: 50, kind: opposing, ramp_s: 0.5}
+  fan:
+    title: Fan or pump day
+    text: A quadratic load that follows the demand of a working day.
+    total_s: 28800
+    segments:
+      - {name: early, s: 3600, speed: 120, load: 80, kind: quadratic, ramp_s: 10}
+      - {name: morning, s: 7200, speed: 220, load: 80, kind: quadratic, ramp_s: 20}
+      - {name: midday peak, s: 3600, speed: 260, load: 80, kind: quadratic, ramp_s: 20}
+      - {name: afternoon, s: 7200, speed: 200, load: 80, kind: quadratic, ramp_s: 20}
+      - {name: evening, s: 5400, speed: 160, load: 80, kind: quadratic, ramp_s: 20}
+      - {name: night, s: 1800, speed: 60, load: 80, kind: quadratic, ramp_s: 20}
+  vehicle:
+    title: Vehicle cycle
+    text: Accelerations, cruise and regenerative braking. SPADE's own profile, not a standard driving cycle.
+    total_s: 1800
+    segments:
+      - {name: idle, s: 8, speed: 0, load: 0, kind: quadratic}
+      - {name: accelerate, s: 8, speed: 120, load: 45, kind: quadratic, ramp_s: 6}
+      - {name: cruise in town, s: 25, speed: 120, load: 45, kind: quadratic}
+      - {name: brake, s: 5, speed: 0, load: 45, kind: quadratic, ramp_s: 2.5}
+      - {name: traffic light, s: 14, speed: 0, load: 0, kind: quadratic}
+      - {name: accelerate hard, s: 10, speed: 200, load: 45, kind: quadratic, ramp_s: 7}
+      - {name: cruise, s: 40, speed: 200, load: 45, kind: quadratic}
+      - {name: uphill, s: 20, speed: 200, load: 110, kind: constant, ramp_s: 3}
+      - {name: downhill, s: 12, speed: 200, load: -12, kind: constant, ramp_s: 3}
+      - {name: motorway, s: 25, speed: 270, load: 45, kind: quadratic, ramp_s: 6}
+      - {name: brake, s: 8, speed: 60, load: 45, kind: quadratic, ramp_s: 4}
+      - {name: stop, s: 5, speed: 0, load: 0, kind: quadratic, ramp_s: 2}
+  hoist:
+    title: Hoist
+    text: Raises and lowers a load that always pushes down. Lowering returns energy to the bus.
+    total_s: 1200
+    segments:
+      - {name: hold, s: 2, speed: 0, load: 45, kind: constant, ramp_s: 0.5}
+      - {name: raise, s: 14, speed: 70, load: 45, kind: constant, ramp_s: 1}
+      - {name: hold at the top, s: 5, speed: 0, load: 45, kind: constant, ramp_s: 1}
+      - {name: lower, s: 14, speed: -70, load: 45, kind: constant, ramp_s: 1}
+      - {name: hold at the bottom, s: 5, speed: 0, load: 45, kind: constant, ramp_s: 1}
+  endurance:
+    title: Endurance
+    text: One hour of S1 and one hour of S3, again and again. A slow synthetic ageing can be added.
+    total_s: 28800
+    segments:
+      - {name: continuous, s: 3600, speed: 200, load: 90, kind: opposing, ramp_s: 1}
+      - {name: work, s: 240, speed: 200, load: 115, kind: opposing, ramp_s: 1}
+      - {name: rest, s: 360, speed: 0, load: 0, kind: opposing, ramp_s: 1}
+      - {name: work, s: 240, speed: 200, load: 115, kind: opposing, ramp_s: 1}
+      - {name: rest, s: 360, speed: 0, load: 0, kind: opposing, ramp_s: 1}
+      - {name: work, s: 240, speed: 200, load: 115, kind: opposing, ramp_s: 1}
+      - {name: rest, s: 360, speed: 0, load: 0, kind: opposing, ramp_s: 1}
+      - {name: work, s: 240, speed: 200, load: 115, kind: opposing, ramp_s: 1}
+      - {name: rest, s: 360, speed: 0, load: 0, kind: opposing, ramp_s: 1}
+      - {name: work, s: 240, speed: 200, load: 115, kind: opposing, ramp_s: 1}
+      - {name: rest, s: 360, speed: 0, load: 0, kind: opposing, ramp_s: 1}
+      - {name: work, s: 240, speed: 200, load: 115, kind: opposing, ramp_s: 1}
+      - {name: rest, s: 360, speed: 0, load: 0, kind: opposing, ramp_s: 1}
+  custom:
+    title: Custom
+    text: Your own table of segments.
+    total_s: 0
+    segments:
+      - {name: "1", s: 5, speed: 100, load: 30, kind: opposing, ramp_s: 0.5}
+      - {name: "2", s: 5, speed: 200, load: 80, kind: opposing, ramp_s: 0.5}
+      - {name: "3", s: 5, speed: 0, load: 0, kind: opposing, ramp_s: 0.5}
+# Slow ageing for long runs: a straight ramp of one parameter. "Synthetic ageing, not a life prediction".
+ageing:
+  none: {title: None}
+  phase_resistance: {title: Resistance of one phase, unit: "times its value, added", final: 0.5, highest: 2.0}
+  magnet: {title: Magnet flux, unit: "fraction lost", final: 0.10, highest: 0.5}
+  current_offset: {title: Offset of one current sensor, unit: "fraction of full scale", final: 0.02, highest: 0.05}

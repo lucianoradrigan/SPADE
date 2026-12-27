@@ -108,3 +108,19 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **Where the numbers live:** in `spade_limits_t`, computed from the profile. The maximum time is an integer number of periods, rounded down.
 - **Python:** the voltage limit is in the reference controller. The ramp belongs to the protections, which exist only in C; `control/limits.py` has its float64 reference (`LinkRamp`) and a test compares both.
 - **Gate:** the bus is an input. A stiff bus cannot fail B2, so with it B2 is stated as not judged.
+
+## L28 — The test bench in C: what the instructions left open (2026-12-27, W1 and W2)
+
+- **Same bits.** The bench defines its own `sin`, `cos`, `exp` and `log1p`; the controller receives them through a private `math.h` in `testbench/csrc/shim`, so no file of `twin/csrc/` changes. `core_sha256()` is the same as before the round.
+- **Random numbers.** A generator of its own, in the state. The noise is not NumPy's: K1 is measured without it.
+- **Holding brake.** 200 N·m, assumed. It closes when the output is open and the load is one that pushes (`constant`).
+- **Rest in a duty.** "Rest" keeps the output on at zero speed. A mode ends with a controlled stop.
+- **Torque control** has only the modes Manual and Custom; the others ask for speeds.
+- **Detector.** It has an opinion only at a constant point, from 20 to 280 rad/s and with at least 30 A of i_q (AI-N88). It learns a new healthy reference when the winding has moved 3 °C, chosen on `tuning` seeds: without that, a motor that only warms up is reported. The bench reports an alarm with 3 windows in a row over the limit; the published rate is per window.
+- **Open output.** The bench blocks the currents of a faulted machine (`block_faulted = 1`); `TwinPlant` does not (S-30).
+
+## L29 — K4 failed in one part, and K4b (2026-12-27, W1)
+
+- **Seen:** no trips, but 7 of 1,000 motors burnt more than 1 % without braking, all in the first 0.1 s of a run that starts already turning (35 J at most).
+- **Decision:** K4 stays failed. The change of what is counted is declared as K4b and was measured on 1,000 new seeds. S-27 stays open; its status is Luciano's to decide.
+

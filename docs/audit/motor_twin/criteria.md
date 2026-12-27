@@ -311,3 +311,59 @@ The second version is measured on the new partition `startup_b`, seeds 65000–6
 of section 5.9. The results with load on `startup` are known: neither method reached 99 % with loads up to 50 % of the
 bring-up torque, so the same is expected here. Added, without a limit: the highest load level, in steps of 10 % of the
 bring-up torque, under which each method passes. If the second version fails too, that is the result.
+
+### 5.11 Added on 2026-12-27 for the interactive test bench (round `BANCO_3D`, tasks W1 to W7)
+
+A second engine: the plant of `TwinPlant` in C, compiled for this computer and to WebAssembly, with the controller of
+`twin/csrc/` unchanged. New partition `testbench`, seeds 66000–66999, 1,000 conditions; each criterion uses it once.
+
+**Known before writing this** (exploration of Luciano's on 2026-12-27, in another machine, with `tuning` seeds
+19000–19299, now spent): plant in C against `TwinPlant` with the same voltages, at most 1e-11 A in 1.2 s; closed loop, up to 2.7 A at
+one instant, because an encoder edge changes period; 270–300 times real time native and 190–230 times in WebAssembly;
+braking resistor of 3.5 Ω with 5 mF on 300 motors, 0 overvoltage and 0 overspeed trips.
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K1 | Plant in C against `TwinPlant`, open loop, noise off, 200 conditions of `validation`, with the 7 faults, the two buses and the gates open | Currents ≤ 1e-6 A, speed ≤ 1e-7 rad/s, temperature ≤ 1e-6 °C and bus ≤ 1e-6 V, in 100 % |
+| K2 | WebAssembly against native: complete state after 10 s, 20 conditions, with noise and faults | Same bits in 20 of 20 |
+| K3 | Closed loop with the plant in C, the 1,000 conditions of `testbench` | E1–E5 meet their present limits (section 3) |
+| K4 | Braking resistor, 5 mF, the 1,000 conditions of `testbench`, constant load and load that opposes the motion | 0 overvoltage and 0 overspeed trips. Without braking, it dissipates ≤ 1 % of the energy the source delivers |
+| K5 | Return to an instant: resume from a saved point | Same bits as the original run, at 20 random instants |
+| K6 | Thermal model in 1 h with constant loss | ≤ 0.5 °C against `ThermalModel.analytic` |
+| K7 | Speed of calculation on this computer | Native ≥ 100×; browser ≥ 50×; 1 h of motor in ≤ 60 s |
+| K8 | The scene shows what the engine computed: 20 instants of each of 3 runs | Texts equal at the rounding shown; rotor angle ≤ 0.1° in slow motion |
+| K9 | Fluidity in Chrome with the GPU, 1920×1080, whole bench at 1× | Median ≥ 50 frames/s and 5th percentile ≥ 30 |
+| K10 | Stability: 10 min of clock at 60× | Heap at most +10 % between minute 2 and minute 10; 0 errors in the console |
+| K11 | Emergency stop and rearm, 100 conditions | Output open in the next period. It does not start without rearm **and** run. 0 trips after rearming |
+| K12 | Without a network | 0 requests outside `localhost` |
+
+**How they are measured, fixed here:**
+
+- **K1.** Both plants receive the same recorded duties and gate signal, those of the C controller in closed loop with
+  `TwinPlant`. 1.2 s per condition: start, load at 0.3 s, fault at 0.5 s, reference reversed at 0.7 s, gates open from 1.0 s. Condition `i` has
+  the bus `stiff` when `i` is even and `one_quadrant` (5 mF) when it is odd; its fault is number `i // 2 mod 8` of (none, the seven of section 4). "Noise off" removes only the
+  random term: offsets, gains and quantization stay.
+- **K2.** The first 20 conditions of `validation`, 10 s, with noise, `one_quadrant` bus and resistor in the odd ones, the same cycle of faults at 5 s. The state is compared
+  field by field, without the one pointer of the controller, which has another size in WebAssembly.
+- **K3.** The metrics of `sweep.py` (E1–E5) with stiff bus. The noise is not NumPy's: the generator is part of the state.
+- **K4.** Protocol of the braking sweep of section 5.6: speed and load of the condition, brake to zero after the steady window, until 1 s after the reference
+  reaches zero. The nominal voltage, and with it the thresholds, is 330 V for every condition; the source goes from −10 % to +10 %.
+- **K7.** One process, with noise. The machine is shared with other work of the user: the load is written next to the value.
+- **K9, K10.** The software renderer does not count. If the GPU is busy with other work, it is written next to the value.
+- **K11.** The first 100 conditions of `validation`; the stop comes at a random instant after the load.
+
+A criterion that fails is a result: no limit moves. Nothing had been measured on seeds 66000–66999, and no code of the
+engine existed in this repository, when this section was committed.
+
+### 5.12 Added on 2026-12-27 after K4 failed in one of its parts: K4b, on new seeds
+
+**What was seen.** On `testbench`, K4 gave 0 overvoltage and 0 overspeed trips with the resistor, but 7 of the 1,000 motors burnt more than
+1 % of the energy of the source without braking (worst 9.7 %). A later look at those motors: at most 35 J, all of them in the first
+0.1 s, while the current of a motor that starts already turning and almost unloaded settles; nothing after that. **K4 stays failed.**
+
+**The change, declared.** The limit of 1 % does not move. The energies are counted from 0.1 s, when the braking protocol has its event, to 1 s.
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K4b | The same runs as K4 on the 1,000 conditions of `testbench_b` (seeds 67000–67999, never used) | 0 overvoltage and 0 overspeed trips with the resistor. From 0.1 s to 1 s at constant speed, it dissipates ≤ 1 % of the energy the source delivers in that time |
+

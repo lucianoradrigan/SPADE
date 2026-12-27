@@ -1,0 +1,86 @@
+{
+ "task": "w1_braking_resistor",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.w1_braking_resistor",
+ "commit": "811f9a1",
+ "written": "2026-12-27T15:13:21+00:00",
+ "K4": {
+  "rows": [
+   {
+    "load": "constant",
+    "resistor": true,
+    "runs": 1000,
+    "overvoltage_trips": 0,
+    "overspeed_trips": 0,
+    "all_trips": {},
+    "peak_v_max": 386.51348876953125,
+    "stopped": 1000,
+    "stop_s_median": 0.0835,
+    "stop_s_max": 0.4446,
+    "t_resistor_max_c": 42.60796071085036,
+    "e_resistor_max_j": 5240.455281642375,
+    "share_without_braking_max": 0.0967967969120859
+   },
+   {
+    "load": "opposing",
+    "resistor": true,
+    "runs": 1000,
+    "overvoltage_trips": 0,
+    "overspeed_trips": 0,
+    "all_trips": {},
+    "peak_v_max": 386.51348876953125,
+    "stopped": 1000,
+    "stop_s_median": 0.0835,
+    "stop_s_max": 0.4446,
+    "t_resistor_max_c": 42.6079607108504,
+    "e_resistor_max_j": 5240.455281642468,
+    "share_without_braking_max": 0.0967967969120859
+   },
+   {
+    "load": "constant",
+    "resistor": false,
+    "runs": 1000,
+    "overvoltage_trips": 514,
+    "overspeed_trips": 165,
+    "all_trips": {
+     "overspeed": 165,
+     "overvoltage": 514
+    },
+    "peak_v_max": 426.1000671386719,
+    "stopped": 973,
+    "stop_s_median": 0.084,
+    "stop_s_max": 1.4042000000000001,
+    "t_resistor_max_c": 40.0,
+    "e_resistor_max_j": 0.0,
+    "share_without_braking_max": null
+   },
+   {
+    "load": "opposing",
+    "resistor": false,
+    "runs": 1000,
+    "overvoltage_trips": 514,
+    "overspeed_trips": 0,
+    "all_trips": {
+     "overvoltage": 514
+    },
+    "peak_v_max": 426.1498107910156,
+    "stopped": 925,
+    "stop_s_median": 0.23470000000000002,
+    "stop_s_max": 1.4684000000000001,
+    "t_resistor_max_c": 40.0,
+    "e_resistor_max_j": 0.0,
+    "share_without_braking_max": null
+   }
+  ],
+  "capacitance_f": 0.005,
+  "braking_resistor": {
+   "installed": true,
+   "resistance_ohm": 3.5,
+   "turn_on": 1.115,
+   "turn_off": 1.105,
+   "c_th_j_per_k": 2000.0,
+   "r_th_k_per_w": 0.15
+  },
+  "pass": false
+ }
+}

@@ -78,7 +78,7 @@ entries:
     kind: page
     page: app_pages/motor_twin.py
     title: Motor Twin
-    what: "Simulated PMSM drive with the controller's C code. It has faults, protections, three control boards, a 3D scene and a go/no-go report."
+    what: "PMSM drive. The controller's C code runs on a simulated motor. It has faults, protections, three control boards, a 3D scene and a go/no-go report."
     when: "To test a PMSM controller and its firmware code in simulation before a real motor is defined."
     limitations:
       - "Everything is simulated: no board has been flashed and no motor has been energized."
@@ -386,7 +386,7 @@ entries:
   job_twin_sweep:
     kind: job
     job_kind: twin_sweep
-    what: "Motor twin sweep. It runs a controller on simulated motors of the validation partition, one condition per motor."
+    what: "Twin sweep. It runs a controller on simulated motors of the validation partition, one condition per motor."
     implemented_by: [driveflow.jobs.handlers, driveflow.twin.sweep]
     assistant_can_drive: false
     docs: [docs/MOTOR_TWIN.md]
@@ -395,6 +395,13 @@ entries:
     job_kind: twin_gate
     what: "Go/no-go report. It covers one motor twin controller and energizes nothing."
     implemented_by: [driveflow.jobs.handlers, driveflow.twin.gate.checks]
+    assistant_can_drive: false
+    docs: [docs/MOTOR_TWIN.md]
+  job_twin_testbench:
+    kind: job
+    job_kind: twin_testbench
+    what: "Test bench. It repeats an operating mode for hours and touches no board."
+    implemented_by: [driveflow.jobs.handlers, driveflow.twin.testbench.runner]
     assistant_can_drive: false
     docs: [docs/MOTOR_TWIN.md]
   job_selftest:
