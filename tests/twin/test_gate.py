@@ -14,7 +14,7 @@ from driveflow.twin.targets import levels
 
 pytestmark = pytest.mark.control
 GOOD = {"gate1": {"partition": "test", "evaluation": {"conditions": 2000, "E1": {"value": 0}, "E2": {"value": 250.0}, "E3": {"value": 1.0}, "E4": {"value": 0.995}, "E5": {"value": 80.0}}},
-        "parity": {"C1": {"value": 5e-6}, "C2": {"i_q_rmse_pct_of_i_max": 0.3, "omega_rmse_pct_of_nominal": 0.01}, "conditions": 20, "static": {"forbidden": [], "recursion": []}},
+        "parity": {"C1": {"value": 5e-6}, "C2": {"i_q_rmse_pct_of_i_max": 0.03, "omega_rmse_pct_of_nominal": 0.01, "encoder": evidence.C2_ENCODER}, "C2_quantized": {"i_q_rmse_pct_of_i_max": 0.9, "omega_rmse_pct_of_nominal": 0.2}, "conditions": 20, "static": {"forbidden": [], "recursion": []}},
         "trips": {"injections": [{"name": k, "n": 20, "all_disabled": True, "latched": True, "worst_periods": 1, "worst_electrical_periods": 0.5, "limit_periods": v.limit_periods} for k, v in INJECTIONS.items()]},
         "false_trips": {"conditions": 1000, "false_trips": 0},
         "braking": {"B1": {"worst_s": 0.7, "runs": 4000, "late": 0}, "B2": {"5 mF": {"runs": 2000, "overvoltage_trips": 3}, "20 mF": {"runs": 2000, "overvoltage_trips": 0}}},
@@ -59,7 +59,7 @@ def test_a_missing_evidence_file_is_incomplete(art, tmp_path, name, cid):
 
 @pytest.mark.parametrize("name, path, value, cid", [
     ("gate1", ("evaluation", "E1", "value"), 1, "E1"), ("gate1", ("evaluation", "E2", "value"), 1e4, "E2"), ("gate1", ("evaluation", "E3", "value"), 0.98, "E3"), ("gate1", ("evaluation", "E3", "value"), float("nan"), "E3"),
-    ("parity", ("C1", "value"), 2e-5, "C1"), ("parity", ("C2", "omega_rmse_pct_of_nominal"), 0.2, "C2"), ("parity", ("static", "forbidden"), ["malloc"], "M1"), ("false_trips", ("false_trips",), 1, "S1")])
+    ("parity", ("C1", "value"), 2e-5, "C1"), ("parity", ("C2", "omega_rmse_pct_of_nominal"), 0.2, "C2"), ("parity", ("C2", "i_q_rmse_pct_of_i_max"), 0.11, "C2"), ("parity", ("static", "forbidden"), ["malloc"], "M1"), ("false_trips", ("false_trips",), 1, "S1")])
 def test_a_metric_out_of_range_is_no_go_even_if_the_file_says_pass(art, tmp_path, name, path, value, cid):
     data = json.loads(json.dumps(GOOD[name])) | {"pass": True}
     d = data
@@ -69,6 +69,17 @@ def test_a_metric_out_of_range_is_no_go_even_if_the_file_says_pass(art, tmp_path
     fill(art, **{name: data})
     r = run(art, tmp_path)
     assert status(r, cid) == "fail" and r["verdicts"] == {"simulation": "NO-GO", "bring_up": "NO-GO"}
+
+
+def test_c2_needs_evidence_of_its_present_definition_and_reports_the_quantized_value(art, tmp_path):
+    fill(art)
+    c = next(x for x in run(art, tmp_path)["checks"] if x["id"] == "C2")
+    assert c["status"] == "pass" and "0.900 %" in c["value"] and "no limit" in c["value"] and c["limit"] == "0.1 %; 0.1 %"   # 0.9 % has no limit
+    old = json.loads(json.dumps(GOOD["parity"]))
+    del old["C2_quantized"], old["C2"]["encoder"]
+    fill(art, parity=old)
+    r = run(art, tmp_path)
+    assert status(r, "C2") == "not_executed" and status(r, "C1") == "pass" and r["verdicts"]["simulation"] == "INCOMPLETE"
 
 
 def test_the_bus_option_decides_whether_b2_counts(art, tmp_path):

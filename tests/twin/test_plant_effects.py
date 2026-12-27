@@ -80,6 +80,23 @@ def test_adc_and_encoder_quantization():
     assert np.abs(sensors.wrap(outs[-1].measured.theta_e_rad - outs[-1].true.theta_e_rad))[0] <= step / 2 + 1e-12
 
 
+def test_the_encoder_counts_are_an_option_and_16384_stays_the_default():
+    assert sensors.SensorConfig().encoder_counts == 16384
+    err = {}
+    for counts in (None, 16384, 4000):
+        plant = TwinPlant(TwinOptions(), sensors.SensorConfig(encoder_counts=counts))
+        out = plant.reset(PROFILE, Conditions(1, omega0_rad_s=100.0))
+        e = [abs(float(sensors.wrap(out.measured.theta_e_rad - out.true.theta_e_rad)[0]))]
+        for _ in range(200):
+            out = plant.step((0.0, 0.0))
+            e.append(abs(float(sensors.wrap(out.measured.theta_e_rad - out.true.theta_e_rad)[0])))
+        err[counts] = max(e)
+    assert err[None] < 1e-12 < err[16384] <= np.pi * 3 / 16384 + 1e-12 < err[4000] <= np.pi * 3 / 4000 + 1e-12
+    for wrong in (0, -4, 2.5, True, "4000"):
+        with pytest.raises(ValueError):
+            sensors.SensorConfig(encoder_counts=wrong)
+
+
 def test_speed_observer_tracks_a_ramp():
     gains = sensors.observer_gains(1500.0, DT)
     th = w = 0.0

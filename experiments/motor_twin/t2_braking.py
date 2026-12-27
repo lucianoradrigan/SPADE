@@ -100,7 +100,7 @@ def report():
     v = common.verdict
     b1, b2, e = b["B1"], b["B2"], reg["evaluation"]
     s1 = all(i["pass"] for i in tr["injections"]) and ft["false_trips"] == 0
-    c1, c1b, c2 = par["C1"]["value"], b["C1_braking"], par["C2"]
+    c1, c1b, c2 = par["C1"]["value"], b["C1_braking"], par.get("C2_quantized", par["C2"])   # the C2 of that round
     ok2 = c2["i_q_rmse_pct_of_i_max"] <= 0.5 and c2["omega_rmse_pct_of_nominal"] <= 0.1
     b3 = reg["same_verdicts"] and all(reg["bit_identical"].values()) and c1 <= 1e-5 and c1b["value"] <= 1e-5 and ok2 and s1
     over27 = " ".join(f"{k}: {n:,} overspeed trips in {r['runs']:,} loaded runs." for k, c in b2.items() for r in c["cells"] if (n := r["other_trips"].get("overspeed", 0)))

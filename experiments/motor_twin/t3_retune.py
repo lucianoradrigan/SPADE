@@ -1,5 +1,7 @@
 """T3: the FOC tuned again, with the peak current and the parity as hard constraints (criteria.md, section 5.3).
 
+Its C2 is the one of that round, with the quantized encoder and 0.5 % (section 5.5 changed it afterwards).
+
     python -m experiments.motor_twin.t3_retune search     # `tuning` only
     python -m experiments.motor_twin.t3_retune select     # `validation`: the first candidate that meets everything
     python -m experiments.motor_twin.t3_retune test_b     # once: the frozen candidate and the designed FOC
@@ -46,7 +48,7 @@ def _job(job):
             return evidence.parity(PROFILE, cbridge.params_values(foc, SI), index, partition=partition)
         except evidence.CoreTripped:                       # such gains break every parity limit: never feasible
             inf = float("inf")
-            return {"C1": {"value": inf}, "C2": {"i_q_rmse_pct_of_i_max": inf, "omega_rmse_pct_of_nominal": inf}}
+            return {"C1": {"value": inf}, "C2_quantized": {"i_q_rmse_pct_of_i_max": inf, "omega_rmse_pct_of_nominal": inf}}
     cond = randomize.conditions(partition, index)
     if kind == "replay":
         i_ref = np.load(refs)
@@ -73,7 +75,7 @@ def join(cond, first, futures) -> dict:
 def summary(mult, cond, res, par) -> dict:
     ev = sweep.evaluate(res, cond, LIMITS)
     return {"multipliers": [float(m) for m in mult], "peak_a": ev["E2"]["value"], **{k: ev[k]["pass"] for k in ("E1", "E2", "E3", "E4", "E5")}, "E3_share": ev["E3"]["value"], "E4_share": ev["E4"]["value"],
-            "C1": par["C1"]["value"], "C2_i_q": par["C2"]["i_q_rmse_pct_of_i_max"], "C2_omega": par["C2"]["omega_rmse_pct_of_nominal"]}
+            "C1": par["C1"]["value"], "C2_i_q": par["C2_quantized"]["i_q_rmse_pct_of_i_max"], "C2_omega": par["C2_quantized"]["omega_rmse_pct_of_nominal"]}
 
 
 def search():
@@ -239,7 +241,8 @@ def verdict():
     row("E3, `test_b`", f"{100 * ev['E3']['value']:.2f} %", f"{100 * dv['E3']['value']:.2f} %", "≥ 99 %", ev["E3"]["pass"])
     row("E4, `test_b`", f"{100 * ev['E4']['value']:.2f} %", f"{100 * dv['E4']['value']:.2f} %", "≥ 99 %", ev["E4"]["pass"])
     row("E5, `test_b`, uncalibrated", f"{ev['E5']['value']:.0f} °C", f"{dv['E5']['value']:.0f} °C", "155 °C in 100 %", ev["E5"]["pass"])
-    c = lambda x: (x["parity"]["C1"]["value"], x["parity"]["C2"]["i_q_rmse_pct_of_i_max"], x["parity"]["C2"]["omega_rmse_pct_of_nominal"])
+    c2 = lambda x: x["parity"].get("C2_quantized", x["parity"]["C2"])
+    c = lambda x: (x["parity"]["C1"]["value"], c2(x)["i_q_rmse_pct_of_i_max"], c2(x)["omega_rmse_pct_of_nominal"])
     row("C1", f"{c(e)[0]:.1e}", f"{c(d)[0]:.1e}", "1e-5", c(e)[0] <= 1e-5)
     row("C2", f"i_q {c(e)[1]:.3f} %, ω {c(e)[2]:.4f} %", f"i_q {c(d)[1]:.3f} %, ω {c(d)[2]:.4f} %", "0.5 %; 0.1 %", c(e)[1] <= 0.5 and c(e)[2] <= 0.1)
     s = lambda x: f"{sum(i['pass'] for i in x['trips']['injections'])} of {len(x['trips']['injections'])}; {x['false_trips']['false_trips']} false trips"
