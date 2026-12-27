@@ -75,7 +75,7 @@ def _runs() -> None:
         kind, text = CHECKED[checked["status"]]
         getattr(st, kind)(text + (f": {checked['why']}." if checked.get("why") else ""), icon=":material/fingerprint:")
     s, e = r["summary"], r["summary"]["energy_j"]
-    st.dataframe([{"Length": report.hms(s["seconds"]), "State at the end": s["phase"], "Trips": ", ".join(s["trips"]).replace("_", " ") or "none", "Highest current (A)": round(s["current_peak_a"] or 0, 1), "Highest bus (V)": round(s["bus_max_v"] or 0, 1), "Winding, uncalibrated (°C)": round(s["winding_max_c"] or 0, 1),
+    st.dataframe([{"Length": report.hms(s["seconds"]), "State at the end": s["phase"], "Trips": report.trips_seen(r["events"]), "Highest current (A)": round(s["current_peak_a"] or 0, 1), "Highest bus (V)": round(s["bus_max_v"] or 0, 1), "Winding, uncalibrated (°C)": round(s["winding_max_c"] or 0, 1),
                    "From the source (Wh)": round(e["source"] / 3600, 1), "Burnt in the resistor (Wh)": round(e["resistor"] / 3600, 2)}], hide_index=True, width="stretch")
     overview = r.get("overview") or st.session_state.get("twin_bench_overview", {}).get(name)
     stem = "spade_test_bench_" + "".join(ch if ch.isalnum() else "_" for ch in name).strip("_").lower()

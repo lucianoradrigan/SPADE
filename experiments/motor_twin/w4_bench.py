@@ -140,7 +140,7 @@ def expected(v: dict, s: dict) -> dict:
     names = {f["code"]: f["name"] for f in adapter._faults()}
     rows = {"Time": clock(round(v["t"] * 1e4) / 1e4), "Speed": f"{fixed(v['omega'], 1)} rad/s", "Reference": f"{fixed(v['reference'], 1)} {unit}", "Shaft torque (rigid, derived)": f"{fixed(v['torque_shaft'], 1)} N·m", "Load torque": f"{fixed(v['load'], 1)} N·m",
             "Phase currents a / b / c": " / ".join(fixed(v[f"i_{p}"], 0) for p in "abc") + " A", "Bus voltage": f"{fixed(v['v_dc'], 1)} V", "Winding (uncalibrated)": f"{fixed(v['t_winding'], 1)} °C", "Housing (uncalibrated)": f"{fixed(v['t_housing'], 1)} °C", "Resistor (assumed)": f"{fixed(v['t_resistor'], 1)} °C",
-            "Energy from the source": wh("e_source"), "Returned by braking": wh("e_returned"), "Burnt in the resistor": wh("e_resistor"), "Trips": trips("trips") or "none", "Fault injected": names[int(v["fault"])] if v["fault"] else "none", "Turns": fixed(v["turns"], 1)}
+            "Energy from the source": wh("e_source"), "Returned by braking": wh("e_returned"), "Burnt in the resistor": wh("e_resistor"), "Active trip": trips("trips") or "none", "Fault injected": names[int(v["fault"])] if v["fault"] else "none", "Turns": fixed(v["turns"], 1)}
     phase = int(v["phase"])
     screens = {"speed": fixed(v["omega"], 0), "reference": fixed(v["reference"], 0), "bus": fixed(v["v_dc"], 0), "torque": fixed(v["torque_meter"], 1), "state": PHASE_TEXT[phase], "source_a": fixed(v["p_motor"] / v["v_dc"] if v["v_dc"] > 1 else 0.0, 0), "cause": (trips("first_trip") or trips("trips")) if phase == 5 else ""}
     return {"rows": rows, "screens": screens, "angle": 2 * math.pi * (v["turns"] % 1.0)}

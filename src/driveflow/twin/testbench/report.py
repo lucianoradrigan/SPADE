@@ -39,6 +39,26 @@ def event_text(e: dict) -> str:
     return name
 
 
+def trips_seen(events: list[dict]) -> str:
+    """Every trip of the run. The state at the end is not enough: a rearm clears it."""
+    seen = [f"{event_text(e).removeprefix('trip: ')} at {hms(e['t_s'])}" for e in events if e["event"] == "trip"]
+    return "; ".join(seen[:5]) + (f"; and {len(seen) - 5} more" if len(seen) > 5 else "") if seen else "none"
+
+
+ROUTINE = {"segment": "changes of segment", "detector_reference": "references of the detector", "resistor_on": "times the braking resistor came on"}
+
+
+def _shown(events: list[dict], limit: int = 60) -> tuple[list[dict], str]:
+    """A long run repeats the same events in every cycle: the first ones are listed, and after them only what is not routine."""
+    if len(events) <= limit:
+        return events, ""
+    rest = events[limit // 2:]
+    left = [e for e in rest if e["event"] in ROUTINE]
+    kept = [e for e in rest if e["event"] not in ROUTINE][:limit]
+    counts = ", ".join(f"{n} {t}" for k, t in ROUTINE.items() if (n := sum(e["event"] == k for e in left)))
+    return events[:limit // 2] + kept, f"\n\nThe run recorded {len(events)} events and the JSON has them all. After the first {limit // 2}, the table leaves out {counts or 'nothing routine'}."
+
+
 def _value(x, unit: str, n: int = 1) -> str:
     return "–" if x is None else f"{x:.{n}f} {unit}"
 
@@ -53,10 +73,9 @@ def markdown(r: dict, title: str = "Test bench run", checked: str = "not checked
     results = [("Highest and lowest speed", f"{_value(v['speed_max_rad_s'], 'rad/s')}, {_value(v['speed_min_rad_s'], 'rad/s')}"), ("Highest current", _value(v["current_peak_a"], "A")), ("Highest torque", _value(v["torque_peak_nm"], "N·m")), ("Highest bus voltage", _value(v["bus_max_v"], "V")),
                ("Highest winding temperature, uncalibrated", _value(v["winding_max_c"], "°C")), ("Highest housing temperature, uncalibrated", _value(v["housing_max_c"], "°C")), ("Highest resistor temperature, assumed", _value(v["resistor_max_c"], "°C")),
                ("Energy from the source", _value(e["source"] * WH, "Wh")), ("Energy returned by braking", _value(e["returned"] * WH, "Wh")), ("Energy burnt in the resistor", _value(e["resistor"] * WH, "Wh")), ("Copper losses", _value(e["copper"] * WH, "Wh")), ("Energy taken by the load", _value(e["load"] * WH, "Wh")),
-               ("Trips", ", ".join(v["trips"]).replace("_", " ") or "none"), ("Windows of the detector", f"{v['detector_windows']}, {v['detector_windows_over']} over 1 (AI SUGGESTION — REQUIRES VERIFICATION)")]
+               ("Trips during the run", trips_seen(r["events"])), ("Trips active at the end", ", ".join(v["trips"]).replace("_", " ") or "none"), ("Windows of the detector", f"{v['detector_windows']}, {v['detector_windows_over']} over 1 (AI SUGGESTION — REQUIRES VERIFICATION)")]
     table = lambda rows: "\n".join(["| | |", "|---|---|", *(f"| {a} | {b} |" for a, b in rows)])
-    shown = r["events"][:200]
-    more = f"\n\nThe first {len(shown)} of {len(r['events'])} events; the JSON has them all." if len(r["events"]) > len(shown) else ""
+    shown, more = _shown(r["events"])
     segments = "" if not s["segments"] else "\n\n## Segments\n\n| # | Seconds | Value | Load (N·m) | Kind | Ramp (s) |\n|---|---|---|---|---|---|\n" + "\n".join(f"| {i} {g['name']} | {g['s']:g} | {g['speed']:g} | {g['load']:g} | {g['kind']} | {g['ramp_s']:g} |" for i, g in enumerate(s["segments"], 1))
     note = f"\n\n{modes.INSPIRED}" if m["name"].startswith("s") else ""
     return f"""# {title}

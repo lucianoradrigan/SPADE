@@ -14,6 +14,7 @@
 .tb-card header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .tb-card h3 { margin: 0; font-size: 15px; } .tb-card h4 { margin: 10px 0 4px; font-size: 13px; } .tb-card p { margin: 6px 0; }
 .tb-card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .tb-card th, .tb-card td { text-align: left; padding: 3px 6px 3px 0; border-bottom: 1px solid #2b465d; vertical-align: top; overflow-wrap: anywhere; } .tb-card th { font-weight: 500; color: #a9bdd1; }
+.tb-card .tb-tasks td, .tb-card .tb-tasks th[scope=col] { white-space: nowrap; overflow-wrap: normal; padding-right: 12px; }
 .tb .tb-card button { background: #12263b; color: #e2e8f0; border-color: #2b465d; }
 .tb-card pre { max-height: 300px; overflow: auto; background: #081321; padding: 8px; border-radius: 6px; font-size: 12px; line-height: 1.45; margin: 6px 0; } .tb-card pre mark { background: #23506e; color: #fff; display: block; }
 .tb-panel { max-height: 620px; overflow-y: auto; padding-right: 6px; }

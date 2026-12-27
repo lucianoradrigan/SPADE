@@ -157,7 +157,7 @@ def test_the_whole_story_of_a_person(bench):
     with b.page.expect_download() as d:
         b.page.get_by_role("button", name="Report (Markdown)").click()
     text = Path(d.value.path()).read_text(encoding="utf-8")
-    assert "trip: open phase" in text and "**SIMULATED.**" in text and "S5" in text
+    assert "trip: open phase" in text and "| Trips during the run | open phase at " in text and "**SIMULATED.**" in text and "S5" in text
     if folder:
         (Path(folder) / "report.md").write_text(text, encoding="utf-8")
 
@@ -204,7 +204,7 @@ def test_a_fault_trips_the_drive_and_the_past_can_be_seen_again(bench):
     b.until("v.phase === 5")
     b.page.wait_for_function("() => { const s = JSON.parse(window.__tb.root.dataset.values).screens; return s && s.state === 'TRIPPED'; }")
     v = b.values()
-    assert v["rows"]["Trips"] == "open phase" and v["screens"]["state"] == "TRIPPED" and v["screens"]["cause"] == "open phase"
+    assert v["rows"]["Active trip"] == "open phase" and v["screens"]["state"] == "TRIPPED" and v["screens"]["cause"] == "open phase"
     b.do("play")
     b.until("S.frame.running === false")
     at = b.root.evaluate("e => e.__bench.S.v.k")

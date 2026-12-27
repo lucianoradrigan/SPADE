@@ -123,3 +123,16 @@ def test_the_report_says_what_was_assumed_and_what_is_not_modelled():
     text = report.markdown(report.examples()[2], "Test", "not checked")
     for words in ("**SIMULATED.**", "uncalibrated", "What is assumed", "What is not modelled", "vibration", "link cut", "trip: link loss", "AI SUGGESTION — REQUIRES VERIFICATION", "nothing is certified", "Repetition: not checked"):
         assert words in text, words
+
+
+def test_the_report_tells_a_trip_that_a_rearm_cleared_and_shortens_the_routine():
+    """The report of 2026-12-27 said "Trips: none" after a trip and a rearm: it read the state at the end."""
+    from driveflow.twin.testbench import report
+
+    r = next(x for x in report.examples() if any(e["event"] == "trip" for e in x["events"]))
+    r = {**r, "summary": {**r["summary"], "trips": []}}
+    text = report.markdown(r)
+    assert f"| Trips during the run | {report.trips_seen(r['events'])} |" in text and "| Trips active at the end | none |" in text
+    routine = [{"t_s": float(i), "event": "segment", "a": 0.0, "b": float(i)} for i in range(500)]
+    text = report.markdown({**r, "events": [*routine, *r["events"]]})
+    assert "The run recorded" in text and "changes of segment" in text and "| trip: " in text and text.count("segment 1, cycle") < 40
