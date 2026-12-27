@@ -103,6 +103,15 @@ def bench(play, url):
         b.browser.close()
 
 
+def press(b, name: str) -> None:
+    """While Streamlit draws the page again, a slow computer shows the old button and the new one for a moment."""
+    from playwright.sync_api import expect
+
+    button = b.page.get_by_role("button", name=name)
+    expect(button).to_have_count(1, timeout=60_000)
+    button.click()
+
+
 def test_the_whole_story_of_a_person(bench):
     """Chooses S5, runs, goes to 60 times, sees the heat and the resistor, breaks a phase, sees the trip, goes back to it in
     slow motion, rearms, and saves the run with its report. ``SPADE_PICTURES=<folder>`` keeps a picture of each step, with
@@ -155,7 +164,7 @@ def test_the_whole_story_of_a_person(bench):
     b.do("save")
     b.page.get_by_text("Run saved in this session").wait_for()
     with b.page.expect_download() as d:
-        b.page.get_by_role("button", name="Report (Markdown)").click()
+        press(b, "Report (Markdown)")
     text = Path(d.value.path()).read_text(encoding="utf-8")
     assert "trip: open phase" in text and "| Trips during the run | open phase at " in text and "**SIMULATED.**" in text and "S5" in text
     if folder:
@@ -234,9 +243,9 @@ def test_a_run_is_saved_repeated_and_opened_again(bench):
     b.do("save")
     b.page.wait_for_function("() => [...document.querySelectorAll('input')].some((x) => x.value.startsWith('testbench-001 · S5')) || document.body.innerText.includes('testbench-001 · S5')")
     if engine.available()[0]:
-        b.page.get_by_role("button", name="Repeat and compare").click()
+        press(b, "Repeat and compare")
         b.page.get_by_text("Reproduced on this computer: the same final state").wait_for()
-    b.page.get_by_role("button", name="Open it in the bench").click()
+    press(b, "Open it in the bench")
     b.page.locator('.tb[data-loaded="same"]').wait_for()                   # the browser computed it again, with the same hash
     assert "same final state" in b.page.locator(".tb-saved").inner_text()
     assert b.page.locator(".tb-events li").count() >= 4
@@ -250,7 +259,7 @@ def test_the_cards_say_what_was_not_measured_and_show_the_code(bench):
     card = b.page.locator(".tb-card")
     text = card.inner_text()
     assert "not measured on the board" in text and "not running on the board" in text and "SHA-256" in text
-    b.page.get_by_role("button", name="Show the code running").click()
+    press(b, "Show the code running")
     b.page.locator(".tb-card pre mark").wait_for()
     assert "current_loop" in b.page.locator(".tb-card pre mark").inner_text() or "speed_loop" in b.page.locator(".tb-card pre mark").inner_text()
     b.page.locator('button[data-card="esp32s3"]').click()
