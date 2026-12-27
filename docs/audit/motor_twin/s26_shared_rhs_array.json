@@ -2,8 +2,8 @@
  "task": "s26_shared_rhs_array",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.s26_shared_rhs_array",
- "commit": "f0f042a+uncommitted",
- "written": "2026-12-26T16:40:06+00:00",
+ "commit": "23f25ae",
+ "written": "2026-12-27T04:44:26+00:00",
  "dc": {
   "rpm": {
    "shared_vs_copied": 4.434309148559791e-08,

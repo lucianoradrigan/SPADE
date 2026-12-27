@@ -2,8 +2,8 @@
  "task": "mt10_gate",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt10_artifacts report",
- "commit": "096d28a+uncommitted",
- "written": "2026-12-26T23:50:02+00:00",
+ "commit": "23f25ae+uncommitted",
+ "written": "2026-12-27T04:45:14+00:00",
  "verdicts": {
   "foc_T1": {
    "simulation": "GO — SIMULATION ONLY",

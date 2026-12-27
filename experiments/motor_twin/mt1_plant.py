@@ -35,15 +35,27 @@ def grid(p1: dict):
     return ok, out
 
 
-def spade_run(w0, u_d, u_q, copy_rhs=True):
+def share_rhs(system):
+    shared = {}
+
+    def rhs(t, y, *args):
+        new = system._system_equation(t, y, *args)
+        out = shared.setdefault("array", new)
+        out[:] = new
+        return out
+
+    system._ode_solver.set_system_equation(rhs, None)
+
+
+def spade_run(w0, u_d, u_q, shared_rhs=False):
     """pmsm_v1's own system with RK45 at 1e-9, from zero current at speed w0.
 
-    ``copy_rhs``: SCMLSystem returns one shared array from every right-hand-side call, and SciPy's RK45
-    keeps a reference to it as its stored derivative, so the step control is corrupted (finding S-26).
-    Copying the result gives the RK45 at 1e-9 the criterion asks for; the plant is not touched."""
+    ``shared_rhs`` reproduces finding S-26: until 2026-12-27 SCMLSystem returned one shared array from every
+    right-hand-side call, and SciPy's RK45 keeps a reference to it as its stored derivative, so the step
+    control was corrupted. By default the solver runs as SPADE calls it."""
     system = pmsm_foc.build_pmsm_system(ode_solver=ScipySolveIvpSolver(method="RK45", rtol=1e-9, atol=1e-9))
-    if copy_rhs:
-        system._ode_solver.set_system_equation(lambda t, y, u: system._system_equation(t, y, u).copy(), None)
+    if shared_rhs:
+        share_rhs(system)
     system.seed(np.random.SeedSequence(0))
     system.reset()
     system._ode_solver.set_initial_value(np.array([w0, 0.0, 0.0, 0.0]), 0)
@@ -81,7 +93,7 @@ def main():
             ref = spade_run(g[0], g[3], g[4])
             rows1.append({"omega_rad_s": g[0], "i_s_a": g[1], "sign": g[2], "nrms_current": nrms(twin[:, k, :2] - ref[:, :2], ref[:, :2]),
                           "nrms_omega": nrms(twin[:, k, 2:3] - ref[:, 2:3], ref[:, 2:3]), "peak_current_a": float(np.hypot(ref[:, 0], ref[:, 1]).max())})
-            raw = spade_run(g[0], g[3], g[4], copy_rhs=False)
+            raw = spade_run(g[0], g[3], g[4], shared_rhs=True)
             rows1[-1]["nrms_current_shared_array"] = nrms(raw[:, :2] - ref[:, :2], ref[:, :2])
             rows1[-1]["nrms_omega_shared_array"] = nrms(raw[:, 2:3] - ref[:, 2:3], ref[:, 2:3])
     worst1 = max(max(r["nrms_current"], r["nrms_omega"]) for r in rows1)
@@ -169,7 +181,7 @@ def main():
 | P3 | {p3_rel.max() * 100:.2e} % (driven {p3_rel[0]:.1e}, braking {p3_rel[1]:.1e}, shorted run-down {p3_rel[2]:.1e}) | 0.1 % | {v(p3_rel.max() <= 1e-3)} |
 | TensorFlow | relative difference {tf_rel:.1e} per step; gradient against finite differences {grad_rel:.1e} | 1e-12 per step | {v(tf_rel <= 1e-12)} |
 
-- **P1, declared:** the first run failed (NRMS 3.39e-05). The cause was the reference, not the twin: `SCMLSystem` returns one shared array from its right-hand side, which corrupts the step control of SciPy's RK45 (finding **S-26**). The table uses the same plant, method and tolerance with that array copied. As SPADE calls it today, RK45 at 1e-9 is off by up to {worst_shared:.1e} from itself without the defect.
+- **P1, declared:** the first run failed (NRMS 3.39e-05). The cause was the reference, not the twin: `SCMLSystem` returned one shared array from its right-hand side, which corrupted the step control of SciPy's RK45 (finding **S-26**). Corrected on 2026-12-27: the table uses the solver as SPADE calls it. With the shared array, RK45 at 1e-9 is off by up to {worst_shared:.1e} from itself without the defect.
 - **Grid:** {n} of {n + len(out)} combinations fit under 165 V of modulus. Left out: {left}.
 - **Run-down:** the energy of the unpowered motor only falls ({'yes' if coast_monotone else 'NO'}). Its residual is relative to the dissipated energy, because it has no input energy.
 - **Cost:** {cost[1]:.0f} µs per step for one motor; {cost[1000]:.2f} µs per step and motor in a batch of 1,000; {cost[2000]:.2f} µs in a batch of 2,000 (NumPy, shared machine).

@@ -5,7 +5,9 @@ The reference trajectories in tests/data/ref_data_v4.npz were generated once aga
 GEM 3.0.3 clone by tests/data/gen_ref_data_v4.py (see its docstring for the plants and inputs).
 This file never imports gym_electric_motor.
 
-- Same plant, same solver: the port must reproduce GEM's trajectory to rounding (Euler) or to the
+- Same plant, same solver: GEM 3.0.3 returns one shared array from every right-hand-side call, which corrupts
+  the step control of SciPy's RK45 (S-26). SPADE returns a copy since 2026-12-27, so the two solve_ivp cases
+  restore the shared array here, only to reproduce GEM. The port must reproduce GEM's trajectory to rounding (Euler) or to the
   solver tolerance (solve_ivp, whose scipy version may differ between the two environments).
 - Different solvers: GEM's RK45 run (rtol = atol = 1e-10) is the reference truth, and the errors are
   measured, not assumed.
@@ -56,6 +58,20 @@ def _pmsm(solver, omega=400.0):
                                   supply=IdealVoltageSupply(u_nominal=330.0), ode_solver=solver, tau=1e-4, control_space="dq")
 
 
+def _with_shared_rhs(system):
+    """GEM's defect (S-26): every call of the right-hand side returns the same array, overwritten."""
+    shared = {}
+
+    def rhs(t, y, *args):
+        new = system._system_equation(t, y, *args)
+        out = shared.setdefault("array", new)
+        out[:] = new
+        return out
+
+    system._ode_solver.set_system_equation(rhs, None)
+    return system
+
+
 def _run(system, actions):
     system.seed(np.random.SeedSequence(4321))
     states = [system.reset()]
@@ -73,7 +89,10 @@ def _run(system, actions):
 ])
 def test_same_solver_reproduces_gem(ref, case, build, solver, rtol):
     # Measured 2026-10-20: identical to the last bit in all four cases (same scipy minor version).
-    states, names = _run(build(solver()), ref[f"{case}_actions"])
+    system = build(solver())
+    if case.endswith("solve_ivp"):
+        _with_shared_rhs(system)
+    states, names = _run(system, ref[f"{case}_actions"])
     assert names == [str(n) for n in ref[f"{case}_state_names"]]
     expected = ref[f"{case}_states"]
     if case == "pmsm_euler1":  # diverges by design (S-01): compare while the values are still moderate
