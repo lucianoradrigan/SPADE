@@ -46,6 +46,7 @@ class StartupConfig:
     runaway_turns: float = 1.0          # electrical
     after_s: float = 0.1                # with the angle of the index, before calling it done
     kp_w_scale: float = 0.25
+    current_gain_scale: float = 0.5     # of the gains of the d axis: the noise of the sensors moves the true current less
     calibrate: bool = True
 
 
@@ -53,7 +54,8 @@ def startup_params(foc: FocParams, si: dict, cfg: StartupConfig) -> FocParams:
     """The controller of the sequence. Both axes use the gains of the d axis: until the angle is known, either axis of the
     controller may be on the rotor's low inductance, where the gain of the q axis is unstable."""
     t_max, td, tq = torque_table(si, cfg.current_a)
-    return dataclasses.replace(foc, kp_q=foc.kp_d, ki_q=foc.ki_d, i_max=cfg.current_a, t_max=t_max, table_d=tuple(td), table_q=tuple(tq),
+    g = cfg.current_gain_scale
+    return dataclasses.replace(foc, kp_d=g * foc.kp_d, kp_q=g * foc.kp_d, ki_d=g * foc.ki_d, ki_q=g * foc.ki_d, i_max=cfg.current_a, t_max=t_max, table_d=tuple(td), table_q=tuple(tq),
                                kp_w=foc.kp_w * cfg.kp_w_scale, ki_w=foc.ki_w * cfg.kp_w_scale**2, accel_max=cfg.search_accel_rad_s2)
 
 

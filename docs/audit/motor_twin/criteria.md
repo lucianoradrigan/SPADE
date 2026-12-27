@@ -268,3 +268,19 @@ of the offsets `align` reached 13°; without damping no rotor settled.
 | Reported, no limit | Error by load level; shaft travel; travel backwards; the sequence without the average of the offsets and without damping, and with 4,000 and 10,000 counts, on the first 250 seeds |
 
 **Not covered:** cogging torque, a compliant shaft, an index with noise or false pulses, a wrong phase order, the C core.
+
+### 5.10 Added on 2026-12-27 for task V2: second version of the sequence, on new seeds
+
+**The first version did not pass.** On `startup`, without load, both methods finished in 1,000 of 1,000 with no error over
+5°, but the true current went over 24 A in 27 machines, up to 25.6 A. The limit does not move. Cause, seen in the eight
+worst machines: with the shaft still, the noise of the current sensors (up to 2 A rms) passes through the gain of the
+current controller into a low L_d.
+
+**One change, decided after seeing that result:** the current gains of the sequence are half of the ones of the d axis
+(`current_gain_scale` 0.5). On 100 `tuning` conditions without load the peak was 22.3 A. The seeds of `startup` informed
+the change and are spent; they are reported as the first version.
+
+The second version is measured on the new partition `startup_b`, seeds 65000–65999, with every definition, limit and case
+of section 5.9. The results with load on `startup` are known: neither method reached 99 % with loads up to 50 % of the
+bring-up torque, so the same is expected here. Added, without a limit: the highest load level, in steps of 10 % of the
+bring-up torque, under which each method passes. If the second version fails too, that is the result.
