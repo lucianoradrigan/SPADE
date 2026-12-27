@@ -2,6 +2,8 @@
 
 **Simulated, Python only. Nothing here is in the firmware, and no board or motor was used.** The bench will have an incremental encoder with index (Luciano, 2026-12-27). At power-on it does not know the angle of the rotor, and the FOC does not work without it. Evidence: [`v2_initial_angle.md`](audit/motor_twin/v2_initial_angle.md). Code: `src/driveflow/twin/control/startup.py`. Gate check `G4-alignment` stays pending.
 
+**Since 2026-12-27 the sequence also exists in C, only in the simulated test bench** (`twin/testbench/csrc/testbench_align.c`, evidence [`x1_alignment.md`](audit/motor_twin/x1_alignment.md)): without load it finds the angle in 1,000 of 1,000 new machines, wrong by 2.04° at most. Its speed reference grows from zero, and no machine tripped the frozen-sensor protection. It is not part of `twin/csrc/`.
+
 ## Recommendation
 
 **Align and then search the index, with the shaft free or almost free** (up to about 10 % of the bring-up torque, 0.7 N·m with the stock motor). Alignment alone is for commissioning, without load: it is how the angle of the index is measured and stored.

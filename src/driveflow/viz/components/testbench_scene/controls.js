@@ -45,6 +45,7 @@ export function createControls(root, data, act) {
   for (const n of ["topology", "bus"]) field(n).addEventListener("change", (e) => { setup[n] = e.target.value; change(); });
   field("control").addEventListener("change", (e) => { setup.control = e.target.value; if (setup.control === "torque") { if (!["manual", "custom"].includes(setup.mode)) setup.mode = "manual"; hand.kind = setup.load_type = "quadratic"; $("[data-live-kind]").value = "quadratic"; } hand.setpoint = 0; change(); });
   field("resistor").addEventListener("change", (e) => { setup.resistor = e.target.checked; change(); });
+  field("alignment").addEventListener("change", (e) => { setup.alignment = e.target.checked; change(); });
   field("source").addEventListener("change", (e) => { setup.source = Math.max(90, Math.min(110, Number(e.target.value) || 100)) / 100; change(); });
   field("seed").addEventListener("change", (e) => { setup.seed = Math.max(0, Math.min(2 ** 53 - 1, Math.floor(Number(e.target.value) || 0))); change(); });
   function ageing() { const k = field("ageing").value, a = data.ageing[k]; setup.ageing = k === "none" ? { kind: "none" } : { kind: k, final: Math.max(0, Math.min(a.highest, Number(field("ageing_final").value) || 0)), hours: Math.max(0.01, Math.min(24, Number(field("ageing_hours").value) || 1)), phase: 0 }; change(); }
@@ -85,7 +86,7 @@ export function createControls(root, data, act) {
 
   function show() {
     const m = modes[setup.mode], manual = setup.mode === "manual", torque = setup.control === "torque";
-    field("mode").value = setup.mode; field("topology").value = setup.topology; field("bus").value = setup.bus; field("control").value = setup.control; field("resistor").checked = setup.resistor; field("source").value = Math.round(100 * setup.source); field("seed").value = setup.seed; field("ageing").value = setup.ageing.kind;
+    field("mode").value = setup.mode; field("topology").value = setup.topology; field("bus").value = setup.bus; field("control").value = setup.control; field("resistor").checked = setup.resistor; field("alignment").checked = Boolean(setup.alignment); field("source").value = Math.round(100 * setup.source); field("seed").value = setup.seed; field("ageing").value = setup.ageing.kind;
     field("minutes").value = setup.total_s ? +(setup.total_s / 60).toFixed(3) : ""; $(".tb-duration").hidden = manual; $(".tb-manual").hidden = !manual; $(".tb-custom").hidden = setup.mode !== "custom"; if (setup.mode === "custom") $(".tb-custom").open = true;
     $(".tb-ageing").hidden = setup.ageing.kind === "none"; $(".tb-ageing-text").textContent = setup.ageing.kind === "none" ? "" : `${data.ageing[setup.ageing.kind].unit}. Synthetic ageing, not a life prediction.`;
     $(".tb-mode-text").textContent = `${m.text}${/^s\d/.test(setup.mode) ? " Inspired by the duty types of IEC 60034-1; nothing is certified." : ""}`;
@@ -101,7 +102,7 @@ export function createControls(root, data, act) {
     applied() { pending = false; for (const n in cut) cut[n] = false; show(); if (setup.mode === "manual") { live("load", hand.load); live("setpoint", hand.setpoint); } },
     open(s) { Object.assign(setup, structuredClone(s)); delete setup.segments; if (s.mode === "custom") { custom.splice(0, custom.length, ...structuredClone(s.segments)); table(); } hand.kind = setup.load_type; $("[data-live-kind]").value = hand.kind; pending = false; show(); },
     phase(p) {                                                       // which buttons make sense now
-      phase = p; const on = { run: p === 2, stop: p === 3, rearm: p === 5 || p === 6, estop: p !== 6 };
+      phase = p; const on = { run: p === 2, stop: p === 3 || p === 7, rearm: p === 5 || p === 6, estop: p !== 6 };
       for (const [k, v] of Object.entries(on)) $(`[data-do="${k}"]`).disabled = !v;
       $('[data-do="power"]').textContent = p === 0 ? "Power on" : "Power off";
     },

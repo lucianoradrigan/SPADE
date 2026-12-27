@@ -19,6 +19,7 @@ NODE = shutil.which("node")
 SETUPS = {
     "default": {}, "s5, three boards": {"mode": "s5", "topology": "T3", "seed": 2**40 + 7}, "torque by hand": {"control": "torque", "load_type": "quadratic", "topology": "T1"},
     "ideal bus, no resistor": {"bus": "stiff", "resistor": False, "source": 0.93, "noise": False}, "ageing": {"mode": "s1", "total_s": 90.0, "ageing": {"kind": "magnet", "final": 0.1, "hours": 0.5}},
+    "start with alignment": {"mode": "s5", "alignment": True},
     "own segments": {"mode": "custom", "total_s": 12.5, "segments": [{"s": 2, "speed": -90, "load": 30, "kind": "table", "ramp_s": 0.5}, {"s": 0.5, "speed": 0, "load": -5, "kind": "constant"}]},
 }
 

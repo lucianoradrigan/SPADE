@@ -12,7 +12,7 @@ from driveflow.twin.export import artifact
 from driveflow.twin.plant import thermal
 from driveflow.twin.plant.faults import Fault
 from driveflow.twin.plant.twin_plant import PERIOD_S, TwinOptions, TwinPlant
-from driveflow.twin.testbench import engine
+from driveflow.twin.testbench import engine, runner
 
 pytestmark = pytest.mark.control
 needs_gcc = pytest.mark.skipif(not engine.available()[0], reason=f"C engine not built: {engine.available()[1]}")
@@ -296,3 +296,62 @@ def test_the_controller_counts_only_the_periods_it_ran():
     b.command("run")
     b.run(0.5)
     assert b.read()["runs_ctrl"] == 5000
+
+
+def _aligned(index_present: int = 1, load: float = 0.0):
+    b = engine.Bench(runner.configure(runner.setup(alignment=True, bus="stiff", resistor=False)))
+    b.config.index_present = index_present
+    c = b.config
+    b = engine.Bench(c)
+    b.command("power", 1), b.command("load", load, engine.LOAD_TYPES["opposing"])
+    b.run(1.5)
+    b.command("setpoint", 100), b.command("run")
+    return b
+
+
+def test_the_start_with_alignment_finds_the_angle_and_then_runs():
+    """X1: a study, not in the firmware. The angle of the index carries the error of its calibration, 0.5° here."""
+    b = _aligned()
+    b.run(1.0)
+    assert b.phase == "aligning" and not b.read()["angle_known"]
+    b.run(6.0)
+    e = {x["event"]: x for x in b.events()}
+    assert b.phase == "running" and abs(e["angle_found"]["a"]) < 1.0 and e["run"]["t_s"] >= e["angle_found"]["t_s"]
+    assert abs(b.read()["omega"] - 100) < 1 and not b.trips()
+    b.command("stop"), b.run(3)
+    b.command("run"), b.run(0.2)
+    assert b.phase == "running", "the angle is known until the power goes off"
+    b.command("power", 0), b.run(1)
+    b.command("power", 1), b.run(3)
+    b.command("run"), b.run(0.2)
+    last = [x for x in b.events() if x["event"] == "angle_not_found"][-1]
+    assert b.phase == "ready" and engine.ALIGN_REASONS[int(last["a"])] == "the rotor ran away", "without power the counter forgets, and this shaft still turns"
+
+
+def test_without_the_index_the_drive_does_not_start_and_says_why():
+    b = _aligned(index_present=0)
+    b.run(9)
+    e = [x for x in b.events() if x["event"] == "angle_not_found"]
+    assert b.phase == "ready" and len(e) == 1 and engine.ALIGN_REASONS[int(e[0]["a"])] == "no index in the travel allowed"
+    assert not b.read()["gates"] and not any(x["event"] == "run" for x in b.events())
+
+
+def test_stop_and_emergency_stop_open_the_output_while_it_looks_for_the_angle():
+    for name, phase in (("stop", "ready"), ("estop", "estop")):
+        b = _aligned()
+        b.run(1.0)
+        b.command(name), b.run_periods(2)
+        assert b.phase == phase and not b.read()["gates"]
+
+
+def test_a_run_with_alignment_returns_to_any_instant_and_repeats():
+    b = _aligned()
+    b.run(6)
+    again = _aligned()
+    again.run(6)
+    assert b.hash() == again.hash()
+    k = b.k - 25000
+    b.seek(k)
+    one = _aligned()
+    one.run_periods(k - one.k)
+    assert b.state(review=True) == one.state()

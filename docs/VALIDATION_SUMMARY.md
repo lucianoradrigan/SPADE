@@ -852,20 +852,21 @@ The plant of the twin in C with the controller of the boards, for long runs. Cri
 | Criterion | Result | Evidence |
 |---|---|---|
 | K1, plant in C against `TwinPlant`, 200 conditions with the 7 faults | **pass**: 7.5e-10 A, 5.8e-11 rad/s | `w1_engine.md` |
-| K2, browser against native, 20 runs of 10 s with noise and faults | **pass**: 20 of 20 with the same bits | `w3_browser.md` |
+| K2, browser against native: 20 runs of 10 s with noise and faults, and 10 of them again with the start of X1 | **pass**: 30 of 30 with the same bits | `w3_browser.md` |
 | K3, E1–E5 with the plant in C, 1,000 `testbench` conditions | **pass**, 0 beyond every limit | `w1_engine.md` |
 | K4, braking resistor | **not met** in one of its parts: 0 overvoltage and 0 overspeed trips, but 9.7 % burnt without braking in the worst motor (limit 1 %) | `w1_braking_resistor.md` |
 | K4b, the same without the first 0.1 s, on 1,000 new conditions (declared after seeing K4) | **pass**: 0 trips, 0.000 % | `w1_braking_resistor_b.md` |
 | K5, return to an instant | **pass**: 20 of 20 with the same bits | `w2_return.md` |
 | K6, one hour of heat | **pass**: 1.7e-08 °C against the analytic solution | `w1_engine.md` |
-| K7, speed | **pass**: native 213 times real time, browser 158; 1 h of motor in 17 s and 23 s | `w1_engine.md`, `w3_browser.md` |
+| K7, speed, with the computer in use | **pass**: native 206 times real time, browser 130; 1 h of motor in 18 s and 28 s | `w1_engine.md`, `w3_browser.md` |
 | K8, the page shows what the engine computed | **pass**: 60 of 60 instants with every text equal; the angle of the rotor too | `w4_bench.md` |
 | K9, fluidity with the GPU, 1920×1080 | **pass**: median 59.9 frames/s, 5th percentile 59.5 | `w4_bench.md` |
-| K10, 10 min of clock at 60× | see `w4_bench.md` | `w4_bench.md` |
+| K10, 10 min of clock at 60× (10 h simulated) | **pass**: heap −2.0 %, 0 errors in the console | `w4_bench.md` |
 | K11, emergency stop and rearm | **pass**: 100 of 100 | `w4_bench.md` |
 | K12, without a network | **pass**: 0 requests outside this computer | `w4_bench.md` |
+| K13 and K13b (extra X1), start with alignment in C: **a study, not in the firmware** | **pass**: 1,000 of 1,000 find the angle, worst error 2.04°, 22.8 A; without the index, 0 of 1,000 say they found it | `x1_alignment.md` |
 
 - **Page:** Motor Twin, tab *Test bench*, the first one. It is operated while it runs, in the browser; WebAssembly built from the same C files. The whole story of one person, with its pictures: [`testbench/`](audit/motor_twin/testbench/).
 - **New findings:** S-30 (Low) and AI-N88 (Medium), both pre-existing and open. S-27 stays open: the resistor mitigates it in simulation.
-- **Not done:** no board or bench took part; the time of the C2000 is still not measured; vibration, switching ripple and encoder alignment are not modelled.
+- **Not done:** no board or bench took part; the time of the C2000 is still not measured; vibration and switching ripple are not modelled; the firmware has no encoder alignment, and `G4-alignment` stays `not_executed`.
 - Closing table, all with the final C sources: [`w7_closing.md`](audit/motor_twin/w7_closing.md).

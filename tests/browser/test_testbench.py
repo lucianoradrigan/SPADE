@@ -171,6 +171,59 @@ def test_the_whole_story_of_a_person(bench):
         (Path(folder) / "report.md").write_text(text, encoding="utf-8")
 
 
+def test_the_start_with_alignment_is_shown_as_a_study(bench):
+    b = bench()
+    b.choose("mode", "s1")
+    b.page.locator(".tb summary", has_text="Set-up of the run").click()
+    b.page.get_by_text("Start by finding the angle (study, not in the firmware)").click()
+    b.do("power")
+    b.until("v.phase === 2")
+    b.do("run")
+    b.until("v.phase === 7 && v.align_stage >= 2")
+    b.page.locator(".tb-state", has_text="ALIGNING").wait_for()
+    assert "A study, not in the firmware" in b.page.locator(".tb-state").inner_text()
+    b.page.locator('[data-rate="10"]').click()
+    b.until("v.phase === 3 && v.angle_known === 1 && v.omega > 50")
+    b.page.locator('button[data-card="c2000"]').click()
+    assert "a study, not in the firmware" in b.page.locator(".tb-card").inner_text()
+    b.page.locator(".tb-event-box summary").click()
+    assert "Angle found; its true error is" in b.page.locator(".tb-events").inner_text()
+    assert not b.errors
+
+
+def test_the_guided_tour_can_be_paused_left_and_followed_to_its_end(bench):
+    b = bench()
+    tour = b.page.locator(".tb-tour")
+    assert not tour.is_visible()
+    b.do("tour")
+    tour.get_by_text("1 of 8").wait_for()
+    b.page.locator('[data-tour="hold"]').click()                               # the tour and the bench stop
+    b.until("!S.playing")
+    left = tour.locator("span").inner_text()
+    b.page.wait_for_timeout(1500)
+    assert tour.locator("span").inner_text() == left
+    b.page.keyboard.press("Escape")
+    tour.wait_for(state="hidden")
+    b.until("S.playing")
+    b.do("tour")                                                               # the bench is in use now: it asks first
+    assert "Start a new run for the tour?" in b.page.locator('[data-do="tour"]').inner_text()
+    b.do("tour")
+    tour.get_by_text("1 of 8").wait_for()
+    for step, what in ((2, "v.phase === 3"), (3, "v.phase === 3"), (4, "S.rate === 60 && v.t > 25 && v.e_resistor > 0"), (5, "S.rate === 1"), (6, "v.phase === 5"), (7, "S.review && S.frame.review")):
+        b.page.locator('[data-tour="next"]').click()
+        tour.get_by_text(f"{step} of 8").wait_for()
+        try:
+            b.until(what)
+        except Exception as e:
+            raise AssertionError(f"step {step}: {b.page.evaluate('() => { const S = window.__tb.S, v = S.v; return JSON.stringify([v.phase, v.t, v.omega, v.torque, v.fault, S.rate, S.review, S.playing, S.frame.review]); }')}") from e
+        assert b.page.locator(".tb-card").is_visible() == (step == 5)
+    b.page.locator('[data-tour="next"]').click()
+    tour.get_by_text("8 of 8").wait_for()
+    tour.wait_for(state="hidden")
+    b.until("!S.review && v.phase === 5")
+    assert not b.errors
+
+
 def test_the_browser_writes_the_same_configuration_as_python(bench):
     b, d = bench(args=NO_GL), adapter.data()
     jobs = [runner.setup(**s) for s in SETUPS.values()]

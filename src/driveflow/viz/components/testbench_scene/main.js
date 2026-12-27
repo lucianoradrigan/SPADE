@@ -5,9 +5,10 @@ import { PHASE_TEXT, createScreens, fixed } from "./screens.js";
 import { RATES, createControls } from "./controls.js";
 import { clock, createTimeline } from "./timeline.js";
 import { createCards } from "./cards.js";
+import { createTour } from "./tour.js";
 const benches = new WeakMap();
 const VIEW_OF = { motor: "motor", shaft: "shaft", torque: "shaft", load: "load", drive: "drive", c2000: "boards", esp32s3: "boards", rpi5: "boards", screen: "screen", encoder: "motor", accelerometer: "motor" };
-const HINT = ["Everything is off. Power on charges the bus.", "The bus is charging.", "The bus is charged. Run starts the motor.", "The motor follows its reference.", "Controlled stop: the motor brakes and then the output opens.", "A protection opened the output. Rearm, and then Run.", "Emergency stop: the output is open and the motor coasts. Rearm, and then Run."];
+const HINT = ["Everything is off. Power on charges the bus.", "The bus is charging.", "The bus is charged. Run starts the motor.", "The motor follows its reference.", "Controlled stop: the motor brakes and then the output opens.", "A protection opened the output. Rearm, and then Run.", "Emergency stop: the output is open and the motor coasts. Rearm, and then Run.", "Looking for the angle: two fields 90° apart, and a slow turn until the index. A study, not in the firmware."];
 const from64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
 function createBench(root, component) {
@@ -41,8 +42,15 @@ function createBench(root, component) {
   };
   data.torque_control = () => S.setup().control === "torque";
   const controls = createControls(root, data, act), cards = createCards(root, data, trips);
-  const timeline = createTimeline(root, getComputedStyle(root), { events: data.event_text, trips, faults: Object.fromEntries(data.faults.map((f) => [f.code, f.name])), segment: (i) => { const s = controls.setup().segments[i]; return s ? `${i + 1} (${s.name})` : i + 1; }, refused: (id, p) => `${Object.keys(data.commands).find((k) => data.commands[k] === id)} while ${PHASE_TEXT[p] ? PHASE_TEXT[p].toLowerCase() : p}` },
+  const timeline = createTimeline(root, getComputedStyle(root), { events: data.event_text, align: data.align_reasons, trips, faults: Object.fromEntries(data.faults.map((f) => [f.code, f.name])), segment: (i) => { const s = controls.setup().segments[i]; return s ? `${i + 1} (${s.name})` : i + 1; }, refused: (id, p) => `${Object.keys(data.commands).find((k) => data.commands[k] === id)} while ${PHASE_TEXT[p] ? PHASE_TEXT[p].toLowerCase() : p}` },
     (t) => { S.review = true; S.playing = false; $('[data-do="play"]').textContent = "Play"; send("seek", { k: Math.round(t * 1e4) }); pace(); });
+
+  const tour = createTour(root, {
+    view: act.view, rate: act.rate, present: act.present, press: act.command, untouched: act.fresh, loaded: () => Math.abs(S.v.torque) > 40, pause: (on) => play(!on),
+    fresh(mode) { S.opened = null; controls.open({ ...data.setup, mode, total_s: data.modes[mode].total_s, segments: data.modes[mode].segments }); restart(); },
+    card(id) { if (id) cards.open(id, S.v); else cards.close(); },
+    trip() { const e = timeline.events().filter((x) => x.event === "trip").pop(); if (e) { timeline.at(e.t_s); act.zoom(); } },
+  }, () => S.v || {});
 
   function restart() {
     send("reset", { config: configBytes(base, data.fields, controls.setup(), data.tables) }); timeline.clear(); Object.assign(S, { phase: -1, overview: null, review: false, turns: 0, powered: false });
@@ -93,7 +101,7 @@ function createBench(root, component) {
     const list = $(".tb-values");
     if (list.children.length !== rows.length) list.replaceChildren(...rows.map(() => { const d = document.createElement("div"); d.append(document.createElement("dt"), document.createElement("dd")); return d; }));
     rows.forEach(([k, x], i) => { const d = list.children[i]; if (d.children[0].textContent !== k) d.children[0].textContent = k; if (d.children[1].textContent !== x) d.children[1].textContent = x; });
-    const state = $(".tb-state"), title = PHASE_TEXT[v.phase], lost = v.topology > 1 && v.phase >= 3 && v.phase <= 5 && (v.trips & data.link_loss), hint = lost ? "The link was lost: the C2000 brought the motor down by itself." : v.phase === 5 ? `${HINT[5]} Cause: ${trips(v.first_trip || v.trips).join(", ")}.` : HINT[v.phase];
+    const state = $(".tb-state"), title = PHASE_TEXT[v.phase], lost = v.topology > 1 && v.phase >= 3 && v.phase <= 5 && (v.trips & data.link_loss), hint = lost ? "The link was lost: the C2000 brought the motor down by itself." : v.phase === 5 ? `${HINT[5]} Cause: ${trips(v.first_trip || v.trips).join(", ")}.` : v.phase === 2 && v.align_reason ? `The angle was not found: ${data.align_reasons[v.align_reason]}. The output is open; Run tries again.` : HINT[v.phase];
     if (state.children[0].textContent !== title) state.children[0].textContent = title; if (state.children[1].textContent !== hint) state.children[1].textContent = hint;
     root.dataset.values = JSON.stringify({ k: v.k, phase: v.phase, omega: v.omega, turns: v.turns, rows: Object.fromEntries(rows), screens: S.screens ? S.screens.shown : null, angle: S.world ? S.world.angle() : null, card: $(".tb-card").hidden ? "" : $(".tb-card-body").innerText });
     if (S.review) $(".tb-where").textContent = `Shown: ${clock(v.t)} of ${clock(S.frame.live_k * 1e-4)}`;

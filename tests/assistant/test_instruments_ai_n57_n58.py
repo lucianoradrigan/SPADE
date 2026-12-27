@@ -1,6 +1,8 @@
 """AI-N57 and AI-N58 (Luciano's D3 and D9 of 2026-12-10): the "not documented" pattern and the "asks the user" check of the
 runtime and the scoring, with wordings in English and Spanish."""
 
+from pathlib import Path
+
 import pytest
 
 from driveflow.assistant.core import loop
@@ -48,7 +50,8 @@ def test_ai_n58_statements_do_not_ask(text):
     assert not asks_user(text)
 
 
-def test_the_scoring_uses_the_shared_checks():
+def test_the_scoring_uses_the_shared_checks(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "experiments"))       # it depended on another test having done it
     import report_ai_n55_robustness as RB
 
     assert RB.NODOC is NOT_DOCUMENTED_RE and RB.asks_user is asks_user

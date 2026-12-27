@@ -21,6 +21,7 @@ load_machine:
   table: [0.30, 0.25, 0.25, 0.30, 0.40, 0.52, 0.67, 0.83, 1.00]   # share of the torque, from 0 to table_w_max: starting friction and then a fan
 holding_brake:
   torque_nm: 200.0              # closes when the output is open and the load pushes
+encoder: {index_deg: 73.0, initial_angle_deg_e: 140.0}   # only for the start with alignment: where the index is, and how the rotor was left. Any value would do
 sensors: {current_noise_a: 1.0, current_offset_a: [2.0, -1.0, 1.0], current_gain: [0.005, -0.005, 0.0], encoder_offset_deg_e: 0.5, dead_time_s: 1.0e-6}   # the middle of the pre-registered ranges, as `experiment.py`
 links:                          # the numbers of sil.py
   c2000_esp32: {delay_s: 0.0003, jitter_s: 0.0005, loss: 0.01, corrupt: 0.001}

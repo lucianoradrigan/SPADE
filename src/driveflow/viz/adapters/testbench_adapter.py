@@ -27,7 +27,8 @@ FAULT_RANGE = {"open_phase": (1.0, 1.0), "resistance_asymmetry": (0.0, 2.0), "de
 SIGNALS = {"omega": "Speed (rad/s)", "torque_shaft": "Shaft torque (N·m)", "load": "Load torque (N·m)", "current": "Current amplitude (A)", "v_dc": "Bus voltage (V)", "t_winding": "Winding, uncalibrated (°C)", "t_housing": "Housing, uncalibrated (°C)", "t_resistor": "Braking resistor (°C)", "p_source": "Power from the source (W)", "score": "Score of the detector"}
 EVENT_TEXT = {"power_on": "Power on", "ready": "Bus charged", "run": "Run", "stop": "Stop", "stopped": "Stopped, output open", "segment": "Segment", "trip": "TRIP", "emergency_stop": "EMERGENCY STOP", "rearm": "Rearm", "fault_injected": "Fault injected", "fault_removed": "Fault removed",
               "link_cut": "Link cut", "link_restored": "Link restored", "link_lost": "Link lost: the C2000 ramps the motor down", "resistor_on": "Braking resistor on", "setpoint": "Setpoint", "load": "Load", "mode_complete": "Mode complete", "detector_alarm": "Detector: unusual behaviour, three windows in a row (AI suggestion, requires verification)",
-              "refused": "Refused", "power_off": "Power off", "resistor_connected": "Braking resistor connected", "resistor_removed": "Braking resistor disconnected", "detector_reference": "Detector: it starts to learn the healthy reference of this point"}
+              "refused": "Refused", "power_off": "Power off", "resistor_connected": "Braking resistor connected", "resistor_removed": "Braking resistor disconnected", "detector_reference": "Detector: it starts to learn the healthy reference of this point",
+              "alignment": "Looking for the angle", "angle_found": "Angle found", "angle_not_found": "Angle not found, output open"}
 SUGGESTION = "AI SUGGESTION — REQUIRES VERIFICATION"
 SAME_C = "Same C sources as the board. Compiled here for this computer, not running on the board."
 RPI_NOTE = "The supervisor of the bench is a C version of the ramp the Raspberry Pi would run; no Raspberry Pi has run it."
@@ -68,14 +69,14 @@ def _fixed(name: str) -> dict:
     speeds = np.linspace(0.0, 314.0, 64)
     return {
         "config": base64.b64encode(engine.config_bytes(c)).decode(), "fields": engine.fields(), "layout": engine.layout(), "engine_sha256": engine.sources_sha256(),
-        "tables": {"v_dc": si["v_dc"], "topologies": engine.TOPOLOGIES, "load_types": engine.LOAD_TYPES, "ageing": list(engine.AGEING), "detector": bool(c.detector)}, "commands": engine.COMMANDS, "max_segments": engine.MAX_SEGMENTS,
+        "tables": {"v_dc": si["v_dc"], "topologies": engine.TOPOLOGIES, "load_types": engine.LOAD_TYPES, "ageing": list(engine.AGEING), "detector": bool(c.detector), "initial_angle": float(np.deg2rad(rig["encoder"]["initial_angle_deg_e"]))}, "align_reasons": list(engine.ALIGN_REASONS), "commands": engine.COMMANDS, "max_segments": engine.MAX_SEGMENTS,
         "setup": {**s, "mode": "manual", "segments": [], "total_s": 0.0}, "modes": listed, "ageing": ageing, "load_machine": rig["load_machine"], "load_types": engine.LOAD_TYPES, "envelope": [[float(w), feasible_torque(si, float(w)) - si["b_viscous"] * float(w)] for w in speeds],
         "faults": _faults(), "trips": {str(b): n for b, n in cbridge.TRIPS.items()}, "link_loss": next(b for b, n in cbridge.TRIPS.items() if n == "link_loss"), "limits": {"i_max_a": si["i_max"]},
         "scene": scene(), "topology_text": TOPOLOGY_TEXT, "signals": SIGNALS, "event_text": EVENT_TEXT, "suggestion": SUGGESTION,
         "artifact": f"{name} {a['manifest'].get('version', '')}".strip(), "code": {"speed_divider": int(c.ctrl.speed_divider), "regions": code_regions(text)},
         "motor_note": f"Profile {PROFILE}: {si['v_dc']:g} V, {si['i_max']:g} A at most. The thermal parameters are assumed: every temperature is uncalibrated. The model of the motor is illustrative.",
         "resistor_note": f"{res['resistance_ohm']:g} Ω, on at {res['turn_on'] * si['v_dc']:.0f} V and off at {res['turn_off'] * si['v_dc']:.0f} V: before the voltage at which the controller starts to brake less ({1.13 * si['v_dc']:.0f} V). All its values are assumed.",
-        "note": "Everything is simulated; no motor and no board is connected. The bench, its supply, its braking resistor and its load machine are assumed and generic. The absolute angle is assumed known: the firmware has no alignment yet. Vibration and switching ripple are not modelled.",
+        "note": "Everything is simulated; no motor and no board is connected. The bench, its supply, its braking resistor and its load machine are assumed and generic. The absolute angle is assumed known, because the firmware has no alignment yet; the set-up offers a start that finds it, as a study. Vibration and switching ripple are not modelled.",
     }
 
 

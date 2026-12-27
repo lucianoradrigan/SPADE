@@ -13,10 +13,10 @@ from driveflow.twin.plant.twin_plant import PERIOD_S
 from driveflow.twin.testbench import engine, modes
 
 SCHEMA = "spade.motor_twin.testbench_run/1"
-SETUP = {"artifact": "foc", "mode": "manual", "total_s": None, "segments": None, "topology": "T2", "bus": "one_quadrant", "resistor": True, "control": "speed", "noise": True, "seed": 0, "source": 1.0, "load_type": "opposing", "ageing": {"kind": "none"}}
+SETUP = {"artifact": "foc", "mode": "manual", "total_s": None, "segments": None, "topology": "T2", "bus": "one_quadrant", "resistor": True, "control": "speed", "noise": True, "seed": 0, "source": 1.0, "load_type": "opposing", "ageing": {"kind": "none"}, "alignment": False}
 MAX_HOURS = 24.0
 NO_COMPILER = "Long runs from Python need gcc. On this computer run them in the browser: Motor Twin, tab Test bench."
-NOT_MODELLED = ("vibration (the accelerometer of the bench shows \"not modelled\")", "switching of the inverter and its ripple: the model is averaged", "axial and radial forces, and the flexibility of the shaft", "alignment of the encoder: the absolute angle is assumed known",
+NOT_MODELLED = ("vibration (the accelerometer of the bench shows \"not modelled\")", "switching of the inverter and its ripple: the model is averaged", "axial and radial forces, and the flexibility of the shaft", "alignment of the encoder: the absolute angle is assumed known, except in a run with the start with alignment, which is a study and is not in the firmware",
                 "time the C2000 needs for each step: not measured here")
 ASSUMED = ("the whole bench: supply, capacitance, braking resistor, load machine, holding brake and links (configs/motor_twin/testbench/rig.yaml)", "the thermal parameters of the motor: every temperature is uncalibrated", "sensor offsets, gains and noise")
 
@@ -39,6 +39,8 @@ def setup(**values) -> dict:
     tolerance = engine.rig()["bus"]["source_tolerance"]
     if not isinstance(s["source"], (int, float)) or not abs(s["source"] - 1.0) <= tolerance + 1e-9:
         raise SetupError(f"source must be from {1 - tolerance:g} to {1 + tolerance:g} times the nominal voltage")
+    if not isinstance(s["alignment"], bool):
+        raise SetupError("alignment must be true or false")
     a = s["ageing"]
     if a.get("kind") not in engine.AGEING:
         raise SetupError(f"ageing must be one of {', '.join(engine.AGEING)}")
@@ -61,7 +63,7 @@ def configure(s: dict, art: dict | None = None) -> engine.CConfig:
     art = art or _artifact(s["artifact"])
     si = art["profile"].si()
     return engine.configure(art["profile"], art, mode=modes.program(s["segments"], s["total_s"]) if s["segments"] else {"total_s": s["total_s"]}, topology=s["topology"], bus=s["bus"], resistor=s["resistor"], control=s["control"], noise=s["noise"], seed=s["seed"],
-                            v_source=s["source"] * si["v_dc"], load_type=s["load_type"], ageing=s["ageing"])
+                            v_source=s["source"] * si["v_dc"], load_type=s["load_type"], ageing=s["ageing"], alignment=s["alignment"])
 
 
 def _artifact(name: str) -> dict:
@@ -84,6 +86,8 @@ def run(s: dict, progress=None, cancelled=lambda: False, slice_s: float = 20.0, 
     if s["mode"] == "manual":
         raise SetupError("the manual mode is for the browser")
     b.command("run")
+    while s["alignment"] and b.phase == "aligning":      # the clock of the mode starts when the angle is known
+        b.run_periods(1000)
     start = b.k
     for t, name, *v in sorted(extra):
         b.schedule(start + round(t / PERIOD_S), engine.COMMANDS[name], *(list(v) + [0.0, 0.0, 0.0])[:3])
@@ -93,7 +97,7 @@ def run(s: dict, progress=None, cancelled=lambda: False, slice_s: float = 20.0, 
         b.run_periods(min(round(slice_s / PERIOD_S), end - b.k))
         if progress:
             progress(b.k - start, left)
-        if b.phase in ("tripped", "estop"):
+        if b.phase in ("tripped", "estop") or s["alignment"] and b.phase == "ready":
             break
     complete = b.k >= end
     if not complete and b.phase == "running":  # cancelled

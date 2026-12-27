@@ -116,7 +116,7 @@ export function configBytes(base, fields, setup, tables) {
   const bytes = base.slice(), v = new DataView(bytes.buffer, bytes.byteOffset);
   const put = (name, value) => { const [offset, type] = fields[name]; if (type === "d") v.setFloat64(offset, value, true); else v.setInt32(offset, value, true); };
   const segments = setup.segments || [], ageing = setup.ageing || { kind: "none" };
-  put("plant.bus", setup.bus === "one_quadrant" ? 1 : 0); put("plant.resistor", setup.resistor ? 1 : 0); put("plant.noise", setup.noise === false ? 0 : 1); put("plant.v_source", setup.source * tables.v_dc);
+  put("alignment", setup.alignment ? 1 : 0); put("plant.theta0", setup.alignment ? tables.initial_angle : 0); put("plant.bus", setup.bus === "one_quadrant" ? 1 : 0); put("plant.resistor", setup.resistor ? 1 : 0); put("plant.noise", setup.noise === false ? 0 : 1); put("plant.v_source", setup.source * tables.v_dc);
   put("topology", tables.topologies[setup.topology]); put("torque_control", setup.control === "torque" ? 1 : 0); put("detector", tables.detector && setup.control === "speed" ? 1 : 0); put("load_type", tables.load_types[setup.load_type]);
   put("total_s", setup.total_s); put("manual", segments.length ? 0 : 1); put("segments", segments.length);
   put("plant.age_kind", tables.ageing.indexOf(ageing.kind));

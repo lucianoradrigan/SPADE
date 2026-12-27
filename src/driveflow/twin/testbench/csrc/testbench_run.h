@@ -13,7 +13,7 @@
 #include "spade_link.h"
 #include "testbench_plant.h"
 
-#define TB_ABI 1
+#define TB_ABI 2
 
 /* ---- phases of the drive ---- */
 #define TB_PHASE_OFF 0
@@ -23,6 +23,7 @@
 #define TB_PHASE_STOPPING 4
 #define TB_PHASE_TRIPPED 5
 #define TB_PHASE_ESTOP 6
+#define TB_PHASE_ALIGNING 7 /* looking for the angle: a study, not in the firmware */
 
 /* ---- commands: id, three numbers ---- */
 #define TB_CMD_POWER 1    /* a: 1 on, 0 off */
@@ -42,7 +43,8 @@
     X(1, power_on) X(2, ready) X(3, run) X(4, stop) X(5, stopped) X(6, segment) X(7, trip) X(8, emergency_stop)   \
     X(9, rearm) X(10, fault_injected) X(11, fault_removed) X(12, link_cut) X(13, link_restored) X(14, link_lost)  \
     X(15, resistor_on) X(16, setpoint) X(17, load) X(18, mode_complete) X(19, detector_alarm) X(20, refused)      \
-    X(21, power_off) X(22, resistor_connected) X(23, resistor_removed) X(24, detector_reference)
+    X(21, power_off) X(22, resistor_connected) X(23, resistor_removed) X(24, detector_reference) \
+    X(25, alignment) X(26, angle_found) X(27, angle_not_found)
 
 #define TB_MAX_SEGMENTS 64
 #define TB_MAX_COMMANDS 4096
@@ -61,9 +63,13 @@ typedef struct {
     X(precharge_s) X(discharge_s) X(total_s) X(base_v_source) X(torque_limit)                                     \
     X(link_delay_s) X(link_jitter_s) X(link_loss) X(link_corrupt)                                                 \
     X(up_delay_s) X(up_jitter_s) X(up_loss) X(rpi_accel) X(rpi_jerk) X(rpi_speed_max) X(det_renew_c)                            \
-    X(det_speed_min) X(det_speed_max) X(det_iq_min)
+    X(det_speed_min) X(det_speed_max) X(det_iq_min)                                                               \
+    X(al_index) X(al_current) X(al_calibrate_s) X(al_ramp_s) X(al_hold_s) X(al_move_s) X(al_settle_s)             \
+    X(al_window_s) X(al_damping) X(al_damping_share) X(al_follow) X(al_still) X(al_speed) X(al_accel) X(al_turns) \
+    X(al_search_s) X(al_runaway_speed) X(al_runaway_turns) X(al_after_s)
 #define TB_RUN_OPTIONS(X)                                                                                         \
-    X(topology) X(torque_control) X(manual) X(segments) X(start_running) X(detector) X(load_type) X(pad)
+    X(topology) X(torque_control) X(manual) X(segments) X(start_running) X(detector) X(load_type) \
+    X(alignment) X(index_present) X(pad)
 
 typedef struct {
     tb_plant_cfg_t plant;
@@ -75,7 +81,7 @@ typedef struct {
 #undef X
     uint64_t seed;
     tb_segment_t segment[TB_MAX_SEGMENTS];
-    spade_params_t ctrl;
+    spade_params_t ctrl, align_ctrl; /* the second one only for the start with alignment */
     spade_det_cfg_t det;
     spade_dnet_t net;
 } tb_cfg_t;
@@ -123,9 +129,32 @@ typedef struct {
 #define TB_DET_NOT_FITTED 4
 #define TB_DET_OUTSIDE 5     /* not evaluated: outside the speeds and loads it was measured at (AI-N88) */
 
+/* ---- the start with alignment (testbench_align.c) ---- */
+#define TB_ALIGN_OFFSETS 1
+#define TB_ALIGN_FIRST 2
+#define TB_ALIGN_SECOND 3
+#define TB_ALIGN_SEARCH 4
+#define TB_ALIGN_FOUND 5
+#define TB_ALIGN_DONE 6
+#define TB_ALIGN_FAILED 7
+
+#define TB_ALIGN_NOT_FOLLOWED 1
+#define TB_ALIGN_NOT_STILL 2
+#define TB_ALIGN_NO_INDEX 3
+#define TB_ALIGN_TOO_LONG 4
+#define TB_ALIGN_RUNAWAY 5
+
+typedef struct {
+    double turned, latched, last_theta, last_mech; /* the counter, and what the index needs */
+    double offset[3], zero, used;                  /* zero: angle = turned + zero; used: the angle the controller receives */
+    double turned_at_begin, first, from, sum, lo, hi;
+    int32_t k, stage, reason, known, index_seen, found_k;
+} tb_align_t;
+
 typedef struct {
     tb_plant_t plant;
     tb_boards_t boards;
+    tb_align_t align;
     double setpoint, target, reference, segment_from, load_target, load_from;
     double duty_a, duty_b, duty_c;
     int32_t k, phase, next_command, segment, segment_k, cycle, run_k, stopped_for;
@@ -173,6 +202,12 @@ void tb_boards_init(const tb_cfg_t *c, tb_boards_t *b);
 float tb_boards_before(const tb_cfg_t *c, tb_boards_t *b, const tb_plant_t *p, int32_t k, double target, uint32_t *flags);
 /* After the controller: residual window. */
 void tb_boards_after(const tb_cfg_t *c, tb_boards_t *b, const tb_state_t *s, int32_t k, float reference);
+/* testbench_align.c */
+void tb_align_power(const tb_cfg_t *c, tb_align_t *a, const tb_plant_t *p);
+void tb_align_encoder(const tb_cfg_t *c, tb_align_t *a, const tb_plant_t *p);
+void tb_align_begin(tb_align_t *a);
+void tb_align_step(const tb_cfg_t *c, tb_align_t *a, spade_ctrl_t *ctrl, spade_meas_t *m, const tb_plant_t *p, spade_out_t *o);
+void tb_align_currents(const tb_align_t *a, spade_meas_t *m, const tb_plant_t *p);
 void tb_detector_restart(tb_boards_t *b, int32_t state);
 
 #endif

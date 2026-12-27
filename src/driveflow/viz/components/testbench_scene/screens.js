@@ -1,7 +1,7 @@
 // The four screens of the bench. They write the numbers of the engine, rounded here and nowhere else, and keep the text
 // they show in `shown`, so that a test can compare it with the engine (criterion K8).
-export const PHASE_TEXT = ["OFF", "CHARGING", "READY", "RUNNING", "STOPPING", "TRIPPED", "E-STOP"];
-export const PHASE_COLOR = ["#8fb3c2", "#f0c35a", "#6fb7cc", "#4fe08a", "#f0c35a", "#ff7a66", "#ff7a66"];
+export const PHASE_TEXT = ["OFF", "CHARGING", "READY", "RUNNING", "STOPPING", "TRIPPED", "E-STOP", "ALIGNING"];
+export const PHASE_COLOR = ["#8fb3c2", "#f0c35a", "#6fb7cc", "#4fe08a", "#f0c35a", "#ff7a66", "#ff7a66", "#f0c35a"];
 const LINE = ["#ff7a5f", "#f0c35a", "#6fa8ff"], DIM = "#8fb3c2", INK = "#d8f3fb";
 export const fixed = (x, n) => { const s = x.toFixed(n); return Number(s) === 0 ? (0).toFixed(n) : s; };   // never "-0"
 

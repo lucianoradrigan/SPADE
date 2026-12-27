@@ -1,0 +1,78 @@
+{
+ "task": "x1_alignment",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.x1_alignment",
+ "commit": "1eb8a8f",
+ "written": "2026-12-27T16:50:32+00:00",
+ "K13": {
+  "n": 1000,
+  "found": 1000,
+  "silent": 0,
+  "worst_deg": 2.035511025991682,
+  "reasons": {},
+  "trips": 0,
+  "peak_a": 22.81962658295952,
+  "speed": 10.015775515668208,
+  "time_s": 5.5297,
+  "volts": 0.07841857139020662,
+  "back_deg": 86.59849274612425,
+  "travel_deg": 472.9429535587361,
+  "inside_limits": true,
+  "pass": true
+ },
+ "K13b": {
+  "n": 1000,
+  "found": 0,
+  "silent": 0,
+  "worst_deg": null,
+  "reasons": {
+   "no index in the travel allowed": 1000
+  },
+  "trips": 0,
+  "peak_a": 22.81962658295952,
+  "speed": 10.015775515668208,
+  "time_s": 5.5581000000000005,
+  "volts": 0.07841857139020662,
+  "back_deg": 86.59849274612425,
+  "travel_deg": 486.35032603249397,
+  "inside_limits": true,
+  "pass": true
+ },
+ "load 10 %": {
+  "n": 1000,
+  "found": 1000,
+  "silent": 0,
+  "worst_deg": 2.026978936667843,
+  "reasons": {},
+  "trips": 0,
+  "peak_a": 22.823884356845685,
+  "speed": 9.407451516599854,
+  "time_s": 5.5423,
+  "volts": 0.07841795179589095,
+  "back_deg": 76.78563523069322,
+  "travel_deg": 472.910031996392,
+  "inside_limits": true,
+  "pass": true
+ },
+ "load 50 %": {
+  "n": 1000,
+  "found": 973,
+  "silent": 0,
+  "worst_deg": 2.0308223082271666,
+  "reasons": {
+   "the rotor did not follow the field": 1,
+   "the rotor did not settle": 26
+  },
+  "trips": 0,
+  "peak_a": 22.804567729577695,
+  "speed": 5.195300189075062,
+  "time_s": 5.7652,
+  "volts": 0.07847735878097248,
+  "back_deg": 55.99672145041986,
+  "travel_deg": 472.8560326309776,
+  "inside_limits": true,
+  "pass": false
+ },
+ "engine_sha256": "93066bd2dc1c6f84b8c41807ad88c3a19fe02a0b3af26f2901fa0e0e1f537eb4",
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970"
+}

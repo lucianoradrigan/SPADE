@@ -1,7 +1,7 @@
 {
- "sources_sha256": "0997066aed63a23b6fdb2ef7103b73868b4ea52591afcba42c29cad0c520f30e",
- "wasm_sha256": "f4161e058c907627cac18da60c174bb822d088c0a8541442a593b2d900046915",
- "bytes": 42357,
+ "sources_sha256": "93066bd2dc1c6f84b8c41807ad88c3a19fe02a0b3af26f2901fa0e0e1f537eb4",
+ "wasm_sha256": "c9be8f44f325905b3d1e2770f31d3d6980bce8d494c62ab1502ff6c094c527d2",
+ "bytes": 45765,
  "compiler": "ziglang 0.17.1",
  "flags": [
   "-O3",

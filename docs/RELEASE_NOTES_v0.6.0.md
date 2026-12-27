@@ -15,7 +15,7 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **Test bench, the first tab of Motor Twin:** a 3D bench that you operate while it runs. It has a motor, a torque meter, a
   load, a drive with its supply and braking resistor, three control boards, a screen and an emergency stop. The controller
   is the C code of the boards. It has thirteen operating modes, hours of duty in seconds, faults, slow synthetic ageing, a
-  timeline to go back to any instant, and runs that can be saved, repeated bit by bit and reported. It runs in the browser,
+  timeline to go back to any instant, runs that can be saved, repeated bit by bit and reported, and a guided tour of one minute. It runs in the browser,
   offline and without a compiler. The bench is assumed and generic; no bench exists.
 - **PMSM twin with non-idealities:** delay, dead time, ADC, encoder, offsets, thermal model and seven faults.
 - **Controller core in C99** (float32) with latched protections, each tested by injection. `DRY_RUN` is the default and `RUN` does not
@@ -62,7 +62,8 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
   phase resistances. The test bench does not.
 - **AI-N88 (Medium, open):** without load, the fault detector gives false alarms on a healthy machine. The test bench says
   "not evaluated" there.
-- **The test bench does not model** vibration, the switching of the inverter or the alignment of the encoder. Its braking
+- **The test bench does not model** vibration, or the switching of the inverter. It assumes the angle of the rotor is known; its option
+  to find it first is a study that the firmware does not have. Its braking
   resistor avoided every trip in 2,000 simulated brakings, but one part of its criterion failed: in 7 of 1,000 motors it
   burnt more than 1 % of the energy without braking, in the first 0.1 s.
 - **On Windows, or without `gcc`, the C core does not run in Python.** Outside the test bench, the page uses the Python reference controller, without the

@@ -7,6 +7,8 @@
 .tb-badge, .tb-pace, .tb-msg, .tb-card { position: absolute; background: #0b1525; color: #e2e8f0; border-radius: 6px; }
 .tb-badge { top: 10px; left: 10px; padding: 3px 9px; font-size: 12px; font-weight: 600; }
 .tb-pace { top: 10px; right: 10px; padding: 3px 9px; font-size: 12px; font-weight: 600; max-width: 62%; text-align: right; }
+.tb-tour { position: absolute; left: 10px; right: 10px; bottom: 10px; background: #0b1525ee; color: #e2e8f0; border-radius: 6px; padding: 8px 12px; z-index: 2; } .tb-tour[hidden], .tb-stage:has(.tb-tour:not([hidden])) .tb-views { display: none; } .tb-tour p { margin: 0 0 6px; } .tb-tour span { color: #a9bdd1; font-size: 13px; }
+.tb .tb-tour button { background: #12263b; color: #e2e8f0; border-color: #2b465d; }
 .tb-msg { left: 10px; right: 10px; bottom: 52px; margin: 0; padding: 8px 12px; }
 .tb-views { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
 .tb .tb-views button { background: #0b1525; color: #e2e8f0; border-color: #2b465d; }
