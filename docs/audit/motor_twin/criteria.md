@@ -232,3 +232,39 @@ The bench will have an incremental encoder with index (Luciano, 2026-12-27) whos
 
 The index is not modelled: the twin's angle is absolute from the start. No result with 4,000 or 10,000 counts was known
 when this section was committed.
+
+### 5.9 Added on 2026-12-27 for task V2: the initial angle with an incremental encoder
+
+A study in Python and simulation. It changes no controller, artifact, gate or firmware, and `G4-alignment` stays
+`not_executed` whatever the result. An incremental encoder counts from an unknown angle until it sees its index.
+
+**Two methods, one sequence.** Gates off for 50 ms to average the offsets of the current sensors; a field of 20 A that
+grows in 0.3 s and holds the rotor for 1.7 s; the field turns 90° electrical forwards in 0.3 s and holds for 1.7 s. A
+quadrature current opposed to the speed damps the rotor. Both axes of the current controller use the gains of the d axis.
+
+- **`align`** ends there (4.05 s): the angle of the rotor is that of the field. It gives up if the rotor did not turn 90° ± 10°.
+- **`index`** goes on: the speed controller turns the shaft forwards at 5 rad/s with that angle, until the index gives the
+  angle written down at commissioning. It gives up if the rotor did not turn 90° ± 60°, after 1.1 turns without the
+  index, or after 2.5 s.
+
+**Known before writing this**, all with the `tuning` seeds 19000–19199, which chose the numbers above: with the designed
+FOC an angle error of ±5° keeps E1–E5 on 200 conditions and −10° breaks E2 and E3; without load `align` stayed under 1°;
+with load `align` finished with errors of up to 56° that it did not notice, and `index` under 2.1°; without the average
+of the offsets `align` reached 13°; without damping no rotor settled.
+
+| Item | Definition |
+|---|---|
+| Conditions | New partition `startup`, seeds 64000–64999, 1,000 machines at rest, all the non-idealities of section 2, 16,384 counts. Initial angle uniform over the electrical turn; index uniform over the mechanical turn |
+| Stored angle of the index | The true one plus the encoder offset of the condition (±2° electrical, section 2). **`assumed`**: it is the error of a commissioning that nobody has done |
+| Loads | None; dry friction, which also holds the shaft still; constant torque of either sign, released when the field current is complete. Uniform between 0 and 50 % of the bring-up torque (0–3.7 N·m) |
+| **Admissible angle error** | **5° electrical** between the angle the controller uses and the true one, when the method says it has finished |
+| **Current** | True phase current ≤ **24 A**, 10 % of I_max, as `SAFE_BRINGUP` |
+| **Speed** | True shaft speed ≤ **31.4 rad/s**, 10 % of nominal, as `SAFE_BRINGUP`; search at 5 rad/s |
+| **Time** | ≤ **10 s** per attempt, as `SAFE_BRINGUP` |
+| Voltage | ≤ 10 % of V_dc/√3, as `SAFE_BRINGUP` |
+| A method passes with a load | It finishes in ≥ 99 % of the 1,000, **none** of the finished ones is over 5°, and the four limits hold in 100 %. An attempt that gives up is a failure that was noticed; one that finishes with more than 5° is a **silent error** |
+| The index does not appear | 1,000 without load and 1,000 with friction, index removed. Passes if none says it has finished and all stop inside the limits |
+| Check of the 5° | E1–E5 of the designed FOC on the 1,000 `validation` conditions with the encoder offset at +5° and at −5° in all of them. If they fail, it is reported and the 5° does not move |
+| Reported, no limit | Error by load level; shaft travel; travel backwards; the sequence without the average of the offsets and without damping, and with 4,000 and 10,000 counts, on the first 250 seeds |
+
+**Not covered:** cogging torque, a compliant shaft, an index with noise or false pulses, a wrong phase order, the C core.
