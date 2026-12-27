@@ -11,6 +11,7 @@
 #define DETECTOR_PERIODS 1000 /* 100 ms */
 #define SLOPE_PER_MS 0.5
 #define RPI_TIMEOUT_MS 200
+#define ALARM_WINDOWS 3 /* in a row: one window in 160 is over the limit in a healthy machine */
 #define EPS_T 1e-12
 
 static void channel_init(tb_channel_t *q)
@@ -82,7 +83,7 @@ void tb_detector_restart(tb_boards_t *b, int32_t state)
 {
     spade_detect_init(&b->det);
     b->score = b->thresholds = -1.0f;
-    b->from_network = b->det_alarm = b->windows_scored = 0;
+    b->from_network = b->over_in_a_row = 0;
     b->det_state = state;
 }
 
@@ -127,9 +128,22 @@ static void detector_task(const tb_cfg_t *c, tb_boards_t *b, const tb_plant_t *p
     int32_t i;
 
     for (i = 0; i < b->windows; i++) {
+        const spade_window_t *w = (const spade_window_t *)(const void *)b->window[i];
+
+        if (c->detector == 1 && b->det_state >= TB_DET_REFERENCE) {
+            double speed = tb_fabs((double)w->ctx[0]), iq = tb_fabs((double)w->ctx[2]), more = b->det_state == TB_DET_OUTSIDE ? 1.2 : 1.0;
+
+            if (speed < c->det_speed_min || speed > c->det_speed_max || iq < more * c->det_iq_min) {
+                if (b->det_state != TB_DET_OUTSIDE)
+                    tb_detector_restart(b, TB_DET_OUTSIDE);
+                continue;
+            }
+            if (b->det_state == TB_DET_OUTSIDE)
+                tb_detector_restart(b, TB_DET_REFERENCE);
+        }
         if (b->det_state != TB_DET_REFERENCE && b->det_state != TB_DET_WATCHING)
             continue; /* the point is changing: the detector was never measured there */
-        spade_detect_run(&b->det, &c->det, &c->net, (const spade_window_t *)(const void *)b->window[i], &b->verdict);
+        spade_detect_run(&b->det, &c->det, &c->net, w, &b->verdict);
         if (b->verdict.score < 0.0f)
             continue;
         if (b->det_state == TB_DET_REFERENCE) {
@@ -140,13 +154,15 @@ static void detector_task(const tb_cfg_t *c, tb_boards_t *b, const tb_plant_t *p
         b->thresholds = b->verdict.thresholds;
         b->from_network = b->verdict.network;
         b->windows_scored += 1;
-        if (b->score > 1.0f)
+        b->windows_over += b->score > 1.0f ? 1 : 0;
+        b->over_in_a_row = b->score > 1.0f ? b->over_in_a_row + 1 : 0;
+        if (b->over_in_a_row >= ALARM_WINDOWS)
             b->det_alarm = 1;
     }
     b->windows = 0;
     b->runs_detector += 1;
     /* the healthy reference holds for one temperature: a machine that has warmed up needs a new one */
-    if (b->det_state == TB_DET_WATCHING && b->det_alarm == 0 && c->det_renew_c > 0.0 && tb_fabs(p->meas_temp - b->det_temp) > c->det_renew_c)
+    if (b->det_state == TB_DET_WATCHING && b->over_in_a_row == 0 && c->det_renew_c > 0.0 && tb_fabs(p->meas_temp - b->det_temp) > c->det_renew_c)
         tb_detector_restart(b, TB_DET_REFERENCE);
 }
 

@@ -129,6 +129,7 @@ static void start(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l)
     s->trips = s->first_trip = s->link_warned = 0;
     s->run_k = s->cycle = s->stopped_for = s->steady_for = 0;
     s->phase = TB_PHASE_RUNNING;
+    s->boards.det_alarm = s->boards.windows_scored = s->boards.windows_over = 0;
     s->target = s->load_target = 0.0;
     event(l, s, c->plant.dt, 3, 0.0, 0.0);
     if (c->manual == 0)
@@ -245,6 +246,12 @@ static void mode(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l)
         s->steady_for = 0;
         return;
     }
+    if (c->total_s > 0.0 && s->run_k >= periods(c->total_s, dt)) {
+        event(l, s, dt, 18, (double)s->cycle, 0.0);
+        stop(c, s);
+        s->target = 0.0;
+        return;
+    }
     if (c->manual != 0) {
         s->target = s->setpoint;
         s->load_target = s->load_from;
@@ -269,11 +276,6 @@ static void mode(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l)
     }
     s->steady_for = s->target == target && s->load_target == load ? s->steady_for + 1 : 0;
     s->run_k += 1;
-    if (c->total_s > 0.0 && s->run_k > periods(c->total_s, dt)) {
-        event(l, s, dt, 18, (double)s->cycle, 0.0);
-        stop(c, s);
-        s->target = 0.0;
-    }
 }
 
 /* The detector was measured at a constant speed and load: only there it has an opinion. */
@@ -586,7 +588,8 @@ TB_API(tb_review) int32_t tb_review(tb_sim_t *m, int32_t n)
     X(rpi_reference, BOARD(rpi_w)) X(rpi_age_ms, BOARD(esp_age)) X(runs_c2000, BOARD(runs_c2000))                 \
     X(runs_reference, BOARD(runs_reference)) X(runs_detector, BOARD(runs_detector)) X(runs_rpi, BOARD(runs_rpi))  \
     X(det_state, BOARD(det_state)) X(score, BOARD(score)) X(thresholds, BOARD(thresholds))                        \
-    X(from_network, BOARD(from_network)) X(det_alarm, BOARD(det_alarm)) X(windows_scored, BOARD(windows_scored))
+    X(from_network, BOARD(from_network)) X(det_alarm, BOARD(det_alarm)) X(windows_scored, BOARD(windows_scored))    \
+    X(windows_over, BOARD(windows_over))
 
 TB_API(tb_read) int32_t tb_read(tb_sim_t *m, int32_t review, double *out)
 {

@@ -173,6 +173,7 @@ def test_each_fault_changes_the_run_and_can_be_removed(kind):
     severity = randomize.config()["fault_severity"][kind]["severity"]
     a, b = turning(), turning()
     b.fault(kind, severity, 1)
+    b.run_periods(1), a.run_periods(1)                  # `trace` keeps no record of events
     assert not np.array_equal(a.trace(0.2)["i_q"], b.trace(0.2)["i_q"])
     b.fault("none")
     b.run(0.1)

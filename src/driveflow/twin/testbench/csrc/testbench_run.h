@@ -60,7 +60,8 @@ typedef struct {
 #define TB_RUN_PARAMS(X)                                                                                          \
     X(precharge_s) X(discharge_s) X(total_s) X(base_v_source) X(torque_limit)                                     \
     X(link_delay_s) X(link_jitter_s) X(link_loss) X(link_corrupt)                                                 \
-    X(up_delay_s) X(up_jitter_s) X(up_loss) X(rpi_accel) X(rpi_jerk) X(rpi_speed_max) X(det_renew_c)
+    X(up_delay_s) X(up_jitter_s) X(up_loss) X(rpi_accel) X(rpi_jerk) X(rpi_speed_max) X(det_renew_c)                            \
+    X(det_speed_min) X(det_speed_max) X(det_iq_min)
 #define TB_RUN_OPTIONS(X)                                                                                         \
     X(topology) X(torque_control) X(manual) X(segments) X(start_running) X(detector) X(load_type) X(pad)
 
@@ -106,7 +107,7 @@ typedef struct {
     int32_t windows, sequence, esp_age, link_up, rpi_up_ok;
     int32_t runs_c2000, runs_reference, runs_detector, runs_rpi, late_ref; /* times each task ran; age of the last reference, periods */
     float score, thresholds;
-    int32_t from_network, det_state, det_alarm, windows_scored;
+    int32_t from_network, det_state, det_alarm, windows_scored, windows_over, over_in_a_row;
     spade_verdict_t verdict;
     spade_detector_t det;
     spade_resid_t resid;
@@ -120,6 +121,7 @@ typedef struct {
 #define TB_DET_REFERENCE 2   /* learning the healthy reference of this point */
 #define TB_DET_WATCHING 3
 #define TB_DET_NOT_FITTED 4
+#define TB_DET_OUTSIDE 5     /* not evaluated: outside the speeds and loads it was measured at (AI-N88) */
 
 typedef struct {
     tb_plant_t plant;

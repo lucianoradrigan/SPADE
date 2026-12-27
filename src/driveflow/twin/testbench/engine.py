@@ -131,7 +131,7 @@ def configure(profile: MotorProfile, artifact: dict | None = None, *, rig_values
     _fill(c, {
         "precharge_s": r["bus"]["precharge_tau_s"], "discharge_s": r["bus"]["discharge_tau_s"], "total_s": float((mode or {}).get("total_s") or 0.0), "base_v_source": si["v_dc"], "torque_limit": ctrl["t_max"],
         "link_delay_s": down["delay_s"], "link_jitter_s": down["jitter_s"], "link_loss": down["loss"], "link_corrupt": down["corrupt"], "up_delay_s": up["delay_s"], "up_jitter_s": up["jitter_s"], "up_loss": up["loss"],
-        "rpi_accel": sup["accel_rad_s2"], "rpi_jerk": sup["jerk_rad_s3"], "rpi_speed_max": sup["speed_max_rad_s"], "det_renew_c": r["detector"]["renew_after_c"],
+        "rpi_accel": sup["accel_rad_s2"], "rpi_jerk": sup["jerk_rad_s3"], "rpi_speed_max": sup["speed_max_rad_s"], "det_renew_c": r["detector"]["renew_after_c"], "det_speed_min": r["detector"]["speed_rad_s"][0], "det_speed_max": r["detector"]["speed_rad_s"][1], "det_iq_min": r["detector"]["min_iq_a"],
         "topology": TOPOLOGIES[topology], "torque_control": int(control == "torque"), "manual": int(not segments), "segments": len(segments), "start_running": int(start_running), "detector": int(fitted and control == "speed"), "load_type": LOAD_TYPES[load_type], **(options or {})})
     c.seed = int(seed) & (2**64 - 1)
     for k, g in enumerate(segments):

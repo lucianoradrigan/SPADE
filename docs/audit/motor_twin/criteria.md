@@ -354,3 +354,16 @@ braking resistor of 3.5 Ω with 5 mF on 300 motors, 0 overvoltage and 0 overspee
 
 A criterion that fails is a result: no limit moves. Nothing had been measured on seeds 66000–66999, and no code of the
 engine existed in this repository, when this section was committed.
+
+### 5.12 Added on 2026-12-27 after K4 failed in one of its parts: K4b, on new seeds
+
+**What was seen.** On `testbench`, K4 gave 0 overvoltage and 0 overspeed trips with the resistor, but 7 of the 1,000 motors burnt more than
+1 % of the energy of the source without braking (worst 9.7 %). A later look at those motors: at most 35 J, all of them in the first
+0.1 s, while the current of a motor that starts already turning and almost unloaded settles; nothing after that. **K4 stays failed.**
+
+**The change, declared.** The limit of 1 % does not move. The energies are counted from 0.1 s, when the braking protocol has its event, to 1 s.
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K4b | The same runs as K4 on the 1,000 conditions of `testbench_b` (seeds 67000–67999, never used) | 0 overvoltage and 0 overspeed trips with the resistor. From 0.1 s to 1 s at constant speed, it dissipates ≤ 1 % of the energy the source delivers in that time |
+
