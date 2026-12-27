@@ -232,3 +232,29 @@ The bench will have an incremental encoder with index (Luciano, 2026-12-27) whos
 
 The index is not modelled: the twin's angle is absolute from the start. No result with 4,000 or 10,000 counts was known
 when this section was committed.
+
+### 5.8 Added on 2026-12-27 for task V1: C1 and C2 on 1,000 conditions
+
+**This changes a rule after seeing results, and it is declared as such.** Luciano fixed it on 2026-12-27, after U2 had
+measured C1 on the 1,000 `validation` conditions (10 above 1e-5, worst 1.2e-4, finding S-28) and C2 on 130 of them
+(worst 0.265 %), and after an exploration of his with the `tuning` seeds 18000–18999: C1 above 1e-5 in 10 of 1,000,
+worst 1.4e-4; C2 above 0.1 % in 4 of 1,000, worst 0.285 %; Python against Python with its voltage rounded, worst
+0.302 %. With the previous rule, the worst of all the conditions, `foc` would not pass on 1,000.
+
+| Item | Definition |
+|---|---|
+| Conditions | New partition `parity_b`, seeds 62000–62999, 1,000 conditions. Used by C1 and C2 of the gate and by nothing else: never to tune, train or select |
+| **C1**, same inputs to both controllers | Worst period of each condition, in V_dc/√3. **≤ 1e-5 in at least 98 % of the conditions, and ≤ 2.3e-4 in 100 %** |
+| Meaning of 2.3e-4 | One step of a PWM of 5,000 counts in one phase: (2/3)·V_dc/5,000 = 2.31e-4 of V_dc/√3 |
+| **C2**, closed loop, encoder not quantized (section 5.5) | RMSE of i_q **≤ 0.1 % of I_max in at least 98 % of the conditions and ≤ 0.5 % in 100 %**; RMSE of ω **≤ 0.1 % of nominal in 100 %** |
+| With the quantized encoder | 16,384 counts, reported, without a limit |
+| Artifacts | `foc`, `foc_tuned` and `residual`, each on the 1,000 |
+| **The rule must still find a defect** | Designed FOC with one number of the C core 1 % higher, one at a time: `kp_q`, `ki_q`, `kp_w`; the same 1,000 conditions. In each of the three, C1 or C2 must fail. **If one of them passes both, it is reported and the gate keeps its previous rule** |
+| If `foc` does not pass | That is the result: the gate says so. No limit is moved |
+| Evidence with fewer conditions or of another partition | Does not count: `not_executed` |
+
+**What does not change:** the arithmetic of both comparisons; the parity of the braking torque (B3), which keeps its 20
+conditions and 1e-5; C3; past verdicts (MT3, T3, U2); the C sources and the artifacts. S-28 stays open: this rule accepts
+its size, it does not correct it.
+
+Nothing had been measured on seeds 62000–62999 when this section was committed.
