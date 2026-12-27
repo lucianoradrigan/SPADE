@@ -809,7 +809,7 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 
 **Next free IDs: S-28 and AI-N88.**
 
-## 18. Motor twin (round 2026-12-26, merged into `dev` on 2026-12-26; closing round of 2026-12-27 in progress)
+## 18. Motor twin (round 2026-12-26, and its closing round of 2026-12-27, merged into `dev`)
 
 Everything is **SIMULATED**. No board was connected, flashed or energized, and no motor exists. Criteria were committed before measuring ([`criteria.md`](audit/motor_twin/criteria.md)); decisions are in [`decision_log.md`](audit/motor_twin/decision_log.md); the guide is [`MOTOR_TWIN.md`](MOTOR_TWIN.md).
 
@@ -827,6 +827,8 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 | B1, lost link: output cut within 0.715 s | **pass**, 0 late of 4,000 (inertia × 1 and × 10) | `t2_braking.md` |
 | B2, braking on a bus that absorbs nothing | 20 mF **pass**; 5 mF (1,009 of 2,000) and 1 mF (1,944 of 2,000) **not met** | `t2_braking.md` |
 | B3, regression of T2 on the bus `stiff` | **pass**, metrics bit-identical | `t2_braking.md` |
+| T3, the FOC tuned again, `test_b` once | **not delivered**: E1–E5, C1, C2, S1 and B1 pass; B2 is worse than the designed FOC (20 mF: 1 trip in 2,000 against 0; 5 mF: 1,065 against 1,009). Speed error after a load step −37 % | `t3_verdict.md` |
+| Detector with that FOC, `faults_validation` | 0.65 % false alarms; no fault under 95 % detected | `t3_detector.md` |
 | V1–V4, 3D scene | **pass** | `mt11b_scene.md` |
 
 - **The designed FOC is the default.** The tuned FOC fails E2 (1 of 2,000 conditions), C1 (5.8e-05) and C2 (0.85 % of i_q); it and the residual keep the gate verdict `NO-GO`.

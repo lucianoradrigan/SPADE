@@ -1,11 +1,11 @@
-"""MT10: the artifacts of the twin, their evidence and their go/no-go reports.
+"""MT10: the three artifacts of the round, their evidence and their go/no-go reports.
 
     python -m experiments.motor_twin.mt10_artifacts create [name] # after mt6_train test and mt7_detector fit
     python -m experiments.motor_twin.mt10_artifacts measure <name> # parity, trips, 1,000 false-trip conditions, SiL
     python -m experiments.motor_twin.mt10_artifacts report        # after mt8_targets on the default artifact
 
 ``foc`` is the FOC designed in MT3 and the default (decision L22); ``foc_tuned`` and ``residual`` come from
-MT6; ``foc_retuned`` comes from T3 of the closing round. All have the status ``candidate``."""
+MT6. All three have the status ``candidate``."""
 
 import json
 import sys
@@ -17,9 +17,9 @@ from driveflow.twin.export import artifact
 from driveflow.twin.gate import checks, evidence, report
 from driveflow.twin.library import SHIPPED
 from driveflow.twin.train import diff_policy
-from experiments.motor_twin import common, mt6_train, mt7_detector, t3_retune
+from experiments.motor_twin import common, mt6_train, mt7_detector
 
-NAMES = ("foc", "foc_tuned", "residual", "foc_retuned")
+NAMES = ("foc", "foc_tuned", "residual")
 
 
 def detector_f1() -> dict:
@@ -39,18 +39,11 @@ def create():
     designed = json.loads((common.OUT / "mt4_gate1_foc_test.json").read_text(encoding="utf-8"))
     r1["gate1_foc"] = designed["evaluation"]
     jobs = {"foc": (None, "gate1_foc", {"method": "design", "rule": designed["controller"]}), "foc_tuned": (None, "gate1_a", {"method": "bayesian_optimization", **common_training}), "residual": (net, "gate1_candidate", {"method": chosen["method"], "run": chosen["name"], "seed": src["seed"], "config_sha256": src["config_sha256"], **common_training})}
-    retuned = common.OUT / "t3_test_b.json"
-    if retuned.exists():
-        r1["gate1_retuned"] = json.loads(retuned.read_text(encoding="utf-8"))["retuned"]["evaluation"]
-        jobs["foc_retuned"] = (None, "gate1_retuned", {"method": "bayesian_optimization, peak and parity as hard constraints", "criteria": "docs/audit/motor_twin/criteria.md, section 5.3", "multipliers": t3_retune.frozen()})
-    controller = {"foc": lambda: design(mt6_train.PROFILE), "foc_retuned": lambda: design(mt6_train.PROFILE).scaled(t3_retune.frozen())}
-    source = {"foc": ("test", "mt4_gate1_foc_test", "mt4_gate1 test"), "foc_retuned": ("test_b", "t3_test_b", "t3_retune test_b")}
     for name, (residual, key, training) in jobs.items():
         if len(sys.argv) > 2 and sys.argv[2] != name:
             continue
-        folder = artifact.create(SHIPPED / name, mt6_train.PROFILE, controller.get(name, mt6_train.tuned)(), residual, metrics={"r1": r1["r1"] if residual else None, "r1_pass": r1["r1_pass"] if residual else None}, training=training, detector_limits=np.array(fitted["thresholds"]["limits"]), detector_net=mt7_detector.load_net(fitted["nets"][fitted["chosen_net"]]), detector_f1=detector_f1(), name=name.replace("_", "-"))
-        partition, file, command = source.get(name, ("test", "mt6_r1", "mt6_train test"))
-        evidence.write(artifact.load(folder), "gate1", {"partition": partition, "evaluation": r1[key], "source": f"docs/audit/motor_twin/{file}.json"}, f"python -m experiments.motor_twin.{command}")
+        folder = artifact.create(SHIPPED / name, mt6_train.PROFILE, design(mt6_train.PROFILE) if name == "foc" else mt6_train.tuned(), residual, metrics={"r1": r1["r1"] if residual else None, "r1_pass": r1["r1_pass"] if residual else None}, training=training, detector_limits=np.array(fitted["thresholds"]["limits"]), detector_net=mt7_detector.load_net(fitted["nets"][fitted["chosen_net"]]), detector_f1=detector_f1(), name=name.replace("_", "-"))
+        evidence.write(artifact.load(folder), "gate1", {"partition": "test", "evaluation": r1[key], "source": f"docs/audit/motor_twin/{'mt4_gate1_foc_test' if name == 'foc' else 'mt6_r1'}.json"}, f"python -m experiments.motor_twin.{'mt4_gate1' if name == 'foc' else 'mt6_train'} test")
         print(folder, artifact.load(folder)["manifest"]["id"])
 
 

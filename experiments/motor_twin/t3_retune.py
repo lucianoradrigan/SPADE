@@ -3,7 +3,9 @@
     python -m experiments.motor_twin.t3_retune search     # `tuning` only
     python -m experiments.motor_twin.t3_retune select     # `validation`: the first candidate that meets everything
     python -m experiments.motor_twin.t3_retune test_b     # once: the frozen candidate and the designed FOC
-    python -m experiments.motor_twin.t3_retune report"""
+    python -m experiments.motor_twin.t3_retune measure    # its artifact (outside the repository), C1, C2, S1, B1 and B2
+    python -m experiments.motor_twin.t3_retune report     # search and selection
+    python -m experiments.motor_twin.t3_retune verdict"""
 
 from __future__ import annotations
 
@@ -203,5 +205,67 @@ The run stopped once, at the 14th point: the code did not expect a candidate tha
     common.write("t3_retune", "T3 — the FOC tuned again", {"search": [{k: None if isinstance(v, float) and not np.isfinite(v) else v for k, v in r.items()} for r in rows], "selection": sel, "bounds_log": BOUNDS, "peak_limit_a": PEAK_A}, body, "python -m experiments.motor_twin.t3_retune report")
 
 
+def measure():
+    """The artifact stays with the heavy data: it only enters the repository if the candidate is delivered."""
+    from driveflow.twin.export import artifact
+    from experiments.motor_twin import mt7_detector, mt10_artifacts
+
+    fit = json.loads((mt7_detector.HEAVY / "fit.json").read_text(encoding="utf-8"))
+    folder = artifact.create(HEAVY / "foc_retuned", PROFILE, BASE.scaled(frozen()), training={"method": "bayesian_optimization, peak and parity as hard constraints", "criteria": "docs/audit/motor_twin/criteria.md, section 5.3", "multipliers": frozen()},
+                             detector_limits=np.array(fit["thresholds"]["limits"]), detector_net=mt7_detector.load_net(fit["nets"][fit["chosen_net"]]), detector_f1=mt10_artifacts.detector_f1(), name="foc-retuned")
+    ev = json.loads((common.OUT / "t3_test_b.json").read_text(encoding="utf-8"))["retuned"]["evaluation"]
+    evidence.write(artifact.load(folder), "gate1", {"partition": "test_b", "evaluation": ev, "source": "docs/audit/motor_twin/t3_test_b.json"}, "python -m experiments.motor_twin.t3_retune test_b")
+    for f in evidence.measure(folder):
+        print(f, flush=True)
+
+
+def verdict():
+    """The pre-registered outcome: everything met, and B2 no worse than the designed FOC in any capacitance."""
+    from driveflow.twin.export import artifact
+    from driveflow.twin.library import SHIPPED
+
+    new, old = artifact.load(HEAVY / "foc_retuned"), artifact.load(SHIPPED / "foc")
+    e, d = ({k: evidence.read(a, k)[0] for k in ("parity", "trips", "false_trips", "braking")} for a in (new, old))
+    b = json.loads((common.OUT / "t3_test_b.json").read_text(encoding="utf-8"))
+    rows, ok = [], []
+
+    def row(name, value, designed, limit, good):
+        ok.append(bool(good))
+        rows.append(f"| {name} | {value} | {designed} | {limit} | {common.verdict(good)} |")
+
+    ev, dv = b["retuned"]["evaluation"], b["designed"]["evaluation"]
+    row("E1, `test_b`", f"{ev['E1']['value']} of 2,000", f"{dv['E1']['value']} of 2,000", "0", ev["E1"]["pass"])
+    row("E2, `test_b`", f"{ev['E2']['value']:.1f} A", f"{dv['E2']['value']:.1f} A", "276 A in 100 %", ev["E2"]["pass"])
+    row("E3, `test_b`", f"{100 * ev['E3']['value']:.2f} %", f"{100 * dv['E3']['value']:.2f} %", "≥ 99 %", ev["E3"]["pass"])
+    row("E4, `test_b`", f"{100 * ev['E4']['value']:.2f} %", f"{100 * dv['E4']['value']:.2f} %", "≥ 99 %", ev["E4"]["pass"])
+    row("E5, `test_b`, uncalibrated", f"{ev['E5']['value']:.0f} °C", f"{dv['E5']['value']:.0f} °C", "155 °C in 100 %", ev["E5"]["pass"])
+    c = lambda x: (x["parity"]["C1"]["value"], x["parity"]["C2"]["i_q_rmse_pct_of_i_max"], x["parity"]["C2"]["omega_rmse_pct_of_nominal"])
+    row("C1", f"{c(e)[0]:.1e}", f"{c(d)[0]:.1e}", "1e-5", c(e)[0] <= 1e-5)
+    row("C2", f"i_q {c(e)[1]:.3f} %, ω {c(e)[2]:.4f} %", f"i_q {c(d)[1]:.3f} %, ω {c(d)[2]:.4f} %", "0.5 %; 0.1 %", c(e)[1] <= 0.5 and c(e)[2] <= 0.1)
+    s = lambda x: f"{sum(i['pass'] for i in x['trips']['injections'])} of {len(x['trips']['injections'])}; {x['false_trips']['false_trips']} false trips"
+    row("S1", s(e), s(d), "15 of 15; 0 in 1,000", all(i["pass"] for i in e["trips"]["injections"]) and e["false_trips"]["false_trips"] == 0)
+    row("B1", f"worst {e['braking']['B1']['worst_s']:.3f} s, {e['braking']['B1']['late']} late", f"worst {d['braking']['B1']['worst_s']:.3f} s, {d['braking']['B1']['late']} late", "0.715 s in 100 % of 4,000", e["braking"]["B1"]["late"] == 0)
+    for k, v in e["braking"]["B2"].items():
+        n, m = v["overvoltage_trips"], d["braking"]["B2"][k]["overvoltage_trips"]
+        row(f"B2, {k}", f"{n:,} of {v['runs']:,}", f"{m:,}", "no worse than the designed FOC", n <= m)
+    met = all(ok)
+    body = f"""Criteria: [`criteria.md`](criteria.md), section 5.3, committed before the search. Search: [`t3_retune.md`](t3_retune.md). Final run: [`t3_test_b.md`](t3_test_b.md).
+
+**Outcome: {'every criterion is met; it is delivered as a candidate.' if met else 'not delivered. The retuned FOC does not meet B2. The designed FOC stays.'}**
+
+| Criterion | Retuned FOC | Designed FOC | Limit | Result |
+|---|---|---|---|---|
+{chr(10).join(rows)}
+
+- **What it gains:** the speed error after a load step falls to {b['speed_ratio_median']:.3f} of the designed one (median of 2,000 conditions).
+- **What it costs:** in closed loop the current tracking error is {b['closed_loop_tracking_ratio_median']:.3f} times the designed one (each follows its own references), and the largest peak goes from {dv['E2']['value']:.0f} to {ev['E2']['value']:.0f} A.
+- **Why B2 matters here:** B2 was not a constraint of the search. The 20 mF of T2 is the smallest value that worked for the designed FOC in a scan, so another controller has no margin there. A larger capacitance with this controller: **not executed**.
+- **No second candidate was tried.** `test_b` is spent for this purpose, and choosing again after seeing the result would not be a test.
+- **Parity, not the peak, stopped the fast candidates.** Inside the peak limit there are points with a fifth of the speed error, but they amplify the quantization of the encoder and fail C2 ([`t3_parity.md`](t3_parity.md)).
+- **Detector:** with this controller it keeps its rates ([`t3_detector.md`](t3_detector.md)).
+- The artifact is not in the repository: on the stiff bus, where B2 is not judged, the gate would give it a `GO — SIMULATION ONLY`."""
+    common.write("t3_verdict", "T3 — verdict of the retuned FOC", {"met": met, "retuned": e, "test_b": b}, body, "python -m experiments.motor_twin.t3_retune verdict")
+
+
 if __name__ == "__main__":
-    {"search": search, "select": select, "test_b": test_b, "report": report}[sys.argv[1]]()
+    {"measure": measure, "verdict": verdict, "search": search, "select": select, "test_b": test_b, "report": report}[sys.argv[1]]()
