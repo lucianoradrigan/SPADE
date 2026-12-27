@@ -1,0 +1,59 @@
+{
+ "task": "u3_s27",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.u3_s27",
+ "commit": "b1949a0",
+ "written": "2026-12-27T04:56:07+00:00",
+ "capacitance_f": 0.02,
+ "loads": {
+  "constant": {
+   "runs": 1000,
+   "overspeed_trips": 329,
+   "overspeed_wilson": {
+    "k": 329,
+    "n": 1000,
+    "rate": 0.329,
+    "low": 0.3005817150597594,
+    "high": 0.35872703636286796
+   },
+   "overvoltage_trips": 0,
+   "overvoltage_wilson": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "low": 2.168404344971009e-19,
+    "high": 0.0038267585456940676
+   },
+   "any_trip": 329,
+   "stopped": 917,
+   "reverse_max_rad_s": 2801.029969847096,
+   "reversed_over_1_rad_s": 916
+  },
+  "opposing": {
+   "runs": 1000,
+   "overspeed_trips": 0,
+   "overspeed_wilson": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "low": 2.168404344971009e-19,
+    "high": 0.0038267585456940676
+   },
+   "overvoltage_trips": 0,
+   "overvoltage_wilson": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "low": 2.168404344971009e-19,
+    "high": 0.0038267585456940676
+   },
+   "any_trip": 0,
+   "stopped": 917,
+   "reverse_max_rad_s": 6.037110541339163,
+   "reversed_over_1_rad_s": 60
+  }
+ },
+ "same_counts_as_t2": true,
+ "artifact": "foc-a3d4d50a4af9",
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970"
+}

@@ -19,7 +19,7 @@
    "limit": "1e-06 NRMS",
    "status": "pass",
    "evidence": "docs/audit/motor_twin/mt1_plant.json",
-   "sha256": "531317f9d271fcf13c32d2bab27cc92df03198db72f94d58d7d45403065eb7cd"
+   "sha256": "b7252bd9035834835f24e48bfd5b32d9832d5707d4f9fbf7239ece88591b2608"
   },
   {
    "id": "P2",
@@ -29,7 +29,7 @@
    "limit": "1e-05 NRMS",
    "status": "pass",
    "evidence": "docs/audit/motor_twin/mt1_plant.json",
-   "sha256": "531317f9d271fcf13c32d2bab27cc92df03198db72f94d58d7d45403065eb7cd"
+   "sha256": "b7252bd9035834835f24e48bfd5b32d9832d5707d4f9fbf7239ece88591b2608"
   },
   {
    "id": "P3",
@@ -39,7 +39,7 @@
    "limit": "0.001 of the input energy",
    "status": "pass",
    "evidence": "docs/audit/motor_twin/mt1_plant.json",
-   "sha256": "531317f9d271fcf13c32d2bab27cc92df03198db72f94d58d7d45403065eb7cd"
+   "sha256": "b7252bd9035834835f24e48bfd5b32d9832d5707d4f9fbf7239ece88591b2608"
   },
   {
    "id": "P4",
@@ -386,6 +386,6 @@
   "simulation": "GO — SIMULATION ONLY",
   "bring_up": "INCOMPLETE"
  },
- "written_utc": "2026-12-27T04:59:41+00:00",
+ "written_utc": "2026-12-27T05:04:00+00:00",
  "command": "python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/foc --topology T3"
 }

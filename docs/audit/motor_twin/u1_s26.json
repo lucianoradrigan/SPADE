@@ -1,0 +1,32 @@
+{
+ "task": "u1_s26",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.u1_s26",
+ "commit": "23f25ae",
+ "written": "2026-12-27T04:44:19+00:00",
+ "p1_before": 3.388604786025265e-05,
+ "p1_now": 8.87258371946022e-08,
+ "limit": 1e-06,
+ "cases": 36,
+ "gem_with_copy": {
+  "dc_solve_ivp": {
+   "of_peak": 4.1850761908913497e-07,
+   "bit_identical": false
+  },
+  "pmsm_solve_ivp": {
+   "of_peak": 1.6072555266447556e-06,
+   "bit_identical": false
+  }
+ },
+ "gem_with_shared_array": {
+  "dc_solve_ivp": {
+   "of_peak": 0.0,
+   "bit_identical": true
+  },
+  "pmsm_solve_ivp": {
+   "of_peak": 0.0,
+   "bit_identical": true
+  }
+ },
+ "status": "corrected"
+}

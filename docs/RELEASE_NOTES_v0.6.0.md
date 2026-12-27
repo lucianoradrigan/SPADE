@@ -36,12 +36,19 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
   the simulated cases (95 % interval 86.7 to 95.6; the limit is 90 %), with 0.7 % false alarms. It is a suggestion that
   requires verification and never trips the drive.
 
+## Fixed
+
+- **S-26:** the reference integration with `ScipySolveIvpSolver` (`RK45`, `DOP853`) was less accurate than its tolerance
+  suggests (up to 3.4e-5 NRMS). It now returns a new array from each call. GEM 3.0.3 has the same defect, so these two
+  solvers no longer follow GEM bit by bit. No default uses them.
+
 ## Known issues
 
 - **No board was connected.** Execution time on the C2000 is not measured. The ESP32-S3 binary ran only in QEMU, which
   gives no timing. The Raspberry Pi 5 code ran only on a PC.
 - **S-27 (Medium, open):** on a supply that absorbs nothing, the voltage limit leaves the drive without holding torque
-  while the bus capacitor is charged: a load that pushes turns the stopped motor backwards. With less than 20 mF some
+  while the bus capacitor is charged: a load that keeps pushing, such as a hanging weight, turns the stopped motor
+  backwards. A load that only opposes the motion, such as friction, does not. With less than 20 mF some
   brakings also trip by overvoltage. The default bus of the twin absorbs all the energy and does not show either.
 - **S-28 (Low, open):** the C core matches the Python controller within 1e-5 of the available voltage in 990 of 1,000
   simulated conditions; in the other 10 the difference reaches 1.2e-4.
@@ -50,6 +57,4 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - `board_map.h` holds placeholders: no power stage is defined.
 - The stock motor is a 330 V, 400 A traction motor from the literature, not a bench motor. Inertia, friction and
   thermal values are assumed; temperatures are uncalibrated.
-- **S-26 (Low, open):** SPADE's reference integration with `ScipySolveIvpSolver` is less accurate than its tolerance
-  suggests (up to 3.4e-5 NRMS). GEM has the same defect. No default uses it.
 - The assistant explains the new page but cannot drive it.
