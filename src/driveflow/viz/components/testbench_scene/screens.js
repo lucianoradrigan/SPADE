@@ -31,7 +31,7 @@ export function createScreens(world, trips) {
   return {
     shown,
     draw(v, scope, overview, seconds) {
-      Object.assign(shown, { speed: fixed(v.omega, 0), reference: fixed(v.reference, 0), bus: fixed(v.v_dc, 0), torque: fixed(v.torque_meter, 1), state: PHASE_TEXT[v.phase], source_a: fixed(v.source_a, 0) });
+      Object.assign(shown, { k: v.k, speed: fixed(v.omega, 0), reference: fixed(v.reference, 0), bus: fixed(v.v_dc, 0), torque: fixed(v.torque_meter, 1), state: PHASE_TEXT[v.phase], source_a: fixed(v.source_a, 0) });
       const cause = v.phase === 5 ? trips(v.first_trip || v.trips).join(", ") : "";
       shown.cause = cause;
       clear(drive); drive.g.fillStyle = "#12303d"; drive.g.fillRect(0, 0, 1024, 84); put(drive, "SIMULATED", 36, 58, 44, "#f0c35a"); put(drive, `${shown.bus} V`, 988, 58, 44, "#6fb7cc", "right");

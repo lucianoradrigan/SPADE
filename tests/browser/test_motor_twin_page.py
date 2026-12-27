@@ -31,6 +31,9 @@ def test_open_simulate_compare_and_read_the_report(url, size):  # noqa: F811
             wide = page.locator('[data-testid="stMain"]').evaluate("e => e.scrollWidth - e.clientWidth")
             assert wide <= 1, (step, wide)
 
+        page.locator('.tb[data-ready="1"]').wait_for(timeout=90_000)      # the bench is the first tab
+        clean("test bench")
+        page.get_by_role("tab", name="Simulate").click()
         page.get_by_role("button", name="Run motor twin").wait_for(timeout=90_000)
         clean("open")
         page.get_by_role("button", name="Run motor twin").click()

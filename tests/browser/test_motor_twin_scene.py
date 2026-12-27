@@ -43,6 +43,7 @@ def open_scene(p, url, args=GL, fault=None, **context):
     page.on("pageerror", lambda e: page.errors.append(str(e)))
     page.goto(url, wait_until="domcontentloaded")
     page.goto(url + "/motor_twin", wait_until="domcontentloaded")
+    page.get_by_role("tab", name="Simulate").click(timeout=90_000)
     page.get_by_role("button", name="Run motor twin").wait_for(timeout=90_000)
     if fault:
         page.get_by_role("combobox", name="Injected fault").click()

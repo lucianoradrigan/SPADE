@@ -69,7 +69,10 @@ class Page:
         self.page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
         self.page.on("pageerror", lambda e: self.errors.append(f"page: {e}"))
         self.page.goto(url, wait_until="load")
-        self.page.get_by_role("link", name="Motor Twin").first.click(timeout=60_000)
+        if width < 800:                                   # the menu is closed on a phone
+            self.page.goto(url + "/motor_twin", wait_until="load")
+        else:
+            self.page.get_by_role("link", name="Motor Twin").first.click(timeout=60_000)
         self.page.wait_for_selector('.tb[data-ready="1"][data-engine]', timeout=90_000)
         self.root = self.page.locator(".tb")
 
@@ -131,7 +134,7 @@ def clock(t: float) -> str:
 
 def expected(v: dict, s: dict) -> dict:
     """What the page must say for the values of the native engine."""
-    trips = lambda k: ", ".join(cbridge.trip_names(int(v[k])))
+    trips = lambda k: ", ".join(cbridge.trip_names(int(v[k]))).replace("_", " ")
     wh = lambda k: f"{fixed(v[k] / 3600, 1)} Wh"
     unit = "N·m" if s["control"] == "torque" else "rad/s"
     names = {f["code"]: f["name"] for f in adapter._faults()}
@@ -146,6 +149,8 @@ def expected(v: dict, s: dict) -> dict:
 def compare(shown: dict, v: dict, s: dict) -> dict:
     e = expected(v, s)
     wrong = {k: [shown[part].get(k), t] for part in ("rows", "screens") for k, t in e[part].items() if shown[part].get(k) != t}
+    if shown["screens"]["k"] != shown["k"]:
+        wrong["instant of the screens"] = [shown["screens"]["k"], shown["k"]]
     d = math.degrees(abs((shown["angle"] - e["angle"] + math.pi) % (2 * math.pi) - math.pi))
     return {"k": shown["k"], "wrong": wrong, "angle_error_deg": d}
 

@@ -92,7 +92,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced) {
   }
 
   // ---------------------------------------------------------------- camera, quality, clicks
-  let tween = null, view = "bench", low = false;
+  let tween = null, view = "bench", low = false, ratio = 1;
   const shadow = () => { renderer.shadowMap.needsUpdate = true; };
   function go(name, at_once) {
     view = name;
@@ -108,9 +108,10 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced) {
   }
   function size() {
     const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
-    renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 2)); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); go(view, true); shadow(); render();
+    renderer.setPixelRatio(low ? ratio : Math.min(devicePixelRatio, 2)); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); go(view, true); shadow(); render();
   }
-  function quality(isLow) { low = isLow; renderer.shadowMap.enabled = !low; scene.traverse((o) => { if (o.isMesh) o.material.needsUpdate = true; }); size(); }
+  function coarse() { if (ratio === 1) { ratio = 0.5; size(); } }
+  function quality(isLow) { low = isLow; ratio = 1; renderer.shadowMap.enabled = !low; scene.traverse((o) => { if (o.isMesh) o.material.needsUpdate = true; }); size(); }
   const ray = new T.Raycaster(), targets = [];
   const target = (id, o) => { if (!o) return; const b = new T.Box3().setFromObject(o), m = new T.Mesh(new T.BoxGeometry(...b.getSize(V()).toArray()), new T.MeshBasicMaterial({ visible: false })); m.position.copy(G.worldToLocal(b.getCenter(V()))); m.userData.id = id; G.add(m); targets.push(m); };
   scene.updateMatrixWorld(true);
@@ -125,7 +126,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced) {
   }
   const seen = new ResizeObserver(size); seen.observe(stage); size();
   return {
-    apply, render, go, quality, pick, screen, missing, angle: () => (turning[0] ? turning[0].rotation.x : 0), isLow: () => low, info: () => { const g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""; },
+    apply, render, go, quality, coarse, pick, screen, missing, angle: () => (turning[0] ? turning[0].rotation.x : 0), isLow: () => low, info: () => { const g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""; },
     dispose() { seen.disconnect(); ctl.dispose(); scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { for (const t of Object.values(m)) if (t && t.isTexture) t.dispose(); m.dispose(); } }); if (scene.environment) scene.environment.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
   };
 }

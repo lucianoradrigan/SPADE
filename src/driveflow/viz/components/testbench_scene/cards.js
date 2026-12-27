@@ -68,7 +68,7 @@ export function createCards(root, data, trips) {
     if (body.firstChild) body.firstChild.replaceWith(holder); else body.append(holder);
     if (S.id === "c2000" && !keep) {
       const d = el("div"); d.className = "tb-code"; const b = el("button", "Show the code running"); b.type = "button"; b.setAttribute("aria-expanded", "false");
-      b.addEventListener("click", async () => { S.showCode = !S.showCode; b.setAttribute("aria-expanded", String(S.showCode)); b.textContent = S.showCode ? "Hide the code" : "Show the code running"; if (d.children[1]) d.children[1].remove(); if (S.showCode) d.append(await code(S.last)); });
+      b.addEventListener("click", async () => { S.showCode = !S.showCode; b.setAttribute("aria-expanded", String(S.showCode)); b.textContent = S.showCode ? "Hide the code" : "Show the code running"; if (d.children[1]) d.children[1].remove(); if (S.showCode) { d.append(await code(S.last)); d.scrollIntoView({ block: "start" }); } });
       d.append(b); body.append(d);
     } else if (S.id !== "c2000" && keep) { keep.remove(); S.showCode = false; }
     if (full && S.showCode && keep && keep.children[1]) keep.children[1].replaceWith(await code(v));

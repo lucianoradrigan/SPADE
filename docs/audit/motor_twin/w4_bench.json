@@ -1,9 +1,9 @@
 {
  "task": "w4_bench",
  "label": "SIMULATED",
- "command": "python -m experiments.motor_twin.w4_bench --only k8",
- "commit": "12ad119",
- "written": "2026-12-27T15:45:20+00:00",
+ "command": "python -m experiments.motor_twin.w4_bench --only k10",
+ "commit": "fc5ba50",
+ "written": "2026-12-27T15:58:22+00:00",
  "K8": {
   "runs": [
    {
@@ -409,6 +409,30 @@
    "load_average_1min": 5.8642578125,
    "cores": 12,
    "gpu": "NVIDIA GeForce RTX 5060 Ti, 83 %"
+  },
+  "pass": true
+ },
+ "K10": {
+  "heap_mb": [
+   35.348592,
+   35.794172,
+   35.680884,
+   35.70182,
+   34.947352,
+   35.18152,
+   35.19328,
+   35.165408,
+   34.999748,
+   35.160908
+  ],
+  "growth_2_to_10": -0.017691818656959124,
+  "simulated_h": 9.439822722222221,
+  "console_errors": [],
+  "phase": "RUNNING",
+  "machine": {
+   "load_average_1min": 7.5712890625,
+   "cores": 12,
+   "gpu": "NVIDIA GeForce RTX 5060 Ti, 69 %"
   },
   "pass": true
  },

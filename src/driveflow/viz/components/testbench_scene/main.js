@@ -13,7 +13,7 @@ const from64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 function createBench(root, component) {
   const $ = (s) => root.querySelector(s), data = component.data, reduced = matchMedia("(prefers-reduced-motion: reduce)").matches, base = from64(data.config);
   const S = { names: [], v: null, frame: null, overview: null, phase: -1, rate: 1, playing: true, review: false, stepped: false, waiting: false, ready: false, shown: 0, turns: 0, lastPaint: 0, lastText: 0, lastOverview: 0, world: null, screens: null, look: { guard: true, xray: false }, fps: { t: 0, n: 0, low: 0 }, quality: "auto", dead: false, raf: 0, opened: null, opening: null, powered: false, error: "" };
-  const trips = (mask) => Object.entries(data.trips).filter(([b]) => mask & Number(b)).map(([, n]) => n);
+  const trips = (mask) => Object.entries(data.trips).filter(([b]) => mask & Number(b)).map(([, n]) => n.replaceAll("_", " "));
   const say = (t) => { const m = $(".tb-msg"); m.textContent = t || ""; m.hidden = !t; };
   const engine = startEngine(receive);
   const send = (type, more = {}, move) => engine.send({ type, ...more }, move);
@@ -100,23 +100,32 @@ function createBench(root, component) {
   }
 
   // ---------------------------------------------------------------- one frame
+  function ask(now) {
+    if (!S.ready || S.waiting) return;
+    S.waiting = true; const all = now - S.lastOverview > 500; if (all) S.lastOverview = now;
+    send("frame", { scope_s: S.rate > 0 && S.rate < 1 ? 0.04 : 0.1, samples: 400, columns: all ? 500 : 0 });
+  }
+  function texts(now) { S.lastText = now; values(S.v); cards.draw(S.v, !S.playing); pace(); }
   function loop(now = performance.now()) {
     S.raf = 0;
     if (S.dead || !root.isConnected) return;
     S.raf = requestAnimationFrame(loop);
-    if (S.ready && !S.waiting) { S.waiting = true; const all = now - S.lastOverview > 500; if (all) S.lastOverview = now; send("frame", { scope_s: S.rate > 0 && S.rate < 1 ? 0.04 : 0.1, samples: 400, columns: all ? 500 : 0 }); }
+    ask(now);
     const v = S.v, dt = Math.min(0.1, Math.max(0, (now - S.lastPaint) / 1000)); S.lastPaint = now;
     if (!v) return;
     const slow = !S.playing || (S.rate > 0 && S.rate < 1);
     if (slow) S.turns = v.turns; else if (!reduced) S.turns += (v.omega / 40) * dt * 0.35;   // from 1× on a slower turn is shown, and the scene says so
     const visible = S.world && $(".tb-gl").offsetParent !== null, text = now - S.lastText > 90;
     if (visible) { S.world.apply(v, { turns: S.turns, blur: slow || reduced ? 0 : Math.min(0.32, Math.abs(v.omega) / 700), guard: S.look.guard, xray: S.look.xray, linkLost: v.topology > 1 && !(v.link_up > 0.5) }); if (text) S.screens.draw(v, S.frame.scope, S.overview); S.world.render(); speed(now); }
-    if (text) { S.lastText = now; values(v); cards.draw(v, !S.playing); pace(); }
+    if (text) texts(now);
   }
+  // without a graphics card a picture can take a second: the numbers and the controls do not wait for it
+  const clockwork = setInterval(() => { const now = performance.now(); if (S.dead || now - S.lastPaint < 150) return; ask(now); if (S.v && !(S.world && !S.playing) && now - S.lastText > 90) texts(now); }, 100);
   function speed(now) {                                         // below 30 frames per second for 3 s, the low quality comes by itself
     const f = S.fps; f.n++; if (!f.t) { f.t = now; f.n = 0; return; }
     if (now - f.t < 1000) return;
     const fps = (1000 * f.n) / (now - f.t); root.dataset.fps = fps.toFixed(1); f.t = now; f.n = 0; f.low = fps < 30 ? f.low + 1 : 0;
+    if (S.world.isLow() && f.low >= 3 && S.quality === "auto") S.world.coarse();
     if (S.quality === "auto" && f.low >= 3 && !S.world.isLow()) { S.world.quality(true); $("[data-quality] option").textContent = "Automatic (now low)"; }
   }
   async function start3d() {
@@ -152,7 +161,7 @@ function createBench(root, component) {
   start3d();
   return {
     update(next) { if (next.load && next.load.id !== S.opened && S.ready) open(next.load); },
-    dispose() { S.dead = true; if (S.raf) cancelAnimationFrame(S.raf); engine.stop(); timeline.dispose(); if (S.world) S.world.dispose(); },
+    dispose() { S.dead = true; clearInterval(clockwork); if (S.raf) cancelAnimationFrame(S.raf); engine.stop(); timeline.dispose(); if (S.world) S.world.dispose(); },
   };
 }
 

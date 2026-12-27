@@ -40,7 +40,7 @@ ACTIONS = {
     "pmsm": "Generate PMSM cloud",
     "vsc_dpc": "Generate DPC scenario",
     "dcdc_converters": "Generate Buck scenario",
-    "motor_twin": "Run motor twin",
+    "motor_twin": ("Simulate", "Run motor twin"),  # the first tab, "Test bench", has its own test
     "plecs_plant_studio": None,  # needs a PLECS export or an FMU (not on the runners)
     "tuning_studio": None,  # queues a tuning job for the worker
     "rl_lab": ("Reward", "Preview on baseline episode"),  # one baseline episode with the reward terms
