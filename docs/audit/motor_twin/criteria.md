@@ -52,8 +52,8 @@ The controller always uses the nominal values. Controller current limit: I_max =
 | M1 | 2 | `malloc`, `free`, `printf` or recursion in the core | None |
 | M2 | 2 | Network inside the ISR | ≤ 100 MAC |
 | M3 | 2 | Worst time **measured** on the C2000 | ≤ 50 % of the period (50 µs). Without the board: `not_executed` |
-| C1 | 3 | C core in float32 against Python in float64, same input sequence | Maximum error ≤ 1e-5 per unit of voltage |
-| C2 | 3 | Closed loop, C against Python | RMSE of i_q ≤ 0.5 % of I_max; of ω ≤ 0.1 % of nominal. **Changed on 2026-12-27: section 5.5** |
+| C1 | 3 | C core in float32 against Python in float64, same input sequence | Maximum error ≤ 1e-5 per unit of voltage. **Changed on 2026-12-27: section 5.8** |
+| C2 | 3 | Closed loop, C against Python | RMSE of i_q ≤ 0.5 % of I_max; of ω ≤ 0.1 % of nominal. **Changed on 2026-12-27: sections 5.5 and 5.8** |
 | C3 | 3 | ESP32-S3 binary in QEMU against the PC | ≤ 1e-5 per unit |
 | S1 | 4 | Injected trip for every fault of §3.5 of the source document | 100 % disable the output, within ≤ 2 periods after the measured threshold is crossed, and stay latched. Exceptions: link and frozen sensor, ≤ 20 ms; open phase, ≤ 1.5 electrical periods. **Zero false trips** in the 1,000 healthy conditions of `validation` |
 | R1 | — | AI candidate against the tuned FOC: RMS error between requested and true dq current, per condition, with the same reference profile for both | Median improvement ≥ 5 %, with the 95 % CI (bootstrap) above 0, and no criterion E1–E5 worse |
@@ -232,3 +232,30 @@ The bench will have an incremental encoder with index (Luciano, 2026-12-27) whos
 
 The index is not modelled: the twin's angle is absolute from the start. No result with 4,000 or 10,000 counts was known
 when this section was committed.
+
+### 5.8 Added on 2026-12-27 for task V1: C1 and C2 on 1,000 conditions
+
+**This changes a rule after seeing results, and it is declared as such.** Luciano fixed it on 2026-12-27, after U2 had
+measured C1 on the 1,000 `validation` conditions (10 above 1e-5, worst 1.2e-4, finding S-28) and C2 on fewer than 130 of them
+(worst 0.265 %), and after an exploration of his with the `tuning` seeds 18000–18999: C1 above 1e-5 in 10 of 1,000,
+worst 1.4e-4; C2 above 0.1 % in 4 of 1,000, worst 0.285 %; Python against Python with its voltage rounded, worst
+0.302 %. With the previous rule, the worst of all the conditions, `foc` would not pass on 1,000.
+
+| Item | Definition |
+|---|---|
+| Conditions | New partition `parity_b`, seeds 62000–62999, 1,000 conditions. Used by C1 and C2 of the gate and by nothing else: never to tune, train or select |
+| **C1**, same inputs to both controllers | Worst period of each condition, in V_dc/√3. **≤ 1e-5 in at least 98 % of the conditions, and ≤ 2.3e-4 in 100 %** |
+| Meaning of 2.3e-4 | One step of a PWM of 5,000 counts in one phase: (2/3)·V_dc/5,000 = 2.31e-4 of V_dc/√3 |
+| **C2**, closed loop, encoder not quantized (section 5.5) | RMSE of i_q **≤ 0.1 % of I_max in at least 98 % of the conditions and ≤ 0.5 % in 100 %**; RMSE of ω **≤ 0.1 % of nominal in 100 %** |
+| With the quantized encoder | 16,384 counts, reported, without a limit |
+| Duration | Each condition is judged over its own duration, as C2 already was. C1 used to run on to the end of the longest condition of its batch, so its value depended on how the conditions were grouped. Reported next to it, without a limit: C1 with the previous duration, in batches of 50 seeds |
+| Artifacts | `foc`, `foc_tuned` and `residual`, each on the 1,000 |
+| **The rule must still find a defect** | Designed FOC with one number of the C core 1 % higher, one at a time: `kp_q`, `ki_q`, `kp_w`; the same 1,000 conditions. In each of the three, C1 or C2 must fail. **If one of them passes both, it is reported and the gate keeps its previous rule** |
+| If `foc` does not pass | That is the result: the gate says so. No limit is moved |
+| Evidence with fewer conditions or of another partition | Does not count: `not_executed` |
+
+**What does not change:** the arithmetic of both comparisons, apart from that duration; the parity of the braking torque (B3), which keeps its 20
+conditions and 1e-5; C3; past verdicts (MT3, T3, U2); the C sources and the artifacts. S-28 stays open: this rule accepts
+its size, it does not correct it.
+
+Nothing had been measured on seeds 62000–62999 when this section was committed.

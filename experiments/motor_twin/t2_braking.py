@@ -92,6 +92,8 @@ def report():
     art = artifact.load(SHIPPED / "foc")
     b, why = evidence.read(art, "braking")
     par, _ = evidence.read(art, "parity")
+    if (par or {}).get("partition"):
+        sys.exit("closed round: this report was written with the parity evidence of 20 `validation` conditions")
     tr, _ = evidence.read(art, "trips")
     ft, _ = evidence.read(art, "false_trips")
     if None in (b, par, tr, ft):

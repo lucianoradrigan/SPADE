@@ -7,7 +7,7 @@
 | Simulation | **NO-GO** | at least one check failed. |
 | Bring-up | **NO-GO** | at least one check failed. |
 
-Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T05:07:09+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T1`
+Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T12:27:32+00:00 · `python -m driveflow.twin gate --artifact configs/motor_twin/artifacts/residual --topology T1`
 
 **DC bus:** stiff: constant voltage that absorbs all the braking energy; B2 is not judged.
 
@@ -40,7 +40,7 @@ Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T05:
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/residual/evidence/parity.json` 4f7966386dc4 |
+| M1 | malloc, free, printf or recursion | none | none | pass | `configs/motor_twin/artifacts/residual/evidence/parity.json` 1d855c98bc97 |
 | M2 | network inside the interrupt | 96 MAC | 100 MAC | pass | `params.json` 289d9d6a66fe |
 | M3 | worst time measured on the C2000 | no board measurement of this artifact | 50 µs | not executed | — |
 | M3e | network time on the C2000, from 81.1 cycles per MAC; the FOC itself is not included | network 38.9 µs + FOC unknown | 50 µs | estimated, does not count | `round document 2026-12-26, H8` |
@@ -49,8 +49,8 @@ Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T05:
 
 | ID | Check | Value | Limit | Status | Evidence |
 |---|---|---|---|---|---|
-| C1 | C core against Python, same inputs, worst of 20 conditions | 7.6e-05 | 1e-5 per unit | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` 4f7966386dc4 |
-| C2 | closed loop, C against Python, encoder not quantized, worst of 20 conditions | i_q 0.022 %; ω 0.0008 %; with the quantized encoder, no limit: 0.858 %; 0.0156 % | 0.1 %; 0.1 % | pass | `configs/motor_twin/artifacts/residual/evidence/parity.json` 4f7966386dc4 |
+| C1 | C core against Python, same inputs, 1,000 conditions of `parity_b` | 574 of 1,000 inside 1e-05; worst 2.9e-03 | ≤ 1e-05 in 98 % and ≤ 2.3e-04 in 100 % | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` 1d855c98bc97 |
+| C2 | closed loop, C against Python, encoder not quantized, 1,000 conditions of `parity_b` | i_q: 988 of 1,000 inside 0.1 %, worst 1.055 %; ω worst 0.0188 %; with the quantized encoder, no limit: 2.653 %; 0.0715 % | i_q ≤ 0.1 % in 98 % and ≤ 0.5 % in 100 %; ω ≤ 0.1 % in 100 % | **FAIL** | `configs/motor_twin/artifacts/residual/evidence/parity.json` 1d855c98bc97 |
 | SIL | multirate software-in-the-loop, T1: steady speed inside the E3 limit and no trip | 0.06 of the limit, 0 trips in 10 conditions | 1; 0 | pass | `configs/motor_twin/artifacts/residual/evidence/sil.json` 1e44684909a5 |
 
 ## Gate 4 — safety and bring-up
@@ -64,12 +64,12 @@ Artifact `residual-289d9d6a66fe` · profile `spade_pmsm_stock` · 2026-12-27T05:
 | G4-safe-state | safe state after a trip, computed from the back-EMF and the bus | coast: back-EMF 144 V at top speed, bus 330 V | coast only under V_dc; short circuit under i_abs | pass | `params.json` 289d9d6a66fe |
 | G4-limits | trip limits inside the profile's own limits | 312 A, 264–396 V, 419 rad/s, 155 °C | 400 A, 419 rad/s, 155 °C | pass | `params.json` 289d9d6a66fe |
 | G4-build | build mode of the artifact | DRY_RUN | DRY_RUN | pass | — |
-| G4-bus | supply of the bench: where the braking energy goes | braking resistor declared (Luciano, 2026-12-27); not known: bus capacitance, activation voltage, resistance, power, the file is a TEMPLATE | absorbs the braking energy, or a braking resistor that acts under 373 V; capacitance known | not executed | `configs/motor_twin/bench/sensors.yaml` 9b0750f6a8f8 |
-| G4-current | phase currents: current loop, overcurrent and open phase | declared (Luciano, 2026-12-26); not known: model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 9b0750f6a8f8 |
-| G4-voltage | bus voltage: modulation, over- and undervoltage, braking limit | declared (Luciano, 2026-12-26; the bus is mandatory, 2026-12-27); not known: model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 9b0750f6a8f8 |
-| G4-position | rotor position: the FOC does not work without it | declared: incremental encoder with index (Luciano, 2026-12-27); not known: counts per turn, model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 9b0750f6a8f8 |
-| G4-temperature | temperature: overtemperature protection | protection not available yet: declared (Luciano, 2026-12-27); not known: whether it measures the winding or the housing, model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 9b0750f6a8f8 |
-| G4-alignment | initial rotor angle with an incremental encoder: search of the index | not implemented: the dry-run project does not read the index and has no alignment procedure; the twin starts with the angle known | implemented and tested on the board | not executed | `configs/motor_twin/bench/sensors.yaml` 9b0750f6a8f8 |
+| G4-bus | supply of the bench: where the braking energy goes | braking resistor declared (Luciano, 2026-12-27); not known: bus capacitance, activation voltage, resistance, power, the file is a TEMPLATE | absorbs the braking energy, or a braking resistor that acts under 373 V; capacitance known | not executed | `configs/motor_twin/bench/sensors.yaml` 2cc0d9a57fa9 |
+| G4-current | phase currents: current loop, overcurrent and open phase | declared (Luciano, 2026-12-26); not known: model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 2cc0d9a57fa9 |
+| G4-voltage | bus voltage: modulation, over- and undervoltage, braking limit | declared (Luciano, 2026-12-26; the bus is mandatory, 2026-12-27); not known: model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 2cc0d9a57fa9 |
+| G4-position | rotor position: the FOC does not work without it | declared: incremental encoder with index (Luciano, 2026-12-27); not known: counts per turn, model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 2cc0d9a57fa9 |
+| G4-temperature | temperature: overtemperature protection | protection not available yet: declared (Luciano, 2026-12-27); not known: model, range, bandwidth, channel, the file is a TEMPLATE | declared and complete | not executed | `configs/motor_twin/bench/sensors.yaml` 2cc0d9a57fa9 |
+| G4-alignment | initial rotor angle with an incremental encoder: search of the index | not implemented: the dry-run project does not read the index and has no alignment procedure; the twin starts with the angle known | implemented and tested on the board | not executed | `configs/motor_twin/bench/sensors.yaml` 2cc0d9a57fa9 |
 | G4-hardware | watchdog and hardware trip (comparator to trip zone) tested on the board | configured in dryrun, not executed on the board | tested | not executed | `src/driveflow/twin/targets/c2000/main_dryrun.c` |
 | G4-approval | approval file of the responsible person | there is no approval file | valid | not executed | — |
 

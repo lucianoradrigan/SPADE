@@ -26,8 +26,10 @@ TOPOLOGIES = ("T1", "T2", "T3")
 SIMULATION = {"P1", "P2", "P3", "P4", "P5", "P6", "E1", "E2", "E3", "E4", "E5", "M1", "M2", "C1", "C2", "S1", "B1", "ART", "PROF"}  # decision D13; B1 since 2026-12-26
 WORST_CYCLES_PER_MAC = 81.1       # measured on the C2000 with SPADE's classifiers (round document, H8)
 CLOCK_HZ, PERIOD_S = 200e6, 1e-4
-C1_TEXT = f"C core against Python, same inputs, worst of {ev.C_CONDITIONS} conditions"
-C2_TEXT, C2_LIMIT = f"closed loop, C against Python, encoder not quantized, worst of {ev.C_CONDITIONS} conditions", f"{ev.C2_LIMITS_PCT[0]:g} %; {ev.C2_LIMITS_PCT[1]:g} %"
+_OF = f"{ev.C_CONDITIONS:,} conditions of `{ev.C_PARTITION}`"
+C1_TEXT, C1_LIMIT = f"C core against Python, same inputs, {_OF}", f"≤ {ev.C1_LIMITS[0]:.0e} in {100 * ev.C_SHARE:.0f} % and ≤ {ev.C1_LIMITS[1]:.1e} in 100 %"
+C2_TEXT = f"closed loop, C against Python, encoder not quantized, {_OF}"
+C2_LIMIT = f"i_q ≤ {ev.C2_IQ_LIMITS_PCT[0]:g} % in {100 * ev.C_SHARE:.0f} % and ≤ {ev.C2_IQ_LIMITS_PCT[1]:g} % in 100 %; ω ≤ {ev.C2_OMEGA_LIMIT_PCT:g} % in 100 %"
 
 
 @dataclasses.dataclass
@@ -113,18 +115,19 @@ def code_checks(art: dict, topology: str, evidence: Path) -> list[Check]:
     macs = _macs(art["controller"])
     out = []
     if d is None:
-        out += [Check(k, g, t, why, lim, "not_executed", shown, h) for k, g, t, lim in (("M1", 2, "malloc, free, printf or recursion", "none"), ("C1", 3, C1_TEXT, "1e-5 per unit"), ("C2", 3, C2_TEXT, C2_LIMIT))]
+        out += [Check(k, g, t, why, lim, "not_executed", shown, h) for k, g, t, lim in (("M1", 2, "malloc, free, printf or recursion", "none"), ("C1", 3, C1_TEXT, C1_LIMIT), ("C2", 3, C2_TEXT, C2_LIMIT))]
     else:
         bad = d["static"]["forbidden"] + d["static"]["recursion"]
-        c2, quantized = d["C2"], d.get("C2_quantized")
-        if c2.get("encoder") != ev.C2_ENCODER:
-            row2 = Check("C2", 3, C2_TEXT, "measured with the definition used until 2026-12-26", C2_LIMIT, "not_executed", shown, h)
+        out.append(Check("M1", 2, "malloc, free, printf or recursion", ", ".join(bad) or "none", "none", _ok(not bad), shown, h))
+        n = ev.C_CONDITIONS
+        if not ev.present_definition(d):
+            old = "measured with a definition used before 2026-12-27 or on other conditions"
+            out += [Check("C1", 3, C1_TEXT, old, C1_LIMIT, "not_executed", shown, h), Check("C2", 3, C2_TEXT, old, C2_LIMIT, "not_executed", shown, h)]
         else:
+            r, quantized = ev.judge(d), d.get("C2_quantized")
             seen = f"; with the quantized encoder, no limit: {quantized['i_q_rmse_pct_of_i_max']:.3f} %; {quantized['omega_rmse_pct_of_nominal']:.4f} %" if quantized else ""
-            row2 = Check("C2", 3, C2_TEXT, f"i_q {c2['i_q_rmse_pct_of_i_max']:.3f} %; ω {c2['omega_rmse_pct_of_nominal']:.4f} %{seen}", C2_LIMIT, _ok(0 <= c2["i_q_rmse_pct_of_i_max"] <= ev.C2_LIMITS_PCT[0] and 0 <= c2["omega_rmse_pct_of_nominal"] <= ev.C2_LIMITS_PCT[1] and d["conditions"] >= ev.C_CONDITIONS), shown, h)
-        out += [Check("M1", 2, "malloc, free, printf or recursion", ", ".join(bad) or "none", "none", _ok(not bad), shown, h),
-                Check("C1", 3, C1_TEXT, f"{d['C1']['value']:.1e}", "1e-5 per unit", _ok(d["C1"]["value"] <= 1e-5 and d["conditions"] >= ev.C_CONDITIONS), shown, h),
-                row2]
+            out += [Check("C1", 3, C1_TEXT, f"{r['C1'][1]} of {n:,} inside {ev.C1_LIMITS[0]:.0e}; worst {r['C1'][2]:.1e}", C1_LIMIT, _ok(r["C1"][0]), shown, h),
+                    Check("C2", 3, C2_TEXT, f"i_q: {r['C2'][1]} of {n:,} inside {ev.C2_IQ_LIMITS_PCT[0]:g} %, worst {r['C2'][2]:.3f} %; ω worst {r['C2'][3]:.4f} %{seen}", C2_LIMIT, _ok(r["C2"][0]), shown, h)]
     out.insert(1, Check("M2", 2, "network inside the interrupt", f"{macs} MAC", "100 MAC", _ok(macs <= 100), "params.json", art["manifest"]["files"]["params.json"]))
     board = _board(art, "c2000", evidence)
     if board is None:

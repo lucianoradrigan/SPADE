@@ -51,7 +51,8 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
   backwards. A load that only opposes the motion, such as friction, does not. With less than 20 mF some
   brakings also trip by overvoltage. The default bus of the twin absorbs all the energy and does not show either.
 - **S-28 (Low, open):** the C core matches the Python controller within 1e-5 of the available voltage in 990 of 1,000
-  simulated conditions; in the other 10 the difference reaches 1.2e-4.
+  simulated conditions; in the other 10 the difference reaches 1.2e-4. The gate accepts up to 2 % of the conditions over
+  1e-5 and none over 2.3e-4, one step of the PWM.
 - **On Windows, or without `gcc`, the C core does not run.** The page uses the Python reference controller, without the
   protections, and says so; the board comparison and the detector are not available.
 - `board_map.h` holds placeholders: no power stage is defined.

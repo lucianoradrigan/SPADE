@@ -126,7 +126,7 @@ def select():
     tried, chosen = [], None
     with cf.ProcessPoolExecutor(2) as pool:
         for r in order:
-            par = pool.submit(_job, ("parity", r["multipliers"], "validation", range(evidence.C_CONDITIONS), None))
+            par = pool.submit(_job, ("parity", r["multipliers"], "validation", range(20), None))
             c, first, futures = closed(pool, r["multipliers"], "validation", range(1000))
             s = summary(r["multipliers"], c, join(c, first, futures), par.result()) | {"J": r["J"]}
             s["ok"] = bool(all(s[k] for k in ("E1", "E2", "E3", "E4", "E5")) and s["C1"] <= 1e-5 and s["C2_i_q"] <= 0.5 and s["C2_omega"] <= 0.1)
@@ -227,6 +227,8 @@ def verdict():
     from driveflow.twin.library import SHIPPED
 
     new, old = artifact.load(HEAVY / "foc_retuned"), artifact.load(SHIPPED / "foc")
+    if any((evidence.read(a, "parity")[0] or {}).get("partition") for a in (new, old)):
+        sys.exit("closed round: this report was written with the parity evidence of 20 `validation` conditions")
     e, d = ({k: evidence.read(a, k)[0] for k in ("parity", "trips", "false_trips", "braking")} for a in (new, old))
     b = json.loads((common.OUT / "t3_test_b.json").read_text(encoding="utf-8"))
     rows, ok = [], []
