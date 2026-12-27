@@ -1,0 +1,139 @@
+{
+ "task": "w7_closing",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.w7_closing",
+ "commit": "5c6f0f9",
+ "written": "2026-12-27T17:20:15+00:00",
+ "engine_sha256": "93066bd2dc1c6f84b8c41807ad88c3a19fe02a0b3af26f2901fa0e0e1f537eb4",
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
+ "criteria": [
+  {
+   "id": "K1",
+   "pass": true,
+   "file": "w1_engine",
+   "commit": "983da37",
+   "written": "2026-12-27T17:06:13+00:00",
+   "command": "python -m experiments.motor_twin.w1_engine"
+  },
+  {
+   "id": "K2",
+   "pass": true,
+   "file": "w3_browser",
+   "commit": "983da37",
+   "written": "2026-12-27T17:06:47+00:00",
+   "command": "python -m experiments.motor_twin.w3_browser"
+  },
+  {
+   "id": "K3",
+   "pass": true,
+   "file": "w1_engine",
+   "commit": "983da37",
+   "written": "2026-12-27T17:06:13+00:00",
+   "command": "python -m experiments.motor_twin.w1_engine"
+  },
+  {
+   "id": "K4",
+   "pass": false,
+   "file": "w1_braking_resistor",
+   "commit": "983da37",
+   "written": "2026-12-27T17:07:05+00:00",
+   "command": "python -m experiments.motor_twin.w1_braking_resistor"
+  },
+  {
+   "id": "K4b",
+   "pass": true,
+   "file": "w1_braking_resistor_b",
+   "commit": "983da37",
+   "written": "2026-12-27T17:07:21+00:00",
+   "command": "python -m experiments.motor_twin.w1_braking_resistor --criterion K4b"
+  },
+  {
+   "id": "K5",
+   "pass": true,
+   "file": "w2_return",
+   "commit": "983da37",
+   "written": "2026-12-27T17:07:38+00:00",
+   "command": "python -m experiments.motor_twin.w2_return"
+  },
+  {
+   "id": "K6",
+   "pass": true,
+   "file": "w1_engine",
+   "commit": "983da37",
+   "written": "2026-12-27T17:06:13+00:00",
+   "command": "python -m experiments.motor_twin.w1_engine"
+  },
+  {
+   "id": "K7",
+   "pass": true,
+   "file": "w1_engine",
+   "commit": "983da37",
+   "written": "2026-12-27T17:06:13+00:00",
+   "command": "python -m experiments.motor_twin.w1_engine"
+  },
+  {
+   "id": "K7 (browser)",
+   "pass": true,
+   "file": "w3_browser",
+   "commit": "983da37",
+   "written": "2026-12-27T17:06:47+00:00",
+   "command": "python -m experiments.motor_twin.w3_browser"
+  },
+  {
+   "id": "K8",
+   "pass": true,
+   "file": "w4_bench",
+   "commit": "ff482fc",
+   "written": "2026-12-27T17:19:44+00:00",
+   "command": "python -m experiments.motor_twin.w4_bench --only k9"
+  },
+  {
+   "id": "K9",
+   "pass": true,
+   "file": "w4_bench",
+   "commit": "ff482fc",
+   "written": "2026-12-27T17:19:44+00:00",
+   "command": "python -m experiments.motor_twin.w4_bench --only k9"
+  },
+  {
+   "id": "K10",
+   "pass": true,
+   "file": "w4_bench",
+   "commit": "ff482fc",
+   "written": "2026-12-27T17:19:44+00:00",
+   "command": "python -m experiments.motor_twin.w4_bench --only k9"
+  },
+  {
+   "id": "K11",
+   "pass": true,
+   "file": "w4_bench",
+   "commit": "ff482fc",
+   "written": "2026-12-27T17:19:44+00:00",
+   "command": "python -m experiments.motor_twin.w4_bench --only k9"
+  },
+  {
+   "id": "K12",
+   "pass": true,
+   "file": "w4_bench",
+   "commit": "ff482fc",
+   "written": "2026-12-27T17:19:44+00:00",
+   "command": "python -m experiments.motor_twin.w4_bench --only k9"
+  },
+  {
+   "id": "K13",
+   "pass": true,
+   "file": "x1_alignment",
+   "commit": "1eb8a8f",
+   "written": "2026-12-27T16:50:32+00:00",
+   "command": "python -m experiments.motor_twin.x1_alignment"
+  },
+  {
+   "id": "K13b",
+   "pass": true,
+   "file": "x1_alignment",
+   "commit": "1eb8a8f",
+   "written": "2026-12-27T16:50:32+00:00",
+   "command": "python -m experiments.motor_twin.x1_alignment"
+  }
+ ]
+}
