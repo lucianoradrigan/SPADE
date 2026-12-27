@@ -26,7 +26,8 @@ TOPOLOGIES = ("T1", "T2", "T3")
 SIMULATION = {"P1", "P2", "P3", "P4", "P5", "P6", "E1", "E2", "E3", "E4", "E5", "M1", "M2", "C1", "C2", "S1", "B1", "ART", "PROF"}  # decision D13; B1 since 2026-12-26
 WORST_CYCLES_PER_MAC = 81.1       # measured on the C2000 with SPADE's classifiers (round document, H8)
 CLOCK_HZ, PERIOD_S = 200e6, 1e-4
-C2_TEXT, C2_LIMIT = "closed loop, C against Python, encoder not quantized", f"{ev.C2_LIMITS_PCT[0]:g} %; {ev.C2_LIMITS_PCT[1]:g} %"
+C1_TEXT = f"C core against Python, same inputs, worst of {ev.C_CONDITIONS} conditions"
+C2_TEXT, C2_LIMIT = f"closed loop, C against Python, encoder not quantized, worst of {ev.C_CONDITIONS} conditions", f"{ev.C2_LIMITS_PCT[0]:g} %; {ev.C2_LIMITS_PCT[1]:g} %"
 
 
 @dataclasses.dataclass
@@ -112,7 +113,7 @@ def code_checks(art: dict, topology: str, evidence: Path) -> list[Check]:
     macs = _macs(art["controller"])
     out = []
     if d is None:
-        out += [Check(k, g, t, why, lim, "not_executed", shown, h) for k, g, t, lim in (("M1", 2, "malloc, free, printf or recursion", "none"), ("C1", 3, "C core against Python, same inputs", "1e-5 per unit"), ("C2", 3, C2_TEXT, C2_LIMIT))]
+        out += [Check(k, g, t, why, lim, "not_executed", shown, h) for k, g, t, lim in (("M1", 2, "malloc, free, printf or recursion", "none"), ("C1", 3, C1_TEXT, "1e-5 per unit"), ("C2", 3, C2_TEXT, C2_LIMIT))]
     else:
         bad = d["static"]["forbidden"] + d["static"]["recursion"]
         c2, quantized = d["C2"], d.get("C2_quantized")
@@ -122,7 +123,7 @@ def code_checks(art: dict, topology: str, evidence: Path) -> list[Check]:
             seen = f"; with the quantized encoder, no limit: {quantized['i_q_rmse_pct_of_i_max']:.3f} %; {quantized['omega_rmse_pct_of_nominal']:.4f} %" if quantized else ""
             row2 = Check("C2", 3, C2_TEXT, f"i_q {c2['i_q_rmse_pct_of_i_max']:.3f} %; ω {c2['omega_rmse_pct_of_nominal']:.4f} %{seen}", C2_LIMIT, _ok(0 <= c2["i_q_rmse_pct_of_i_max"] <= ev.C2_LIMITS_PCT[0] and 0 <= c2["omega_rmse_pct_of_nominal"] <= ev.C2_LIMITS_PCT[1] and d["conditions"] >= ev.C_CONDITIONS), shown, h)
         out += [Check("M1", 2, "malloc, free, printf or recursion", ", ".join(bad) or "none", "none", _ok(not bad), shown, h),
-                Check("C1", 3, "C core against Python, same inputs", f"{d['C1']['value']:.1e}", "1e-5 per unit", _ok(d["C1"]["value"] <= 1e-5 and d["conditions"] >= ev.C_CONDITIONS), shown, h),
+                Check("C1", 3, C1_TEXT, f"{d['C1']['value']:.1e}", "1e-5 per unit", _ok(d["C1"]["value"] <= 1e-5 and d["conditions"] >= ev.C_CONDITIONS), shown, h),
                 row2]
     out.insert(1, Check("M2", 2, "network inside the interrupt", f"{macs} MAC", "100 MAC", _ok(macs <= 100), "params.json", art["manifest"]["files"]["params.json"]))
     board = _board(art, "c2000", evidence)

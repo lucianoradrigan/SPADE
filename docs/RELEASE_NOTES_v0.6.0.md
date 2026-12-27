@@ -43,6 +43,8 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **S-27 (Medium, open):** on a supply that absorbs nothing, the voltage limit leaves the drive without holding torque
   while the bus capacitor is charged: a load that pushes turns the stopped motor backwards. With less than 20 mF some
   brakings also trip by overvoltage. The default bus of the twin absorbs all the energy and does not show either.
+- **S-28 (Low, open):** the C core matches the Python controller within 1e-5 of the available voltage in 990 of 1,000
+  simulated conditions; in the other 10 the difference reaches 1.2e-4.
 - **On Windows, or without `gcc`, the C core does not run.** The page uses the Python reference controller, without the
   protections, and says so; the board comparison and the detector are not available.
 - `board_map.h` holds placeholders: no power stage is defined.

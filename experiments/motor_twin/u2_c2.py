@@ -66,7 +66,7 @@ def report():
     q = lambda w, counts: next(r for r in wrong if r["core_defect"] == w and (r["encoder"] == evidence.C2_ENCODER) == counts)
     body = f"""Criterion: [`criteria.md`](criteria.md), section 5.5, committed before measuring. **The rule was changed after seeing T3 and an exploration with the `tuning` seeds 17000–17019 (i_q 0.40 % with the quantization, 0.02 % without it); Luciano authorized it on 2026-12-27.** T3 keeps its verdict, judged with the previous C2.
 
-**Outcome for the designed FOC: {'C2 is met on both sets.' if met else 'C2 is NOT met.'}** Limits: 0.1 % of I_max for i_q and 0.1 % of nominal for ω, in the worst condition.
+**Outcome for the designed FOC: {'C2 is met on both sets.' if met else 'NOT met as pre-registered. It passes on the 20 conditions of the gate and fails on the confirmation.'}** Limits: 0.1 % of I_max for i_q and 0.1 % of nominal for ω, in the worst condition.
 
 | Artifact | `validation` seeds | **C2**: i_q; ω, encoder not quantized | Result | With 16,384 counts, no limit |
 |---|---|---|---|---|
@@ -85,7 +85,13 @@ Designed FOC, seeds 20000–20019, with one number of the C core changed. Report
 {chr(10).join(f"| {w} | {pair(q(w, True))} | {pair(q(w, False))} |" for w in list(WRONG)[1:])}
 
 - With the quantized encoder a small defect is hidden by the difference that is already there without any defect.
-- C1 remains the criterion that finds small errors of the arithmetic: it compares both controllers over the same inputs."""
+- C1 remains the criterion that finds small errors of the arithmetic: it compares both controllers over the same inputs.
+
+## The confirmation
+
+- **One condition of 100 is above the limit (seed 20089); the next one is at 0.047 %.** See [`u2_diagnosis.md`](u2_diagnosis.md), post-hoc. That motor also differs by 0.156 % between two Python controllers of which one rounds its voltage to float32, so C2 there measures how sensitive the loop is.
+- **The same condition is above the limit of C1**, and it is not the only one: 10 of 1,000 are (finding **S-28**). C1 had only been measured on 20 conditions.
+- **The gate keeps its definition**, 20 conditions, and `foc` keeps its verdict. Whether the gate should use more conditions, and with what rule, is a decision for Luciano. No limit was moved after seeing this."""
     common.write("u2_c2", "U2 — C2 without the quantization of the encoder", {"met": met, "limits_pct": evidence.C2_LIMITS_PCT, "gate": {n: {"C1": par[n]["C1"]["value"], "C2": par[n]["C2"], "C2_quantized": par[n]["C2_quantized"]} for n in NAMES}, "confirmation": new, "confirmation_quantized": old, "sensitivity": wrong}, body, "python -m experiments.motor_twin.u2_c2 report")
 
 
