@@ -2,8 +2,8 @@
  "task": "mt1_plant",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt1_plant",
- "commit": "f0f042a+uncommitted",
- "written": "2026-12-26T16:38:38+00:00",
+ "commit": "23f25ae",
+ "written": "2026-12-27T04:44:48+00:00",
  "P1": {
   "worst_nrms": 8.87258371946022e-08,
   "first_run_worst_nrms_with_shared_array": 3.39e-05,
@@ -1059,8 +1059,8 @@
   }
  ],
  "cost_us_per_step_and_env": {
-  "1": 637.6770066466028,
-  "1000": 1.523029326684385,
-  "2000": 0.9573746533230103
+  "1": 388.1106499951178,
+  "1000": 1.0345612466820358,
+  "2000": 0.6835311533116812
  }
 }
