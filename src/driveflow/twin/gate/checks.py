@@ -213,9 +213,13 @@ def safety_checks(art: dict, profile: MotorProfile, approval_path=None, sensors=
     coherent = si["i_max"] < lim["i_trip"] <= si["i_abs"] and lim["omega_trip"] <= si["omega_max"] * (1 + 1e-9) and lim["temp_trip"] <= si["temp_limit"] and lim["v_dc_min"] < si["v_dc"] < lim["v_dc_max"]
     out.append(Check("G4-limits", 4, "trip limits inside the profile's own limits", f"{lim['i_trip']:.0f} A, {lim['v_dc_min']:.0f}–{lim['v_dc_max']:.0f} V, {lim['omega_trip']:.0f} rad/s, {lim['temp_trip']:.0f} °C", f"{si['i_abs']:.0f} A, {si['omega_max']:.0f} rad/s, {si['temp_limit']:.0f} °C", _ok(coherent), "params.json", art["manifest"]["files"]["params.json"]))
     out.append(Check("G4-build", 4, "build mode of the artifact", art["manifest"]["build_mode"], "DRY_RUN", _ok(art["manifest"]["build_mode"] == "DRY_RUN")))
-    out.append(Check("G4-bus", 4, "supply of the bench: can it absorb energy, and with what bus capacitance", "not declared", "declared", "not_executed"))
     path = Path(sensors or bench.SENSORS)
+    value, limit, done = bench.bus_row(lim["v_brake_lo"], path)
+    out.append(Check("G4-bus", 4, "supply of the bench: where the braking energy goes", value, limit, "pass" if done else "not_executed", *_file(path)))
     out += [Check(cid, 4, text, value, lim, "pass" if done else "not_executed", *_file(path)) for cid, text, value, lim, done in bench.rows(path)]
+    row = bench.alignment_row(path)
+    if row:
+        out.append(Check("G4-alignment", 4, "initial rotor angle with an incremental encoder: search of the index", row[0], row[1], "not_executed", *_file(path)))
     out.append(Check("G4-hardware", 4, "watchdog and hardware trip (comparator to trip zone) tested on the board", "configured in dryrun, not executed on the board", "tested", "not_executed", "src/driveflow/twin/targets/c2000/main_dryrun.c"))
     bad = approval_mod.check(approval_mod.read(approval_path), art["manifest"])
     out.append(Check("G4-approval", 4, "approval file of the responsible person", "; ".join(bad) or "valid", "valid", _ok(not bad) if approval_path and Path(approval_path).is_file() else "not_executed"))

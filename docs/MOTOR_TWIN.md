@@ -139,14 +139,14 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
 
 1. The motor is defined: a profile with status `BENCH`, measured parameters and no `assumed` electrical value.
 2. The sensors are defined in [`sensors.yaml`](../configs/motor_twin/bench/sensors.yaml), which is a template today:
-   - phase current, voltage and a triaxial accelerometer are declared, without model, range, bandwidth or channel;
-   - **rotor position is not declared, and the FOC does not work without it.** SPADE has no sensorless estimator;
-   - **winding temperature is not declared: the overtemperature protection is not available.** The core is told so with a flag; no constant takes its place;
-   - it is not stated whether the voltage is the one of the bus, which is mandatory.
+   - phase current, bus voltage, a triaxial accelerometer, an incremental encoder with index and a temperature sensor are declared (Luciano, 2026-12-26 and 2026-12-27), **without model, range, bandwidth or channel**;
+   - **the encoder's counts per turn are not known**, and an incremental encoder does not know the angle until it sees its index. The dry-run project does not read the index and has no alignment procedure (check `G4-alignment`). SPADE has no sensorless estimator;
+   - **the temperature sensor must say whether it measures the winding or the housing.** The trip limit is the one of the winding, so a housing sensor does not complete the check. Until the sensor is defined the overtemperature protection is not available: the core is told so with a flag, and no constant takes its place;
+   - whether the phase voltages are measured too is not confirmed. The controller does not need them.
 3. The power stage is defined, and `board_map.h` was reviewed against its real schematic.
 4. The worst time of the control step was measured on the board (criterion M3).
 5. The hardware trip (comparator to trip zone) was tested with the motor disconnected. The software protections are not enough.
-6. The supply is defined: whether it absorbs energy, and the bus capacitance. If it does not absorb, there is a braking resistor (S-27).
+6. The supply is defined, with its bus capacitance. **The bench will have a braking resistor** (Luciano, 2026-12-27) that must act before the bus is 13 % above its nominal value (373 V with the stock profile), where the controller starts to limit the braking torque (S-27). Its resistance, power and activation voltage are not defined, and the twin does not simulate it.
 7. The safe state after a trip was checked for that motor. Coasting is safe only if the back-EMF at top speed stays under the bus voltage; the active short circuit has its own current.
 8. There is a limited supply, an emergency stop within reach and a guard on the shaft.
 9. The approval file was written by the responsible person, by hand, for that artifact and that profile.

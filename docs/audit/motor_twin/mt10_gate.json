@@ -2,8 +2,8 @@
  "task": "mt10_gate",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt10_artifacts report",
- "commit": "d9daa46+uncommitted",
- "written": "2026-12-27T05:04:01+00:00",
+ "commit": "9dee9c1+uncommitted",
+ "written": "2026-12-27T05:07:09+00:00",
  "verdicts": {
   "foc_T1": {
    "simulation": "GO — SIMULATION ONLY",
@@ -17,6 +17,7 @@
     "G4-voltage": "not_executed",
     "G4-position": "not_executed",
     "G4-temperature": "not_executed",
+    "G4-alignment": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -34,6 +35,7 @@
     "G4-voltage": "not_executed",
     "G4-position": "not_executed",
     "G4-temperature": "not_executed",
+    "G4-alignment": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -52,6 +54,7 @@
     "G4-voltage": "not_executed",
     "G4-position": "not_executed",
     "G4-temperature": "not_executed",
+    "G4-alignment": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -70,6 +73,7 @@
     "G4-voltage": "not_executed",
     "G4-position": "not_executed",
     "G4-temperature": "not_executed",
+    "G4-alignment": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -90,6 +94,7 @@
     "G4-voltage": "not_executed",
     "G4-position": "not_executed",
     "G4-temperature": "not_executed",
+    "G4-alignment": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -111,6 +116,7 @@
     "G4-voltage": "not_executed",
     "G4-position": "not_executed",
     "G4-temperature": "not_executed",
+    "G4-alignment": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -129,6 +135,7 @@
     "G4-voltage": "not_executed",
     "G4-position": "not_executed",
     "G4-temperature": "not_executed",
+    "G4-alignment": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -149,6 +156,7 @@
     "G4-voltage": "not_executed",
     "G4-position": "not_executed",
     "G4-temperature": "not_executed",
+    "G4-alignment": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
@@ -170,6 +178,7 @@
     "G4-voltage": "not_executed",
     "G4-position": "not_executed",
     "G4-temperature": "not_executed",
+    "G4-alignment": "not_executed",
     "G4-hardware": "not_executed",
     "G4-approval": "not_executed"
    }
