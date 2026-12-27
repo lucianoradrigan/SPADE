@@ -367,3 +367,22 @@ engine existed in this repository, when this section was committed.
 |---|---|---|
 | K4b | The same runs as K4 on the 1,000 conditions of `testbench_b` (seeds 67000–67999, never used) | 0 overvoltage and 0 overspeed trips with the resistor. From 0.1 s to 1 s at constant speed, it dissipates ≤ 1 % of the energy the source delivers in that time |
 
+### 5.13 Added on 2026-12-27 for the extra X1 of the test bench: the start with alignment, in C
+
+The sequence of `startup.py` (second version, section 5.10) ported to `twin/testbench/csrc/`, around the unchanged controller of
+`twin/csrc/`. A study: **it is not in the firmware**, and `G4-alignment` stays `not_executed` whatever the result.
+
+**Known before writing this:** the results of the Python study on `startup` and `startup_b` (`v2_initial_angle.md`). No C code of the
+sequence existed when this section was committed.
+
+**Two differences with the Python study, declared here:** the build of the controller in the bench is `DRY_RUN`, which has no limit
+of 10 % on the voltage, so the voltage is measured and not limited; and the speed reference of the search grows from zero with the same 20 rad/s²,
+because the frozen-sensor protection of the C code judges from 5 rad/s.
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K13 | 1,000 machines at rest of the new partition `startup_c` (seeds 68000–68999), with the definitions of section 5.9: index uniform over the turn, stored angle with the error of the encoder offset, 16,384 counts, stiff bus, without load | Finds the angle in ≥ 99 %; **0** finished with more than 5° of error; true phase current ≤ 24 A, true speed ≤ 31.4 rad/s, time ≤ 10 s and voltage ≤ 10 % of V_dc/√3, in 100 % |
+| K13b | The same 1,000 machines with the index removed | None says it has finished, and all stop inside the same limits |
+
+Reported without a limit: the same machines with a load that opposes the motion, of 10 % and 50 % of the bring-up torque.
+A run with this start must also repeat with the same bits in the browser (K2 is repeated with it in half of its conditions).
