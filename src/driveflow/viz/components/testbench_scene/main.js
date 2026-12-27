@@ -5,6 +5,7 @@ import { PHASE_TEXT, createScreens, fixed } from "./screens.js";
 import { RATES, createControls } from "./controls.js";
 import { clock, createTimeline } from "./timeline.js";
 import { createCards } from "./cards.js";
+import { createTour } from "./tour.js";
 const benches = new WeakMap();
 const VIEW_OF = { motor: "motor", shaft: "shaft", torque: "shaft", load: "load", drive: "drive", c2000: "boards", esp32s3: "boards", rpi5: "boards", screen: "screen", encoder: "motor", accelerometer: "motor" };
 const HINT = ["Everything is off. Power on charges the bus.", "The bus is charging.", "The bus is charged. Run starts the motor.", "The motor follows its reference.", "Controlled stop: the motor brakes and then the output opens.", "A protection opened the output. Rearm, and then Run.", "Emergency stop: the output is open and the motor coasts. Rearm, and then Run.", "Looking for the angle: two fields 90° apart, and a slow turn until the index. A study, not in the firmware."];
@@ -43,6 +44,13 @@ function createBench(root, component) {
   const controls = createControls(root, data, act), cards = createCards(root, data, trips);
   const timeline = createTimeline(root, getComputedStyle(root), { events: data.event_text, align: data.align_reasons, trips, faults: Object.fromEntries(data.faults.map((f) => [f.code, f.name])), segment: (i) => { const s = controls.setup().segments[i]; return s ? `${i + 1} (${s.name})` : i + 1; }, refused: (id, p) => `${Object.keys(data.commands).find((k) => data.commands[k] === id)} while ${PHASE_TEXT[p] ? PHASE_TEXT[p].toLowerCase() : p}` },
     (t) => { S.review = true; S.playing = false; $('[data-do="play"]').textContent = "Play"; send("seek", { k: Math.round(t * 1e4) }); pace(); });
+
+  const tour = createTour(root, {
+    view: act.view, rate: act.rate, present: act.present, press: act.command, untouched: act.fresh, loaded: () => Math.abs(S.v.torque) > 40, pause: (on) => play(!on),
+    fresh(mode) { S.opened = null; controls.open({ ...data.setup, mode, total_s: data.modes[mode].total_s, segments: data.modes[mode].segments }); restart(); },
+    card(id) { if (id) cards.open(id, S.v); else cards.close(); },
+    trip() { const e = timeline.events().filter((x) => x.event === "trip").pop(); if (e) { timeline.at(e.t_s); act.zoom(); } },
+  }, () => S.v || {});
 
   function restart() {
     send("reset", { config: configBytes(base, data.fields, controls.setup(), data.tables) }); timeline.clear(); Object.assign(S, { phase: -1, overview: null, review: false, turns: 0, powered: false });

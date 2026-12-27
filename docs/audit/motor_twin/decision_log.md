@@ -144,3 +144,9 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **Two declared differences** with the Python study (criteria 5.13): the voltage is measured, not limited to 10 %, and the speed reference of the search grows from zero.
 - **When it does not find the angle the drive does not start.** It goes back to "ready" and gives the reason. After the power goes off, the angle is not known any more.
 - **A stop during the sequence opens the output**: 20 A and 5 rad/s at most do not need a controlled stop.
+
+## L32 — X2: the guided tour (2026-12-27)
+
+- **It presses the same commands as a person**, on a run of its own; nothing is recorded or drawn apart. If the bench is in use, it asks before it starts a new run.
+- **60 s on a computer that keeps up.** Three steps wait for the bench (charged, running, tripped), so a slow computer takes longer.
+- **X3 and X4 were not done:** two benches side by side and the torque-speed curves stay as ideas for another round.

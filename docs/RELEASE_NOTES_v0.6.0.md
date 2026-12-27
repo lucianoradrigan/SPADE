@@ -15,7 +15,7 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **Test bench, the first tab of Motor Twin:** a 3D bench that you operate while it runs. It has a motor, a torque meter, a
   load, a drive with its supply and braking resistor, three control boards, a screen and an emergency stop. The controller
   is the C code of the boards. It has thirteen operating modes, hours of duty in seconds, faults, slow synthetic ageing, a
-  timeline to go back to any instant, and runs that can be saved, repeated bit by bit and reported. It runs in the browser,
+  timeline to go back to any instant, runs that can be saved, repeated bit by bit and reported, and a guided tour of one minute. It runs in the browser,
   offline and without a compiler. The bench is assumed and generic; no bench exists.
 - **PMSM twin with non-idealities:** delay, dead time, ADC, encoder, offsets, thermal model and seven faults.
 - **Controller core in C99** (float32) with latched protections, each tested by injection. `DRY_RUN` is the default and `RUN` does not
