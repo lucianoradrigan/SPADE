@@ -57,6 +57,7 @@ void spade_ctrl_init(spade_ctrl_t *c, const spade_params_t *p)
     c->i_d_ref = c->i_q_ref = c->torque_ref = c->w_ref = 0.0f;
     c->count = 0;
     c->started = 0;
+    c->limited = 0;
     spade_safety_init(&c->safety);
 }
 
@@ -81,7 +82,19 @@ static void references(spade_ctrl_t *c, float torque)
         c->i_q_ref = -c->i_q_ref;
 }
 
-static void speed_loop(spade_ctrl_t *c, float omega, float omega_ref)
+/* The torque the bus voltage allows. Only a torque opposed to the speed returns energy to the bus. */
+static float braking(const spade_params_t *p, float torque, float omega, float v_dc)
+{
+    float cap;
+
+    if (v_dc <= p->limits.v_brake_lo || torque * omega >= 0.0f)
+        return torque;
+    cap = (p->limits.v_brake_hi - v_dc) / (p->limits.v_brake_hi - p->limits.v_brake_lo);
+    cap = p->t_max * clampf(cap, 0.0f, 1.0f);
+    return clampf(torque, -cap, cap);
+}
+
+static void speed_loop(spade_ctrl_t *c, float omega, float omega_ref, float v_dc)
 {
     const spade_params_t *p = c->p;
     float e, raw, torque;
@@ -94,7 +107,7 @@ static void speed_loop(spade_ctrl_t *c, float omega, float omega_ref)
 #else
     torque = clampf(raw, -p->t_max, p->t_max);
 #endif
-    if (!(raw != torque && raw * e > 0.0f)) { /* clamping anti-windup */
+    if (!(raw != braking(p, torque, omega, v_dc) && raw * e > 0.0f)) { /* clamping anti-windup */
         accumulate(&c->int_w, &c->rem_w, p->ki_w_ts * e);
         if (fabsf(c->int_w) > p->t_max) {
             c->int_w = clampf(c->int_w, -p->t_max, p->t_max);
@@ -225,7 +238,14 @@ void spade_ctrl_step(spade_ctrl_t *c, const spade_meas_t *m, float omega_ref, sp
     if (begin(c, m, &omega_ref, o) == 0)
         return;
     if (c->count == 0)
-        speed_loop(c, m->omega_m, omega_ref);
+        speed_loop(c, m->omega_m, omega_ref, m->v_dc);
+    if (m->v_dc > c->p->limits.v_brake_lo) { /* every period: the bus is faster than the speed loop */
+        references(c, braking(c->p, c->torque_ref, m->omega_m, m->v_dc));
+        c->limited = 1;
+    } else if (c->limited != 0) {
+        references(c, c->torque_ref);
+        c->limited = 0;
+    }
     finish(c, m, o);
 }
 

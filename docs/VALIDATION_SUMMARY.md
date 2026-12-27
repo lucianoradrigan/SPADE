@@ -805,9 +805,11 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N87** (Low, found 2026-12-26 by criterion V4 of the motor twin, pre-existing): Streamlit fetches the tab icon from `fonts.gstatic.com`, and the direct command `streamlit run` leaves its usage statistics on. **Fixed 2026-12-26** (round 2026-12-27, T1), with the Overview's YouTube players, which now wait for the user.
 - **S-26** (found 2026-12-26 by criterion P1 of the motor twin, pre-existing): `SCMLSystem._system_equation` returns one shared array, which corrupts RK45's step control. **Open:** the one-line correction was tried on 2026-12-26 and reverted, because it breaks the bit-for-bit comparison with GEM, which has the same defect (`docs/audit/motor_twin/t1_s26.md`).
 
-**Next free IDs: S-27 and AI-N88.**
+- **S-27** (Medium, found 2026-12-26 by T2 of the motor twin's closing round): on a bus that absorbs nothing, the voltage limit leaves the drive without holding torque and a load that pushes turns the stopped motor backwards. Open (`docs/SIMULATION_STABILITY_REPORT.md`).
 
-## 18. Motor twin (round 2026-12-26, branch `round/v060-motor-twin`, not merged into `dev`)
+**Next free IDs: S-28 and AI-N88.**
+
+## 18. Motor twin (round 2026-12-26, merged into `dev` on 2026-12-26; closing round of 2026-12-27 in progress)
 
 Everything is **SIMULATED**. No board was connected, flashed or energized, and no motor exists. Criteria were committed before measuring ([`criteria.md`](audit/motor_twin/criteria.md)); decisions are in [`decision_log.md`](audit/motor_twin/decision_log.md); the guide is [`MOTOR_TWIN.md`](MOTOR_TWIN.md).
 
@@ -821,6 +823,9 @@ Everything is **SIMULATED**. No board was connected, flashed or energized, and n
 | S1, 15 injections and 1,000 healthy conditions | **pass**, 0 false trips | `mt10_gate.md` |
 | R1, AI residual against the tuned FOC | **not met**: 2.44 % [2.34, 2.53]; 5 % asked, and E2 worse | `mt6_r1.md` |
 | F1, residual detector | network **pass** (Python only); fixed thresholds, the exported version, **not met** (resistance asymmetry 50.7 %) | `mt7_f1.md` |
+| B1, lost link: output cut within 0.715 s | **pass**, 0 late of 4,000 (inertia × 1 and × 10) | `t2_braking.md` |
+| B2, braking on a bus that absorbs nothing | 20 mF **pass**; 5 mF (1,009 of 2,000) and 1 mF (1,944 of 2,000) **not met** | `t2_braking.md` |
+| B3, regression of T2 on the bus `stiff` | **pass**, metrics bit-identical | `t2_braking.md` |
 | V1–V4, 3D scene | **pass** | `mt11b_scene.md` |
 
 - **The designed FOC is the default.** The tuned FOC fails E2 (1 of 2,000 conditions), C1 (5.8e-05) and C2 (0.85 % of i_q); it and the residual keep the gate verdict `NO-GO`.

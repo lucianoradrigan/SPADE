@@ -14,7 +14,7 @@
 
 #include <stdint.h>
 
-#define SPADE_ABI_VERSION 1
+#define SPADE_ABI_VERSION 2
 #define SPADE_TABLE_POINTS 65
 #define SPADE_NET_INPUTS 6
 #define SPADE_NET_OUTPUTS 2
@@ -90,8 +90,10 @@ typedef struct {
     float open_ratio;         /* trip when a phase carries less than this share of the modulus */
     float omega_stop;         /* the ramp after a lost link ends below this speed */
     float ramp_step;          /* rad/s per period of that ramp */
+    float v_brake_lo, v_brake_hi; /* the braking torque falls linearly to zero between these bus voltages */
     int32_t frozen_periods;
     int32_t link_periods;
+    int32_t ramp_periods;     /* that ramp never lasts longer: then the output is cut */
     int32_t safe_state_asc;   /* 0 coast, 1 active short circuit: computed by the gate */
     int32_t bringup_periods;
     float bringup_omega_max, bringup_t_max, bringup_v_frac; /* 10 %: only read by a SAFE_BRINGUP build */
@@ -125,6 +127,7 @@ typedef struct {
     int32_t link_age;
     int32_t link_lost;
     float link_ref;
+    int32_t ramp_count;
     int32_t bringup_count;
     int32_t started;
 } spade_safety_t;
@@ -140,6 +143,7 @@ typedef struct {
     float i_d_ref, i_q_ref, torque_ref, w_ref;
     int32_t count;
     int32_t started;
+    int32_t limited;          /* the bus voltage is limiting the braking torque */
     spade_safety_t safety;
 } spade_ctrl_t;
 

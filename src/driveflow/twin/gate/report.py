@@ -15,7 +15,7 @@ def markdown(report: dict, command: str = "") -> str:
     v, ch = report["verdicts"], report["checks"]
     out = [f"# Go/no-go report — {report['topology']}", "", "**SIMULATED.** There is no verdict here that allows a motor to be energized.", "",
            "| Verdict | Result | Meaning |", "|---|---|---|", f"| Simulation | **{v['simulation']}** | {MEANING[v['simulation']]} |", f"| Bring-up | **{v['bring_up']}** | {MEANING[v['bring_up']]} |", "",
-           f"Artifact `{report['artifact']}` · profile `{report['profile']}` · {report['written_utc']}" + (f" · `{command}`" if command else ""), ""]
+           f"Artifact `{report['artifact']}` · profile `{report['profile']}` · {report['written_utc']}" + (f" · `{command}`" if command else ""), "", f"**DC bus:** {report['bus']['text']}.", ""]
     missing = [c for c in ch if c["status"] in ("not_executed", "estimated")]
     if missing:
         out += ["**Not executed or only estimated:** " + "; ".join(f"{c['id']} ({c['text']})" for c in missing) + ".", ""]

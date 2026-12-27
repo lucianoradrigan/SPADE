@@ -40,8 +40,8 @@ F, I, U = ctypes.c_float, ctypes.c_int32, ctypes.c_uint32
 
 
 class CLimits(ctypes.Structure):
-    _fields_ = [(n, F) for n in ("i_trip", "v_dc_max", "v_dc_min", "omega_trip", "temp_trip", "i_sum_trip", "omega_ref_max", "frozen_omega_min", "open_i_min", "open_ratio", "omega_stop", "ramp_step")] + [
-        (n, I) for n in ("frozen_periods", "link_periods", "safe_state_asc", "bringup_periods")] + [(n, F) for n in ("bringup_omega_max", "bringup_t_max", "bringup_v_frac")]
+    _fields_ = [(n, F) for n in ("i_trip", "v_dc_max", "v_dc_min", "omega_trip", "temp_trip", "i_sum_trip", "omega_ref_max", "frozen_omega_min", "open_i_min", "open_ratio", "omega_stop", "ramp_step", "v_brake_lo", "v_brake_hi")] + [
+        (n, I) for n in ("frozen_periods", "link_periods", "ramp_periods", "safe_state_asc", "bringup_periods")] + [(n, F) for n in ("bringup_omega_max", "bringup_t_max", "bringup_v_frac")]
 
 
 class CParams(ctypes.Structure):
@@ -53,11 +53,11 @@ class CParams(ctypes.Structure):
 class CSafety(ctypes.Structure):
     _fields_ = [("state", I), ("trips", U), ("first_trip", U)] + [(n, I) for n in ("frozen_theta", "frozen_a", "frozen_b", "frozen_c")] + [
         (n, F) for n in ("last_theta", "last_a", "last_b", "last_c", "open_angle", "open_skipped", "open_sum_a", "open_sum_b", "open_sum_c")] + [
-        ("link_age", I), ("link_lost", I), ("link_ref", F), ("bringup_count", I), ("started", I)]
+        ("link_age", I), ("link_lost", I), ("link_ref", F), ("ramp_count", I), ("bringup_count", I), ("started", I)]
 
 
 class CCtrl(ctypes.Structure):
-    _fields_ = [("p", ctypes.POINTER(CParams))] + [(n, F) for n in ("int_d", "int_q", "int_w", "rem_d", "rem_q", "rem_w", "i_d_ref", "i_q_ref", "torque_ref", "w_ref")] + [("count", I), ("started", I), ("safety", CSafety)]
+    _fields_ = [("p", ctypes.POINTER(CParams))] + [(n, F) for n in ("int_d", "int_q", "int_w", "rem_d", "rem_q", "rem_w", "i_d_ref", "i_q_ref", "torque_ref", "w_ref")] + [("count", I), ("started", I), ("limited", I), ("safety", CSafety)]
 
 
 MEAS = np.dtype([("i_a", "f4"), ("i_b", "f4"), ("i_c", "f4"), ("theta_e", "f4"), ("omega_m", "f4"), ("v_dc", "f4"), ("temp_c", "f4"), ("flags", "u4")])

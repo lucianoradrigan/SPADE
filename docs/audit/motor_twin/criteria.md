@@ -105,3 +105,37 @@ Definitions that a later task still needs are added to this section, dated, in a
 | F1, episode | The motor turns at the requested speed with the load applied from the start. Settling 0 to 0.3 s; healthy reference 0.3 to 0.8 s (5 windows); fault at 0.8 s; end at 1.6 s. The 5 reference windows are never scored; scored windows are those after 0.8 s |
 | F1, healthy windows | All scored windows of healthy episodes. In a faulted episode no window before the fault is scored |
 | F1, faults | Odd conditions carry a fault, cycling through the seven kinds; the phase or sensor is random |
+
+### 5.2 Added on 2026-12-26 for task T2 of the closing round, before writing or measuring any of it
+
+Reason: the ramp after a lost link had no maximum time, the twin assumed a bus that absorbs all the braking energy, and
+no episode of E1–E5 brakes. The limits come from Luciano's instructions of 2026-12-27; the definitions are ours.
+
+**What is built**
+
+| Item | Definition |
+|---|---|
+| Bus `stiff` | Constant voltage, as until now. It stays the default and its results must be bit-identical to those before T2 |
+| Bus `one_quadrant` | A capacitor and a source that supplies at the voltage of the condition and never absorbs. Capacitance `assumed`: 1, 5 and 20 mF. Inverter losses are not modelled, so all the electrical energy the motor returns reaches the capacitor (pessimistic) |
+| Voltage limit | The torque opposed to the speed is limited to T_max × k. k falls linearly from 1 to 0 between +13 % and +18 % of the nominal V_dc of the profile. The overvoltage trip stays at +20 %. It acts in every braking, every 100 µs, in Python and in C |
+| Maximum ramp time | 2 × ω_ref_max / slope of the ramp, computed from the profile. When it ends, the output goes to the safe state already computed (coast or active short circuit) |
+
+**Criteria.** 1,000 conditions of `validation`, the C core in closed loop, all non-idealities on. The motor starts at
+its requested speed; the event is at 0.1 s.
+
+| ID | Criterion | Pass if |
+|---|---|---|
+| B1 | Link lost: time from the last message until the output is cut, bus `stiff`, inertia × 1 and × 10, each with the load of the condition and without load | ≤ maximum ramp time + 20 ms in 100 % of the 4,000 runs |
+| B2 | The reference goes from the steady speed to zero, bus `one_quadrant`, 1, 5 and 20 mF, each with the load of the condition and without load; observed for 1.5 s | 0 overvoltage trips in the 2,000 runs of each capacitance. Judged per capacitance |
+| B3 | Regression with the bus `stiff`: E1–E5 on `validation`, C1, C2, S1 | No verdict changes. C1 is also measured, with the same 1e-5 limit, over 20 braking sequences on 5 mF, where the voltage limit acts |
+
+**Fixed in advance**
+
+- If B2 fails with a capacitance, the band and the trip do not move: the smallest capacitance that meets it is reported,
+  searched on `tuning` seeds and labelled post-hoc.
+- If the voltage limit makes a ramp reach its maximum time, the cut is the correct result. The time is not raised.
+- E1–E5 are not measured again on `test`. The artifact keeps its result only if the controller is bit-identical on the
+  bus `stiff`, which B3 checks.
+- **Gate:** the bus option is an input of the gate and is written in its report. With `stiff` (default) the simulation
+  verdict covers B1 and says that B2 is not judged. With `one_quadrant` and a capacitance, B2 of that capacitance counts.
+- The capacitance and the supply of the bench are undefined, so the bring-up verdict asks for them.

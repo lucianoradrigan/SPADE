@@ -5,7 +5,8 @@ algorithm in float32: a change here is a change there (criteria C1 and C2).
 
 Every gain comes from the profile. The current loop is designed for T_sigma = 1.5 periods (one period
 of computation and half of hold) and the voltage angle is advanced by the same 1.5 periods. There is
-no field weakening: the controller works in the constant-torque region (decision L02).
+no field weakening: the controller works in the constant-torque region (decision L02). Above +13 % of the
+nominal bus voltage the torque opposed to the speed is limited, and it is zero at +18 %.
 The controller receives ``Measured`` only."""
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ import dataclasses
 
 import numpy as np
 
+from driveflow.twin.control.limits import BRAKE_BAND
 from driveflow.twin.control.mtpa import torque_table
 from driveflow.twin.plant import pmsm
 from driveflow.twin.plant.twin_plant import Measured
@@ -44,6 +46,8 @@ class FocParams:
     period_s: float
     table_d: tuple
     table_q: tuple
+    v_brake_lo: float           # above this bus voltage the braking torque starts to fall
+    v_brake_hi: float           # and here it is zero
 
     def scaled(self, x) -> "FocParams":
         """Five multipliers on the gains, the search space of the classical tuning:
@@ -64,7 +68,8 @@ def design(profile, period_s: float = 1e-4, t_sigma_periods: float = 1.5, speed_
         pole_pairs=si["pole_pairs"], r_s=si["r_s"], l_d=si["l_d"], l_q=si["l_q"], psi_p=si["psi_p"],
         kp_d=si["l_d"] / (2.0 * t_sigma), kp_q=si["l_q"] / (2.0 * t_sigma), ki_d=si["r_s"] / (2.0 * t_sigma), ki_q=si["r_s"] / (2.0 * t_sigma),
         kp_w=kp_w, ki_w=kp_w / (a * a * t_speed), i_max=si["i_max"], t_max=t_max, accel_max=2.0 * t_max / j,
-        comp_periods=t_sigma_periods, speed_divider=speed_divider, period_s=period_s, table_d=tuple(td), table_q=tuple(tq))
+        comp_periods=t_sigma_periods, speed_divider=speed_divider, period_s=period_s, table_d=tuple(td), table_q=tuple(tq),
+        v_brake_lo=BRAKE_BAND[0] * si["v_dc"], v_brake_hi=BRAKE_BAND[1] * si["v_dc"])
 
 
 class FocController:
@@ -81,6 +86,7 @@ class FocController:
         z = lambda: np.zeros(self.n)
         self.int_d, self.int_q, self.int_w = z(), z(), z()
         self.i_d_ref, self.i_q_ref, self.torque_ref, self.w_ref = z(), z(), z(), z()
+        self._limited = np.zeros(self.n, dtype=bool)
         self.count = 0
         self._started = False
         self.log = {}
@@ -96,7 +102,13 @@ class FocController:
         i_q = self.table_q[k] + frac * (self.table_q[k + 1] - self.table_q[k])
         return i_d, np.where(torque < 0, -i_q, i_q)
 
-    def _speed(self, omega, omega_ref):
+    def braking(self, torque, omega, v_dc):
+        """The torque the bus voltage allows: only a torque opposed to the speed is limited."""
+        p = self.par
+        cap = p.t_max * np.clip((p.v_brake_hi - v_dc) / (p.v_brake_hi - p.v_brake_lo), 0.0, 1.0)
+        return np.where((v_dc > p.v_brake_lo) & (torque * omega < 0), np.clip(torque, -cap, cap), torque)
+
+    def _speed(self, omega, omega_ref, v_dc):
         p = self.par
         dt = p.period_s * p.speed_divider
         step = p.accel_max * dt
@@ -105,7 +117,7 @@ class FocController:
         raw = p.kp_w * e + self.int_w
         torque = np.clip(raw, -p.t_max, p.t_max)
         # clamping: integrate only if not pushing further into the limit
-        hold = (raw != torque) & (raw * e > 0)
+        hold = (raw != self.braking(torque, omega, v_dc)) & (raw * e > 0)
         self.int_w = np.clip(np.where(hold, self.int_w, self.int_w + p.ki_w * dt * e), -p.t_max, p.t_max)
         self.torque_ref = torque
         self.i_d_ref, self.i_q_ref = self.references(torque)
@@ -124,7 +136,12 @@ class FocController:
         if i_ref is not None:
             self.i_d_ref, self.i_q_ref = i_ref
         elif self.count == 0:
-            self._speed(m.omega_rad_s, omega_ref)
+            self._speed(m.omega_rad_s, omega_ref, m.v_dc_v)
+        if i_ref is None:  # every period, not only when the speed loop runs: the bus is faster than 1 ms
+            high = m.v_dc_v > p.v_brake_lo
+            if high.any() or self._limited.any():
+                self.i_d_ref, self.i_q_ref = self.references(self.braking(self.torque_ref, m.omega_rad_s, m.v_dc_v))
+            self._limited = high
         self.count = (self.count + 1) % p.speed_divider
 
         i_a, i_b = pmsm.abc_to_ab(m.i_abc_a[:, 0], m.i_abc_a[:, 1], m.i_abc_a[:, 2])

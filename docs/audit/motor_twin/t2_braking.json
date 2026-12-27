@@ -1,0 +1,451 @@
+{
+ "task": "t2_braking",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.t2_braking report",
+ "commit": "922f010+uncommitted",
+ "written": "2026-12-26T22:52:37+00:00",
+ "B1": {
+  "cells": [
+   {
+    "inertia": 10.0,
+    "load": "load of the condition",
+    "runs": 1000,
+    "limit_s": 0.7150000000000001,
+    "worst_s": 0.7150000000000001,
+    "late": 0,
+    "cut_by_time": 540,
+    "speed_at_cut_max_rad_s": 261.5664522169214,
+    "returned_j_max": 25976.27105753249,
+    "other_trips": {
+     "overcurrent": 3
+    }
+   },
+   {
+    "inertia": 10.0,
+    "load": "no load",
+    "runs": 1000,
+    "limit_s": 0.7150000000000001,
+    "worst_s": 0.7150000000000001,
+    "late": 0,
+    "cut_by_time": 691,
+    "speed_at_cut_max_rad_s": 263.7850134341185,
+    "returned_j_max": 27009.6613735018,
+    "other_trips": {
+     "overcurrent": 3
+    }
+   },
+   {
+    "inertia": 1.0,
+    "load": "load of the condition",
+    "runs": 1000,
+    "limit_s": 0.7150000000000001,
+    "worst_s": 0.44880000000000003,
+    "late": 0,
+    "cut_by_time": 16,
+    "speed_at_cut_max_rad_s": 2.5755202812575546,
+    "returned_j_max": 4906.3363882650465,
+    "other_trips": {}
+   },
+   {
+    "inertia": 1.0,
+    "load": "no load",
+    "runs": 1000,
+    "limit_s": 0.7150000000000001,
+    "worst_s": 0.4843,
+    "late": 0,
+    "cut_by_time": 0,
+    "speed_at_cut_max_rad_s": 1.9960060068716026,
+    "returned_j_max": 5917.529727155547,
+    "other_trips": {}
+   }
+  ],
+  "limit_s": 0.7150000000000001,
+  "worst_s": 0.7150000000000001,
+  "runs": 4000,
+  "late": 0
+ },
+ "B2": {
+  "1 mF": {
+   "cells": [
+    {
+     "capacitance_f": 0.001,
+     "load": "load of the condition",
+     "runs": 1000,
+     "overvoltage_trips": 966,
+     "peak_v_max": 1552.1990481436726,
+     "stopped": 900,
+     "stop_s_median": 0.228,
+     "stop_s_max": 1.4868000000000001,
+     "peak_a": 444.7843189636417,
+     "other_trips": {
+      "overspeed": 1
+     }
+    },
+    {
+     "capacitance_f": 0.001,
+     "load": "no load",
+     "runs": 1000,
+     "overvoltage_trips": 978,
+     "peak_v_max": 509.0974175829635,
+     "stopped": 26,
+     "stop_s_median": 0.03665,
+     "stop_s_max": 0.08560000000000001,
+     "peak_a": 248.35121180264463,
+     "other_trips": {}
+    }
+   ],
+   "runs": 2000,
+   "overvoltage_trips": 1944
+  },
+  "5 mF": {
+   "cells": [
+    {
+     "capacitance_f": 0.005,
+     "load": "load of the condition",
+     "runs": 1000,
+     "overvoltage_trips": 481,
+     "peak_v_max": 1542.3533522131345,
+     "stopped": 901,
+     "stop_s_median": 0.2281,
+     "stop_s_max": 1.487,
+     "peak_a": 383.8508409008768,
+     "other_trips": {
+      "overspeed": 154
+     }
+    },
+    {
+     "capacitance_f": 0.005,
+     "load": "no load",
+     "runs": 1000,
+     "overvoltage_trips": 528,
+     "peak_v_max": 428.3378479644889,
+     "stopped": 133,
+     "stop_s_median": 0.0328,
+     "stop_s_max": 0.1,
+     "peak_a": 257.26527955721207,
+     "other_trips": {}
+    }
+   ],
+   "runs": 2000,
+   "overvoltage_trips": 1009
+  },
+  "20 mF": {
+   "cells": [
+    {
+     "capacitance_f": 0.02,
+     "load": "load of the condition",
+     "runs": 1000,
+     "overvoltage_trips": 0,
+     "peak_v_max": 1467.539953912196,
+     "stopped": 917,
+     "stop_s_median": 0.1447,
+     "stop_s_max": 1.5007000000000001,
+     "peak_a": 378.0133833371558,
+     "other_trips": {
+      "overspeed": 329
+     }
+    },
+    {
+     "capacitance_f": 0.02,
+     "load": "no load",
+     "runs": 1000,
+     "overvoltage_trips": 0,
+     "peak_v_max": 391.3744264420204,
+     "stopped": 306,
+     "stop_s_median": 0.0509,
+     "stop_s_max": 0.9916,
+     "peak_a": 276.0153290006407,
+     "other_trips": {}
+    }
+   ],
+   "runs": 2000,
+   "overvoltage_trips": 0
+  }
+ },
+ "B3": {
+  "pass": true,
+  "evaluation": {
+   "E1": {
+    "value": 0,
+    "limit": 0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E2": {
+    "value": 254.73848232998301,
+    "limit": 276.0,
+    "beyond": 0,
+    "pass": true
+   },
+   "E3": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_ratio_to_limit": 0.37396129377584986,
+    "pass": true
+   },
+   "E4": {
+    "value": 1.0,
+    "limit": 0.99,
+    "beyond": 0,
+    "worst_a": 4.959807315184207,
+    "pass": true
+   },
+   "E5": {
+    "value": 81.29043010348224,
+    "limit": 155.0,
+    "beyond": 0,
+    "label": "uncalibrated",
+    "pass": true
+   },
+   "conditions": 1000
+  },
+  "bit_identical": {
+   "peak_a": true,
+   "bad": true,
+   "speed_error_rad_s": true,
+   "ripple_a": true,
+   "i_steady_a": true,
+   "tracking_rms_a": true,
+   "saturated_frac": true,
+   "winding_c": true
+  },
+  "same_verdicts": true,
+  "C1": 4.246933940052975e-06,
+  "C1_braking": {
+   "value": 6.566693696441158e-06,
+   "per_condition": [
+    7.635288475140497e-07,
+    4.243122916895598e-06,
+    2.066294199396429e-06,
+    4.316179751407858e-06,
+    3.6838069090787327e-06,
+    2.8193326987336577e-06,
+    1.5534118330605013e-06,
+    4.106230591179562e-06,
+    6.566693696441158e-06,
+    4.473073367158893e-06,
+    1.9136227223167474e-06,
+    3.7486992177589638e-06,
+    3.4793622308120667e-06,
+    2.4722955860508045e-06,
+    1.1746891274417783e-06,
+    1.0437351358063725e-06,
+    3.1548377980097302e-06,
+    4.289122265725342e-06,
+    4.297893145365728e-06,
+    1.3618581116544789e-06
+   ],
+   "steps": 120000,
+   "limited_steps": 88814,
+   "capacitance_f": 0.005
+  },
+  "C2": {
+   "i_q_rmse_pct_of_i_max": 0.29728608813670065,
+   "omega_rmse_pct_of_nominal": 0.003082434781904051
+  },
+  "S1": true
+ },
+ "B2_met_by": [
+  "20 mF"
+ ],
+ "capacity_posthoc": {
+  "label": "post-hoc",
+  "scan": [
+   {
+    "mf": 6,
+    "partition": "tuning",
+    "capacitance_f": 0.006,
+    "load": "no load",
+    "runs": 250,
+    "overvoltage_trips": 87,
+    "peak_v_max": 422.66248936116943,
+    "stopped": 36,
+    "stop_s_median": 0.03845,
+    "stop_s_max": 0.0618,
+    "peak_a": 253.76114029223478,
+    "other_trips": {}
+   },
+   {
+    "mf": 8,
+    "partition": "tuning",
+    "capacitance_f": 0.008,
+    "load": "no load",
+    "runs": 250,
+    "overvoltage_trips": 17,
+    "peak_v_max": 418.8008126948695,
+    "stopped": 46,
+    "stop_s_median": 0.04345,
+    "stop_s_max": 0.1782,
+    "peak_a": 255.2148464649275,
+    "other_trips": {}
+   },
+   {
+    "mf": 10,
+    "partition": "tuning",
+    "capacitance_f": 0.01,
+    "load": "no load",
+    "runs": 250,
+    "overvoltage_trips": 4,
+    "peak_v_max": 415.15864663303694,
+    "stopped": 54,
+    "stop_s_median": 0.0444,
+    "stop_s_max": 0.1575,
+    "peak_a": 256.3598157911977,
+    "other_trips": {}
+   },
+   {
+    "mf": 12,
+    "partition": "tuning",
+    "capacitance_f": 0.012,
+    "load": "no load",
+    "runs": 250,
+    "overvoltage_trips": 3,
+    "peak_v_max": 413.77467461398004,
+    "stopped": 60,
+    "stop_s_median": 0.0469,
+    "stop_s_max": 0.1507,
+    "peak_a": 256.2336568076351,
+    "other_trips": {}
+   },
+   {
+    "mf": 15,
+    "partition": "tuning",
+    "capacitance_f": 0.015,
+    "load": "no load",
+    "runs": 250,
+    "overvoltage_trips": 1,
+    "peak_v_max": 411.7652571535431,
+    "stopped": 66,
+    "stop_s_median": 0.048350000000000004,
+    "stop_s_max": 0.1507,
+    "peak_a": 258.774858228568,
+    "other_trips": {}
+   },
+   {
+    "mf": 20,
+    "partition": "tuning",
+    "capacitance_f": 0.02,
+    "load": "no load",
+    "runs": 250,
+    "overvoltage_trips": 0,
+    "peak_v_max": 389.93426752380077,
+    "stopped": 77,
+    "stop_s_median": 0.050100000000000006,
+    "stop_s_max": 0.20220000000000002,
+    "peak_a": 258.98318990271434,
+    "other_trips": {}
+   },
+   {
+    "mf": 25,
+    "partition": "tuning",
+    "capacitance_f": 0.025,
+    "load": "no load",
+    "runs": 250,
+    "overvoltage_trips": 0,
+    "peak_v_max": 389.7367107974635,
+    "stopped": 88,
+    "stop_s_median": 0.05215,
+    "stop_s_max": 0.1539,
+    "peak_a": 260.2016161293959,
+    "other_trips": {}
+   },
+   {
+    "mf": 30,
+    "partition": "tuning",
+    "capacitance_f": 0.03,
+    "load": "no load",
+    "runs": 250,
+    "overvoltage_trips": 0,
+    "peak_v_max": 389.75344128402355,
+    "stopped": 94,
+    "stop_s_median": 0.05305,
+    "stop_s_max": 0.2073,
+    "peak_a": 260.20356644569154,
+    "other_trips": {}
+   },
+   {
+    "mf": 40,
+    "partition": "tuning",
+    "capacitance_f": 0.04,
+    "load": "no load",
+    "runs": 250,
+    "overvoltage_trips": 0,
+    "peak_v_max": 389.6716616359613,
+    "stopped": 109,
+    "stop_s_median": 0.057300000000000004,
+    "stop_s_max": 0.1975,
+    "peak_a": 260.3370531916618,
+    "other_trips": {}
+   }
+  ],
+  "smallest_mf": 20,
+  "validation": [
+   {
+    "mf": 20,
+    "partition": "validation",
+    "capacitance_f": 0.02,
+    "load": "load of the condition",
+    "runs": 1000,
+    "overvoltage_trips": 0,
+    "peak_v_max": 1467.539953912196,
+    "stopped": 917,
+    "stop_s_median": 0.1447,
+    "stop_s_max": 1.5007000000000001,
+    "peak_a": 378.0133833371558,
+    "other_trips": {
+     "overspeed": 329
+    }
+   },
+   {
+    "mf": 20,
+    "partition": "validation",
+    "capacitance_f": 0.02,
+    "load": "no load",
+    "runs": 1000,
+    "overvoltage_trips": 0,
+    "peak_v_max": 391.3744264420204,
+    "stopped": 306,
+    "stop_s_median": 0.0509,
+    "stop_s_max": 0.9916,
+    "peak_a": 276.0153290006407,
+    "other_trips": {}
+   }
+  ]
+ },
+ "exploratory": {
+  "partition": "tuning, from seed 10000",
+  "controller": "designed FOC without the voltage limit and without the maximum time",
+  "rows": [
+   {
+    "case": "ramp, no load",
+    "motors": 100,
+    "output_off_s_max": 0.36910000000000004,
+    "stopped": 100,
+    "returned_j_median": 861.8994171476465,
+    "returned_j_max": 4453.493427999797,
+    "would_exceed_the_trip_with_5_mF": 83
+   },
+   {
+    "case": "ramp, no load, inertia x 10",
+    "motors": 40,
+    "output_off_s_max": 3.0098000000000003,
+    "stopped": 40,
+    "returned_j_median": 8152.506740791679,
+    "returned_j_max": 37910.370879503025,
+    "would_exceed_the_trip_with_5_mF": 40
+   },
+   {
+    "case": "cut at 20 ms, no load",
+    "motors": 100,
+    "output_off_s_max": 0.02,
+    "stopped": 0,
+    "returned_j_median": 0.10162061318802354,
+    "returned_j_max": 0.8116065619572335,
+    "would_exceed_the_trip_with_5_mF": 0
+   }
+  ]
+ },
+ "artifact": "foc-d6e623ebc44e",
+ "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61"
+}

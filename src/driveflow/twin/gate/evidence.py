@@ -19,7 +19,7 @@ from driveflow.twin.control.foc import FocController, FocParams
 from driveflow.twin.control.residual import ResidualPolicy
 from driveflow.twin.export import artifact as art_mod
 from driveflow.twin.plant import pmsm
-from driveflow.twin.plant.twin_plant import PERIOD_S, Measured, TwinPlant
+from driveflow.twin.plant.twin_plant import PERIOD_S, Measured, TwinOptions, TwinPlant
 
 BANNED = {"malloc", "calloc", "realloc", "free", "printf", "puts", "sprintf", "fprintf"}
 C_CONDITIONS = 20          # criteria.md, section 5: seeds 20000-20019
@@ -37,7 +37,8 @@ def reference(values: dict) -> tuple[FocParams, ResidualPolicy | None]:
     i_max = float(np.hypot(values["table_d"][-1], values["table_q"][-1]))
     foc = FocParams(pole_pairs=values["pole_pairs"], r_s=float("nan"), l_d=values["l_d"], l_q=values["l_q"], psi_p=values["psi_p"], kp_d=values["kp_d"], kp_q=values["kp_q"], ki_d=values["ki_d_ts"] / ts, ki_q=values["ki_q_ts"] / ts,
                     kp_w=values["kp_w"], ki_w=values["ki_w_ts"] / (ts * div), i_max=i_max, t_max=values["t_max"], accel_max=values["w_ref_step"] / (ts * div), comp_periods=values["comp_s"] / ts,
-                    speed_divider=div, period_s=ts, table_d=tuple(values["table_d"]), table_q=tuple(values["table_q"]))
+                    speed_divider=div, period_s=ts, table_d=tuple(values["table_d"]), table_q=tuple(values["table_q"]),
+                    v_brake_lo=values["limits"]["v_brake_lo"], v_brake_hi=values["limits"]["v_brake_hi"])
     if not values["net_layers"]:
         return foc, None
     layers, n, w, b = [], 6, 0, 0
@@ -102,6 +103,24 @@ def parity(profile, values: dict, index=range(C_CONDITIONS), max_steps: int | No
     rmse = np.array([np.sqrt(np.mean((a[: last[k], k] - b[: last[k], k]) ** 2, axis=0)) for k in range(c.n_env)])
     return {"C1": {"value": float(per.max()), "per_condition": per.tolist(), "steps": int(steps * c.n_env)},
             "C2": {"i_q_rmse_pct_of_i_max": float(100 * rmse[:, 0].max() / si["i_max"]), "omega_rmse_pct_of_nominal": float(100 * rmse[:, 1].max() / si["omega_nominal"])}, "conditions": c.n_env}
+
+
+def braking_parity(profile, values: dict, index=range(C_CONDITIONS), steps: int = 6000, capacitance_f: float = 5e-3) -> dict:
+    """C1 where the voltage limit acts (B3): motors that brake to zero on a one-quadrant bus, recorded with the
+    Python controller. The recorded bus is held under the trip limit: here the protections are not judged."""
+    from driveflow.twin.gate import braking
+
+    foc, residual = reference(values)
+    c = braking.running("validation", index, load=False)
+    plant, ctrl = TwinPlant(TwinOptions(bus="one_quadrant", bus_capacitance_f=capacitance_f)), FocController(foc, c.n_env, residual)
+    out, rows, limited = plant.reset(profile, c), [], 0
+    for _ in range(steps):
+        rows.append(cbridge.pack_measured(out.measured))
+        rows[-1]["v_dc"] = np.minimum(rows[-1]["v_dc"], np.float32(values["limits"]["v_dc_max"] - 1.0))
+        out = plant.step(ctrl.step(out.measured, 0.0))
+        limited += int((ctrl.braking(ctrl.torque_ref, out.measured.omega_rad_s, out.measured.v_dc_v) != ctrl.torque_ref).sum())
+    per = open_loop_error(np.array(rows), np.zeros(c.n_env), values, foc, residual)
+    return {"value": float(per.max()), "per_condition": per.tolist(), "steps": steps * c.n_env, "limited_steps": limited, "capacitance_f": capacitance_f}
 
 
 # ------------------------------------------------------------------------------ static review
@@ -178,13 +197,21 @@ def measure_false_trips(folder, index=None) -> Path:
     return write(art, "false_trips", inj.false_trips(art, index), "python -m driveflow.twin gate --measure")
 
 
+def measure_braking(folder, index=None) -> Path:
+    from driveflow.twin.gate import braking
+
+    art = art_mod.load(folder)
+    data = braking.measure(art["profile"], art["controller"], index) | {"C1_braking": braking_parity(art["profile"], art["controller"])}
+    return write(art, "braking", data, "python -m driveflow.twin gate --measure")
+
+
 def measure(folder) -> list[Path]:
     """Every measurement of an artifact, two processes at a time."""
     import concurrent.futures as cf
 
     with cf.ProcessPoolExecutor(2) as pool:
         done = [f.result() for f in [pool.submit(g, folder) for g in (measure_false_trips, measure_trips, measure_parity)]]
-    return [*done, measure_sil(folder)]
+    return [*done, measure_sil(folder), measure_braking(folder)]
 
 
 # ------------------------------------------------------------------------------ software in the loop

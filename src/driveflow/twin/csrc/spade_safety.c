@@ -33,6 +33,7 @@ void spade_safety_init(spade_safety_t *s)
     s->link_age = 0;
     s->link_lost = 0;
     s->link_ref = 0.0f;
+    s->ramp_count = 0;
     s->bringup_count = 0;
     s->started = 0;
 }
@@ -92,7 +93,8 @@ static void check_open_phase(spade_safety_t *s, const spade_limits_t *lim, const
 }
 
 /* Link to an upper board: without a new reference for link_periods the motor is ramped to zero with this
- * board's own speed loop and then the output is disabled. The loss is latched. */
+ * board's own speed loop. The output is disabled when the motor stops or after ramp_periods, whatever
+ * comes first. The loss is latched. */
 static float check_link(spade_safety_t *s, const spade_limits_t *lim, const spade_meas_t *m, float omega_ref)
 {
     if ((m->flags & SPADE_FLAG_LINK_USED) == 0UL)
@@ -115,7 +117,8 @@ static float check_link(spade_safety_t *s, const spade_limits_t *lim, const spad
         s->link_ref += lim->ramp_step;
     else
         s->link_ref = 0.0f;
-    if (s->link_ref == 0.0f && fabsf(m->omega_m) < lim->omega_stop)
+    s->ramp_count += 1;
+    if ((s->link_ref == 0.0f && fabsf(m->omega_m) < lim->omega_stop) || s->ramp_count > lim->ramp_periods)
         s->state = SPADE_STATE_TRIPPED;
     return s->link_ref;
 }
