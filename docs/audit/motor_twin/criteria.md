@@ -177,3 +177,18 @@ again and `faults_test` is not used.
 | D3, emulated | The ESP32-S3 binary in QEMU on recorded windows against the C core on the PC: ≤ 1e-5, same alarms. No latency |
 | Rate check | False alarms and detection of the C network on `faults_validation`, next to those of MT7 on the same partition. It is a check of the port, not a new measurement of F1 |
 | Memory | Static. The weights go only to the ESP32-S3 and the PC; the C2000 runs the accumulator |
+
+### 5.6 Added on 2026-12-27 for task U3: does S-27 depend on the kind of load?
+
+A measurement of an open finding, not a criterion: it has no limit, and the braking rule does not change.
+
+**Known before writing this:** T2 (constant torque, 20 mF, the 1,000 loaded `validation` motors: 329 overspeed trips) and
+an exploration of Luciano with the `tuning` seeds 17000–17299 (104 of 300 with a constant torque, 0 of 300 with a load
+that only opposes the motion). The result with the second load on `validation` is not known.
+
+| Item | Definition |
+|---|---|
+| Runs | Braking to zero of B2 (section 5.2): designed FOC in the C core, bus `one_quadrant`, 20 mF, 1.5 s after the event, 1,000 `validation` motors (seeds 20000–20999), each with the load of its condition |
+| Constant torque | As in T2: the torque keeps its value and sign when the motor stops and turns back, as a hanging weight does. It must give again the counts of T2 |
+| Load that only opposes the motion | Same magnitude, sign always against the speed, as friction does; proportional to the speed under 0.5 rad/s, so it is zero at standstill |
+| Reported | Overspeed and overvoltage trips with their 95 % Wilson interval, motors that stopped, and the highest speed backwards |
