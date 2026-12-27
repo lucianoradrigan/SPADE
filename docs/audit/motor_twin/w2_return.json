@@ -2,148 +2,148 @@
  "task": "w2_return",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.w2_return",
- "commit": "914b942+uncommitted",
- "written": "2026-12-27T16:34:42+00:00",
+ "commit": "3e4d320",
+ "written": "2026-12-27T16:51:10+00:00",
  "K5": {
   "instants": [
    {
     "k": 1383898,
     "t_s": 138.3898,
     "computed_periods": 7898,
-    "wall_ms": 6.1208580154925585,
+    "wall_ms": 5.684740986907855,
     "same": true
    },
    {
     "k": 1434875,
     "t_s": 143.4875,
     "computed_periods": 26875,
-    "wall_ms": 21.786641998915,
+    "wall_ms": 19.681303994730115,
     "same": true
    },
    {
     "k": 1517929,
     "t_s": 151.7929,
     "computed_periods": 13929,
-    "wall_ms": 10.710670991102234,
+    "wall_ms": 10.241105017485097,
     "same": true
    },
    {
     "k": 2005192,
     "t_s": 200.5192,
     "computed_periods": 21192,
-    "wall_ms": 16.864248987985775,
+    "wall_ms": 15.399388008518144,
     "same": true
    },
    {
     "k": 2215168,
     "t_s": 221.51680000000002,
     "computed_periods": 7168,
-    "wall_ms": 5.287150997901335,
+    "wall_ms": 3.986317024100572,
     "same": true
    },
    {
     "k": 3295321,
     "t_s": 329.5321,
     "computed_periods": 31321,
-    "wall_ms": 24.491702002706006,
+    "wall_ms": 17.227072006789967,
     "same": true
    },
    {
     "k": 3411765,
     "t_s": 341.17650000000003,
     "computed_periods": 19765,
-    "wall_ms": 15.288644994143397,
+    "wall_ms": 11.102452001068741,
     "same": true
    },
    {
     "k": 3510399,
     "t_s": 351.0399,
     "computed_periods": 22399,
-    "wall_ms": 17.290806979872286,
+    "wall_ms": 12.5125179765746,
     "same": true
    },
    {
     "k": 4120352,
     "t_s": 412.03520000000003,
     "computed_periods": 24352,
-    "wall_ms": 23.78994398168288,
+    "wall_ms": 13.440114998957142,
     "same": true
    },
    {
     "k": 5868341,
     "t_s": 586.8341,
     "computed_periods": 12341,
-    "wall_ms": 9.788764989934862,
+    "wall_ms": 6.8269869952928275,
     "same": true
    },
    {
     "k": 6523991,
     "t_s": 652.3991,
     "computed_periods": 27991,
-    "wall_ms": 21.5215029893443,
+    "wall_ms": 15.589107002597302,
     "same": true
    },
    {
     "k": 7047890,
     "t_s": 704.789,
     "computed_periods": 7890,
-    "wall_ms": 7.138363987905905,
+    "wall_ms": 4.3523560161702335,
     "same": true
    },
    {
     "k": 7939744,
     "t_s": 793.9744000000001,
     "computed_periods": 3744,
-    "wall_ms": 2.885259978938848,
+    "wall_ms": 2.0547029853332788,
     "same": true
    },
    {
     "k": 8245634,
     "t_s": 824.5634,
     "computed_periods": 21634,
-    "wall_ms": 16.148611990502104,
+    "wall_ms": 11.835470999358222,
     "same": true
    },
    {
     "k": 8951630,
     "t_s": 895.163,
     "computed_periods": 23630,
-    "wall_ms": 18.509412999264896,
+    "wall_ms": 13.272735988721251,
     "same": true
    },
    {
     "k": 9816319,
     "t_s": 981.6319000000001,
     "computed_periods": 24319,
-    "wall_ms": 19.7502390074078,
+    "wall_ms": 21.246077987598255,
     "same": true
    },
    {
     "k": 10065998,
     "t_s": 1006.5998000000001,
     "computed_periods": 17998,
-    "wall_ms": 10.566033015493304,
+    "wall_ms": 13.609604007797316,
     "same": true
    },
    {
     "k": 10840844,
     "t_s": 1084.0844,
     "computed_periods": 24844,
-    "wall_ms": 19.845289003569633,
+    "wall_ms": 18.631837010616437,
     "same": true
    },
    {
     "k": 10955693,
     "t_s": 1095.5693,
     "computed_periods": 11693,
-    "wall_ms": 9.121766983298585,
+    "wall_ms": 8.88040999416262,
     "same": true
    },
    {
     "k": 11667716,
     "t_s": 1166.7716,
     "computed_periods": 19716,
-    "wall_ms": 16.39210100984201,
+    "wall_ms": 15.142499003559351,
     "same": true
    }
   ],

@@ -1,6 +1,6 @@
 # W1: the engine of the test bench in C
 
-**SIMULATED.** Command: `python -m experiments.motor_twin.w1_engine` · code at `914b942` · data: [`w1_engine.json`](w1_engine.json)
+**SIMULATED.** Command: `python -m experiments.motor_twin.w1_engine` · code at `3e4d320` · data: [`w1_engine.json`](w1_engine.json)
 
 | ID | Measured | Limit | Result |
 |---|---|---|---|

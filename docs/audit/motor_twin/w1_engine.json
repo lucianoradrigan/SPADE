@@ -2,8 +2,8 @@
  "task": "w1_engine",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.w1_engine",
- "commit": "914b942",
- "written": "2026-12-27T16:33:51+00:00",
+ "commit": "3e4d320",
+ "written": "2026-12-27T16:50:10+00:00",
  "K7": {
   "simulated_s": 3600.0,
   "wall_s": 16.863820052996743,

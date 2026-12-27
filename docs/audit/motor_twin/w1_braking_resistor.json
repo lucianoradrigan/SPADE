@@ -2,8 +2,8 @@
  "task": "w1_braking_resistor",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.w1_braking_resistor",
- "commit": "914b942",
- "written": "2026-12-27T16:34:07+00:00",
+ "commit": "3e4d320",
+ "written": "2026-12-27T16:50:35+00:00",
  "K4": {
   "rows": [
    {
