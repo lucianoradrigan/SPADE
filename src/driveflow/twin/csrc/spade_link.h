@@ -14,9 +14,9 @@
 
 #define SPADE_LINK_SYNC 0xA5U
 #define SPADE_LINK_REFERENCE 1U /* 1 float: speed reference, rad/s */
-#define SPADE_LINK_WINDOW 2U    /* 27 floats: spade_window_t of the residual */
+#define SPADE_LINK_WINDOW 2U    /* 30 floats: spade_window_t of the residual */
 #define SPADE_LINK_STATUS 3U    /* 6 floats: speed, i_d_ref, i_q_ref, v_dc, temperature, state */
-#define SPADE_LINK_MAX_FLOATS 27
+#define SPADE_LINK_MAX_FLOATS 30
 #define SPADE_LINK_OVERHEAD 6
 #define SPADE_LINK_MAX_OCTETS (SPADE_LINK_OVERHEAD + 4 * SPADE_LINK_MAX_FLOATS)
 

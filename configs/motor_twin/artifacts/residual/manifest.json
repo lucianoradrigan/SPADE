@@ -1,22 +1,24 @@
 {
- "schema": "spade.motor_twin.artifact/1",
- "id": "residual-1582cf08aac5",
+ "schema": "spade.motor_twin.artifact/2",
+ "id": "residual-289d9d6a66fe",
  "name": "residual",
  "status": "candidate",
  "label": "SIMULATED",
- "created_utc": "2026-12-26T22:27:42+00:00",
- "commit": "922f010",
+ "created_utc": "2026-12-26T22:59:26+00:00",
+ "commit": "3343609",
  "profile": {
   "id": "spade_pmsm_stock",
   "status": "SIMULATED",
   "sha256": "58cda6c2e68653370ec36c0afe3ab42c23240ce1fe00f3107e3cef46f430814d"
  },
- "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
  "files": {
-  "params.json": "1582cf08aac56f6c68c88c3a14d9160a5c6bebb20d405483cd14ee786090947d",
+  "params.json": "289d9d6a66fe3ef8ea418cccf49bd30ddddc6eaa9a23b147c3bc158a4e547f88",
   "profile.yaml": "aa018c908a49ad2f8e5984f003f5f5fc4d9cc056d1a07a9203d42a49c9bc0274",
-  "spade_params.c": "0a056945ec89ceea904573d7c86344bf2597dea77cc587e6004488b16e25424c",
-  "spade_params.h": "cfef7297cd4d9c617f1ff2dd5bc7da095283260e5a7a25422f6f7e52713398ef"
+  "spade_params.c": "4a4c3991d6c69f611f9b0f0794e61c428da699099d0e4c493e90e030469e89b9",
+  "spade_params.h": "9c7a522d39085cceea980e6c1882afc545301368b98d9161eb95b6ea2dc1ba64",
+  "spade_dnet_table.c": "76adcefea1f562b0b0357c08601c2dd3df43d7809a61b7be3fb3a42bed2860ca",
+  "spade_dnet_table.h": "8c244644d49f1f7240245c9b43887d5671515a75bb8d9112d8e8d03c601087e2"
  },
  "controller": {
   "kind": "foc+residual",
@@ -67,7 +69,29 @@
   "bringup_v_frac": 0.1
  },
  "detector": {
-  "fitted": true
+  "fitted": true,
+  "kind": "network",
+  "macs": 1584,
+  "f1": {
+   "source": "docs/audit/motor_twin/mt7_f1.json",
+   "partition": "faults_test",
+   "pass": true,
+   "false_alarm": {
+    "k": 52,
+    "n": 8000,
+    "rate": 0.0065,
+    "low": 0.00496048066883965,
+    "high": 0.008513231852243832
+   },
+   "worst_fault": "resistance_asymmetry",
+   "worst_detection": {
+    "k": 131,
+    "n": 142,
+    "rate": 0.9225352112676056,
+    "low": 0.8666147313739987,
+    "high": 0.9561965660477516
+   }
+  }
  },
  "build_mode": "DRY_RUN",
  "metrics": {
@@ -95,5 +119,5 @@
   ],
   "tuning_config_sha256": "6dc35494b2d81deb4e394c8945d1e5321ffc3d7e67a74145902a26096db70735"
  },
- "manifest_sha256": "3947a5d2d78f168517ebb50f49767a5906c1aa87b28ecfd71c2435d3d41a5d5c"
+ "manifest_sha256": "ac0502e66668454e89954170fcfbb77276ed9cf3fec1f7ad7e63bc73ea110589"
 }

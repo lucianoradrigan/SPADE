@@ -2,20 +2,20 @@
  "task": "mt8_targets",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.mt8_targets <artifact folder>",
- "commit": "48d96d4",
- "written": "2026-12-26T22:53:59+00:00",
- "artifact": "foc-d6e623ebc44e",
+ "commit": "3343609+uncommitted",
+ "written": "2026-12-26T23:01:16+00:00",
+ "artifact": "foc-a3d4d50a4af9",
  "results": {
   "c2000": {
    "host": "max_duty_error=0.000e+00 enable_mismatches=0",
    "ok": true,
    "flash_bytes": {
-    "replay": 130056,
-    "dryrun": 27566
+    "replay": 130490,
+    "dryrun": 28088
    },
    "ram_bytes": {
-    "replay": 2710,
-    "dryrun": 2870
+    "replay": 2722,
+    "dryrun": 2894
    },
    "warnings": []
   },
@@ -27,7 +27,8 @@
   "esp32s3": {
    "ok": true,
    "C3": 7.21027346916806e-07,
-   "bin_bytes": 170144,
+   "D3": 4.76837158203125e-07,
+   "bin_bytes": 179248,
    "warnings": []
   }
  },
@@ -50,7 +51,7 @@
     {
      "level": "Cross-compiled",
      "ok": true,
-     "reason": "cl2000 builds and links replay and dryrun; flash 27,566 B, RAM 2,870 B in dryrun",
+     "reason": "cl2000 builds and links replay and dryrun; flash 28,088 B, RAM 2,894 B in dryrun",
      "evidence": "c2000_cross_compiled.json"
     },
     {
@@ -79,13 +80,13 @@
     {
      "level": "Cross-compiled",
      "ok": true,
-     "reason": "ESP-IDF v5.5.5 builds the image, 170144 bytes",
+     "reason": "ESP-IDF v5.5.5 builds the image, 179248 bytes",
      "evidence": "esp32s3_cross_compiled.json"
     },
     {
      "level": "Emulated",
      "ok": true,
-     "reason": "C3 in QEMU: 7.2e-07 per unit; no latency",
+     "reason": "C3 in QEMU: 7.2e-07 per unit; D3, detector: 4.8e-07; no latency",
      "evidence": "esp32s3_emulated.json"
     },
     {

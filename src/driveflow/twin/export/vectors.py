@@ -39,3 +39,31 @@ def c_header(meas, refs, expected, art_id: str) -> tuple[str, str]:
     h = note + f'#ifndef TEST_VECTORS_H\n#define TEST_VECTORS_H\n\n#include "spade_ctrl.h"\n\n#define SPADE_TEST_STEPS {n}L\n\nextern const spade_meas_t spade_test_meas[SPADE_TEST_STEPS];\nextern const float spade_test_ref[SPADE_TEST_STEPS];\nextern const spade_out_t spade_test_expected[SPADE_TEST_STEPS];\n\n#endif\n'
     c = note + '#include "test_vectors.h"\n\nconst spade_meas_t spade_test_meas[SPADE_TEST_STEPS] = {\n' + ms + "\n};\n\nconst float spade_test_ref[SPADE_TEST_STEPS] = {\n" + ",\n".join(c_float(r) for r in refs) + "\n};\n\nconst spade_out_t spade_test_expected[SPADE_TEST_STEPS] = {\n" + ex + "\n};\n"
     return h, c
+
+
+def windows(art: dict, episodes: int, partition: str = "faults_validation", first: int = 0) -> tuple[np.ndarray, np.ndarray]:
+    """(episodes, 16, 30) residual windows of ``faults_validation`` made by the C accumulator, and what the C
+    detector of this PC answers to each: (episodes, 16, 2), the score and the backup's score."""
+    from driveflow.twin.control.foc import FocController
+    from driveflow.twin.gate.evidence import reference
+
+    c = randomize.fault_conditions(partition, range(first, first + episodes))
+    plant, (foc, net), acc = TwinPlant(), reference(art["controller"]), cbridge.ResidualBatch(art["detector"], episodes)
+    ctrl, out, rows = FocController(foc, episodes, net), plant.reset(art["profile"], c), []
+    while len(rows) < 16:
+        packed, u = cbridge.pack_measured(out.measured), ctrl.step(out.measured, c.omega_ref_rad_s)
+        w = acc.step(packed, u, c.omega_ref_rad_s, (ctrl.i_d_ref, ctrl.i_q_ref))
+        if w is not None:
+            rows.append(w)
+        out = plant.step(u)
+    win = np.stack(rows, 1)
+    return win, answers(art, win)
+
+
+def answers(art: dict, win: np.ndarray) -> np.ndarray:
+    out = np.empty((*win.shape[:2], 2), dtype=np.float32)
+    for e, episode in enumerate(win):
+        det = cbridge.DetectorC(art["detector"])
+        for k, w in enumerate(episode):
+            out[e, k] = det.window(w), det.last.thresholds
+    return out

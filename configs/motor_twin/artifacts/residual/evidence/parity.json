@@ -1,11 +1,11 @@
 {
  "evidence": "parity",
  "label": "SIMULATED",
- "artifact": "residual-1582cf08aac5",
+ "artifact": "residual-289d9d6a66fe",
  "controller_sha256": "268638798dcc31719e10948570886bed84eafa2f234153f903df888b3177fca5",
- "core_sha256": "cd2e479b3e377936764b4af0d299caafbfaeb6624c031382ebb3baf696cf6c61",
- "commit": "922f010",
- "written_utc": "2026-12-26T22:46:13+00:00",
+ "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
+ "commit": "ace850d",
+ "written_utc": "2026-12-26T23:27:33+00:00",
  "command": "python -m driveflow.twin gate --measure",
  "C1": {
   "value": 7.601668053809482e-05,
@@ -66,7 +66,7 @@
   },
   "spade_safety.c": {
    "undefined": [],
-   "text": 2130,
+   "text": 2082,
    "data": 0,
    "bss": 0,
    "largest_frame_bytes": 8,
@@ -83,16 +83,20 @@
     "sincosf",
     "sqrtf"
    ],
-   "text": 3217,
+   "text": 3893,
    "data": 0,
    "bss": 0,
-   "largest_frame_bytes": 192,
+   "largest_frame_bytes": 208,
    "frames": {
+    "clear": 8,
+    "zero": 8,
     "spade_resid_init": 8,
     "spade_duty_to_ab": 8,
-    "spade_resid_step": 192,
+    "spade_resid_step": 208,
     "spade_detect_init": 8,
-    "spade_detect_window": 96
+    "spade_detect_context": 8,
+    "spade_detect_features": 112,
+    "spade_detect_thresholds": 8
    }
   },
   "spade_link.c": {

@@ -49,11 +49,14 @@ class ConditionMonitor:
         self.data = collections.deque(maxlen=size)
         self.temp_limit = temp_limit_c
 
-    def add(self, t_s: float, score: float, temp_c: float) -> dict:
-        self.data.append((t_s, score, temp_c))
+    def add(self, t_s: float, score: float, temp_c: float | None) -> dict:
+        """``temp_c`` is ``None`` when no temperature arrives: there is no trend then, and the output says so."""
+        self.data.append((t_s, score, np.nan if temp_c is None else temp_c))
         d = np.array(self.data)
-        out = {"alarm_share": float((d[:, 1] > 1.0).mean()), "temp_slope_c_per_s": 0.0, "seconds_to_temp_limit": None, "label": "AI SUGGESTION - REQUIRES VERIFICATION"}
-        if len(d) >= 10 and np.ptp(d[:, 0]) > 0:
+        out = {"alarm_share": float((d[:, 1] > 1.0).mean()), "temp_slope_c_per_s": None, "seconds_to_temp_limit": None, "temperature": "measured", "label": "AI SUGGESTION - REQUIRES VERIFICATION"}
+        if not np.isfinite(d[:, 2]).all():
+            out["temperature"] = "protection not available: no temperature channel"
+        elif len(d) >= 10 and np.ptp(d[:, 0]) > 0:
             slope = float(np.polyfit(d[:, 0] - d[0, 0], d[:, 2], 1)[0])
             out["temp_slope_c_per_s"] = slope
             if slope > 1e-6:
@@ -70,7 +73,7 @@ class Supervisor:
         """One 10 ms period: returns the reference to send; ``status`` is the last report from below."""
         ref = self.path.step(target)
         if status and self.k % 10 == 0:
-            self.health = self.monitor.add(self.k * PERIOD_S, status.get("score", -1.0), status.get("temp_c", 25.0))
+            self.health = self.monitor.add(self.k * PERIOD_S, status.get("score", -1.0), status.get("temp_c"))
             if self.log is not None:
                 self.log.write(json.dumps({"t_s": round(self.k * PERIOD_S, 3), "ref_rad_s": round(ref, 4), **status, **self.health}) + "\n")
         self.k += 1

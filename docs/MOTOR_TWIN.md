@@ -104,8 +104,9 @@ An artifact is a folder with the numbers, the generated C tables, the profile an
 
 **Residual detector.** It compares the machine with its own healthy reference at a constant point, in windows of 100 ms. Its output is an *AI SUGGESTION — REQUIRES VERIFICATION* and never trips the drive. Without a healthy reference it says nothing. Results on 2,000 simulated episodes: [`mt7_f1.md`](audit/motor_twin/mt7_f1.md).
 
-- **What is exported and shown on the page is the version with fixed thresholds. It does not meet F1:** it finds 50.7 % of the resistance asymmetries (+50 % in one phase); the other six faults are above 95 %.
-- **The network version (1,584 MAC) meets F1**, by a small margin (92.3 % for that fault), and exists only in Python: it is not in the C core.
+- **What answers is a small network (1,584 MAC, float32 C)**, on the ESP32-S3 every 100 ms and on the PC. The C2000 runs only the accumulator. On the same windows C and Python differ by at most 1.9e-06 in the score and never in the alarm ([`t4_detector_net.md`](audit/motor_twin/t4_detector_net.md)).
+- **It meets F1 by a small margin.** Its weakest fault is the resistance asymmetry (+50 % in one phase): 92.3 % detected, with a 95 % interval of 86.7 to 95.6 %. The limit is 90 %, so the lower end is below it.
+- **The fixed thresholds are the backup.** They answer when the artifact has no network or when it gives no finite number. They do not meet F1: they find 50.7 % of those asymmetries.
 - Both were measured with the designed FOC and at a constant operating point.
 
 ## 7. Boards

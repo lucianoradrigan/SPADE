@@ -17,9 +17,15 @@ from driveflow.twin.export import artifact
 from driveflow.twin.gate import checks, evidence, report
 from driveflow.twin.library import SHIPPED
 from driveflow.twin.train import diff_policy
-from experiments.motor_twin import common, mt6_train
+from experiments.motor_twin import common, mt6_train, mt7_detector
 
 NAMES = ("foc", "foc_tuned", "residual")
+
+
+def detector_f1() -> dict:
+    """What the page shows next to the detector: criterion F1 of the network, measured once in MT7."""
+    f1 = json.loads((common.OUT / "mt7_f1.json").read_text(encoding="utf-8"))["network"]
+    return {"source": "docs/audit/motor_twin/mt7_f1.json", "partition": "faults_test", "pass": f1["pass"], "false_alarm": f1["false_alarm"], "worst_fault": "resistance_asymmetry", "worst_detection": f1["faults"]["resistance_asymmetry"]["detection"]}
 
 
 def create():
@@ -36,7 +42,7 @@ def create():
     for name, (residual, key, training) in jobs.items():
         if len(sys.argv) > 2 and sys.argv[2] != name:
             continue
-        folder = artifact.create(SHIPPED / name, mt6_train.PROFILE, design(mt6_train.PROFILE) if name == "foc" else mt6_train.tuned(), residual, metrics={"r1": r1["r1"] if residual else None, "r1_pass": r1["r1_pass"] if residual else None}, training=training, detector_limits=np.array(fitted["thresholds"]["limits"]), name=name.replace("_", "-"))
+        folder = artifact.create(SHIPPED / name, mt6_train.PROFILE, design(mt6_train.PROFILE) if name == "foc" else mt6_train.tuned(), residual, metrics={"r1": r1["r1"] if residual else None, "r1_pass": r1["r1_pass"] if residual else None}, training=training, detector_limits=np.array(fitted["thresholds"]["limits"]), detector_net=mt7_detector.load_net(fitted["nets"][fitted["chosen_net"]]), detector_f1=detector_f1(), name=name.replace("_", "-"))
         evidence.write(artifact.load(folder), "gate1", {"partition": "test", "evaluation": r1[key], "source": f"docs/audit/motor_twin/{'mt4_gate1_foc_test' if name == 'foc' else 'mt6_r1'}.json"}, f"python -m experiments.motor_twin.{'mt4_gate1' if name == 'foc' else 'mt6_train'} test")
         print(folder, artifact.load(folder)["manifest"]["id"])
 
