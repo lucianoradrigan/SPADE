@@ -706,7 +706,7 @@ TB_API(tb_hash) uint32_t tb_hash(tb_sim_t *m, int32_t review, int32_t half)
 
 #if defined(__wasm__)
 static tb_sim_t THE;
-static double SHARED[512];
+static double SHARED[4096]; /* for what tb_read and tb_export write */
 
 TB_API(tb_instance) tb_sim_t *tb_instance(void) { return &THE; }
 TB_API(tb_shared) double *tb_shared(void) { return SHARED; }

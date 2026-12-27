@@ -215,6 +215,13 @@ def layout() -> dict:
     return {"config": ctypes.sizeof(CConfig), "seed": CConfig.seed.offset, "segment": CConfig.segment.offset, "ctrl": CConfig.ctrl.offset, "det": CConfig.det.offset, "net": CConfig.net.offset, "abi": ABI, "signals": len(SIGNALS)}
 
 
+def fields() -> dict:
+    """``{name: [offset, type]}`` of every number of the configuration, for the choices the page writes itself."""
+    out = {f"plant.{n}": [CConfig.plant.offset + getattr(CPlant, n).offset, "d" if t is D else "i"] for n, t in CPlant._fields_ if t in (D, I)}
+    out |= {n: [getattr(CConfig, n).offset, "d" if t is D else "i"] for n, t in CConfig._fields_ if t in (D, I)}
+    return {**out, "seed": [CConfig.seed.offset, "u64"], "segment": [CConfig.segment.offset, "segments"]}
+
+
 class Bench:
     """One bench. ``command`` acts at the next period; ``run`` advances; ``seek`` goes back to any instant."""
 
