@@ -3,6 +3,7 @@
 import ctypes
 import platform
 import subprocess
+from fractions import Fraction
 
 import numpy as np
 import pytest
@@ -20,6 +21,7 @@ pytestmark = pytest.mark.control
 needs_gcc = pytest.mark.skipif(not engine.available()[0], reason=f"C engine not built: {engine.available()[1]}")
 ART = artifact.load(SHIPPED / "foc")
 PROFILE, SI = ART["profile"], ART["profile"].si()
+THERMAL_BITS = ["0x1.ffffa91250adap-1", "0x1.5bb6bb52aa4d7p-19", "0x1.162bc90eeea46p-22", "0x1.fffff1859bdbbp-1", "0x1.ad7f0535ea9aap-25", "0x1.d2b19c56456f9p-48"]
 
 
 def bench(**kw) -> engine.Bench:
@@ -249,7 +251,7 @@ def test_the_same_commands_and_seed_repeat_the_run_bit_by_bit():
 @needs_gcc
 @pytest.mark.skipif(platform.machine() not in ("x86_64", "AMD64"), reason="sets a register of x86")
 def test_a_library_that_rounds_small_numbers_to_zero_does_not_change_the_bits(tmp_path):
-    """Finding S-32: seen first in the CI, where another library had left the processor in that mode."""
+    """Finding S-32: the mode is set here by hand; no library of SPADE was seen to leave it."""
     source, so = tmp_path / "mode.c", tmp_path / "mode.so"
     source.write_text("unsigned get(void) { return __builtin_ia32_stmxcsr(); }\nvoid set(unsigned v) { __builtin_ia32_ldmxcsr(v); }\n", encoding="utf-8")
     subprocess.run(["gcc", "-shared", "-fPIC", "-o", str(so), str(source)], check=True)
@@ -261,6 +263,23 @@ def test_a_library_that_rounds_small_numbers_to_zero_does_not_change_the_bits(tm
     finally:
         mode.set(before)
     assert status == "reproduced on this computer" and after & 0x8040 == 0x8040  # and it gives back the mode it found
+
+
+def test_the_thermal_step_is_exact_and_has_the_same_bits_on_any_processor():
+    """Finding S-33: the exponential of SciPy changes in its last bit with the processor, and a run then ends with other bits.
+    The reference is the same series in exact fractions; SciPy's own step is up to 1.4e-4 away from it in the smallest term."""
+    a, b = (x.tolist() for x in thermal.matrices(SI))
+    m, term, phi = [[Fraction(x) * Fraction(PERIOD_S) for x in row] for row in a], [[1, 0], [0, 1]], [[1, 0], [0, 1]]
+    for k in range(2, 14):
+        term = [[(term[i][0] * m[0][j] + term[i][1] * m[1][j]) / Fraction(k) for j in (0, 1)] for i in (0, 1)]
+        phi = [[phi[i][j] + term[i][j] for j in (0, 1)] for i in (0, 1)]
+    want = [(i == j) + m[i][0] * phi[0][j] + m[i][1] * phi[1][j] for i in (0, 1) for j in (0, 1)]
+    want += [Fraction(PERIOD_S) * (phi[i][0] * Fraction(b[0]) + phi[i][1] * Fraction(b[1])) for i in (0, 1)]
+    ad, bd = engine.thermal_step(SI, PERIOD_S)
+    got = (*ad[0], *ad[1], *bd)
+    assert max(abs(float((Fraction(x) - w) / w)) for x, w in zip(got, want, strict=True)) < 1e-15
+    np.testing.assert_allclose(ad, thermal.ThermalModel(SI, PERIOD_S).ad, rtol=1e-12)
+    assert [x.hex() for x in got] == THERMAL_BITS
 
 
 @needs_gcc
