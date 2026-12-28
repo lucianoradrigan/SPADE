@@ -407,9 +407,9 @@ def test_the_map_of_the_motor_paints_one_quantity_at_a_time(bench):
         of[name] = picture.screenshot()
     assert len(set(of.values())) == 3 and min(map(len, of.values())) > 8000
     assert "not a vibration level" in b.page.locator(".tb-map-text").inner_text()
-    q, v = b.page.evaluate("() => [window.__tb.map.now(), window.__tb.S.v]")
+    q, v, drawn = b.page.evaluate("() => [window.__tb.map.now(), window.__tb.S.v, window.__tb.map.drawn()]")     # one reading: the motor goes on
     assert q["around"] == pytest.approx(v["torque"], abs=0.1) and q["winding"] == v["t_winding"]
-    assert [round(x, 3) for x in b.page.evaluate("() => window.__tb.map.drawn()")] == [round(q[k], 3) for k in ("stator", "rotor")]     # the waves are those of the number
+    assert drawn == pytest.approx([q["stator"], q["rotor"]], rel=1e-3)         # the waves are those of the number
     assert b.page.locator(".tb-map-wave").is_visible() and b.page.locator(".tb-map-mark").count() == 2
     healthy = q["stator"]
     b.page.evaluate("() => window.__tb.act.command('fault', 6, 0.02, 0)")      # a current sensor with an offset: the torque pulsates
