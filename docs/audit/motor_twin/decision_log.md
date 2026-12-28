@@ -169,3 +169,12 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **The cables end at the connectors that carry those signals** in the models: the PWM header for the drive and the serial header for the link. The models are illustrative; it is not a wiring diagram.
 - **S-31 was found here:** with NVIDIA and OpenGL some frames lost objects. There the scene draws at twice the resolution instead of using MSAA.
 - **On a phone** the card goes under the boards and leaves the buttons of the views free.
+
+## L35 — One limit of current for the opinion of the detector (2026-12-27, Luciano's point 1)
+
+- **10 A, by K18.** The decision was written before measuring: 10 A if every band from 10 A up has at most 2 % false alarms, otherwise 30 A. No other value was tried. The band from 10 to 15 A
+  passes with little margin: 1.8 %, 95 % interval 1.4 to 2.3.
+- **The partition was not used until the program was right.** The trial on `tuning` gave far more false alarms than the reference loop on the same machines: the bench learned the healthy
+  reference too early (AI-N89). It was corrected first, and the criterion says so.
+- **The correction is in the C of the bench** (`testbench/csrc`), not in `twin/csrc`: the kit of the C2000 is still valid. The wasm and the examples were built again.
+- **It is a rule of the screen.** The network, its thresholds and the evidence of F1 are the same, so AI-N88 is mitigated, not corrected.

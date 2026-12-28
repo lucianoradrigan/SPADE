@@ -143,10 +143,11 @@ def test_the_whole_story_of_a_person(bench):
     b.until("v.t > 130 && v.e_resistor > 0 && v.t_winding > 41 && v.t_resistor > 40.5")
     picture("2_sixty_times_faster")
     b.page.locator('[data-rate="1"]').click()
-    b.until("v.omega > 240 && Math.abs(v.torque) > 60")
     b.page.locator(".tb summary", has_text="Faults").click()
     b.page.locator('[data-fault="kind"]').select_option("1")
-    b.do("inject")
+    # pressed in the same instant it is seen under load: in the rest of the cycle the next start trips by overcurrent first
+    b.page.wait_for_function("""() => { const v = window.__tb.S.v; if (!(v && v.omega > 240 && Math.abs(v.torque) > 60)) return false;
+        window.__tb.root.querySelector('[data-do="inject"]').click(); return true; }""")
     b.until("v.phase === 5")
     b.page.locator('[data-view="drive"]').click()
     b.page.wait_for_function("() => { const s = JSON.parse(window.__tb.root.dataset.values).screens; return s && s.state === 'TRIPPED'; }")
@@ -451,3 +452,20 @@ def test_the_pictures_of_the_views_are_not_empty(bench, tmp_path):
         f = Path(tmp_path) / f"{v}.png"
         b.page.locator(".tb-stage").screenshot(path=f)
         assert f.stat().st_size > 40_000, v
+
+
+def test_the_card_of_the_detector_says_when_the_current_is_too_low(bench):
+    """Finding AI-N88: no opinion below 10 A of i_q, a warning up to 30 A, nothing to add above."""
+    from playwright.sync_api import expect
+
+    b = bench()
+    b.board("esp32s3")
+    b.start(topology="T2")
+    card = b.page.locator(".tb-card")
+    b.put("setpoint", 200)
+    for load, state, text, absent in ((0, "v.det_state === 5", "Not evaluated: current too low", "it can miss"), (6, "v.det_state === 3", "it can miss a resistance asymmetry", "current too low"), (40, "v.det_state === 3 && v.i_q_ref > 40", "watching", "it can miss")):
+        b.put("load", load)
+        b.until(state)
+        expect(card).to_contain_text(text)
+        expect(card).not_to_contain_text(absent)
+        assert "healthy machine" in card.inner_text() and "REQUIRES VERIFICATION" in card.inner_text()

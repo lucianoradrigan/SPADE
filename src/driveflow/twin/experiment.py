@@ -80,7 +80,7 @@ def simulate(artifact, profile, speed: float, load: float, duration: float, seed
 def diagnose(artifact: dict, speed: float, load: float, fault: str | None, severity: float | None = None, phase: int = 0, seed: int = 0, windows_after: int = 6) -> dict:
     """The residual detector (C code) on one machine that runs at a constant point: healthy reference first,
     then the fault. ``{"scores": [(t_s, score)], "kind", "f1", "thresholds", "alarm_s", "fault_at_s"}``, or
-    ``{"unavailable": reason}``. ``kind`` says which detector answered; ``thresholds`` is the backup's score.
+    ``{"unavailable": reason}``. ``i_q_a`` is the mean reference of i_q in each scored window. ``kind`` says which detector answered; ``thresholds`` is the backup's score.
     Above 1 is an alarm; it is a suggestion that requires verification and never trips the inverter."""
     from driveflow.twin.gate.evidence import reference
     from driveflow.twin.train import detector as det
@@ -97,11 +97,14 @@ def diagnose(artifact: dict, speed: float, load: float, fault: str | None, sever
     plant, (foc, net) = TwinPlant(), reference(artifact["controller"])
     out, ctrl = plant.reset(artifact["profile"], c, seed), FocController(foc, 1, net)
     residual, detector, scores = cbridge.ResidualC(artifact["detector"]), cbridge.DetectorC(artifact["detector"]), []
-    backup = []
+    backup, i_q, summed, count = [], [], 0.0, 0
     for k in range(steps):
         packed, u = cbridge.pack_measured(out.measured), ctrl.step(out.measured, float(speed))
         w = residual.step(packed, (u[0][0], u[1][0]), float(speed), (ctrl.i_d_ref[0], ctrl.i_q_ref[0]))
+        summed, count = summed + float(ctrl.i_q_ref[0]), count + 1
         if w is not None:
+            i_q.append(summed / count)
+            summed, count = 0.0, 0
             s = detector.window(w)
             if s >= 0:
                 scores.append(((k + 1) * PERIOD_S, s))
@@ -109,4 +112,4 @@ def diagnose(artifact: dict, speed: float, load: float, fault: str | None, sever
         out = plant.step(u)
     alarms = [t for t, s in scores if s > 1.0]
     info = artifact["manifest"]["detector"]
-    return {"scores": scores, "kind": info["kind"], "macs": info["macs"], "f1": info["f1"], "thresholds": backup, "alarm_s": alarms[0] if alarms else None, "fault_at_s": on if fault else None, "window_s": window_s}
+    return {"scores": scores, "kind": info["kind"], "macs": info["macs"], "f1": info["f1"], "thresholds": backup, "i_q_a": i_q[-len(scores):] if scores else [], "i_q_reference_a": float(np.mean(i_q[det.SETTLE: det.SETTLE + det.REFERENCE])), "alarm_s": alarms[0] if alarms else None, "fault_at_s": on if fault else None, "window_s": window_s}

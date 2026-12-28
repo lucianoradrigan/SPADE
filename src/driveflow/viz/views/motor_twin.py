@@ -156,6 +156,15 @@ def _detector(folder, name: str, p: dict) -> None:
             st.info(f"No diagnosis: {d['unavailable']}.", icon=":material/info:")
             return
         badges_row([badge_html(SUGGESTION, "warning", "▲")])
+        with st.popover("What it finds at each current", icon=":material/table_chart:"):
+            st.dataframe(twin.detector_by_current(), hide_index=True, key="twin_detector_by_current")
+            st.caption("Percentages on simulated machines (criterion K18), by i_q. Below 10 A it gives no opinion: there, false alarms reach 26 % of the healthy windows.")
+        if d["not_evaluated"]:
+            st.info(f"{d['not_evaluated']}." + (" The windows before that are shown." if d["scores"] else f" The mean i_q here is {abs(d['i_q_reference_a']):.1f} A."), icon=":material/visibility_off:")
+        if not d["scores"]:
+            return
+        if d["weak"]:
+            st.warning(d["weak"], icon=":material/warning:")
         text = "No change detected." if d["alarm_s"] is None else f"Change detected in the window that ends at {d['alarm_s']:.1f} s."
         st.markdown(f"{text} " + ("No fault was injected." if d["fault_at_s"] is None else f"The fault was injected at {d['fault_at_s']:.1f} s."))
         st.caption(_detector_note(d))
@@ -175,7 +184,7 @@ def _detector_note(d: dict) -> str:
     if f1:
         w = f1["worst_detection"]
         text += (f" On simulated machines at a constant operating point, its weakest fault is {f1['worst_fault'].replace('_', ' ')}: detected in {100 * w['rate']:.1f} %, with a 95 % interval of {100 * w['low']:.1f} to {100 * w['high']:.1f} %{'; the lower end is below the 90 % asked' if w['low'] < 0.9 else ''}. "
-                 f"False alarms: {100 * f1['false_alarm']['rate']:.2f} % of the healthy windows.")
+                 f"False alarms: {100 * f1['false_alarm']['rate']:.2f} % of the healthy windows. These are averages over all loads: at low current it finds less, see the table.")
     return text
 
 

@@ -127,7 +127,7 @@ static void start(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l)
 {
     spade_ctrl_init(&s->ctrl, &c->ctrl);
     s->trips = s->first_trip = s->link_warned = 0;
-    s->run_k = s->cycle = s->stopped_for = s->steady_for = 0;
+    s->run_k = s->cycle = s->stopped_for = s->steady_for = s->settled_for = 0;
     s->phase = TB_PHASE_RUNNING;
     s->boards.det_alarm = s->boards.windows_scored = s->boards.windows_over = 0;
     s->target = s->load_target = 0.0;
@@ -300,9 +300,11 @@ static void watch(const tb_cfg_t *c, tb_state_t *s, tb_log_t *l, int32_t before)
     if (s->steady_for == 0) {
         if (b->det_state != TB_DET_CHANGING)
             tb_detector_restart(b, TB_DET_CHANGING);
-    } else if (b->det_state == TB_DET_CHANGING && tb_fabs(s->reference - s->target) < 0.01 && tb_fabs(s->plant.meas_omega - s->target) < (near > 2.0 ? near : 2.0)) {
-        tb_detector_restart(b, TB_DET_REFERENCE);
     }
+    /* near the target is not settled: a reference learned on the tail of a ramp gives false alarms on a healthy machine (AI-N89) */
+    s->settled_for = s->steady_for != 0 && tb_fabs(s->reference - s->target) < 0.01 && tb_fabs(s->plant.meas_omega - s->target) < (near > 2.0 ? near : 2.0) ? s->settled_for + 1 : 0;
+    if (b->det_state == TB_DET_CHANGING && s->settled_for > 0 && s->settled_for * c->plant.dt >= c->det_settle_s)
+        tb_detector_restart(b, TB_DET_REFERENCE);
     if (before != TB_DET_REFERENCE && b->det_state == TB_DET_REFERENCE)
         event(l, s, c->plant.dt, 24, 0.0, 0.0);
 }

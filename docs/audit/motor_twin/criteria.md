@@ -398,3 +398,33 @@ high quality, set-up T3, motor running. It is measured with the graphics mode Ch
 | K15 | Memory over the 20 changes, after collecting | Same number of geometries and textures in the scene; JavaScript heap ≤ +10 %; 0 errors in the console |
 | K16 | The same set-up, seed and commands computed with each of the three boards chosen | The same hash of the final state in the three, and in the native engine |
 | K17 | Frames in which an object of the scene is missing (finding S-31), 240 frames of the view of the boards | 0 in both graphics modes |
+
+### 5.15 Added on 2026-12-27 for finding AI-N88: the lowest current at which the detector gives an opinion
+
+Luciano's order (point 1), written before the measuring program. One limit of |i_q| for the whole Motor Twin page and the test bench.
+It is a rule of the screen: the network and its thresholds do not change.
+
+**Known before writing this:** an exploratory test made outside this repository (350 motors per load) with false alarms in 28 % of the
+windows below 3 A, 3.2 % from 6 to 10 A and 0.4–1.0 % from 10 to 30 A; and `w1_detector_no_load.md`.
+
+| Definition | Value |
+|---|---|
+| Conditions | New partition `detector_iq`, seeds 70000–72449, 2,450 machines with the non-idealities of section 2: 350 in each of seven bands of i_q: 0–3, 3–6, 6–10, 10–15, 15–20, 20–30 and over 30 A. In the first six the load is the one that gives a current uniform in the band; over 30 A the machine keeps its own load, and it is drawn again with the next candidate of its seed when that gives less than 30 A |
+| Run | The test bench (C engine, detector network of `foc`), set-up T2, with its limit of current removed: *Run* from rest with the load, up to the speed of the machine. The detector learns its healthy reference with its own rules; then 10 healthy windows of 100 ms |
+| Band of a window | Mean of the reference of i_q in that window: the quantity the rule looks at |
+| False alarm | A healthy window with a score over 1 |
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K18 | False alarms with the candidate limit of 10 A | ≤ 2 % of the healthy windows in **each** band 10–15, 15–20, 20–30 and > 30 A, with at least 300 healthy machines in each |
+
+**Changed before measuring (2026-12-27), with the partition still unused.** Trying the program on seeds of `tuning` showed another defect of
+the test bench, finding AI-N89: it learned the healthy reference as soon as the speed was near the target, on the tail of the ramp, and then
+gave false alarms on healthy machines at any load. The bench now waits until the speed has been at its target for 1 s; the value was chosen with `tuning`
+(0.5 s was already enough). K18 measures the bench with that wait, from rest, as a person uses it. The bands, the limit of 2 % and the decision did not change.
+
+**Decision, fixed now:** if K18 passes, the limit is 10 A; if not, 30 A. No other value is tried.
+
+Reported without a limit: the bands below 10 A, and the detection of each of the seven faults in each band, with the severities of section 2 (`fault_severity`) on
+the same machines after the healthy windows. Detected: a score over 1 in any of the five windows after the fault, as in F1. A run that the protections
+stop before a window is over is counted apart.

@@ -1,0 +1,260 @@
+{
+ "task": "w10_same_physics",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.w10_same_physics --before <worktree of dev 2a2e8f5>",
+ "commit": "c232098+uncommitted",
+ "written": "2026-12-28T02:58:43+00:00",
+ "pass": true,
+ "before": {
+  "engine": "93066bd2dc1c6f84b8c41807ad88c3a19fe02a0b3af26f2901fa0e0e1f537eb4",
+  "signals": 16,
+  "runs": {
+   "s1 T1 seed 0": [
+    217000,
+    "d036847dcf0d6cd3a9735e145315065c2b29be80933e45975f2f1e1b8e8b6357"
+   ],
+   "s1 T2 seed 1": [
+    221000,
+    "7f3f16e05e420e4fce6c888414962ca5de75c110d8292afd14aa266139d502ac"
+   ],
+   "s1 T3 seed 2": [
+    221000,
+    "c376f456f89987131f560d2479119ae7ac9877fd52f6737c947e8909ca237ff5"
+   ],
+   "s2 T1 seed 3": [
+    217000,
+    "5d7ae549569cb9d2976d8315b4d316474b1e388639c5048663e174af311c45b2"
+   ],
+   "s2 T2 seed 4": [
+    221000,
+    "2e9a3bc1f0c7b9d4e597e0f3c2716c0f15c0ad15a27b999d9a8075fbc0c46e60"
+   ],
+   "s2 T3 seed 5": [
+    221000,
+    "23b9c9bc34c2c557c8f062b03edb72f4cfc8e816005c28b39e8dfbd372857f6b"
+   ],
+   "s3 T1 seed 6": [
+    217000,
+    "d34831d3ab027158de77b49515cce5ee3cc2cf551a2ded6d8d13786398493565"
+   ],
+   "s3 T2 seed 7": [
+    221000,
+    "86cc55465b3bde5dd26b6113910e5a248bc4a7b3891cbcf405b166a85280135d"
+   ],
+   "s3 T3 seed 8": [
+    221000,
+    "5bb5c48e6da28337cf6c4cd94bbd30983806968ca41756b428e46bdf9766a1aa"
+   ],
+   "s5 T1 seed 9": [
+    217000,
+    "3db9fe9f228726d5980ad7ab1d1210eebde8f9e947987af5cca6d3a5ace51e81"
+   ],
+   "s5 T2 seed 10": [
+    217000,
+    "c829c05cb2ab50af34ba3c14f4245006bf40ac29baa2406f897570f12aab137f"
+   ],
+   "s5 T3 seed 11": [
+    217000,
+    "9d51a690f959e1d259ee0dea32739d51793d7c4dce02fb459b16245cfc79dd98"
+   ],
+   "s6 T1 seed 12": [
+    217000,
+    "0f9149af806390f88d26148f34c3f304fc632952f96759bbe5de4d944c14fcc4"
+   ],
+   "s6 T2 seed 13": [
+    221000,
+    "b78d736aca2be9048d0ea59c34990435e3cb52b6a063eddf02d349e6cd4ac82b"
+   ],
+   "s6 T3 seed 14": [
+    221000,
+    "834780104a01708eb9107f226eff975dac15b52b36071c8185d2b540d1c996c3"
+   ],
+   "s8 T1 seed 15": [
+    217000,
+    "c396b0e79ea90e3880d813a1b8b288673614581396399936efee1deb36c27039"
+   ],
+   "s8 T2 seed 16": [
+    219000,
+    "4105eefbc1550dddb63b2a25a36b97a36b188ff28845bc83a0978fe06ec4b1cf"
+   ],
+   "s8 T3 seed 17": [
+    219000,
+    "f76176faf41a8dd4227b32cf25b538c51c71c6dcb30ac8629a131c58446d6252"
+   ],
+   "reversing T1 seed 18": [
+    217000,
+    "b759dfdebf11140c4edaa490be63fbcaeaf101c886d00ecac07a568d2cc24f55"
+   ],
+   "reversing T2 seed 19": [
+    221000,
+    "c08634deafcb00672a753644712fde7068ea51dd816503a9e71a73a739631f23"
+   ],
+   "reversing T3 seed 20": [
+    221000,
+    "a4fc84dd267f9d18468639860f01da7ec4ab14a62013733420d8c2510f201e1e"
+   ],
+   "fan T1 seed 21": [
+    217000,
+    "2ef755ff0e2efae9603b2bbdb80388ed857a519c6beec7e371d3b9b5848ffdb1"
+   ],
+   "fan T2 seed 22": [
+    219000,
+    "17294f3afd92c57d535e5c068dfa7f55208110ebfe4429093a5598ee0de3d440"
+   ],
+   "fan T3 seed 23": [
+    221000,
+    "43d172cf99857f0fcbc66c9079a5c7375fb82cea9c1dcc72e36c48f2b601175f"
+   ],
+   "vehicle T1 seed 24": [
+    217000,
+    "a19c63b0b7a8f5c1c7b9c254eecb94a4065cb485a8c97366732a90d73020025f"
+   ],
+   "vehicle T2 seed 25": [
+    219000,
+    "4dc1d34e625211432759f38337f46e6811409aa91859fafe5c48f8f032390e6d"
+   ],
+   "vehicle T3 seed 26": [
+    221000,
+    "af3187f8241f2156336043a2967c96a313609db173c689ab45ae440291d9f80b"
+   ],
+   "hoist T1 seed 27": [
+    217000,
+    "2e3e7af14796008e7cfd70581d688259dd34069e11c2d7ce4996902cb78bda50"
+   ],
+   "hoist T2 seed 28": [
+    217000,
+    "55d8fc7463fa98924d6fe6da3fa6f58e87897b13338a8d7b561d7a7ed523d7c3"
+   ],
+   "hoist T3 seed 29": [
+    217000,
+    "fbef068164329baa7f4a94943910ad221c25e4aace085a64a2e10793f1e645c8"
+   ]
+  }
+ },
+ "after": {
+  "engine": "ead3fdc02e25f4a7a545cb31566dd5fb63f683bf18a8bc43a4faee5dbccc9628",
+  "signals": 16,
+  "runs": {
+   "s1 T1 seed 0": [
+    217000,
+    "d036847dcf0d6cd3a9735e145315065c2b29be80933e45975f2f1e1b8e8b6357"
+   ],
+   "s1 T2 seed 1": [
+    221000,
+    "7f3f16e05e420e4fce6c888414962ca5de75c110d8292afd14aa266139d502ac"
+   ],
+   "s1 T3 seed 2": [
+    221000,
+    "c376f456f89987131f560d2479119ae7ac9877fd52f6737c947e8909ca237ff5"
+   ],
+   "s2 T1 seed 3": [
+    217000,
+    "5d7ae549569cb9d2976d8315b4d316474b1e388639c5048663e174af311c45b2"
+   ],
+   "s2 T2 seed 4": [
+    221000,
+    "2e9a3bc1f0c7b9d4e597e0f3c2716c0f15c0ad15a27b999d9a8075fbc0c46e60"
+   ],
+   "s2 T3 seed 5": [
+    221000,
+    "23b9c9bc34c2c557c8f062b03edb72f4cfc8e816005c28b39e8dfbd372857f6b"
+   ],
+   "s3 T1 seed 6": [
+    217000,
+    "d34831d3ab027158de77b49515cce5ee3cc2cf551a2ded6d8d13786398493565"
+   ],
+   "s3 T2 seed 7": [
+    221000,
+    "86cc55465b3bde5dd26b6113910e5a248bc4a7b3891cbcf405b166a85280135d"
+   ],
+   "s3 T3 seed 8": [
+    221000,
+    "5bb5c48e6da28337cf6c4cd94bbd30983806968ca41756b428e46bdf9766a1aa"
+   ],
+   "s5 T1 seed 9": [
+    217000,
+    "3db9fe9f228726d5980ad7ab1d1210eebde8f9e947987af5cca6d3a5ace51e81"
+   ],
+   "s5 T2 seed 10": [
+    217000,
+    "c829c05cb2ab50af34ba3c14f4245006bf40ac29baa2406f897570f12aab137f"
+   ],
+   "s5 T3 seed 11": [
+    217000,
+    "9d51a690f959e1d259ee0dea32739d51793d7c4dce02fb459b16245cfc79dd98"
+   ],
+   "s6 T1 seed 12": [
+    217000,
+    "0f9149af806390f88d26148f34c3f304fc632952f96759bbe5de4d944c14fcc4"
+   ],
+   "s6 T2 seed 13": [
+    221000,
+    "b78d736aca2be9048d0ea59c34990435e3cb52b6a063eddf02d349e6cd4ac82b"
+   ],
+   "s6 T3 seed 14": [
+    221000,
+    "834780104a01708eb9107f226eff975dac15b52b36071c8185d2b540d1c996c3"
+   ],
+   "s8 T1 seed 15": [
+    217000,
+    "c396b0e79ea90e3880d813a1b8b288673614581396399936efee1deb36c27039"
+   ],
+   "s8 T2 seed 16": [
+    219000,
+    "4105eefbc1550dddb63b2a25a36b97a36b188ff28845bc83a0978fe06ec4b1cf"
+   ],
+   "s8 T3 seed 17": [
+    219000,
+    "f76176faf41a8dd4227b32cf25b538c51c71c6dcb30ac8629a131c58446d6252"
+   ],
+   "reversing T1 seed 18": [
+    217000,
+    "b759dfdebf11140c4edaa490be63fbcaeaf101c886d00ecac07a568d2cc24f55"
+   ],
+   "reversing T2 seed 19": [
+    221000,
+    "c08634deafcb00672a753644712fde7068ea51dd816503a9e71a73a739631f23"
+   ],
+   "reversing T3 seed 20": [
+    221000,
+    "a4fc84dd267f9d18468639860f01da7ec4ab14a62013733420d8c2510f201e1e"
+   ],
+   "fan T1 seed 21": [
+    217000,
+    "2ef755ff0e2efae9603b2bbdb80388ed857a519c6beec7e371d3b9b5848ffdb1"
+   ],
+   "fan T2 seed 22": [
+    219000,
+    "17294f3afd92c57d535e5c068dfa7f55208110ebfe4429093a5598ee0de3d440"
+   ],
+   "fan T3 seed 23": [
+    221000,
+    "43d172cf99857f0fcbc66c9079a5c7375fb82cea9c1dcc72e36c48f2b601175f"
+   ],
+   "vehicle T1 seed 24": [
+    217000,
+    "a19c63b0b7a8f5c1c7b9c254eecb94a4065cb485a8c97366732a90d73020025f"
+   ],
+   "vehicle T2 seed 25": [
+    219000,
+    "4dc1d34e625211432759f38337f46e6811409aa91859fafe5c48f8f032390e6d"
+   ],
+   "vehicle T3 seed 26": [
+    221000,
+    "af3187f8241f2156336043a2967c96a313609db173c689ab45ae440291d9f80b"
+   ],
+   "hoist T1 seed 27": [
+    217000,
+    "2e3e7af14796008e7cfd70581d688259dd34069e11c2d7ce4996902cb78bda50"
+   ],
+   "hoist T2 seed 28": [
+    217000,
+    "55d8fc7463fa98924d6fe6da3fa6f58e87897b13338a8d7b561d7a7ed523d7c3"
+   ],
+   "hoist T3 seed 29": [
+    217000,
+    "fbef068164329baa7f4a94943910ad221c25e4aace085a64a2e10793f1e645c8"
+   ]
+  }
+ }
+}

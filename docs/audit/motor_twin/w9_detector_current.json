@@ -1,0 +1,582 @@
+{
+ "task": "w9_detector_current",
+ "label": "SIMULATED",
+ "command": "python -m experiments.motor_twin.w9_detector_current --final",
+ "commit": "a9dc84a",
+ "written": "2026-12-28T02:53:57+00:00",
+ "K18": {
+  "pass": true,
+  "limit_a": 10.0
+ },
+ "by_band": [
+  {
+   "band": "0\u20133 A",
+   "machines": 352,
+   "windows": 3428,
+   "over": 902,
+   "machines_with_alarm": 193,
+   "false_alarm": {
+    "k": 902,
+    "n": 3428,
+    "rate": 0.2631271878646441,
+    "low": 0.24865788288097926,
+    "high": 0.2781267837599478
+   },
+   "detection": {
+    "current_gain": {
+     "k": 165,
+     "n": 341,
+     "rate": 0.4838709677419355,
+     "low": 0.4313052156459306,
+     "high": 0.5367960676635497,
+     "of": 341
+    },
+    "current_offset": {
+     "k": 341,
+     "n": 341,
+     "rate": 1.0,
+     "low": 0.9888602174061145,
+     "high": 1.0,
+     "of": 341
+    },
+    "demagnetization": {
+     "k": 341,
+     "n": 341,
+     "rate": 1.0,
+     "low": 0.9888602174061145,
+     "high": 1.0,
+     "of": 341
+    },
+    "encoder_offset": {
+     "k": 341,
+     "n": 341,
+     "rate": 1.0,
+     "low": 0.9888602174061145,
+     "high": 1.0,
+     "of": 341
+    },
+    "mechanical_ripple": {
+     "k": 341,
+     "n": 341,
+     "rate": 1.0,
+     "low": 0.9888602174061145,
+     "high": 1.0,
+     "of": 341
+    },
+    "open_phase": {
+     "k": 341,
+     "n": 341,
+     "rate": 1.0,
+     "low": 0.9888602174061145,
+     "high": 1.0,
+     "of": 341
+    },
+    "resistance_asymmetry": {
+     "k": 149,
+     "n": 341,
+     "rate": 0.436950146627566,
+     "low": 0.3852964660303669,
+     "high": 0.49000855054305575,
+     "of": 341
+    }
+   },
+   "stopped_before": {
+    "current_gain": 0,
+    "current_offset": 0,
+    "demagnetization": 0,
+    "encoder_offset": 0,
+    "mechanical_ripple": 0,
+    "open_phase": 0,
+    "resistance_asymmetry": 0
+   }
+  },
+  {
+   "band": "3\u20136 A",
+   "machines": 365,
+   "windows": 3446,
+   "over": 435,
+   "machines_with_alarm": 122,
+   "false_alarm": {
+    "k": 435,
+    "n": 3446,
+    "rate": 0.12623331398723156,
+    "low": 0.11555931178238181,
+    "high": 0.13773970769333127
+   },
+   "detection": {
+    "current_gain": {
+     "k": 196,
+     "n": 348,
+     "rate": 0.5632183908045977,
+     "low": 0.5106978669829908,
+     "high": 0.6143584584992335,
+     "of": 348
+    },
+    "current_offset": {
+     "k": 348,
+     "n": 348,
+     "rate": 1.0,
+     "low": 0.9890818469957743,
+     "high": 1.0,
+     "of": 348
+    },
+    "demagnetization": {
+     "k": 348,
+     "n": 348,
+     "rate": 1.0,
+     "low": 0.9890818469957743,
+     "high": 1.0,
+     "of": 348
+    },
+    "encoder_offset": {
+     "k": 348,
+     "n": 348,
+     "rate": 1.0,
+     "low": 0.9890818469957743,
+     "high": 1.0,
+     "of": 348
+    },
+    "mechanical_ripple": {
+     "k": 348,
+     "n": 348,
+     "rate": 1.0,
+     "low": 0.9890818469957743,
+     "high": 1.0,
+     "of": 348
+    },
+    "open_phase": {
+     "k": 348,
+     "n": 348,
+     "rate": 1.0,
+     "low": 0.9890818469957743,
+     "high": 1.0,
+     "of": 348
+    },
+    "resistance_asymmetry": {
+     "k": 87,
+     "n": 348,
+     "rate": 0.25,
+     "low": 0.20740179765706357,
+     "high": 0.2980572788450494,
+     "of": 348
+    }
+   },
+   "stopped_before": {
+    "current_gain": 0,
+    "current_offset": 0,
+    "demagnetization": 0,
+    "encoder_offset": 0,
+    "mechanical_ripple": 0,
+    "open_phase": 0,
+    "resistance_asymmetry": 0
+   }
+  },
+  {
+   "band": "6\u201310 A",
+   "machines": 369,
+   "windows": 3466,
+   "over": 164,
+   "machines_with_alarm": 54,
+   "false_alarm": {
+    "k": 164,
+    "n": 3466,
+    "rate": 0.04731679169070975,
+    "low": 0.040735803993694614,
+    "high": 0.0549001098697256
+   },
+   "detection": {
+    "current_gain": {
+     "k": 225,
+     "n": 347,
+     "rate": 0.6484149855907781,
+     "low": 0.596802158414388,
+     "high": 0.6967777404049506,
+     "of": 347
+    },
+    "current_offset": {
+     "k": 347,
+     "n": 347,
+     "rate": 1.0,
+     "low": 0.9890507270903929,
+     "high": 0.9999999999999999,
+     "of": 347
+    },
+    "demagnetization": {
+     "k": 347,
+     "n": 347,
+     "rate": 1.0,
+     "low": 0.9890507270903929,
+     "high": 0.9999999999999999,
+     "of": 347
+    },
+    "encoder_offset": {
+     "k": 347,
+     "n": 347,
+     "rate": 1.0,
+     "low": 0.9890507270903929,
+     "high": 0.9999999999999999,
+     "of": 347
+    },
+    "mechanical_ripple": {
+     "k": 347,
+     "n": 347,
+     "rate": 1.0,
+     "low": 0.9890507270903929,
+     "high": 0.9999999999999999,
+     "of": 347
+    },
+    "open_phase": {
+     "k": 347,
+     "n": 347,
+     "rate": 1.0,
+     "low": 0.9890507270903929,
+     "high": 0.9999999999999999,
+     "of": 347
+    },
+    "resistance_asymmetry": {
+     "k": 57,
+     "n": 347,
+     "rate": 0.1642651296829971,
+     "low": 0.128996959370267,
+     "high": 0.20688540543647205,
+     "of": 347
+    }
+   },
+   "stopped_before": {
+    "current_gain": 0,
+    "current_offset": 0,
+    "demagnetization": 0,
+    "encoder_offset": 0,
+    "mechanical_ripple": 0,
+    "open_phase": 0,
+    "resistance_asymmetry": 0
+   }
+  },
+  {
+   "band": "10\u201315 A",
+   "machines": 365,
+   "windows": 3476,
+   "over": 62,
+   "machines_with_alarm": 28,
+   "false_alarm": {
+    "k": 62,
+    "n": 3476,
+    "rate": 0.017836593785960874,
+    "low": 0.013939162978370313,
+    "high": 0.022798562113966116
+   },
+   "detection": {
+    "current_gain": {
+     "k": 268,
+     "n": 345,
+     "rate": 0.7768115942028986,
+     "low": 0.7299625384915391,
+     "high": 0.8175641248027845,
+     "of": 345
+    },
+    "current_offset": {
+     "k": 345,
+     "n": 345,
+     "rate": 1.0,
+     "low": 0.9889879520237784,
+     "high": 1.0,
+     "of": 345
+    },
+    "demagnetization": {
+     "k": 345,
+     "n": 345,
+     "rate": 1.0,
+     "low": 0.9889879520237784,
+     "high": 1.0,
+     "of": 345
+    },
+    "encoder_offset": {
+     "k": 345,
+     "n": 345,
+     "rate": 1.0,
+     "low": 0.9889879520237784,
+     "high": 1.0,
+     "of": 345
+    },
+    "mechanical_ripple": {
+     "k": 345,
+     "n": 345,
+     "rate": 1.0,
+     "low": 0.9889879520237784,
+     "high": 1.0,
+     "of": 345
+    },
+    "open_phase": {
+     "k": 345,
+     "n": 345,
+     "rate": 1.0,
+     "low": 0.9889879520237784,
+     "high": 1.0,
+     "of": 345
+    },
+    "resistance_asymmetry": {
+     "k": 76,
+     "n": 345,
+     "rate": 0.22028985507246376,
+     "low": 0.17977024889410834,
+     "high": 0.2669698243215751,
+     "of": 345
+    }
+   },
+   "stopped_before": {
+    "current_gain": 0,
+    "current_offset": 0,
+    "demagnetization": 0,
+    "encoder_offset": 0,
+    "mechanical_ripple": 0,
+    "open_phase": 0,
+    "resistance_asymmetry": 0
+   }
+  },
+  {
+   "band": "15\u201320 A",
+   "machines": 357,
+   "windows": 3449,
+   "over": 28,
+   "machines_with_alarm": 16,
+   "false_alarm": {
+    "k": 28,
+    "n": 3449,
+    "rate": 0.008118295158016816,
+    "low": 0.005622815709843296,
+    "high": 0.011708260620746275
+   },
+   "detection": {
+    "current_gain": {
+     "k": 281,
+     "n": 346,
+     "rate": 0.8121387283236994,
+     "low": 0.7676375924617446,
+     "high": 0.8497849414217838,
+     "of": 346
+    },
+    "current_offset": {
+     "k": 346,
+     "n": 346,
+     "rate": 1.0,
+     "low": 0.9890194292763929,
+     "high": 1.0,
+     "of": 346
+    },
+    "demagnetization": {
+     "k": 346,
+     "n": 346,
+     "rate": 1.0,
+     "low": 0.9890194292763929,
+     "high": 1.0,
+     "of": 346
+    },
+    "encoder_offset": {
+     "k": 346,
+     "n": 346,
+     "rate": 1.0,
+     "low": 0.9890194292763929,
+     "high": 1.0,
+     "of": 346
+    },
+    "mechanical_ripple": {
+     "k": 346,
+     "n": 346,
+     "rate": 1.0,
+     "low": 0.9890194292763929,
+     "high": 1.0,
+     "of": 346
+    },
+    "open_phase": {
+     "k": 346,
+     "n": 346,
+     "rate": 1.0,
+     "low": 0.9890194292763929,
+     "high": 1.0,
+     "of": 346
+    },
+    "resistance_asymmetry": {
+     "k": 101,
+     "n": 346,
+     "rate": 0.29190751445086704,
+     "low": 0.2464968094862392,
+     "high": 0.34188816792474186,
+     "of": 346
+    }
+   },
+   "stopped_before": {
+    "current_gain": 0,
+    "current_offset": 0,
+    "demagnetization": 0,
+    "encoder_offset": 0,
+    "mechanical_ripple": 0,
+    "open_phase": 0,
+    "resistance_asymmetry": 0
+   }
+  },
+  {
+   "band": "20\u201330 A",
+   "machines": 368,
+   "windows": 3573,
+   "over": 11,
+   "machines_with_alarm": 8,
+   "false_alarm": {
+    "k": 11,
+    "n": 3573,
+    "rate": 0.0030786453960257487,
+    "low": 0.00171996438364273,
+    "high": 0.005504694349030944
+   },
+   "detection": {
+    "current_gain": {
+     "k": 308,
+     "n": 357,
+     "rate": 0.8627450980392157,
+     "low": 0.8231685286373767,
+     "high": 0.8945982180190872,
+     "of": 357
+    },
+    "current_offset": {
+     "k": 355,
+     "n": 357,
+     "rate": 0.9943977591036415,
+     "low": 0.9798066469198133,
+     "high": 0.9984623166698844,
+     "of": 357
+    },
+    "demagnetization": {
+     "k": 357,
+     "n": 357,
+     "rate": 1.0,
+     "low": 0.9893541643102608,
+     "high": 0.9999999999999998,
+     "of": 357
+    },
+    "encoder_offset": {
+     "k": 357,
+     "n": 357,
+     "rate": 1.0,
+     "low": 0.9893541643102608,
+     "high": 0.9999999999999998,
+     "of": 357
+    },
+    "mechanical_ripple": {
+     "k": 357,
+     "n": 357,
+     "rate": 1.0,
+     "low": 0.9893541643102608,
+     "high": 0.9999999999999998,
+     "of": 357
+    },
+    "open_phase": {
+     "k": 174,
+     "n": 174,
+     "rate": 1.0,
+     "low": 0.9783995312147092,
+     "high": 0.9999999999999999,
+     "of": 174
+    },
+    "resistance_asymmetry": {
+     "k": 172,
+     "n": 357,
+     "rate": 0.48179271708683474,
+     "low": 0.4304310705187213,
+     "high": 0.5335420271394483,
+     "of": 357
+    }
+   },
+   "stopped_before": {
+    "current_gain": 0,
+    "current_offset": 0,
+    "demagnetization": 0,
+    "encoder_offset": 0,
+    "mechanical_ripple": 0,
+    "open_phase": 183,
+    "resistance_asymmetry": 0
+   }
+  },
+  {
+   "band": "> 30 A",
+   "machines": 369,
+   "windows": 3662,
+   "over": 0,
+   "machines_with_alarm": 0,
+   "false_alarm": {
+    "k": 0,
+    "n": 3662,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.001047906442322876
+   },
+   "detection": {
+    "current_gain": {
+     "k": 361,
+     "n": 366,
+     "rate": 0.9863387978142076,
+     "low": 0.9684236037776166,
+     "high": 0.9941510115097989,
+     "of": 366
+    },
+    "current_offset": {
+     "k": 364,
+     "n": 366,
+     "rate": 0.994535519125683,
+     "low": 0.9802976220440148,
+     "high": 0.998500160916784,
+     "of": 366
+    },
+    "demagnetization": {
+     "k": 364,
+     "n": 366,
+     "rate": 0.994535519125683,
+     "low": 0.9802976220440148,
+     "high": 0.998500160916784,
+     "of": 366
+    },
+    "encoder_offset": {
+     "k": 364,
+     "n": 366,
+     "rate": 0.994535519125683,
+     "low": 0.9802976220440148,
+     "high": 0.998500160916784,
+     "of": 366
+    },
+    "mechanical_ripple": {
+     "k": 366,
+     "n": 366,
+     "rate": 1.0,
+     "low": 0.9896132280763879,
+     "high": 1.0,
+     "of": 366
+    },
+    "open_phase": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "low": 0.3423802239546494,
+     "high": 1.0,
+     "of": 2
+    },
+    "resistance_asymmetry": {
+     "k": 344,
+     "n": 366,
+     "rate": 0.9398907103825137,
+     "low": 0.9106703185506084,
+     "high": 0.9599730132543012,
+     "of": 366
+    }
+   },
+   "stopped_before": {
+    "current_gain": 0,
+    "current_offset": 0,
+    "demagnetization": 0,
+    "encoder_offset": 0,
+    "mechanical_ripple": 0,
+    "open_phase": 364,
+    "resistance_asymmetry": 0
+   }
+  }
+ ],
+ "engine_sha256": "ead3fdc02e25f4a7a545cb31566dd5fb63f683bf18a8bc43a4faee5dbccc9628",
+ "rows": "w9_detector_current.csv"
+}

@@ -7,7 +7,7 @@ import json
 import numpy as np
 
 from driveflow.runs.schemas import ExperimentSpec
-from driveflow.twin import cbridge, library
+from driveflow.twin import cbridge, library, opinion
 from driveflow.twin.experiment import DEFAULT_SEVERITY, diagnose, feasible_torque, simulate
 from driveflow.twin.export.artifact import ArtifactError, load
 from driveflow.twin.gate import checks
@@ -90,7 +90,30 @@ def topologies(folder, speed, duration) -> dict:
 def detector(folder, speed, load_nm, fault, severity=None, phase=0) -> dict:
     if missing_core():
         return {"unavailable": f"the detector is C code and {missing_core()}"}
-    return {"unavailable": "choose a candidate artifact: the designed FOC has no fitted detector"} if folder is None else diagnose(load(folder), speed, load_nm, fault, severity, phase)
+    if folder is None:
+        return {"unavailable": "choose a candidate artifact: the designed FOC has no fitted detector"}
+    return with_limits(diagnose(load(folder), speed, load_nm, fault, severity, phase), speed)
+
+
+def with_limits(d: dict, speed: float) -> dict:
+    """The rule of the screen on a result of ``diagnose``: the windows without an opinion are not shown, and ``not_evaluated``
+    says why. As in the test bench, a healthy reference learned below the limit is worth nothing."""
+    if "unavailable" in d:
+        return d
+    first = opinion.refusal(d["i_q_reference_a"], speed)
+    why = [first or opinion.refusal(i, speed) for i in d["i_q_a"]]
+    keep = next((n for n, w in enumerate(why) if w), len(why))
+    scores = d["scores"][:keep]
+    return {**d, "scores": scores, "thresholds": d["thresholds"][:keep], "alarm_s": next((t for t, s in scores if s > 1.0), None),
+            "not_evaluated": why[keep] if keep < len(why) else None, "weak": next((w for w in map(opinion.weak, [d["i_q_reference_a"], *d["i_q_a"][:keep]]) if w), None) if keep else None}
+
+
+def detector_by_current() -> list[dict]:
+    """What the detector finds, and its false alarms, in each band of i_q where it has an opinion: criterion K18, % on simulated machines."""
+    c = opinion.limits()
+    first = next(n for n, b in enumerate(c["bands"]) if b.startswith(f"{c['min_iq_a']:g}–"))
+    rows = [("False alarms, healthy windows", c["false_alarms_pct"]), *[(f"Detected: {FAULT_LABELS[k].lower()}", c["detected_pct"][k]) for k in FAULT_LABELS]]
+    return [{"%": name, **dict(zip(c["bands"][first:], values[first:]))} for name, values in rows]
 
 
 def cards() -> list[dict]:

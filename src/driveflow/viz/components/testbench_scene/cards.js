@@ -11,11 +11,13 @@ export function createCards(root, data, trips, changed) {
   const sameC = "Same C sources as the board. Compiled here for this computer, not running on the board.";
   const share = (lost, sent) => `${sent - lost} arrived, ${lost} lost of ${sent}`;
 
+  const D = data.detector, inside = (v) => Math.abs(v.meas_omega) >= D.speeds[0] && Math.abs(v.meas_omega) <= D.speeds[1];
   const detector = (v) => {
-    const running = v.phase === 3 || v.phase === 4, text = !running ? "not evaluated: the drive is not running" : ["nobody watches: this topology has no board above the C2000", "not evaluated: operating point changing", "learning the healthy reference of this point", "watching", "not fitted in this set-up", "not evaluated: outside the speeds and loads it was measured at"][v.det_state];
+    const running = v.phase === 3 || v.phase === 4, text = !running ? "not evaluated: the drive is not running" : ["nobody watches: this topology has no board above the C2000", "not evaluated: operating point changing or settling", "learning the healthy reference of this point", "watching", "not fitted in this set-up", inside(v) ? D.low : D.speed][v.det_state];
     const out = [el("h4", "Fault detector"), el("p", data.suggestion), table(null, [["State", text], ["Score", running && v.det_state === 3 && v.score >= 0 ? `${fixed(v.score, 2)} (over 1 is unusual)` : "–"], ["Windows since Run", `${v.windows_scored}, ${v.windows_over} over 1`]])];
     if (v.det_alarm) out.push(el("p", "Unusual behaviour in three windows in a row. It stays marked until the next Run."));
-    out.push(el("p", "It never trips the drive. Without load it gives false alarms on a healthy machine (AI-N88), so there it has no opinion."));
+    if (running && (v.det_state === 2 || v.det_state === 3) && Math.abs(v.i_q_ref) < D.weak_below) out.push(el("p", D.weak));
+    out.push(el("p", `It never trips the drive. Below ${D.min_iq} A of i_q it gives false alarms on a healthy machine (AI-N88), so there it has no opinion.`));
     return out;
   };
   const board = (id, v) => { const b = data.boards[id]; return [el("h4", "About this board"), table(null, [["Support level", b.level], ["Time per step", b.timing], ["Controller", data.artifact], ["C sources", `SHA-256 ${data.core_sha256.slice(0, 12)}…`]]), el("p", b.fixed || sameC)]; };

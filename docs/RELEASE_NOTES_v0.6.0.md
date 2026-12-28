@@ -61,8 +61,9 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
   1e-5 and none over 2.3e-4, one step of the PWM.
 - **S-30 (Low, open):** with the output open, the Python twin keeps 11 to 29 A in a motor with an open phase or unequal
   phase resistances. The test bench does not.
-- **AI-N88 (Medium, open):** without load, the fault detector gives false alarms on a healthy machine. The test bench says
-  "not evaluated" there.
+- **AI-N88 (Medium, mitigated):** at low current the fault detector gives false alarms on a healthy machine. Below 10 A of i_q
+  the page and the bench say "Not evaluated: current too low". Between 10 and 30 A it can miss a resistance asymmetry (22 to
+  48 % found) or a gain error of a current sensor (78 to 86 % found), and the page warns.
 - **The test bench does not model** vibration, or the switching of the inverter. It assumes the angle of the rotor is known; its option
   to find it first is a study that the firmware does not have. Its braking
   resistor avoided every trip in 2,000 simulated brakings, but one part of its criterion failed: in 7 of 1,000 motors it

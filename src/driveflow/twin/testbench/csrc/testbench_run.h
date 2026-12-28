@@ -63,7 +63,7 @@ typedef struct {
     X(precharge_s) X(discharge_s) X(total_s) X(base_v_source) X(torque_limit)                                     \
     X(link_delay_s) X(link_jitter_s) X(link_loss) X(link_corrupt)                                                 \
     X(up_delay_s) X(up_jitter_s) X(up_loss) X(rpi_accel) X(rpi_jerk) X(rpi_speed_max) X(det_renew_c)                            \
-    X(det_speed_min) X(det_speed_max) X(det_iq_min)                                                               \
+    X(det_speed_min) X(det_speed_max) X(det_iq_min) X(det_settle_s)                                               \
     X(al_index) X(al_current) X(al_calibrate_s) X(al_ramp_s) X(al_hold_s) X(al_move_s) X(al_settle_s)             \
     X(al_window_s) X(al_damping) X(al_damping_share) X(al_follow) X(al_still) X(al_speed) X(al_accel) X(al_turns) \
     X(al_search_s) X(al_runaway_speed) X(al_runaway_turns) X(al_after_s)
@@ -158,7 +158,7 @@ typedef struct {
     double setpoint, target, reference, segment_from, load_target, load_from;
     double duty_a, duty_b, duty_c;
     int32_t k, phase, next_command, segment, segment_k, cycle, run_k, stopped_for;
-    int32_t trips, first_trip, link_warned, steady_for, runs_ctrl, even; /* even: the controller must start at a multiple of 8 octets */
+    int32_t trips, first_trip, link_warned, steady_for, runs_ctrl, settled_for; /* an even count: the controller must start at a multiple of 8 octets */
     spade_meas_t meas;
     spade_out_t out;
     spade_ctrl_t ctrl; /* last: its first member is a pointer, whose size depends on the platform */
