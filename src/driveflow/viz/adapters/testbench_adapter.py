@@ -31,7 +31,10 @@ EVENT_TEXT = {"power_on": "Power on", "ready": "Bus charged", "run": "Run", "sto
               "alignment": "Looking for the angle", "angle_found": "Angle found", "angle_not_found": "Angle not found, output open"}
 SUGGESTION = "AI SUGGESTION — REQUIRES VERIFICATION"
 SAME_C = "Same C sources as the board. Compiled here for this computer, not running on the board."
-RPI_NOTE = "The supervisor of the bench is a C version of the ramp the Raspberry Pi would run; no Raspberry Pi has run it."
+#: what exists today for each board: in the bench each one does everything, and no firmware of SPADE does
+FIRMWARE = {"c2000": "Today the firmware of SPADE for this board has the control, the protections and the accumulator. The ramp and the detector network are only here, in the simulation.",
+            "esp32s3": "Today the firmware of SPADE for this board has the ramp and the detector network. The control was compared for it only in an emulator, without its timing.",
+            "rpi5": "Today SPADE has only a supervisor in Python for this board: the control and the detector are only here, in the simulation. A common Linux does not guarantee a period of 100 µs."}
 
 
 def scene() -> dict:
@@ -70,8 +73,8 @@ def _fixed(name: str) -> dict:
     return {
         "config": base64.b64encode(engine.config_bytes(c)).decode(), "fields": engine.fields(), "layout": engine.layout(), "engine_sha256": engine.sources_sha256(),
         "tables": {"v_dc": si["v_dc"], "topologies": engine.TOPOLOGIES, "load_types": engine.LOAD_TYPES, "ageing": list(engine.AGEING), "detector": bool(c.detector), "initial_angle": float(np.deg2rad(rig["encoder"]["initial_angle_deg_e"]))}, "align_reasons": list(engine.ALIGN_REASONS), "commands": engine.COMMANDS, "max_segments": engine.MAX_SEGMENTS,
-        "setup": {**s, "mode": "manual", "segments": [], "total_s": 0.0}, "modes": listed, "ageing": ageing, "load_machine": rig["load_machine"], "load_types": engine.LOAD_TYPES, "envelope": [[float(w), feasible_torque(si, float(w)) - si["b_viscous"] * float(w)] for w in speeds],
-        "faults": _faults(), "trips": {str(b): n for b, n in cbridge.TRIPS.items()}, "link_loss": next(b for b, n in cbridge.TRIPS.items() if n == "link_loss"), "limits": {"i_max_a": si["i_max"]},
+        "setup": {**s, "topology": "one", "mode": "manual", "segments": [], "total_s": 0.0}, "modes": listed, "ageing": ageing, "load_machine": rig["load_machine"], "load_types": engine.LOAD_TYPES, "envelope": [[float(w), feasible_torque(si, float(w)) - si["b_viscous"] * float(w)] for w in speeds],
+        "faults": _faults(), "trips": {str(b): n for b, n in cbridge.TRIPS.items()}, "link_loss": next(b for b, n in cbridge.TRIPS.items() if n == "link_loss"), "limits": {"i_max_a": si["i_max"]}, "map": {**scene()["map"], "motor": {k: si[k] for k in ("l_d", "l_q", "pole_pairs")}},
         "scene": scene(), "topology_text": TOPOLOGY_TEXT, "signals": SIGNALS, "event_text": EVENT_TEXT, "suggestion": SUGGESTION, "detector": {"min_iq": opinion.limits()["min_iq_a"], "weak_below": opinion.limits()["weak_below_iq_a"], "speeds": opinion.limits()["speed_rad_s"], "low": opinion.LOW_CURRENT, "speed": opinion.out_of_range(), "weak": opinion.weak_text()},
         "artifact": f"{name} {a['manifest'].get('version', '')}".strip(), "code": {"speed_divider": int(c.ctrl.speed_divider), "regions": code_regions(text)},
         "motor_note": f"Profile {PROFILE}: {si['v_dc']:g} V, {si['i_max']:g} A at most. The thermal parameters are assumed: every temperature is uncalibrated. The model of the motor is illustrative.",
@@ -88,7 +91,7 @@ def boards() -> dict:
         if got["level"] == "Board-measured":              # only a measurement of the present C sources reaches this level
             e = json.loads(levels.evidence_path(b, "Board-measured").read_text(encoding="utf-8"))
             timing = f"{e.get('summary') or 'measured'} (on the board, {e['written_utc'][:10]})"
-        out[b] = {"level": got["level"], "timing": timing, "fixed": RPI_NOTE if b == "rpi5" else SAME_C}
+        out[b] = {"level": got["level"], "timing": timing, "fixed": SAME_C, "firmware": FIRMWARE[b]}
     return out
 
 

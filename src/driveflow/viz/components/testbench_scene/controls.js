@@ -16,7 +16,6 @@ export function createControls(root, data, act) {
   const field = (n) => $(`[data-set="${n}"]`), fault = (n) => $(`[data-fault="${n}"]`);
   let pending = false, phase = 0;
   field("mode").append(...Object.entries(modes).map(([k, m]) => option(k, m.title)));
-  field("topology").append(...Object.entries(data.topology_text).map(([k, t]) => option(k, t)));
   field("ageing").append(...Object.entries(data.ageing).map(([k, a]) => option(k, a.title)));
   $("[data-live-kind]").append(...Object.entries(KIND).map(([k, t]) => option(k, t)));
   fault("kind").append(...data.faults.map((f, i) => option(i, f.name)));
@@ -42,7 +41,7 @@ export function createControls(root, data, act) {
   function change() { if (act.fresh()) return act.restart(); pending = true; show(); }
   field("mode").addEventListener("change", (e) => { setup.mode = e.target.value; setup.total_s = modes[setup.mode].total_s; if (setup.control === "torque" && !["manual", "custom"].includes(setup.mode)) setup.control = "speed"; change(); });
   field("minutes").addEventListener("change", (e) => { setup.total_s = 60 * Math.max(0.1, Math.min(1440, Number(e.target.value) || 1)); change(); });
-  for (const n of ["topology", "bus"]) field(n).addEventListener("change", (e) => { setup[n] = e.target.value; change(); });
+  field("bus").addEventListener("change", (e) => { setup.bus = e.target.value; change(); });
   field("control").addEventListener("change", (e) => { setup.control = e.target.value; if (setup.control === "torque") { if (!["manual", "custom"].includes(setup.mode)) setup.mode = "manual"; hand.kind = setup.load_type = "quadratic"; $("[data-live-kind]").value = "quadratic"; } hand.setpoint = 0; change(); });
   field("resistor").addEventListener("change", (e) => { setup.resistor = e.target.checked; change(); });
   field("alignment").addEventListener("change", (e) => { setup.alignment = e.target.checked; change(); });
@@ -70,15 +69,15 @@ export function createControls(root, data, act) {
   function edited() { warnCustom(); if (setup.mode === "custom") change(); }
   $('[data-do="add-segment"]').addEventListener("click", () => { if (custom.length < data.max_segments) { custom.push({ ...custom[custom.length - 1], name: String(custom.length + 1) }); table(); edited(); } });
 
-  // ---------------------------------------------------------------- faults and links
+  // ---------------------------------------------------------------- faults
   function faultChanged() { const f = data.faults[fault("kind").value]; Object.assign(fault("severity"), { value: f.severity, min: f.min, max: f.max, disabled: f.min === f.max }); fault("phase").disabled = !f.phase; $(".tb-fault-text").textContent = f.text; }
   fault("kind").addEventListener("change", faultChanged);
-  const cut = { link: false, link_rpi: false, resistor: false };
+  const cut = { resistor: false };
   function toggle(name) { cut[name] = !cut[name]; act.command(name, cut[name] ? 0 : 1); show(); }
   const doing = {
     power: () => act.command("power", phase === 0 ? 1 : 0), run: () => act.command("run"), stop: () => act.command("stop"), rearm: () => act.command("rearm"), estop: () => act.command("estop"),
     inject: () => { const f = data.faults[fault("kind").value], e = fault("severity"), v = Math.max(f.min, Math.min(f.max, Number(e.value) || 0)); e.value = v; act.command("fault", f.code, v, Number(fault("phase").value)); }, remove: () => act.command("fault", 0),
-    link: () => toggle("link"), link_rpi: () => toggle("link_rpi"), resistor: () => toggle("resistor"), new: () => act.restart(), save: () => act.save(), play: () => act.play(), step: () => act.step(), zoom: () => act.zoom(), present: () => act.present(),
+    resistor: () => toggle("resistor"), new: () => act.restart(), save: () => act.save(), play: () => act.play(), step: () => act.step(), zoom: () => act.zoom(), present: () => act.present(),
     xray: () => act.look("xray"), guard: () => act.look("guard"),
   };
   for (const b of all("[data-do]")) if (doing[b.dataset.do]) b.addEventListener("click", () => doing[b.dataset.do]());
@@ -86,14 +85,14 @@ export function createControls(root, data, act) {
 
   function show() {
     const m = modes[setup.mode], manual = setup.mode === "manual", torque = setup.control === "torque";
-    field("mode").value = setup.mode; field("topology").value = setup.topology; field("bus").value = setup.bus; field("control").value = setup.control; field("resistor").checked = setup.resistor; field("alignment").checked = Boolean(setup.alignment); field("source").value = Math.round(100 * setup.source); field("seed").value = setup.seed; field("ageing").value = setup.ageing.kind;
+    field("mode").value = setup.mode; field("bus").value = setup.bus; field("control").value = setup.control; field("resistor").checked = setup.resistor; field("alignment").checked = Boolean(setup.alignment); field("source").value = Math.round(100 * setup.source); field("seed").value = setup.seed; field("ageing").value = setup.ageing.kind;
     field("minutes").value = setup.total_s ? +(setup.total_s / 60).toFixed(3) : ""; $(".tb-duration").hidden = manual; $(".tb-manual").hidden = !manual; $(".tb-custom").hidden = setup.mode !== "custom"; if (setup.mode === "custom") $(".tb-custom").open = true;
     $(".tb-ageing").hidden = setup.ageing.kind === "none"; $(".tb-ageing-text").textContent = setup.ageing.kind === "none" ? "" : `${data.ageing[setup.ageing.kind].unit}. Synthetic ageing, not a life prediction.`;
     $(".tb-mode-text").textContent = `${m.text}${/^s\d/.test(setup.mode) ? " Inspired by the duty types of IEC 60034-1; nothing is certified." : ""}`;
     $(".tb-setpoint-name").textContent = torque ? "Torque setpoint (N·m)" : "Speed setpoint (rad/s)"; for (const s of ['[data-live="setpoint"]', '[data-live-n="setpoint"]']) { $(s).min = torque ? -160 : -280; $(s).max = torque ? 160 : 280; }
     $(".tb-pending").hidden = !pending;
-    const two = setup.topology !== "T1", three = setup.topology === "T3", set = (n, on, a, b) => { const e = $(`[data-do="${n}"]`); e.disabled = !on; e.setAttribute("aria-pressed", String(cut[n])); e.textContent = cut[n] ? b : a; };
-    set("link", two, "Cut C2000 ↔ ESP32-S3", "Restore C2000 ↔ ESP32-S3"); set("link_rpi", three, "Cut ESP32-S3 ↔ Pi 5", "Restore ESP32-S3 ↔ Pi 5"); set("resistor", setup.resistor && setup.bus === "one_quadrant", "Disconnect the resistor", "Connect the resistor");
+    const set = (n, on, a, b) => { const e = $(`[data-do="${n}"]`); e.disabled = !on; e.setAttribute("aria-pressed", String(cut[n])); e.textContent = cut[n] ? b : a; };
+    set("resistor", setup.resistor && setup.bus === "one_quadrant", "Disconnect the resistor", "Connect the resistor");
     warn(); warnCustom();
   }
   $("[data-live-kind]").value = hand.kind; table(); faultChanged(); show();
@@ -107,7 +106,8 @@ export function createControls(root, data, act) {
       $('[data-do="power"]').textContent = p === 0 ? "Power on" : "Power off";
     },
     pressed(name, value) { for (const b of all(`[data-${name}]`)) b.setAttribute("aria-pressed", String(b.dataset[name] === String(value))); },
-    topology(t) { setup.topology = t; show(); },
+    board(id) { setup.board = id; },
+    single() { setup.topology = "one"; },                            // a new run always has one board; only a saved one may have more
     toggled(name, on) { $(`[data-do="${name}"]`).setAttribute("aria-pressed", String(on)); },
   };
 }

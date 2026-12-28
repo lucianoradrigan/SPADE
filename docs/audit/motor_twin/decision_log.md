@@ -178,3 +178,16 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
   reference too early (AI-N89). It was corrected first, and the criterion says so.
 - **The correction is in the C of the bench** (`testbench/csrc`), not in `twin/csrc`: the kit of the C2000 is still valid. The wasm and the examples were built again.
 - **It is a rule of the screen.** The network, its thresholds and the evidence of F1 are the same, so AI-N88 is mitigated, not corrected.
+
+## L36 — One controller at a time, and a map of the motor (2026-12-28, Luciano's order)
+
+- **The chosen board replaces the other one.** Luciano: a bench will never have the three. Asked who controls the motor when the ESP32-S3 or the Raspberry Pi 5 is chosen, they decided: the chosen
+  board. It changes L34, where the C2000 stayed in view and kept the current loop.
+- **A new set-up of the engine, `one`:** ramp, control, protections and detector on the same chip, at the same periods, with no link. T1, T2 and T3 give the same bits as before; they stay in the
+  engine and in the command line, whose default did not change, because the gate, the evidence and the saved runs use them.
+- **It is an assumption, and the page says it in the card:** no board was measured doing all of it in 100 µs, and no firmware of SPADE does it today. Each card says what exists for that board.
+- **Changing the board does not restart the run,** because no number depends on it (K19). The saved run and its report name the board chosen when it was saved.
+- **Vibration is not painted, because the twin has none.** Luciano asked for vibration, torque or temperature, one at a time. The third map is the pulsation of the torque, which the engine does
+  compute and which shows a mechanical ripple or a sensor with an offset; the page says that it is not a vibration level. A real map of vibration needs a model of the structure and of the radial forces.
+- **The example "Link lost while running" was replaced** by one with an offset in a current sensor: the bench has no link any more.
+- **Colours:** one hue for a magnitude, two around grey for the torque, which has a sign, and stripes for what has no value.

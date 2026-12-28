@@ -1,5 +1,6 @@
 /*
  * testbench_boards.c - what the ESP32-S3 and the Raspberry Pi 5 do around the C2000, only to simulate.
+ * With TB_ONE_BOARD the same tasks run on the chip of the control, at the same periods and with no link between them.
  *
  * It repeats the schedulers of targets/esp32s3/main/main.c and targets/rpi5/supervisor.py in the order of sil.py.
  * The accumulator, the detector with its network and the framing are the real files of twin/csrc.
@@ -175,6 +176,18 @@ float tb_boards_before(const tb_cfg_t *c, tb_boards_t *b, const tb_plant_t *p, i
         *flags = 0U;
         return (float)target;
     }
+    if (c->topology == TB_ONE_BOARD) {
+        if (k % DETECTOR_PERIODS == 0 && k != 0)
+            detector_task(c, b, p);
+        if (k % REFERENCE_PERIODS == 0) {
+            b->esp_request = target;
+            b->esp_ref += tb_clip(b->esp_request - b->esp_ref, -SLOPE_PER_MS, SLOPE_PER_MS);
+            b->link_ref = (float)b->esp_ref;
+            b->runs_reference += 1;
+        }
+        *flags = 0U;
+        return b->link_ref;
+    }
     while ((i = arrived(b->down.at, b->down.n, t)) >= 0) {
         for (j = 0; j < b->down.n[i]; j++)
             if (spade_link_rx(&b->rx_c2000, b->down.octets[i][j]) != 0 && b->rx_c2000.type == SPADE_LINK_REFERENCE) {
@@ -249,6 +262,17 @@ void tb_boards_after(const tb_cfg_t *c, tb_boards_t *b, const tb_state_t *s, int
         return;
     spade_duty_to_ab(&s->out, s->meas.v_dc, &u_al, &u_be);
     if (spade_resid_step(&b->resid, &c->det, &s->meas, u_al, u_be, reference, s->ctrl.i_d_ref, s->ctrl.i_q_ref, &w) != 0 && c->topology >= 2) {
+        if (c->topology == TB_ONE_BOARD) { /* in the same memory: it neither waits nor gets lost */
+            if (b->windows < 2) {
+                const float *from = (const float *)(const void *)&w;
+                int32_t i;
+
+                for (i = 0; i < SPADE_WINDOW_FLOATS; i++)
+                    b->window[b->windows][i] = from[i];
+                b->windows += 1;
+            }
+            return;
+        }
         int32_t n = spade_link_encode(SPADE_LINK_WINDOW, (uint16_t)(k & 0xFF), (const float *)(const void *)&w, SPADE_WINDOW_FLOATS, frame);
 
         channel_send(c, &b->up, &b->rng, b->link_up, k * c->plant.dt, frame, n);

@@ -24,6 +24,33 @@ void *memset(void *d, int v, __SIZE_TYPE__ n)
 #define TB_API(name) __attribute__((visibility("default")))
 #endif
 
+/* Another library of the same program can leave the processor rounding very small numbers to zero, and then a run ends with
+ * other bits (finding S-32). The engine sets the standard mode when it computes and gives back the one it found. */
+#if defined(__x86_64__)
+static inline uint32_t own_mode(void)
+{
+    uint32_t found = __builtin_ia32_stmxcsr();
+
+    __builtin_ia32_ldmxcsr(0x1F80U);
+    return found;
+}
+static inline void give_back(const uint32_t *found) { __builtin_ia32_ldmxcsr(*found); }
+#define TB_STANDARD_MODE uint32_t found_mode __attribute__((cleanup(give_back))) = own_mode()
+#elif defined(__aarch64__)
+static inline uint64_t own_mode(void)
+{
+    uint64_t found;
+
+    __asm__ volatile("mrs %0, fpcr" : "=r"(found));
+    __asm__ volatile("msr fpcr, %0" : : "r"((uint64_t)0) : "memory");
+    return found;
+}
+static inline void give_back(const uint64_t *found) { __asm__ volatile("msr fpcr, %0" : : "r"(*found) : "memory"); }
+#define TB_STANDARD_MODE uint64_t found_mode __attribute__((cleanup(give_back))) = own_mode()
+#else
+#define TB_STANDARD_MODE (void)0 /* WebAssembly has no other mode */
+#endif
+
 #define STILL_PERIODS 500         /* 50 ms under omega_stop before the output opens */
 #define STOP_TIMEOUT_PERIODS 200000
 #define FIRST_BIN_PERIODS 10
@@ -490,6 +517,7 @@ _Static_assert(__builtin_offsetof(tb_state_t, ctrl) % 8 == 0, "add or remove one
 
 TB_API(tb_start) void tb_start(tb_sim_t *m)
 {
+    TB_STANDARD_MODE;
     const tb_cfg_t *c = &m->cfg;
     tb_state_t *s = &m->live;
     tb_log_t *l = &m->log;
@@ -548,6 +576,7 @@ TB_API(tb_schedule) int32_t tb_schedule(tb_sim_t *m, int32_t k, int32_t id, doub
 
 TB_API(tb_run) void tb_run(tb_sim_t *m, int32_t n)
 {
+    TB_STANDARD_MODE;
     int32_t i;
 
     m->live.ctrl.p = &m->cfg.ctrl;
@@ -563,6 +592,7 @@ TB_API(tb_run) void tb_run(tb_sim_t *m, int32_t n)
 /* Every signal of n periods, for the metrics of a sweep. No record is kept. */
 TB_API(tb_trace) void tb_trace(tb_sim_t *m, int32_t n, float *out)
 {
+    TB_STANDARD_MODE;
     int32_t i;
 
     m->live.ctrl.p = &m->cfg.ctrl;
@@ -573,6 +603,7 @@ TB_API(tb_trace) void tb_trace(tb_sim_t *m, int32_t n, float *out)
 /* The review state goes to period k: from the last saved point, computed again. Returns the periods computed. */
 TB_API(tb_seek) int32_t tb_seek(tb_sim_t *m, int32_t k)
 {
+    TB_STANDARD_MODE;
     tb_log_t *l = &m->log;
     int32_t i = l->saves - 1, from = k > 2 * TB_RING ? k - TB_RING : 0, n = 0;
 
@@ -593,6 +624,7 @@ TB_API(tb_seek) int32_t tb_seek(tb_sim_t *m, int32_t k)
 
 TB_API(tb_review) int32_t tb_review(tb_sim_t *m, int32_t n)
 {
+    TB_STANDARD_MODE;
     int32_t i;
 
     m->review.ctrl.p = &m->cfg.ctrl;
@@ -638,7 +670,7 @@ static double angle_used(const tb_state_t *s)
     X(windows_over, BOARD(windows_over)) X(ctrl_count, s->ctrl.count)          \
     X(runs_ctrl, s->runs_ctrl)                                                                                    \
     X(theta_used, angle_used(s)) X(angle_known, s->align.known)             \
-    X(align_stage, s->align.stage) X(align_reason, s->align.reason)
+    X(align_stage, s->align.stage) X(align_reason, s->align.reason) X(psi, p->psi)
 
 TB_API(tb_read) int32_t tb_read(tb_sim_t *m, int32_t review, double *out)
 {
@@ -765,6 +797,7 @@ TB_API(tb_shared) double *tb_shared(void) { return SHARED; }
 /* The plant alone with recorded duties, gates and loads (criterion K1). Rows of 8 numbers. */
 TB_API(tb_replay) void tb_replay(tb_sim_t *m, int32_t n, const double *duty, const int32_t *gates, const double *load, double *out)
 {
+    TB_STANDARD_MODE;
     tb_plant_t *p = &m->live.plant;
     int32_t i;
 
@@ -784,6 +817,7 @@ TB_API(tb_replay_fault) void tb_replay_fault(tb_sim_t *m, int32_t kind, double s
 /* The thermal network with a constant loss (criterion K6). */
 TB_API(tb_heat) void tb_heat(tb_sim_t *m, int32_t n, double loss_w)
 {
+    TB_STANDARD_MODE;
     int32_t i;
 
     for (i = 0; i < n; i++)

@@ -8,7 +8,6 @@ export function createCards(root, data, trips, changed) {
   const table = (head, rows) => el("table", null, [...(head ? [el("tr", null, head.map((h) => { const x = el("th", h); x.scope = "col"; return x; }))] : []), ...rows.map((r) => el("tr", null, r.map((c, i) => { const x = el(i ? "td" : "th", c); if (!i) x.scope = "row"; return x; })))]);
   const tasks = (head, rows) => { const t = table(head, rows); t.className = "tb-tasks"; return t; };
   const deg = (x) => (((x * 180) / Math.PI) % 360 + 540) % 360 - 180;
-  const sameC = "Same C sources as the board. Compiled here for this computer, not running on the board.";
   const share = (lost, sent) => `${sent - lost} arrived, ${lost} lost of ${sent}`;
 
   const D = data.detector, inside = (v) => Math.abs(v.meas_omega) >= D.speeds[0] && Math.abs(v.meas_omega) <= D.speeds[1];
@@ -20,25 +19,20 @@ export function createCards(root, data, trips, changed) {
     out.push(el("p", `It never trips the drive. Below ${D.min_iq} A of i_q it gives false alarms on a healthy machine (AI-N88), so there it has no opinion.`));
     return out;
   };
-  const board = (id, v) => { const b = data.boards[id]; return [el("h4", "About this board"), table(null, [["Support level", b.level], ["Time per step", b.timing], ["Controller", data.artifact], ["C sources", `SHA-256 ${data.core_sha256.slice(0, 12)}…`]]), el("p", b.fixed || sameC)]; };
+  const about = (id) => { const b = data.boards[id]; return [el("h4", "About this board"), table(null, [["Support level", b.level], ["Time per step", b.timing], ["Controller", data.artifact], ["C sources", `SHA-256 ${data.core_sha256.slice(0, 12)}…`]]), el("p", b.fixed), el("p", b.firmware)]; };
+  const NAMES = { c2000: "TI C2000", esp32s3: "ESP32-S3", rpi5: "Raspberry Pi 5" }, one = (v) => v.topology === data.tables.topologies.one;
+  const controller = (id) => (v) => [NAMES[id], [
+    v.align_stage ? el("p", v.angle_known ? "The angle comes from the counter of the encoder and its index: a study, not in the firmware." : "It does not know the angle yet: a study, not in the firmware.") : "",
+    tasks(["Task", "Every", "Times"], [["Field-oriented control and protections (spade_ctrl_step)", "100 µs", v.runs_ctrl], ["Accumulator of the detector", "100 µs", v.runs_c2000], ...(one(v) ? [["Ramp of the reference", "1 ms", v.runs_reference], ["Detector network (spade_dnet)", "100 ms", v.runs_detector]] : [])]),
+    el("p", one(v) ? "It does everything alone. That it has time for all of it in each 100 µs is assumed: not measured on this board." : "A saved run with more boards: the ramp and the detector ran on the other ones."),
+    el("h4", "What it measures, and the truth of the twin"),
+    table(["", "Measured", "True"], [["i_a", `${fixed(v.meas_i_a, 1)} A`, `${fixed(v.i_a, 1)} A`], ["i_b", `${fixed(v.meas_i_b, 1)} A`, `${fixed(v.i_b, 1)} A`], ["i_c", `${fixed(v.meas_i_c, 1)} A`, `${fixed(v.i_c, 1)} A`], ["Electrical angle", `${fixed(deg(v.theta_used), 1)}°`, `${fixed(deg(v.theta_e), 1)}°`], ["Speed", `${fixed(v.meas_omega, 2)} rad/s`, `${fixed(v.omega, 2)} rad/s`], ["Bus", `${fixed(v.meas_v_dc, 1)} V`, `${fixed(v.v_dc, 1)} V`], ["Winding", `${fixed(v.meas_temp, 1)} °C`, `${fixed(v.t_winding, 1)} °C`]]),
+    el("h4", "What it decides"),
+    table(null, [["Duties a, b, c", [v.duty_a, v.duty_b, v.duty_c].map((x) => fixed(x, 3)).join(", ")], ["Output", v.gates ? "on" : "open"], ["i_d: reference, actual", `${fixed(v.i_d_ref, 1)}, ${fixed(v.i_d, 1)} A`], ["i_q: reference, actual", `${fixed(v.i_q_ref, 1)}, ${fixed(v.i_q, 1)} A`], ["Protections", SAFETY[v.safety_state] || "–"], ["Lights", !v.phase ? "all off" : id !== "c2000" ? "status blinks with the loop" : v.phase === 5 ? "status blinks with the loop; fault on" : "status blinks with the loop; fault off"], ["Active trip", trips(v.trips).join(", ") || "none"]]),
+    ...(v.topology === data.tables.topologies.T2 || v.topology === data.tables.topologies.T3 ? [el("h4", "Link with the ESP32-S3 of this saved run"), table(null, [["State", v.link_up ? "connected" : "CUT"], ["Windows sent", share(v.up_lost, v.up_sent)], ["Age of the last reference", v.reference_age > 1e6 ? "–" : `${fixed(v.reference_age / 10, 1)} ms`], ["Frames rejected by their check", v.rejected]])] : []),
+    ...detector(v), ...about(id)]];
   const CARDS = {
-    c2000: (v) => ["TI C2000", [
-      v.align_stage ? el("p", v.angle_known ? "The angle comes from the counter of the encoder and its index: a study, not in the firmware." : "It does not know the angle yet: a study, not in the firmware.") : "",
-      tasks(["Task", "Every", "Times"], [["Field-oriented control and protections (spade_ctrl_step)", "100 µs", v.runs_ctrl], ["Accumulator of the detector", "100 µs", v.runs_c2000]]),
-      el("h4", "What it measures, and the truth of the twin"),
-      table(["", "Measured", "True"], [["i_a", `${fixed(v.meas_i_a, 1)} A`, `${fixed(v.i_a, 1)} A`], ["i_b", `${fixed(v.meas_i_b, 1)} A`, `${fixed(v.i_b, 1)} A`], ["i_c", `${fixed(v.meas_i_c, 1)} A`, `${fixed(v.i_c, 1)} A`], ["Electrical angle", `${fixed(deg(v.theta_used), 1)}°`, `${fixed(deg(v.theta_e), 1)}°`], ["Speed", `${fixed(v.meas_omega, 2)} rad/s`, `${fixed(v.omega, 2)} rad/s`], ["Bus", `${fixed(v.meas_v_dc, 1)} V`, `${fixed(v.v_dc, 1)} V`], ["Winding", `${fixed(v.meas_temp, 1)} °C`, `${fixed(v.t_winding, 1)} °C`]]),
-      el("h4", "What it decides"),
-      table(null, [["Duties a, b, c", [v.duty_a, v.duty_b, v.duty_c].map((x) => fixed(x, 3)).join(", ")], ["Output", v.gates ? "on" : "open"], ["i_d: reference, actual", `${fixed(v.i_d_ref, 1)}, ${fixed(v.i_d, 1)} A`], ["i_q: reference, actual", `${fixed(v.i_q_ref, 1)}, ${fixed(v.i_q, 1)} A`], ["Protections", SAFETY[v.safety_state] || "–"], ["Lights", !v.phase ? "all off" : v.phase === 5 ? "status blinks with the loop; fault on" : "status blinks with the loop; fault off"], ["Active trip", trips(v.trips).join(", ") || "none"]]),
-      ...(v.topology > 1 ? [el("h4", "Link with the ESP32-S3"), table(null, [["State", v.link_up ? "connected" : "CUT"], ["Windows sent", share(v.up_lost, v.up_sent)], ["Age of the last reference", v.reference_age > 1e6 ? "–" : `${fixed(v.reference_age / 10, 1)} ms`], ["Frames rejected by their check", v.rejected]])] : []),
-      ...board("c2000", v)]],
-    esp32s3: (v) => ["ESP32-S3", [
-      tasks(["Task", "Every", "Times"], [["Ramp of the reference", "1 ms", v.runs_reference], ["Detector network (spade_dnet)", "100 ms", v.runs_detector]]),
-      el("h4", "Messages"), table(null, [["Lights", v.phase ? "status blinks with the ramp" : "off"], ["Reference it sends", `${fixed(v.esp_reference, 1)} rad/s`], ["To the C2000", share(v.down_lost, v.down_sent)], ["From the C2000", share(v.up_lost, v.up_sent)], ...(v.topology > 2 ? [["Age of the order of the Pi 5", `${fixed(v.rpi_age_ms, 0)} ms`]] : [])]),
-      ...detector(v), ...board("esp32s3", v)]],
-    rpi5: (v) => ["Raspberry Pi 5", [
-      tasks(["Task", "Every", "Times"], [["Trajectory with limited jerk", "10 ms", v.runs_rpi], ["Trend and record of the state", "100 ms", Math.floor(v.runs_rpi / 10)]]),
-      table(null, [["Speed it asks for", `${fixed(v.rpi_reference, 1)} rad/s`], ["Order sent", share(v.rpi_lost, v.rpi_sent)], ["Link", v.link_up_rpi ? "connected" : "CUT"], ["Lights", v.phase ? "activity blinks with the trajectory" : "off"], ["Trend of the winding, last minute", `${fixed(60 * v.trend, 2)} °C/min, uncalibrated`]]),
-      ...board("rpi5", v)]],
+    c2000: controller("c2000"), esp32s3: controller("esp32s3"), rpi5: controller("rpi5"),
     motor: (v) => ["Motor", [table(null, [["Kind", "Permanent magnet synchronous, 3 pole pairs"], ["Speed", `${fixed(v.omega, 1)} rad/s`], ["Electromagnetic torque", `${fixed(v.torque, 1)} N·m`], ["Current amplitude", `${fixed(v.current, 1)} A`], ["Winding", `${fixed(v.t_winding, 1)} °C, uncalibrated`], ["Housing", `${fixed(v.t_housing, 1)} °C, uncalibrated`], ["Copper losses so far", `${fixed(v.e_copper / 3600, 1)} Wh`]]), el("p", data.motor_note)]],
     shaft: (v) => ["Shaft and torque meter", [table(null, [["Torque shown", `${fixed(v.torque_meter, 1)} N·m, filtered`], ["Torque in the shaft", `${fixed(v.torque_shaft, 1)} N·m`], ["Electromagnetic torque", `${fixed(v.torque, 1)} N·m`]]), el("p", "Rigid shaft, derived: the load plus what accelerates its inertia. It is not the electromagnetic torque.")]],
     load: (v) => ["Load machine", [table(null, [["Load torque", `${fixed(v.load, 1)} N·m`], ["Kind", ["constant: it always pushes the same way", "friction: it opposes the motion", "fan or pump", "torque–speed table"][v.load_type]], ["Holding brake", v.braked ? "closed" : "open"], ["Energy taken so far", `${fixed(v.e_load / 3600, 1)} Wh`]]), el("p", "Ideal: it gives the torque asked for at once. The holding brake (200 N·m, assumed) closes when the output is open and the load pushes.")]],
@@ -70,11 +64,11 @@ export function createCards(root, data, trips, changed) {
     box.querySelector("h3").textContent = title;
     const keep = body.querySelector(".tb-code"), holder = el("div"); holder.append(...parts);
     if (body.firstChild) body.firstChild.replaceWith(holder); else body.append(holder);
-    if (S.id === "c2000" && !keep) {
+    if (data.boards[S.id] && !keep) {
       const d = el("div"); d.className = "tb-code"; const b = el("button", "Show the code running"); b.type = "button"; b.setAttribute("aria-expanded", "false");
       b.addEventListener("click", async () => { S.showCode = !S.showCode; b.setAttribute("aria-expanded", String(S.showCode)); b.textContent = S.showCode ? "Hide the code" : "Show the code running"; if (d.children[1]) d.children[1].remove(); if (S.showCode) { d.append(await code(S.last)); d.scrollIntoView({ block: "start" }); } });
       d.append(b); body.append(d);
-    } else if (S.id !== "c2000" && keep) { keep.remove(); S.showCode = false; }
+    } else if (!data.boards[S.id] && keep) { keep.remove(); S.showCode = false; }
     if (full && S.showCode && keep && keep.children[1]) keep.children[1].replaceWith(await code(v));
   }
   function open(id, v) { if (!CARDS[id]) return; S.id = id; S.showCode = false; body.replaceChildren(); box.hidden = false; box.dataset.card = id; draw(v); changed(true); }

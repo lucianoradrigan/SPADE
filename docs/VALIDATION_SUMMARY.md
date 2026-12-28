@@ -812,7 +812,7 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N88** (Medium, found 2026-12-27 by the test bench, pre-existing): the detector of the motor twin gives false alarms on a healthy machine without load. **Mitigated**: no opinion below 10 A of i_q in the whole page, by criterion K18 on 2,450 new machines (`docs/audit/motor_twin/w9_detector_current.md`).
 - **AI-N89** (Medium, found 2026-12-27 by the trial of K18): the test bench learned the healthy reference before the speed had settled and gave false alarms on healthy machines. **Fixed**: it waits 1 s at the target.
 
-**Next free IDs: S-32 (S-29 is proposed for the vibration finding) and AI-N90.**
+**Next free IDs: S-34 (S-29 is proposed for the vibration finding) and AI-N90.**
 
 ## 18. Motor twin (round 2026-12-26, and its closing round of 2026-12-27, merged into `dev`)
 
@@ -867,10 +867,11 @@ The plant of the twin in C with the controller of the boards, for long runs. Cri
 | K12, without a network | **pass**: 0 requests outside this computer | `w4_bench.md` |
 | K14–K17, change of board, on the GPU with both graphics modes of Chrome | **pass**: median 59.9 frames/s with each board; 20 changes with the same objects in memory and 0 errors; the same bits with the three boards; 0 of 240 frames with something missing | `w8_boards.md` |
 | K18, detector from 10 A of i_q, 2,450 new machines | **pass**: false alarms in 1.8, 0.8, 0.3 and 0.0 % of the healthy windows from 10 to 15, 15 to 20, 20 to 30 and over 30 A (limit 2 %) | `w9_detector_current.md` |
+| K19–K22, one controller at a time and the map of the motor (2026-12-28) | **pass**: the same bits with the three boards and never two in view; the detector on the same chip, 1.0 % of false alarms against 0.9 % with two boards; the torque map adds up to the torque of the engine; median 59.9 frames/s. **That a board does it all in 100 µs is assumed** | `w11_one_controller.md` |
 | K13 and K13b (extra X1), start with alignment in C: **a study, not in the firmware** | **pass**: 1,000 of 1,000 find the angle, worst error 2.04°, 22.8 A; without the index, 0 of 1,000 say they found it | `x1_alignment.md` |
 
 - **Page:** Motor Twin, tab *Test bench*, the first one. It is operated while it runs, in the browser; WebAssembly built from the same C files. The whole story of one person, with its pictures: [`testbench/`](audit/motor_twin/testbench/).
 - **K4b is the criterion of the resistor from now on** (Luciano, 2026-12-27); K4 stays recorded as not met.
-- **New findings:** S-30 (Low), pre-existing and open; AI-N88 (Medium), pre-existing and mitigated; AI-N89 (Medium), fixed; S-31 (Low, the drawing with NVIDIA and OpenGL), fixed. S-27 stays open: the resistor mitigates it in simulation.
+- **New findings:** S-30 (Low), pre-existing and open; AI-N88 (Medium), pre-existing and mitigated; AI-N89 (Medium), fixed; S-31 (Low, the drawing with NVIDIA and OpenGL), fixed. S-32 (Low, the rounding mode another library could leave) and S-33 (Low, the last bit of the thermal step changed with the processor), fixed on 2026-12-28. S-27 stays open: the resistor mitigates it in simulation.
 - **Not done:** no board or bench took part; the time of the C2000 is still not measured; vibration and switching ripple are not modelled; the firmware has no encoder alignment, and `G4-alignment` stays `not_executed`.
-- Closing table of the round: [`w7_closing.md`](audit/motor_twin/w7_closing.md). After it, the C of the bench changed once, in when the detector starts to learn (AI-N89); the signals of the motor are the same bits ([`w10_same_physics.md`](audit/motor_twin/w10_same_physics.md)).
+- Closing table of the round: [`w7_closing.md`](audit/motor_twin/w7_closing.md). After it, the C of the bench changed in when the detector starts to learn (AI-N89); the signals of the motor are the same bits ([`w10_same_physics.md`](audit/motor_twin/w10_same_physics.md)). On 2026-12-28 it gained the set-up with one board; T1, T2 and T3 keep their bits.

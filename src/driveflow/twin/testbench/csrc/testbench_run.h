@@ -122,6 +122,8 @@ typedef struct {
     float trend_temp[TB_TREND], trend_score[TB_TREND];
 } tb_boards_t;
 
+#define TB_ONE_BOARD 4 /* topology: one chip does the ramp, the control, the protections and the detector; no links */
+
 #define TB_DET_NO_BOARD 0    /* T1: nobody watches */
 #define TB_DET_CHANGING 1    /* not evaluated: operating point changing */
 #define TB_DET_REFERENCE 2   /* learning the healthy reference of this point */

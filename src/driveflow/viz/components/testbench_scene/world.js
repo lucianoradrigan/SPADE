@@ -3,7 +3,6 @@
 const PHASE = { u: "#c8452f", v: "#d9a21b", w: "#2f6fb5" };
 const SHELL = ["frame", "end_shield_de", "end_shield_nde", "terminal_box", "fan_cowl"];
 const HEATED = ["frame", "end_shield_de", "end_shield_nde"];
-const LINKS = { link_c2000_esp32: "link_up", link_esp32_rpi: "link_up_rpi" };
 
 export async function buildWorld(T, canvas, stage, data, progress, reduced, software, insets, doubled) {
   const cfg = data.scene, V = (...a) => new T.Vector3(...a), missing = [];
@@ -52,29 +51,29 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
   const place = (p) => { if (Array.isArray(p)) return V(...p); const [m, n] = p.at.split("."), o = find(m, n); return (o ? G.worldToLocal(o.getWorldPosition(V())) : V()).add(V(...(p.add || [0, 0, 0]))); };
   const cables = {}, tube = (points, radius) => new T.TubeGeometry(new T.CatmullRomCurve3(points, false, "centripetal"), 100, radius, 10);
 
-  // ---------------------------------------------------------------- the boards: one in the main place, the others wait
+  // ---------------------------------------------------------------- the board: one on the plate, never two. A new one takes the place of the other
   const BOARDS = ["c2000", "esp32s3", "rpi5"], size_of = {};
   let board = "c2000", swap = null;
-  const spot = (id, chosen) => (id === chosen ? cfg.boards.main : cfg.boards[id].place);
   for (const id of BOARDS) {
-    const h = parts[id], b = new T.Box3().setFromObject(h); size_of[id] = b.isEmpty() ? V(0.1, 0.06, 0.02) : b.getSize(V()); [h.position.x, h.position.y] = spot(id, board);
+    const h = parts[id], b = new T.Box3().setFromObject(h); size_of[id] = b.isEmpty() ? V(0.1, 0.06, 0.02) : b.getSize(V()); [h.position.x, h.position.y] = cfg.boards.main; h.visible = id === board;
   }
-  const route = (c, chosen) => (c.routes[chosen] || c.routes.other).map(place);
-  function lay(from, to, q) {                                   // the cables end on the connectors, also while a board moves
+  const route = (c, chosen) => c.routes[chosen].map(place);
+  function lay(id) {                                            // the cable of the drive ends on the connector of the board, also while it moves
     scene.updateMatrixWorld(true);
-    for (const [name, c] of Object.entries(cfg.cables)) { if (!c.routes) continue; const a = route(c, from), b = route(c, to); cables[name].geometry.dispose(); cables[name].geometry = tube(a.map((p, i) => p.lerp(b[i], q)), c.radius); }
+    for (const [name, c] of Object.entries(cfg.cables)) { if (!c.routes) continue; cables[name].geometry.dispose(); cables[name].geometry = tube(route(c, id), c.radius); }
   }
   scene.updateMatrixWorld(true);
   for (const [name, c] of Object.entries(cfg.cables)) { const o = new T.Mesh(tube(c.points ? c.points.map(place) : route(c, board), c.radius), paint(c.color, 0.55)); o.castShadow = true; cables[name] = o; G.add(o); }
   function choose(id, at_once) {
     if (id === board && !swap) return;
-    const last = swap ? swap.to : board; swap = { from: last, to: id, s: performance.now(), p: Object.fromEntries(BOARDS.map((b) => [b, parts[b].position.clone()])) }; board = id;
+    const out = BOARDS.find((b) => parts[b].visible); swap = { out, to: id, s: performance.now(), z: parts[out].position.z }; board = id;
     if (at_once || reduced) move(1);
   }
-  function move(q) {
-    const e = q * q * (3 - 2 * q);
-    for (const b of BOARDS) { const o = parts[b].position, p = swap.p[b], [x, y] = spot(b, swap.to), front = b === swap.to ? 0.05 : 0; o.set(p.x + (x - p.x) * e, p.y + (y - p.y) * e, rest + front * Math.sin(Math.PI * q)); }   // the one that comes passes in front
-    lay(swap.from, swap.to, e); if (!low) shadow(); if (q === 1) swap = null;
+  function move(q) {                                            // first the old one leaves the plate, and then the new one comes
+    const ease = (x) => { const e = Math.max(0, Math.min(1, x)); return e * e * (3 - 2 * e); }, off = rest + 0.09, id = q < 0.5 ? swap.out : swap.to;
+    for (const b of BOARDS) parts[b].visible = b === id;
+    parts[id].position.z = q < 0.5 ? swap.z + (off - swap.z) * ease(2 * q) : rest + 0.09 * (1 - ease(2 * q - 1));
+    lay(id); if (!low) shadow(); if (q === 1) { parts[swap.out].position.z = parts[swap.to].position.z = rest; swap = null; }
   }
   const discs = cfg.couplings.map((c) => { const o = new T.Mesh(new T.CylinderGeometry(c.radius, c.radius, 0.022, 48, 1, true).rotateZ(Math.PI / 2), new T.MeshBasicMaterial({ color: "#dfe6ea", transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide })); o.position.set(c.x, cfg.shaft_height, 0); G.add(o); return o; });
 
@@ -108,20 +107,18 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
     const running = v.phase === 3 || v.phase === 4, stopped = v.phase === 5 || v.phase === 6, powered = v.phase !== 0;
     glow(lamp.green, running, "#2fe07a"); glow(lamp.amber, v.phase === 1 || v.phase === 2 || v.phase === 7 || look.linkLost, "#ffb43a", 1.6); glow(lamp.red, stopped, "#ff4030");
     glow(lamp.run, running, "#4fe08a"); glow(lamp.fault, stopped, "#f0604c"); glow(lamp.power, powered, "#dfe9ee");
-    glow(lamp.c2000, powered && Math.floor(v.runs_c2000 / 2500) % 2 === 0, "#ff5a45", 3); glow(lamp.c2000_fault, v.phase === 5, "#ff3020", 3); glow(lamp.esp32s3, powered && v.topology > 1 && Math.floor(v.runs_reference / 250) % 2 === 0, "#5aa0ff", 3); glow(lamp.rpi5, powered && v.topology > 2 && Math.floor(v.runs_rpi / 25) % 2 === 0, "#3fe07a", 3);
-    for (const [name, key] of Object.entries(LINKS)) { const used = v.topology >= (name === "link_esp32_rpi" ? 3 : 2), up = used && v[key] > 0.5, m = cables[name].material; m.color.set(up ? cfg.cables[name].color : used ? "#5a1f1a" : "#4d555b"); m.emissive.set(cfg.cables[name].color); m.emissiveIntensity = up && powered ? 0.5 : 0; }
-    if (parts.esp32s3) parts.esp32s3.visible = v.topology >= 2; if (parts.rpi5) parts.rpi5.visible = v.topology >= 3;
-    cables.link_c2000_esp32.visible = v.topology >= 2; cables.link_esp32_rpi.visible = v.topology >= 3;
+    const beat = powered && Math.floor(v.runs_c2000 / 2500) % 2 === 0;
+    glow(lamp.c2000, beat, "#ff5a45", 3); glow(lamp.c2000_fault, v.phase === 5, "#ff3020", 3); glow(lamp.esp32s3, beat, "#5aa0ff", 3); glow(lamp.rpi5, beat, "#3fe07a", 3);
     if (button) button.position.z = buttonZ - (v.phase === 6 ? 0.006 : 0);
     if (glass) glass.visible = look.guard; if (guard) guard.visible = look.guard;
     if (xray !== look.xray) { xray = look.xray; for (const g of shell) g.traverse((o) => { if (o.isMesh) { Object.assign(o.material, { transparent: xray, opacity: xray ? 0.13 : 1, depthWrite: !xray }); o.castShadow = !xray; } }); shadow(); }
   }
 
   // ---------------------------------------------------------------- camera, quality, clicks
-  let tween = null, view = "bench", low = false, ratio = 1, wide = 1, high = 1;
+  let tween = null, drawn = false, view = "bench", low = false, ratio = 1, wide = 1, high = 1;
   const shadow = () => { renderer.shadowMap.needsUpdate = true; };
   function go(name, at_once) {
-    view = name;
+    view = name; drawn = false;
     let t, p, o = [0, 0];
     if (name === "board") [t, p, o] = close();
     else { const c = cfg.views[name]; t = V(...c.target); p = V(...c.camera).sub(t).multiplyScalar(Math.max(1, 1.5 / cam.aspect)).add(t); }
@@ -130,8 +127,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
   let shift = [0, 0];
   function aside(o) { shift = o; if (o[0] || o[1]) cam.setViewOffset(wide, high, o[0], o[1], wide, high); else cam.clearViewOffset(); }
   function close() {                                            // the camera of the chosen board: as near as the free part of the picture allows
-    const tan = Math.tan((cam.fov * Math.PI) / 360), i = insets(), boxes = (board === "c2000" ? ["c2000"] : [board, "c2000"]).map((b) => { const [x, y] = spot(b, board), s = size_of[b]; return [x - s.x / 2, y - s.y / 2, x + s.x / 2, y + s.y / 2]; });
-    const x0 = Math.min(...boxes.map((b) => b[0])) - 0.008, y0 = Math.min(...boxes.map((b) => b[1])) - 0.006, x1 = Math.max(...boxes.map((b) => b[2])) + 0.008, y1 = Math.max(...boxes.map((b) => b[3])) + (board === "c2000" ? 0.022 : 0.008);
+    const tan = Math.tan((cam.fov * Math.PI) / 360), i = insets(), [x, y] = cfg.boards.main, s = size_of[board], x0 = x - s.x / 2 - 0.008, x1 = x + s.x / 2 + 0.008, y0 = y - s.y / 2 - 0.006, y1 = y + s.y / 2 + 0.022;
     const side = wide - i.left - i.right > 0.3 * wide, left = side ? i.left : 0, right = side ? i.right : 0, w = wide - left - right, h = Math.max(120, high - i.top - i.bottom), scale = Math.min(w / (x1 - x0), h / (y1 - y0)), d = (1.03 * high) / (2 * scale * tan);
     const t = V((x0 + x1) / 2, (y0 + y1) / 2 + cfg.table_height, rest);
     return [t, V(0.10, 0.12, 1).normalize().multiplyScalar(d).add(t), [wide / 2 - left - w / 2, high / 2 - i.top - h / 2]];
@@ -142,7 +138,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
     if (swap) move(Math.min(1, (performance.now() - swap.s) / 700));
     ctl.update();
     if (!low && frames++ % 30 === 0) shadow();
-    renderer.render(scene, cam);
+    renderer.render(scene, cam); drawn = true;
   }
   function size() {
     const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
@@ -164,7 +160,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
   }
   const seen = new ResizeObserver(size); seen.observe(stage); size();
   return {
-    apply, render, go, quality, coarse, pick, screen, missing, choose, fit: () => { if (view === "board") go(view); }, moving: () => Boolean(swap || tween),
+    apply, render, go, motor: () => parts.motor, axis: cfg.shaft_height, quality, coarse, pick, screen, missing, choose, fit: () => { if (view === "board") go(view); }, moving: () => Boolean(swap || tween || !drawn),          // still moving until the new camera is on the screen: a click lands on what is drawn
     board: () => ({ chosen: board, view, places: Object.fromEntries(BOARDS.map((b) => [b, { visible: parts[b].visible, x: parts[b].position.x, y: parts[b].position.y, z: parts[b].position.z }])), memory: { ...renderer.info.memory } }),
     where: (id) => { const p = parts[id].getWorldPosition(V()).project(cam), r = canvas.getBoundingClientRect(); return [r.left + ((p.x + 1) / 2) * r.width, r.top + ((1 - p.y) / 2) * r.height]; },
     angle: () => (turning[0] ? turning[0].rotation.x : 0), isLow: () => low, info: () => { const g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""; },

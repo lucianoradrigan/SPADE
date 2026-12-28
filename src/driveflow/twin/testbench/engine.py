@@ -39,7 +39,7 @@ AGEING = ("none", "phase_resistance", "magnet", "current_offset")
 COMMANDS = {"power": 1, "run": 2, "stop": 3, "estop": 4, "rearm": 5, "setpoint": 6, "load": 7, "fault": 8, "resistor": 9, "link": 10, "link_rpi": 11}
 PHASES = ("off", "precharge", "ready", "running", "stopping", "tripped", "estop", "aligning")
 ALIGN_REASONS = ("", *startup.REASONS[1:])
-TOPOLOGIES = {"T1": 1, "T2": 2, "T3": 3}
+TOPOLOGIES = {"T1": 1, "T2": 2, "T3": 3, "one": 4}          # one: a single board does everything
 D, F, I = ctypes.c_double, ctypes.c_float, ctypes.c_int32
 
 
@@ -100,13 +100,25 @@ def controller(artifact: dict | None, profile: MotorProfile) -> dict:
     return artifact["controller"] if artifact else cbridge.params_values(design(profile), profile.si())
 
 
+def thermal_step(si: dict, dt: float) -> tuple[list, list]:
+    """The step of ``thermal.ThermalModel``, with the series of the exponential in sums and products only. The one of SciPy
+    changes in its last bit from one processor to another, and with it the final state of a run (finding S-33)."""
+    a, b = (x.tolist() for x in thermal.matrices(si))
+    m, term, phi = [[x * dt for x in row] for row in a], [[1.0, 0.0], [0.0, 1.0]], [[1.0, 0.0], [0.0, 1.0]]
+    for k in range(2, 12):                                       # phi = 1 + m/2! + m²/3! + …; m is about 1e-6
+        term = [[(term[i][0] * m[0][j] + term[i][1] * m[1][j]) / k for j in (0, 1)] for i in (0, 1)]
+        phi = [[phi[i][j] + term[i][j] for j in (0, 1)] for i in (0, 1)]
+    ad = [[(1.0 if i == j else 0.0) + (m[i][0] * phi[0][j] + m[i][1] * phi[1][j]) for j in (0, 1)] for i in (0, 1)]
+    return ad, [dt * (phi[i][0] * b[0] + phi[i][1] * b[1]) for i in (0, 1)]
+
+
 def configure(profile: MotorProfile, artifact: dict | None = None, *, rig_values: dict | None = None, mode: dict | None = None, topology: str = "T1", bus: str | None = None, resistor: bool | None = None,
               control: str = "speed", noise: bool = True, seed: int = 0, v_source: float | None = None, load_type: str = "opposing", ageing: dict | None = None, start_running: bool = False, alignment: bool = False, plant: dict | None = None, options: dict | None = None) -> CConfig:
     """Everything a run needs, as the C structure. ``mode`` is an entry of ``modes.py`` (``None``: manual). ``plant``
     and ``options`` override single fields, for the measurements against the Python twin."""
     si, r = profile.si(), rig_values or rig()
     c, p, s = CConfig(), None, r["sensors"]
-    p, sensor, th = c.plant, SensorConfig(), thermal.ThermalModel(si, PERIOD_S)
+    p, sensor, (ad, bd) = c.plant, SensorConfig(), thermal_step(si, PERIOD_S)
     kp, ki = observer_gains(sensor.speed_bandwidth_rad_s, PERIOD_S)
     res = r["braking_resistor"]
     values = {
@@ -114,7 +126,7 @@ def configure(profile: MotorProfile, artifact: dict | None = None, *, rig_values
         "v_source": si["v_dc"] if v_source is None else v_source, "noise_a": s["current_noise_a"], **{f"off_{x}": v for x, v in zip("abc", s["current_offset_a"])}, **{f"gain_{x}": v for x, v in zip("abc", s["current_gain"])},
         "enc_offset": np.deg2rad(s["encoder_offset_deg_e"]), "enc_step": 2 * np.pi * si["pole_pairs"] / sensor.encoder_counts, "dead_time": s["dead_time_s"],
         "i_step": 2 * sensor.current_full_scale_a / 2**sensor.adc_bits, "i_full_scale": sensor.current_full_scale_a, "v_step": sensor.vdc_full_scale_v / 2**sensor.adc_bits, "temp_step": sensor.temp_resolution_c, "est_kp": kp, "est_ki": ki,
-        "ad00": th.ad[0, 0], "ad01": th.ad[0, 1], "ad10": th.ad[1, 0], "ad11": th.ad[1, 1], "bd0": th.bd[0], "bd1": th.bd[1], "ambient": si["temp_ambient"], "temp_reference": si["temp_reference"], "alpha_copper": si["alpha_copper"], "alpha_magnet": si["alpha_magnet"],
+        "ad00": ad[0][0], "ad01": ad[0][1], "ad10": ad[1][0], "ad11": ad[1][1], "bd0": bd[0], "bd1": bd[1], "ambient": si["temp_ambient"], "temp_reference": si["temp_reference"], "alpha_copper": si["alpha_copper"], "alpha_magnet": si["alpha_magnet"],
         "bus_c": r["bus"]["capacitance_f"], "res_on_v": res["turn_on"] * si["v_dc"], "res_off_v": res["turn_off"] * si["v_dc"], "res_ohm": res["resistance_ohm"], "res_c_th": res["c_th_j_per_k"], "res_r_th": res["r_th_k_per_w"], "nominal_torque": _mtpa_torque(si, si["i_max"]),
         "load_base": r["load_machine"]["quadratic_base_rad_s"], "load_smooth": r["load_machine"]["smooth_rad_s"], "table_w_max": r["load_machine"]["table_w_max_rad_s"], "brake_nm": r["holding_brake"]["torque_nm"],
         "bus": int((bus or r["bus"]["kind"]) == "one_quadrant"), "resistor": int(res["installed"] if resistor is None else resistor), "noise": int(noise), "block_faulted": 1,

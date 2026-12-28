@@ -171,7 +171,7 @@ def cmd_testbench(args) -> int:
     try:
         hours = args.hours if args.hours is not None else (args.minutes / 60 if args.minutes is not None else None)
         ageing = {"kind": args.ageing, "final": modes.config()["ageing"][args.ageing].get("final", 0.0), "hours": hours or modes.get(args.mode)["total_s"] / 3600}
-        s = runner.setup(artifact=args.artifact, mode=args.mode, total_s=None if hours is None else 3600 * hours, topology=args.topology, bus=args.bus, resistor=not args.no_resistor, seed=args.seed, ageing=ageing)
+        s = runner.setup(artifact=args.artifact, mode=args.mode, total_s=None if hours is None else 3600 * hours, topology=args.topology, board=args.board, bus=args.bus, resistor=not args.no_resistor, seed=args.seed, ageing=ageing)
         shown = lambda k, n: print(f"\r{100 * k / n:5.1f} %", end="", file=sys.stderr, flush=True)
         r = runner.run(s, progress=shown)
     except (ValueError, KeyError) as exc:
@@ -266,7 +266,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--hours", type=float, help="simulated hours; default: those of the mode")
     s.add_argument("--minutes", type=float, help="the same in minutes")
     s.add_argument("--artifact", default="foc")
-    s.add_argument("--topology", choices=("T1", "T2", "T3"), default="T2")
+    s.add_argument("--topology", choices=("T1", "T2", "T3", "one"), default="T2", help="one: a single board does everything, as in the page")
+    s.add_argument("--board", choices=("c2000", "esp32s3", "rpi5"), default="c2000", help="which one, with --topology one; the numbers are the same")
     s.add_argument("--bus", choices=("stiff", "one_quadrant"), default="one_quadrant")
     s.add_argument("--no-resistor", action="store_true", help="without the braking resistor")
     s.add_argument("--ageing", choices=("none", "phase_resistance", "magnet", "current_offset"), default="none", help="slow synthetic ageing, not a life prediction")

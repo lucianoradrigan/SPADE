@@ -67,11 +67,19 @@ def _value(x, unit: str, n: int = 1) -> str:
     return "–" if x is None else f"{x:.{n}f} {unit}"
 
 
+def _boards(s: dict) -> str:
+    from driveflow.twin.testbench.runner import BOARDS
+
+    if s["topology"] != "one":
+        return s["topology"]
+    return f"{BOARDS[s.get('board', 'c2000')]} alone: ramp, control, protections and detector. That it does all of it in 100 µs is assumed, not measured"
+
+
 def markdown(r: dict, title: str = "Test bench run", checked: str = "not checked") -> str:
     """Mode, conditions, energies, temperatures, peaks, trips, events, assumptions and what is not modelled."""
     s, v = r["setup"], r["summary"]
     e, m, ageing = v["energy_j"], modes.get(s["mode"]), s["ageing"]
-    conditions = [("Mode", m["title"]), ("Length", f"{hms(v['seconds'])} (h:mm:ss)"), ("Boards", s["topology"]), ("Control", s["control"]), ("Supply", "a capacitor, and a source that absorbs nothing" if s["bus"] == "one_quadrant" else "ideal: it absorbs the braking energy"),
+    conditions = [("Mode", m["title"]), ("Length", f"{hms(v['seconds'])} (h:mm:ss)"), ("Boards", _boards(s)), ("Control", s["control"]), ("Supply", "a capacitor, and a source that absorbs nothing" if s["bus"] == "one_quadrant" else "ideal: it absorbs the braking energy"),
                   ("Braking resistor", "connected" if s["resistor"] and s["bus"] == "one_quadrant" else "not used"), ("Source voltage", f"{100 * s['source']:.0f} % of nominal"), ("Slow ageing", "none" if ageing["kind"] == "none" else f"{ageing['kind'].replace('_', ' ')} to {ageing['final']:g} in {ageing['hours']:g} h ({modes.AGEING_NOTE})"),
                   ("Noise of the sensors", f"seed {s['seed']}" if s["noise"] else "off"), ("Start", "it aligns and searches the index: a study, not in the firmware" if s.get("alignment") else "the absolute angle is assumed known"), ("State at the end", v["phase"])]
     results = [("Highest and lowest speed", f"{_value(v['speed_max_rad_s'], 'rad/s')}, {_value(v['speed_min_rad_s'], 'rad/s')}"), ("Highest current", _value(v["current_peak_a"], "A")), ("Highest torque", _value(v["torque_peak_nm"], "N·m")), ("Highest bus voltage", _value(v["bus_max_v"], "V")),

@@ -45,7 +45,7 @@
       "ramp_s": 0.0
      }
     ],
-    "topology": "T2",
+    "topology": "one",
     "bus": "one_quadrant",
     "resistor": true,
     "control": "speed",
@@ -56,7 +56,8 @@
     "ageing": {
      "kind": "none"
     },
-    "alignment": false
+    "alignment": false,
+    "board": "c2000"
    },
    "commands": [
     [
@@ -75,8 +76,8 @@
     ]
    ],
    "periods": 1237000,
-   "state_hash": "b05e98001c1c65da",
-   "engine_sha256": "ead3fdc02e25f4a7a545cb31566dd5fb63f683bf18a8bc43a4faee5dbccc9628",
+   "state_hash": "4c12551207c1e2ea",
+   "engine_sha256": "4f5b54ccbf151652886090268dca75f4940a5402361dd3781bbfef5fc4fe5293",
    "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
    "events": [
     {
@@ -104,9 +105,9 @@
      "b": 0.0
     },
     {
-     "t_s": 2.0697,
+     "t_s": 2.0691,
      "event": "resistor_on",
-     "a": 365.87458664320314,
+     "a": 365.8641525067635,
      "b": 0.0
     },
     {
@@ -128,9 +129,9 @@
      "b": 0.0
     },
     {
-     "t_s": 11.580400000000001,
+     "t_s": 11.5805,
      "event": "resistor_on",
-     "a": 365.946297645193,
+     "a": 365.88413549960865,
      "b": 0.0
     },
     {
@@ -140,7 +141,7 @@
      "b": 0.0
     },
     {
-     "t_s": 13.0553,
+     "t_s": 13.0542,
      "event": "detector_reference",
      "a": 0.0,
      "b": 0.0
@@ -152,9 +153,9 @@
      "b": 1.0
     },
     {
-     "t_s": 22.0695,
+     "t_s": 22.0683,
      "event": "resistor_on",
-     "a": 365.85460650674526,
+     "a": 365.88269941534105,
      "b": 0.0
     },
     {
@@ -176,9 +177,9 @@
      "b": 1.0
     },
     {
-     "t_s": 31.5804,
+     "t_s": 31.5806,
      "event": "resistor_on",
-     "a": 365.9659183952194,
+     "a": 366.11398369114073,
      "b": 0.0
     },
     {
@@ -188,7 +189,7 @@
      "b": 1.0
     },
     {
-     "t_s": 33.0552,
+     "t_s": 33.0541,
      "event": "detector_reference",
      "a": 0.0,
      "b": 0.0
@@ -200,9 +201,9 @@
      "b": 2.0
     },
     {
-     "t_s": 42.069500000000005,
+     "t_s": 42.0685,
      "event": "resistor_on",
-     "a": 365.8855816949274,
+     "a": 365.85138221979724,
      "b": 0.0
     },
     {
@@ -224,9 +225,9 @@
      "b": 2.0
     },
     {
-     "t_s": 51.5801,
+     "t_s": 51.580400000000004,
      "event": "resistor_on",
-     "a": 365.8752261298292,
+     "a": 366.08449926864455,
      "b": 0.0
     },
     {
@@ -236,7 +237,7 @@
      "b": 2.0
     },
     {
-     "t_s": 53.054300000000005,
+     "t_s": 53.0529,
      "event": "detector_reference",
      "a": 0.0,
      "b": 0.0
@@ -248,9 +249,9 @@
      "b": 3.0
     },
     {
-     "t_s": 62.069300000000005,
+     "t_s": 62.068900000000006,
      "event": "resistor_on",
-     "a": 365.848223699354,
+     "a": 365.8705429913399,
      "b": 0.0
     },
     {
@@ -272,9 +273,9 @@
      "b": 3.0
     },
     {
-     "t_s": 71.5805,
+     "t_s": 71.5806,
      "event": "resistor_on",
-     "a": 365.90379036903283,
+     "a": 365.9075359535604,
      "b": 0.0
     },
     {
@@ -284,7 +285,7 @@
      "b": 3.0
     },
     {
-     "t_s": 73.0552,
+     "t_s": 73.0532,
      "event": "detector_reference",
      "a": 0.0,
      "b": 0.0
@@ -296,9 +297,9 @@
      "b": 4.0
     },
     {
-     "t_s": 82.0694,
+     "t_s": 82.06830000000001,
      "event": "resistor_on",
-     "a": 365.8898494262356,
+     "a": 365.8890523195683,
      "b": 0.0
     },
     {
@@ -320,9 +321,9 @@
      "b": 4.0
     },
     {
-     "t_s": 91.5802,
+     "t_s": 91.5806,
      "event": "resistor_on",
-     "a": 365.9266218586345,
+     "a": 366.06240002031507,
      "b": 0.0
     },
     {
@@ -332,7 +333,7 @@
      "b": 4.0
     },
     {
-     "t_s": 93.0549,
+     "t_s": 93.0539,
      "event": "detector_reference",
      "a": 0.0,
      "b": 0.0
@@ -344,9 +345,9 @@
      "b": 5.0
     },
     {
-     "t_s": 102.06960000000001,
+     "t_s": 102.0682,
      "event": "resistor_on",
-     "a": 365.8555275031537,
+     "a": 365.84922885381366,
      "b": 0.0
     },
     {
@@ -368,9 +369,9 @@
      "b": 5.0
     },
     {
-     "t_s": 111.58030000000001,
+     "t_s": 111.58040000000001,
      "event": "resistor_on",
-     "a": 366.0036308703282,
+     "a": 365.9025798687472,
      "b": 0.0
     },
     {
@@ -380,7 +381,7 @@
      "b": 5.0
     },
     {
-     "t_s": 113.0539,
+     "t_s": 113.05420000000001,
      "event": "detector_reference",
      "a": 0.0,
      "b": 0.0
@@ -394,7 +395,7 @@
     {
      "t_s": 121.55000000000001,
      "event": "stopped",
-     "a": -0.0036268041367142918,
+     "a": 0.0015746472875783335,
      "b": 0.0
     }
    ],
@@ -403,23 +404,23 @@
     "seconds": 123.7,
     "trips": [],
     "first_trip": [],
-    "speed_max_rad_s": 254.2856903076172,
-    "speed_min_rad_s": -4.327391624450684,
-    "current_peak_a": 187.62460327148438,
-    "torque_peak_nm": 106.62676239013672,
-    "bus_max_v": 367.9499206542969,
-    "winding_max_c": 50.36357879638672,
-    "housing_max_c": 41.72417449951172,
-    "resistor_max_c": 44.83856964111328,
+    "speed_max_rad_s": 254.2909698486328,
+    "speed_min_rad_s": -4.343887805938721,
+    "current_peak_a": 187.75473022460938,
+    "torque_peak_nm": 106.8561019897461,
+    "bus_max_v": 367.949951171875,
+    "winding_max_c": 50.36255645751953,
+    "housing_max_c": 41.7239990234375,
+    "resistor_max_c": 44.807456970214844,
     "energy_j": {
-     "source": 1410140.1451885775,
-     "returned": 12429.122464265478,
-     "resistor": 11374.145444279497,
-     "copper": 53739.43521798639,
-     "load": 1341935.3724977004,
-     "friction": 3688.4706133339064
+     "source": 1410048.775350398,
+     "returned": 12365.813495046112,
+     "resistor": 11301.441913031835,
+     "copper": 53733.7301063306,
+     "load": 1341921.3418614296,
+     "friction": 3688.466416969965
     },
-    "detector_windows": 415,
+    "detector_windows": 420,
     "detector_windows_over": 0,
     "detector_alarm": false
    }
@@ -443,7 +444,7 @@
       "ramp_s": 1.0
      }
     ],
-    "topology": "T2",
+    "topology": "one",
     "bus": "one_quadrant",
     "resistor": true,
     "control": "speed",
@@ -454,7 +455,8 @@
     "ageing": {
      "kind": "none"
     },
-    "alignment": false
+    "alignment": false,
+    "board": "c2000"
    },
    "commands": [
     [
@@ -480,8 +482,8 @@
     ]
    ],
    "periods": 247000,
-   "state_hash": "9725508f7f616c3c",
-   "engine_sha256": "ead3fdc02e25f4a7a545cb31566dd5fb63f683bf18a8bc43a4faee5dbccc9628",
+   "state_hash": "5363a0c5fe5b296d",
+   "engine_sha256": "4f5b54ccbf151652886090268dca75f4940a5402361dd3781bbfef5fc4fe5293",
    "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
    "events": [
     {
@@ -509,7 +511,7 @@
      "b": 0.0
     },
     {
-     "t_s": 3.5003,
+     "t_s": 3.5,
      "event": "detector_reference",
      "a": 0.0,
      "b": 0.0
@@ -521,10 +523,10 @@
      "b": 1.0
     },
     {
-     "t_s": 7.5071,
+     "t_s": 7.506200000000001,
      "event": "trip",
      "a": 256.0,
-     "b": 196.137638334028
+     "b": 196.08550293052141
     }
    ],
    "summary": {
@@ -536,21 +538,21 @@
     "first_trip": [
      "open_phase"
     ],
-    "speed_max_rad_s": 201.33551025390625,
+    "speed_max_rad_s": 201.34518432617188,
     "speed_min_rad_s": -7.334148540394381e-05,
-    "current_peak_a": 201.46456909179688,
-    "torque_peak_nm": 119.65215301513672,
-    "bus_max_v": 337.768798828125,
-    "winding_max_c": 42.491695404052734,
-    "housing_max_c": 40.1036376953125,
+    "current_peak_a": 201.20001220703125,
+    "torque_peak_nm": 119.40670013427734,
+    "bus_max_v": 337.7917785644531,
+    "winding_max_c": 42.49124526977539,
+    "housing_max_c": 40.10361862182617,
     "resistor_max_c": 40.0,
     "energy_j": {
-     "source": 114305.39585486856,
-     "returned": 26.015463422339206,
+     "source": 114297.25376812422,
+     "returned": 27.29288280423849,
      "resistor": 0.0,
-     "copper": 5353.712202348563,
-     "load": 108497.10539957402,
-     "friction": 215.78226029760685
+     "copper": 5352.689440219969,
+     "load": 108488.3800080313,
+     "friction": 215.7840496743678
     },
     "detector_windows": 32,
     "detector_windows_over": 0,
@@ -558,8 +560,8 @@
    }
   },
   {
-   "name": "Link lost while running",
-   "text": "The cable between the C2000 and the ESP32-S3 is cut after 8 s. The C2000 brings the motor down with its own ramp.",
+   "name": "Current sensor with an offset",
+   "text": "The sensor of phase a drifts 2 % of its range after 8 s. The torque pulsates: look at the map of the motor, Torque pulsation.",
    "schema": "spade.motor_twin.testbench_run/1",
    "label": "SIMULATED",
    "setup": {
@@ -576,7 +578,7 @@
       "ramp_s": 1.0
      }
     ],
-    "topology": "T3",
+    "topology": "one",
     "bus": "one_quadrant",
     "resistor": true,
     "control": "speed",
@@ -587,7 +589,8 @@
     "ageing": {
      "kind": "none"
     },
-    "alignment": false
+    "alignment": false,
+    "board": "c2000"
    },
    "commands": [
     [
@@ -606,15 +609,15 @@
     ],
     [
      95000,
-     10,
-     0.0,
-     0.0,
+     8,
+     6.0,
+     0.02,
      0.0
     ]
    ],
-   "periods": 237000,
-   "state_hash": "356cbae8850ad98a",
-   "engine_sha256": "ead3fdc02e25f4a7a545cb31566dd5fb63f683bf18a8bc43a4faee5dbccc9628",
+   "periods": 241000,
+   "state_hash": "50a604e7c5e75c5f",
+   "engine_sha256": "4f5b54ccbf151652886090268dca75f4940a5402361dd3781bbfef5fc4fe5293",
    "core_sha256": "2db4b8fbe2ff92fb526380b134260878d3582ad52ec0bffb455af9f0aea4b970",
    "events": [
     {
@@ -642,58 +645,60 @@
      "b": 0.0
     },
     {
-     "t_s": 3.5335,
+     "t_s": 3.5,
      "event": "detector_reference",
      "a": 0.0,
      "b": 0.0
     },
     {
      "t_s": 9.5,
-     "event": "link_cut",
-     "a": 1.0,
+     "event": "fault_injected",
+     "a": 6.0,
+     "b": 0.02
+    },
+    {
+     "t_s": 9.9001,
+     "event": "detector_alarm",
+     "a": 1.9999995231628418,
+     "b": 1.0
+    },
+    {
+     "t_s": 21.5,
+     "event": "mode_complete",
+     "a": 0.0,
      "b": 0.0
     },
     {
-     "t_s": 9.5197,
-     "event": "link_lost",
-     "a": 199.98534750471913,
+     "t_s": 21.946,
+     "event": "stopped",
+     "a": 0.27183333312631974,
      "b": 0.0
-    },
-    {
-     "t_s": 9.7408,
-     "event": "trip",
-     "a": 2048.0,
-     "b": 0.10131476350827744
     }
    ],
    "summary": {
-    "phase": "tripped",
-    "seconds": 23.700000000000003,
-    "trips": [
-     "link_loss"
-    ],
-    "first_trip": [
-     "link_loss"
-    ],
-    "speed_max_rad_s": 201.35826110839844,
+    "phase": "ready",
+    "seconds": 24.1,
+    "trips": [],
+    "first_trip": [],
+    "speed_max_rad_s": 201.33802795410156,
     "speed_min_rad_s": 0.0,
-    "current_peak_a": 208.4324951171875,
-    "torque_peak_nm": 126.42467498779297,
-    "bus_max_v": 331.56494140625,
-    "winding_max_c": 43.3098258972168,
-    "housing_max_c": 40.13058853149414,
+    "current_peak_a": 201.7098388671875,
+    "torque_peak_nm": 119.82303619384766,
+    "bus_max_v": 335.947265625,
+    "winding_max_c": 47.4620361328125,
+    "housing_max_c": 40.24430847167969,
     "resistor_max_c": 40.0,
     "energy_j": {
-     "source": 156838.040191672,
-     "returned": 19.269970322030535,
+     "source": 410616.66188703955,
+     "returned": 16.733389690392446,
      "resistor": 0.0,
-     "copper": 7308.318121083982,
-     "load": 149024.17952544775,
-     "friction": 296.1360044176241
+     "copper": 19092.566165676773,
+     "load": 390637.133096118,
+     "friction": 778.6314857687796
     },
-    "detector_windows": 50,
-    "detector_windows_over": 0,
-    "detector_alarm": false
+    "detector_windows": 172,
+    "detector_windows_over": 119,
+    "detector_alarm": true
    }
   }
  ]

@@ -13,11 +13,12 @@ from driveflow.twin.plant.twin_plant import PERIOD_S
 from driveflow.twin.testbench import engine, modes
 
 SCHEMA = "spade.motor_twin.testbench_run/1"
-SETUP = {"artifact": "foc", "mode": "manual", "total_s": None, "segments": None, "topology": "T2", "bus": "one_quadrant", "resistor": True, "control": "speed", "noise": True, "seed": 0, "source": 1.0, "load_type": "opposing", "ageing": {"kind": "none"}, "alignment": False}
+SETUP = {"artifact": "foc", "mode": "manual", "total_s": None, "segments": None, "topology": "T2", "bus": "one_quadrant", "resistor": True, "control": "speed", "noise": True, "seed": 0, "source": 1.0, "load_type": "opposing", "ageing": {"kind": "none"}, "alignment": False, "board": "c2000"}
+BOARDS = {"c2000": "TI C2000", "esp32s3": "ESP32-S3", "rpi5": "Raspberry Pi 5"}      # which one is the only controller in the set-up `one`; the numbers are the same
 MAX_HOURS = 24.0
 NO_COMPILER = "Long runs from Python need gcc. On this computer run them in the browser: Motor Twin, tab Test bench."
 NOT_MODELLED = ("vibration (the accelerometer of the bench shows \"not modelled\")", "switching of the inverter and its ripple: the model is averaged", "axial and radial forces, and the flexibility of the shaft", "alignment of the encoder: the absolute angle is assumed known, except in a run with the start with alignment, which is a study and is not in the firmware",
-                "time the C2000 needs for each step: not measured here")
+                "time each board needs for its steps: not measured here")
 ASSUMED = ("the whole bench: supply, capacitance, braking resistor, load machine, holding brake and links (configs/motor_twin/testbench/rig.yaml)", "the thermal parameters of the motor: every temperature is uncalibrated", "sensor offsets, gains and noise")
 
 
@@ -31,7 +32,7 @@ def setup(**values) -> dict:
     if unknown:
         raise SetupError(f"unknown field of the setup: {', '.join(unknown)}")
     s = {**SETUP, **{k: v for k, v in values.items() if v is not None}}
-    for key, allowed in (("topology", engine.TOPOLOGIES), ("bus", ("stiff", "one_quadrant")), ("control", ("speed", "torque")), ("load_type", engine.LOAD_TYPES)):
+    for key, allowed in (("topology", engine.TOPOLOGIES), ("bus", ("stiff", "one_quadrant")), ("control", ("speed", "torque")), ("load_type", engine.LOAD_TYPES), ("board", tuple(BOARDS))):
         if s[key] not in allowed:
             raise SetupError(f"{key} must be one of {', '.join(allowed)}; got {s[key]!r}")
     if isinstance(s["seed"], bool) or not isinstance(s["seed"], int) or not 0 <= s["seed"] < 2**53:
