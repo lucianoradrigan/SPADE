@@ -191,3 +191,22 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
   compute and which shows a mechanical ripple or a sensor with an offset; the page says that it is not a vibration level. A real map of vibration needs a model of the structure and of the radial forces.
 - **The example "Link lost while running" was replaced** by one with an offset in a current sensor: the bench has no link any more.
 - **Colours:** one hue for a magnitude, two around grey for the torque, which has a sign, and stripes for what has no value.
+
+## L37 — The wiring of each board (2026-12-28, Luciano's order)
+
+- **Three cables for each board instead of one tube:** control, encoder and the supply of the board. Luciano asked for a more realistic connection. They are clamped to the
+  plate and end on the connectors that the models of the boards already have.
+- **The control cable goes in view, in one piece, from the free gland of the drive to the board.** The first version hid it in the wire duct; Luciano wanted to see what joins the board and the drive.
+  The cables of the encoder and of the supply still come out of the duct.
+- **The ESP32-S3 sits on a terminal adapter,** because the pins of its module point backwards: the adapter is generic, like the rest of the bench.
+- **It is a drawing.** No wire has a pin, a signal or a length. The page and the guide say it, because a drawing that looks real can be taken for a guide to connect a board.
+- **The cables stretch while a board is being changed** instead of being drawn again: the change makes no new geometry (K24).
+- **The first drawing did not meet K23** (wires 5.5 mm from the terminals of the drive, three plugs 1.1 to 1.3 mm out). The drawing was corrected, not the criterion.
+
+## L38 — The look of the map of the motor (2026-12-28, Luciano: "it looks bad")
+
+- **The parts without a value are glass, not stripes.** The stripes said "no value" but were the most visible thing of the picture and covered the stator and the rotor.
+- **The pulsation has a logarithmic scale, 1 to 100 N·m, and its two waves beside it.** On the straight scale up to 30, a healthy motor (2 to 5 N·m) was always dark and a strong ripple was out of it.
+- **The parts are lit,** so the colour of the picture is lighter or darker than that of the scale. The mark on the scale and the number give the value.
+- **One hue for each magnitude, as before (L36),** with a lowest colour that can be told from the background: 3:1 at least (K25). The first try gave 2.3 and 2.5 at the low ends; the colours were changed, not the limit.
+- **K19, K21 and K22 were measured again with this look.** K20 was not: it does not depend on the drawing, and the engine is the same as when it was measured (`0c6fa06`).

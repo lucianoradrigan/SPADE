@@ -79,7 +79,7 @@ def _fixed(name: str) -> dict:
         "artifact": f"{name} {a['manifest'].get('version', '')}".strip(), "code": {"speed_divider": int(c.ctrl.speed_divider), "regions": code_regions(text)},
         "motor_note": f"Profile {PROFILE}: {si['v_dc']:g} V, {si['i_max']:g} A at most. The thermal parameters are assumed: every temperature is uncalibrated. The model of the motor is illustrative.",
         "resistor_note": f"{res['resistance_ohm']:g} Ω, on at {res['turn_on'] * si['v_dc']:.0f} V and off at {res['turn_off'] * si['v_dc']:.0f} V: before the voltage at which the controller starts to brake less ({1.13 * si['v_dc']:.0f} V). All its values are assumed.",
-        "note": "Everything is simulated; no motor and no board is connected. The bench, its supply, its braking resistor and its load machine are assumed and generic. The absolute angle is assumed known, because the firmware has no alignment yet; the set-up offers a start that finds it, as a study. Vibration and switching ripple are not modelled.",
+        "note": "Everything is simulated; no motor and no board is connected. The bench, its supply, its braking resistor and its load machine are assumed and generic. The wiring is a drawing: no pin of any board is defined. The absolute angle is assumed known, because the firmware has no alignment yet; the set-up offers a start that finds it, as a study. Vibration and switching ripple are not modelled.",
     }
 
 

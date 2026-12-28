@@ -22,6 +22,7 @@ from driveflow.viz.adapters import testbench_adapter as adapter
 from driveflow.viz.components import testbench_scene as scene
 from tests.browser.test_gui_cross_os import CHROME, _free_port, _start, _stop, env  # noqa: F401  (fixture)
 from tests.browser.test_motor_twin_scene import GL, NO_GL
+from experiments.motor_twin import w12_wiring
 from tests.twin.test_testbench_page import SETUPS
 
 pytest.importorskip("playwright.sync_api")
@@ -364,6 +365,17 @@ def test_the_chosen_board_takes_the_place_of_the_other_and_the_run_goes_on(bench
     assert b.scene()["chosen"] == "rpi5"                                       # a new run keeps the board
 
 
+def test_each_board_has_its_own_cables_and_they_end_on_its_connectors(bench):
+    b = bench()
+    for board in ("esp32s3", "rpi5", "c2000"):
+        b.page.locator(".tb select[data-board]").select_option(board)
+        b.page.wait_for_function("(id) => { const w = window.__tb.world, s = w.wiring.seen(); return !w.moving() && s.length === 2 && s.includes('drive') && s.includes(id); }", arg=board)
+        d = b.page.evaluate(w12_wiring.DISTANCES, board)                    # in mm
+        assert len(d["wires"]) > 10 and max(d["wires"]) <= 1, (board, max(d["wires"]))
+        assert len(d["plugs"]) >= 2 and max(v for c in d["plugs"].values() for v in c) <= 1, (board, d["plugs"])
+    assert max(b.page.evaluate(w12_wiring.DISTANCES, "drive")["wires"]) <= 1 and b.errors == []
+
+
 def test_a_saved_run_with_three_boards_opens_as_it_was(bench):
     if not engine.available()[0]:
         pytest.skip("needs gcc")
@@ -395,8 +407,10 @@ def test_the_map_of_the_motor_paints_one_quantity_at_a_time(bench):
         of[name] = picture.screenshot()
     assert len(set(of.values())) == 3 and min(map(len, of.values())) > 8000
     assert "not a vibration level" in b.page.locator(".tb-map-text").inner_text()
-    q, v = b.page.evaluate("() => [window.__tb.map.now(), window.__tb.S.v]")
+    q, v, drawn = b.page.evaluate("() => [window.__tb.map.now(), window.__tb.S.v, window.__tb.map.drawn()]")     # one reading: the motor goes on
     assert q["around"] == pytest.approx(v["torque"], abs=0.1) and q["winding"] == v["t_winding"]
+    assert drawn == pytest.approx([q["stator"], q["rotor"]], rel=1e-3)         # the waves are those of the number
+    assert b.page.locator(".tb-map-wave").is_visible() and b.page.locator(".tb-map-mark").count() == 2
     healthy = q["stator"]
     b.page.evaluate("() => window.__tb.act.command('fault', 6, 0.02, 0)")      # a current sensor with an offset: the torque pulsates
     b.page.wait_for_function("(x) => window.__tb.map.now().stator > x", arg=1.6 * healthy)

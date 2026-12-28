@@ -16,7 +16,7 @@ from driveflow.viz.adapters import testbench_adapter as bench
 _DIR = Path(__file__).with_name("testbench_scene")
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "motor_twin"
 WASM = ASSETS / "testbench.wasm"
-MODULES = ("engine.js", "world.js", "screens.js", "controls.js", "timeline.js", "cards.js", "tour.js", "map.js", "main.js")
+MODULES = ("engine.js", "wiring.js", "world.js", "screens.js", "controls.js", "timeline.js", "cards.js", "tour.js", "map.js", "main.js")
 
 
 def module(name: str) -> str:

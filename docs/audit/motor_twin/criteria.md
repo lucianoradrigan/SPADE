@@ -453,3 +453,25 @@ The map paints the motor with one quantity at a time. It may only paint what the
 | K22 | The bench at 1920×1080 in high quality with the map on, each of the three maps for 8 s, and 20 changes of board and of map | Median ≥ 50 frames per second; same number of geometries and textures; JavaScript heap ≤ +10 %; 0 errors in the console |
 
 K20 compares two arrangements of the same detector: it is not a new measurement of the limit of 10 A (K18), and `tuning` is a partition for design.
+
+### 5.17 Added on 2026-12-28 for the wiring of the boards (Luciano's order)
+
+Written before drawing it. Until now one thick tube joined the drive and the board. Each board gets the cables a real one would have (control, encoder and
+its own supply), with their connectors, and they go through the wire duct. It is a drawing: it assigns no pin and no signal to a wire, and the page says so.
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K23 | For each of the three boards: the end of every wire against its connector, and every connector against the surface of the model it is plugged into | Every distance ≤ 1 mm; no cable of a board that is not on the plate is visible, in any frame of 20 changes |
+| K24 | The bench at 1920×1080 in high quality, 8 s with each board, and 20 changes | Median ≥ 50 frames per second; same number of geometries and textures; JavaScript heap ≤ +10 %; 0 errors in the console; the same hash of the final state with the three boards |
+
+### 5.18 Added on 2026-12-28 for the look of the map of the motor (Luciano: "it looks bad")
+
+Written before changing it. The parts without a value were striped and covered the ones that have it, the lowest colours were lost on the background, and the
+scale of the pulsation, 0 to 30 N·m in a straight line, left a healthy motor always dark and a strong fault out of it. The scale becomes logarithmic, 1 to
+100 N·m, and the two torques of the last 0.1 s are drawn beside it. What the map paints, and from which numbers, does not change.
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K25 | The colours of the three scales against the background; the place on the scale of a healthy machine (200 rad/s, 60 N·m) and of the same one with a mechanical ripple and with a current offset, at the severity of `randomize`; the drawn waves against the number beside them | Contrast ≥ 3:1 at both ends and in the middle of each scale; each of the two faults at least 0.15 of the scale over the healthy one, and none out of the scale; highest minus lowest of the drawn wave within 1 % of the number |
+
+K21 and K22 are measured again with the new look.

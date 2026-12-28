@@ -1,7 +1,7 @@
 {
  "label": "SIMULATED",
  "engine_sha256": "4f5b54ccbf151652886090268dca75f4940a5402361dd3781bbfef5fc4fe5293",
- "code": "0c6fa06",
+ "code": "35bc2f4",
  "K19": {
   "pass": true
  },
@@ -24,42 +24,42 @@
     ],
     [
      1446,
-     600
+     820
     ]
    ],
    "low_quality": false,
    "machine": {
-    "load_average_1min": 4.16943359375,
+    "load_average_1min": 3.3212890625,
     "cores": 12,
-    "gpu": "NVIDIA GeForce RTX 5060 Ti, 2 %"
+    "gpu": "NVIDIA GeForce RTX 5060 Ti, 0 %"
    },
    "fps": {
     "temperature": {
      "median": 59.880239520962,
-     "p5": 59.523809523812105,
+     "p5": 59.88023952095548,
      "frames": 481
     },
     "torque": {
      "median": 59.880239520968516,
-     "p5": 59.88023952095548,
+     "p5": 59.523809523812105,
      "frames": 481
     },
     "pulsation": {
      "median": 59.880239520968516,
-     "p5": 59.52380952382177,
-     "frames": 476
+     "p5": 59.523809523812105,
+     "frames": 481
     },
     "during 20 changes": {
      "median": 59.880239520968516,
-     "p5": 59.88023952094243,
+     "p5": 59.523809523824994,
      "frames": 1081
     }
    },
    "memory": {
     "before": {
-     "heap_mb": 37.06294,
+     "heap_mb": 45.198872,
      "scene": {
-      "geometries": 271,
+      "geometries": 277,
       "textures": 33
      },
      "map": {
@@ -68,9 +68,9 @@
      }
     },
     "after": {
-     "heap_mb": 37.535708,
+     "heap_mb": 45.386012,
      "scene": {
-      "geometries": 271,
+      "geometries": 277,
       "textures": 33
      },
      "map": {
@@ -80,20 +80,20 @@
     }
    },
    "console_errors": [],
-   "seconds": 53.6604,
-   "hash": "fe70e5cd0fb49839",
+   "seconds": 53.6893,
+   "hash": "9554b676264fe5d7",
    "hashes": {
     "c2000": [
      "c2000",
-     "fe70e5cd0fb49839"
+     "9554b676264fe5d7"
     ],
     "esp32s3": [
      "esp32s3",
-     "fe70e5cd0fb49839"
+     "9554b676264fe5d7"
     ],
     "rpi5": [
      "rpi5",
-     "fe70e5cd0fb49839"
+     "9554b676264fe5d7"
     ]
    },
    "native_same": true,
@@ -105,38 +105,38 @@
    "around": {
     "healthy": {
      "instants": 30,
-     "largest_difference_nm": 1.1368683772161603e-13,
-     "largest_torque_nm": 102.24952985454213
+     "largest_difference_nm": 1.5631940186722204e-13,
+     "largest_torque_nm": 101.9414244007003
     },
     "current_gain": {
      "instants": 30,
-     "largest_difference_nm": 1.2789769243681803e-13,
-     "largest_torque_nm": 106.14911198120426
+     "largest_difference_nm": 1.4210854715202004e-13,
+     "largest_torque_nm": 105.5045481595643
     },
     "current_offset": {
      "instants": 30,
-     "largest_difference_nm": 1.8474111129762605e-13,
-     "largest_torque_nm": 107.33317508772643
+     "largest_difference_nm": 1.2789769243681803e-13,
+     "largest_torque_nm": 106.86669180681089
     },
     "demagnetization": {
      "instants": 30,
-     "largest_difference_nm": 1.9895196601282805e-13,
-     "largest_torque_nm": 102.18233348441423
+     "largest_difference_nm": 1.2789769243681803e-13,
+     "largest_torque_nm": 101.79352686217675
     },
     "encoder_offset": {
      "instants": 30,
-     "largest_difference_nm": 1.4210854715202004e-13,
-     "largest_torque_nm": 102.4168159873845
+     "largest_difference_nm": 8.526512829121202e-14,
+     "largest_torque_nm": 103.1131527142874
     },
     "mechanical_ripple": {
      "instants": 30,
-     "largest_difference_nm": 1.1368683772161603e-13,
-     "largest_torque_nm": 106.38860300922691
+     "largest_difference_nm": 9.947598300641403e-14,
+     "largest_torque_nm": 106.45629756968218
     },
     "resistance_asymmetry": {
      "instants": 30,
-     "largest_difference_nm": 9.947598300641403e-14,
-     "largest_torque_nm": 102.25834417048587
+     "largest_difference_nm": 1.5631940186722204e-13,
+     "largest_torque_nm": 102.49865219993384
     },
     "open_phase": {
      "instants": 30,
@@ -154,14 +154,14 @@
     ],
     [
      723,
-     300
+     410
     ]
    ],
    "low_quality": false,
    "machine": {
-    "load_average_1min": 1.96533203125,
+    "load_average_1min": 1.2861328125,
     "cores": 12,
-    "gpu": "NVIDIA GeForce RTX 5060 Ti, 10 %"
+    "gpu": "NVIDIA GeForce RTX 5060 Ti, 7 %"
    },
    "fps": {
     "temperature": {
@@ -171,12 +171,12 @@
     },
     "torque": {
      "median": 59.880239520962,
-     "p5": 59.523809523812105,
+     "p5": 59.88023952095548,
      "frames": 481
     },
     "pulsation": {
      "median": 59.88023952095548,
-     "p5": 59.523809523812105,
+     "p5": 59.88023952095548,
      "frames": 481
     },
     "during 20 changes": {
@@ -187,9 +187,9 @@
    },
    "memory": {
     "before": {
-     "heap_mb": 37.057004,
+     "heap_mb": 38.085552,
      "scene": {
-      "geometries": 271,
+      "geometries": 277,
       "textures": 33
      },
      "map": {
@@ -198,9 +198,9 @@
      }
     },
     "after": {
-     "heap_mb": 37.477432,
+     "heap_mb": 38.271572,
      "scene": {
-      "geometries": 271,
+      "geometries": 277,
       "textures": 33
      },
      "map": {
@@ -210,63 +210,63 @@
     }
    },
    "console_errors": [],
-   "seconds": 53.772400000000005,
-   "hash": "3595fe574e4471e5",
+   "seconds": 53.8254,
+   "hash": "63f8ecaeafc36290",
    "hashes": {
     "c2000": [
      "c2000",
-     "3595fe574e4471e5"
+     "63f8ecaeafc36290"
     ],
     "esp32s3": [
      "esp32s3",
-     "3595fe574e4471e5"
+     "63f8ecaeafc36290"
     ],
     "rpi5": [
      "rpi5",
-     "3595fe574e4471e5"
+     "63f8ecaeafc36290"
     ]
    },
    "native_same": true,
    "visible": {
-    "frames": 1083,
+    "frames": 1084,
     "least": 1,
     "most": 1
    },
    "around": {
     "healthy": {
      "instants": 30,
-     "largest_difference_nm": 1.1368683772161603e-13,
-     "largest_torque_nm": 102.34682276805523
+     "largest_difference_nm": 1.7053025658242404e-13,
+     "largest_torque_nm": 102.22575865756012
     },
     "current_gain": {
      "instants": 30,
      "largest_difference_nm": 1.1368683772161603e-13,
-     "largest_torque_nm": 105.33181942978354
+     "largest_torque_nm": 105.37058623481444
     },
     "current_offset": {
      "instants": 30,
-     "largest_difference_nm": 8.526512829121202e-14,
-     "largest_torque_nm": 106.85903753362608
+     "largest_difference_nm": 1.4210854715202004e-13,
+     "largest_torque_nm": 106.27236835303455
     },
     "demagnetization": {
      "instants": 30,
-     "largest_difference_nm": 1.2789769243681803e-13,
-     "largest_torque_nm": 103.0597223160705
+     "largest_difference_nm": 1.1368683772161603e-13,
+     "largest_torque_nm": 102.39945709655915
     },
     "encoder_offset": {
      "instants": 30,
-     "largest_difference_nm": 1.9895196601282805e-13,
-     "largest_torque_nm": 102.88140856492176
+     "largest_difference_nm": 1.1368683772161603e-13,
+     "largest_torque_nm": 102.07461509396096
     },
     "mechanical_ripple": {
      "instants": 30,
-     "largest_difference_nm": 1.1368683772161603e-13,
-     "largest_torque_nm": 106.37501194011811
+     "largest_difference_nm": 1.7053025658242404e-13,
+     "largest_torque_nm": 106.08950153219153
     },
     "resistance_asymmetry": {
      "instants": 30,
-     "largest_difference_nm": 1.4210854715202004e-13,
-     "largest_torque_nm": 102.5611811694784
+     "largest_difference_nm": 1.2789769243681803e-13,
+     "largest_torque_nm": 101.64152922804072
     },
     "open_phase": {
      "instants": 30,
