@@ -158,7 +158,7 @@ def _detector(folder, name: str, p: dict) -> None:
         badges_row([badge_html(SUGGESTION, "warning", "▲")])
         with st.popover("What it finds at each current", icon=":material/table_chart:"):
             st.dataframe(twin.detector_by_current(), hide_index=True, key="twin_detector_by_current")
-            st.caption("Percentages on simulated machines (criterion K18). Below 10 A of i_q it gives no opinion.")
+            st.caption("Percentages on simulated machines (criterion K18), by i_q. Below 10 A it gives no opinion: there, false alarms reach 26 % of the healthy windows.")
         if d["not_evaluated"]:
             st.info(f"{d['not_evaluated']}." + (" The windows before that are shown." if d["scores"] else f" The mean i_q here is {abs(d['i_q_reference_a']):.1f} A."), icon=":material/visibility_off:")
         if not d["scores"]:

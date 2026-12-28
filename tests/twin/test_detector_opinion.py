@@ -80,3 +80,9 @@ def test_the_bench_waits_until_the_speed_has_settled():
             break
     assert r["det_state"] == 2 and 0.9 <= r["t"] - near <= 1.5
     assert b.run(4.0).read()["windows_over"] == 0 and b.read()["windows_scored"] > 20
+
+
+def test_the_table_of_the_page_starts_where_the_detector_has_an_opinion():
+    rows = twin.detector_by_current()
+    assert len(rows) == 8 and all(list(r) == ["%", "10–15 A", "15–20 A", "20–30 A", "> 30 A"] for r in rows)
+    assert rows[0]["10–15 A"] == opinion.limits()["false_alarms_pct"][3] <= 2.0

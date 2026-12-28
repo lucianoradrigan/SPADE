@@ -109,10 +109,11 @@ def with_limits(d: dict, speed: float) -> dict:
 
 
 def detector_by_current() -> list[dict]:
-    """What the detector finds, and its false alarms, in each band of i_q: criterion K18, % on simulated machines."""
+    """What the detector finds, and its false alarms, in each band of i_q where it has an opinion: criterion K18, % on simulated machines."""
     c = opinion.limits()
+    first = next(n for n, b in enumerate(c["bands"]) if b.startswith(f"{c['min_iq_a']:g}–"))
     rows = [("False alarms, healthy windows", c["false_alarms_pct"]), *[(f"Detected: {FAULT_LABELS[k].lower()}", c["detected_pct"][k]) for k in FAULT_LABELS]]
-    return [{"%": name, **dict(zip(c["bands"], values))} for name, values in rows]
+    return [{"%": name, **dict(zip(c["bands"][first:], values[first:]))} for name, values in rows]
 
 
 def cards() -> list[dict]:
