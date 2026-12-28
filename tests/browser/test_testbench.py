@@ -382,7 +382,8 @@ def test_the_board_changes_the_view_and_never_the_run(bench):
     b.choose("topology", "T3")
     b.page.evaluate("() => { const S = window.__tb.S; window.__count = 0; const old = Worker.prototype.postMessage; Worker.prototype.postMessage = function (m, ...a) { if (!['frame', 'play', 'rate'].includes(m.type)) window.__count++; return old.call(this, m, ...a); }; }")
     b.board("esp32s3")
-    assert not b.page.evaluate("() => window.__tb.world.moving()")             # reduced motion: straight there
+    at = b.page.evaluate("() => window.__tb.world.board().places.esp32s3")      # reduced motion: straight there, without waiting
+    assert [round(at[k], 6) for k in "xy"] == adapter.scene()["boards"]["main"]
     b.do("power"); b.until("v.phase === 2"); b.do("run"); b.until("v.phase === 3"); b.put("setpoint", 150); b.put("load", 40)
     before = b.page.evaluate("() => window.__count")
     for name in ("rpi5", "c2000", "esp32s3", "rpi5"):
