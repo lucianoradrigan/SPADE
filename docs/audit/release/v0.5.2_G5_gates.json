@@ -1,0 +1,46 @@
+{
+  "label": "v0.5.2_G5",
+  "commit": "599d8f2956738e1f53c53a52ab1bf2382c74d6df",
+  "branch": "release/v0.5.2",
+  "previous_tag": "v0.5.1",
+  "started": "2026-12-28T12:54:37-03:00",
+  "finished": "2026-12-28T13:06:13-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.5.2_G5 --only G5 --g5-gpu-wait-s 7200 --work /mnt/datos/spade/motor_twin/logs/gates052_G5",
+  "gates": [
+    {
+      "gate": "G5",
+      "status": "pass",
+      "command": "-m pytest -q -p no:cacheprovider --run-llm -m llm tests/ + one real turn in Chrome (Playwright)",
+      "summary": "LLM tests: 3 passed, 1 skipped, 3155 deselected in 43.08s; browser turn: messages=3 after 18 s; avatar svg=1 idle=1 wave=1 thinking=1 counter=1 talk=1 speaking=1 pose_thinking=1; reduced-motion still=1 counter=1; model on the GPU in all 17 readings with it loaded (/api/ps every 5 s)",
+      "time": "2026-12-28T13:06:13-03:00",
+      "residency": {
+        "before": {
+          "waited_s": 606.8,
+          "attempts": [
+            {
+              "t_s": 3.5,
+              "placement": "partial",
+              "gpu_fraction": 0.699
+            },
+            {
+              "t_s": 606.8,
+              "placement": "gpu",
+              "gpu_fraction": 1.0
+            }
+          ]
+        },
+        "n_readings": 18,
+        "placements": {
+          "gpu": 17,
+          "unknown": 1
+        },
+        "min_gpu_fraction": 1.0,
+        "status": "valid",
+        "valid": true
+      }
+    }
+  ],
+  "all_pass": false
+}

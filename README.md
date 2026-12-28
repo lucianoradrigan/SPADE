@@ -20,8 +20,6 @@ output of a real simulation, run fresh each time you click Generate.
 > and the DC-plant discretization study (S-16/S-18) are summarised in
 > [`docs/VALIDATION_SUMMARY.md`](docs/VALIDATION_SUMMARY.md) §11.
 
-**Demo video:** [SPADE on YouTube](https://www.youtube.com/watch?v=qoHtqhicAgY)
-
 **Using SPADE in your work?** Please [cite its authors](#authors-and-how-to-cite).
 
 ## Video guides

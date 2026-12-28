@@ -1,0 +1,22 @@
+{
+  "label": "v0.5.2_G2",
+  "commit": "599d8f2956738e1f53c53a52ab1bf2382c74d6df",
+  "branch": "release/v0.5.2",
+  "previous_tag": "v0.5.1",
+  "started": "2026-12-28T12:54:24-03:00",
+  "finished": "2026-12-28T12:54:31-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.5.2_G2 --only G2 --work /mnt/datos/spade/motor_twin/logs/gates052_G2",
+  "gates": [
+    {
+      "gate": "G2",
+      "status": "pass",
+      "command": "scripts/smoke_test.py --launch",
+      "summary": "2026-12-28 12:54:27.983 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.",
+      "time": "2026-12-28T12:54:31-03:00",
+      "exit_code": 0
+    }
+  ],
+  "all_pass": false
+}

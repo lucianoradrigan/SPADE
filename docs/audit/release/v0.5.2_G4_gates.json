@@ -1,0 +1,28 @@
+{
+  "label": "v0.5.2_G4",
+  "commit": "599d8f2956738e1f53c53a52ab1bf2382c74d6df",
+  "branch": "release/v0.5.2",
+  "previous_tag": "v0.5.1",
+  "started": "2026-12-28T12:54:24-03:00",
+  "finished": "2026-12-28T12:56:06-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.5.2_G4 --only G4 --work /mnt/datos/spade/motor_twin/logs/gates052_G4",
+  "gates": [
+    {
+      "gate": "G4",
+      "status": "pass",
+      "command": "fresh clone; smoke --launch; every page in Chrome (Playwright)",
+      "summary": "commit 599d8f2: smoke ok; 18/18 pages without exception",
+      "time": "2026-12-28T12:56:06-03:00",
+      "fresh": {
+        "commit": "599d8f2",
+        "data_absent": true,
+        "workspace_absent": true,
+        "smoke": "external/xla/xla/stream_executor/cuda/cuda_status.cc:50"
+      },
+      "failing_pages": []
+    }
+  ],
+  "all_pass": false
+}

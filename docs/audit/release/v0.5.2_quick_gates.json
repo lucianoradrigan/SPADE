@@ -1,0 +1,53 @@
+{
+  "label": "v0.5.2_quick",
+  "commit": "599d8f2956738e1f53c53a52ab1bf2382c74d6df",
+  "branch": "release/v0.5.2",
+  "previous_tag": "v0.5.1",
+  "started": "2026-12-28T12:54:10-03:00",
+  "finished": "2026-12-28T12:54:14-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.5.2_quick --only G3,G7,G8 --work /mnt/datos/spade/motor_twin/logs/gates052q",
+  "gates": [
+    {
+      "gate": "G3",
+      "status": "pass",
+      "command": "gh run list --workflow tests.yml --commit 599d8f2956738e1f53c53a52ab1bf2382c74d6df --limit 5 --json databaseId,status,conclusion",
+      "summary": "run 52209715729: 8/8 jobs success",
+      "time": "2026-12-28T12:54:14-03:00",
+      "run": 52209715729,
+      "jobs": {
+        "smoke (macos-latest, 3.12)": "success",
+        "smoke (windows-latest, 3.12)": "success",
+        "gui-browser (macos-latest, 3.12)": "success",
+        "pytest (3.12)": "success",
+        "gui-browser (ubuntu-latest, 3.12)": "success",
+        "gui-browser (windows-latest, 3.12)": "success",
+        "smoke (ubuntu-latest, 3.12)": "success",
+        "pytest (3.11)": "success"
+      }
+    },
+    {
+      "gate": "G7",
+      "status": "pass",
+      "command": "git diff --stat v0.5.1 599d8f2956738e1f53c53a52ab1bf2382c74d6df -- tests/test_datagen.py tests/test_scml_system_regression.py tests/test_patch3_regression.py tests/test_r2_sensitivity_regression.py tests/data",
+      "summary": "unchanged since v0.5.1",
+      "time": "2026-12-28T12:54:14-03:00"
+    },
+    {
+      "gate": "G8",
+      "status": "pass",
+      "command": "git grep -l /home/ 599d8f2956738e1f53c53a52ab1bf2382c74d6df -- *.py *.yaml *.toml *.sh",
+      "summary": "none outside the documented files",
+      "time": "2026-12-28T12:54:14-03:00",
+      "allowed": {
+        "scripts/fmu/om.sh": "documents where OpenModelica is found on the author's machine (comment)",
+        "scripts/release_gates.py": "this list and the G8 pattern",
+        "tests/compat/test_smoke.py": "asserts that no home path leaks into the output",
+        "tests/runs/test_store.py": "asserts that a home path is rejected"
+      },
+      "offending": []
+    }
+  ],
+  "all_pass": false
+}

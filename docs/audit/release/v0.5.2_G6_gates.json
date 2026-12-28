@@ -1,0 +1,22 @@
+{
+  "label": "v0.5.2_G6",
+  "commit": "599d8f2956738e1f53c53a52ab1bf2382c74d6df",
+  "branch": "release/v0.5.2",
+  "previous_tag": "v0.5.1",
+  "started": "2026-12-28T12:54:24-03:00",
+  "finished": "2026-12-28T12:59:38-03:00",
+  "host": "linux, Python 3.12.13",
+  "simulated": true,
+  "command": "python scripts/release_gates.py --label v0.5.2_G6 --only G6 --work /mnt/datos/spade/motor_twin/logs/gates052_G6",
+  "gates": [
+    {
+      "gate": "G6",
+      "status": "pass",
+      "command": "AppTest: every selectable classifier x (80.0, 150.0, 220.0, 300.0, 350.0) rad/s (healthy, defaults) + default sample in Chrome",
+      "summary": "60/60 cases as expected; browser: default prediction=True box=False; 350 rad/s box=True prediction=False",
+      "time": "2026-12-28T12:59:38-03:00",
+      "failing": []
+    }
+  ],
+  "all_pass": false
+}
