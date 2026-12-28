@@ -13,7 +13,7 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **Motor Twin page** (Design & Control): simulate, compare, targets and gate report, with an optional 3D scene that
   replays the run. The scene works offline.
 - **Test bench, the first tab of Motor Twin:** a 3D bench that you operate while it runs. It has a motor, a torque meter, a
-  load, a drive with its supply and braking resistor, three control boards (a selector brings each one to the front), a screen and an emergency stop. The controller
+  load, a drive with its supply and braking resistor, one control board (a selector changes it: C2000, ESP32-S3 or Raspberry Pi 5), a screen and an emergency stop. The controller
   is the C code of the boards. It has thirteen operating modes, hours of duty in seconds, faults, slow synthetic ageing, a
   timeline to go back to any instant, runs that can be saved, repeated bit by bit and reported, and a guided tour of one minute. It runs in the browser,
   offline and without a compiler. The bench is assumed and generic; no bench exists.
@@ -64,7 +64,9 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **AI-N88 (Medium, mitigated):** at low current the fault detector gives false alarms on a healthy machine. Below 10 A of i_q
   the page and the bench say "Not evaluated: current too low". Between 10 and 30 A it can miss a resistance asymmetry (22 to
   48 % found) or a gain error of a current sensor (78 to 86 % found), and the page warns.
-- **The test bench does not model** vibration, or the switching of the inverter. It assumes the angle of the rotor is known; its option
+- **In the test bench one board does everything** (ramp, control, protections and detector). That it has time for it in 100 µs is
+  assumed: it was measured on none, and no firmware of SPADE does it today.
+- **The test bench does not model** vibration (its map shows the pulsation of the torque, which is not a vibration level), or the switching of the inverter. It assumes the angle of the rotor is known; its option
   to find it first is a study that the firmware does not have. Its braking
   resistor avoided every trip in 2,000 simulated brakings, but one part of its criterion failed: in 7 of 1,000 motors it
   burnt more than 1 % of the energy without braking, in the first 0.1 s.
