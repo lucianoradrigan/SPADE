@@ -398,13 +398,18 @@ windows below 3 A, 3.2 % from 6 to 10 A and 0.4–1.0 % from 10 to 30 A; and `w1
 | Definition | Value |
 |---|---|
 | Conditions | New partition `detector_iq`, seeds 70000–72449, 2,450 machines with the non-idealities of section 2: 350 in each of seven bands of i_q: 0–3, 3–6, 6–10, 10–15, 15–20, 20–30 and over 30 A. In the first six the load is the one that gives a current uniform in the band; over 30 A the machine keeps its own load, and it is drawn again with the next candidate of its seed when that gives less than 30 A |
-| Run | The test bench (C engine, detector network of `foc`), set-up T2, at a constant speed and load, with its limit of current removed. The detector learns its healthy reference; then 10 healthy windows of 100 ms |
+| Run | The test bench (C engine, detector network of `foc`), set-up T2, with its limit of current removed: *Run* from rest with the load, up to the speed of the machine. The detector learns its healthy reference with its own rules; then 10 healthy windows of 100 ms |
 | Band of a window | Mean of the reference of i_q in that window: the quantity the rule looks at |
 | False alarm | A healthy window with a score over 1 |
 
 | ID | Criterion | Passes if |
 |---|---|---|
 | K18 | False alarms with the candidate limit of 10 A | ≤ 2 % of the healthy windows in **each** band 10–15, 15–20, 20–30 and > 30 A, with at least 300 healthy machines in each |
+
+**Changed before measuring (2026-12-27), with the partition still unused.** Trying the program on seeds of `tuning` showed another defect of
+the test bench, finding AI-N89: it learned the healthy reference as soon as the speed was near the target, on the tail of the ramp, and then
+gave false alarms on healthy machines at any load. The bench now waits until the speed has been at its target for 1 s; the value was chosen with `tuning`
+(0.5 s was already enough). K18 measures the bench with that wait, from rest, as a person uses it. The bands, the limit of 2 % and the decision did not change.
 
 **Decision, fixed now:** if K18 passes, the limit is 10 A; if not, 30 A. No other value is tried.
 
