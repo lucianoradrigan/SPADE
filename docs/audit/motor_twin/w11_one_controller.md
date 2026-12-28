@@ -1,6 +1,6 @@
 # W11: one controller at a time and the map of the motor, K19 to K22
 
-**SIMULATED.** Command: `python -m experiments.motor_twin.w11_one_controller` (`detector`, `browser`, `report`) · code at `0c6fa06` · data: [`w11_one_controller.json`](w11_one_controller.json)
+**SIMULATED.** Command: `python -m experiments.motor_twin.w11_one_controller` (`detector`, `browser`, `report`) · code at `35bc2f4` · data: [`w11_one_controller.json`](w11_one_controller.json)
 
 - K19: **pass**
 - K20: **pass**
@@ -10,11 +10,11 @@
 | ID and graphics mode | Measured | Limit |
 |---|---|---|
 | K19, chosen by Chrome | 53.7 s of simulation: 1 different hash(es) with the three boards; native engine the same; boards visible in 1083 frames: from 1 to 1 | 1; the same; 1 |
-| K21, chosen by Chrome | 240 instants, largest difference 2e-13 N·m | ≥ 200; ≤ 0.1 N·m |
-| K22, chosen by Chrome | temperature 59.9 (5th percentile 59.5); torque 59.9 (5th percentile 59.9); pulsation 59.9 (5th percentile 59.5); during 20 changes 59.9 (5th percentile 59.9) frames/s; geometries 271 → 271, in the map 24 → 24; heap 37.1 → 37.5 MB; 0 errors | median ≥ 50; same; ≤ +10 %; 0 |
-| K19, Vulkan | 53.8 s of simulation: 1 different hash(es) with the three boards; native engine the same; boards visible in 1083 frames: from 1 to 1 | 1; the same; 1 |
-| K21, Vulkan | 240 instants, largest difference 2e-13 N·m | ≥ 200; ≤ 0.1 N·m |
-| K22, Vulkan | temperature 59.9 (5th percentile 59.9); torque 59.9 (5th percentile 59.5); pulsation 59.9 (5th percentile 59.5); during 20 changes 59.9 (5th percentile 59.9) frames/s; geometries 271 → 271, in the map 24 → 24; heap 37.1 → 37.5 MB; 0 errors | median ≥ 50; same; ≤ +10 %; 0 |
+| K21, chosen by Chrome | 240 instants, largest difference 1.6e-13 N·m | ≥ 200; ≤ 0.1 N·m |
+| K22, chosen by Chrome | temperature 59.9 (5th percentile 59.9); torque 59.9 (5th percentile 59.5); pulsation 59.9 (5th percentile 59.5); during 20 changes 59.9 (5th percentile 59.5) frames/s; geometries 277 → 277, in the map 24 → 24; heap 45.2 → 45.4 MB; 0 errors | median ≥ 50; same; ≤ +10 %; 0 |
+| K19, Vulkan | 53.8 s of simulation: 1 different hash(es) with the three boards; native engine the same; boards visible in 1084 frames: from 1 to 1 | 1; the same; 1 |
+| K21, Vulkan | 240 instants, largest difference 1.7e-13 N·m | ≥ 200; ≤ 0.1 N·m |
+| K22, Vulkan | temperature 59.9 (5th percentile 59.9); torque 59.9 (5th percentile 59.9); pulsation 59.9 (5th percentile 59.9); during 20 changes 59.9 (5th percentile 59.9) frames/s; geometries 277 → 277, in the map 24 → 24; heap 38.1 → 38.3 MB; 0 errors | median ≥ 50; same; ≤ +10 %; 0 |
 
 ## K20: the detector on the chip of the control, against T2 (210 machines of `tuning`, 10 to 30 A)
 

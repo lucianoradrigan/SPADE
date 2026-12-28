@@ -209,3 +209,4 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **The pulsation has a logarithmic scale, 1 to 100 N·m, and its two waves beside it.** On the straight scale up to 30, a healthy motor (2 to 5 N·m) was always dark and a strong ripple was out of it.
 - **The parts are lit,** so the colour of the picture is lighter or darker than that of the scale. The mark on the scale and the number give the value.
 - **One hue for each magnitude, as before (L36),** with a lowest colour that can be told from the background: 3:1 at least (K25). The first try gave 2.3 and 2.5 at the low ends; the colours were changed, not the limit.
+- **K19, K21 and K22 were measured again with this look.** K20 was not: it does not depend on the drawing, and the engine is the same as when it was measured (`0c6fa06`).
