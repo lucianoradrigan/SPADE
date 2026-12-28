@@ -107,6 +107,7 @@ export function createControls(root, data, act) {
       $('[data-do="power"]').textContent = p === 0 ? "Power on" : "Power off";
     },
     pressed(name, value) { for (const b of all(`[data-${name}]`)) b.setAttribute("aria-pressed", String(b.dataset[name] === String(value))); },
+    topology(t) { setup.topology = t; show(); },
     toggled(name, on) { $(`[data-do="${name}"]`).setAttribute("aria-pressed", String(on)); },
   };
 }

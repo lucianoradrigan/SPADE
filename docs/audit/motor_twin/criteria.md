@@ -386,3 +386,15 @@ because the frozen-sensor protection of the C code judges from 5 rad/s.
 
 Reported without a limit: the same machines with a load that opposes the motion, of 10 % and 50 % of the bring-up torque.
 A run with this start must also repeat with the same bits in the browser (K2 is repeated with it in half of its conditions).
+
+### 5.14 Added on 2026-12-27 for the change of board in the test bench (Luciano's order, point 8)
+
+Written before measuring, with the scene already built and looked at. The computer is Luciano's (RTX 5060 Ti), Chrome at 1920×1080,
+high quality, set-up T3, motor running. It is measured with the graphics mode Chrome chooses by itself and with Vulkan (the one of K9).
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K14 | Each board in the main place for 8 s, and 20 changes of board one after the other | Median ≥ 50 frames per second with each board and during the changes |
+| K15 | Memory over the 20 changes, after collecting | Same number of geometries and textures in the scene; JavaScript heap ≤ +10 %; 0 errors in the console |
+| K16 | The same set-up, seed and commands computed with each of the three boards chosen | The same hash of the final state in the three, and in the native engine |
+| K17 | Frames in which an object of the scene is missing (finding S-31), 240 frames of the view of the boards | 0 in both graphics modes |

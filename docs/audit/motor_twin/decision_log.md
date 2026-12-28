@@ -150,3 +150,22 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **It presses the same commands as a person**, on a run of its own; nothing is recorded or drawn apart. If the bench is in use, it asks before it starts a new run.
 - **60 s on a computer that keeps up.** Three steps wait for the bench (charged, running, tripped), so a slow computer takes longer.
 - **X3 and X4 were not done:** two benches side by side and the torque-speed curves stay as ideas for another round.
+
+## L33 — Decisions of Luciano on the report of the 3D bench (2026-12-27)
+
+- **S-27 stays open** until the real braking resistor is known.
+- **K4b is the criterion of the resistor from now on.** K4 stays recorded as not met.
+- **S-30, S-28 and the alignment in the firmware go together in one round**, after the C2000 kit is measured. Not started.
+- **`v0.6.0` is published after the workshop of 5 January 2027.**
+- **The FMU test on Windows** is explained to Luciano, not done.
+- **AI-N88:** one limit of i_q for the whole page, by criterion K18 (section 5.15 of `criteria.md`, on its own branch).
+
+## L34 — The chosen board comes to the main place (2026-12-27, Luciano's point 8)
+
+- **The board is a choice of the view.** It sends nothing to the engine: the same set-up and seed give the same bits with any board (K16). The set-up changes only when the
+  board is not in it, through the same new run as always, and a run in progress asks first.
+- **Real proportions.** The ESP32-S3 is small next to the C2000, so its camera is nearer; the model is never enlarged. The whole C2000 stays in the picture, because it is the one that
+  runs the current loop, and the scene says so with a fixed text.
+- **The cables end at the connectors that carry those signals** in the models: the PWM header for the drive and the serial header for the link. The models are illustrative; it is not a wiring diagram.
+- **S-31 was found here:** with NVIDIA and OpenGL some frames lost objects. There the scene draws at twice the resolution instead of using MSAA.
+- **On a phone** the card goes under the boards and leaves the buttons of the views free.

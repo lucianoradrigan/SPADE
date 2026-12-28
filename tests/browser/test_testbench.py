@@ -73,6 +73,14 @@ class Bench:
     def until(self, what):
         self.page.wait_for_function(f"() => ((v, S) => v && {what})(window.__tb.S.v, window.__tb.S)")
 
+    def board(self, name):
+        self.page.locator(".tb select[data-board]").select_option(name)
+
+    def scene(self):
+        """Where each board is, once nothing moves."""
+        self.page.wait_for_function("() => !window.__tb.world.moving()")
+        return self.page.evaluate("() => window.__tb.world.board()")
+
     def values(self):
         self.page.wait_for_timeout(400)
         return json.loads(self.root.get_attribute("data-values"))
@@ -152,7 +160,7 @@ def test_the_whole_story_of_a_person(bench):
     b.until("S.frame.review && S.frame.running && S.rate === 0.01")
     assert "The rotation is the simulated one" in b.page.locator(".tb-pace").inner_text()
     picture("5_the_trip_in_slow_motion")
-    b.page.locator('button[data-card="c2000"]').click()
+    b.board("c2000")
     picture("6_card_of_the_c2000", all_of_it=False)
     b.page.keyboard.press("Escape")
     b.page.locator('[data-view="boards"]').click()
@@ -184,7 +192,7 @@ def test_the_start_with_alignment_is_shown_as_a_study(bench):
     assert "A study, not in the firmware" in b.page.locator(".tb-state").inner_text()
     b.page.locator('[data-rate="10"]').click()
     b.until("v.phase === 3 && v.angle_known === 1 && v.omega > 50")
-    b.page.locator('button[data-card="c2000"]').click()
+    b.board("c2000")
     assert "a study, not in the firmware" in b.page.locator(".tb-card").inner_text()
     b.page.locator(".tb-event-box summary").click()
     assert "Angle found; its true error is" in b.page.locator(".tb-events").inner_text()
@@ -196,7 +204,7 @@ def test_the_guided_tour_can_be_paused_left_and_followed_to_its_end(bench):
     tour = b.page.locator(".tb-tour")
     assert not tour.is_visible()
     b.do("tour")
-    tour.get_by_text("1 of 8").wait_for()
+    tour.get_by_text("1 of 10").wait_for()
     b.page.locator('[data-tour="hold"]').click()                               # the tour and the bench stop
     b.until("!S.playing")
     left = tour.locator("span").inner_text()
@@ -208,17 +216,17 @@ def test_the_guided_tour_can_be_paused_left_and_followed_to_its_end(bench):
     b.do("tour")                                                               # the bench is in use now: it asks first
     assert "Start a new run for the tour?" in b.page.locator('[data-do="tour"]').inner_text()
     b.do("tour")
-    tour.get_by_text("1 of 8").wait_for()
-    for step, what in ((2, "v.phase === 3"), (3, "v.phase === 3"), (4, "S.rate === 60 && v.t > 25 && v.e_resistor > 0"), (5, "S.rate === 1"), (6, "v.phase === 5"), (7, "S.review && S.frame.review")):
+    tour.get_by_text("1 of 10").wait_for()
+    for step, what in ((2, "v.phase === 3"), (3, "v.phase === 3"), (4, "S.rate === 60 && v.t > 25 && v.e_resistor > 0"), (5, "S.rate === 1 && S.board === 'c2000'"), (6, "S.board === 'esp32s3'"), (7, "S.board === 'rpi5'"), (8, "v.phase === 5"), (9, "S.review && S.frame.review")):
         b.page.locator('[data-tour="next"]').click()
-        tour.get_by_text(f"{step} of 8").wait_for()
+        tour.get_by_text(f"{step} of 10").wait_for()
         try:
             b.until(what)
         except Exception as e:
             raise AssertionError(f"step {step}: {b.page.evaluate('() => { const S = window.__tb.S, v = S.v; return JSON.stringify([v.phase, v.t, v.omega, v.torque, v.fault, S.rate, S.review, S.playing, S.frame.review]); }')}") from e
-        assert b.page.locator(".tb-card").is_visible() == (step == 5)
+        assert b.page.locator(".tb-card").is_visible() == (step in (5, 6, 7))
     b.page.locator('[data-tour="next"]').click()
-    tour.get_by_text("8 of 8").wait_for()
+    tour.get_by_text("10 of 10").wait_for()
     tour.wait_for(state="hidden")
     b.until("!S.review && v.phase === 5")
     assert not b.errors
@@ -308,18 +316,111 @@ def test_a_run_is_saved_repeated_and_opened_again(bench):
 def test_the_cards_say_what_was_not_measured_and_show_the_code(bench):
     b = bench()
     b.start(topology="T3")
-    b.page.locator('button[data-card="c2000"]').click()
+    b.board("c2000")
     card = b.page.locator(".tb-card")
     text = card.inner_text()
     assert "not measured on the board" in text and "not running on the board" in text and "SHA-256" in text
     press(b, "Show the code running")
     b.page.locator(".tb-card pre mark").wait_for()
     assert "current_loop" in b.page.locator(".tb-card pre mark").inner_text() or "speed_loop" in b.page.locator(".tb-card pre mark").inner_text()
-    b.page.locator('button[data-card="esp32s3"]').click()
+    b.board("esp32s3")
     assert adapter.SUGGESTION in card.inner_text()
     b.page.keyboard.press("Escape")
     b.root.evaluate("e => e.__bench.press('accelerometer')")
     assert "Not modelled" in card.inner_text()
+
+
+BOARDS = {"c2000": ("C2000 F28379D", "TI C2000", "T1"), "esp32s3": ("ESP32-S3", "ESP32-S3", "T2"), "rpi5": ("Raspberry Pi 5", "Raspberry Pi 5", "T3")}
+
+
+def shows(b, name: str) -> None:
+    """The board is in the main place with its own camera, its card and its fixed text; the C2000 is always there."""
+    got, main = b.scene(), adapter.scene()["boards"]["main"]
+    assert got["chosen"] == name and got["view"] == "board" and got["places"][name]["visible"] and got["places"]["c2000"]["visible"]
+    assert [round(got["places"][name][k], 6) for k in "xy"] == main
+    assert all([round(p["x"], 6), round(p["y"], 6)] != main for k, p in got["places"].items() if k != name)
+    assert b.page.locator(".tb select[data-board]").input_value() == name
+    b.page.locator(".tb-card h3").get_by_text(BOARDS[name][1], exact=True).wait_for()
+    card, note = b.page.locator(".tb-card").inner_text(), b.page.locator(".tb-board > p").inner_text()
+    assert "Support level" in card and "not measured on the board" in card and "Lights" in card and "Every" in card
+    assert note.startswith("The C2000 still runs the current loop. This board: ") if name != "c2000" else "still runs" not in note
+
+
+@pytest.mark.parametrize("topology", ["T1", "T2", "T3"])
+def test_the_chosen_board_comes_to_the_main_place(bench, topology):
+    b = bench()
+    b.start(topology=topology)
+    for name, (_, _, needs) in BOARDS.items():
+        k = b.page.evaluate("() => window.__tb.S.v.k")
+        b.board(name)
+        if needs <= b.page.evaluate("() => window.__tb.S.setup().topology"):
+            shows(b, name)
+            assert b.page.evaluate("() => { const S = window.__tb.S; return S.powered && S.v.phase === 3 && S.v.k; }") >= k     # the same run goes on
+            continue
+        ask = b.page.locator(".tb-ask")                                        # it needs another set-up, and a run is on: it asks first
+        assert "The present run is lost unless you save it first" in ask.inner_text()
+        assert b.page.locator(".tb select[data-board]").input_value() == b.page.evaluate("() => window.__tb.S.board")
+        ask.get_by_role("button", name="Keep this run").click()
+        assert not ask.is_visible() and b.page.evaluate("() => window.__tb.S.v.phase") == 3
+        b.board(name)
+        ask.get_by_role("button", name="Start the new run").click()
+        shows(b, name)
+        assert b.page.evaluate("() => window.__tb.S.setup().topology") == needs
+        b.until("v.phase === 0")
+        b.do("power"); b.until("v.phase === 2"); b.do("run"); b.until("v.phase === 3")
+    b.choose("topology", "T1")                                                 # down to a set-up without the Pi 5
+    assert b.page.evaluate("() => window.__tb.S.board") == "rpi5"              # not before the new run
+    b.do("new")
+    assert b.scene()["chosen"] == "c2000" and b.page.locator(".tb select[data-board]").input_value() == "c2000"
+    assert "TI C2000" == b.page.locator(".tb-card h3").inner_text() and "The set-up has no Raspberry Pi 5" in b.page.locator(".tb-board > p").inner_text()
+
+
+def test_the_board_changes_the_view_and_never_the_run(bench):
+    """The same set-up, seed and commands with each board, and with changes on the way: the same final state, bit by bit."""
+    b = bench(reduced_motion="reduce")
+    b.choose("topology", "T3")
+    b.page.evaluate("() => { const S = window.__tb.S; window.__count = 0; const old = Worker.prototype.postMessage; Worker.prototype.postMessage = function (m, ...a) { if (!['frame', 'play', 'rate'].includes(m.type)) window.__count++; return old.call(this, m, ...a); }; }")
+    b.board("esp32s3")
+    assert not b.page.evaluate("() => window.__tb.world.moving()")             # reduced motion: straight there
+    b.do("power"); b.until("v.phase === 2"); b.do("run"); b.until("v.phase === 3"); b.put("setpoint", 150); b.put("load", 40)
+    before = b.page.evaluate("() => window.__count")
+    for name in ("rpi5", "c2000", "esp32s3", "rpi5"):
+        b.board(name)
+        shows(b, name)
+    assert b.page.evaluate("() => window.__count") == before                   # nothing was sent to the engine
+    b.until("v.t > 6")
+    b.do("play"); b.until("S.frame.running === false"); b.do("save")
+    b.page.wait_for_function("() => window.__tb.S.saved")
+    run = b.page.evaluate("() => { const { S } = window.__tb; return { setup: S.setup(), commands: S.saved.commands, periods: S.saved.periods, state_hash: S.saved.hash }; }")
+    for i, name in enumerate(BOARDS):
+        b.page.evaluate("r => window.__tb.open(r)", {**run, "id": f"again-{i}", "name": name})
+        b.board(name)
+        b.page.locator('.tb[data-loaded="same"]').wait_for()
+        assert b.scene()["chosen"] == name
+    if engine.available()[0]:
+        s = runner.setup(**{k: v for k, v in run["setup"].items() if k in runner.SETUP})
+        assert runner.reproduce({**run, "setup": s, "engine_sha256": engine.sources_sha256()})["status"] == "reproduced on this computer"
+
+
+def test_a_click_on_a_board_is_the_same_as_the_selector_and_twenty_changes_leave_nothing_behind(bench):
+    b = bench(reduced_motion="reduce")
+    b.choose("topology", "T3")
+    b.page.locator('[data-view="boards"]').click()
+    b.scene()
+    b.page.mouse.click(*b.page.evaluate("() => window.__tb.world.where('rpi5')"))
+    b.page.wait_for_function("() => window.__tb.S.board === 'rpi5'")
+    shows(b, "rpi5")
+    for name in ("esp32s3", "c2000", "rpi5"):
+        b.board(name)
+    b.page.wait_for_timeout(800)
+    first = b.scene()["memory"]
+    for i in range(20):
+        b.board(("c2000", "esp32s3", "rpi5")[i % 3])
+        b.scene()
+    b.board("rpi5")
+    b.page.wait_for_timeout(800)
+    shows(b, "rpi5")
+    assert b.scene()["memory"] == first
 
 
 def test_without_webgl_the_bench_works_the_same(bench):
