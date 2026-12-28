@@ -2,7 +2,7 @@
 import { fixed } from "./screens.js";
 const SAFETY = ["running", "ramping down", "tripped"];
 
-export function createCards(root, data, trips) {
+export function createCards(root, data, trips, changed) {
   const box = root.querySelector(".tb-card"), body = box.querySelector(".tb-card-body"), S = { id: null, code: null, showCode: false, last: null };
   const el = (t, text, kids = []) => { const e = document.createElement(t); if (text !== undefined && text !== null) e.textContent = text; e.append(...kids); return e; };
   const table = (head, rows) => el("table", null, [...(head ? [el("tr", null, head.map((h) => { const x = el("th", h); x.scope = "col"; return x; }))] : []), ...rows.map((r) => el("tr", null, r.map((c, i) => { const x = el(i ? "td" : "th", c); if (!i) x.scope = "row"; return x; })))]);
@@ -26,16 +26,16 @@ export function createCards(root, data, trips) {
       el("h4", "What it measures, and the truth of the twin"),
       table(["", "Measured", "True"], [["i_a", `${fixed(v.meas_i_a, 1)} A`, `${fixed(v.i_a, 1)} A`], ["i_b", `${fixed(v.meas_i_b, 1)} A`, `${fixed(v.i_b, 1)} A`], ["i_c", `${fixed(v.meas_i_c, 1)} A`, `${fixed(v.i_c, 1)} A`], ["Electrical angle", `${fixed(deg(v.theta_used), 1)}°`, `${fixed(deg(v.theta_e), 1)}°`], ["Speed", `${fixed(v.meas_omega, 2)} rad/s`, `${fixed(v.omega, 2)} rad/s`], ["Bus", `${fixed(v.meas_v_dc, 1)} V`, `${fixed(v.v_dc, 1)} V`], ["Winding", `${fixed(v.meas_temp, 1)} °C`, `${fixed(v.t_winding, 1)} °C`]]),
       el("h4", "What it decides"),
-      table(null, [["Duties a, b, c", [v.duty_a, v.duty_b, v.duty_c].map((x) => fixed(x, 3)).join(", ")], ["Output", v.gates ? "on" : "open"], ["i_d: reference, actual", `${fixed(v.i_d_ref, 1)}, ${fixed(v.i_d, 1)} A`], ["i_q: reference, actual", `${fixed(v.i_q_ref, 1)}, ${fixed(v.i_q, 1)} A`], ["Protections", SAFETY[v.safety_state] || "–"], ["Active trip", trips(v.trips).join(", ") || "none"]]),
+      table(null, [["Duties a, b, c", [v.duty_a, v.duty_b, v.duty_c].map((x) => fixed(x, 3)).join(", ")], ["Output", v.gates ? "on" : "open"], ["i_d: reference, actual", `${fixed(v.i_d_ref, 1)}, ${fixed(v.i_d, 1)} A`], ["i_q: reference, actual", `${fixed(v.i_q_ref, 1)}, ${fixed(v.i_q, 1)} A`], ["Protections", SAFETY[v.safety_state] || "–"], ["Lights", !v.phase ? "all off" : v.phase === 5 ? "status blinks with the loop; fault on" : "status blinks with the loop; fault off"], ["Active trip", trips(v.trips).join(", ") || "none"]]),
       ...(v.topology > 1 ? [el("h4", "Link with the ESP32-S3"), table(null, [["State", v.link_up ? "connected" : "CUT"], ["Windows sent", share(v.up_lost, v.up_sent)], ["Age of the last reference", v.reference_age > 1e6 ? "–" : `${fixed(v.reference_age / 10, 1)} ms`], ["Frames rejected by their check", v.rejected]])] : []),
       ...board("c2000", v)]],
     esp32s3: (v) => ["ESP32-S3", [
       tasks(["Task", "Every", "Times"], [["Ramp of the reference", "1 ms", v.runs_reference], ["Detector network (spade_dnet)", "100 ms", v.runs_detector]]),
-      el("h4", "Messages"), table(null, [["Reference it sends", `${fixed(v.esp_reference, 1)} rad/s`], ["To the C2000", share(v.down_lost, v.down_sent)], ["From the C2000", share(v.up_lost, v.up_sent)], ...(v.topology > 2 ? [["Age of the order of the Pi 5", `${fixed(v.rpi_age_ms, 0)} ms`]] : [])]),
+      el("h4", "Messages"), table(null, [["Lights", v.phase ? "status blinks with the ramp" : "off"], ["Reference it sends", `${fixed(v.esp_reference, 1)} rad/s`], ["To the C2000", share(v.down_lost, v.down_sent)], ["From the C2000", share(v.up_lost, v.up_sent)], ...(v.topology > 2 ? [["Age of the order of the Pi 5", `${fixed(v.rpi_age_ms, 0)} ms`]] : [])]),
       ...detector(v), ...board("esp32s3", v)]],
     rpi5: (v) => ["Raspberry Pi 5", [
       tasks(["Task", "Every", "Times"], [["Trajectory with limited jerk", "10 ms", v.runs_rpi], ["Trend and record of the state", "100 ms", Math.floor(v.runs_rpi / 10)]]),
-      table(null, [["Speed it asks for", `${fixed(v.rpi_reference, 1)} rad/s`], ["Order sent", share(v.rpi_lost, v.rpi_sent)], ["Link", v.link_up_rpi ? "connected" : "CUT"], ["Trend of the winding, last minute", `${fixed(60 * v.trend, 2)} °C/min, uncalibrated`]]),
+      table(null, [["Speed it asks for", `${fixed(v.rpi_reference, 1)} rad/s`], ["Order sent", share(v.rpi_lost, v.rpi_sent)], ["Link", v.link_up_rpi ? "connected" : "CUT"], ["Lights", v.phase ? "activity blinks with the trajectory" : "off"], ["Trend of the winding, last minute", `${fixed(60 * v.trend, 2)} °C/min, uncalibrated`]]),
       ...board("rpi5", v)]],
     motor: (v) => ["Motor", [table(null, [["Kind", "Permanent magnet synchronous, 3 pole pairs"], ["Speed", `${fixed(v.omega, 1)} rad/s`], ["Electromagnetic torque", `${fixed(v.torque, 1)} N·m`], ["Current amplitude", `${fixed(v.current, 1)} A`], ["Winding", `${fixed(v.t_winding, 1)} °C, uncalibrated`], ["Housing", `${fixed(v.t_housing, 1)} °C, uncalibrated`], ["Copper losses so far", `${fixed(v.e_copper / 3600, 1)} Wh`]]), el("p", data.motor_note)]],
     shaft: (v) => ["Shaft and torque meter", [table(null, [["Torque shown", `${fixed(v.torque_meter, 1)} N·m, filtered`], ["Torque in the shaft", `${fixed(v.torque_shaft, 1)} N·m`], ["Electromagnetic torque", `${fixed(v.torque, 1)} N·m`]]), el("p", "Rigid shaft, derived: the load plus what accelerates its inertia. It is not the electromagnetic torque.")]],
@@ -75,9 +75,9 @@ export function createCards(root, data, trips) {
     } else if (S.id !== "c2000" && keep) { keep.remove(); S.showCode = false; }
     if (full && S.showCode && keep && keep.children[1]) keep.children[1].replaceWith(await code(v));
   }
-  function open(id, v) { if (!CARDS[id]) return; S.id = id; S.showCode = false; body.replaceChildren(); box.hidden = false; box.dataset.card = id; draw(v); }
-  function close() { S.id = null; box.hidden = true; }
+  function open(id, v) { if (!CARDS[id]) return; S.id = id; S.showCode = false; body.replaceChildren(); box.hidden = false; box.dataset.card = id; draw(v); changed(true); }
+  function close() { S.id = null; box.hidden = true; changed(false); }
   box.querySelector(".tb-close").addEventListener("click", close);
   root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) close(); });
-  return { open, close, draw, has: (id) => Boolean(CARDS[id]) };
+  return { open, close, draw, shown: () => S.id, has: (id) => Boolean(CARDS[id]) };
 }

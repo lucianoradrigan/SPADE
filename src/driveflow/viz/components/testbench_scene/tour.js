@@ -1,13 +1,15 @@
 // A guided tour of 60 s. It presses the same buttons a person has, on a run of its own: nothing here is recorded or drawn apart.
 // Each step: seconds, what it says, what it does and, if it must wait for the bench, for what.
 const TOUR = [
-  [8, "This is a simulated test bench: no motor and no board is connected. The one that turns is the motor on the left; the machine on the right is its load.", (b) => { b.view("bench"); b.rate(1); b.fresh("s5"); b.press("power", 1); }, (v) => v.phase === 2],
-  [7, "Run. The controller is the same C code of the boards: it reads the currents and the angle, and decides the voltages 10,000 times per second.", (b) => { b.view("drive"); b.press("run"); }, (v) => v.phase === 3],
-  [7, "Duty S5: it starts, works and brakes electrically, every 20 s. The rotation is shown slower than simulated, and the scene says so.", (b) => b.view("shaft")],
-  [10, "Now 60 times faster. The motor heats up, and at each braking the resistor of the drive burns the energy. The temperatures are uncalibrated.", (b) => { b.view("motor"); b.rate(60); }],
-  [8, "Three boards share the work. This card has the tasks of the C2000, what it measures next to the true value, and what was never measured on the board.", (b) => { b.rate(1); b.view("boards"); b.card("c2000"); }],
-  [8, "A phase of the motor opens. The protection sees it and opens the output: look at the tower and at the drive.", (b) => { b.card(null); b.view("bench"); b.press("fault", 1, 1, 0); b.rate(b.loaded() ? 1 : 10); }, (v) => v.phase === 5],
-  [9, "Back to that instant, 100 times slower. The bench computes it again: every value is the one it had.", (b) => b.trip()],
+  [7, "This is a simulated test bench: no motor and no board is connected. The one that turns is the motor on the left; the machine on the right is its load.", (b) => { b.view("bench"); b.rate(1); b.fresh("s5"); b.board("c2000"); b.card(null); b.view("bench"); b.press("power", 1); }, (v) => v.phase === 2],
+  [6, "Run. The controller is the same C code of the boards: it reads the currents and the angle, and decides the voltages 10,000 times per second.", (b) => { b.view("drive"); b.press("run"); }, (v) => v.phase === 3],
+  [6, "Duty S5: it starts, works and brakes electrically, every 20 s. The rotation is shown slower than simulated, and the scene says so.", (b) => b.view("shaft")],
+  [9, "Now 60 times faster. The motor heats up, and at each braking the resistor of the drive burns the energy. The temperatures are uncalibrated.", (b) => { b.view("motor"); b.rate(60); }],
+  [6, "Three boards share the work. The C2000 closes the current loop. Its card also says what was never measured on the board.", (b) => { b.rate(1); b.board("c2000"); }],
+  [5, "The ESP32-S3 gives the ramp of the reference and watches with the fault detector. The C2000 stays connected behind it.", (b) => b.board("esp32s3")],
+  [5, "The Raspberry Pi 5 asks for the trajectory and records the run. With the board chosen, only the view changes.", (b) => b.board("rpi5")],
+  [6, "A phase of the motor opens. The protection sees it and opens the output: look at the tower and at the drive.", (b) => { b.card(null); b.view("bench"); b.press("fault", 1, 1, 0); b.rate(b.loaded() ? 1 : 10); }, (v) => v.phase === 5],
+  [7, "Back to that instant, 100 times slower. The bench computes it again: every value is the one it had.", (b) => b.trip()],
   [3, "The bench is yours. Rearm and Run to go on, or change anything. Save run keeps it with its report.", (b) => { b.present(); b.rate(1); b.view("bench"); }],
 ];
 
