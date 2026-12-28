@@ -2,7 +2,7 @@
 
 A short text for the maintainer to paste into an e-mail or a message. **It has not been sent to anyone.** Decision of Luciano Radrigan, 2026-12-06 (round "closing stage 1", task E2). The English version comes first and the Spanish one after it.
 
-Before sending it, check that the version and the link still match the latest release (here: `v0.3.0`, the stable release that closes stage 1; the beta reports of stage 2 are made on it).
+Before sending it, check that the version and the link still match the latest release (here: `v0.5.2`).
 
 ---
 
@@ -16,9 +16,9 @@ I am looking for a few people to try **SPADE**, a free, open-source workbench th
 
 **Everything SPADE shows is simulated.** No result is a measurement of a real machine, and the assistant can be wrong.
 
-- **Version:** SPADE v0.3.0, <https://github.com/lucianoradrigan/SPADE/releases/tag/v0.3.0>
-- **Install guide (Linux, Windows, macOS):** <https://github.com/lucianoradrigan/SPADE/blob/v0.3.0/docs/INSTALL.md> (`git checkout v0.3.0`)
-- **What to do:** five short tasks, about **20 minutes**, described in <https://github.com/lucianoradrigan/SPADE/blob/v0.3.0/docs/BETA_TESTING.md>:
+- **Version:** SPADE v0.5.2, <https://github.com/lucianoradrigan/SPADE/releases/tag/v0.5.2>
+- **Install guide (Linux, Windows, macOS):** <https://github.com/lucianoradrigan/SPADE/blob/v0.5.2/docs/INSTALL.md> (`git checkout v0.5.2`)
+- **What to do:** five short tasks, about **20 minutes**, described in <https://github.com/lucianoradrigan/SPADE/blob/v0.5.2/docs/BETA_TESTING.md>:
   1. check your computer with `spade doctor`;
   2. run a simulation;
   3. run a diagnosis;
@@ -48,9 +48,9 @@ Busco a algunas personas para probar **SPADE**, una plataforma libre y de códig
 
 **Todo lo que muestra SPADE es simulado.** Ningún resultado es una medición de una máquina real, y el asistente puede equivocarse.
 
-- **Versión:** SPADE v0.3.0, <https://github.com/lucianoradrigan/SPADE/releases/tag/v0.3.0>
-- **Guía de instalación (Linux, Windows, macOS, en inglés):** <https://github.com/lucianoradrigan/SPADE/blob/v0.3.0/docs/INSTALL.md> (`git checkout v0.3.0`)
-- **Qué hacer:** cinco tareas cortas, unos **20 minutos**, descritas en <https://github.com/lucianoradrigan/SPADE/blob/v0.3.0/docs/BETA_TESTING.md>:
+- **Versión:** SPADE v0.5.2, <https://github.com/lucianoradrigan/SPADE/releases/tag/v0.5.2>
+- **Guía de instalación (Linux, Windows, macOS, en inglés):** <https://github.com/lucianoradrigan/SPADE/blob/v0.5.2/docs/INSTALL.md> (`git checkout v0.5.2`)
+- **Qué hacer:** cinco tareas cortas, unos **20 minutos**, descritas en <https://github.com/lucianoradrigan/SPADE/blob/v0.5.2/docs/BETA_TESTING.md>:
   1. revisar tu computador con `spade doctor`;
   2. correr una simulación;
   3. correr un diagnóstico;
