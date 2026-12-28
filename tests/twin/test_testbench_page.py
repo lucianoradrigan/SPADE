@@ -19,6 +19,7 @@ NODE = shutil.which("node")
 SETUPS = {
     "default": {}, "s5, three boards": {"mode": "s5", "topology": "T3", "seed": 2**40 + 7}, "torque by hand": {"control": "torque", "load_type": "quadratic", "topology": "T1"},
     "ideal bus, no resistor": {"bus": "stiff", "resistor": False, "source": 0.93, "noise": False}, "ageing": {"mode": "s1", "total_s": 90.0, "ageing": {"kind": "magnet", "final": 0.1, "hours": 0.5}},
+    "one board": {"topology": "one", "board": "rpi5", "mode": "s3"},
     "start with alignment": {"mode": "s5", "alignment": True},
     "own segments": {"mode": "custom", "total_s": 12.5, "segments": [{"s": 2, "speed": -90, "load": 30, "kind": "table", "ramp_s": 0.5}, {"s": 0.5, "speed": 0, "load": -5, "kind": "constant"}]},
 }
@@ -61,17 +62,14 @@ def test_every_part_of_the_scene_names_a_file_and_every_cable_a_known_part():
             assert len(p) == 3 if isinstance(p, list) else p["at"].split(".")[0] in s["models"]
 
 
-def test_every_board_has_a_place_a_route_for_its_cables_and_what_it_needs():
+def test_there_is_one_place_for_the_board_and_a_route_for_each():
     s = adapter.scene()
-    boards = {k: b for k, b in s["boards"].items() if k != "main"}
-    assert list(boards) == ["c2000", "esp32s3", "rpi5"] and [b["needs"] for b in boards.values()] == ["T1", "T2", "T3"]
-    assert len({tuple(b["place"]) for b in boards.values()} | {tuple(s["boards"]["main"])}) == 4
+    assert list(s["boards"]) == ["main", "c2000", "esp32s3", "rpi5"] == ["main", *runner.BOARDS]
     moving = {n: c["routes"] for n, c in s["cables"].items() if "routes" in c}
-    assert set(moving) == {"control", "link_c2000_esp32", "link_esp32_rpi"}
-    for routes in moving.values():
-        assert "other" in routes or set(routes) == set(boards)
-        assert len({len(r) for r in routes.values()}) == 1                     # a cable goes from one route to another point by point
-        assert all(isinstance(r[0], dict) and isinstance(r[-1], dict) for r in routes.values())     # both ends on a connector
+    assert set(moving) == {"control"} and set(moving["control"]) == set(runner.BOARDS)          # no cable between boards: there is one
+    for board, r in moving["control"].items():
+        assert r[0]["at"].startswith("drive.") and r[-1]["at"].startswith(f"{board}.")
+    assert adapter.data()["setup"]["topology"] == "one" and "topology" not in (scene._DIR / "bench.html").read_text(encoding="utf-8")
 
 
 def test_the_data_of_the_page_covers_every_mode_fault_event_and_trip():
@@ -93,6 +91,8 @@ def test_the_page_says_what_is_simulated_assumed_and_not_measured():
     assert "Not modelled" in js and "uncalibrated" in js and "Rigid shaft, derived" in js and "not a life prediction" in js
     assert all(b["timing"] == "not measured on the board" for b in d["boards"].values())
     assert d["boards"]["c2000"]["fixed"] == "Same C sources as the board. Compiled here for this computer, not running on the board."
+    assert all("not running on the board" in b["fixed"] and b["firmware"].startswith("Today ") and "simulation" in b["firmware"] or "emulator" in b["firmware"] for b in d["boards"].values())
+    assert "is assumed: not measured on this board" in js and "not a vibration level: vibration is not modelled" in js      # one board for everything, and the third map
     assert d["suggestion"] == "AI SUGGESTION — REQUIRES VERIFICATION"
     words = re.sub(r"aria-live|data-live[-\w]*|dataset\.live|live_k", "", html) + json.dumps({k: d[k] for k in ("note", "motor_note", "resistor_note", "event_text", "modes", "ageing", "boards")})
     assert not re.search(r"\blive\b|real[- ]time|production ready|hardware verified", words, re.I)
@@ -118,12 +118,12 @@ def test_a_saved_run_is_checked_before_anything_uses_it():
 
 def test_the_examples_are_those_of_the_present_engine():
     runs = {r["name"]: r for r in report.examples()}
-    assert list(runs) == ["S5 with braking resistor", "Open phase at full load", "Link lost while running"]
+    assert list(runs) == ["S5 with braking resistor", "Open phase at full load", "Current sensor with an offset"]
     for r in runs.values():
         assert r["engine_sha256"] == engine.sources_sha256(), "run scripts/build_testbench_examples.py"
         assert runner.reproduce(r)["status"] == ("reproduced on this computer" if engine.available()[0] else "not checked here")
     assert runs["S5 with braking resistor"]["summary"]["energy_j"]["resistor"] > 1000 and not runs["S5 with braking resistor"]["summary"]["trips"]
-    assert runs["Open phase at full load"]["summary"]["trips"] == ["open_phase"] and runs["Link lost while running"]["summary"]["trips"] == ["link_loss"]
+    assert runs["Open phase at full load"]["summary"]["trips"] == ["open_phase"] and not runs["Current sensor with an offset"]["summary"]["trips"]
 
 
 def test_a_changed_run_is_not_reproduced():
@@ -135,7 +135,7 @@ def test_a_changed_run_is_not_reproduced():
 
 def test_the_report_says_what_was_assumed_and_what_is_not_modelled():
     text = report.markdown(report.examples()[2], "Test", "not checked")
-    for words in ("**SIMULATED.**", "uncalibrated", "What is assumed", "What is not modelled", "vibration", "link cut", "trip: link loss", "AI SUGGESTION — REQUIRES VERIFICATION", "nothing is certified", "Repetition: not checked"):
+    for words in ("**SIMULATED.**", "uncalibrated", "What is assumed", "What is not modelled", "vibration", "fault injected", "TI C2000 alone", "is assumed, not measured", "AI SUGGESTION — REQUIRES VERIFICATION", "nothing is certified", "Repetition: not checked"):
         assert words in text, words
 
 

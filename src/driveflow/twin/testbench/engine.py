@@ -39,7 +39,7 @@ AGEING = ("none", "phase_resistance", "magnet", "current_offset")
 COMMANDS = {"power": 1, "run": 2, "stop": 3, "estop": 4, "rearm": 5, "setpoint": 6, "load": 7, "fault": 8, "resistor": 9, "link": 10, "link_rpi": 11}
 PHASES = ("off", "precharge", "ready", "running", "stopping", "tripped", "estop", "aligning")
 ALIGN_REASONS = ("", *startup.REASONS[1:])
-TOPOLOGIES = {"T1": 1, "T2": 2, "T3": 3}
+TOPOLOGIES = {"T1": 1, "T2": 2, "T3": 3, "one": 4}          # one: a single board does everything
 D, F, I = ctypes.c_double, ctypes.c_float, ctypes.c_int32
 
 

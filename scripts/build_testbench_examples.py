@@ -14,9 +14,9 @@ from driveflow.twin.testbench import engine, report, runner
 
 #: name, what to look at, setup, commands after Run as (seconds, name, a, b, c), seconds more after the end
 RUNS = [
-    ("S5 with braking resistor", "Starts, works and brakes electrically every 20 s. The braking raises the bus and the resistor burns the energy.", {"mode": "s5", "total_s": 120.0, "topology": "T2", "seed": 1}, [], 2.0),
-    ("Open phase at full load", "Phase b opens after 6 s at 100 N·m. The protection of the C controller opens the output and the motor coasts.", {"mode": "s1", "total_s": 20.0, "topology": "T2", "seed": 2}, [(6.0, "fault", engine.FAULTS.index("open_phase"), 1.0, 1)], 3.0),
-    ("Link lost while running", "The cable between the C2000 and the ESP32-S3 is cut after 8 s. The C2000 brings the motor down with its own ramp.", {"mode": "s1", "total_s": 20.0, "topology": "T3", "seed": 3}, [(8.0, "link", 0)], 2.0),
+    ("S5 with braking resistor", "Starts, works and brakes electrically every 20 s. The braking raises the bus and the resistor burns the energy.", {"mode": "s5", "total_s": 120.0, "topology": "one", "seed": 1}, [], 2.0),
+    ("Open phase at full load", "Phase b opens after 6 s at 100 N·m. The protection of the C controller opens the output and the motor coasts.", {"mode": "s1", "total_s": 20.0, "topology": "one", "seed": 2}, [(6.0, "fault", engine.FAULTS.index("open_phase"), 1.0, 1)], 3.0),
+    ("Current sensor with an offset", "The sensor of phase a drifts 2 % of its range after 8 s. The torque pulsates: look at the map of the motor, Torque pulsation.", {"mode": "s1", "total_s": 20.0, "topology": "one", "seed": 3}, [(8.0, "fault", engine.FAULTS.index("current_offset"), 0.02, 0)], 2.0),
 ]
 
 

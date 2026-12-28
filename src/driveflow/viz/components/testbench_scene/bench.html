@@ -1,12 +1,11 @@
 <div class="tb" data-ready="0" data-mode="">
   <div class="tb-top">
     <div class="tb-stage">
-      <canvas class="tb-gl" role="img" aria-label="3D view of the simulated test bench: motor, torque meter, load machine, drive, boards, supply and screen. Every value is also text below."></canvas>
+      <canvas class="tb-gl" role="img" aria-label="3D view of the simulated test bench: motor, torque meter, load machine, drive, control board, supply and screen. Every value is also text below."></canvas>
       <img class="tb-still" alt="Still image of the simulated motor, its drive and the control board" hidden>
       <span class="tb-badge">SIMULATED</span>
       <span class="tb-pace" role="note"></span>
-      <div class="tb-board"><label>Board <select data-board disabled></select></label><p role="status"></p>
-        <div class="tb-ask" role="alertdialog" aria-label="A new run is needed" hidden><p></p><button type="button" data-ask="yes">Start the new run</button><button type="button" data-ask="no">Keep this run</button></div></div>
+      <div class="tb-board"><label>Board <select data-board disabled></select></label><p role="status"></p></div>
       <div class="tb-views" role="group" aria-label="Camera"></div>
       <section class="tb-tour" hidden aria-label="Guided tour"><p role="status"></p><div class="tb-row"><button type="button" data-tour="hold">Pause</button><button type="button" data-tour="next">Next</button><button type="button" data-tour="exit">Exit the tour</button><span></span></div></section>
       <p class="tb-msg" role="status">Loading the engine…</p>
@@ -31,15 +30,14 @@
       </div>
       <div class="tb-duration"><label>Length of the run (min) <input type="number" data-set="minutes" min="0.1" max="1440" step="any"></label></div>
       <details class="tb-custom"><summary>Your segments</summary><div class="tb-table"></div><button type="button" data-do="add-segment">Add a segment</button><p class="tb-hint tb-custom-warning" role="status"></p></details>
-      <details><summary>Faults and links</summary>
+      <details><summary>Faults</summary>
         <label class="tb-wide">Fault <select data-fault="kind"></select></label>
         <div class="tb-row"><label>Severity <input type="number" data-fault="severity" step="any"></label><label>Phase <select data-fault="phase"><option value="0">a</option><option value="1">b</option><option value="2">c</option></select></label></div>
         <p class="tb-hint tb-fault-text"></p>
         <div class="tb-row"><button type="button" data-do="inject">Inject the fault</button><button type="button" data-do="remove">Remove it</button></div>
-        <div class="tb-row"><button type="button" data-do="link" aria-pressed="false">Cut C2000 ↔ ESP32-S3</button><button type="button" data-do="link_rpi" aria-pressed="false">Cut ESP32-S3 ↔ Pi 5</button><button type="button" data-do="resistor" aria-pressed="false">Disconnect the resistor</button></div>
+        <div class="tb-row"><button type="button" data-do="resistor" aria-pressed="false">Disconnect the resistor</button></div>
       </details>
       <details class="tb-setup"><summary>Set-up of the run</summary>
-        <label class="tb-wide">Boards <select data-set="topology"></select></label>
         <label class="tb-wide">Control <select data-set="control"><option value="speed">Speed</option><option value="torque">Torque (Manual and Custom modes)</option></select></label>
         <label class="tb-wide">Supply <select data-set="bus"><option value="one_quadrant">Capacitor; the source absorbs nothing</option><option value="stiff">Ideal; it absorbs everything</option></select></label>
         <label class="tb-check"><input type="checkbox" data-set="resistor"> Braking resistor (assumed values)</label>
@@ -55,6 +53,17 @@
       <p class="tb-hint tb-saved" role="status"></p>
     </div>
   </div>
+  <section class="tb-map" aria-label="Map of the motor">
+    <div class="tb-map-view"><canvas class="tb-map-gl" role="img" aria-label="The simulated motor cut open and painted with the chosen quantity. Its values are beside it as text."></canvas><p class="tb-map-none" hidden>The picture of the map needs 3D graphics. Its values are here.</p><span class="tb-badge">SIMULATED</span></div>
+    <div class="tb-map-side">
+      <div class="tb-map-choice tb-row" role="group" aria-label="What the map of the motor shows"><b>Motor map</b></div>
+      <p class="tb-map-now"></p>
+      <p class="tb-map-scale"><b></b><i aria-hidden="true"></i><b></b></p>
+      <p class="tb-key"><i class="tb-stripes" aria-hidden="true"></i><span class="tb-map-grey"></span></p>
+      <p class="tb-map-part"></p>
+      <p class="tb-hint tb-map-text"></p>
+    </div>
+  </section>
   <div class="tb-time" role="group" aria-label="Time of the simulation">
     <button type="button" data-do="play">Pause</button><button type="button" data-do="step" title="One period of the controller: 100 µs">Step 100 µs</button>
     <span class="tb-rates" role="group" aria-label="Speed of the clock"></span>

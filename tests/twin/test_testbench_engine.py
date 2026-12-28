@@ -288,6 +288,39 @@ def test_the_boards_follow_the_software_in_the_loop_of_python(topology, monkeypa
 
 
 @needs_gcc
+def test_one_board_does_the_work_of_two_without_a_link():
+    """The set-up of the page: the ramp and the detector on the chip of the control."""
+    one, two = turning(noise=True, topology="one"), turning(noise=True, topology="T2")
+    for b in (one, two):
+        b.run(6.0)
+    r, w = one.read(), two.read()
+    assert not any(r[k] for k in ("down_sent", "up_sent", "rpi_sent", "runs_rpi")) and w["up_sent"] > 0
+    assert r["runs_reference"] == w["runs_reference"] and r["runs_detector"] == w["runs_detector"] and r["windows_scored"] > 10 and not one.trips()
+    assert r["omega"] == pytest.approx(w["omega"], abs=0.2) and r["reference"] == w["reference"]
+    one.command("link", 0)                                                     # there is no cable to cut
+    one.run(1.0)
+    assert not one.trips() and one.phase == "running"
+
+
+@needs_gcc
+def test_the_reference_of_one_board_has_the_same_ramp():
+    b = engine.Bench(engine.configure(PROFILE, ART, topology="one", noise=False))
+    b.command("power", 1)
+    b.run(1.5)
+    b.command("run")
+    b.command("setpoint", 100.0)
+    b.run(0.1)
+    assert b.read()["reference"] == pytest.approx(50.0, abs=0.6)               # 0.5 rad/s in each millisecond
+
+
+@needs_gcc
+def test_the_board_chosen_does_not_change_a_number():
+    assert len({engine.config_bytes(runner.configure(runner.setup(topology="one", board=x))) for x in runner.BOARDS}) == 1
+    with pytest.raises(runner.SetupError):
+        runner.setup(topology="one", board="fpga")
+
+
+@needs_gcc
 def test_the_controller_counts_only_the_periods_it_ran():
     b = engine.Bench(engine.configure(PROFILE, ART))
     b.command("power", 1)

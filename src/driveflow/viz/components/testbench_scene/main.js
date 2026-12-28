@@ -6,6 +6,7 @@ import { RATES, createControls } from "./controls.js";
 import { clock, createTimeline } from "./timeline.js";
 import { createCards } from "./cards.js";
 import { createTour } from "./tour.js";
+import { createMap, torqueAround } from "./map.js";
 const benches = new WeakMap();
 const VIEW_OF = { motor: "motor", shaft: "shaft", torque: "shaft", load: "load", drive: "drive", screen: "screen", encoder: "motor", accelerometer: "motor" };
 const HINT = ["Everything is off. Power on charges the bus.", "The bus is charging.", "The bus is charged. Run starts the motor.", "The motor follows its reference.", "Controlled stop: the motor brakes and then the output opens.", "A protection opened the output. Rearm, and then Run.", "Emergency stop: the output is open and the motor coasts. Rearm, and then Run.", "Looking for the angle: two fields 90° apart, and a slow turn until the index. A study, not in the firmware."];
@@ -29,7 +30,7 @@ function createBench(root, component) {
       if (!S.playing && ["power", "run", "stop", "rearm", "estop"].includes(name)) play(true);
     },
     fresh: () => S.ready && !S.powered && !S.opened,
-    restart() { S.opened = null; restart(); },
+    restart() { S.opened = null; controls.single(); restart(); },
     rate(r) { S.rate = r; send("rate", { rate: r }); controls.pressed("rate", r); if (S.review) play(true); pace(); },
     play() { play(!S.playing); },
     step() { play(false); S.stepped = true; send("step", { n: 1 }); },
@@ -45,10 +46,11 @@ function createBench(root, component) {
   const timeline = createTimeline(root, getComputedStyle(root), { events: data.event_text, align: data.align_reasons, trips, faults: Object.fromEntries(data.faults.map((f) => [f.code, f.name])), segment: (i) => { const s = controls.setup().segments[i]; return s ? `${i + 1} (${s.name})` : i + 1; }, refused: (id, p) => `${Object.keys(data.commands).find((k) => data.commands[k] === id)} while ${PHASE_TEXT[p] ? PHASE_TEXT[p].toLowerCase() : p}` },
     (t) => { S.review = true; S.playing = false; $('[data-do="play"]').textContent = "Play"; send("seek", { k: Math.round(t * 1e4) }); pace(); });
 
+  const map = createMap(root, data);
   const tour = createTour(root, {
     view: act.view, rate: act.rate, present: act.present, press: act.command, untouched: act.fresh, loaded: () => Math.abs(S.v.torque) > 40, pause: (on) => play(!on),
-    fresh(mode) { S.opened = null; controls.open({ ...data.setup, topology: "T3", mode, total_s: data.modes[mode].total_s, segments: data.modes[mode].segments }); restart(); },
-    board,
+    fresh(mode) { S.opened = null; controls.open({ ...data.setup, board: S.board, mode, total_s: data.modes[mode].total_s, segments: data.modes[mode].segments }); restart(); },
+    board, map: (name) => map.choose(name),
     card(id) { if (id) cards.open(id, S.v); else cards.close(); },
     trip() { const e = timeline.events().filter((x) => x.event === "trip").pop(); if (e) { timeline.at(e.t_s); act.zoom(); } },
   }, () => S.v || {});
@@ -57,21 +59,16 @@ function createBench(root, component) {
     send("reset", { config: configBytes(base, data.fields, controls.setup(), data.tables) }); timeline.clear(); Object.assign(S, { phase: -1, overview: null, review: false, turns: 0, powered: false });
     controls.applied(); $(".tb-saved").textContent = ""; $(".tb-where").textContent = ""; send("rate", { rate: S.rate }); play(true);
   }
-  // ---------------------------------------------------------------- the board in the main place. It changes what is seen, never the run
-  const BOARDS = Object.fromEntries(Object.entries(data.scene.boards).filter(([, b]) => b.title)), chooser = $("[data-board]"), ask_box = $(".tb-ask"), rank = (t) => Number(t[1]), included = (id) => rank(S.setup().topology) >= rank(BOARDS[id].needs);
+  // ---------------------------------------------------------------- the board: the only controller of the bench. The three run the same C, so the run goes on
+  const BOARDS = Object.fromEntries(Object.entries(data.scene.boards).filter(([, b]) => b.title)), chooser = $("[data-board]"), linked = (v) => v.topology === data.tables.topologies.T2 || v.topology === data.tables.topologies.T3;
   chooser.append(...Object.entries(BOARDS).map(([id, b]) => { const o = document.createElement("option"); o.value = id; o.textContent = b.title; return o; }));
-  function showBoard(id, note = "") { S.board = id; chooser.value = id; root.dataset.mainBoard = id; ask_box.hidden = true; $(".tb-board > p").textContent = `${id === "c2000" ? "" : `The C2000 still runs the current loop. This board: ${BOARDS[id].task}.`}${note ? ` ${note}` : ""}`; if (S.world) S.world.choose(id); }
-  function board(id) {
-    if (!BOARDS[id] || !S.ready) return;
-    if (included(id)) { showBoard(id); act.view("board"); if (S.v) cards.open(id, S.v); return; }
-    if (act.fresh()) return withBoards(id);                       // nothing was started: there is nothing to lose
-    S.asked = id; chooser.value = S.board; ask_box.querySelector("p").textContent = `The ${BOARDS[id].title} needs the set-up ${data.topology_text[BOARDS[id].needs]}, and that is a new run. The present run is lost unless you save it first.`; ask_box.hidden = false; ask_box.querySelector("button").focus({ preventScroll: true });
+  function showBoard(id) {
+    const old = S.setup().topology !== "one"; S.board = id; chooser.value = id; chooser.disabled = old || !S.ready; root.dataset.mainBoard = id;
+    $(".tb-board > p").textContent = old ? `Saved run with ${data.topology_text[S.setup().topology]}. Only its C2000 is drawn. A new run has one board.` : "The only controller: ramp, control, protections and detector.";
+    controls.board(id); if (S.applied) S.applied.board = id; if (S.world) S.world.choose(id);
   }
-  function withBoards(id) { controls.topology(BOARDS[id].needs); S.opened = null; restart(); showBoard(id, `New run with ${data.topology_text[BOARDS[id].needs].slice(0, 2)}.`); act.view("board"); if (S.v) cards.open(id, S.v); }
-  function checkBoard() { ask_box.hidden = true; if (included(S.board)) return; const was = S.board; showBoard("c2000", `The set-up has no ${BOARDS[was].title}.`); if (cards.shown() === was) cards.open("c2000", S.v); if (S.world) S.world.fit(); }
+  function board(id) { if (!BOARDS[id] || !S.ready || (S.setup().topology !== "one" && id !== S.board)) return; showBoard(id); act.view("board"); if (S.v) cards.open(id, S.v); }
   chooser.addEventListener("change", () => board(chooser.value));
-  ask_box.querySelector('[data-ask="yes"]').addEventListener("click", () => { withBoards(S.asked); chooser.focus({ preventScroll: true }); });
-  ask_box.querySelector('[data-ask="no"]').addEventListener("click", () => { ask_box.hidden = true; chooser.focus({ preventScroll: true }); });
   function insets() {                                            // the part of the picture that the texts leave free, in pixels
     const stage = $(".tb-stage").getBoundingClientRect(), under = (s) => { const e = $(s), r = e.getBoundingClientRect(); return r.height ? r : null; }, top = under(".tb-board"), views = under(".tb-tour") || under(".tb-views"), card = under(".tb-card");
     const below = card && card.width > 0.8 * stage.width, low = Math.min(views ? views.top : stage.bottom, below ? card.top : stage.bottom);      // on a narrow screen the card is under the board
@@ -95,9 +92,9 @@ function createBench(root, component) {
     else if (m.type === "frame") {
       S.waiting = false; S.frame = m; S.review = m.review;
       const v = {}; S.names.forEach((n, i) => { v[n] = m.v[i]; });
-      Object.assign(v, { current: Math.hypot(v.i_d, v.i_q), source_a: v.v_dc > 1 ? v.p_motor / v.v_dc : 0, topology: Number(S.setup().topology[1]), bus_kind: S.setup().bus, trend: m.trend });
+      Object.assign(v, { current: Math.hypot(v.i_d, v.i_q), source_a: v.v_dc > 1 ? v.p_motor / v.v_dc : 0, topology: data.tables.topologies[S.setup().topology], board: S.board, bus_kind: S.setup().bus, trend: m.trend });
       if (m.overview) S.overview = { ...m.overview, signals: S.signals };
-      S.v = v; timeline.add(m.events); if (m.overview) timeline.set(S.overview, m.live_k * 1e-4);
+      S.v = v; map.values(v, m.pulse); timeline.add(m.events); if (m.overview) timeline.set(S.overview, m.live_k * 1e-4);
       if (m.review) timeline.at(m.k * 1e-4);
       if (v.phase !== S.phase && !m.review) { S.phase = v.phase; controls.phase(v.phase); }
     }
@@ -108,9 +105,9 @@ function createBench(root, component) {
     else if (m.type === "error") { S.error = m.message; root.dataset.error = m.message; say(`The engine could not run: ${m.message}`); }
   }
   S.setup = () => S.applied || (S.applied = controls.setup());
-  const applied = controls.applied; controls.applied = () => { S.applied = controls.setup(); applied(); checkBoard(); };
+  const applied = controls.applied; controls.applied = () => { S.applied = controls.setup(); applied(); showBoard(S.board); };
   function open(load) {                                         // a saved run: its set-up, and its commands computed again
-    S.opened = S.lastLoad = load.id; S.opening = load; root.dataset.loaded = ""; timeline.clear(); controls.open(load.setup); S.applied = controls.setup(); checkBoard(); S.overview = null; S.phase = -1; S.review = false;
+    S.opened = S.lastLoad = load.id; S.opening = load; root.dataset.loaded = ""; timeline.clear(); controls.open({ board: "c2000", ...load.setup }); S.applied = controls.setup(); showBoard(S.applied.topology === "one" ? S.applied.board : "c2000"); if (cards.shown() && BOARDS[cards.shown()]) cards.open(S.board, S.v); S.overview = null; S.phase = -1; S.review = false;
     send("load", { config: configBytes(base, data.fields, S.applied, data.tables), commands: load.commands, periods: load.periods });
   }
 
@@ -123,7 +120,7 @@ function createBench(root, component) {
     const list = $(".tb-values");
     if (list.children.length !== rows.length) list.replaceChildren(...rows.map(() => { const d = document.createElement("div"); d.append(document.createElement("dt"), document.createElement("dd")); return d; }));
     rows.forEach(([k, x], i) => { const d = list.children[i]; if (d.children[0].textContent !== k) d.children[0].textContent = k; if (d.children[1].textContent !== x) d.children[1].textContent = x; });
-    const state = $(".tb-state"), title = PHASE_TEXT[v.phase], lost = v.topology > 1 && v.phase >= 3 && v.phase <= 5 && (v.trips & data.link_loss), hint = lost ? "The link was lost: the C2000 brought the motor down by itself." : v.phase === 5 ? `${HINT[5]} Cause: ${trips(v.first_trip || v.trips).join(", ")}.` : v.phase === 2 && v.align_reason ? `The angle was not found: ${data.align_reasons[v.align_reason]}. The output is open; Run tries again.` : HINT[v.phase];
+    const state = $(".tb-state"), title = PHASE_TEXT[v.phase], lost = linked(v) && v.phase >= 3 && v.phase <= 5 && (v.trips & data.link_loss), hint = lost ? "The link was lost: the C2000 brought the motor down by itself." : v.phase === 5 ? `${HINT[5]} Cause: ${trips(v.first_trip || v.trips).join(", ")}.` : v.phase === 2 && v.align_reason ? `The angle was not found: ${data.align_reasons[v.align_reason]}. The output is open; Run tries again.` : HINT[v.phase];
     if (state.children[0].textContent !== title) state.children[0].textContent = title; if (state.children[1].textContent !== hint) state.children[1].textContent = hint;
     root.dataset.values = JSON.stringify({ k: v.k, phase: v.phase, omega: v.omega, turns: v.turns, rows: Object.fromEntries(rows), screens: S.screens ? S.screens.shown : null, angle: S.world ? S.world.angle() : null, card: $(".tb-card").hidden ? "" : $(".tb-card-body").innerText });
     if (S.review) $(".tb-where").textContent = `Shown: ${clock(v.t)} of ${clock(S.frame.live_k * 1e-4)}`;
@@ -146,7 +143,8 @@ function createBench(root, component) {
     const slow = !S.playing || (S.rate > 0 && S.rate < 1);
     if (slow) S.turns = v.turns; else if (!reduced) S.turns += (v.omega / 40) * dt * 0.35;   // from 1× on a slower turn is shown, and the scene says so
     const visible = S.world && $(".tb-gl").offsetParent !== null, text = now - S.lastText > 90;
-    if (visible && now - S.lastScene >= S.every) { S.lastScene = now; S.world.apply(v, { turns: S.turns, blur: slow || reduced ? 0 : Math.min(0.32, Math.abs(v.omega) / 700), guard: S.look.guard, xray: S.look.xray, linkLost: v.topology > 1 && !(v.link_up > 0.5) }); if (text || S.every) S.screens.draw(v, S.frame.scope, S.overview); S.world.render(); speed(now); }
+    if (visible && now - S.lastScene >= S.every) { S.lastScene = now; S.world.apply(v, { turns: S.turns, blur: slow || reduced ? 0 : Math.min(0.32, Math.abs(v.omega) / 700), guard: S.look.guard, xray: S.look.xray, linkLost: linked(v) && !(v.link_up > 0.5) }); if (text || S.every) S.screens.draw(v, S.frame.scope, S.overview); S.world.render(); speed(now); }
+    if (visible) map.draw(now, S.world.angle());
     if (text) texts(now);
   }
   // without a graphics card a picture can take a second: the numbers and the controls do not wait for it
@@ -160,7 +158,7 @@ function createBench(root, component) {
   }
   async function start3d() {
     const canvas = $(".tb-gl"); let gl = null; try { gl = document.createElement("canvas").getContext("webgl2"); } catch { /* no WebGL */ }
-    const still = (why) => { S.still = why; canvas.hidden = true; const i = $(".tb-still"); i.hidden = false; if (data.still) i.src = data.still; for (const b of root.querySelectorAll("[data-view], [data-do=xray], [data-do=guard], [data-quality]")) b.disabled = true; root.dataset.mode = "still"; root.dataset.ready = "1"; say(why); };
+    const still = (why) => { S.still = why; map.still(); canvas.hidden = true; const i = $(".tb-still"); i.hidden = false; if (data.still) i.src = data.still; for (const b of root.querySelectorAll("[data-view], [data-do=xray], [data-do=guard], [data-quality]")) b.disabled = true; root.dataset.mode = "still"; root.dataset.ready = "1"; say(why); };
     if (!gl || !data.three) return still("This browser cannot show the 3D scene. The bench works the same: its controls and values are here.");
     const named = gl.getExtension("WEBGL_debug_renderer_info"), gpu = String(named ? gl.getParameter(named.UNMASKED_RENDERER_WEBGL) : ""), software = /SwiftShader|llvmpipe|softpipe|Basic Render|Software/i.test(gpu);   // NVIDIA on OpenGL loses objects in some frames with the smoothing of the browser (S-31): there it is drawn at twice the size
     const lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
@@ -168,7 +166,7 @@ function createBench(root, component) {
       say("Loading the 3D models…");
       const T = await import(new URL(data.three, document.baseURI).href), w = await buildWorld(T, canvas, $(".tb-stage"), data, (n, all) => say(`Loading the 3D models… ${n} of ${all}`), reduced, software, insets, /NVIDIA/i.test(gpu) && /OpenGL/i.test(gpu));
       if (S.dead) return w.dispose();
-      S.screens = createScreens(w, trips); S.world = w; w.choose(S.board, true); S.every = software ? 200 : 0;          // no graphics card: low quality and five pictures per second from the start
+      S.screens = createScreens(w, trips); S.world = w; w.choose(S.board, true); map.build(T, w.motor(), w.axis, software, /NVIDIA/i.test(gpu) && /OpenGL/i.test(gpu)); S.every = software ? 200 : 0;          // no graphics card: low quality and five pictures per second from the start
       if (software) { w.quality(true); w.coarse(); $("[data-quality] option").textContent = "Automatic (now low)"; }
       root.dataset.mode = "3d"; root.dataset.gpu = w.info(); controls.pressed("view", "bench");
       let down = null; canvas.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
@@ -185,7 +183,7 @@ function createBench(root, component) {
     if (cards.has(id)) cards.open(id, S.v);
   }
   $(".tb-note").textContent = data.note; $(".tb-h0").textContent = `${data.scene.heat.housing[0]} °C`; $(".tb-h1").textContent = `${data.scene.heat.housing[1]} °C`;
-  root.__bench = { S, act, press, board, open, root, get world() { return S.world; } };                                  // for the browser tests
+  root.__bench = { S, act, press, board, open, root, map, torqueAround, get world() { return S.world; } };                                  // for the browser tests
 
   (async () => {
     try { const wasm = await (await fetch(data.wasm)).arrayBuffer(); send("init", { wasm, config: configBytes(base, data.fields, controls.setup(), data.tables).buffer, layout: data.layout }, [wasm]); }
@@ -194,7 +192,7 @@ function createBench(root, component) {
   start3d();
   return {
     update(next) { if (next.load && next.load.id !== S.lastLoad && S.ready) open(next.load); },
-    dispose() { S.dead = true; clearInterval(clockwork); if (S.raf) cancelAnimationFrame(S.raf); engine.stop(); timeline.dispose(); if (S.world) S.world.dispose(); },
+    dispose() { S.dead = true; clearInterval(clockwork); if (S.raf) cancelAnimationFrame(S.raf); engine.stop(); timeline.dispose(); map.dispose(); if (S.world) S.world.dispose(); },
   };
 }
 

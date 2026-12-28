@@ -65,6 +65,16 @@ export function makeHost(post) {
     for (let i = 0; i < m; i++) { const row = ((end - 1 - (m - 1 - i) * step) & (HISTORY - 1)) * signals.length; for (let c = 0; c < 4; c++) out[4 * i + c] = ring[row + cols[c]]; }
     return { samples: out, n: m, step_s: step * PERIOD };
   }
+  function pulse() {                                            // peak to peak of the two torques in the last 0.1 s, without their straight trend
+    const ring = new Float32Array(memory.buffer, at(S.review ? 2 : 1), HISTORY * signals.length), end = k(), n = Math.min(1000, end);
+    return ["torque", "torque_shaft"].map((name) => {
+      if (n < 3) return 0;
+      const c = signals.indexOf(name), y = (i) => ring[((end - n + i) & (HISTORY - 1)) * signals.length + c], mid = (n - 1) / 2; let mean = 0, slope = 0, lo = Infinity, hi = -Infinity;
+      for (let i = 0; i < n; i++) { mean += y(i) / n; slope += ((i - mid) * y(i) * 12) / (n * (n * n - 1)); }
+      for (let i = 0; i < n; i++) { const r = y(i) - mean - slope * (i - mid); lo = Math.min(lo, r); hi = Math.max(hi, r); }
+      return hi - lo;
+    });
+  }
   function overview(columns) {                                  // lowest, highest and mean of every signal, in at most `columns` stretches
     const bins = count(0), size = count(1), join = Math.max(1, Math.ceil(bins / columns)), n = Math.floor(bins / join), ns = signals.length, b = new Float32Array(memory.buffer, at(3), 3 * ns * bins), out = new Float32Array(3 * ns * n);
     for (let i = 0; i < n; i++) for (let s = 0; s < ns; s++) {
@@ -99,7 +109,7 @@ export function makeHost(post) {
       go();
     },
     frame(m) {
-      const s = scope(m.scope_s || 0.04, m.samples || 400), v = values(), r = { type: "frame", v, scope: s, events: newEvents(), k: k(), live_k: count(7), running: S.running, review: S.review, achieved: S.achieved, trend: x.tb_trend(sim, S.review ? 1 : 0) }, move = [v.buffer, s.samples.buffer];
+      const s = scope(m.scope_s || 0.04, m.samples || 400), v = values(), r = { type: "frame", v, scope: s, pulse: pulse(), events: newEvents(), k: k(), live_k: count(7), running: S.running, review: S.review, achieved: S.achieved, trend: x.tb_trend(sim, S.review ? 1 : 0) }, move = [v.buffer, s.samples.buffer];
       if (m.columns) { r.overview = overview(m.columns); move.push(r.overview.data.buffer); }
       post(r, move);
     },

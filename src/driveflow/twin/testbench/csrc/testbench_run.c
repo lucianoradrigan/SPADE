@@ -638,7 +638,7 @@ static double angle_used(const tb_state_t *s)
     X(windows_over, BOARD(windows_over)) X(ctrl_count, s->ctrl.count)          \
     X(runs_ctrl, s->runs_ctrl)                                                                                    \
     X(theta_used, angle_used(s)) X(angle_known, s->align.known)             \
-    X(align_stage, s->align.stage) X(align_reason, s->align.reason)
+    X(align_stage, s->align.stage) X(align_reason, s->align.reason) X(psi, p->psi)
 
 TB_API(tb_read) int32_t tb_read(tb_sim_t *m, int32_t review, double *out)
 {
