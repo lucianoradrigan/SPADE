@@ -44,6 +44,7 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 ## Fixed
 
 - **S-31:** in the test bench, with an NVIDIA card and Chrome's OpenGL mode, some frames lost whole objects.
+- **S-32:** a saved run could be called different when another library had changed the rounding mode of the processor.
 - **S-26:** the reference integration with `ScipySolveIvpSolver` (`RK45`, `DOP853`) was less accurate than its tolerance
   suggests (up to 3.4e-5 NRMS). It now returns a new array from each call. GEM 3.0.3 has the same defect, so these two
   solvers no longer follow GEM bit by bit. No default uses them.

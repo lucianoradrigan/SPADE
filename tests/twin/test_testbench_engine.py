@@ -1,6 +1,8 @@
 """W1 (2026-12-27): the C engine of the test bench: parity with TwinPlant, energy, loads, faults, resistor, stop button."""
 
 import ctypes
+import platform
+import subprocess
 
 import numpy as np
 import pytest
@@ -12,7 +14,7 @@ from driveflow.twin.export import artifact
 from driveflow.twin.plant import thermal
 from driveflow.twin.plant.faults import Fault
 from driveflow.twin.plant.twin_plant import PERIOD_S, TwinOptions, TwinPlant
-from driveflow.twin.testbench import engine, runner
+from driveflow.twin.testbench import engine, report, runner
 
 pytestmark = pytest.mark.control
 needs_gcc = pytest.mark.skipif(not engine.available()[0], reason=f"C engine not built: {engine.available()[1]}")
@@ -242,6 +244,23 @@ def test_the_same_commands_and_seed_repeat_the_run_bit_by_bit():
         again.schedule(*c)
     again.run_periods(b.k)
     assert again.hash() == b.hash() and again.state() == b.state() and again.events() == b.events()
+
+
+@needs_gcc
+@pytest.mark.skipif(platform.machine() not in ("x86_64", "AMD64"), reason="sets a register of x86")
+def test_a_library_that_rounds_small_numbers_to_zero_does_not_change_the_bits(tmp_path):
+    """Finding S-32: seen first in the CI, where another library had left the processor in that mode."""
+    source, so = tmp_path / "mode.c", tmp_path / "mode.so"
+    source.write_text("unsigned get(void) { return __builtin_ia32_stmxcsr(); }\nvoid set(unsigned v) { __builtin_ia32_ldmxcsr(v); }\n", encoding="utf-8")
+    subprocess.run(["gcc", "-shared", "-fPIC", "-o", str(so), str(source)], check=True)
+    mode, run = ctypes.CDLL(str(so)), report.examples()[1]                      # the open phase: its currents fade down to very small numbers
+    before = mode.get()
+    try:
+        mode.set(before | 0x8040)
+        status, after = runner.reproduce(run)["status"], mode.get()
+    finally:
+        mode.set(before)
+    assert status == "reproduced on this computer" and after & 0x8040 == 0x8040  # and it gives back the mode it found
 
 
 @needs_gcc
