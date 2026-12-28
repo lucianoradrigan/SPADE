@@ -1,0 +1,160 @@
+{
+ "command": "PYTHONPATH=src:. python experiments/gui_pmsm_points.py --url <SPADE>",
+ "date": "2026-12-28",
+ "before (dev 1487f6b)": {
+  "card": {
+   "webgl": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2, OpenGL ES 3.2)",
+   "pixels": [
+    2459,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "without_points": 5,
+   "seconds_to_the_plot": [
+    20.9,
+    13.7,
+    7.8,
+    7.5,
+    7.8,
+    10.0
+   ],
+   "traces": [
+    [
+     "scatter",
+     200
+    ],
+    [
+     "scatter",
+     400
+    ],
+    [
+     "scattergl",
+     3600
+    ],
+    [
+     "scattergl",
+     3600
+    ]
+   ]
+  },
+  "no card": {
+   "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "pixels": [
+    2397,
+    2397,
+    2397,
+    2397,
+    2397,
+    2397
+   ],
+   "without_points": 0,
+   "seconds_to_the_plot": [
+    4.5,
+    4.4,
+    4.6,
+    4.6,
+    4.4,
+    4.4
+   ],
+   "traces": [
+    [
+     "scatter",
+     200
+    ],
+    [
+     "scatter",
+     400
+    ],
+    [
+     "scattergl",
+     3600
+    ],
+    [
+     "scattergl",
+     3600
+    ]
+   ]
+  }
+ },
+ "after": {
+  "card": {
+   "webgl": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2, OpenGL ES 3.2)",
+   "pixels": [
+    3143,
+    3143,
+    3143,
+    3143,
+    3143,
+    3143
+   ],
+   "without_points": 0,
+   "seconds_to_the_plot": [
+    18.8,
+    11.4,
+    11.2,
+    8.4,
+    9.4,
+    10.2
+   ],
+   "traces": [
+    [
+     "scatter",
+     200
+    ],
+    [
+     "scatter",
+     400
+    ],
+    [
+     "scatter",
+     3600
+    ],
+    [
+     "scatter",
+     3600
+    ]
+   ]
+  },
+  "no card": {
+   "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "pixels": [
+    2903,
+    2903,
+    2903,
+    2903,
+    2903,
+    2903
+   ],
+   "without_points": 0,
+   "seconds_to_the_plot": [
+    4.5,
+    4.6,
+    4.7,
+    4.7,
+    4.4,
+    4.4
+   ],
+   "traces": [
+    [
+     "scatter",
+     200
+    ],
+    [
+     "scatter",
+     400
+    ],
+    [
+     "scatter",
+     3600
+    ],
+    [
+     "scatter",
+     3600
+    ]
+   ]
+  }
+ }
+}
