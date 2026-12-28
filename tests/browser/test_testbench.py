@@ -439,8 +439,9 @@ def test_a_click_on_the_board_opens_its_card_and_twenty_changes_leave_nothing_be
     b.page.mouse.click(*b.page.evaluate("() => window.__tb.world.where('rpi5')"))
     b.page.locator(".tb-card").wait_for()
     shows(b, "rpi5")
-    for name in ("esp32s3", "c2000", "rpi5"):
+    for name in ("esp32s3", "c2000", "rpi5"):                                  # each one drawn once: what is counted is what a change leaves behind
         b.board(name)
+        b.scene()
     b.page.wait_for_timeout(800)
     first = b.scene()["memory"]
     for i in range(20):
