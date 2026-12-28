@@ -30,7 +30,4 @@ supervisor: {accel_rad_s2: 400.0, jerk_rad_s3: 8000.0, speed_max_rad_s: 314.0}
 detector:
   settle_s: 1.0                 # at the target this long before it learns the healthy reference (finding AI-N89)
   renew_after_c: 3.0            # a new healthy reference when the winding has moved this much since the last one
-  # It has no opinion outside the range where it was measured, nor with almost no torque: there it gives false alarms
-  # on a healthy machine (finding AI-N88). 30 A of i_q is about 10 N m.
-  speed_rad_s: [20.0, 280.0]
-  min_iq_a: 30.0
+  # the speeds and the current at which it gives an opinion are in ../detector_limits.yaml: one rule for the whole page

@@ -11,7 +11,7 @@ from functools import lru_cache
 import numpy as np
 import yaml
 
-from driveflow.twin import cbridge
+from driveflow.twin import cbridge, opinion
 from driveflow.twin.experiment import DEFAULT_SEVERITY, feasible_torque
 from driveflow.twin.export import artifact
 from driveflow.twin.plant.faults import KINDS, SYNTHETIC_LABEL
@@ -72,7 +72,7 @@ def _fixed(name: str) -> dict:
         "tables": {"v_dc": si["v_dc"], "topologies": engine.TOPOLOGIES, "load_types": engine.LOAD_TYPES, "ageing": list(engine.AGEING), "detector": bool(c.detector), "initial_angle": float(np.deg2rad(rig["encoder"]["initial_angle_deg_e"]))}, "align_reasons": list(engine.ALIGN_REASONS), "commands": engine.COMMANDS, "max_segments": engine.MAX_SEGMENTS,
         "setup": {**s, "mode": "manual", "segments": [], "total_s": 0.0}, "modes": listed, "ageing": ageing, "load_machine": rig["load_machine"], "load_types": engine.LOAD_TYPES, "envelope": [[float(w), feasible_torque(si, float(w)) - si["b_viscous"] * float(w)] for w in speeds],
         "faults": _faults(), "trips": {str(b): n for b, n in cbridge.TRIPS.items()}, "link_loss": next(b for b, n in cbridge.TRIPS.items() if n == "link_loss"), "limits": {"i_max_a": si["i_max"]},
-        "scene": scene(), "topology_text": TOPOLOGY_TEXT, "signals": SIGNALS, "event_text": EVENT_TEXT, "suggestion": SUGGESTION,
+        "scene": scene(), "topology_text": TOPOLOGY_TEXT, "signals": SIGNALS, "event_text": EVENT_TEXT, "suggestion": SUGGESTION, "detector": {"min_iq": opinion.limits()["min_iq_a"], "weak_below": opinion.limits()["weak_below_iq_a"], "speeds": opinion.limits()["speed_rad_s"], "low": opinion.LOW_CURRENT, "speed": opinion.out_of_range(), "weak": opinion.weak_text()},
         "artifact": f"{name} {a['manifest'].get('version', '')}".strip(), "code": {"speed_divider": int(c.ctrl.speed_divider), "regions": code_regions(text)},
         "motor_note": f"Profile {PROFILE}: {si['v_dc']:g} V, {si['i_max']:g} A at most. The thermal parameters are assumed: every temperature is uncalibrated. The model of the motor is illustrative.",
         "resistor_note": f"{res['resistance_ohm']:g} Ω, on at {res['turn_on'] * si['v_dc']:.0f} V and off at {res['turn_off'] * si['v_dc']:.0f} V: before the voltage at which the controller starts to brake less ({1.13 * si['v_dc']:.0f} V). All its values are assumed.",

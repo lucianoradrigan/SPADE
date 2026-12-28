@@ -1,0 +1,133 @@
+{
+ "label": "SIMULATED",
+ "engine_sha256": "93066bd2dc1c6f84b8c41807ad88c3a19fe02a0b3af26f2901fa0e0e1f537eb4",
+ "code": "30abd28",
+ "modes": {
+  "chosen by Chrome": {
+   "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2, OpenGL ES 3.2)",
+   "canvas_px": [
+    2232,
+    1240
+   ],
+   "low_quality": false,
+   "machine": {
+    "load_average_1min": 6.4833984375,
+    "cores": 12,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti, 0 %"
+   },
+   "fps": {
+    "c2000": {
+     "median": 59.880239520962,
+     "p5": 59.88023952095548,
+     "frames": 481
+    },
+    "esp32s3": {
+     "median": 59.88023952095548,
+     "p5": 59.88023952095548,
+     "frames": 481
+    },
+    "rpi5": {
+     "median": 59.880239520968516,
+     "p5": 59.88023952094243,
+     "frames": 481
+    },
+    "during 20 changes": {
+     "median": 59.880239520968516,
+     "p5": 59.88023952094243,
+     "frames": 1081
+    }
+   },
+   "memory": {
+    "before": {
+     "heap_mb": 43.812876,
+     "geometries": 273,
+     "textures": 33
+    },
+    "after": {
+     "heap_mb": 44.019608,
+     "geometries": 273,
+     "textures": 33
+    }
+   },
+   "console_errors": [],
+   "seconds": 51.1451,
+   "hash": "1c037ba8da6f84bf",
+   "hashes": {
+    "c2000": "1c037ba8da6f84bf",
+    "esp32s3": "1c037ba8da6f84bf",
+    "rpi5": "1c037ba8da6f84bf"
+   },
+   "native_same": true,
+   "missing": 0
+  },
+  "Vulkan": {
+   "renderer": "ANGLE (NVIDIA, Vulkan 1.4.329 (NVIDIA NVIDIA GeForce RTX 5060 Ti (0x00002D04)), NVIDIA)",
+   "canvas_px": [
+    1116,
+    620
+   ],
+   "low_quality": false,
+   "machine": {
+    "load_average_1min": 4.22900390625,
+    "cores": 12,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti, 9 %"
+   },
+   "fps": {
+    "c2000": {
+     "median": 59.880239520962,
+     "p5": 59.88023952095548,
+     "frames": 481
+    },
+    "esp32s3": {
+     "median": 59.88023952095548,
+     "p5": 59.88023952095548,
+     "frames": 481
+    },
+    "rpi5": {
+     "median": 59.880239520968516,
+     "p5": 59.88023952094243,
+     "frames": 481
+    },
+    "during 20 changes": {
+     "median": 59.880239520968516,
+     "p5": 59.88023952094243,
+     "frames": 1081
+    }
+   },
+   "memory": {
+    "before": {
+     "heap_mb": 36.704408,
+     "geometries": 273,
+     "textures": 33
+    },
+    "after": {
+     "heap_mb": 36.934808,
+     "geometries": 273,
+     "textures": 33
+    }
+   },
+   "console_errors": [],
+   "seconds": 51.1477,
+   "hash": "0ab9051775ee0564",
+   "hashes": {
+    "c2000": "0ab9051775ee0564",
+    "esp32s3": "0ab9051775ee0564",
+    "rpi5": "0ab9051775ee0564"
+   },
+   "native_same": true,
+   "missing": 0
+  }
+ },
+ "K14": {
+  "pass": true
+ },
+ "K15": {
+  "pass": true
+ },
+ "K16": {
+  "pass": true
+ },
+ "K17": {
+  "pass": true
+ }
+}

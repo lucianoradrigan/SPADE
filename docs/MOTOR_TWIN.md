@@ -111,7 +111,20 @@ An artifact is a folder with the numbers, the generated C tables, the profile an
 **Residual detector.** It compares the machine with its own healthy reference at a constant point, in windows of 100 ms. Its output is an *AI SUGGESTION — REQUIRES VERIFICATION* and never trips the drive. Without a healthy reference it says nothing. Results on 2,000 simulated episodes: [`mt7_f1.md`](audit/motor_twin/mt7_f1.md).
 
 - **What answers is a small network (1,584 MAC, float32 C)**, on the ESP32-S3 every 100 ms and on the PC. The C2000 runs only the accumulator. On the same windows C and Python differ by at most 1.9e-06 in the score and never in the alarm ([`t4_detector_net.md`](audit/motor_twin/t4_detector_net.md)).
-- **It meets F1 by a small margin.** Its weakest fault is the resistance asymmetry (+50 % in one phase): 92.3 % detected, with a 95 % interval of 86.7 to 95.6 %. The limit is 90 %, so the lower end is below it.
+- **It meets F1 by a small margin.** Its weakest fault is the resistance asymmetry (+50 % in one phase): 92.3 % detected, with a 95 % interval of 86.7 to 95.6 %. The limit is 90 %, so the lower end is below it. It is an average over all loads.
+- **It gives an opinion only from 10 A of i_q and from 20 to 280 rad/s** (AI-N88, [`detector_limits.yaml`](../configs/motor_twin/detector_limits.yaml)). Below that the page says *Not evaluated: current too low*. Between 10 and 30 A it warns that a resistance asymmetry or a gain error can be missed. By i_q ([`w9_detector_current.md`](audit/motor_twin/w9_detector_current.md)):
+
+  | % on simulated machines | 0–3 A | 3–6 A | 6–10 A | 10–15 A | 15–20 A | 20–30 A | > 30 A |
+  |---|---|---|---|---|---|---|---|
+  | False alarms, healthy windows | 26.3 | 12.6 | 4.7 | 1.8 | 0.8 | 0.3 | 0.0 |
+  | Open phase | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+  | Phase resistance asymmetry (+50 %) | 44 | 25 | 16 | 22 | 29 | 48 | 94 |
+  | Demagnetization (to 80 %) | 100 | 100 | 100 | 100 | 100 | 100 | 99 |
+  | Mechanical ripple | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+  | Current sensor gain (+10 %) | 48 | 56 | 65 | 78 | 81 | 86 | 99 |
+  | Current sensor offset | 100 | 100 | 100 | 100 | 100 | 99 | 99 |
+  | Encoder offset (10°) | 100 | 100 | 100 | 100 | 100 | 100 | 99 |
+
 - **The fixed thresholds are the backup.** They answer when the artifact has no network or when it gives no finite number. They do not meet F1: they find 50.7 % of those asymmetries.
 - Both were measured with the designed FOC and at a constant operating point.
 
@@ -183,11 +196,11 @@ Four gates and two verdicts. A check is `pass` only with evidence of that same a
   - **Operate it:** power on, run, stop, emergency stop, rearm, setpoint, load, faults, links. The red button and the keypad of the drive answer to a click; clicking a piece opens its card.
   - **Time:** 1:1000 to 60×, or as fast as the computer can; pause and single steps of 100 µs. Up to 1:10 the rotation is the simulated one; from 1× on it is shown slower and the scene says so.
   - **Timeline:** drag it to see any past instant; *Zoom here in slow motion* repeats the 0.2 s before it.
-  - **Boards:** each card has its tasks and how many times they ran, its messages, what it measures next to the true value, its support level, and "not measured on the board" until a board is measured.
+  - **Boards:** the selector *Board* over the scene, or a click on a board, brings that board to the main place of the panel with its own camera and card. The C2000 stays behind and connected: it always runs the current loop. It changes only the view, never the run; when the set-up lacks the board (the ESP32-S3 needs T2, the Raspberry Pi 5 needs T3) a new run starts, and a run in progress asks first. Each card has its tasks and how many times they ran, its messages, what it measures next to the true value, its support level, and "not measured on the board" until a board is measured.
   - **Saved runs:** repeat them in Python and compare the final state, open them again, download the report, or compare two in the tab Compare. Three examples come with SPADE.
   - **Without WebGL** there is a still image and everything else works. Without a graphics card the picture is light and slow; the numbers are not.
-- **Guided tour (60 s):** a button presses the same controls a person has, on a new run: start, 60×, a card, a fault and the return to the trip. It can be paused or left at any moment.
+- **Guided tour (60 s):** a button presses the same controls a person has, on a new run: start, 60×, the three boards, a fault and the return to the trip. It can be paused or left at any moment.
 - **Start by finding the angle** (set-up of the run): the bench aligns the rotor with two fields 90° apart and searches the index of the encoder before it runs, the sequence of [the study of the initial angle](motor_twin_initial_angle.md). **A study: the firmware does not have it.** On 1,000 simulated machines without load it found the angle in all, wrong by 2.04° at most, and without an index it always gave up and said so ([`x1_alignment.md`](audit/motor_twin/x1_alignment.md)). Without this option the absolute angle is assumed known.
 - **After changing any C file of the engine or of `twin/csrc/`:** `python scripts/build_testbench_wasm.py --compiler "<python with ziglang> -m ziglang cc"` and then `python scripts/build_testbench_examples.py`. Two tests fail until both are done.
-- **The detector** has an opinion only where it was measured: a constant point, 20 to 280 rad/s and at least 30 A of i_q. Without load it gives false alarms on a healthy machine (AI-N88).
-- **Evidence:** criteria K1–K12 in [`criteria.md`](audit/motor_twin/criteria.md), section 5.11, and the table of [`VALIDATION_SUMMARY.md`](VALIDATION_SUMMARY.md), section 18.1.
+- **The detector** has an opinion only where it was measured: a constant point, 20 to 280 rad/s and at least 10 A of i_q (AI-N88). It learns the healthy reference after 1 s at the target speed (AI-N89).
+- **Evidence:** criteria K1–K12 in [`criteria.md`](audit/motor_twin/criteria.md), section 5.11, K14–K17 (change of board) in 5.14, and the table of [`VALIDATION_SUMMARY.md`](VALIDATION_SUMMARY.md), section 18.1.

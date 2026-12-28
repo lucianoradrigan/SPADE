@@ -13,7 +13,7 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **Motor Twin page** (Design & Control): simulate, compare, targets and gate report, with an optional 3D scene that
   replays the run. The scene works offline.
 - **Test bench, the first tab of Motor Twin:** a 3D bench that you operate while it runs. It has a motor, a torque meter, a
-  load, a drive with its supply and braking resistor, three control boards, a screen and an emergency stop. The controller
+  load, a drive with its supply and braking resistor, three control boards (a selector brings each one to the front), a screen and an emergency stop. The controller
   is the C code of the boards. It has thirteen operating modes, hours of duty in seconds, faults, slow synthetic ageing, a
   timeline to go back to any instant, runs that can be saved, repeated bit by bit and reported, and a guided tour of one minute. It runs in the browser,
   offline and without a compiler. The bench is assumed and generic; no bench exists.
@@ -43,6 +43,7 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 
 ## Fixed
 
+- **S-31:** in the test bench, with an NVIDIA card and Chrome's OpenGL mode, some frames lost whole objects.
 - **S-26:** the reference integration with `ScipySolveIvpSolver` (`RK45`, `DOP853`) was less accurate than its tolerance
   suggests (up to 3.4e-5 NRMS). It now returns a new array from each call. GEM 3.0.3 has the same defect, so these two
   solvers no longer follow GEM bit by bit. No default uses them.
@@ -60,8 +61,9 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
   1e-5 and none over 2.3e-4, one step of the PWM.
 - **S-30 (Low, open):** with the output open, the Python twin keeps 11 to 29 A in a motor with an open phase or unequal
   phase resistances. The test bench does not.
-- **AI-N88 (Medium, open):** without load, the fault detector gives false alarms on a healthy machine. The test bench says
-  "not evaluated" there.
+- **AI-N88 (Medium, mitigated):** at low current the fault detector gives false alarms on a healthy machine. Below 10 A of i_q
+  the page and the bench say "Not evaluated: current too low". Between 10 and 30 A it can miss a resistance asymmetry (22 to
+  48 % found) or a gain error of a current sensor (78 to 86 % found), and the page warns.
 - **The test bench does not model** vibration, or the switching of the inverter. It assumes the angle of the rotor is known; its option
   to find it first is a study that the firmware does not have. Its braking
   resistor avoided every trip in 2,000 simulated brakings, but one part of its criterion failed: in 7 of 1,000 motors it

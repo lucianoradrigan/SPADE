@@ -57,8 +57,21 @@ def test_every_part_of_the_scene_names_a_file_and_every_cable_a_known_part():
         assert (scene.ASSETS / m["file"]).is_file(), name
     assert set(s["views"]) == {"bench", "motor", "shaft", "load", "drive", "boards", "screen"}
     for c in s["cables"].values():
-        for p in c["points"]:
+        for p in c["points"] if "points" in c else sum(c["routes"].values(), []):
             assert len(p) == 3 if isinstance(p, list) else p["at"].split(".")[0] in s["models"]
+
+
+def test_every_board_has_a_place_a_route_for_its_cables_and_what_it_needs():
+    s = adapter.scene()
+    boards = {k: b for k, b in s["boards"].items() if k != "main"}
+    assert list(boards) == ["c2000", "esp32s3", "rpi5"] and [b["needs"] for b in boards.values()] == ["T1", "T2", "T3"]
+    assert len({tuple(b["place"]) for b in boards.values()} | {tuple(s["boards"]["main"])}) == 4
+    moving = {n: c["routes"] for n, c in s["cables"].items() if "routes" in c}
+    assert set(moving) == {"control", "link_c2000_esp32", "link_esp32_rpi"}
+    for routes in moving.values():
+        assert "other" in routes or set(routes) == set(boards)
+        assert len({len(r) for r in routes.values()}) == 1                     # a cable goes from one route to another point by point
+        assert all(isinstance(r[0], dict) and isinstance(r[-1], dict) for r in routes.values())     # both ends on a connector
 
 
 def test_the_data_of_the_page_covers_every_mode_fault_event_and_trip():

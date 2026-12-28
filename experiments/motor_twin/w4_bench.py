@@ -251,7 +251,7 @@ def k12(play, url: str) -> dict:
     page.put("setpoint", 150)
     for v in page.page.locator(".tb [data-view]").all():
         v.click()
-    page.page.locator('.tb [data-card="c2000"]').click()
+    page.page.locator(".tb select[data-board]").select_option("c2000")
     page.page.get_by_role("button", name="Show the code running").click()
     page.page.wait_for_selector(".tb-card pre mark")
     page.do("zoom")

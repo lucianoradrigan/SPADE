@@ -17,6 +17,7 @@ from driveflow.twin import randomize
 from driveflow.twin.control.mtpa import mtpa_id_iq
 from driveflow.twin.plant import pmsm
 from driveflow.twin.plant.faults import KINDS
+from driveflow.twin.profile import REPO_ROOT
 from driveflow.twin.testbench import engine
 from driveflow.twin.train.detector import wilson
 from experiments.motor_twin import common
@@ -94,6 +95,13 @@ def table(rows: list[dict]) -> list[dict]:
     return out
 
 
+def save_rows(rows: list[dict]) -> None:
+    """One line per machine; `healthy` is |i_q|:score of each window, and each fault says if it was detected (1/0) and in how many windows."""
+    head = "seed,band,speed_rad_s,load_nm,healthy," + ",".join(sorted(KINDS))
+    lines = [f"{r['seed']},{NAMES[r['band']]},{r['omega']:.3f},{r['load_nm']:.3f},{' '.join(f'{i:.2f}:{s:.4f}' for i, s in r['healthy'])}," + ",".join(f"{int(r['faults'][k]['detected'])}/{r['faults'][k]['windows']}" for k in sorted(KINDS)) for r in rows]
+    (REPO_ROOT / "docs" / "audit" / "motor_twin" / "w9_detector_current.csv").write_text("\n".join([head, *lines]) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--final", action="store_true")
@@ -115,7 +123,8 @@ def main() -> None:
         f"K18: {common.verdict(ok)}. By the decision written before measuring, the limit is **{CANDIDATE if ok else FALLBACK:g} A** of |i_q| for the whole page and the bench. The network and its thresholds did not change: AI-N88 is mitigated, not corrected."
     print(body)
     if a.final:
-        common.write("w9_detector_current", "W9: the detector by current, K18 (AI-N88)", {"K18": {"pass": ok, "limit_a": CANDIDATE if ok else FALLBACK}, "by_band": by, "engine_sha256": engine.sources_sha256(), "rows": rows}, body, "python -m experiments.motor_twin.w9_detector_current --final")
+        common.write("w9_detector_current", "W9: the detector by current, K18 (AI-N88)", {"K18": {"pass": ok, "limit_a": CANDIDATE if ok else FALLBACK}, "by_band": by, "engine_sha256": engine.sources_sha256(), "rows": "w9_detector_current.csv"}, body, "python -m experiments.motor_twin.w9_detector_current --final")
+        save_rows(rows)
 
 
 if __name__ == "__main__":

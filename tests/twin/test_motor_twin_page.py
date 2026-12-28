@@ -163,3 +163,18 @@ def test_the_detector_of_the_shipped_artifact_is_the_network_and_states_its_marg
     t = text(at)
     assert not at.exception and "AI SUGGESTION" in t and "Change detected" in t
     assert "detector network (C code, 1,584 MAC)" in t and "92.3 %" in t and "86.7 to 95.6 %" in t and "backup thresholds" in t
+
+
+def test_without_current_the_page_gives_no_opinion():
+    from driveflow.twin import cbridge
+
+    if not cbridge.available()[0]:
+        pytest.skip(cbridge.available()[1])
+    at = open_page()
+    at.selectbox(key="twin_controller").set_value(next(o for o in at.selectbox(key="twin_controller").options if o.startswith("foc") and "tuned" not in o)).run()
+    load = next(s for s in at.slider if s.key == "twin_load_slider")
+    load.set_value(load.min).run()
+    at.button(key="twin_run_button").click().run()
+    at.button(key="twin_detector_button").click().run()
+    t = text(at)
+    assert not at.exception and "Not evaluated: current too low" in t and "No change detected" not in t and "Change detected" not in t

@@ -1,0 +1,17 @@
+# Where the residual detector gives an opinion: one rule for the whole Motor Twin page and the test bench (finding AI-N88).
+# It is a rule of the screen: it changes neither the network nor its thresholds. SIMULATED.
+min_iq_a: 10.0                  # |i_q| below this: "Not evaluated: current too low". Criterion K18 (criteria.md, 5.15)
+weak_below_iq_a: 30.0           # from min_iq_a to here it can miss the faults of `weak`
+weak: [resistance_asymmetry, current_gain]
+speed_rad_s: [20.0, 280.0]      # the speeds of its training conditions
+# measured with `python -m experiments.motor_twin.w9_detector_current --final`; a test compares these numbers with that file
+bands: ["0–3 A", "3–6 A", "6–10 A", "10–15 A", "15–20 A", "20–30 A", "> 30 A"]
+false_alarms_pct: [26.3, 12.6, 4.7, 1.8, 0.8, 0.3, 0.0]      # of the healthy windows
+detected_pct:                   # of the machines, in the five windows after the fault, with the severities of randomization.yaml
+  current_gain: [48.4, 56.3, 64.8, 77.7, 81.2, 86.3, 98.6]
+  current_offset: [100.0, 100.0, 100.0, 100.0, 100.0, 99.4, 99.5]
+  demagnetization: [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 99.5]
+  encoder_offset: [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 99.5]
+  mechanical_ripple: [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+  open_phase: [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+  resistance_asymmetry: [43.7, 25.0, 16.4, 22.0, 29.2, 48.2, 94.0]

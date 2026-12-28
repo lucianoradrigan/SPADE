@@ -23,9 +23,27 @@ cables:
   bus_plus: {radius: 0.0042, color: "#b5402f", points: [{at: aux.anchor_bus, add: [-0.0225, 0, 0]}, {at: aux.anchor_bus, add: [-0.0225, -0.03, 0.03]}, {at: aux.anchor_bus, add: [0.0075, -0.12, 0.01]}, [0.0575, 0.26, -0.33], [0.14375, 0.31, -0.30], [0.1505, 0.45, -0.285]]}
   bus_minus: {radius: 0.0042, color: "#1b1d1f", points: [{at: aux.anchor_bus, add: [0.0225, 0, 0]}, {at: aux.anchor_bus, add: [0.0225, -0.03, 0.03]}, {at: aux.anchor_bus, add: [0.0525, -0.12, 0.01]}, [0.1025, 0.26, -0.33], [0.16625, 0.31, -0.30], [0.1655, 0.45, -0.285]]}
   resistor: {radius: 0.004, color: "#5b2f28", points: [{at: aux.anchor_resistor}, {at: aux.anchor_resistor, add: [0.005, -0.03, 0.01]}, {at: aux.anchor_resistor, add: [0.055, -0.12, 0]}, [0.075, 0.42, -0.375], [0.10, 0.25, -0.365]]}
-  control: {radius: 0.003, color: "#1f6f8b", points: [{at: drive.anchor_control}, {at: drive.anchor_control, add: [0, -0.05, 0.02]}, [0.33, 0.30, -0.34], [0.42, 0.42, -0.375], [0.475, 0.715, -0.372], [0.53, 0.735, -0.372]]}
-  link_c2000_esp32: {radius: 0.0022, color: "#d9a21b", points: [[0.645, 0.723, -0.372], [0.685, 0.705, -0.372], [0.685, 0.63, -0.372], [0.604, 0.60, -0.372]]}
-  link_esp32_rpi: {radius: 0.0022, color: "#2f8d5a", points: [[0.604, 0.588, -0.372], [0.68, 0.57, -0.372], [0.685, 0.495, -0.372], [0.635, 0.47, -0.372]]}
+# these three end on the connectors of the boards, and there is a route for each board that can be in the main place
+  control:
+    radius: 0.003
+    color: "#1f6f8b"
+    routes:
+      c2000: [{at: drive.anchor_control}, {at: drive.anchor_control, add: [0, -0.05, 0.02]}, [0.33, 0.30, -0.34], [0.42, 0.40, -0.375], [0.474, 0.55, -0.3885], [0.512, 0.640, -0.3875], [0.585, 0.648, -0.385], {at: c2000.anchor_pwm, add: [-0.012, 0.010, 0.008]}, {at: c2000.anchor_pwm}]
+      other: [{at: drive.anchor_control}, {at: drive.anchor_control, add: [0, -0.05, 0.02]}, [0.33, 0.30, -0.34], [0.42, 0.42, -0.375], [0.474, 0.62, -0.3885], [0.512, 0.712, -0.3875], [0.585, 0.720, -0.385], {at: c2000.anchor_pwm, add: [-0.012, 0.010, 0.008]}, {at: c2000.anchor_pwm}]
+  link_c2000_esp32:
+    radius: 0.0018
+    color: "#d9a21b"
+    routes:
+      c2000: [{at: c2000.anchor_pwm, add: [0.004, -0.0492, 0]}, {at: c2000.anchor_pwm, add: [0.012, -0.0550, 0.006]}, [0.672, 0.555, -0.387], [0.688, 0.515, -0.389], {at: esp32s3.anchor_link, add: [0.012, 0, 0.004]}, {at: esp32s3.anchor_link}]
+      esp32s3: [{at: c2000.anchor_pwm, add: [0.004, -0.0492, 0]}, {at: c2000.anchor_pwm, add: [0.012, -0.0550, 0.006]}, [0.655, 0.634, -0.387], [0.640, 0.625, -0.388], {at: esp32s3.anchor_link, add: [0.012, 0, 0.004]}, {at: esp32s3.anchor_link}]
+      rpi5: [{at: c2000.anchor_pwm, add: [0.004, -0.0492, 0]}, {at: c2000.anchor_pwm, add: [0.012, -0.0550, 0.006]}, [0.676, 0.630, -0.387], [0.690, 0.550, -0.389], {at: esp32s3.anchor_link, add: [0.012, 0, 0.004]}, {at: esp32s3.anchor_link}]
+  link_esp32_rpi:
+    radius: 0.0018
+    color: "#2f8d5a"
+    routes:
+      c2000: [{at: esp32s3.anchor_link, add: [-0.0228, -0.0102, 0]}, {at: esp32s3.anchor_link, add: [-0.034, -0.0102, 0.004]}, [0.612, 0.500, -0.389], [0.580, 0.514, -0.389], [0.550, 0.516, -0.388], {at: rpi5.anchorgpio40, add: [-0.0127, 0.012, 0.004]}, {at: rpi5.anchorgpio40, add: [-0.0127, 0, 0]}]
+      esp32s3: [{at: esp32s3.anchor_link, add: [-0.0228, -0.0102, 0]}, {at: esp32s3.anchor_link, add: [-0.034, -0.0102, 0.004]}, [0.556, 0.590, -0.389], [0.550, 0.555, -0.389], [0.528, 0.522, -0.388], {at: rpi5.anchorgpio40, add: [-0.0127, 0.012, 0.004]}, {at: rpi5.anchorgpio40, add: [-0.0127, 0, 0]}]
+      rpi5: [{at: esp32s3.anchor_link, add: [-0.0228, -0.0102, 0]}, {at: esp32s3.anchor_link, add: [-0.034, -0.0102, 0.004]}, [0.641, 0.525, -0.389], [0.648, 0.590, -0.389], [0.628, 0.6365, -0.387], {at: rpi5.anchorgpio40, add: [-0.0127, 0.012, 0.004]}, {at: rpi5.anchorgpio40, add: [-0.0127, 0, 0]}]
 couplings: [{x: 0.30, radius: 0.036}, {x: 0.464, radius: 0.036}]   # where the translucent disc shows that the shaft turns
 views:                        # camera, then the point it looks at (with the table at its height)
   bench: {title: Bench, camera: [1.05, 1.62, 3.05], target: [0.40, 0.76, -0.05]}
@@ -35,6 +53,17 @@ views:                        # camera, then the point it looks at (with the tab
   drive: {title: Drive, camera: [0.36, 1.12, 0.75], target: [0.20, 1.03, -0.30]}
   boards: {title: Boards, camera: [0.62, 1.10, 0.42], target: [0.59, 1.06, -0.39]}
   screen: {title: Screen, camera: [1.02, 1.12, 0.62], target: [0.955, 1.10, -0.25]}
+# The board a person chooses goes to the main place, the centre of the plate. The C2000 never leaves the plate: it closes
+# the current loop with any of them.
+boards:
+  main: [0.59, 0.60]
+  c2000: {title: C2000 F28379D, needs: T1, place: [0.59, 0.672], task: "field-oriented control and protections, every 100 µs"}
+  esp32s3: {title: ESP32-S3, needs: T2, place: [0.65, 0.465], task: "ramp of the reference and fault detector"}
+  rpi5: {title: Raspberry Pi 5, needs: T3, place: [0.53, 0.465], task: "trajectory of the speed and record of the run"}
+standoffs:                    # from the centre of each board: [right, up]
+  c2000: [[-0.0615, 0.0255], [0.0615, 0.0255], [-0.0615, -0.0255], [0.0615, -0.0255]]
+  esp32s3: [[-0.0114, 0.0265], [0.0114, 0.0265], [-0.0114, -0.0265], [0.0114, -0.0265]]
+  rpi5: [[-0.0395, 0.0245], [0.0185, 0.0245], [-0.0395, -0.0245], [0.0185, -0.0245]]
 heat:                         # scales of the colours, degC
   housing: [40, 120]
   resistor: [60, 260]
