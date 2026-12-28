@@ -143,10 +143,11 @@ def test_the_whole_story_of_a_person(bench):
     b.until("v.t > 130 && v.e_resistor > 0 && v.t_winding > 41 && v.t_resistor > 40.5")
     picture("2_sixty_times_faster")
     b.page.locator('[data-rate="1"]').click()
-    b.until("v.omega > 240 && Math.abs(v.torque) > 60")
     b.page.locator(".tb summary", has_text="Faults").click()
     b.page.locator('[data-fault="kind"]').select_option("1")
-    b.do("inject")
+    # pressed in the same instant it is seen under load: in the rest of the cycle the next start trips by overcurrent first
+    b.page.wait_for_function("""() => { const v = window.__tb.S.v; if (!(v && v.omega > 240 && Math.abs(v.torque) > 60)) return false;
+        window.__tb.root.querySelector('[data-do="inject"]').click(); return true; }""")
     b.until("v.phase === 5")
     b.page.locator('[data-view="drive"]').click()
     b.page.wait_for_function("() => { const s = JSON.parse(window.__tb.root.dataset.values).screens; return s && s.state === 'TRIPPED'; }")

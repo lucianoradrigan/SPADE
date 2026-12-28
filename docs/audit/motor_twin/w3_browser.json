@@ -2,8 +2,8 @@
  "task": "w3_browser",
  "label": "SIMULATED",
  "command": "python -m experiments.motor_twin.w3_browser",
- "commit": "983da37",
- "written": "2026-12-27T17:06:47+00:00",
+ "commit": "8fc3617",
+ "written": "2026-12-28T03:23:56+00:00",
  "K2": {
   "rows": [
    {
@@ -25,7 +25,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "76aa94b5facd7699",
+    "hash": "ca4baf31dbb79fdf",
     "same_hash": true
    },
    {
@@ -36,7 +36,7 @@
     "phase": "tripped",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "faa1a56ff38af375",
+    "hash": "ac78619bdadb40b9",
     "same_hash": true
    },
    {
@@ -58,7 +58,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "782cb4e94efebfe4",
+    "hash": "6d3ba467694d178d",
     "same_hash": true
    },
    {
@@ -69,7 +69,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "6fa501c1df5c1c98",
+    "hash": "a160eed7997b2772",
     "same_hash": true
    },
    {
@@ -91,7 +91,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "0edd099c4710e963",
+    "hash": "dd652f6ca3fe0afb",
     "same_hash": true
    },
    {
@@ -102,7 +102,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "04e82fb65aee37c8",
+    "hash": "22925a5d7f1601bb",
     "same_hash": true
    },
    {
@@ -124,7 +124,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "62d0775a3ccb035d",
+    "hash": "db9b6b6fa9237f26",
     "same_hash": true
    },
    {
@@ -135,7 +135,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "bdd4bf39890cef13",
+    "hash": "14e8a3846ec2b653",
     "same_hash": true
    },
    {
@@ -157,7 +157,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "4ba0a15047c23ba2",
+    "hash": "e8d7fc2f30556fd6",
     "same_hash": true
    },
    {
@@ -168,7 +168,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "598cbc3d9ec601c0",
+    "hash": "6c3c43a1d1b2de7a",
     "same_hash": true
    },
    {
@@ -190,7 +190,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "28dcc4306a7e51d6",
+    "hash": "2f8a30aedf5719c6",
     "same_hash": true
    },
    {
@@ -201,7 +201,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "1471dafc00af61b1",
+    "hash": "3a40ffe22604c276",
     "same_hash": true
    },
    {
@@ -223,7 +223,7 @@
     "phase": "tripped",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "0de7f42a2db413c5",
+    "hash": "55f55ed4eea8013d",
     "same_hash": true
    },
    {
@@ -245,7 +245,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "7a525a5e835cb336",
+    "hash": "a0fe850a9c8809cd",
     "same_hash": true
    },
    {
@@ -256,7 +256,7 @@
     "phase": "tripped",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "8ec2615c976adf37",
+    "hash": "85f74e9ba770c0e7",
     "same_hash": true
    },
    {
@@ -278,7 +278,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "02af9abc6d8cabd6",
+    "hash": "06d1207d07512da8",
     "same_hash": true
    },
    {
@@ -289,7 +289,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "4bafec381a32b5d7",
+    "hash": "bd4cfce819927f9e",
     "same_hash": true
    },
    {
@@ -311,7 +311,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "f2288f9de17c39ef",
+    "hash": "507c41066cee122d",
     "same_hash": true
    },
    {
@@ -322,7 +322,7 @@
     "phase": "running",
     "bytes": 11276,
     "different_bytes": 0,
-    "hash": "aa3a86ddb8d8f179",
+    "hash": "40451df83aa18680",
     "same_hash": true
    },
    {
@@ -342,21 +342,21 @@
  },
  "K7": {
   "simulated_s": 3600.0,
-  "wall_s": 27.642,
-  "times_real": 130.2365964836119,
+  "wall_s": 22.711699999988078,
+  "times_real": 158.50861009972348,
   "worker": true,
-  "machine_load": 5.890625,
+  "machine_load": 2.14306640625,
   "cores": 12,
   "browser": "159.0.8154.58",
   "pass": true
  },
- "wasm_sha256": "c9be8f44f325905b3d1e2770f31d3d6980bce8d494c62ab1502ff6c094c527d2",
- "engine_sha256": "93066bd2dc1c6f84b8c41807ad88c3a19fe02a0b3af26f2901fa0e0e1f537eb4",
+ "wasm_sha256": "37b50e1e10da2ba38b31049fcea39efe3279cff370234612a83924bd660cff41",
+ "engine_sha256": "ead3fdc02e25f4a7a545cb31566dd5fb63f683bf18a8bc43a4faee5dbccc9628",
  "browser": "159.0.8154.58",
  "wasm_info": {
-  "sources_sha256": "93066bd2dc1c6f84b8c41807ad88c3a19fe02a0b3af26f2901fa0e0e1f537eb4",
-  "wasm_sha256": "c9be8f44f325905b3d1e2770f31d3d6980bce8d494c62ab1502ff6c094c527d2",
-  "bytes": 45765,
+  "sources_sha256": "ead3fdc02e25f4a7a545cb31566dd5fb63f683bf18a8bc43a4faee5dbccc9628",
+  "wasm_sha256": "37b50e1e10da2ba38b31049fcea39efe3279cff370234612a83924bd660cff41",
+  "bytes": 45863,
   "compiler": "ziglang 0.17.1",
   "flags": [
    "-O3",
