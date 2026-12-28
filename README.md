@@ -98,9 +98,9 @@ script trains any of them:
 python experiments/train_model.py --config configs/classifiers/pc_server.yaml --dataset data/diagnosis_dataset.parquet
 ```
 
-**The promoted `dc_motor` classifier (since 2026-11-04).** `pc_server_5class_w2048/2026-11-04_run01`, and the RPi5 tier `rpi5_resnet1d_se_5class_w2048/2026-11-04_run01`, both trained on the grid with the corrected converter model (AI-N27 option 2; they replaced the `2026-10-20_run01` runs). The ESP32 tier keeps `esp32_dscnn/2026-10-18_run01` (AI-N27 open, AI-N28).
+**The promoted `dc_motor` classifier (since 2026-11-16).** `pc_server_5class_w2048/2026-11-10_run01`, and the RPi5 tier `rpi5_resnet1d_se_5class_w2048/2026-11-10_run01`, both trained on the grid with the corrected converter model (AI-N27 option 2) and with speeds from 40 to 220 rad/s (they replaced the `2026-11-04_run01` runs). The ESP32 tier keeps `esp32_dscnn/2026-10-18_run01` (AI-N27 open, AI-N28).
 - **Classes:** healthy, outer race, inner race, ball and cage.
-- **Data and preprocessing:** trained on an operating-condition grid (7 speeds × 5 severities, sensor noise, plant drift) with 2048-sample (205 ms) windows. It keeps the rpm level as a speed reference and is temperature-calibrated with an abstention threshold.
+- **Data and preprocessing:** trained on an operating-condition grid (9 speeds × 5 severities, sensor noise, plant drift) with 2048-sample (205 ms) windows. It keeps the rpm level as a speed reference and is temperature-calibrated with an abstention threshold.
 - **Synthetic-only classes:** ball and cage have an **uncalibrated amplitude**. The GUI labels those answers.
 - **TI C2000 (LAUNCHXL-F28379D):** an export target, not a training tier. `experiments/export_c2000.py` turns a run into float32 C with its window normalization, because the C28x cannot run TFLite Micro. The 3-class ESP32 classifier and the ESP32 forecaster run within their window; the 5-class classifier does not fit ([AI-N25](docs/AI_TECHNICAL_AUDIT.md)). Export and download the kits from **Edge Deployment**.
 - **ESP32 tier:** it keeps the 3-class `esp32_dscnn/2026-10-18_run01`, because the 5-class int8 export is not usable.
@@ -678,7 +678,7 @@ SPADE was created by the authors below. **If you use SPADE in your work, please 
 | **Hugues Renaudineau, PhD** | Energy Transition Center, Faculty of Engineering, Universidad San Sebastian, Valdivia, Chile | <hugues.renaudineau@uss.cl> |
 
 ```text
-L. Radrigan, A. S. Morales, F. Ruiz, J. Rodriguez, and H. Renaudineau, "SPADE: Simulation Platform for Analysis, Diagnosis & Electric drives," version 0.5.1, 2026. [Online]. Available: https://github.com/lucianoradrigan/SPADE
+L. Radrigan, A. S. Morales, F. Ruiz, J. Rodriguez, and H. Renaudineau, "SPADE: Simulation Platform for Analysis, Diagnosis & Electric drives," version 0.5.2, 2026. [Online]. Available: https://github.com/lucianoradrigan/SPADE
 ```
 
 ```bibtex
@@ -686,7 +686,7 @@ L. Radrigan, A. S. Morales, F. Ruiz, J. Rodriguez, and H. Renaudineau, "SPADE: S
   author = {Radrigan, Luciano and Morales, Anibal S. and Ruiz, Felipe and Rodriguez, Jose and Renaudineau, Hugues},
   title  = {{SPADE}: Simulation Platform for Analysis, Diagnosis \& Electric drives},
   year   = {2026},
-  note   = {Version 0.5.1},
+  note   = {Version 0.5.2},
   url    = {https://github.com/lucianoradrigan/SPADE}
 }
 ```
