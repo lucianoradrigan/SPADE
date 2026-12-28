@@ -13,7 +13,7 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 - **Motor Twin page** (Design & Control): simulate, compare, targets and gate report, with an optional 3D scene that
   replays the run. The scene works offline.
 - **Test bench, the first tab of Motor Twin:** a 3D bench that you operate while it runs. It has a motor, a torque meter, a
-  load, a drive with its supply and braking resistor, three control boards, a screen and an emergency stop. The controller
+  load, a drive with its supply and braking resistor, three control boards (a selector brings each one to the front), a screen and an emergency stop. The controller
   is the C code of the boards. It has thirteen operating modes, hours of duty in seconds, faults, slow synthetic ageing, a
   timeline to go back to any instant, runs that can be saved, repeated bit by bit and reported, and a guided tour of one minute. It runs in the browser,
   offline and without a compiler. The bench is assumed and generic; no bench exists.
@@ -43,6 +43,7 @@ The earlier simulations, plants, defaults, models and trained envelopes are unch
 
 ## Fixed
 
+- **S-31:** in the test bench, with an NVIDIA card and Chrome's OpenGL mode, some frames lost whole objects.
 - **S-26:** the reference integration with `ScipySolveIvpSolver` (`RK45`, `DOP853`) was less accurate than its tolerance
   suggests (up to 3.4e-5 NRMS). It now returns a new array from each call. GEM 3.0.3 has the same defect, so these two
   solvers no longer follow GEM bit by bit. No default uses them.

@@ -52,6 +52,6 @@
 .tb-table { overflow-x: auto; } .tb-table table { border-collapse: collapse; font-size: 13px; } .tb-table td, .tb-table th { padding: 2px 4px 2px 0; text-align: left; font-weight: 500; } .tb-table input[type="number"] { width: 62px; padding: 4px; } .tb-table select { max-width: 92px; padding: 4px; }
 @container (max-width: 980px) { .tb-top { grid-template-columns: minmax(0, 1fr) 280px; } .tb-stage { height: 540px; } .tb-panel { max-height: 540px; } }
 @container (max-width: 760px) { .tb-top { grid-template-columns: minmax(0, 1fr); } .tb-panel { max-height: none; } .tb-stage { height: 440px; } }
-@container (max-width: 760px) { .tb-card-open .tb-board { max-width: calc(100% - 20px); } .tb-card { top: auto; bottom: 10px; left: 10px; width: auto; max-height: 44%; } .tb-card-open .tb-stage { height: 600px; } }
+@container (max-width: 760px) { .tb-card-open .tb-board { max-width: calc(100% - 20px); } .tb-card { top: auto; bottom: 92px; left: 10px; width: auto; max-height: 36%; } .tb-card-open .tb-stage { height: 600px; } }
 @container (max-width: 480px) { .tb-stage { height: 340px; } .tb-pace { top: 38px; left: 10px; right: auto; text-align: left; max-width: 90%; } .tb-board { top: 66px; } .tb-views button { padding: 2px 8px; font-size: 13px; } }
 @media (prefers-reduced-motion: no-preference) { .tb-card { transition: opacity 0.15s; } }
