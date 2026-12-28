@@ -815,7 +815,9 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N90** (Low, open, found 2026-12-28): the assistant asks about DC-DC Converters when the user asks what back EMF is, because its page matcher takes "back" for "buck".
 - **AI-N91** (Low, open, found 2026-12-28): before the first pass, Monitoring says that the DC motor has no promoted classifier; it has one.
 
-**Next free IDs: S-34 (S-29 is proposed for the vibration finding) and AI-N92.**
+- **S-34** (Low, fixed 2026-12-28): with an NVIDIA card, the simulated points of the PMSM page were usually missing from its plot. Only the drawing was affected.
+
+**Next free IDs: S-35 (S-29 is proposed for the vibration finding) and AI-N92.**
 
 ## 18. Motor twin (round 2026-12-26, and its closing round of 2026-12-27, merged into `dev`)
 
