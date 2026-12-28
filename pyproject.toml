@@ -6,7 +6,9 @@ readme = "README.md"
 requires-python = ">=3.11,<3.13"
 license = { text = "MIT" }
 dependencies = [
-    "numpy",
+    # NumPy 2.6.0 (2026-12-28) breaks `import tensorflow` 2.22.1 (AI-N92). Raise the limit when a TensorFlow that imports
+    # with it is out.
+    "numpy<2.6",
     "scipy",
     "pandas",
     "pyarrow",
