@@ -9,6 +9,7 @@ import json
 import numpy as np
 from playwright.sync_api import sync_playwright
 
+from driveflow.twin.profile import REPO_ROOT
 from driveflow.twin.testbench import engine, runner
 from experiments.motor_twin import common
 from experiments.motor_twin.w4_bench import GPU, Page, load_of_machine, server
@@ -93,9 +94,9 @@ def main():
                  f"| K15, {name} | geometries {m['before']['geometries']} → {m['after']['geometries']}, textures {m['before']['textures']} → {m['after']['textures']}, heap {m['before']['heap_mb']:.1f} → {m['after']['heap_mb']:.1f} MB, {len(r['console_errors'])} errors | same; ≤ +10 %; 0 |",
                  f"| K16, {name} | {r['seconds']:.1f} s of simulation: {len(set(r['hashes'].values()) | {r['hash']})} different hash(es) with the three boards; native engine {'the same' if r['native_same'] else 'DIFFERENT'} | 1; the same |", f"| K17, {name} | {r['missing']} of 240 frames | 0 |"]
     r = next(iter(d.values()))
-    text = "\n".join(["# W8: the change of board in the test bench, K14 to K17", "", f"**SIMULATED.** Command: `python -m experiments.motor_twin.w8_boards` · code at `{common.commit()}` · data: [`w8_boards.json`](w8_boards.json)", "", *[f"- **{k}: {common.verdict(out[k]['pass'])}**" for k in ("K14", "K15", "K16", "K17")], "",
+    text = "\n".join(["# W8: the change of board in the test bench, K14 to K17", "", f"**SIMULATED.** Command: `python -m experiments.motor_twin.w8_boards` · code at `{common.commit()}` · data: [`w8_boards.json`](w8_boards.json)", "", *[f"- {k}: {common.verdict(out[k]['pass'])}" for k in ("K14", "K15", "K16", "K17")], "",
                       "| ID and graphics mode | Measured | Limit |", "|---|---|---|", *rows, "", *[f"- {n}: {x['renderer']}, canvas {x['canvas_px'][0]}×{x['canvas_px'][1]}, high quality." for n, x in d.items()], "- The board is a choice of the view: nothing is sent to the engine when it changes inside the same set-up.", ""])
-    path = common.REPO_ROOT / "docs" / "audit" / "motor_twin" / "w8_boards.md"
+    path = REPO_ROOT / "docs" / "audit" / "motor_twin" / "w8_boards.md"
     path.write_text(text, encoding="utf-8")
     path.with_suffix(".json").write_text(json.dumps({"label": "SIMULATED", "engine_sha256": engine.sources_sha256(), "code": common.commit(), **out}, indent=1), encoding="utf-8")
     print(text)
