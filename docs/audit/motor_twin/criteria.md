@@ -428,3 +428,28 @@ gave false alarms on healthy machines at any load. The bench now waits until the
 Reported without a limit: the bands below 10 A, and the detection of each of the seven faults in each band, with the severities of section 2 (`fault_severity`) on
 the same machines after the healthy windows. Detected: a score over 1 in any of the five windows after the fault, as in F1. A run that the protections
 stop before a window is over is counted apart.
+
+### 5.16 Added on 2026-12-28 for one controller at a time and the map of the motor (Luciano's order)
+
+Written before programming either. Luciano's decision: a real bench has one board, never the three, so the board chosen in the test bench **replaces** the
+other one and does everything alone: ramp of the reference, control, protections and detector. This changes the order of point 8 (5.14), where the C2000 stayed
+in view. T1, T2 and T3 remain in the engine, in the command line and in the runs already saved.
+
+That a board can do all of it in 100 µs is **assumed**: it was measured on none of them, and today no firmware of SPADE does it alone.
+
+The map paints the motor with one quantity at a time. It may only paint what the engine computes:
+
+| Map | What it paints |
+|---|---|
+| Temperature | The two nodes of the thermal model, winding and housing (the magnets follow the housing in the model). The rest is grey: it has no temperature in the model |
+| Torque | How much torque each place of the circumference gives, from i_d, i_q and the magnet flux, with the windings distributed as a sine, which is what the dq model assumes |
+| Torque pulsation | Peak to peak of the electromagnetic torque (stator) and of the shaft torque (rotor) in the last 0.1 s, without its linear trend. It is what excites a torsional vibration. **It is not a vibration level**: the twin has no structure and no radial force, and the page says so |
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K19 | The same set-up, seed and commands with each of the three boards as the only controller | The same hash of the final state in the three and in the native engine; never more than one board visible, in any frame of 20 changes |
+| K20 | The detector on the same chip as the control, against T2, on 210 machines of `tuning` (seeds 19000–19209) over 10 A | Share of healthy windows over 1: ≤ 2 % and at most 0.5 points from T2. Machines with each fault detected: at most 3 points from T2 |
+| K21 | Mean of the torque map around the circumference against the torque of the engine, healthy and with each fault, at least 200 instants | Difference ≤ 0.1 N·m in all of them |
+| K22 | The bench at 1920×1080 in high quality with the map on, each of the three maps for 8 s, and 20 changes of board and of map | Median ≥ 50 frames per second; same number of geometries and textures; JavaScript heap ≤ +10 %; 0 errors in the console |
+
+K20 compares two arrangements of the same detector: it is not a new measurement of the limit of 10 A (K18), and `tuning` is a partition for design.
