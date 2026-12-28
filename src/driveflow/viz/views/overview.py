@@ -39,10 +39,12 @@ _EDGE_NOTES = {
 
 #: The platform's video guides, in viewing order: (YouTube id, title, what it covers, accent).
 VIDEO_GUIDES = [
-    ("mP82vIYR_RQ", "Platform overview", "An engineering workbench for simulation, control & AI", SERIES["reference"]),
-    ("t5ri_OAHDnQ", "Simulation", "Configure parameters, run experiments & analyze results", GROUP_ACCENT["Simulation"]),
-    ("6XH58EuwGEs", "Design & Control", "Controller tuning, optimization & reinforcement learning", GROUP_ACCENT["Design & Control"]),
-    ("S4xAtLYSiMQ", "Intelligence", "AI diagnostics, parameter sensitivity & model registry", GROUP_ACCENT["Intelligence"]),
+    ("3Q3jqLr9j1M", "Platform overview", "A tour of the workbench: home page, workflow, boards & where to start", SERIES["reference"]),
+    ("leto0Xmn1z8", "Simulation", "DC motor, PMSM, converters & your own circuits", GROUP_ACCENT["Simulation"]),
+    ("eb3l1tqtPuM", "Design & Control", "Controller tuning, reinforcement learning & experiment runs", GROUP_ACCENT["Design & Control"]),
+    ("CBkJ-3gUKuA", "Motor Twin", "Test the controller's own C code on a simulated bench, before the motor", GROUP_ACCENT["Design & Control"]),
+    ("pbhFp4sXj3s", "Intelligence & Edge", "AI diagnostics & their limits, training, board exports & monitoring", GROUP_ACCENT["Intelligence"]),
+    ("1CZTAYlPiyg", "The assistant", "Describe a simulation in plain language, check the draft & run it", GROUP_ACCENT["Intelligence"]),
 ]
 
 #: Tool groups shown at the bottom of the overview, in the sidebar's order:
@@ -159,13 +161,14 @@ def _render_video_guides() -> None:
     st.caption("New to SPADE? Start with the platform overview, then watch the guide for the section you need.")
     # a player contacts YouTube as soon as it is on the page, so it waits for the user (AI-N87)
     players = st.toggle("Show the video players", key="overview_video_players", help="It connects to YouTube. Until then SPADE sends nothing outside this computer.")
-    for col, (video, title, covers, tone) in zip(st.columns(len(VIDEO_GUIDES), gap="small"), VIDEO_GUIDES):
-        with col:
-            st.html(f'<div class="spade-root spade-video-label" style="--tone:{tone}"><b>{escape(title)}</b><span>{escape(covers)}</span></div>')
-            if players:
-                st.video(f"https://www.youtube.com/watch?v={video}")
-            else:
-                st.link_button("Watch on YouTube", f"https://www.youtube.com/watch?v={video}", icon=":material/open_in_new:", width="stretch")
+    for row in (VIDEO_GUIDES[:3], VIDEO_GUIDES[3:]):
+        for col, (video, title, covers, tone) in zip(st.columns(3, gap="small"), row):
+            with col:
+                st.html(f'<div class="spade-root spade-video-label" style="--tone:{tone}"><b>{escape(title)}</b><span>{escape(covers)}</span></div>')
+                if players:
+                    st.video(f"https://www.youtube.com/watch?v={video}")
+                else:
+                    st.link_button("Watch on YouTube", f"https://www.youtube.com/watch?v={video}", icon=":material/open_in_new:", width="stretch")
 
 
 def _render_tool_groups() -> None:

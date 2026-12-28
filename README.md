@@ -26,10 +26,12 @@ output of a real simulation, run fresh each time you click Generate.
 
 Start with the platform overview, then watch the guide for the section you need.
 
-| | |
-|---|---|
-| [![Platform overview](https://img.youtube.com/vi/mP82vIYR_RQ/hqdefault.jpg)](https://www.youtube.com/watch?v=mP82vIYR_RQ)<br>**[Platform overview](https://www.youtube.com/watch?v=mP82vIYR_RQ)**<br>An engineering workbench for simulation, control & AI | [![Simulation tutorial](https://img.youtube.com/vi/t5ri_OAHDnQ/hqdefault.jpg)](https://www.youtube.com/watch?v=t5ri_OAHDnQ)<br>**[Simulation tutorial](https://www.youtube.com/watch?v=t5ri_OAHDnQ)**<br>Configure parameters, run experiments & analyze results |
-| [![Design & Control tutorial](https://img.youtube.com/vi/6XH58EuwGEs/hqdefault.jpg)](https://www.youtube.com/watch?v=6XH58EuwGEs)<br>**[Design & Control tutorial](https://www.youtube.com/watch?v=6XH58EuwGEs)**<br>Controller tuning, optimization & reinforcement learning | [![Intelligence tutorial](https://img.youtube.com/vi/S4xAtLYSiMQ/hqdefault.jpg)](https://www.youtube.com/watch?v=S4xAtLYSiMQ)<br>**[Intelligence tutorial](https://www.youtube.com/watch?v=S4xAtLYSiMQ)**<br>AI diagnostics, parameter sensitivity & model registry |
+| | | |
+|---|---|---|
+| [![Platform overview](https://img.youtube.com/vi/3Q3jqLr9j1M/hqdefault.jpg)](https://www.youtube.com/watch?v=3Q3jqLr9j1M)<br>**[Platform overview](https://www.youtube.com/watch?v=3Q3jqLr9j1M)**<br>A tour of the workbench: home page, workflow, boards & where to start | [![Simulation](https://img.youtube.com/vi/leto0Xmn1z8/hqdefault.jpg)](https://www.youtube.com/watch?v=leto0Xmn1z8)<br>**[Simulation](https://www.youtube.com/watch?v=leto0Xmn1z8)**<br>DC motor, PMSM, converters & your own circuits | [![Design & Control](https://img.youtube.com/vi/eb3l1tqtPuM/hqdefault.jpg)](https://www.youtube.com/watch?v=eb3l1tqtPuM)<br>**[Design & Control](https://www.youtube.com/watch?v=eb3l1tqtPuM)**<br>Controller tuning, reinforcement learning & experiment runs |
+| [![Motor Twin](https://img.youtube.com/vi/CBkJ-3gUKuA/hqdefault.jpg)](https://www.youtube.com/watch?v=CBkJ-3gUKuA)<br>**[Motor Twin](https://www.youtube.com/watch?v=CBkJ-3gUKuA)**<br>Test the controller's own C code on a simulated bench, before the motor | [![Intelligence & Edge](https://img.youtube.com/vi/pbhFp4sXj3s/hqdefault.jpg)](https://www.youtube.com/watch?v=pbhFp4sXj3s)<br>**[Intelligence & Edge](https://www.youtube.com/watch?v=pbhFp4sXj3s)**<br>AI diagnostics & their limits, training, board exports & monitoring | [![The assistant](https://img.youtube.com/vi/1CZTAYlPiyg/hqdefault.jpg)](https://www.youtube.com/watch?v=1CZTAYlPiyg)<br>**[The assistant](https://www.youtube.com/watch?v=1CZTAYlPiyg)**<br>Describe a simulation in plain language, check the draft & run it |
+
+The Motor Twin is not in version 0.5.2: it is in the code of `main` after it.
 
 ## What's inside
 
