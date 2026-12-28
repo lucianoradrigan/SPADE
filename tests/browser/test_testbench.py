@@ -407,6 +407,7 @@ def test_a_click_on_a_board_is_the_same_as_the_selector_and_twenty_changes_leave
     b = bench(reduced_motion="reduce")
     b.choose("topology", "T3")
     b.page.locator('[data-view="boards"]').click()
+    b.page.wait_for_function("() => window.__tb.world.board().places.rpi5.visible")
     b.scene()
     b.page.mouse.click(*b.page.evaluate("() => window.__tb.world.where('rpi5')"))
     b.page.wait_for_function("() => window.__tb.S.board === 'rpi5'")

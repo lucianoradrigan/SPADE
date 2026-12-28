@@ -118,10 +118,10 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
   }
 
   // ---------------------------------------------------------------- camera, quality, clicks
-  let tween = null, view = "bench", low = false, ratio = 1, wide = 1, high = 1;
+  let tween = null, drawn = false, view = "bench", low = false, ratio = 1, wide = 1, high = 1;
   const shadow = () => { renderer.shadowMap.needsUpdate = true; };
   function go(name, at_once) {
-    view = name;
+    view = name; drawn = false;
     let t, p, o = [0, 0];
     if (name === "board") [t, p, o] = close();
     else { const c = cfg.views[name]; t = V(...c.target); p = V(...c.camera).sub(t).multiplyScalar(Math.max(1, 1.5 / cam.aspect)).add(t); }
@@ -142,7 +142,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
     if (swap) move(Math.min(1, (performance.now() - swap.s) / 700));
     ctl.update();
     if (!low && frames++ % 30 === 0) shadow();
-    renderer.render(scene, cam);
+    renderer.render(scene, cam); drawn = true;
   }
   function size() {
     const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
@@ -164,7 +164,8 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
   }
   const seen = new ResizeObserver(size); seen.observe(stage); size();
   return {
-    apply, render, go, quality, coarse, pick, screen, missing, choose, fit: () => { if (view === "board") go(view); }, moving: () => Boolean(swap || tween),
+    apply, render, go, quality, coarse, pick, screen, missing, choose, fit: () => { if (view === "board") go(view); }, moving: () => Boolean(swap || tween || !drawn),          // still moving until the new camera is on the screen: a click lands on what is drawn
+   
     board: () => ({ chosen: board, view, places: Object.fromEntries(BOARDS.map((b) => [b, { visible: parts[b].visible, x: parts[b].position.x, y: parts[b].position.y, z: parts[b].position.z }])), memory: { ...renderer.info.memory } }),
     where: (id) => { const p = parts[id].getWorldPosition(V()).project(cam), r = canvas.getBoundingClientRect(); return [r.left + ((p.x + 1) / 2) * r.width, r.top + ((1 - p.y) / 2) * r.height]; },
     angle: () => (turning[0] ? turning[0].rotation.x : 0), isLow: () => low, info: () => { const g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""; },
