@@ -49,7 +49,8 @@ def _dq_figure(data: dict) -> go.Figure:
     fig.add_trace(go.Scatter(x=mx, y=my, mode="lines", name="MTPA locus (analytic)", line=dict(color=series_color("mechanical"), width=2.2)))
     for key, label, role in [("mtpa", "FOC + MTPA", "electrical"), ("naive", "FOC naive (i_d = 0)", "vibration")]:
         xs, ys = zip(*data[key])
-        fig.add_trace(go.Scattergl(x=xs, y=ys, mode="markers", name=label, marker=dict(size=4, color=series_color(role), opacity=0.55)))
+        # S-34: SVG, not Scattergl. With an NVIDIA card and its OpenGL back end the WebGL points were missing in Chrome
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="markers", name=label, marker=dict(size=4, color=series_color(role), opacity=0.55)))
     style_figure(fig, height=560, x_title="i_d (A)", y_title="i_q (A)")
     fig.update_xaxes(scaleanchor="y", scaleratio=1)
     return fig
