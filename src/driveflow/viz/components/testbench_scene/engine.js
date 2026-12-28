@@ -65,15 +65,16 @@ export function makeHost(post) {
     for (let i = 0; i < m; i++) { const row = ((end - 1 - (m - 1 - i) * step) & (HISTORY - 1)) * signals.length; for (let c = 0; c < 4; c++) out[4 * i + c] = ring[row + cols[c]]; }
     return { samples: out, n: m, step_s: step * PERIOD };
   }
-  function pulse() {                                            // peak to peak of the two torques in the last 0.1 s, without their straight trend
+  function pulse() {                                            // the two torques in the last 0.1 s without their straight trend: peak to peak, and the lowest and highest of each of 200 stretches
     const ring = new Float32Array(memory.buffer, at(S.review ? 2 : 1), HISTORY * signals.length), end = k(), n = Math.min(1000, end);
-    return ["torque", "torque_shaft"].map((name) => {
-      if (n < 3) return 0;
+    const wave = new Float32Array(2 * 2 * 200), size = ["torque", "torque_shaft"].map((name, w) => {
+      if (n < 400) return 0;
       const c = signals.indexOf(name), y = (i) => ring[((end - n + i) & (HISTORY - 1)) * signals.length + c], mid = (n - 1) / 2; let mean = 0, slope = 0, lo = Infinity, hi = -Infinity;
       for (let i = 0; i < n; i++) { mean += y(i) / n; slope += ((i - mid) * y(i) * 12) / (n * (n * n - 1)); }
-      for (let i = 0; i < n; i++) { const r = y(i) - mean - slope * (i - mid); lo = Math.min(lo, r); hi = Math.max(hi, r); }
+      for (let i = 0; i < n; i++) { const r = y(i) - mean - slope * (i - mid); lo = Math.min(lo, r); hi = Math.max(hi, r); const j = 2 * (200 * w + Math.floor((200 * i) / n)), first = Math.floor((200 * i) / n) !== Math.floor((200 * (i - 1)) / n); wave[j] = first ? r : Math.min(wave[j], r); wave[j + 1] = first ? r : Math.max(wave[j + 1], r); }
       return hi - lo;
     });
+    return { size, wave, seconds: n * PERIOD };
   }
   function overview(columns) {                                  // lowest, highest and mean of every signal, in at most `columns` stretches
     const bins = count(0), size = count(1), join = Math.max(1, Math.ceil(bins / columns)), n = Math.floor(bins / join), ns = signals.length, b = new Float32Array(memory.buffer, at(3), 3 * ns * bins), out = new Float32Array(3 * ns * n);

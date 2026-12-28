@@ -14,6 +14,7 @@ from driveflow.twin import cbridge
 from driveflow.twin.testbench import engine, report, runner
 from driveflow.viz.adapters import testbench_adapter as adapter
 from driveflow.viz.components import testbench_scene as scene
+from experiments.motor_twin import w13_map_look
 
 NODE = shutil.which("node")
 SETUPS = {
@@ -76,6 +77,15 @@ def test_there_is_one_place_for_the_board_and_a_wiring_for_each():
         assert all("board" in p for x in w["looms"] if "wires" in x for p in x["wires"]["path"])
     assert "no pin of any board is defined" in adapter.data()["note"]
     assert adapter.data()["setup"]["topology"] == "one" and "topology" not in (scene._DIR / "bench.html").read_text(encoding="utf-8")
+
+
+def test_the_scales_of_the_map_can_be_told_from_what_is_behind():
+    """K25: the lowest colours were lost on the background."""
+    js, css = ((scene._DIR / n).read_text(encoding="utf-8") for n in ("map.js", "bench.css"))
+    assert all(c in css for c in w13_map_look.BACKGROUND)
+    scales = [re.findall(r'"(#[0-9a-f]{6})"', re.search(rf"{n} = \[(.*?)\]", js)[1]) for n in ("HOT", "COOL", "SIDES")]
+    assert all(len(s) == 3 and min(w13_map_look.contrast(c, b) for c in s for b in w13_map_look.BACKGROUND) >= 3 for s in scales)
+    assert adapter.scene()["map"]["pulsation"] == [1, 100]
 
 
 def test_the_data_of_the_page_covers_every_mode_fault_event_and_trip():

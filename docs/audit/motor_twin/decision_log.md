@@ -202,3 +202,10 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 - **It is a drawing.** No wire has a pin, a signal or a length. The page and the guide say it, because a drawing that looks real can be taken for a guide to connect a board.
 - **The cables stretch while a board is being changed** instead of being drawn again: the change makes no new geometry (K24).
 - **The first drawing did not meet K23** (wires 5.5 mm from the terminals of the drive, three plugs 1.1 to 1.3 mm out). The drawing was corrected, not the criterion.
+
+## L38 — The look of the map of the motor (2026-12-28, Luciano: "it looks bad")
+
+- **The parts without a value are glass, not stripes.** The stripes said "no value" but were the most visible thing of the picture and covered the stator and the rotor.
+- **The pulsation has a logarithmic scale, 1 to 100 N·m, and its two waves beside it.** On the straight scale up to 30, a healthy motor (2 to 5 N·m) was always dark and a strong ripple was out of it.
+- **The parts are lit,** so the colour of the picture is lighter or darker than that of the scale. The mark on the scale and the number give the value.
+- **One hue for each magnitude, as before (L36),** with a lowest colour that can be told from the background: 3:1 at least (K25). The first try gave 2.3 and 2.5 at the low ends; the colours were changed, not the limit.

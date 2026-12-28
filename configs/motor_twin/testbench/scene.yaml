@@ -93,4 +93,4 @@ heat:                         # scales of the colours, degC
 map:                          # scales of the map of the motor
   temperature: [20, 160]      # degC: from the ambient to just over the trip of the winding
   torque: 50                  # N m per radian around the rotor, both signs
-  pulsation: [0, 30]          # N m, peak to peak in 0.1 s
+  pulsation: [1, 100]         # N m, peak to peak in 0.1 s; logarithmic: a healthy motor gives 2 to 5, a strong ripple 100
