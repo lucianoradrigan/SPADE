@@ -23,14 +23,49 @@ cables:
   bus_plus: {radius: 0.0042, color: "#b5402f", points: [{at: aux.anchor_bus, add: [-0.0225, 0, 0]}, {at: aux.anchor_bus, add: [-0.0225, -0.03, 0.03]}, {at: aux.anchor_bus, add: [0.0075, -0.12, 0.01]}, [0.0575, 0.26, -0.33], [0.14375, 0.31, -0.30], [0.1505, 0.45, -0.285]]}
   bus_minus: {radius: 0.0042, color: "#1b1d1f", points: [{at: aux.anchor_bus, add: [0.0225, 0, 0]}, {at: aux.anchor_bus, add: [0.0225, -0.03, 0.03]}, {at: aux.anchor_bus, add: [0.0525, -0.12, 0.01]}, [0.1025, 0.26, -0.33], [0.16625, 0.31, -0.30], [0.1655, 0.45, -0.285]]}
   resistor: {radius: 0.004, color: "#5b2f28", points: [{at: aux.anchor_resistor}, {at: aux.anchor_resistor, add: [0.005, -0.03, 0.01]}, {at: aux.anchor_resistor, add: [0.055, -0.12, 0]}, [0.075, 0.42, -0.375], [0.10, 0.25, -0.365]]}
-# this one ends on the connector of the board, and there is a route for each board
-  control:
-    radius: 0.003
-    color: "#1f6f8b"
-    routes:
-      c2000: [{at: drive.anchor_control}, {at: drive.anchor_control, add: [0, -0.05, 0.02]}, [0.33, 0.30, -0.34], [0.42, 0.42, -0.375], [0.474, 0.62, -0.3885], [0.512, 0.712, -0.3875], [0.585, 0.720, -0.385], {at: c2000.anchor_pwm, add: [-0.012, 0.010, 0.008]}, {at: c2000.anchor_pwm}]
-      esp32s3: [{at: drive.anchor_control}, {at: drive.anchor_control, add: [0, -0.05, 0.02]}, [0.33, 0.30, -0.34], [0.42, 0.40, -0.375], [0.474, 0.55, -0.3885], [0.53, 0.59, -0.387], {at: esp32s3.anchor_link, add: [-0.034, -0.0102, 0.004]}, {at: esp32s3.anchor_link, add: [-0.0228, -0.0102, 0]}]
-      rpi5: [{at: drive.anchor_control}, {at: drive.anchor_control, add: [0, -0.05, 0.02]}, [0.33, 0.30, -0.34], [0.42, 0.40, -0.375], [0.474, 0.55, -0.3885], [0.50, 0.64, -0.387], {at: rpi5.anchorgpio40, add: [-0.0127, 0.012, 0.004]}, {at: rpi5.anchorgpio40, add: [-0.0127, 0, 0]}]
+# The cables of each board, one set visible at a time: a sheath that comes out of the wire duct and opens into wires. A drawing: no wire has
+# a pin or a signal. {board: [right, up, out]} is a place from the centre of the board; `step` is what separates two wires at the connector.
+plate_face: -0.394
+wiring:
+  drive:                      # with every board: the control cable leaves the drive by its free gland and goes to the duct
+    looms:
+      - sheath: {radius: 0.0042, color: "#8b949a", points: [[0.24, 0.215, -0.368], [0.236, 0.262, -0.345], [0.222, 0.325, -0.292], [0.215, 0.385, -0.2795], [0.215, 0.448, -0.2795]]}
+        wires: {count: 6, radius: 0.0009, colors: ["#c8452f", "#e0b13a", "#3b8f5a", "#2f6fb5", "#e8e8e4", "#6b4a34"], step: [0.0036, 0, 0], into: terminals, path: [{at: drive.anchor_control, add: [0.006, -0.026, 0.008]}, {at: drive.anchor_control, add: [0.006, -0.007, 0.006]}, {at: drive.anchor_control, add: [0.006, 0, -0.0006]}]}
+  c2000:
+    looms:
+      - sheath: {radius: 0.0042, color: "#8b949a", points: [[0.63, 0.215, -0.368], [0.632, 0.262, -0.366], [0.637, 0.34, -0.385], [0.6365, 0.43, -0.3885], [0.636, 0.505, -0.387]]}
+        wires: {count: 20, radius: 0.0006, colors: ["#b8403a", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba"], step: [0.00127, 0, 0], into: control, path: [{board: [0.046, -0.058, 0.006]}, {board: [0.046, -0.040, 0.0155]}, {board: [0.046, -0.0275, 0.0178]}]}
+      - sheath: {radius: 0.003, color: "#2d4a5a", points: [[0.70, 0.215, -0.368], [0.70, 0.262, -0.366], [0.697, 0.34, -0.387], [0.692, 0.45, -0.3895], [0.687, 0.53, -0.388]]}
+        wires: {count: 6, radius: 0.0007, colors: ["#c8452f", "#1d1f21", "#3b8f5a", "#e8e8e4", "#e0b13a", "#2f6fb5"], step: [0, 0.0021, 0], into: encoder, path: [{board: [0.0865, -0.034, 0.010]}, {board: [0.078, -0.013, 0.0175]}, {board: [0.0655, -0.0095, 0.0168]}, {board: [0.0608, -0.0095, 0.0132]}]}
+      - sheath: {radius: 0.0021, color: "#17191b", points: [[0.47, 0.215, -0.368], [0.47, 0.262, -0.366], [0.464, 0.36, -0.387], [0.458, 0.50, -0.389], {board: [-0.128, -0.045, -0.002]}, {board: [-0.115, -0.008, 0.0032]}, {board: [-0.092, -0.004, 0.0032]}]}
+    clamps: [[0.6365, 0.43, 0.014], [0.6935, 0.43, 0.012], [0.4605, 0.43, 0.010]]
+    fittings:
+      - {kind: idc, name: control, ways: 20, at: [0.046, -0.0246, 0.0101]}
+      - {kind: jst, name: encoder, ways: 6, at: [0.0608, -0.0095, 0.0076]}
+      - {kind: usb, name: supply, away: [-1, 0], at: {anchor: anchor_usb, add: [0.0012, 0, 0]}}
+  esp32s3:
+    looms:
+      - sheath: {radius: 0.0042, color: "#8b949a", points: [[0.52, 0.215, -0.368], [0.52, 0.262, -0.366], [0.522, 0.34, -0.385], [0.524, 0.43, -0.3885], [0.526, 0.515, -0.387]]}
+        wires: {count: 10, radius: 0.0008, colors: ["#c8452f", "#1d1f21", "#e0b13a", "#3b8f5a", "#2f6fb5", "#8a5bb0", "#e8e8e4", "#d9822b", "#8b949a", "#6b4a34"], step: [0, 0.0035, 0], into: carrier, path: [{board: [-0.055, -0.004, 0.0005]}, {board: [-0.040, 0.0035, -0.005]}, {board: [-0.0300, 0.0035, -0.0044]}]}
+      - sheath: {radius: 0.003, color: "#2d4a5a", points: [[0.66, 0.215, -0.368], [0.66, 0.262, -0.366], [0.658, 0.34, -0.387], [0.656, 0.43, -0.3895], [0.654, 0.535, -0.388]]}
+        wires: {count: 6, radius: 0.0007, colors: ["#c8452f", "#1d1f21", "#3b8f5a", "#e8e8e4", "#e0b13a", "#2f6fb5"], step: [0, 0.0035, 0], into: carrier, path: [{board: [0.052, -0.013, 0.0005]}, {board: [0.040, -0.0105, -0.005]}, {board: [0.0300, -0.0105, -0.0044]}]}
+      - sheath: {radius: 0.0021, color: "#17191b", points: [[0.585, 0.215, -0.368], [0.585, 0.262, -0.366], [0.583, 0.34, -0.387], [0.583, 0.43, -0.390], {board: [-0.0058, -0.092, 0.001]}, {board: [-0.0052, -0.062, 0.0032]}]}
+    clamps: [[0.524, 0.43, 0.014], [0.656, 0.43, 0.012], [0.583, 0.43, 0.010]]
+    fittings:
+      - {kind: carrier, name: carrier, ways: 16, pins: 0.0114, sockets: 0.0073, at: [0, 0, -0.0092]}
+      - {kind: usb, name: supply, away: [0, -1], at: {anchor: anchor_usb, add: [0, 0.0016, 0]}}
+  rpi5:                       # the flat cable and the wires of the encoder pass behind the board and come to the header from above
+    looms:
+      - sheath: {radius: 0.0036, color: "#8b949a", points: [[0.566, 0.215, -0.368], [0.566, 0.262, -0.366], [0.569, 0.34, -0.385], [0.57, 0.43, -0.3885], [0.57, 0.51, -0.3885]]}
+        wires: {count: 26, radius: 0.0006, colors: ["#b8403a", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba", "#aeb5ba"], step: [0.00127, 0, 0], into: control, path: [{board: [-0.0201, -0.040, -0.0075]}, {board: [-0.0201, 0.0, -0.0078]}, {board: [-0.0201, 0.030, -0.0070]}, {board: [-0.0201, 0.0435, 0.004]}, {board: [-0.0201, 0.0385, 0.0155]}, {board: [-0.0201, 0.0282, 0.0178]}]}
+      - sheath: {radius: 0.003, color: "#2d4a5a", points: [[0.64, 0.215, -0.368], [0.64, 0.262, -0.366], [0.634, 0.34, -0.387], [0.624, 0.43, -0.3895], [0.612, 0.53, -0.3895], [0.602, 0.60, -0.3895], [0.5985, 0.622, -0.3885]]}
+        wires: {count: 5, radius: 0.0007, colors: ["#c8452f", "#1d1f21", "#3b8f5a", "#e8e8e4", "#e0b13a"], step: [0.00254, 0, 0], into: encoder, path: [{board: [0.0068, 0.047, 0.004]}, {board: [0.0068, 0.048, 0.022]}, {board: [0.0068, 0.035, 0.0325]}, {board: [0.0068, 0.0268, 0.0300]}, {board: [0.0068, 0.0264, 0.0236]}]}
+      - sheath: {radius: 0.0021, color: "#17191b", points: [[0.548, 0.215, -0.368], [0.548, 0.262, -0.366], [0.5475, 0.34, -0.387], [0.552, 0.43, -0.390], {board: [-0.0335, -0.092, 0.001]}, {board: [-0.0324, -0.054, 0.0032]}]}
+    clamps: [[0.57, 0.43, 0.012], [0.624, 0.43, 0.012], [0.552, 0.43, 0.010]]
+    fittings:
+      - {kind: idc, name: control, ways: 26, at: [-0.0201, 0.0252, 0.0101]}
+      - {kind: crimp, name: encoder, ways: 5, at: [0.0068, 0.0264, 0.0101]}
+      - {kind: usb, name: supply, away: [0, -1], at: {anchor: anchorpi5-power, add: [0, -0.0037, -0.0016]}}
 couplings: [{x: 0.30, radius: 0.036}, {x: 0.464, radius: 0.036}]   # where the translucent disc shows that the shaft turns
 views:                        # camera, then the point it looks at (with the table at its height)
   bench: {title: Bench, camera: [1.05, 1.62, 3.05], target: [0.40, 0.76, -0.05]}
@@ -46,9 +81,9 @@ boards:
   c2000: {title: C2000 F28379D}
   esp32s3: {title: ESP32-S3}
   rpi5: {title: Raspberry Pi 5}
-standoffs:                    # from the centre of each board: [right, up]
+standoffs:                    # from the centre of each board: [right, up, and its top if it is not the board]
   c2000: [[-0.0615, 0.0255], [0.0615, 0.0255], [-0.0615, -0.0255], [0.0615, -0.0255]]
-  esp32s3: [[-0.0114, 0.0265], [0.0114, 0.0265], [-0.0114, -0.0265], [0.0114, -0.0265]]
+  esp32s3: [[-0.0285, 0.0335, -0.0070], [0.0285, 0.0335, -0.0070], [-0.0285, -0.0335, -0.0070], [0.0285, -0.0335, -0.0070]]   # those of the terminal adapter
   rpi5: [[-0.0395, 0.0245], [0.0185, 0.0245], [-0.0395, -0.0245], [0.0185, -0.0245]]
 heat:                         # scales of the colours, degC
   housing: [40, 120]

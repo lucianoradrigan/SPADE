@@ -1,5 +1,6 @@
 // The bench in three dimensions. It places the models and moves them with the numbers of the engine: it computes no
 // physics. three.js (MIT) and the models are files of the repository, served by the app itself.
+import { buildWiring } from "./wiring.js";
 const PHASE = { u: "#c8452f", v: "#d9a21b", w: "#2f6fb5" };
 const SHELL = ["frame", "end_shield_de", "end_shield_nde", "terminal_box", "fan_cowl"];
 const HEATED = ["frame", "end_shield_de", "end_shield_nde"];
@@ -45,7 +46,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
     if (anchor) holder.position.copy(anchor.position); holder.position.z += 0.012; rest = holder.position.z; parts[name] = holder; G.add(holder);
   }
   for (const [id, pegs] of Object.entries(cfg.standoffs)) {      // what holds each board on the plate
-    const m = paint("#b9a06a", 0.4, 0.7); for (const [x, y] of pegs) { const o = new T.Mesh(new T.CylinderGeometry(0.0022, 0.0022, 0.0135, 12).translate(0, -0.00675, 0), m); o.position.set(x, 0.0002, -y); parts[id].children[0].parent.add(o); }
+    const m = paint("#b9a06a", 0.4, 0.7); for (const [x, y, top = 0.0002] of pegs) { const h = 0.0133 + top, o = new T.Mesh(new T.CylinderGeometry(0.0022, 0.0022, h, 12).translate(0, -h / 2, 0), m); o.position.set(x, top, -y); parts[id].children[0].parent.add(o); }
   }
   scene.updateMatrixWorld(true);
   const place = (p) => { if (Array.isArray(p)) return V(...p); const [m, n] = p.at.split("."), o = find(m, n); return (o ? G.worldToLocal(o.getWorldPosition(V())) : V()).add(V(...(p.add || [0, 0, 0]))); };
@@ -57,13 +58,11 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
   for (const id of BOARDS) {
     const h = parts[id], b = new T.Box3().setFromObject(h); size_of[id] = b.isEmpty() ? V(0.1, 0.06, 0.02) : b.getSize(V()); [h.position.x, h.position.y] = cfg.boards.main; h.visible = id === board;
   }
-  const route = (c, chosen) => c.routes[chosen].map(place);
-  function lay(id) {                                            // the cable of the drive ends on the connector of the board, also while it moves
-    scene.updateMatrixWorld(true);
-    for (const [name, c] of Object.entries(cfg.cables)) { if (!c.routes) continue; cables[name].geometry.dispose(); cables[name].geometry = tube(route(c, id), c.radius); }
-  }
   scene.updateMatrixWorld(true);
-  for (const [name, c] of Object.entries(cfg.cables)) { const o = new T.Mesh(tube(c.points ? c.points.map(place) : route(c, board), c.radius), paint(c.color, 0.55)); o.castShadow = true; cables[name] = o; G.add(o); }
+  const wiring = buildWiring(T, G, cfg, parts, find, rest);      // the cables and connectors of each board
+  for (const id of BOARDS) { const s = new T.Box3().setFromObject(parts[id]); if (!s.isEmpty()) s.getSize(size_of[id]); }
+  wiring.show(board, 0);
+  for (const [name, c] of Object.entries(cfg.cables)) { const o = new T.Mesh(tube(c.points.map(place), c.radius), paint(c.color, 0.55)); o.castShadow = true; cables[name] = o; G.add(o); }
   function choose(id, at_once) {
     if (id === board && !swap) return;
     const out = BOARDS.find((b) => parts[b].visible); swap = { out, to: id, s: performance.now(), z: parts[out].position.z }; board = id;
@@ -73,7 +72,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
     const ease = (x) => { const e = Math.max(0, Math.min(1, x)); return e * e * (3 - 2 * e); }, off = rest + 0.09, id = q < 0.5 ? swap.out : swap.to;
     for (const b of BOARDS) parts[b].visible = b === id;
     parts[id].position.z = q < 0.5 ? swap.z + (off - swap.z) * ease(2 * q) : rest + 0.09 * (1 - ease(2 * q - 1));
-    lay(id); if (!low) shadow(); if (q === 1) { parts[swap.out].position.z = parts[swap.to].position.z = rest; swap = null; }
+    wiring.show(id, parts[id].position.z - rest); if (!low) shadow(); if (q === 1) { parts[swap.out].position.z = parts[swap.to].position.z = rest; swap = null; }
   }
   const discs = cfg.couplings.map((c) => { const o = new T.Mesh(new T.CylinderGeometry(c.radius, c.radius, 0.022, 48, 1, true).rotateZ(Math.PI / 2), new T.MeshBasicMaterial({ color: "#dfe6ea", transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide })); o.position.set(c.x, cfg.shaft_height, 0); G.add(o); return o; });
 
@@ -127,7 +126,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
   let shift = [0, 0];
   function aside(o) { shift = o; if (o[0] || o[1]) cam.setViewOffset(wide, high, o[0], o[1], wide, high); else cam.clearViewOffset(); }
   function close() {                                            // the camera of the chosen board: as near as the free part of the picture allows
-    const tan = Math.tan((cam.fov * Math.PI) / 360), i = insets(), [x, y] = cfg.boards.main, s = size_of[board], x0 = x - s.x / 2 - 0.008, x1 = x + s.x / 2 + 0.008, y0 = y - s.y / 2 - 0.006, y1 = y + s.y / 2 + 0.022;
+    const tan = Math.tan((cam.fov * Math.PI) / 360), i = insets(), [x, y] = cfg.boards.main, s = size_of[board], x0 = x - s.x / 2 - 0.008, x1 = x + s.x / 2 + 0.008, y0 = y - s.y / 2 - 0.03, y1 = y + s.y / 2 + 0.022;
     const side = wide - i.left - i.right > 0.3 * wide, left = side ? i.left : 0, right = side ? i.right : 0, w = wide - left - right, h = Math.max(120, high - i.top - i.bottom), scale = Math.min(w / (x1 - x0), h / (y1 - y0)), d = (1.03 * high) / (2 * scale * tan);
     const t = V((x0 + x1) / 2, (y0 + y1) / 2 + cfg.table_height, rest);
     return [t, V(0.10, 0.12, 1).normalize().multiplyScalar(d).add(t), [wide / 2 - left - w / 2, high / 2 - i.top - h / 2]];
@@ -161,7 +160,7 @@ export async function buildWorld(T, canvas, stage, data, progress, reduced, soft
   const seen = new ResizeObserver(size); seen.observe(stage); size();
   return {
     apply, render, go, motor: () => parts.motor, axis: cfg.shaft_height, quality, coarse, pick, screen, missing, choose, fit: () => { if (view === "board") go(view); }, moving: () => Boolean(swap || tween || !drawn),          // still moving until the new camera is on the screen: a click lands on what is drawn
-    board: () => ({ chosen: board, view, places: Object.fromEntries(BOARDS.map((b) => [b, { visible: parts[b].visible, x: parts[b].position.x, y: parts[b].position.y, z: parts[b].position.z }])), memory: { ...renderer.info.memory } }),
+    wiring, board: () => ({ chosen: board, view, places: Object.fromEntries(BOARDS.map((b) => [b, { visible: parts[b].visible, x: parts[b].position.x, y: parts[b].position.y, z: parts[b].position.z }])), memory: { ...renderer.info.memory } }),
     where: (id) => { const p = parts[id].getWorldPosition(V()).project(cam), r = canvas.getBoundingClientRect(); return [r.left + ((p.x + 1) / 2) * r.width, r.top + ((1 - p.y) / 2) * r.height]; },
     angle: () => (turning[0] ? turning[0].rotation.x : 0), isLow: () => low, info: () => { const g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""; },
     dispose() { seen.disconnect(); ctl.dispose(); scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { for (const t of Object.values(m)) if (t && t.isTexture) t.dispose(); m.dispose(); } }); if (scene.environment) scene.environment.dispose(); renderer.dispose(); renderer.forceContextLoss(); },

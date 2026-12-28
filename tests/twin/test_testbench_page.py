@@ -58,17 +58,22 @@ def test_every_part_of_the_scene_names_a_file_and_every_cable_a_known_part():
         assert (scene.ASSETS / m["file"]).is_file(), name
     assert set(s["views"]) == {"bench", "motor", "shaft", "load", "drive", "boards", "screen"}
     for c in s["cables"].values():
-        for p in c["points"] if "points" in c else sum(c["routes"].values(), []):
+        for p in c["points"]:
             assert len(p) == 3 if isinstance(p, list) else p["at"].split(".")[0] in s["models"]
 
 
-def test_there_is_one_place_for_the_board_and_a_route_for_each():
+def test_there_is_one_place_for_the_board_and_a_wiring_for_each():
     s = adapter.scene()
     assert list(s["boards"]) == ["main", "c2000", "esp32s3", "rpi5"] == ["main", *runner.BOARDS]
-    moving = {n: c["routes"] for n, c in s["cables"].items() if "routes" in c}
-    assert set(moving) == {"control"} and set(moving["control"]) == set(runner.BOARDS)          # no cable between boards: there is one
-    for board, r in moving["control"].items():
-        assert r[0]["at"].startswith("drive.") and r[-1]["at"].startswith(f"{board}.")
+    assert set(s["wiring"]) == {"drive", *runner.BOARDS}                    # no cable between boards: there is one
+    for board in runner.BOARDS:
+        w = s["wiring"][board]
+        assert len(w["looms"]) == 3 and len(w["clamps"]) == 3               # control, encoder and the supply of the board
+        assert all(x["sheath"]["points"][0][1] < 0.24 for x in w["looms"])  # they come out of the wire duct
+        into = {x["wires"]["into"] for x in w["looms"] if "wires" in x}
+        assert into <= {f["name"] for f in w["fittings"]} and any(f["kind"] == "usb" for f in w["fittings"])
+        assert all("board" in p for x in w["looms"] if "wires" in x for p in x["wires"]["path"])
+    assert "no pin of any board is defined" in adapter.data()["note"]
     assert adapter.data()["setup"]["topology"] == "one" and "topology" not in (scene._DIR / "bench.html").read_text(encoding="utf-8")
 
 

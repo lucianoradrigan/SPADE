@@ -22,6 +22,7 @@ from driveflow.viz.adapters import testbench_adapter as adapter
 from driveflow.viz.components import testbench_scene as scene
 from tests.browser.test_gui_cross_os import CHROME, _free_port, _start, _stop, env  # noqa: F401  (fixture)
 from tests.browser.test_motor_twin_scene import GL, NO_GL
+from experiments.motor_twin import w12_wiring
 from tests.twin.test_testbench_page import SETUPS
 
 pytest.importorskip("playwright.sync_api")
@@ -362,6 +363,17 @@ def test_the_chosen_board_takes_the_place_of_the_other_and_the_run_goes_on(bench
     b.board("rpi5")
     b.do("new")
     assert b.scene()["chosen"] == "rpi5"                                       # a new run keeps the board
+
+
+def test_each_board_has_its_own_cables_and_they_end_on_its_connectors(bench):
+    b = bench()
+    for board in ("esp32s3", "rpi5", "c2000"):
+        b.page.locator(".tb select[data-board]").select_option(board)
+        b.page.wait_for_function("(id) => { const w = window.__tb.world, s = w.wiring.seen(); return !w.moving() && s.length === 2 && s.includes('drive') && s.includes(id); }", arg=board)
+        d = b.page.evaluate(w12_wiring.DISTANCES, board)                    # in mm
+        assert len(d["wires"]) > 10 and max(d["wires"]) <= 1, (board, max(d["wires"]))
+        assert len(d["plugs"]) >= 2 and max(v for c in d["plugs"].values() for v in c) <= 1, (board, d["plugs"])
+    assert max(b.page.evaluate(w12_wiring.DISTANCES, "drive")["wires"]) <= 1 and b.errors == []
 
 
 def test_a_saved_run_with_three_boards_opens_as_it_was(bench):
