@@ -41,8 +41,8 @@ Sources: `docs/audit/assistant/e3_v2_plants.md`, `dc_perm_ex_v2_convergence.md`,
 
 | Entry | Run | Notes |
 |---|---|---|
-| `dc_motor/pc/classifier` | `pc_server_5class_w2048/2026-11-04_run01` | Trained on corrected-converter data (AI-N27 mitigated). Confidently wrong at 50 rad/s, below its grid (AI-N29, open) |
-| `dc_motor/rpi5/classifier` | `rpi5_resnet1d_se_5class_w2048/2026-11-04_run01` | Corrected-converter data; too large for the C2000 (AI-N25) |
+| `dc_motor/pc/classifier` | `pc_server_5class_w2048/2026-11-10_run01` (since 2026-11-16) | Trained on corrected-converter data (AI-N27 mitigated), 40–220 rad/s (AI-N29 corrected for PC and RPi5) |
+| `dc_motor/rpi5/classifier` | `rpi5_resnet1d_se_5class_w2048/2026-11-10_run01` (since 2026-11-16) | Corrected-converter data; too large for the C2000 (AI-N25) |
 | `dc_motor/esp32/classifier` | `esp32_dscnn/2026-10-18_run01` | 3 classes; trained on data with the S-21 artifact (AI-N27 open for ESP32). The pre-registered int8 repair did not pass (AI-N28) |
 | `vsc_dpc/pc/regressor` | `pc_full/2026-10-19_run01` | |
 | `vsc_dpc/rpi5/regressor` | `rpi5_tcn/2026-10-20_run01` | About 20× its window on the C2000 at 10 kHz (AI-N24, AI-N26) |
