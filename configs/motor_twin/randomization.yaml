@@ -24,6 +24,7 @@ partitions:            # one seed = one condition; both ends included
   testbench_b: {seeds: [67000, 67999], conditions: 1000, uses: criterion K4b; once}
   # added on 2026-12-27 for the extra X1 of the test bench, before any use (criteria.md, section 5.13)
   startup_c: {seeds: [68000, 68999], conditions: 1000, uses: criterion K13; once}
+  detector_iq: {seeds: [70000, 72449], conditions: 2450, uses: 'criterion K18, the lowest current at which the detector gives an opinion; once'}
   reserve: {seeds: [40000, 41999], conditions: 2000, uses: only if test was burned by a declared error}
 ranges:                # uniform; "scale" multiplies the nominal value
   l_d: {scale: [0.7, 1.3]}

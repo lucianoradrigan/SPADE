@@ -386,3 +386,28 @@ because the frozen-sensor protection of the C code judges from 5 rad/s.
 
 Reported without a limit: the same machines with a load that opposes the motion, of 10 % and 50 % of the bring-up torque.
 A run with this start must also repeat with the same bits in the browser (K2 is repeated with it in half of its conditions).
+
+### 5.15 Added on 2026-12-27 for finding AI-N88: the lowest current at which the detector gives an opinion
+
+Luciano's order (point 1), written before the measuring program. One limit of |i_q| for the whole Motor Twin page and the test bench.
+It is a rule of the screen: the network and its thresholds do not change.
+
+**Known before writing this:** an exploratory test made outside this repository (350 motors per load) with false alarms in 28 % of the
+windows below 3 A, 3.2 % from 6 to 10 A and 0.4–1.0 % from 10 to 30 A; and `w1_detector_no_load.md`.
+
+| Definition | Value |
+|---|---|
+| Conditions | New partition `detector_iq`, seeds 70000–72449, 2,450 machines with the non-idealities of section 2: 350 in each of seven bands of i_q: 0–3, 3–6, 6–10, 10–15, 15–20, 20–30 and over 30 A. In the first six the load is the one that gives a current uniform in the band; over 30 A the machine keeps its own load, and it is drawn again with the next candidate of its seed when that gives less than 30 A |
+| Run | The test bench (C engine, detector network of `foc`), set-up T2, at a constant speed and load, with its limit of current removed. The detector learns its healthy reference; then 10 healthy windows of 100 ms |
+| Band of a window | Mean of the reference of i_q in that window: the quantity the rule looks at |
+| False alarm | A healthy window with a score over 1 |
+
+| ID | Criterion | Passes if |
+|---|---|---|
+| K18 | False alarms with the candidate limit of 10 A | ≤ 2 % of the healthy windows in **each** band 10–15, 15–20, 20–30 and > 30 A, with at least 300 healthy machines in each |
+
+**Decision, fixed now:** if K18 passes, the limit is 10 A; if not, 30 A. No other value is tried.
+
+Reported without a limit: the bands below 10 A, and the detection of each of the seven faults in each band, with the severities of section 2 (`fault_severity`) on
+the same machines after the healthy windows. Detected: a score over 1 in any of the five windows after the fault, as in F1. A run that the protections
+stop before a window is over is counted apart.
