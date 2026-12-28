@@ -812,7 +812,10 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N88** (Medium, found 2026-12-27 by the test bench, pre-existing): the detector of the motor twin gives false alarms on a healthy machine without load. **Mitigated**: no opinion below 10 A of i_q in the whole page, by criterion K18 on 2,450 new machines (`docs/audit/motor_twin/w9_detector_current.md`).
 - **AI-N89** (Medium, found 2026-12-27 by the trial of K18): the test bench learned the healthy reference before the speed had settled and gave false alarms on healthy machines. **Fixed**: it waits 1 s at the target.
 
-**Next free IDs: S-34 (S-29 is proposed for the vibration finding) and AI-N90.**
+- **AI-N90** (Low, open, found 2026-12-28): the assistant asks about DC-DC Converters when the user asks what back EMF is, because its page matcher takes "back" for "buck".
+- **AI-N91** (Low, open, found 2026-12-28): before the first pass, Monitoring says that the DC motor has no promoted classifier; it has one.
+
+**Next free IDs: S-34 (S-29 is proposed for the vibration finding) and AI-N92.**
 
 ## 18. Motor twin (round 2026-12-26, and its closing round of 2026-12-27, merged into `dev`)
 
