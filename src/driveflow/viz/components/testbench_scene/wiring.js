@@ -67,7 +67,10 @@ export function buildWiring(T, G, cfg, parts, find, rest) {
   const inside = (id, at) => { if (Array.isArray(at)) return at; const o = find(id, at.anchor), p = o ? parts[id].worldToLocal(o.getWorldPosition(V())) : V(); return [p.x + at.add[0], -p.z + at.add[1], p.y + at.add[2]]; };
   for (const [id, w] of Object.entries(cfg.wiring)) {
     const b = bag(), o = (ends[id] = []); for (const l of w.looms) loom(b, l, id);
-    for (const [x, y, wide] of w.clamps || []) { add(b, new T.BoxGeometry(wide, 0.008, 0.0012).translate(x, y, cfg.plate_face + 0.0086), PART.clamp); for (const s of [-1, 1]) add(b, new T.BoxGeometry(0.0016, 0.008, 0.0092).translate(x + s * (wide / 2), y, cfg.plate_face + 0.0046), PART.clamp); }
+    for (const [x, y, wide, on] of w.clamps || []) {             // a bridge with two feet: across the cable, which on the panel runs sideways
+      const face = on ? cfg.panel_face : cfg.plate_face, put = (g) => add(b, (on ? g.rotateZ(Math.PI / 2) : g).translate(x, y, face), PART.clamp);
+      put(new T.BoxGeometry(wide, 0.008, 0.0012).translate(0, 0, 0.0104)); for (const s of [-1, 1]) put(new T.BoxGeometry(0.0016, 0.008, 0.0104).translate(s * (wide / 2), 0, 0.0052));
+    }
     all[id] = mesh(b); G.add(all[id]);
     if (!w.fittings) continue;
     const f = bag(), places = w.fittings.map((x) => { const at = inside(id, x.at); FITTINGS[x.kind](f, at, x); return { name: x.name, contacts: x.kind === "carrier" ? [-1, 1].map((s) => [at[0] + s * x.pins, at[1], at[2] + 0.0016 + x.sockets]) : [at] }; });

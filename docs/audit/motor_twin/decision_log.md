@@ -194,8 +194,10 @@ Asked by the round document. Checked with `grep` over `src/driveflow/twin` and `
 
 ## L37 — The wiring of each board (2026-12-28, Luciano's order)
 
-- **Three cables for each board instead of one tube:** control, encoder and the supply of the board. Luciano asked for a more realistic connection. They come out of the wire duct, are clamped to the
-  plate, and end on the connectors that the models of the boards already have. On the side of the drive, the control cable uses the free gland.
+- **Three cables for each board instead of one tube:** control, encoder and the supply of the board. Luciano asked for a more realistic connection. They are clamped to the
+  plate and end on the connectors that the models of the boards already have.
+- **The control cable goes in view, in one piece, from the free gland of the drive to the board.** The first version hid it in the wire duct; Luciano wanted to see what joins the board and the drive.
+  The cables of the encoder and of the supply still come out of the duct.
 - **The ESP32-S3 sits on a terminal adapter,** because the pins of its module point backwards: the adapter is generic, like the rest of the bench.
 - **It is a drawing.** No wire has a pin, a signal or a length. The page and the guide say it, because a drawing that looks real can be taken for a guide to connect a board.
 - **The cables stretch while a board is being changed** instead of being drawn again: the change makes no new geometry (K24).

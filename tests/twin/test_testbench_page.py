@@ -68,8 +68,9 @@ def test_there_is_one_place_for_the_board_and_a_wiring_for_each():
     assert set(s["wiring"]) == {"drive", *runner.BOARDS}                    # no cable between boards: there is one
     for board in runner.BOARDS:
         w = s["wiring"][board]
-        assert len(w["looms"]) == 3 and len(w["clamps"]) == 3               # control, encoder and the supply of the board
-        assert all(x["sheath"]["points"][0][1] < 0.24 for x in w["looms"])  # they come out of the wire duct
+        control, *others = (x["sheath"]["points"] for x in w["looms"])
+        assert control[0][:2] == [0.215, 0.43] and min(p[1] for p in control) > 0.24    # one piece from the gland of the drive to the board, over the duct
+        assert len(others) == 2 and all(p[0][1] < 0.24 for p in others)     # the encoder and the supply of the board come out of the duct
         into = {x["wires"]["into"] for x in w["looms"] if "wires" in x}
         assert into <= {f["name"] for f in w["fittings"]} and any(f["kind"] == "usb" for f in w["fittings"])
         assert all("board" in p for x in w["looms"] if "wires" in x for p in x["wires"]["path"])
