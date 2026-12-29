@@ -199,13 +199,13 @@ def test_every_overview_video_guide_is_embedded_and_in_the_readme():
     at = AppTest.from_file(APP_PATH, default_timeout=120)
     at.run()
     assert not at.exception
-    assert len(VIDEO_GUIDES) == 7
+    assert len(VIDEO_GUIDES) == 8
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for video, *_ in VIDEO_GUIDES:
         assert f"https://www.youtube.com/watch?v={video}" in readme
     assert not at.get("video")                     # AI-N87: no player, no request, until the user asks
     at.toggle(key="overview_video_players").set_value(True).run()
-    assert not at.exception and len(at.get("video")) == 7
+    assert not at.exception and len(at.get("video")) == 8
 
 
 def test_readme_credits_every_author_and_the_citation_shown_in_the_app():
