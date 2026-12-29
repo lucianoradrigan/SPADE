@@ -213,7 +213,7 @@ def _learned(run) -> None:
     gains = aa.linear_gains(pol)
     if gains is not None:
         st.markdown("**The gains of the linear policy** (inputs scaled to about ±1)")
-        st.dataframe(gains, hide_index=True, width="stretch", column_config={c: st.column_config.NumberColumn(format="%.3g") for c in gains.columns if c != "Input"})
+        st.dataframe(gains, hide_index=True, width="stretch", height=35 * (len(gains) + 1) + 3, column_config={c: st.column_config.NumberColumn(format="%.3g") for c in gains.columns if c != "Input"})
 
 
 def signals_chart(shown: dict, key: str) -> None:

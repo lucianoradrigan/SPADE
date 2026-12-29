@@ -7,6 +7,7 @@ import pandas as pd
 
 from driveflow.control.ac_drive import benchmark as bm
 from driveflow.control.ac_drive import runner
+from driveflow.control.ac_drive.agents import REWARD_SCALE
 from driveflow.control.ac_drive.objective import LIMIT_WEIGHT, PRESETS, StageCost
 from driveflow.control.ac_drive.plant import config, load_drive, mtpa
 from driveflow.control.ac_drive.policy import ALGORITHMS, NETWORKS, Policy, PolicyDefinition
@@ -98,8 +99,8 @@ def policy_view(p: Policy, torque: float, next_torque: float, speed_rpm: float) 
     env.set_reference(sweep)
     obs = env.observe()
     if p.kind == "finite":
-        q = p.output(obs)[0]
-        return {"q": [float(x) for x in q], "chosen": int(np.argmax(q))}
+        q = p.output(obs)[0]                                   # the network learned REWARD_SCALE·r; the page shows Q of r = −ℓ
+        return {"q": [float(x) / REWARD_SCALE for x in q], "chosen": int(np.argmax(q))}
     u = p.act(obs)
     u = u * np.minimum(1.0, d.v_max / np.maximum(np.hypot(u[:, 0], u[:, 1]), 1e-9))[:, None]
     return {"torque_ref": sweep.tolist(), "u_d": u[:, 0].tolist(), "u_q": u[:, 1].tolist()}

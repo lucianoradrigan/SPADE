@@ -112,7 +112,7 @@ _DIAGRAM_COMPONENT_DETAILS = {
         "one training set, even though the mechanism (windowing code) is shared."
     ),
     "Gymnasium environments": (
-        "`envs/registry.py` registers `SPADE/DcMotor-v0`, `SPADE/Vsc-v0`, `SPADE/Buck-v0`, `SPADE/Pmsm-v0` "
+        "`envs/registry.py` registers `SPADE/DcMotor-v0`, `SPADE/Vsc-v0`, `SPADE/Buck-v0`, `SPADE/Pmsm-v0`, `SPADE/PmsmDrive-v0` "
         "(native plants) and `SPADE/BuckSurrogate-v0`. The packaged surrogate is fitted to SPADE's own "
         "averaged buck, not to PLECS: it validates the surrogate mechanics, not fidelity to any PLECS circuit. "
         "`SPADE/OmBuck-v0` runs the OpenModelica FMU BuckAveraged and replicates the native buck (it validates the "
@@ -215,7 +215,7 @@ _DIAGRAM_LAYOUT = [
     ("DC-DC converters", 12.6, 1.0, 3.6, 1.05, DARK["primary"], "DC-DC converters<br>averaged buck · DAB selector"),
     ("PLECS Plant Studio", 16.4, 1.0, 3.6, 1.05, DARK["training"], "PLECS Plant Studio<br>RPC sweeps → surrogate"),
     ("Common data layer", 6.9, 2.6, 7.4, 0.95, DARK["text_muted"], "Common data layer — Scenario · windowing · dataset<br>(domains never mixed, design doc Sec. 1)"),
-    ("Gymnasium environments", 14.5, 2.6, 7.4, 0.95, DARK["text_muted"], "Gymnasium environments — SPADE/*-v0<br>DcMotor · Vsc · Buck · Pmsm · BuckSurrogate"),
+    ("Gymnasium environments", 14.5, 2.6, 7.4, 0.95, DARK["text_muted"], "Gymnasium environments — SPADE/*-v0<br>DcMotor · Vsc · Buck · Pmsm · PmsmDrive · BuckSurrogate"),
     ("Classifier (CNN)", 5.0, 4.15, 3.6, 0.95, DARK["healthy"], "Classifier (CNN)<br>dc_motor · 5 classes · PC"),
     ("Regressor (LSTM/TCN)", 8.8, 4.15, 3.6, 0.95, DARK["healthy"], "Regressor (LSTM/TCN)<br>vsc_dpc · PC"),
     ("Tuning Studio", 12.6, 4.15, 3.6, 0.95, DARK["healthy"], "Tuning Studio<br>PSO · Bayesian · NSGA-II"),

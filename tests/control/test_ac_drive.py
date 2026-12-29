@@ -218,6 +218,20 @@ def test_the_agents_learn_and_repeat_with_the_same_seed(definition, steps):
     assert Policy(json.loads(json.dumps(policy.data))).act(np.zeros(definition.sizes[0])) == pytest.approx(policy.act(np.zeros(definition.sizes[0])))
 
 
+def test_the_page_shows_q_in_the_units_of_the_cost():
+    """The network learns ten times the reward; the page says r = -l, so its Q is the return of that r."""
+    from driveflow.control.ac_drive.agents import REWARD_SCALE, train
+    from driveflow.viz.adapters import ac_drive_adapter as aa
+
+    policy, _ = train(PolicyDefinition("dqn", (32, 32), "relu"), StageCost(), 100_000, seed=0)
+    v = aa.policy_view(policy, 0.0, 80.0, 1000.0)
+    env = DriveEnvBatch(1, "finite")
+    env.sim.reset(D.omega_e(1000.0), np.array(pl.mtpa(D, 0.0))[None], 0.3)
+    env.set_reference(np.array([80.0]))
+    assert v["q"] == pytest.approx((policy.output(env.observe())[0] / REWARD_SCALE).tolist()) and v["chosen"] == int(np.argmax(v["q"]))
+    assert -6.0 < max(v["q"]) < 0.0                                                               # about 0.35 per period at first, discounted with 0.9
+
+
 # --------------------------------------------------------------------------- job and page
 def _params(**k):
     return {"env_id": runner.ENV_ID, "steps": 20_000, "cost": PRESETS["current"][1], "policy": {"hidden": [], "gamma": 0.9}, "fcs_horizon": 1, "ccs_horizon": 5, **k}
