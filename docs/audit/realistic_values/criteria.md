@@ -27,3 +27,7 @@ If R2 fails, the result is reported; a range changed because of it is declared a
 **Limits known now.** The ranges describe common machines, not possible ones: a warning is not an error. The rules do not know the
 rated current of a PMSM (the page does not ask for it). Several limits are SPADE's own choice (`assumed`), and the panel says so.
 Rated values with different conventions (servo tables, hub motors, wheel motors) can move a ratio by a factor of up to about 1.5.
+
+**Amendment, 2026-12-29, before seeing any machine of R2:** a DC rule was added (`torque_per_ampere`: rated torque against ψ·I), because
+a rated torque 1,000 times too large gave no warning. Its range comes from the machines of the design. The units shown for the motors
+are now those of the pages (Ω, H, Wb). A rule about a result of the RL Lab was added (`ac_drive`, switching frequency).

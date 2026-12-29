@@ -10,6 +10,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
 
+from driveflow.viz import unusual_values
 from driveflow.viz.adapters import ac_drive_adapter as aa
 from driveflow.viz.adapters import jobs_adapter as ja
 from driveflow.viz.adapters import rl_adapter as ra
@@ -86,6 +87,7 @@ def cost_and_mpc() -> tuple[dict | None, int, int]:
         offset = f"{res['torque_error_steady_nm']:.2f} N·m of steady torque error (rms)" if res["torque_error_steady_nm"] is not None else "no steady state"
         st.caption(f"{s['controller']} at {s['speed_rpm']:g} rpm: {res['outcome']}, mean cost {res['mean_cost']:.4f}, {offset}, {res['switching_khz']:.1f} kHz of switching (mean), "
                    f"{res['copper_loss_w']:.0f} W of copper loss. Evaluation run {kept['run']['run_id']}.")
+        unusual_values.watch("rl_lab", "ac_drive", {"switching_khz": res["switching_khz"]})
     st.markdown("##### 3 · What the FCS-MPC compares in one period")
     v = aa.vector_costs(cost.to_dict(), 0.0, 80.0, speed)
     fig = _bars(v["cost"], v["chosen"], "vibration")

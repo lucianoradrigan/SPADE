@@ -52,6 +52,22 @@
 .spade-dock.is-min .dock-panel { display: none; }
 .spade-dock.is-min .dock-bubble { display: inline-flex; }
 .spade-dock.is-closed { display: none; }
+[hidden] { display: none !important; }
+.dock-findings:empty { display: none; }
+.dock-body .dock-findings { list-style: none; padding: 0; }
+.dock-findings li { padding: 6px 0 6px 10px; border-left: 3px solid var(--dock-border, #2B465D); margin-bottom: 6px; }
+.dock-findings li.is-far { border-left-color: var(--dock-warning, #F59E0B); }
+.dock-findings strong, .dock-findings span { display: block; }
+.dock-usual { color: var(--dock-text, #E2E8F0); }
+.dock-why { color: var(--dock-muted, #93A9C1); font-size: 0.86rem; }
+.dock-values { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 4px 0 8px; }
+.dock-values dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.dock-sources { color: var(--dock-muted, #93A9C1); font-size: 0.82rem; }
+.dock-sources summary { cursor: pointer; }
+.dock-sources a { color: var(--dock-primary, #38BDF8); overflow-wrap: anywhere; }
+.dock-apply { border-color: var(--dock-primary, #38BDF8); }
 @media (prefers-reduced-motion: reduce) {
   .dock-panel, .dock-btn, .dock-bubble { transition: none !important; animation: none !important; }
 }
+.dock-suggested { background: var(--dock-raised, #19344E); border-radius: 8px; padding: 8px 10px; margin: 6px 0 10px; }
+.dock-suggested .dock-values { margin: 4px 0 0; }

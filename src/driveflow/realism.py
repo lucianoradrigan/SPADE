@@ -76,6 +76,7 @@ def _buck_load(p):
 QUANTITIES = {
     "dc_motor": {
         "emf_share": lambda p: 100 * p["psi_e"] * p["omega_n"] / p["u_n"],
+        "torque_per_ampere": lambda p: 100 * p["torque_n"] / (p["psi_e"] * p["i_n"]),
         "resistance_drop": lambda p: 100 * p["r_a"] * p["i_n"] / p["u_n"],
         "electrical_time_constant": lambda p: 1e3 * p["l_a"] / p["r_a"],
         "mechanical_time_constant": lambda p: 1e3 * p["j_rotor"] * p["r_a"] / p["psi_e"] ** 2,
@@ -122,7 +123,7 @@ def _band(rule: dict, plant: str, p: dict) -> dict:
     """The range that applies: some ranges depend on the size of the machine (rated volts times amperes)."""
     if "bands" not in rule:
         return rule
-    size = _dc_power(p) if plant == "dc_motor" else p.get("size_va", math.inf)
+    size = _dc_power(p) if p.get("u_n") and p.get("i_n") else math.inf
     return next((b for b in rule["bands"] if size < b.get("below_va", math.inf)), rule["bands"][-1])
 
 
@@ -203,7 +204,7 @@ def check(plant: str, params: dict) -> Report:
         second = _level(after, band) if after is not None else None
         if first:
             found.append((name, rule, band, before, first))
-        if second:
+        if second and "field" in rule:       # a rule about a result has no value to change: its text says what to do
             field = _field(plant, rule, fixed, touched)
             x = _suggest(plant, name, field, rule, band, after, fixed)
             if x is not None:
@@ -224,7 +225,7 @@ def check(plant: str, params: dict) -> Report:
 def _violations(plant: str, p: dict) -> list:
     out = []
     for name, rule in rules()["plants"].get(plant, {}).items():
-        v = quantity(plant, name, p)
+        v = quantity(plant, name, p) if "field" in rule else None
         if v is not None and _level(v, _band(rule, plant, p)):
             out.append(name)
     return out
@@ -265,3 +266,35 @@ def describe(plant: str, report: Report, params: dict, lang: str = "en") -> dict
     return {"items": items, "sources": [{"text": s["text"], "url": s.get("url")} for s in sources.values()],
             "suggested": [{"field": k, "label": cfg["fields"][plant][k]["label"][lang], "current": show(plant, k, params.get(k) or 0.0), "suggested": show(plant, k, v)}
                           for k, v in report.suggested.items()]}
+
+
+# -- a simulation request (the keywords of Scenario), for the assistant's proposals and the examples
+_PLANT = {"dc_perm_ex_v1": "dc_motor", "dc_perm_ex_v2": "dc_motor", "dc_pmg132_v1": "dc_motor", "dc_pmg132_v2": "dc_motor", "pmsm_v1": "pmsm", "buck_v1": "buck", "vsc_dpc_v1": "vsc"}
+
+
+def from_condition(plant_config_id: str, kw: dict) -> tuple[str, dict] | None:
+    """(plant, values) of a simulation request, with the stock values where it gives none; None for a plant without rules."""
+    plant = _PLANT.get(plant_config_id)
+    if plant is None:
+        return None
+    if plant == "dc_motor":
+        from driveflow.datagen.plant_catalog import describe_plant
+
+        sm = describe_plant(plant_config_id)["stock_motor"]
+        motor, n = {**sm["motor_parameter"], **(kw.get("motor_parameter_overrides") or {})}, {**sm["nominal_values"], **(kw.get("dc_nominal_overrides") or {})}
+        p = {**{k: motor[k] for k in ("r_a", "l_a", "psi_e", "j_rotor")}, "u_n": n["u"], "i_n": n["i"], "omega_n": n["omega"], "torque_n": n["torque"],
+             "supply": kw.get("dc_supply_v") or sm["supply_v"], "load_torque": kw.get("load_torque_nm") or 0.0}
+        p.update({"torque_ref": kw["torque_ref_nm"]} if kw.get("torque_ref_nm") is not None else {"omega_ref": kw.get("omega_ref_rad_s")})
+        return plant, p
+    ref = dict(rules()["reference"][plant])
+    if plant == "pmsm":
+        mp = dict(kw.get("pmsm_motor_parameters") or {})
+        return plant, {**ref, **{("supply" if k == "u_supply" else k): v for k, v in mp.items()}}
+    if plant == "buck":
+        from driveflow.sim.buck_system import TAU, BuckParams
+
+        b = {**dataclasses.asdict(BuckParams()), **(kw.get("buck_parameter_overrides") or {})}
+        return plant, {"vin": kw.get("buck_vin_v") or b["v_in_v"], "vout": kw.get("buck_vout_ref_v") or ref["vout"], "r": kw.get("load_resistance_ohm") or b["load_resistance_ohm"],
+                       "r_step": kw.get("buck_load_step_ohm"), "l": b["l_h"], "c": b["c_f"], "r_l": b["r_l_ohm"], "i_max": b["i_max_a"], "f_sw": 1 / TAU}
+    limited = kw.get("vsc_voltage_limit_v") is not None
+    return plant, {"omega": kw.get("reference_omega_rad_s") or ref["omega"], "v_ref": None if limited else kw.get("reference_magnitude_v") or ref["v_ref"], "v_dc": 200.0}

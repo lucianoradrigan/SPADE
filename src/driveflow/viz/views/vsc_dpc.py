@@ -290,8 +290,9 @@ def render() -> None:
         "A trained DPC network tracking a rotating voltage reference on an identified VSC plant. Power electronics only: no rotating machinery, no bearing, no fault model.",
         [source_badge_html("simulated"), badge_html("TRAINED NETWORKS: DPC v3 near 8 Ω / v4 elsewhere (selected by operating point)", "training", "◆", f"{_DPC_NOMINAL_WEIGHTS_PATH.name} + {_DPC_WEIGHTS_PATH.name}")],
     )
-    from driveflow.viz import handoff
+    from driveflow.viz import handoff, unusual_values
 
+    unusual_values.apply_pending("vsc_dpc")
     handoff.apply("vsc_dpc")  # plan 2026-12-19 F4: a page configured by the assistant (nothing runs)
     ctrl, view = st.columns([1, 3], gap="medium")
     with ctrl:
@@ -313,6 +314,8 @@ def render() -> None:
         params = {"duration_s": float(duration_s), "seed": int(seed), "load_resistance_ohm": float(load_r), "reference_magnitude_v": float(magnitude), "reference_omega_rad_s": float(omega)}
         if limit_on:
             params["vsc_voltage_limit_v"] = UPSTREAM_CONVERTER_LIMIT_V
+        # with the limit on, the plant itself clamps the voltage: only the frequency can be unusual
+        unusual_values.watch("vsc_dpc", "vsc", {"omega": float(omega), "v_ref": None if limit_on else float(magnitude), "v_dc": UPSTREAM_DC_LINK_V})
         current = st.session_state.get("dpc_result")
         unchanged = current is not None and current["run"]["config_hash"] == config_hash(params)
         clicked = st.button("Generate DPC scenario", type="primary", key="dpc_run_button", width="stretch", disabled=unchanged, icon=":material/play_arrow:")

@@ -14,6 +14,8 @@ sources:
   pmp11494: {text: "Texas Instruments PMP11494, a 48 V to 24 V, 12 A converter", url: "https://www.ti.com/lit/pdf/tidrkh1"}
   pmsm_datasheets: {text: "Datasheets of PMSM machines from 24 W to 275 kW (docs/audit/realistic_values/pmsm_machines.json, pmsm_siemens.json)"}
   ipm_thesis: {text: "University of Glasgow, thesis 75707: interior-magnet rotors, Lq/Ld of 2 to 5", url: "https://theses.gla.ac.uk/75707/1/13818424.pdf"}
+  pm240: {text: "Siemens SINAMICS PM240-2 hardware manual 08/2017, p. 90 and 100", url: "https://cache.industry.siemens.com/dl/files/315/109750315/att_929650/v1/G120_PM2402_hw_inst_man_0817_en-US.pdf"}
+  fc302: {text: "Danfoss FC 302 design guide, p. 178", url: "https://assets.danfoss.com/documents/271681/AU275636650261en-US3101.pdf"}
   iec60038: {text: "IEC 60038, standard voltages (50 and 60 Hz systems)", url: "https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.60038.2009.pdf"}
 # The stock plants. When several values could explain a combination, the suggestion changes the one furthest from these.
 reference:
@@ -25,8 +27,8 @@ fields:
   dc_motor:
     torque_n: {label: {en: "Rated torque", es: "Par nominal"}, unit: "N·m"}
     psi_e: {label: {en: "Flux constant ψ_e", es: "Constante de flujo ψ_e"}, unit: "Wb"}
-    r_a: {label: {en: "Armature resistance", es: "Resistencia de armadura"}, unit: "mΩ", scale: 1000}
-    l_a: {label: {en: "Armature inductance", es: "Inductancia de armadura"}, unit: "µH", scale: 1000000}
+    r_a: {label: {en: "Armature resistance", es: "Resistencia de armadura"}, unit: "Ω"}
+    l_a: {label: {en: "Armature inductance", es: "Inductancia de armadura"}, unit: "H"}
     j_rotor: {label: {en: "Rotor inertia", es: "Inercia del rotor"}, unit: "kg·m²"}
     supply: {label: {en: "Supply voltage", es: "Tensión de alimentación"}, unit: "V"}
     load_torque: {label: {en: "Load torque", es: "Par de carga"}, unit: "N·m"}
@@ -37,11 +39,11 @@ fields:
     omega_n: {label: {en: "Rated speed", es: "Velocidad nominal"}, unit: "rad/s"}
   pmsm:
     p: {label: {en: "Pole pairs", es: "Pares de polos"}, unit: ""}
-    psi_p: {label: {en: "Magnet flux ψ_p", es: "Flujo de los imanes ψ_p"}, unit: "mWb", scale: 1000}
+    psi_p: {label: {en: "Magnet flux ψ_p", es: "Flujo de los imanes ψ_p"}, unit: "Wb"}
     supply: {label: {en: "DC-link voltage", es: "Tensión del bus de continua"}, unit: "V"}
-    r_s: {label: {en: "Stator resistance", es: "Resistencia del estator"}, unit: "mΩ", scale: 1000}
-    l_d: {label: {en: "d-axis inductance", es: "Inductancia del eje d"}, unit: "mH", scale: 1000}
-    l_q: {label: {en: "q-axis inductance", es: "Inductancia del eje q"}, unit: "mH", scale: 1000}
+    r_s: {label: {en: "Stator resistance", es: "Resistencia del estator"}, unit: "Ω"}
+    l_d: {label: {en: "d-axis inductance", es: "Inductancia del eje d"}, unit: "H"}
+    l_q: {label: {en: "q-axis inductance", es: "Inductancia del eje q"}, unit: "H"}
     j_rotor: {label: {en: "Rotor inertia", es: "Inercia del rotor"}, unit: "kg·m²"}
   buck:
     vin: {label: {en: "Input voltage", es: "Tensión de entrada"}, unit: "V"}
@@ -50,7 +52,7 @@ fields:
     r_step: {label: {en: "Load resistance after the step", es: "Resistencia de carga tras el escalón"}, unit: "Ω"}
     l: {label: {en: "Inductance", es: "Inductancia"}, unit: "µH", scale: 1000000}
     c: {label: {en: "Capacitance", es: "Capacitancia"}, unit: "µF", scale: 1000000}
-    r_l: {label: {en: "Inductor resistance", es: "Resistencia del inductor"}, unit: "mΩ", scale: 1000}
+    r_l: {label: {en: "Inductor resistance", es: "Resistencia del inductor"}, unit: "Ω"}
   vsc:
     omega: {label: {en: "Reference frequency ω", es: "Frecuencia de referencia ω"}, unit: "rad/s"}
     v_ref: {label: {en: "Reference magnitude", es: "Magnitud de la referencia"}, unit: "V"}
@@ -65,6 +67,17 @@ plants:
       bands: [{below_va: 370, usual: [70, 100], warn: [50, 105], far: [2, 1.5]}, {usual: [80, 100], warn: [65, 105], far: [2, 1.5]}]
       basis: datasheets
       sources: [dc_datasheets]
+    torque_per_ampere:
+      field: [torque_n, i_n]
+      fields: [torque_n, psi_e, i_n]
+      unit: "%"
+      label: {en: "Rated torque, share of what the rated current gives (ψ·I)", es: "Par nominal, sobre el que da la corriente nominal (ψ·I)"}
+      why: {en: "The torque of a DC motor is its flux constant times its current, less friction; the rated values do not match each other.", es: "El par de un motor de continua es su constante de flujo por su corriente, menos la fricción; los valores nominales no se corresponden."}
+      usual: [65, 105]
+      warn: [40, 125]
+      far: 2
+      basis: datasheets
+      sources: [dc_datasheets, physics]
     resistance_drop:
       field: [r_a, i_n]
       fields: [r_a, i_n, u_n]
@@ -261,7 +274,7 @@ plants:
       fields: [c, l, vin, vout]
       unit: "%"
       label: {en: "Output voltage ripple", es: "Rizado de la tensión de salida"}
-      why: {en: "The capacitor is too small to smooth the output at this switching frequency.", es: "El condensador es muy pequeño para suavizar la salida a esta frecuencia de conmutación."}
+      why: {en: "The inductor and the capacitor are too small to smooth the output at this switching frequency.", es: "El inductor y el condensador son muy pequeños para suavizar la salida a esta frecuencia de conmutación."}
       usual: [null, 2]
       warn: [null, 4]
       basis: assumed
@@ -308,3 +321,14 @@ plants:
       far: 1.5
       basis: physics
       sources: [physics]
+  ac_drive:                       # the commercial 57 kW motor and its inverter (configs/ac_drive/)
+    switching_frequency:
+      fields: [switching_khz]
+      unit: kHz
+      label: {en: "Switching frequency of this controller", es: "Frecuencia de conmutación de este controlador"}
+      why: {en: "Inverters of this power switch at 2 to 4 kHz: above that they heat up and give less current. Add the switching term to the cost, or give it more weight.", es: "Los inversores de esta potencia conmutan a 2 a 4 kHz: por encima se calientan y dan menos corriente. Agrega el término de conmutación al costo, o dale más peso."}
+      usual: [2, 4]
+      warn: [null, 4.5]
+      far: 2
+      basis: published
+      sources: [pm240, fc302]

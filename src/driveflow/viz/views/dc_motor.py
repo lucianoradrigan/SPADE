@@ -29,6 +29,7 @@ import streamlit as st
 from driveflow.datagen import run_flow
 from driveflow.datagen.scenario import CALIBRATED_MECHANICAL_SEVERITY
 from driveflow.monitoring.motor_status import derive_motor_view
+from driveflow.viz import unusual_values
 from driveflow.viz.adapters import simulation_adapter as sim
 from driveflow.viz.adapters.ai_adapter import classify_last_window
 from driveflow.viz.adapters.session import config_hash, record_run
@@ -145,6 +146,15 @@ def _history_nav() -> dict | None:
     return entry
 
 
+def _realism_values(motor: dict, defaults: dict, mode: str, setpoint: float, advanced: dict | None = None) -> dict:
+    """The page's values in the names of driveflow.realism; what the form does not have keeps its stock value."""
+    adv = advanced or {"load_torque_nm": 0.0, "dc_supply_v": sim.DC_SUPPLY_V, "dc_nominal_overrides": defaults["nominal"]}
+    n = {k: float(v) for k, v in adv["dc_nominal_overrides"].items()}
+    return {**{k: float(defaults["params"][k]) for k in ("r_a", "l_a", "psi_e", "j_rotor")}, **motor,
+            "u_n": n["u"], "i_n": n["i"], "omega_n": n["omega"], "torque_n": n["torque"], "supply": float(adv["dc_supply_v"]), "load_torque": float(adv["load_torque_nm"]),
+            "omega_ref" if mode == "speed" else "torque_ref": float(setpoint)}
+
+
 def _single() -> None:
     apply_pending_profile_load()
     custom_faults = load_custom_faults()
@@ -179,6 +189,7 @@ def _single() -> None:
     current = st.session_state.get("dc_result")
     unchanged = current is not None and current["run"]["config_hash"] == config_hash(params)
     with params_col:
+        unusual_values.watch("dc_motor", "dc_motor", _realism_values(motor, defaults, params["control_mode"], params["setpoint"], advanced))
         clicked = st.button("Run simulation", type="primary", key="dc_run_button", width="stretch", disabled=unchanged, icon=":material/play_arrow:", help="Disabled: this exact configuration produced the result shown." if unchanged else None)
         # usability 2026-12 (U5): the load, supply and plant mode live in the Parameters tab, which the scripted first-simulation journey had to search for
         st.caption("All parameters apply to the next run only. Load torque, supply voltage and plant mode: **Parameters** tab → **Advanced**.")
@@ -349,6 +360,7 @@ def _flow() -> None:
             elec = slider_with_custom(st, "Electrical severity (N·m)", 0.0, 20.0, 8.0, key="flow_add_elec_sev")
             mech = slider_with_custom(st, "Mechanical severity", 0.0, 0.2, float(CALIBRATED_MECHANICAL_SEVERITY.get(None if fault_label == "healthy" else fault_label, 0.0)), format="%.3f", key="flow_add_mech_sev")
             base_seg = dict(control_mode="speed" if mode.startswith("Speed") else "torque", setpoint=float(setpoint), duration_s=float(duration), fault_label=fault_label, electrical_severity=float(elec), mechanical_severity=float(mech), electrical_noise_pct=0.0, mechanical_noise_pct=0.0)
+            unusual_values.watch("dc_motor", "dc_motor", _realism_values(dict(r_a=r_a, l_a=l_a, psi_e=psi_e), defaults, base_seg["control_mode"], base_seg["setpoint"]), form="dc_flow")
             if st.button("+ Add segment", key="flow_add_button", width="stretch"):
                 st.session_state.setdefault("flow_segments", []).append(dict(base_seg))
                 st.rerun()
@@ -439,6 +451,8 @@ def render() -> None:
         [source_badge_html("simulated"), badge_html("VIBRATION: SYNTHETIC (1 AXIS CALIBRATED)", "warning", "▲", sim.VIBRATION_PROVENANCE)],
     )
     from driveflow.viz import handoff
+
+    unusual_values.apply_pending("dc_motor")
 
     handoff.apply("dc_motor")  # plan 2026-12-19 F4: a page configured by the assistant (nothing runs)
     mode = st.radio("Mode", ["Single simulation", "Advanced flow"], horizontal=True, key="app_mode", label_visibility="collapsed")

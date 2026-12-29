@@ -16,7 +16,32 @@ export default function (component) {
     list.replaceChildren(...items.map((t) => { const li = document.createElement("li"); li.textContent = t; return li; }));
   }
   root.querySelectorAll(".dock-face").forEach((img) => { if (d.face) img.setAttribute("src", d.face); else img.removeAttribute("src"); });
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text || ""; return e; };
+  const findings = d.findings || [];
+  root.querySelector(".dock-findings").replaceChildren(...findings.map((f) => {
+    const li = el("li", f.level === "unrealistic" ? "is-far" : "");
+    li.append(el("strong", "", f.what), el("span", "dock-usual", f.usual), el("span", "dock-why", f.why));
+    return li;
+  }));
+  const suggested = d.suggested || [];
+  root.querySelector(".dock-suggested").hidden = !suggested.length;
+  set(".dock-suggest-title", d.suggest_title);
+  root.querySelector(".dock-values").replaceChildren(...suggested.flatMap((s) => [el("dt", "", s.label), el("dd", "", `${s.current} → ${s.value}`)]));
+  const sources = root.querySelector(".dock-sources");
+  sources.hidden = !(d.sources || []).length;
+  sources.querySelector("summary").textContent = d.sources_title || "";
+  sources.querySelector("ul").replaceChildren(...(d.sources || []).map((s) => {
+    const li = el("li", "", s.url ? "" : s.text);
+    if (s.url) { const a = el("a", "", s.text); a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer"; li.append(a); }
+    return li;
+  }));
   const labels = d.labels || {};
+  const apply = root.querySelector(".dock-apply");
+  const keep = root.querySelector(".dock-keep");
+  apply.hidden = !(labels.apply && suggested.length);
+  keep.hidden = !labels.keep;
+  apply.textContent = labels.apply || "";
+  keep.textContent = labels.keep || "";
   if (labels.back) set(".dock-back", labels.back);
   const mode = (m, report) => {
     root.classList.toggle("is-open", m === "open");
@@ -32,17 +57,23 @@ export default function (component) {
   const close = root.querySelector(".dock-close");
   const bubble = root.querySelector(".dock-bubble");
   const onBack = () => { if (setTriggerValue) setTriggerValue("back", Date.now()); };
+  const onApply = () => { if (setTriggerValue) setTriggerValue("answer", { answer: "apply", key: d.report_key || "" }); };
+  const onKeep = () => { if (setTriggerValue) setTriggerValue("answer", { answer: "keep", key: d.report_key || "" }); };
   const onMin = () => { mode("min", true); bubble.focus(); };
   const onClose = () => mode("closed", true);
   const onOpen = () => { mode("open", true); min.focus(); };
   const onKey = (e) => { if (e.key === "Escape" && root.dataset.mode === "open") { e.stopPropagation(); onMin(); } };
   back.addEventListener("click", onBack);
+  apply.addEventListener("click", onApply);
+  keep.addEventListener("click", onKeep);
   min.addEventListener("click", onMin);
   close.addEventListener("click", onClose);
   bubble.addEventListener("click", onOpen);
   root.addEventListener("keydown", onKey);
   return () => {
     back.removeEventListener("click", onBack);
+    apply.removeEventListener("click", onApply);
+    keep.removeEventListener("click", onKeep);
     min.removeEventListener("click", onMin);
     close.removeEventListener("click", onClose);
     bubble.removeEventListener("click", onOpen);

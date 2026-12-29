@@ -38,7 +38,7 @@ def test_no_library_or_cdn_and_reduced_motion_and_keyboard():
     js, css, html = ((DOCK / f).read_text(encoding="utf-8") for f in ("dock.js", "dock.css", "dock.html"))
     assert "import " not in js.replace("export default", "") and "http" not in js + css + html
     assert "prefers-reduced-motion: reduce" in css and ":focus-visible" in css
-    assert html.count("<button") == 4 and 'role="complementary"' in html and "Escape" in js
+    assert html.count("<button") == 6 and 'role="complementary"' in html and "Escape" in js
     assert "min(360px, calc(100vw - 32px))" in css  # fits a 390 px screen
 
 

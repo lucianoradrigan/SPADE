@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from driveflow.viz import unusual_values
 from driveflow.viz.adapters import dcdc_adapter as da
 from driveflow.viz.adapters.session import config_hash, record_run
 from driveflow.viz.components.inputs import slider_with_custom
@@ -22,6 +23,7 @@ def _fmt(x, spec: str, none: str = "—") -> str:
 
 def _buck_controls() -> tuple[dict, bool]:
     d = da.buck_defaults()
+    unusual_values.apply_pending("dcdc_converters")
     with st.container(border=True):
         st.markdown("**Operating conditions**")
         vin = slider_with_custom(st, "Input voltage V_in (V)", 12.0, 100.0, float(d["vin_v"]), key="buck_vin")
@@ -45,6 +47,8 @@ def _buck_controls() -> tuple[dict, bool]:
     params = {"vin_v": float(vin), "vout_ref_v": float(vref), "load_resistance_ohm": float(load), "duration_s": float(duration),
               "load_step_on": bool(step_on), "load_step_ohm": float(step_ohm), "load_step_time_s": float(step_t),
               "l_h": float(l_uh) * 1e-6, "c_f": float(c_uf) * 1e-6, "r_l_ohm": float(r_l), "i_max_a": float(i_max)}
+    unusual_values.watch("dcdc_converters", "buck", {"vin": params["vin_v"], "vout": params["vout_ref_v"], "r": params["load_resistance_ohm"], "r_step": params["load_step_ohm"] if step_on else None,
+                                                       "l": params["l_h"], "c": params["c_f"], "r_l": params["r_l_ohm"], "i_max": params["i_max_a"], "f_sw": 1 / d["tau_s"]})
     current = st.session_state.get("buck_result")
     unchanged = current is not None and current["run"]["config_hash"] == config_hash(params)
     clicked = st.button("Generate Buck scenario", type="primary", key="buck_run_button", width="stretch", disabled=unchanged, icon=":material/play_arrow:")

@@ -145,7 +145,7 @@ def card_from_tool(name: str, arguments: dict, result: dict) -> list:
         if cost:
             lines.append(f"estimated CPU: {cost.get('est_cpu_s')} s ({cost.get('basis', '')})")
         lines += [f"assumption: {a}" for a in result.get("assumptions", [])]
-        lines += warning_lines(result)
+        lines += warning_lines(result) + unusual_lines(result)
         card = {"tool": name, "title": f"Proposal: {len(result.get('experiments', []))} experiment(s) on {result.get('plant')} ({result.get('controller_type')})",
                 "source": "propose_experiments (draft)", "lines": lines}
         used = result.get("defaults_used") or []
@@ -184,6 +184,23 @@ def card_from_tool(name: str, arguments: dict, result: dict) -> list:
         lines = [f"{k}: {_fmt(v)}" for k, v in result.items() if k not in ("note",)]
         return [{"tool": name, "title": "Requirements check (SIMULATED)", "source": "check_requirements (run store)", "lines": lines[:12]}]
     return []
+
+
+def unusual_lines(result: dict) -> list:
+    """2026-12-29: what is unusual in the proposed values, and usual ones (driveflow.realism). Only for the user's card:
+    the tool result that the model reads is unchanged, and nothing is blocked."""
+    from driveflow import realism
+
+    out: dict = {}
+    for i, e in enumerate(result.get("experiments") or []):
+        got = realism.from_condition(str(result.get("plant")), e)
+        report = realism.check(*got) if got else None
+        if report:
+            d = realism.describe(got[0], report, got[1])
+            lines = tuple(f"{x['what']} (usual: {x['usual']})" for x in d["items"]), tuple(f"{s['label']} {s['suggested']} instead of {s['current']}" for s in d["suggested"])
+            out.setdefault(lines, []).append(i)
+    return [f"UNUSUAL VALUES in experiment{'s' if len(n) > 1 else ''} {', '.join(map(str, n))}, not blocking: {'; '.join(what)}." + (f" Usual values that fit together: {'; '.join(sug)}." if sug else "")
+            for (what, sug), n in out.items()]
 
 
 def warning_lines(result: dict) -> list:

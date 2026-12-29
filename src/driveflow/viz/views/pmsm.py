@@ -15,6 +15,7 @@ from driveflow.control.classical.pmsm_foc import PermanentMagnetSynchronousMotor
 
 #: V1 (2026-11-12): the stock rotor inertia of the PMSM (GEM's default motor parameter), kg·m².
 PMSM_J_ROTOR = float(_PMSM._default_motor_parameter["j_rotor"])
+from driveflow.viz import unusual_values
 from driveflow.viz.adapters.session import config_hash, record_run
 from driveflow.viz.components.inputs import slider_with_custom
 from driveflow.viz.components.page_header import badge_html, page_header, provenance_table, source_badge_html
@@ -67,6 +68,7 @@ def render() -> None:
 
     handoff.apply("pmsm")  # plan 2026-12-19 F4: a page configured by the assistant (nothing runs)
     apply_pending_profile_load()
+    unusual_values.apply_pending("pmsm")
     ctrl, view = st.columns([1, 3], gap="medium")
     with ctrl:
         with st.container(border=True):
@@ -99,6 +101,7 @@ def render() -> None:
         except ValueError as exc:
             motor_error = str(exc)
             st.error(motor_error, icon=":material/error:")
+        unusual_values.watch("pmsm", "pmsm", {"p": int(p), "l_d": l_d, "l_q": l_q, "r_s": r_s, "psi_p": psi_p, "supply": float(u_supply), "j_rotor": float(j_rotor)})
         current = st.session_state.get("pmsm_result")
         unchanged = current is not None and current["run"]["config_hash"] == config_hash(params)
         clicked = st.button("Generate PMSM cloud", type="primary", key="pmsm_run_button", width="stretch", disabled=unchanged or motor_error is not None, icon=":material/play_arrow:")

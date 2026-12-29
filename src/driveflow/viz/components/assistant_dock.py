@@ -1,7 +1,8 @@
 """Plan 2026-12-19, F5: the floating assistant panel, on every page but the Assistant's own.
 
 It shows the avatar, the explanation of the example a page was configured with (F4), or the summary of the last
-simulation result (F3), or the assistant's last answer; with Back to chat / Minimize / Close. Its mode persists across
+simulation result (F3), or the assistant's last answer; before any of them, what is unusual in the values of the page (viz/unusual_values.py,
+2026-12-29), with Use suggested values / Keep my values. With Back to chat / Minimize / Close. Its mode persists across
 pages in st.session_state. A st.components.v2 component with its own HTML, CSS and JS (no library, no CDN): AppTest
 does not run JS, so its behaviour is tested in a real browser (tests/browser/test_gui_cross_os.py)."""
 
@@ -18,6 +19,7 @@ import streamlit as st
 
 _DIR = Path(__file__).with_name("assistant_dock")
 STATE = "assistant_dock"
+UNUSUAL = "assistant_dock_unusual"
 MAX_TEXT = 420
 TITLES = {"answer": "Last answer", "result": "Last simulation result"}
 
@@ -52,7 +54,7 @@ def _colours() -> dict:
     from driveflow.viz.theme import tokens
 
     p = tokens.active_palette()
-    return {"surface": p["surface"], "raised": p["surface_raised"], "border": p["border"], "text": p["text"], "muted": p["text_muted"], "primary": p["primary"]}
+    return {"surface": p["surface"], "raised": p["surface_raised"], "border": p["border"], "text": p["text"], "muted": p["text_muted"], "primary": p["primary"], "warning": p["warning"]}
 
 
 def content(ss) -> dict | None:
@@ -97,11 +99,16 @@ def render_dock(current_page: str) -> None:
     ss = st.session_state
     if current_page == "assistant":
         return
-    c = content(ss)
+    from driveflow.viz import unusual_values as U
+
+    # the values of this page come first: the assistant speaks up when they are not like those of a real machine
+    r = U.current(ss, current_page)
+    c = U.content(r, getattr(ss.get("assistant_agent"), "lang", None) or "en") if r else content(ss)
     if c is None:
         return
     key = hashlib.sha256(json.dumps(c, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
-    saved = ss.get(STATE) or {}
+    slot = UNUSUAL if r else STATE               # its own mode: when it leaves, the panel is again as the user left it
+    saved = ss.get(slot) or {}
     if saved.get("key") != key:  # new content opens the panel again
         saved = {"key": key, "mode": "open"}
     # the mode the user set in the panel (minimize / open / close) is read BEFORE rendering: passing the previous mode in
@@ -109,9 +116,17 @@ def render_dock(current_page: str) -> None:
     reported = _reported(ss.get(COMPONENT_KEY))
     if reported and reported.get("key") == key and reported.get("mode") in MODES:
         saved = {**saved, "mode": reported["mode"]}
-    ss[STATE] = saved
+    ss[slot] = saved
+    if r and saved["mode"] == "closed":       # closing the panel is also an answer
+        U.keep(ss, r["key"])
     result = _component()(key=COMPONENT_KEY, data={**c, "key": key, "mode": saved["mode"], "face": _face(), "colours": _colours()},
-                          on_mode_change=lambda: None, on_back_change=lambda: None)
+                          on_mode_change=lambda: None, on_back_change=lambda: None, on_answer_change=lambda: None)
+    answer = getattr(result, "answer", None)
+    if r and answer and answer.get("key") == r["key"]:
+        U.keep(ss, r["key"])
+        if answer.get("answer") == "apply":
+            U.accept(ss, r)
+        st.rerun()
     if getattr(result, "back", None):
         try:
             st.switch_page("app_pages/assistant.py")
