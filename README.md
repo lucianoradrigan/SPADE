@@ -320,15 +320,15 @@ which route to pick, each prerequisite (what it is for and how to get it), the s
 should see after each one, reference screenshots, daily use, updating, uninstalling and a
 troubleshooting table.
 
-**Without git, Python or a terminal: the installers.** Download the file for your computer from the newest `app-v*` release on the
-[Releases page](https://github.com/lucianoradrigan/SPADE/releases) (its name carries the version and the commit it was built from):
+**Without git, Python or a terminal: the installers.** Download the file for your computer
+([release `app-v5`](https://github.com/lucianoradrigan/SPADE/releases/tag/app-v5); each name carries the version and the commit it was built from):
 
-| Your computer | File | How to install | How to open it |
+| Your computer | Download | How to install | How to open it |
 |---|---|---|---|
-| Windows 10/11, 64-bit | `SPADE-Setup-….exe` | Double-click and follow the wizard | **SPADE** in the Start menu |
-| Ubuntu 22.04 or newer, Debian 12 or newer (x86_64) | `SPADE-…-linux-x86_64.deb` | `sudo apt install ./SPADE-…-linux-x86_64.deb` in the download folder, or open it with the software center | **SPADE** in the applications menu, or `spade` in a terminal |
-| Mac with an M1 or newer | `SPADE-…-macos-apple-silicon.pkg` | Double-click and follow the wizard | **SPADE** in the Applications folder of your user |
-| Mac with an Intel processor | `SPADE-…-macos-intel.pkg` | The same | The same |
+| Windows 10/11, 64-bit | [SPADE-Setup-0.5.2-66cdbfd.exe](https://github.com/lucianoradrigan/SPADE/releases/download/app-v5/SPADE-Setup-0.5.2-66cdbfd.exe) | Double-click and follow the wizard | **SPADE** in the Start menu |
+| Ubuntu 22.04 or newer, Debian 12 or newer (x86_64) | [SPADE-0.5.2-66cdbfd-linux-x86_64.deb](https://github.com/lucianoradrigan/SPADE/releases/download/app-v5/SPADE-0.5.2-66cdbfd-linux-x86_64.deb) | `sudo apt install ./SPADE-0.5.2-66cdbfd-linux-x86_64.deb` in the download folder, or open it with the software center | **SPADE** in the applications menu, or `spade` in a terminal |
+| Mac with an M1 or newer | [SPADE-0.5.2-66cdbfd-macos-apple-silicon.pkg](https://github.com/lucianoradrigan/SPADE/releases/download/app-v5/SPADE-0.5.2-66cdbfd-macos-apple-silicon.pkg) | Double-click and follow the wizard | **SPADE** in the Applications folder of your user |
+| Mac with an Intel processor | [SPADE-0.5.2-66cdbfd-macos-intel.pkg](https://github.com/lucianoradrigan/SPADE/releases/download/app-v5/SPADE-0.5.2-66cdbfd-macos-intel.pkg) | The same | The same |
 
 Each one carries its own Python, every dependency, SPADE and the OpenModelica FMUs of that system (there is none for Intel Macs), and
 needs about 3 GB of disk. A terminal window starts SPADE and the browser opens at http://localhost:8501; closing that window stops it.
