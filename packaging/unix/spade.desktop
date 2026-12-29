@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SPADE
+Comment=Simulation, control and AI diagnosis of electric drives (opens in the browser)
+Exec=/usr/bin/spade
+Icon=spade
+Terminal=true
+Categories=Science;Engineering;Education;
+Keywords=motor;converter;control;simulation;diagnosis;

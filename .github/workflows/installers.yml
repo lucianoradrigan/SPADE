@@ -1,0 +1,80 @@
+name: linux and macos installers
+
+# SPADE-<version>-<commit>-linux-x86_64.deb and SPADE-<version>-<commit>-macos-{apple-silicon,intel}.pkg: the double-click
+# installers for people who do not use git or Python (packaging/unix/build_installer.py). The Windows one is
+# windows-installer.yml. Each package is installed on a clean system and checked (packaging/unix/check_installed.sh):
+# smoke test, the FMU environment when there is an FMU for that computer, the app answers on :8501, and closing the window
+# stops it. A runner is not a person's computer: the first opening by hand, with its security warning, is not covered.
+# Nothing is published here; publishing is the maintainer's decision.
+on:
+  workflow_dispatch:
+    inputs:
+      fmu_release:
+        description: "FMU release to bundle"
+        default: "fmu-v2"
+  push:
+    branches: ["feat/easy-installers"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, name: linux-x86_64}
+          - {os: macos-15, name: macos-apple-silicon}
+          - {os: macos-15-intel, name: macos-intel}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # the number of commits orders the builds of one version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: python packaging/unix/build_installer.py --stage "$RUNNER_TEMP/stage" --out dist --fmu-release "${{ github.event.inputs.fmu_release || 'fmu-v2' }}"
+      - name: Install for this user and check (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          installer -pkg dist/*.pkg -target CurrentUserHomeDirectory
+          packaging/unix/check_installed.sh "$HOME/Applications/SPADE.app/Contents/MacOS/SPADE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spade-${{ matrix.name }}
+          path: dist/*
+          compression-level: 0
+          retention-days: 30
+
+  linux-install:
+    needs: build
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:22.04", "ubuntu:24.04", "debian:12"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: spade-linux-x86_64
+          path: dist
+      - name: Install in a clean ${{ matrix.image }} and check as a normal user
+        run: |
+          docker run --rm -v "$PWD:/src:ro" ${{ matrix.image }} bash -c '
+            set -e
+            apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -yq /src/dist/*.deb
+            useradd -m someone
+            su someone -c "/src/packaging/unix/check_installed.sh /usr/bin/spade"
+            apt-get remove -yq spade-workbench
+            test ! -e /opt/spade && test -d /home/someone/.local/share/SPADE/SPADE && echo "removed; the user folder stays"'

@@ -44,6 +44,12 @@ UninstallDisplayName=SPADE {#APPVERSION} (commit {#COMMIT})
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"
 
+; An update replaces the program folders whole: a page or a package that is no longer part of SPADE must not stay behind
+; (AI-N59). The workspace, data and configs folders are not touched.
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\python"
+Type: filesandordirs; Name: "{app}\SPADE\src"
+
 [Files]
 Source: "{#STAGE}\python\*"; DestDir: "{app}\python"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#STAGE}\SPADE\*"; DestDir: "{app}\SPADE"; Flags: ignoreversion recursesubdirs createallsubdirs
