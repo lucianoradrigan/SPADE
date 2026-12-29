@@ -28,6 +28,13 @@ RUNS = {f"A_ddpg_{s}": ("A", "ddpg", s, 100, {}) for s in range(3)}
 RUNS |= {f"B_{a}_{s}": ("B", a, s, 300, FAIR) for a in ("ddpg", "dqn") for s in range(3)}
 MPC = "MPC (5-step)"
 CAPACITOR = (1.0, 0.8, 0.5)
+#: written after seeing the results of 2026-12-28; a new training needs a new reading
+READING = ["## Reading (2026-12-28)", "",
+           "- The three DDPG agents of arm B learned to follow the reference without being given a model: 2.1 to 3.2 V of median error on 50 V. The three DQN agents did not, with the same budget (30 to 65 V): 11 levels per axis are steps of 26.8 V.",
+           "- Longer was not always better: the evaluation reward of the DQN agents got worse during the training.",
+           "- With the capacitor at 0.5 of its value every controller loses control at 4 and 5 Ω. There the order changes in some cases (at 5 Ω, one DDPG agent and one DQN agent have less error than the MPC), and none of them is usable. At 0.8 the same happens to all at 4 Ω.",
+           "- The policy is not cheaper than this MPC in Python: the MPC is a product of small matrices, in closed form. Another MPC, with constraints inside the optimization, costs more.",
+           "- The video that uses these data shows advantages and drawbacks of both methods and does not rank them (Luciano, 2026-12-28).", ""]
 
 
 def run_one(name: str) -> None:
@@ -121,6 +128,7 @@ def report() -> None:
     for c in CAPACITOR[1:]:
         x = aged[str(c)]
         md += [f"## Filter capacitor at {c:g} of its value, nobody retrained", "", head, *[row(k, v["rmse_v"]) for k, v in x.items()], ""]
+    md += READING
     md += ["## Cost", "", "| Controller | Time per step on this PC (µs) | Training (s of wall time, jobs in parallel) |", "|---|---|---|",
            *[f"| {k} | {v} | {'none' if k == MPC else next(r['training_wall_s'] for r in runs if r['name'] == k)} |" for k, v in timing.items()], "",
            "Python on a PC: not an estimate for a board. This MPC solves its problem in closed form, without constraints inside the optimization.", "",
