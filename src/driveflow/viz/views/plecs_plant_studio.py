@@ -228,7 +228,8 @@ def _sweep_results(p):
     if not runs:
         st.info("No simulation has been executed for this configuration.", icon=":material/info:")
         return None
-    run = runs[0] if len(runs) == 1 else next(r for r in runs if r.run_id == st.selectbox("Sweep run", [r.run_id for r in runs], key=f"plecs_run_{p.profile_id}"))
+    chosen = runs[0].run_id if len(runs) == 1 else st.selectbox("Sweep run", [r.run_id for r in runs], key=f"plecs_run_{p.profile_id}")   # once, outside the search (AI-N94)
+    run = next(r for r in runs if r.run_id == chosen)
     ok = [c for c in run.conditions if c["status"] == "ok"]
     failed = [c for c in run.conditions if c["status"] == "failed"]
     st.html('<div class="spade-root spade-badges">' + source_badge_html("SIMULATED · PLECS", "Simulated in PLECS; not hardware") + badge_html(f"{run.status.upper()}", "warning" if failed else "healthy") + "</div>")

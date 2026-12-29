@@ -816,10 +816,11 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N91** (Low, open, found 2026-12-28): before the first pass, Monitoring says that the DC motor has no promoted classifier; it has one.
 - **AI-N92** (High, found 2026-12-28): NumPy 2.6.0, published that day, breaks `import tensorflow`, so new installations did not start. Corrected in the code with `numpy<2.6`; the published releases (v0.5.2 and before) need `pip install "numpy<2.6"` after the installation.
 - **AI-N93** (Low, corrected 2026-12-28): the Algorithm Guide said that reinforcement learning was not available; RL Lab has it.
+- **AI-N94** (Medium, corrected 2026-12-28; present in v0.5.2): RL Lab, the classifier training view and PLECS Plant Studio stopped with two or more runs when the selected one was not the first.
 
 - **S-34** (Low, fixed 2026-12-28): with an NVIDIA card, the simulated points of the PMSM page were usually missing from its plot. Only the drawing was affected.
 
-**Next free IDs: S-35 (S-29 is proposed for the vibration finding) and AI-N94.**
+**Next free IDs: S-35 (S-29 is proposed for the vibration finding) and AI-N95.**
 
 ## 18. Motor twin (round 2026-12-26, and its closing round of 2026-12-27, merged into `dev`)
 

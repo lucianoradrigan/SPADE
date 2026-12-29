@@ -161,9 +161,10 @@ def _results(domain: str) -> None:
     if not rs:
         st.info("No training run yet for this domain. Configure the grid on the left and select Start training.", icon=":material/info:")
         return
-    run = next(r for r in rs if r.run_id == st.selectbox("Training run", [r.run_id for r in rs], key=f"tr_{domain}_run",
-                                                         format_func=lambda i: f"{i} · {next((r.params.get('request') or {}).get('name') for r in rs if r.run_id == i)} · "
-                                                                               f"{next(r.status for r in rs if r.run_id == i)}"))
+    chosen = st.selectbox("Training run", [r.run_id for r in rs], key=f"tr_{domain}_run",   # once, outside the search (AI-N94)
+                          format_func=lambda i: f"{i} · {next((r.params.get('request') or {}).get('name') for r in rs if r.run_id == i)} · "
+                                                f"{next(r.status for r in rs if r.run_id == i)}")
+    run = next(r for r in rs if r.run_id == chosen)
     try:
         job = ja.service().get(run.job_id) if run.job_id else None
     except Exception:
