@@ -24,23 +24,6 @@ from driveflow.viz.components.reward_editor import reward_editor, reward_preview
 from driveflow.viz.theme.plotly import PLOTLY_CONFIG, series_color, style_figure
 
 
-def _converter_options(c: dict) -> dict:
-    """What the agent trains on, for the converter. The defaults send nothing, so a run stays as before."""
-    c1, c2 = st.columns(2)
-    stock = float(c["action"]["high"][0])
-    limit = c1.number_input("Converter voltage limit (V)", 50.0, stock, stock, 1.0, key="rl_vsc_limit",
-                            help="Bound of the action, the same for every controller of the benchmark. 134 V is the limit of the converter the model comes from (S-09); "
-                                 "the default is wide enough for the start-up of the DPC network.")
-    loads = c2.radio("Load while training", ["Fixed, 8.0064 Ω", "Random, 4 to 20 Ω"], key="rl_vsc_load", horizontal=True,
-                     help="The benchmark uses six loads between 4 and 20 Ω. An agent trained on one load has not seen the others.")
-    out = {}
-    if limit != stock:
-        out["voltage_limit_v"] = float(limit)
-    if loads.startswith("Random"):
-        out.update(load_resistance_ohm=None, load_range_ohm=[4.0, 20.0])
-    return out
-
-
 def _environment() -> tuple[str, str, int | None, dict]:
     envs = ra.env_ids()
     env_id = st.selectbox("Environment (registered Gymnasium ID)", envs, key="rl_env")
@@ -63,6 +46,23 @@ def _environment() -> tuple[str, str, int | None, dict]:
                            help="DQN needs discrete actions: the continuous action is replaced by a grid of levels, saved with the policy.")
         c2.caption(f"{levels ** len(c['action']['low'])} discrete actions, evenly spaced over the action bounds.")
     return env_id, algo, levels, env_kwargs
+
+
+def _converter_options(c: dict) -> dict:
+    """What the agent trains on, for the converter. The defaults send nothing, so a run stays as before."""
+    c1, c2 = st.columns(2)
+    stock = float(c["action"]["high"][0])
+    limit = c1.number_input("Converter voltage limit (V)", 50.0, stock, stock, 1.0, key="rl_vsc_limit",
+                            help="Bound of the action, the same for every controller of the benchmark. 134 V is the limit of the converter the model comes from (S-09); "
+                                 "the default is wide enough for the start-up of the DPC network.")
+    loads = c2.radio("Load while training", ["Fixed, 8.0064 Ω", "Random, 4 to 20 Ω"], key="rl_vsc_load", horizontal=True,
+                     help="The benchmark uses six loads between 4 and 20 Ω. An agent trained on one load has not seen the others.")
+    out = {}
+    if limit != stock:
+        out["voltage_limit_v"] = float(limit)
+    if loads.startswith("Random"):
+        out.update(load_resistance_ohm=None, load_range_ohm=[4.0, 20.0])
+    return out
 
 
 def _reward(env_id: str, env_kwargs: dict):
