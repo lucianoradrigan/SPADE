@@ -43,7 +43,7 @@ VIDEO_GUIDES = [
     ("leto0Xmn1z8", "Simulation", "DC motor, PMSM, converters & your own circuits", GROUP_ACCENT["Simulation"]),
     ("eb3l1tqtPuM", "Design & Control", "Controller tuning, reinforcement learning & experiment runs", GROUP_ACCENT["Design & Control"]),
     ("t0qmrygdgZA", "MPC and DRL", "How to launch each one, their signals side by side, advantages & drawbacks", GROUP_ACCENT["Design & Control"]),
-    ("ncpvYb-ZD24", "MPC and DRL on an AC motor", "Cost functions & policies you can choose, with DQN & PPO", GROUP_ACCENT["Design & Control"]),
+    ("mOROcdG_VQ0", "MPC and DRL on an AC motor", "Cost functions & policies you can choose, with DQN & PPO", GROUP_ACCENT["Design & Control"]),
     ("CBkJ-3gUKuA", "Motor Twin", "Test the controller's own C code on a simulated bench, before the motor", GROUP_ACCENT["Design & Control"]),
     ("pbhFp4sXj3s", "Intelligence & Edge", "AI diagnostics & their limits, training, board exports & monitoring", GROUP_ACCENT["Intelligence"]),
     ("1CZTAYlPiyg", "The assistant", "Describe a simulation in plain language, check the draft & run it", GROUP_ACCENT["Intelligence"]),
