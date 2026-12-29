@@ -42,6 +42,7 @@ VIDEO_GUIDES = [
     ("3Q3jqLr9j1M", "Platform overview", "A tour of the workbench: home page, workflow, boards & where to start", SERIES["reference"]),
     ("leto0Xmn1z8", "Simulation", "DC motor, PMSM, converters & your own circuits", GROUP_ACCENT["Simulation"]),
     ("eb3l1tqtPuM", "Design & Control", "Controller tuning, reinforcement learning & experiment runs", GROUP_ACCENT["Design & Control"]),
+    ("t0qmrygdgZA", "MPC and DRL", "How to launch each one, their signals side by side, advantages & drawbacks", GROUP_ACCENT["Design & Control"]),
     ("CBkJ-3gUKuA", "Motor Twin", "Test the controller's own C code on a simulated bench, before the motor", GROUP_ACCENT["Design & Control"]),
     ("pbhFp4sXj3s", "Intelligence & Edge", "AI diagnostics & their limits, training, board exports & monitoring", GROUP_ACCENT["Intelligence"]),
     ("1CZTAYlPiyg", "The assistant", "Describe a simulation in plain language, check the draft & run it", GROUP_ACCENT["Intelligence"]),
@@ -161,8 +162,8 @@ def _render_video_guides() -> None:
     st.caption("New to SPADE? Start with the platform overview, then watch the guide for the section you need.")
     # a player contacts YouTube as soon as it is on the page, so it waits for the user (AI-N87)
     players = st.toggle("Show the video players", key="overview_video_players", help="It connects to YouTube. Until then SPADE sends nothing outside this computer.")
-    for row in (VIDEO_GUIDES[:3], VIDEO_GUIDES[3:]):
-        for col, (video, title, covers, tone) in zip(st.columns(3, gap="small"), row):
+    for row in (VIDEO_GUIDES[:4], VIDEO_GUIDES[4:]):
+        for col, (video, title, covers, tone) in zip(st.columns(4, gap="small"), row):
             with col:
                 st.html(f'<div class="spade-root spade-video-label" style="--tone:{tone}"><b>{escape(title)}</b><span>{escape(covers)}</span></div>')
                 if players:
