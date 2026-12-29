@@ -46,10 +46,13 @@ def _environment() -> tuple[str, str, int | None, dict]:
     env_id = st.selectbox("Environment (registered Gymnasium ID)", envs, key="rl_env")
     c = ea.contract(env_id)
     st.html('<div class="spade-root spade-badges">' + source_badge_html(c["source"]) + "</div>")
-    st.caption(f"Observation {c['observation']['shape']} ({', '.join(c['observation']['names'])}); action {c['action']['type']}{c['action']['shape']} "
-               f"{', '.join(c['action']['names'])} in [{', '.join(f'{x:g}' for x in c['action']['low'])}] … [{', '.join(f'{x:g}' for x in c['action']['high'])}]; "
-               f"step {c['tau_s'] * 1e6:g} µs × {c['horizon_steps']}.")
+    facts = st.empty()                                          # written after the options: they can lower the bounds of the action
     env_kwargs = _converter_options(c) if ra.is_converter(env_id) else {}
+    bound = env_kwargs.get("voltage_limit_v")
+    low, high = ([-bound] * len(c["action"]["low"]), [bound] * len(c["action"]["high"])) if bound else (c["action"]["low"], c["action"]["high"])
+    facts.caption(f"Observation {c['observation']['shape']} ({', '.join(c['observation']['names'])}); action {c['action']['type']}{c['action']['shape']} "
+               f"{', '.join(c['action']['names'])} in [{', '.join(f'{x:g}' for x in low)}] … [{', '.join(f'{x:g}' for x in high)}]; "
+               f"step {c['tau_s'] * 1e6:g} µs × {c['horizon_steps']}.")
     with st.expander("Preview environment contract / Copy Python snippet", icon=":material/code:"):
         st.code(ea.snippet(env_id), language="python")
     c1, c2 = st.columns(2)

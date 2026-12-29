@@ -65,6 +65,7 @@ def test_the_converter_benchmark_has_the_mpc_and_the_chosen_training_settings():
     at = _open()
     at.selectbox(key="rl_env").set_value("SPADE/Vsc-v0").run()
     at.number_input(key="rl_vsc_limit").set_value(134.0).run()
+    assert any("[-134, -134] … [134, 134]" in c.value for c in at.caption)      # the page states the bounds the agent will have
     at.radio(key="rl_vsc_load").set_value("Random, 4 to 20 Ω").run()
     at.number_input(key="rl_episodes").set_value(1).run()
     at.number_input(key="rl_eval_every").set_value(1).run()
