@@ -20,7 +20,7 @@ Generated from the code. Names (es): `configs/assistant_synonyms.yaml`. All simu
 
 - **Tuning Studio** (es: Estudio de sintonía; sintonizar controlador; ajuste de ganancias; sintonía) — URL /tuning_studio · src/driveflow/viz/app_pages/tuning_studio.py. PSO, Bayesian and NSGA-II tuning of the DC-motor speed PI, and PSO / Bayesian tuning of the buck PI, on a tuning grid, compared with the baseline on… Steps: Open the Tuning Studio page (menu, or the URL /tuning_studio). Choose «Plant and controller» and «Method». Press «Start tuning».
 
-- **RL Lab** (es: Laboratorio de RL; aprendizaje por refuerzo) — URL /rl_lab · src/driveflow/viz/app_pages/rl_lab.py. DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. Steps: Open the RL Lab page (menu, or the URL /rl_lab). Choose «Environment (registered Gymnasium ID)» and «Algorithm». Press «Preview on baseline episode». See the result in «Environment», «Reward», «Training» and «Benchmark».
+- **RL Lab** (es: Laboratorio de RL; aprendizaje por refuerzo) — URL /rl_lab · src/driveflow/viz/app_pages/rl_lab.py. DQN, DDPG and PPO on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. Steps: Open the RL Lab page (menu, or the URL /rl_lab). Choose «Environment (registered Gymnasium ID)» and «Algorithm». Press «Preview on baseline episode». See the result in «Environment», «Cost and MPC», «Policy» and «Training».
 
 - **Motor Twin** (es: Gemelo de motor) — URL /motor_twin · src/driveflow/viz/app_pages/motor_twin.py. PMSM drive. Steps: Open the Motor Twin page (menu, or the URL /motor_twin). Choose «Run length (s)» and «Injected fault». Press «Run motor twin».
 
@@ -140,7 +140,7 @@ Generated from the code. Names (es): `configs/assistant_synonyms.yaml`. All simu
 
 - **controller_tuning** (es: trabajo de sintonía de controlador). Runs PSO, Bayesian optimization or NSGA-II on the tuning grid, then evaluates the baseline and the candidates on the separate evaluation grid.
 
-- **rl_training** (es: entrenamiento de RL). Trains a DQN or DDPG agent on a SPADE environment and benchmarks the final policy against the classical controllers.
+- **rl_training** (es: entrenamiento de RL). Trains a DQN, DDPG or PPO agent on a SPADE environment and benchmarks it against the classical controllers.
 
 - **surrogate_fit** (es: ajuste de modelo sustituto; ajuste de surrogado). Fits surrogate models to a completed PLECS sweep and publishes a surrogate Gymnasium environment.
 

@@ -113,7 +113,7 @@ entries:
     kind: page
     page: app_pages/rl_lab.py
     title: RL Lab
-    what: "DQN, DDPG and PPO on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. With the AC motor drive (57 kW PMSM), the cost function of the MPC and the policy of DQN or PPO are chosen on the page."
+    what: "DQN, DDPG and PPO on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. For the AC motor drive (57 kW PMSM), you choose the MPC's cost function and the DQN or PPO policy."
     when: "To try a learned controller and compare it with PI / DPC."
     limitations: ["Policies are candidates."]
     algorithm_guide: [model_free_control, rl_environment]
@@ -351,7 +351,7 @@ entries:
   job_rl_training:
     kind: job
     job_kind: rl_training
-    what: "Trains a DQN, DDPG or PPO agent on a SPADE environment and benchmarks the final policy against the classical controllers."
+    what: "Trains a DQN, DDPG or PPO agent on a SPADE environment and benchmarks it against the classical controllers."
     implemented_by: [driveflow.jobs.handlers]
     assistant_can_drive: false
     docs: [README.md]

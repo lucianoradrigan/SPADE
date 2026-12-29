@@ -162,6 +162,8 @@ def training(p, cost: dict | None, fcs: int, ccs: int) -> None:
     if not rs:
         st.info("No simulation has been executed for this configuration.", icon=":material/info:")
         return
+    if st.session_state.get("ac_newest") != rs[0].run_id:        # a training that has just finished is the one shown
+        st.session_state["ac_newest"] = st.session_state["ac_run"] = rs[0].run_id
     chosen = st.selectbox("Training run", [r.run_id for r in rs], key="ac_run", format_func=lambda i: next(f"{i} · {_run_label(r)}" for r in rs if r.run_id == i))
     run = next(r for r in rs if r.run_id == chosen)
     h = aa.history(run)
@@ -256,7 +258,7 @@ def benchmark() -> None:
     st.markdown(f"##### {run.run_id} — the same motor, inverter, torque steps and cost for every controller")
     st.latex(aa.StageCost(**b["cost"]).latex("finite" if run.metrics.get("algorithm") == "dqn" else "continuous"))
     c1, c2, c3 = st.columns([1.3, 0.7, 2])
-    motor = c1.selectbox("Motor", aa.MOTORS, format_func=str.capitalize, key="ac_motor", help="The controllers do not know that the motor changed: nobody is retrained or retuned.")
+    motor = c1.selectbox("Motor", aa.MOTORS, format_func=lambda m: m[0].upper() + m[1:], key="ac_motor", help="The controllers do not know that the motor changed: nobody is retrained or retuned.")
     speed = c2.selectbox("Speed (rpm)", list(aa.SPEEDS), index=1, format_func=lambda x: f"{x:g}", key="ac_speed")
     every = aa.signals(b, motor, speed)
     agent = next(iter(every))
