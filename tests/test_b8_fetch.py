@@ -6,6 +6,7 @@ the Plant Studio button running it as a job."""
 import functools
 import hashlib
 import http.server
+import io
 import json
 import threading
 from pathlib import Path
@@ -56,6 +57,35 @@ def test_download_verifies_the_hash_and_installs(release, tmp_path):
 def test_latest_release_is_used_when_no_tag_is_given(release, tmp_path):
     release()
     assert fmu.fetch()[0]["status"] == "installed"
+
+
+def _github_answers(monkeypatch, releases):
+    asked = []
+
+    def urlopen(url, timeout=None):
+        asked.append(url)
+        return io.BytesIO(json.dumps(releases).encode("utf-8"))
+
+    monkeypatch.delenv("SPADE_FMU_RELEASE_URL", raising=False)
+    monkeypatch.setattr(fmu.urllib.request, "urlopen", urlopen)
+    return asked
+
+
+def test_the_latest_fmu_release_is_not_the_latest_version_of_spade(monkeypatch):
+    """S-35: GitHub's "latest" was v0.5.2, which has no FMU, and the download ended with a 404."""
+    def rel(tag, draft=False, prerelease=False):
+        return {"tag_name": tag, "draft": draft, "prerelease": prerelease}
+
+    asked = _github_answers(monkeypatch, [rel("app-v6"), rel("v0.5.2"), rel("fmu-v2"), rel("fmu-v10"), rel("fmu-v9"),
+                                          rel("fmu-v11", draft=True), rel("fmu-v12", prerelease=True)])
+    assert fmu.latest_tag() == "fmu-v10"
+    assert len(asked) == 1 and not asked[0].endswith("/releases/latest")
+
+
+def test_without_an_fmu_release_the_message_says_so(monkeypatch):
+    _github_answers(monkeypatch, [{"tag_name": "v0.5.2", "draft": False, "prerelease": False}])
+    with pytest.raises(fmu.FetchError, match="no published FMU release"):
+        fmu.latest_tag()
 
 
 def test_a_wrong_hash_is_rejected_and_nothing_is_left(release, tmp_path, capsys):

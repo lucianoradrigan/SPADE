@@ -80,7 +80,7 @@ def _engine() -> None:
         st.caption("From a published GitHub Release of SPADE (fmu-release.yml): only FMUs with a B3 GO verdict, with their licence texts. "
                    "Each file's SHA-256 is checked; an FMU built from another model version is not installed. Runs as a job.")
         c1, c2 = st.columns(2)
-        tag = c1.text_input("Release tag (empty: latest published)", key="fmu_dl_tag", placeholder="fmu-v2")
+        tag = c1.text_input("Release tag (empty: latest FMU release)", key="fmu_dl_tag", placeholder="fmu-v2")
         model = c2.text_input("Model (empty: all for this platform)", key="fmu_dl_model", placeholder="BuckAveraged")
         if st.button("Download prebuilt FMUs", key="fmu_download", icon=":material/download:"):
             job = fa.submit_fetch(tag.strip() or None, model.strip() or None)

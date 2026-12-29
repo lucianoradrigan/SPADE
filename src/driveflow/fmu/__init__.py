@@ -25,6 +25,7 @@ import hashlib
 import json
 import os
 import platform as _platform
+import re
 import shutil
 import tempfile
 import urllib.request
@@ -83,13 +84,22 @@ def release_base_url(tag: str, repo: str = DEFAULT_REPO) -> str:
 
 
 def latest_tag(repo: str = DEFAULT_REPO) -> str:
+    """The published ``fmu-v<N>`` release with the highest N. GitHub's own "latest" is a version of SPADE
+    (``v*``), which carries no FMU (S-35). A mirror names its release in ``latest.json``."""
     override = os.environ.get("SPADE_FMU_RELEASE_URL")
-    url = f"{override.rstrip('/')}/latest.json" if override else f"https://api.github.com/repos/{repo}/releases/latest"
+    url = f"{override.rstrip('/')}/latest.json" if override else f"https://api.github.com/repos/{repo}/releases?per_page=100"
     try:
         with urllib.request.urlopen(url, timeout=30) as r:
-            return json.loads(r.read())["tag_name"]
+            data = json.loads(r.read())
+        if override:
+            return data["tag_name"]
+        found = {int(m[1]): d["tag_name"] for d in data
+                 if not d.get("draft") and not d.get("prerelease") and (m := re.fullmatch(r"fmu-v(\d+)", d["tag_name"]))}
     except Exception as exc:
         raise FetchError(f"cannot find the latest published FMU release ({exc}); pass --release <tag>") from None
+    if not found:
+        raise FetchError("no published FMU release (fmu-v*) was found; pass --release <tag>")
+    return found[max(found)]
 
 
 def _download(url: str, dest: Path) -> None:

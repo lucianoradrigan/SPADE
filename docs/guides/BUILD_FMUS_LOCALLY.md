@@ -4,7 +4,7 @@
 
 ```bash
 pip install -e ".[fmu]"
-python -m driveflow.fmu fetch     # latest published release; or: --release fmu-v2 --model BuckAveraged
+python -m driveflow.fmu fetch     # latest published fmu-v* release; or: --release fmu-v2 --model BuckAveraged
 ```
 
 - `fetch` checks each FMU's SHA-256.

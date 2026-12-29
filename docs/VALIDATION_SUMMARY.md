@@ -820,8 +820,9 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 - **AI-N94** (Medium, corrected 2026-12-28; present in v0.5.2): RL Lab, the classifier training view and PLECS Plant Studio stopped with two or more runs when the selected one was not the first.
 
 - **S-34** (Low, fixed 2026-12-28): with an NVIDIA card, the simulated points of the PMSM page were usually missing from its plot. Only the drawing was affected.
+- **S-35** (Low, fixed 2026-12-29; present in v0.5.2): `python -m driveflow.fmu fetch` without a tag ended with a 404; there, add `--release fmu-v2`.
 
-**Next free IDs: S-35 (S-29 is proposed for the vibration finding) and AI-N97.**
+**Next free IDs: S-36 (S-29 is proposed for the vibration finding) and AI-N97.**
 
 ## 18. Motor twin (round 2026-12-26, and its closing round of 2026-12-27, merged into `dev`)
 
