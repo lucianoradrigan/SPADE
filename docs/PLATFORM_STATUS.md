@@ -70,7 +70,7 @@ an `audit_findings.json` shown in the Model Registry.
   CI; numerical results identical on the three OSes; the per-step latency criterion depends on the
   runner ([`x1_fmu_portability.md`](audit/plecs_om/x1_fmu_portability.md)). Release `fmu-v2`.
 - **PLECS:** RPC sweeps and PLECS-exported FMUs are supported by the code; never run with PLECS here.
-- **Installers:** Windows `.exe`, Linux `.deb` and macOS `.pkg` (release `app-v5`), checked only on
+- **Installers:** Windows `.exe`, Linux `.deb` and macOS `.pkg` (release `app-v6`), checked only on
   GitHub's machines, not on a person's Windows or Mac; not signed (`packaging/RELEASE_NOTES.md`).
 
 ## 6. Assistant

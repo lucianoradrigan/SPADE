@@ -13,7 +13,7 @@
 
 It needs about 3 GB of disk. Your work is kept when you update or uninstall. For the assistant, install [Ollama](https://ollama.com) too ([guide](https://github.com/lucianoradrigan/SPADE/blob/main/docs/INSTALL.md)).
 
-This build is version 0.5.2 **plus the changes made after it**: the Motor Twin page, and the voltage limit, random loads and signals chart of RL Lab.
+This build is version 0.5.2 **plus the changes made after it**: the Motor Twin page; in RL Lab, MPC and DRL on an AC motor, the voltage limit, random loads and the signals chart; and the assistant's warning, with suggested values, when the values of a page are not like those of a real machine (it never blocks a run).
 
 **Checked** on GitHub's machines: each installer was installed on a clean system, the smoke test passed and the app answered. **Not checked:** the first opening on a person's Windows or Mac. There are no OpenModelica FMUs for Intel Macs.
 

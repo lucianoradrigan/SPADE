@@ -31,7 +31,8 @@ Start with the platform overview, then watch the guide for the section you need.
 | [![Platform overview](https://img.youtube.com/vi/3Q3jqLr9j1M/hqdefault.jpg)](https://www.youtube.com/watch?v=3Q3jqLr9j1M)<br>**[Platform overview](https://www.youtube.com/watch?v=3Q3jqLr9j1M)**<br>A tour of the workbench: home page, workflow, boards & where to start | [![Simulation](https://img.youtube.com/vi/leto0Xmn1z8/hqdefault.jpg)](https://www.youtube.com/watch?v=leto0Xmn1z8)<br>**[Simulation](https://www.youtube.com/watch?v=leto0Xmn1z8)**<br>DC motor, PMSM, converters & your own circuits | [![Design & Control](https://img.youtube.com/vi/eb3l1tqtPuM/hqdefault.jpg)](https://www.youtube.com/watch?v=eb3l1tqtPuM)<br>**[Design & Control](https://www.youtube.com/watch?v=eb3l1tqtPuM)**<br>Controller tuning, reinforcement learning & experiment runs | [![MPC and DRL](https://img.youtube.com/vi/t0qmrygdgZA/hqdefault.jpg)](https://www.youtube.com/watch?v=t0qmrygdgZA)<br>**[MPC and DRL](https://www.youtube.com/watch?v=t0qmrygdgZA)**<br>How to launch each one, their signals side by side, advantages & drawbacks |
 | [![MPC and DRL on an AC motor](https://img.youtube.com/vi/mOROcdG_VQ0/hqdefault.jpg)](https://www.youtube.com/watch?v=mOROcdG_VQ0)<br>**[MPC and DRL on an AC motor](https://www.youtube.com/watch?v=mOROcdG_VQ0)**<br>Cost functions & policies you can choose, with DQN & PPO | [![Motor Twin](https://img.youtube.com/vi/CBkJ-3gUKuA/hqdefault.jpg)](https://www.youtube.com/watch?v=CBkJ-3gUKuA)<br>**[Motor Twin](https://www.youtube.com/watch?v=CBkJ-3gUKuA)**<br>Test the controller's own C code on a simulated bench, before the motor | [![Intelligence & Edge](https://img.youtube.com/vi/pbhFp4sXj3s/hqdefault.jpg)](https://www.youtube.com/watch?v=pbhFp4sXj3s)<br>**[Intelligence & Edge](https://www.youtube.com/watch?v=pbhFp4sXj3s)**<br>AI diagnostics & their limits, training, board exports & monitoring | [![The assistant](https://img.youtube.com/vi/1CZTAYlPiyg/hqdefault.jpg)](https://www.youtube.com/watch?v=1CZTAYlPiyg)<br>**[The assistant](https://www.youtube.com/watch?v=1CZTAYlPiyg)**<br>Describe a simulation in plain language, check the draft & run it |
 
-The Motor Twin, and the AC motor, voltage limit, random loads and signals chart of RL Lab, are not in version 0.5.2: they are in the code of `main` after it.
+The Motor Twin, the AC motor, voltage limit, random loads and signals chart of RL Lab, and the warnings about unusual values came after version 0.5.2: they are in the
+code of `main` and in the [installers](#installation-step-by-step).
 
 ## What's inside
 
@@ -321,14 +322,14 @@ should see after each one, reference screenshots, daily use, updating, uninstall
 troubleshooting table.
 
 **Without git, Python or a terminal: the installers.** Download the file for your computer
-([release `app-v5`](https://github.com/lucianoradrigan/SPADE/releases/tag/app-v5); each name carries the version and the commit it was built from):
+([release `app-v6`](https://github.com/lucianoradrigan/SPADE/releases/tag/app-v6); each name carries the version and the commit it was built from):
 
 | Your computer | Download | How to install | How to open it |
 |---|---|---|---|
-| Windows 10/11, 64-bit | [SPADE-Setup-0.5.2-66cdbfd.exe](https://github.com/lucianoradrigan/SPADE/releases/download/app-v5/SPADE-Setup-0.5.2-66cdbfd.exe) | Double-click and follow the wizard | **SPADE** in the Start menu |
-| Ubuntu 22.04 or newer, Debian 12 or newer (x86_64) | [SPADE-0.5.2-66cdbfd-linux-x86_64.deb](https://github.com/lucianoradrigan/SPADE/releases/download/app-v5/SPADE-0.5.2-66cdbfd-linux-x86_64.deb) | `sudo apt install ./SPADE-0.5.2-66cdbfd-linux-x86_64.deb` in the download folder, or open it with the software center | **SPADE** in the applications menu, or `spade` in a terminal |
-| Mac with an M1 or newer | [SPADE-0.5.2-66cdbfd-macos-apple-silicon.pkg](https://github.com/lucianoradrigan/SPADE/releases/download/app-v5/SPADE-0.5.2-66cdbfd-macos-apple-silicon.pkg) | Double-click and follow the wizard | **SPADE** in the Applications folder of your user |
-| Mac with an Intel processor | [SPADE-0.5.2-66cdbfd-macos-intel.pkg](https://github.com/lucianoradrigan/SPADE/releases/download/app-v5/SPADE-0.5.2-66cdbfd-macos-intel.pkg) | The same | The same |
+| Windows 10/11, 64-bit | [SPADE-Setup-0.5.2-75dd795.exe](https://github.com/lucianoradrigan/SPADE/releases/download/app-v6/SPADE-Setup-0.5.2-75dd795.exe) | Double-click and follow the wizard | **SPADE** in the Start menu |
+| Ubuntu 22.04 or newer, Debian 12 or newer (x86_64) | [SPADE-0.5.2-75dd795-linux-x86_64.deb](https://github.com/lucianoradrigan/SPADE/releases/download/app-v6/SPADE-0.5.2-75dd795-linux-x86_64.deb) | `sudo apt install ./SPADE-0.5.2-75dd795-linux-x86_64.deb` in the download folder, or open it with the software center | **SPADE** in the applications menu, or `spade` in a terminal |
+| Mac with an M1 or newer | [SPADE-0.5.2-75dd795-macos-apple-silicon.pkg](https://github.com/lucianoradrigan/SPADE/releases/download/app-v6/SPADE-0.5.2-75dd795-macos-apple-silicon.pkg) | Double-click and follow the wizard | **SPADE** in the Applications folder of your user |
+| Mac with an Intel processor | [SPADE-0.5.2-75dd795-macos-intel.pkg](https://github.com/lucianoradrigan/SPADE/releases/download/app-v6/SPADE-0.5.2-75dd795-macos-intel.pkg) | The same | The same |
 
 Each one carries its own Python, every dependency, SPADE and the OpenModelica FMUs of that system (there is none for Intel Macs), and
 needs about 3 GB of disk. A terminal window starts SPADE and the browser opens at http://localhost:8501; closing that window stops it.
