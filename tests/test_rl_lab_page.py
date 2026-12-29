@@ -87,5 +87,6 @@ def test_the_default_converter_training_sends_no_setting():
     at.button(key="rl_start").click().run()
     from driveflow.jobs.service import JobService
 
-    job = max(JobService().list(), key=lambda j: j.created_utc)
-    assert "env_kwargs" not in job.spec.params
+    s = JobService()
+    params = s.experiment(max(s.list(), key=lambda j: j.queued_at)).params
+    assert params["env_id"] == "SPADE/Vsc-v0" and "env_kwargs" not in params
