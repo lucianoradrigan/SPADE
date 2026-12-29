@@ -108,7 +108,7 @@ class CcsMpc:
 
     def _dead_time(self, i, theta) -> np.ndarray:
         i_ab = rotate(i, theta)
-        return rotate(np.array(inverter.dead_time_error_ab(i_ab[0], i_ab[1], self.d.v_dc, self.d.t_interlock, 1 / self.d.f_sw_max)), -theta)
+        return rotate(np.array(inverter.dead_time_error_ab(i_ab[0], i_ab[1], self.d.v_dc, self.d.t_interlock, 1 / self.d.f_sw)), -theta)
 
     def _residuals(self, x, u, u_prev, m):
         """Residuals and their Jacobian with respect to U (volts); the cost is their sum of squares."""

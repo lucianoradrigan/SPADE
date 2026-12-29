@@ -27,7 +27,7 @@ class DriveEnvBatch:
     def __init__(self, n: int, kind: str, cost: StageCost | None = None, seed: int = 0, steps: int = 400, change_every: float = 100.0,
                  drive: Drive | None = None, plant: Drive | None = None):
         """``drive``: nominal values (limits, references). ``plant``: the motor that is simulated, when it differs."""
-        self.d = drive or load_drive()
+        self.d = drive or load_drive(kind)
         self.cost, self.kind, self.n, self.steps = cost or StageCost(), kind, n, steps
         self.p_change = 1.0 / change_every
         self.sim = DriveBatch(n, kind, plant or self.d)

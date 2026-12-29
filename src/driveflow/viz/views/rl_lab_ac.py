@@ -223,7 +223,7 @@ def signals_chart(shown: dict, key: str) -> None:
     named = set()
     for col, (name, res) in enumerate(shown.items(), 1):
         s = res["signals"]
-        t = [(k + 1) * 0.05 for k in range(len(s["torque"]))]
+        t = [(k + 1) * res.get("t_s", 5e-5) * 1e3 for k in range(len(s["torque"]))]
         for row, (title, curves, ref) in enumerate(rows, 1):
             for n, (k, label) in enumerate(curves):
                 volt = row == len(rows)

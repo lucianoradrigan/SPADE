@@ -50,7 +50,7 @@ class Drive:
     rated_torque: float
     v_dc: float
     t_s: float
-    f_sw_max: float
+    f_sw: float
     t_interlock: float
     speed_min: float
     speed_max: float
@@ -71,8 +71,13 @@ class Drive:
         return dataclasses.replace(self, **{k: getattr(self, k) * f for k, f in factors.items()})
 
 
-def load_drive(path: Path = CONFIG) -> Drive:
+def load_drive(kind: str = "finite", path: Path = CONFIG) -> Drive:
+    """The drive with the control period of ``kind``: a switching state is chosen more often than a modulator is updated.
+    Everything but ``t_s`` is the same for both."""
+    if kind not in KINDS:
+        raise ValueError(f"kind must be one of {KINDS}, got {kind!r}")
     flat = {k: float(v["value"]) for part in ("motor", "inverter", "operation") for k, v in config(path)[part].items()}
+    flat["t_s"] = flat["t_s_finite" if kind == "finite" else "t_s_modulated"]
     return Drive(**{f.name: flat[f.name] for f in dataclasses.fields(Drive)})
 
 
@@ -121,7 +126,7 @@ class DriveBatch:
     def __init__(self, n: int, kind: str, drive: Drive | None = None):
         if kind not in KINDS:
             raise ValueError(f"kind must be one of {KINDS}, got {kind!r}")
-        self.n, self.kind, self.d = n, kind, drive or load_drive()
+        self.n, self.kind, self.d = n, kind, drive or load_drive(kind)
         self.i, self.theta, self.w = np.zeros((n, 2)), np.zeros(n), np.zeros(n)
         self.phi, self.g, self.e = np.zeros((n, 2, 2)), np.zeros((n, 2, 2)), np.zeros((n, 2))
         self.pending = np.zeros((n, 3 if kind == "finite" else 2))      # switching state, or dq voltage of the next period
@@ -144,7 +149,7 @@ class DriveBatch:
         if self.kind == "finite":
             legs = interlock_average(self.pending, self.applied, i_abc, d.t_interlock / d.t_s)
             return rotate(d.v_dc * legs @ CLARKE.T, -self.theta)
-        err = inverter.dead_time_error_ab(i_ab[:, 0], i_ab[:, 1], d.v_dc, d.t_interlock, 1 / d.f_sw_max)
+        err = inverter.dead_time_error_ab(i_ab[:, 0], i_ab[:, 1], d.v_dc, d.t_interlock, 1 / d.f_sw)
         return self.pending + rotate(np.stack(err, axis=-1), -self.theta)
 
     def step(self, command) -> np.ndarray:

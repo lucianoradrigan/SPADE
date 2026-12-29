@@ -19,9 +19,9 @@ DEFAULT_STEPS = {"dqn": 1_000_000, "ppo": 2_000_000}
 
 
 def model_controllers(cost: StageCost, fcs_horizon: int, ccs_horizon: int) -> dict:
-    d = load_drive()
-    return {"FCS-MPC": ("finite", lambda: bm.controller(FcsMpc(d, cost, fcs_horizon))), "CCS-MPC": ("continuous", lambda: bm.controller(CcsMpc(d, cost, ccs_horizon))),
-            "FOC": ("continuous", lambda: bm.controller(Foc(d)))}
+    switching, modulated = load_drive("finite"), load_drive("continuous")
+    return {"FCS-MPC": ("finite", lambda: bm.controller(FcsMpc(switching, cost, fcs_horizon))), "CCS-MPC": ("continuous", lambda: bm.controller(CcsMpc(modulated, cost, ccs_horizon))),
+            "FOC": ("continuous", lambda: bm.controller(Foc(modulated)))}
 
 
 def _plain(x):
@@ -46,7 +46,7 @@ def vector_costs(cost: StageCost, torque_nm: float, next_torque_nm: float, speed
     from driveflow.control.ac_drive.env import DriveEnvBatch
     from driveflow.control.ac_drive.plant import mtpa
 
-    d = load_drive()
+    d = load_drive("finite")
     env = DriveEnvBatch(1, "finite", cost)
     env.sim.reset(d.omega_e(speed_rpm), np.array(mtpa(d, torque_nm))[None], 0.3)
     env.set_reference(next_torque_nm)
@@ -100,7 +100,7 @@ def training_job(ctx):
     results = bm.run(controllers, cost)
     s = bm.summary(results)
     bench = {"env_id": p["env_id"], "grid": [dict(g) for g in bm.GRID], "results": _plain(results), "summary": s, "cost": cost.to_dict(), "policy_definition": definition.to_dict(),
-             "fcs_horizon": p["fcs_horizon"], "ccs_horizon": p["ccs_horizon"], "tau_s": load_drive().t_s, "status": "policy candidate -- not a default"}
+             "fcs_horizon": p["fcs_horizon"], "ccs_horizon": p["ccs_horizon"], "tau_s": load_drive(definition.kind).t_s, "f_sw_hz": load_drive().f_sw, "status": "policy candidate -- not a default"}
     ctx.write_artifact("benchmark.json", json.dumps(bench).encode())
     ctx.progress(total, total, "benchmark finished")
     nominal = s[name]["nominal"]

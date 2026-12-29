@@ -20,9 +20,9 @@ from driveflow.control.ac_drive.plant import Drive
 TERMS = ("current", "torque", "copper", "effort", "field", "limit")
 #: name -> (label, weights): what the menu of the page offers
 PRESETS = {
-    "current": ("Current tracking", {"current": 1.0, "torque": 0.0, "copper": 0.0, "effort": 0.0, "field": 0.0}),
     "current_effort": ("Current tracking + control effort", {"current": 1.0, "torque": 0.0, "copper": 0.0, "effort": 0.002, "field": 0.0}),
-    "torque_loss": ("Torque tracking + copper loss", {"current": 0.0, "torque": 1.0, "copper": 0.01, "effort": 0.0, "field": 10.0}),
+    "current": ("Current tracking", {"current": 1.0, "torque": 0.0, "copper": 0.0, "effort": 0.0, "field": 0.0}),
+    "torque_loss": ("Torque tracking + copper loss", {"current": 0.0, "torque": 1.0, "copper": 0.01, "effort": 0.002, "field": 10.0}),
 }
 LIMIT_WEIGHT = 10.0
 

@@ -27,7 +27,7 @@ SETTLE_BAND = 0.10
 
 def episode(kind: str, act, condition: dict, cost: StageCost, theta0: float = 0.3) -> dict:
     """``act(env)`` returns the command of the only drive of ``env``."""
-    d = load_drive()
+    d = load_drive(kind)
     seg = int(round(SEGMENT_S / d.t_s))
     n = seg * len(PROFILE)
     env = DriveEnvBatch(1, kind, cost, seed=0, steps=n + 1, change_every=np.inf, drive=d, plant=d.scaled(**MOTORS[condition["motor"]]))
@@ -63,7 +63,7 @@ def episode(kind: str, act, condition: dict, cost: StageCost, theta0: float = 0.
             out = np.flatnonzero(np.abs(e_t[s * seg : (s + 1) * seg]) > SETTLE_BAND * d.rated_torque)
             settle.append(0.0 if not len(out) else float((out[-1] + 1) * d.t_s * 1e3) if out[-1] + 1 < seg else None)
     rms = lambda v: float(np.sqrt(np.mean(v**2))) if len(v) else None                             # noqa: E731
-    return {"condition": condition, "outcome": trip or "completed", "mean_cost": float(x["cost"].mean()),
+    return {"condition": condition, "t_s": d.t_s, "outcome": trip or "completed", "mean_cost": float(x["cost"].mean()),
             "current_error_steady_a": rms(e_i[last]), "torque_error_steady_nm": rms(e_t[last]), "torque_offset_steady_nm": float(np.mean(e_t[last])) if len(last) else None,
             "settling_ms": settle, "copper_loss_w": float(np.mean(1.5 * env.sim.d.r_s * (x["i_d"] ** 2 + x["i_q"] ** 2))), "peak_current_a": float(np.hypot(x["i_d"], x["i_q"]).max()),
             "switching_khz": changes / (6 * n * d.t_s) / 1e3, "decision_us": float(np.median(spent) * 1e6), "signals": x}

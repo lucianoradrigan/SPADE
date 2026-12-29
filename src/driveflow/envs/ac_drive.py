@@ -31,7 +31,7 @@ class PmsmDriveEnv(gym.Env):
     def __init__(self, action_set: str = "continuous", cost: dict | None = None, duration_s: float = 0.02, render_mode: str | None = None):
         if render_mode is not None:
             raise ValueError("PmsmDriveEnv has no render modes; plot info signals instead.")
-        self.d = load_drive()
+        self.d = load_drive(action_set)
         self.tau, self.n_steps = self.d.t_s, int(round(duration_s / self.d.t_s))
         if self.n_steps < 1:
             raise ValueError(f"duration_s must be at least one control period ({self.d.t_s:g} s), got {duration_s!r}")

@@ -34,3 +34,24 @@ Reported for each controller and motor (median of the three speeds): mean stage 
 3. In the saturated case the torque reference is turned into currents with the nominal motor, so every controller misses the torque even if its currents are right. This is said.
 4. Time per decision is Python on a PC, not an estimate for a board.
 5. A failure (trip, step that does not settle) is reported, for any controller.
+
+## Second version: industrial switching frequency (2026-12-29)
+
+Written before the final trainings of this version. **It replaces the first one.** A reviewer of the video (Anibal Morales) pointed out that 10 kHz is too high for an IGBT drive of about 50 kW. He is right for an industrial drive: 10 kHz is the limit of the laboratory bench of arXiv:2003.06268. Siemens' PM240-2 (400 V, hardware manual 08/2017, A5E33294624B AG) leaves the factory at 4 kHz below 75 kW; its 55 kW unit gives 110 A at 2 and 4 kHz, 93.5 A at 6 kHz, 77 A at 8 kHz, and has no 10 kHz setting.
+
+**What changes**
+
+| | First version | This version |
+|---|---|---|
+| Modulated controllers (CCS-MPC, PPO, FOC) | 10 kHz, one decision every 50 µs | **4 kHz**, one decision every 125 µs, two per carrier period |
+| Controllers without modulator (FCS-MPC, DQN) | one decision every 50 µs, no penalty on switching | the same 50 µs; the default cost penalizes each switching (`effort` = 0.002) |
+| Costs | `current`, `torque_loss` | `current_effort` (default) and `torque_loss`, both with `effort` = 0.002; the MPCs also with `current`, to show what the penalty does |
+| Seeds | 0, 1, 2 | **3, 4, 5**, never trained before |
+
+Motor, inverter voltage, interlocking time, networks, training lengths, test and "What may be said" stay the same. The training lengths are in control periods: 1 million of 50 µs for DQN (50 s of drive time), 2 million of 125 µs for PPO (250 s).
+
+**Known before writing this:** the MPC and FOC results of this version on the nominal motor, a sweep of the effort weight of the FCS-MPC, and one exploratory agent per configuration with seed 100 (DQN with both costs; linear PPO with both; PPO 64 × 64 with `current_effort`). The weight 0.002 was already in the first version's menu; it was not tuned on the final seeds.
+
+**Reported besides the first version's list:** the mean switching frequency of FCS-MPC and DQN at each speed. It is an average per switch, it changes with the speed, and it is not limited by the controller. If it passes 4 kHz in a condition, that is said.
+
+**Not modelled:** switching and conduction losses, so no efficiency or temperature is stated.
