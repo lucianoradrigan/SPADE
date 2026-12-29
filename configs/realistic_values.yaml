@@ -1,0 +1,310 @@
+# Usual values of real machines and converters, for the warnings of src/driveflow/realism.py. A warning never blocks a run.
+#   usual: the range shown to the user; warn: where the warning starts (default: usual); far: how many times beyond the
+#   warning limit is "unrealistic" (one number, or [below, above]); basis: published | datasheets (range of the machines in
+#   docs/audit/realistic_values/, computed by SPADE) | physics | assumed (chosen by SPADE, no source found).
+#   target: what a suggestion aims at (default: the geometric middle of `usual`, or its only limit).
+version: 1
+sources:
+  dc_datasheets: {text: "Datasheets of permanent-magnet DC motors from 10 W to 18 kW (docs/audit/realistic_values/dc_machines.json)"}
+  physics: {text: "Circuit equations of the plant"}
+  spade: {text: "Limit chosen by SPADE; no published range was found"}
+  slva477: {text: "Texas Instruments SLVA477, Basic Calculation of a Buck Converter's Power Stage", url: "https://www.ti.com/lit/an/slva477b/slva477b.pdf"}
+  lm5146: {text: "Texas Instruments LM5146 datasheet", url: "https://www.ti.com/lit/ds/symlink/lm5146.pdf"}
+  lm5170: {text: "Texas Instruments LM5170 datasheet", url: "https://www.ti.com/lit/ds/symlink/lm5170.pdf"}
+  pmp11494: {text: "Texas Instruments PMP11494, a 48 V to 24 V, 12 A converter", url: "https://www.ti.com/lit/pdf/tidrkh1"}
+  pmsm_datasheets: {text: "Datasheets of PMSM machines from 24 W to 275 kW (docs/audit/realistic_values/pmsm_machines.json, pmsm_siemens.json)"}
+  ipm_thesis: {text: "University of Glasgow, thesis 75707: interior-magnet rotors, Lq/Ld of 2 to 5", url: "https://theses.gla.ac.uk/75707/1/13818424.pdf"}
+  iec60038: {text: "IEC 60038, standard voltages (50 and 60 Hz systems)", url: "https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.60038.2009.pdf"}
+# The stock plants. When several values could explain a combination, the suggestion changes the one furthest from these.
+reference:
+  dc_motor: {r_a: 0.016, l_a: 1.9e-5, psi_e: 0.165, j_rotor: 0.025, u_n: 60, i_n: 97, omega_n: 300, torque_n: 16, supply: 65, omega_ref: 150, load_torque: 0, torque_ref: 5}
+  pmsm: {p: 3, l_d: 3.7e-4, l_q: 1.2e-3, r_s: 0.018, psi_p: 0.066, supply: 330, j_rotor: 0.03883}
+  buck: {vin: 48, vout: 24, r: 6, r_step: 3, l: 2.2e-4, c: 2.2e-4, r_l: 0.05}
+  vsc: {omega: 314.159265, v_ref: 50}
+fields:
+  dc_motor:
+    torque_n: {label: {en: "Rated torque", es: "Par nominal"}, unit: "N·m"}
+    psi_e: {label: {en: "Flux constant ψ_e", es: "Constante de flujo ψ_e"}, unit: "Wb"}
+    r_a: {label: {en: "Armature resistance", es: "Resistencia de armadura"}, unit: "mΩ", scale: 1000}
+    l_a: {label: {en: "Armature inductance", es: "Inductancia de armadura"}, unit: "µH", scale: 1000000}
+    j_rotor: {label: {en: "Rotor inertia", es: "Inercia del rotor"}, unit: "kg·m²"}
+    supply: {label: {en: "Supply voltage", es: "Tensión de alimentación"}, unit: "V"}
+    load_torque: {label: {en: "Load torque", es: "Par de carga"}, unit: "N·m"}
+    torque_ref: {label: {en: "Torque setpoint", es: "Consigna de par"}, unit: "N·m"}
+    omega_ref: {label: {en: "Speed setpoint", es: "Consigna de velocidad"}, unit: "rad/s"}
+    u_n: {label: {en: "Rated voltage", es: "Tensión nominal"}, unit: "V"}
+    i_n: {label: {en: "Rated current", es: "Corriente nominal"}, unit: "A"}
+    omega_n: {label: {en: "Rated speed", es: "Velocidad nominal"}, unit: "rad/s"}
+  pmsm:
+    p: {label: {en: "Pole pairs", es: "Pares de polos"}, unit: ""}
+    psi_p: {label: {en: "Magnet flux ψ_p", es: "Flujo de los imanes ψ_p"}, unit: "mWb", scale: 1000}
+    supply: {label: {en: "DC-link voltage", es: "Tensión del bus de continua"}, unit: "V"}
+    r_s: {label: {en: "Stator resistance", es: "Resistencia del estator"}, unit: "mΩ", scale: 1000}
+    l_d: {label: {en: "d-axis inductance", es: "Inductancia del eje d"}, unit: "mH", scale: 1000}
+    l_q: {label: {en: "q-axis inductance", es: "Inductancia del eje q"}, unit: "mH", scale: 1000}
+    j_rotor: {label: {en: "Rotor inertia", es: "Inercia del rotor"}, unit: "kg·m²"}
+  buck:
+    vin: {label: {en: "Input voltage", es: "Tensión de entrada"}, unit: "V"}
+    vout: {label: {en: "Output voltage", es: "Tensión de salida"}, unit: "V"}
+    r: {label: {en: "Load resistance", es: "Resistencia de carga"}, unit: "Ω"}
+    r_step: {label: {en: "Load resistance after the step", es: "Resistencia de carga tras el escalón"}, unit: "Ω"}
+    l: {label: {en: "Inductance", es: "Inductancia"}, unit: "µH", scale: 1000000}
+    c: {label: {en: "Capacitance", es: "Capacitancia"}, unit: "µF", scale: 1000000}
+    r_l: {label: {en: "Inductor resistance", es: "Resistencia del inductor"}, unit: "mΩ", scale: 1000}
+  vsc:
+    omega: {label: {en: "Reference frequency ω", es: "Frecuencia de referencia ω"}, unit: "rad/s"}
+    v_ref: {label: {en: "Reference magnitude", es: "Magnitud de la referencia"}, unit: "V"}
+plants:
+  dc_motor:                       # the order matters: each suggestion is computed with the earlier ones applied
+    emf_share:
+      field: [psi_e, u_n, omega_n]
+      fields: [psi_e, omega_n, u_n]
+      unit: "%"
+      label: {en: "Back-EMF at rated speed, share of the rated voltage", es: "Fuerza contraelectromotriz a velocidad nominal, sobre la tensión nominal"}
+      why: {en: "At rated speed a real motor turns most of its voltage into back-EMF; the flux constant does not match its rated speed and voltage.", es: "A velocidad nominal, un motor real convierte casi toda su tensión en fuerza contraelectromotriz; la constante de flujo no corresponde a su velocidad y tensión nominales."}
+      bands: [{below_va: 370, usual: [70, 100], warn: [50, 105], far: [2, 1.5]}, {usual: [80, 100], warn: [65, 105], far: [2, 1.5]}]
+      basis: datasheets
+      sources: [dc_datasheets]
+    resistance_drop:
+      field: [r_a, i_n]
+      fields: [r_a, i_n, u_n]
+      unit: "%"
+      label: {en: "Voltage lost in the winding at rated current", es: "Tensión perdida en el devanado a corriente nominal"}
+      why: {en: "The resistance decides how much voltage becomes heat; larger motors lose a smaller share.", es: "La resistencia decide cuánta tensión se vuelve calor; los motores más grandes pierden una parte menor."}
+      bands: [{below_va: 370, usual: [4, 35], warn: [2, 55]}, {usual: [2, 16], warn: [1, 25]}]
+      basis: datasheets
+      sources: [dc_datasheets]
+    electrical_time_constant:
+      field: [l_a, r_a]
+      fields: [l_a, r_a]
+      unit: ms
+      label: {en: "Electrical time constant L/R", es: "Constante de tiempo eléctrica L/R"}
+      why: {en: "It says how fast the current can change; the inductance does not match the resistance.", es: "Dice cuán rápido puede cambiar la corriente; la inductancia no corresponde a la resistencia."}
+      usual: [0.1, 20]
+      warn: [0.05, 50]
+      basis: datasheets
+      sources: [dc_datasheets]
+    mechanical_time_constant:
+      field: j_rotor
+      fields: [j_rotor, r_a, psi_e]
+      unit: ms
+      label: {en: "Mechanical time constant J·R/ψ²", es: "Constante de tiempo mecánica J·R/ψ²"}
+      why: {en: "It says how fast the motor alone can accelerate; the inertia does not match the rest of the motor. A heavy load does raise it.", es: "Dice cuán rápido acelera el motor solo; la inercia no corresponde al resto del motor. Una carga pesada sí la aumenta."}
+      usual: [3, 100]
+      warn: [1, 300]
+      basis: datasheets
+      sources: [dc_datasheets]
+    supply_ratio:
+      field: supply
+      fields: [supply, u_n]
+      unit: "%"
+      label: {en: "Supply voltage, share of the rated voltage", es: "Tensión de alimentación, sobre la tensión nominal"}
+      why: {en: "Far above its rated voltage a real motor would be damaged; far below it, it cannot reach its speed.", es: "Muy por encima de su tensión nominal un motor real se dañaría; muy por debajo, no alcanza su velocidad."}
+      usual: [30, 110]
+      target: 100
+      warn: [20, 130]
+      far: 2
+      basis: assumed
+      sources: [spade]
+    load_share:
+      field: load_torque
+      fields: [load_torque, torque_n]
+      unit: "%"
+      label: {en: "Load torque, share of the rated torque", es: "Par de carga, sobre el par nominal"}
+      why: {en: "A motor carries its rated torque continuously; more than that is only for a short time.", es: "Un motor sostiene su par nominal de forma continua; más que eso, solo por poco tiempo."}
+      usual: [null, 100]
+      warn: [null, 150]
+      far: 2
+      basis: assumed
+      sources: [spade]
+    torque_ref_share:
+      field: torque_ref
+      fields: [torque_ref, torque_n]
+      unit: "%"
+      label: {en: "Torque setpoint, share of the rated torque", es: "Consigna de par, sobre el par nominal"}
+      why: {en: "A motor gives its rated torque continuously; more than that is only for a short time.", es: "Un motor entrega su par nominal de forma continua; más que eso, solo por poco tiempo."}
+      usual: [null, 100]
+      warn: [null, 240]
+      far: 2
+      basis: assumed
+      sources: [spade]
+    speed_reach:
+      field: omega_ref
+      fields: [omega_ref, psi_e, supply, load_torque, r_a]
+      unit: "%"
+      label: {en: "Voltage needed for the speed setpoint, share of the supply", es: "Tensión necesaria para la consigna de velocidad, sobre la alimentación"}
+      why: {en: "The supply does not have the voltage to reach that speed with that load: the motor will stay below the setpoint.", es: "La alimentación no tiene tensión para llegar a esa velocidad con esa carga: el motor quedará por debajo de la consigna."}
+      usual: [null, 95]
+      warn: [null, 100]
+      far: 1.5
+      basis: physics
+      sources: [physics]
+  pmsm:
+    pole_pairs:
+      field: p
+      integer: true
+      fields: [p]
+      unit: ""
+      label: {en: "Pole pairs", es: "Pares de polos"}
+      why: {en: "Motors have a few pole pairs; only slow direct-drive machines, such as wind generators, have many tens.", es: "Los motores tienen pocos pares de polos; solo las máquinas lentas de accionamiento directo, como los generadores eólicos, tienen varias decenas."}
+      usual: [1, 14]
+      warn: [1, 40]
+      basis: datasheets
+      sources: [pmsm_datasheets, spade]
+    no_load_speed:
+      field: [psi_p, supply]
+      fields: [psi_p, supply, p]
+      unit: rpm
+      label: {en: "Highest speed without field weakening", es: "Velocidad máxima sin debilitamiento de campo"}
+      why: {en: "The supply, the flux and the pole pairs decide the speed that the motor can reach; together they give one that is not usual.", es: "La alimentación, el flujo y los pares de polos deciden la velocidad que alcanza el motor; juntos dan una que no es habitual."}
+      usual: [200, 20000]
+      warn: [100, 40000]
+      basis: datasheets
+      sources: [pmsm_datasheets, spade]
+    size:
+      field: l_d
+      fields: [l_d, psi_p, supply]
+      unit: kVA
+      label: {en: "Size of the motor given by its voltage and its short-circuit current", es: "Tamaño del motor según su tensión y su corriente de cortocircuito"}
+      why: {en: "The inductance, the flux and the voltage together belong to a motor that is too small or too large to be usual.", es: "La inductancia, el flujo y la tensión juntos son de un motor demasiado pequeño o demasiado grande para ser habitual."}
+      usual: [0.1, 3000]
+      warn: [0.02, 10000]
+      basis: datasheets
+      sources: [pmsm_datasheets, spade]
+    saliency:
+      field: [l_q, l_d]
+      fields: [l_q, l_d]
+      unit: ""
+      label: {en: "Saliency L_q/L_d", es: "Saliencia L_q/L_d"}
+      why: {en: "It is about 1 with magnets on the surface and 2 to 5 with magnets inside the rotor.", es: "Es cercana a 1 con imanes en la superficie y de 2 a 5 con imanes dentro del rotor."}
+      usual: [1, 5]
+      warn: [0.9, 6]
+      far: 2
+      basis: published
+      sources: [ipm_thesis, pmsm_datasheets]
+    resistance_share:
+      field: [r_s, l_d]
+      fields: [r_s, l_d, psi_p, supply]
+      unit: "%"
+      label: {en: "Voltage lost in the winding at the short-circuit current ψ/L_d", es: "Tensión perdida en el devanado a la corriente de cortocircuito ψ/L_d"}
+      why: {en: "It compares the resistance with the size of the motor given by its flux, its inductance and its voltage.", es: "Compara la resistencia con el tamaño del motor que dan su flujo, su inductancia y su tensión."}
+      usual: [1, 60]
+      warn: [0.2, 150]
+      basis: datasheets
+      sources: [pmsm_datasheets]
+    electrical_time_constant:
+      field: [l_d, r_s]
+      fields: [l_d, r_s]
+      unit: ms
+      label: {en: "Electrical time constant L_d/R_s", es: "Constante de tiempo eléctrica L_d/R_s"}
+      why: {en: "It says how fast the current can change; the inductance does not match the resistance.", es: "Dice cuán rápido puede cambiar la corriente; la inductancia no corresponde a la resistencia."}
+      usual: [0.5, 55]
+      warn: [0.2, 150]
+      basis: datasheets
+      sources: [pmsm_datasheets]
+    mechanical_time_constant:
+      field: j_rotor
+      fields: [j_rotor, r_s, psi_p, p]
+      unit: ms
+      label: {en: "Mechanical time constant of the rotor", es: "Constante de tiempo mecánica del rotor"}
+      why: {en: "It says how fast the motor alone can accelerate; the inertia does not match the rest of the motor. A heavy load does raise it.", es: "Dice cuán rápido acelera el motor solo; la inercia no corresponde al resto del motor. Una carga pesada sí la aumenta."}
+      usual: [0.4, 15]
+      warn: [0.1, 60]
+      basis: datasheets
+      sources: [pmsm_datasheets]
+  buck:
+    duty:
+      field: [vout, vin]
+      fields: [vout, vin]
+      unit: "%"
+      label: {en: "Output voltage, share of the input", es: "Tensión de salida, sobre la de entrada"}
+      why: {en: "A buck converter only lowers the voltage, and close to 0 % or 100 % the switch has no time to turn on or off.", es: "Un buck solo reduce la tensión, y cerca de 0 % o 100 % el interruptor no tiene tiempo de encender o apagar."}
+      usual: [10, 90]
+      warn: [5, 95]
+      far: [3, 1.05]
+      basis: assumed
+      sources: [lm5146, spade]
+    current_share:
+      field: r
+      fields: [r, vout, i_max]
+      unit: "%"
+      label: {en: "Load current, share of the current limit", es: "Corriente de carga, sobre el límite de corriente"}
+      why: {en: "The load asks for more current than the converter can give, so the output voltage will fall.", es: "La carga pide más corriente de la que el convertidor puede dar, así que la tensión de salida caerá."}
+      usual: [null, 80]
+      warn: [null, 100]
+      far: 1.5
+      basis: physics
+      sources: [physics]
+    step_current_share:
+      field: r_step
+      fields: [r_step, vout, i_max]
+      unit: "%"
+      label: {en: "Load current after the step, share of the current limit", es: "Corriente de carga tras el escalón, sobre el límite de corriente"}
+      why: {en: "After the step the load asks for more current than the converter can give, so the output voltage will fall.", es: "Tras el escalón la carga pide más corriente de la que el convertidor puede dar, así que la tensión de salida caerá."}
+      usual: [null, 80]
+      warn: [null, 100]
+      far: 1.5
+      basis: physics
+      sources: [physics]
+    ripple_current:
+      field: l
+      fields: [l, vin, vout, i_max]
+      unit: "%"
+      label: {en: "Inductor ripple current, share of the current limit", es: "Rizado de corriente del inductor, sobre el límite de corriente"}
+      why: {en: "The inductor is chosen so that its current changes by some 10 to 40 % in each switching period; the inductance does not match the voltages and the frequency.", es: "El inductor se elige para que su corriente varíe entre 10 y 40 %, más o menos, en cada periodo de conmutación; la inductancia no corresponde a las tensiones y la frecuencia."}
+      usual: [10, 40]
+      warn: [1, 80]
+      basis: published
+      sources: [slva477, lm5170]
+    ripple_voltage:
+      field: c
+      fields: [c, l, vin, vout]
+      unit: "%"
+      label: {en: "Output voltage ripple", es: "Rizado de la tensión de salida"}
+      why: {en: "The capacitor is too small to smooth the output at this switching frequency.", es: "El condensador es muy pequeño para suavizar la salida a esta frecuencia de conmutación."}
+      usual: [null, 2]
+      warn: [null, 4]
+      basis: assumed
+      sources: [slva477, spade]
+    resonance_ratio:
+      field: c
+      fields: [c, l]
+      unit: ""
+      label: {en: "Switching frequency over the resonance of L and C", es: "Frecuencia de conmutación sobre la resonancia de L y C"}
+      why: {en: "The filter only works when its resonance is far below the switching frequency; too far below, the converter becomes slow and bulky.", es: "El filtro solo funciona si su resonancia está muy por debajo de la conmutación; demasiado por debajo, el convertidor es lento y voluminoso."}
+      usual: [20, 100]
+      warn: [10, 300]
+      basis: assumed
+      sources: [pmp11494, spade]
+    inductor_loss:
+      field: r_l
+      fields: [r_l, r, r_step]
+      unit: "%"
+      label: {en: "Power lost in the inductor, share of the output", es: "Potencia perdida en el inductor, sobre la de salida"}
+      why: {en: "The resistance of the inductor is too high for this load: it would heat up and lower the output.", es: "La resistencia del inductor es muy alta para esta carga: se calentaría y bajaría la salida."}
+      usual: [null, 5]
+      warn: [null, 10]
+      basis: assumed
+      sources: [pmp11494, spade]
+  vsc:
+    grid_frequency:
+      field: omega
+      fields: [omega]
+      unit: Hz
+      label: {en: "Reference frequency", es: "Frecuencia de la referencia"}
+      why: {en: "Electrical grids work at 50 or 60 Hz; aircraft and ships also use 400 Hz.", es: "Las redes eléctricas trabajan a 50 o 60 Hz; aviones y barcos usan también 400 Hz."}
+      usual: [50, 60]
+      warn: [45, 66]
+      suggest: 314.159265
+      basis: published
+      sources: [iec60038]
+    modulation:
+      field: v_ref
+      fields: [v_ref, v_dc]
+      unit: "%"
+      label: {en: "Reference voltage, share of what a 200 V DC link can give", es: "Tensión de referencia, sobre lo que puede dar un bus de 200 V"}
+      why: {en: "The original converter has a 200 V DC link; without the voltage limit SPADE simulates a voltage that it could not produce.", es: "El convertidor original tiene un bus de 200 V; sin el límite de tensión, SPADE simula una tensión que ese equipo no podría producir."}
+      usual: [null, 100]
+      far: 1.5
+      basis: physics
+      sources: [physics]

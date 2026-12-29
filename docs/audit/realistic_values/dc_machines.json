@@ -1,0 +1,831 @@
+[
+ {
+  "name": "maxon RE 25, 10 W, 118743",
+  "machine_type": "permanent magnet, coreless rotor",
+  "rated_voltage_V": 12,
+  "rated_power_W": 10,
+  "rated_speed_rpm": "not found",
+  "rated_current_A": 1.25,
+  "rated_torque_Nm": 0.0293,
+  "armature_resistance_ohm": 2.18,
+  "armature_inductance_H": 0.00024,
+  "torque_constant_Nm_per_A": 0.0234,
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 1.03e-06,
+  "source": "https://medesign.seas.upenn.edu/uploads/Guides/Maxon118743.pdf",
+  "source_location": "catalog page, Motor Data table, column 118743",
+  "raw_as_printed": "1250 mA; 29.3 mNm; 0.24 mH; 23.4 mNm/A; 10.3 gcm2",
+  "converted_cells": [
+   "current",
+   "torque",
+   "L",
+   "kt",
+   "J"
+  ],
+  "convention_notes": "Power = 'assigned power rating'; current/torque = 'max. continuous'. No nominal speed listed (no-load 4860 rpm). P/(VI) is not an efficiency here.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.2271,
+   "tau_e_s": 0.0001101,
+   "tau_m_s": 0.004101,
+   "P_over_VI": 0.667
+  }
+ },
+ {
+  "name": "maxon RE 40, 150 W, 148867",
+  "machine_type": "permanent magnet, coreless rotor",
+  "rated_voltage_V": 24,
+  "rated_power_W": 150,
+  "rated_speed_rpm": 6940,
+  "rated_current_A": 6,
+  "rated_torque_Nm": 0.177,
+  "armature_resistance_ohm": 0.299,
+  "armature_inductance_H": 8.23e-05,
+  "torque_constant_Nm_per_A": 0.0302,
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 1.42e-05,
+  "source": "https://static.mercateo.com/2d/ea39b8e9d7ca42e09eb5aa04295c38e1/pdf/1683370.pdf",
+  "source_location": "catalog p. 82 (May 2012), column 148867",
+  "raw_as_printed": "177 mNm; 0.0823 mH; 30.2 mNm/A; 142 gcm2",
+  "converted_cells": [
+   "torque",
+   "L",
+   "kt",
+   "J"
+  ],
+  "convention_notes": "150 W is a type power rating; nominal point gives torque x speed = 129 W. Published mech. time constant 4.67 ms; max efficiency 91 %.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0747,
+   "tau_e_s": 0.0002753,
+   "tau_m_s": 0.004655,
+   "P_over_VI": 1.042,
+   "(ke*w+R*I)/V": 0.989
+  }
+ },
+ {
+  "name": "maxon RE 40, 150 W, 148877",
+  "machine_type": "permanent magnet, coreless rotor",
+  "rated_voltage_V": 48,
+  "rated_power_W": 150,
+  "rated_speed_rpm": 7000,
+  "rated_current_A": 3.17,
+  "rated_torque_Nm": 0.187,
+  "armature_resistance_ohm": 1.13,
+  "armature_inductance_H": 0.000329,
+  "torque_constant_Nm_per_A": 0.0603,
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 1.37e-05,
+  "source": "https://static.mercateo.com/2d/ea39b8e9d7ca42e09eb5aa04295c38e1/pdf/1683370.pdf",
+  "source_location": "catalog p. 82 (May 2012), column 148877",
+  "raw_as_printed": "187 mNm; 0.329 mH; 60.3 mNm/A; 137 gcm2",
+  "converted_cells": [
+   "torque",
+   "L",
+   "kt",
+   "J"
+  ],
+  "convention_notes": "As above. Published mech. time constant 4.28 ms; max efficiency 92 %.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0746,
+   "tau_e_s": 0.0002912,
+   "tau_m_s": 0.004258,
+   "P_over_VI": 0.986,
+   "(ke*w+R*I)/V": 0.996
+  }
+ },
+ {
+  "name": "Faulhaber 2657 W 024 CXR",
+  "machine_type": "permanent magnet, coreless rotor",
+  "rated_voltage_V": 24,
+  "rated_power_W": 45.7,
+  "rated_speed_rpm": 5110,
+  "rated_current_A": 1.2,
+  "rated_torque_Nm": 0.04,
+  "armature_resistance_ohm": 2.98,
+  "armature_inductance_H": 0.000365,
+  "torque_constant_Nm_per_A": 0.03867,
+  "back_emf_constant_V_s_per_rad": 0.03867,
+  "rotor_inertia_kg_m2": 1.7e-06,
+  "source": "https://static.chipdip.ru/lib/616/DOC028616281.pdf",
+  "source_location": "p. 1, column 024 CXR",
+  "raw_as_printed": "1.2 A; 40 mNm; 365 uH; 38.67 mNm/A; 4.05 mV/min-1; 17 gcm2",
+  "converted_cells": [
+   "torque",
+   "L",
+   "kt",
+   "ke",
+   "J"
+  ],
+  "convention_notes": "P2nom 45.7 W exceeds rated torque x speed (21 W): P2nom is not the continuous thermal point, so P/(VI) > 1 is meaningless. Published mech. time constant 3.4 ms; max efficiency 83 %.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.149,
+   "tau_e_s": 0.0001225,
+   "tau_m_s": 0.003388,
+   "P_over_VI": 1.587,
+   "(ke*w+R*I)/V": 1.011
+  }
+ },
+ {
+  "name": "Printed Motor Works / Pelonis GPM9",
+  "machine_type": "permanent magnet, ironless pancake",
+  "rated_voltage_V": 14.5,
+  "rated_power_W": 41,
+  "rated_speed_rpm": 3700,
+  "rated_current_A": 6.9,
+  "rated_torque_Nm": 0.138,
+  "armature_resistance_ohm": 1.1,
+  "armature_inductance_H": "not found",
+  "torque_constant_Nm_per_A": 0.0219,
+  "back_emf_constant_V_s_per_rad": 0.02196,
+  "rotor_inertia_kg_m2": 3.9e-05,
+  "source": "https://catalog.pelonistechnologies.com/item/all-categories-pancake-motors/gp-series-brushed-pancake-motors/gpm9?plpver=30",
+  "source_location": "specification table, metric column",
+  "raw_as_printed": "13.8 N.cm; 2.19 (printed N.m/A; must be N.cm/A, = 3.1 oz.in/A); 2.3 V/krpm; 0.39 kg.cm2",
+  "converted_cells": [
+   "torque",
+   "kt",
+   "ke",
+   "J"
+  ],
+  "convention_notes": "Terminal resistance (armature alone 0.64 ohm). Kt unit misprint corrected with the oz.in/A column. Inductance cell empty. Published mech. time constant 44 ms.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.5234,
+   "tau_m_s": 0.08945,
+   "P_over_VI": 0.41,
+   "(ke*w+R*I)/V": 1.11
+  }
+ },
+ {
+  "name": "Printed Motor Works / Pelonis GPM12",
+  "machine_type": "permanent magnet, ironless pancake",
+  "rated_voltage_V": 23.5,
+  "rated_power_W": 110,
+  "rated_speed_rpm": 3000,
+  "rated_current_A": 7.6,
+  "rated_torque_Nm": 0.32,
+  "armature_resistance_ohm": 1.0,
+  "armature_inductance_H": "not found",
+  "torque_constant_Nm_per_A": 0.051,
+  "back_emf_constant_V_s_per_rad": 0.05061,
+  "rotor_inertia_kg_m2": 0.0001624,
+  "source": "https://catalog.pelonistechnologies.com/item/all-categories-pancake-motors/gp-series-brushed-pancake-motors/gpm12?plpver=30",
+  "source_location": "specification table, metric column",
+  "raw_as_printed": "32 N.cm; 5.1 (printed N.m/A; must be N.cm/A); 5.3 V/krpm; 1.624 kg.cm2",
+  "converted_cells": [
+   "torque",
+   "kt",
+   "ke",
+   "J"
+  ],
+  "convention_notes": "Terminal resistance (armature alone 0.61 ohm). Same Kt misprint. Published mech. time constant 35.4 ms.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.3234,
+   "tau_m_s": 0.06244,
+   "P_over_VI": 0.616,
+   "(ke*w+R*I)/V": 1.0
+  }
+ },
+ {
+  "name": "Kollmorgen ServoDisc N12M4",
+  "machine_type": "permanent magnet, ironless pancake",
+  "rated_voltage_V": 51,
+  "rated_power_W": 316,
+  "rated_speed_rpm": 3000,
+  "rated_current_A": 8.0,
+  "rated_torque_Nm": 1.01,
+  "armature_resistance_ohm": 0.75,
+  "armature_inductance_H": "not found",
+  "torque_constant_Nm_per_A": 0.1441,
+  "back_emf_constant_V_s_per_rad": 0.14419,
+  "rotor_inertia_kg_m2": 0.000134,
+  "source": "https://www.slideshare.net/slideshow/kollmorgen-nseries-catalog/44450176",
+  "source_location": "N-Series performance table, column N12M4",
+  "raw_as_printed": "101 N.cm; 14.41 N.cm/A; 15.10 V/krpm; 1.34 kg.cm2; L '<0.05' (unit printed uH)",
+  "converted_cells": [
+   "torque",
+   "kt",
+   "ke",
+   "J"
+  ],
+  "convention_notes": "Read through a page-to-text tool from extracted slide text; self-consistent, but check the original. Inductance is only an upper bound with a doubtful unit (probably mH), so not filled.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.1176,
+   "tau_m_s": 0.00484,
+   "P_over_VI": 0.775,
+   "(ke*w+R*I)/V": 1.006
+  }
+ },
+ {
+  "name": "Kollmorgen ServoDisc JR12M4CH",
+  "machine_type": "permanent magnet, ironless pancake",
+  "rated_voltage_V": 63,
+  "rated_power_W": 414,
+  "rated_speed_rpm": 3000,
+  "rated_current_A": 8.4,
+  "rated_torque_Nm": 1.356,
+  "armature_resistance_ohm": 0.95,
+  "armature_inductance_H": "not found",
+  "torque_constant_Nm_per_A": 0.1702,
+  "back_emf_constant_V_s_per_rad": 0.17,
+  "rotor_inertia_kg_m2": 0.00012,
+  "source": "https://www.wakeindustrial.com/buy/kollmorgen/servodisc-series/JR12M4CH",
+  "source_location": "reseller specification table",
+  "raw_as_printed": "12 lb-in; 24.10 oz-in/A; 17.80 V/KRPM; 0.017 oz-in-s2",
+  "converted_cells": [
+   "torque",
+   "kt",
+   "ke",
+   "J"
+  ],
+  "convention_notes": "Reseller page, not the manufacturer.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.1267,
+   "tau_m_s": 0.003935,
+   "P_over_VI": 0.782,
+   "(ke*w+R*I)/V": 0.974
+  }
+ },
+ {
+  "name": "Moog C34-L60 winding 10",
+  "machine_type": "permanent magnet, iron core",
+  "rated_voltage_V": 24,
+  "rated_power_W": 121.3,
+  "rated_speed_rpm": 2700,
+  "rated_current_A": 8.2,
+  "rated_torque_Nm": 0.43,
+  "armature_resistance_ohm": 0.43,
+  "armature_inductance_H": 0.0009,
+  "torque_constant_Nm_per_A": 0.077,
+  "back_emf_constant_V_s_per_rad": 0.0764,
+  "rotor_inertia_kg_m2": 0.000211845,
+  "source": "https://www.acomee.com.mx/catalogos/catalogosm/MOOG%20MOTOR%20MOTION%20TECHNOLOGY.pdf",
+  "source_location": "C34 Series specifications, printed p. 141",
+  "raw_as_printed": "0.90 mH; 10.90 oz-in/A; 8.00 V/KRPM; 2118.45 g-cm2",
+  "converted_cells": [
+   "L",
+   "kt",
+   "ke",
+   "J"
+  ],
+  "convention_notes": "Kt and Ke converted from oz-in/A and V/KRPM because the SI rows are rounded to 0.08. Printed point needs somewhat more than the terminal voltage (see derived); catalog says data are informational. Published electrical 2.09 ms, mechanical 15.5 ms.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.1469,
+   "tau_e_s": 0.002093,
+   "tau_m_s": 0.01536,
+   "P_over_VI": 0.616,
+   "(ke*w+R*I)/V": 1.047
+  }
+ },
+ {
+  "name": "Moog C42-L50 winding 10",
+  "machine_type": "permanent magnet, iron core",
+  "rated_voltage_V": 48,
+  "rated_power_W": 192,
+  "rated_speed_rpm": 3226,
+  "rated_current_A": 5.3,
+  "rated_torque_Nm": 0.57,
+  "armature_resistance_ohm": 0.7,
+  "armature_inductance_H": 0.0013,
+  "torque_constant_Nm_per_A": 0.1412,
+  "back_emf_constant_V_s_per_rad": 0.1413,
+  "rotor_inertia_kg_m2": 0.00063554,
+  "source": "https://www.acomee.com.mx/catalogos/catalogosm/MOOG%20MOTOR%20MOTION%20TECHNOLOGY.pdf",
+  "source_location": "C42 Series specifications , PDF p. 142",
+  "raw_as_printed": "1.3 mH; 6355.4 g-cm2",
+  "converted_cells": [
+   "L",
+   "J"
+  ],
+  "convention_notes": "Printed point needs somewhat more than the terminal voltage (see derived); catalog says data are informational. Published electrical 1.86 ms, mechanical 22.3 ms.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0773,
+   "tau_e_s": 0.001857,
+   "tau_m_s": 0.02231,
+   "P_over_VI": 0.755,
+   "(ke*w+R*I)/V": 1.072
+  }
+ },
+ {
+  "name": "Moog C42-L90 winding 10",
+  "machine_type": "permanent magnet, iron core",
+  "rated_voltage_V": 48,
+  "rated_power_W": 317,
+  "rated_speed_rpm": 1273,
+  "rated_current_A": 8.5,
+  "rated_torque_Nm": 2.37,
+  "armature_resistance_ohm": 0.6,
+  "armature_inductance_H": 0.002,
+  "torque_constant_Nm_per_A": 0.3531,
+  "back_emf_constant_V_s_per_rad": 0.3533,
+  "rotor_inertia_kg_m2": 0.00218907,
+  "source": "https://www.acomee.com.mx/catalogos/catalogosm/MOOG%20MOTOR%20MOTION%20TECHNOLOGY.pdf",
+  "source_location": "C42 Series specifications , PDF p. 142",
+  "raw_as_printed": "2 mH; 21890.7 g-cm2",
+  "converted_cells": [
+   "L",
+   "J"
+  ],
+  "convention_notes": "Printed point needs somewhat more than the terminal voltage (see derived); catalog says data are informational. Published electrical 3.33 ms, mechanical 10.5 ms.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.1062,
+   "tau_e_s": 0.003333,
+   "tau_m_s": 0.01053,
+   "P_over_VI": 0.777,
+   "(ke*w+R*I)/V": 1.087
+  }
+ },
+ {
+  "name": "Baldor-Reliance CDPT3326, 0.5 HP",
+  "machine_type": "permanent magnet, iron core",
+  "rated_voltage_V": 180,
+  "rated_power_W": 372.9,
+  "rated_speed_rpm": 1750,
+  "rated_current_A": 2.5,
+  "rated_torque_Nm": "not found",
+  "armature_resistance_ohm": 3.08,
+  "armature_inductance_H": 0.02839697,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": 0.9156,
+  "rotor_inertia_kg_m2": 0.002465,
+  "source": "https://www.baldor.com/api/products/CDPT3326/infopacket",
+  "source_location": "performance data page",
+  "raw_as_printed": "0.5 HP; 28.39697 mH; 95.88 V/krpm; 8.4241 LI2 / lb-ft2",
+  "converted_cells": [
+   "power",
+   "J",
+   "L",
+   "ke"
+  ],
+  "convention_notes": "Voltage constant converted from V/krpm; Kt not listed. INERTIA UNIT AMBIGUOUS: the packet prints 'lb-ft2' on one page and 'LI2' on the performance page for the same number; lb-in2 used, because lb-ft2 gives a mechanical time constant above 1 s. Rated for rectified supply, form factor printed: 1.3.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0428,
+   "tau_e_s": 0.00922,
+   "tau_m_s": 0.009056,
+   "P_over_VI": 0.829,
+   "(ke*w+R*I)/V": 0.975
+  }
+ },
+ {
+  "name": "Baldor-Reliance CDP3460, 1 HP",
+  "machine_type": "permanent magnet, iron core",
+  "rated_voltage_V": 180,
+  "rated_power_W": 745.7,
+  "rated_speed_rpm": 2400,
+  "rated_current_A": 4.85,
+  "rated_torque_Nm": "not found",
+  "armature_resistance_ohm": 1.558,
+  "armature_inductance_H": 0.014171,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": 0.6243,
+  "rotor_inertia_kg_m2": 0.003197,
+  "source": "https://www.baldor.com/api/products/CDP3460/infopacket",
+  "source_location": "performance data page",
+  "raw_as_printed": "1 HP; 14.171 mH; 65.38 V/krpm; 10.9256 LI2 / lb-ft2",
+  "converted_cells": [
+   "power",
+   "J",
+   "L",
+   "ke"
+  ],
+  "convention_notes": "Voltage constant converted from V/krpm; Kt not listed. INERTIA UNIT AMBIGUOUS: the packet prints 'lb-ft2' on one page and 'LI2' on the performance page for the same number; lb-in2 used, because lb-ft2 gives a mechanical time constant above 1 s. Rated for rectified supply, form factor printed: 1.5. Nameplate says 2500 rpm; performance page 2400.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.042,
+   "tau_e_s": 0.009096,
+   "tau_m_s": 0.01278,
+   "P_over_VI": 0.854,
+   "(ke*w+R*I)/V": 0.914
+  }
+ },
+ {
+  "name": "Baldor-Reliance CDP3585, 2 HP",
+  "machine_type": "permanent magnet, iron core",
+  "rated_voltage_V": 180,
+  "rated_power_W": 1491.4,
+  "rated_speed_rpm": 1750,
+  "rated_current_A": 9.6,
+  "rated_torque_Nm": "not found",
+  "armature_resistance_ohm": 0.8093,
+  "armature_inductance_H": 0.011508,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": 0.9382,
+  "rotor_inertia_kg_m2": 0.01184,
+  "source": "https://www.baldor.com/api/products/CDP3585/infopacket",
+  "source_location": "performance data page",
+  "raw_as_printed": "2 HP; 11.508 mH; 98.25 V/krpm; 40.456 LI2 / lb-ft2",
+  "converted_cells": [
+   "power",
+   "J",
+   "L",
+   "ke"
+  ],
+  "convention_notes": "Voltage constant converted from V/krpm; Kt not listed. INERTIA UNIT AMBIGUOUS: the packet prints 'lb-ft2' on one page and 'LI2' on the performance page for the same number; lb-in2 used, because lb-ft2 gives a mechanical time constant above 1 s. Rated for rectified supply, form factor printed: not printed.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0432,
+   "tau_e_s": 0.01422,
+   "tau_m_s": 0.01089,
+   "P_over_VI": 0.863,
+   "(ke*w+R*I)/V": 0.998
+  }
+ },
+ {
+  "name": "Baldor-Reliance CDP3604, 3 HP",
+  "machine_type": "permanent magnet, iron core",
+  "rated_voltage_V": 180,
+  "rated_power_W": 2237.1,
+  "rated_speed_rpm": 1750,
+  "rated_current_A": 14,
+  "rated_torque_Nm": "not found",
+  "armature_resistance_ohm": 0.3209,
+  "armature_inductance_H": "not found",
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.03134,
+  "source": "https://www.baldor.com/api/products/CDP3604/infopacket",
+  "source_location": "performance data page",
+  "raw_as_printed": "3 HP; 107.11 LI2 / lb-ft2",
+  "converted_cells": [
+   "power",
+   "J"
+  ],
+  "convention_notes": "Voltage constant converted from V/krpm; Kt not listed. INERTIA UNIT AMBIGUOUS: the packet prints 'lb-ft2' on one page and 'LI2' on the performance page for the same number; lb-in2 used, because lb-ft2 gives a mechanical time constant above 1 s. Rated for rectified supply, form factor printed: not printed. L and voltage constant are absent from the packet.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.025,
+   "P_over_VI": 0.888
+  }
+ },
+ {
+  "name": "Baldor-Reliance CD5319, 1 HP",
+  "machine_type": "WOUND FIELD (shunt), iron core",
+  "rated_voltage_V": 90,
+  "rated_power_W": 745.7,
+  "rated_speed_rpm": 1750,
+  "rated_current_A": 10,
+  "rated_torque_Nm": "not found",
+  "armature_resistance_ohm": 0.4875,
+  "armature_inductance_H": 0.008709,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.003997,
+  "source": "https://www.baldor.com/api/products/CD5319/infopacket",
+  "source_location": "performance data page, 1 HP record",
+  "raw_as_printed": "1 HP; 8.709 mH; 13.657 LI2 / lb-ft2",
+  "converted_cells": [
+   "power",
+   "L",
+   "J"
+  ],
+  "convention_notes": "WOUND FIELD, not a PM machine. Commutating winding adds 0.3834 ohm in series (total 0.8709). Same inertia unit ambiguity as the other Baldor rows. Form factor 1.3.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0542,
+   "tau_e_s": 0.01786,
+   "P_over_VI": 0.829
+  }
+ },
+ {
+  "name": "Perm-Motor PMG 080",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 12,
+  "rated_power_W": 750,
+  "rated_speed_rpm": 3500,
+  "rated_current_A": 78,
+  "rated_torque_Nm": 2.4,
+  "armature_resistance_ohm": 0.009,
+  "armature_inductance_H": 2.6e-06,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.0021,
+  "source": "https://www.e-kart.fr/images/stories/technique/perm/pmg-080-technical-specs.pdf",
+  "source_location": "p. 1, Technical Specs",
+  "raw_as_printed": "0.75 kW; 0.0026 mH; 9 mOhm",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Kt/Ke not listed. Torque x speed = 880 W, 17 % above the listed 0.75 kW.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0585,
+   "tau_e_s": 0.0002889,
+   "P_over_VI": 0.801
+  }
+ },
+ {
+  "name": "Perm-Motor PMG 132 at 24 V",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 24,
+  "rated_power_W": 2500,
+  "rated_speed_rpm": 1080,
+  "rated_current_A": 110,
+  "rated_torque_Nm": 20,
+  "armature_resistance_ohm": 0.016,
+  "armature_inductance_H": 1.9e-05,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.025,
+  "source": "https://www.e-kart.fr/images/stories/technique/perm/pmg-132-technical-specs.pdf",
+  "source_location": "p. 1, Technical Specs",
+  "raw_as_printed": "2.5 kW; 0,019 mH; 16 mOhm",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Kt/Ke not listed. One machine at several voltages: same R, L, J. Another Perm brochure prints 2.20 kW at 24 V (thierry-lequeu.fr/data/karting/PMG-132-e.pdf). 2.5 kW is not consistent: it leaves less loss than R*I^2 alone; torque x speed gives 2.26 kW.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0733,
+   "tau_e_s": 0.001187,
+   "P_over_VI": 0.947
+  }
+ },
+ {
+  "name": "Perm-Motor PMG 132 at 48 V",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 48,
+  "rated_power_W": 4740,
+  "rated_speed_rpm": 2300,
+  "rated_current_A": 110,
+  "rated_torque_Nm": 20,
+  "armature_resistance_ohm": 0.016,
+  "armature_inductance_H": 1.9e-05,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.025,
+  "source": "https://www.e-kart.fr/images/stories/technique/perm/pmg-132-technical-specs.pdf",
+  "source_location": "p. 1, Technical Specs",
+  "raw_as_printed": "4.74 kW; 0,019 mH; 16 mOhm",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Kt/Ke not listed. One machine at several voltages: same R, L, J.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0367,
+   "tau_e_s": 0.001187,
+   "P_over_VI": 0.898
+  }
+ },
+ {
+  "name": "Perm-Motor PMG 132 at 72 V",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 72,
+  "rated_power_W": 7220,
+  "rated_speed_rpm": 3480,
+  "rated_current_A": 110,
+  "rated_torque_Nm": 20,
+  "armature_resistance_ohm": 0.016,
+  "armature_inductance_H": 1.9e-05,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.025,
+  "source": "https://www.e-kart.fr/images/stories/technique/perm/pmg-132-technical-specs.pdf",
+  "source_location": "p. 1, Technical Specs",
+  "raw_as_printed": "7.22 kW; 0,019 mH; 16 mOhm",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Kt/Ke not listed. One machine at several voltages: same R, L, J.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0244,
+   "tau_e_s": 0.001187,
+   "P_over_VI": 0.912
+  }
+ },
+ {
+  "name": "Lynch (LMC) LEM-130 95",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 36,
+  "rated_power_W": 2270,
+  "rated_speed_rpm": 4968,
+  "rated_current_A": 75,
+  "rated_torque_Nm": 4.35,
+  "armature_resistance_ohm": 0.0325,
+  "armature_inductance_H": 1.4e-05,
+  "torque_constant_Nm_per_A": 0.0631,
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.0116,
+  "source": "https://www.hellopro.fr//documentation/pdf_prod/9/6/5/5147_489eba982967dc7f7629c7f18f306f3e.pdf",
+  "source_location": "p. 9, performance summary",
+  "raw_as_printed": "2.27 kW; 32.5 mOhm; 14 uH",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Inductance at 15 kHz (lower than the DC value). 'Rated speed' equals speed constant x voltage, i.e. an ideal no-load speed, so real loaded speed and power are lower. Kt is lower than 1/speed constant. ",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0677,
+   "tau_e_s": 0.0004308,
+   "tau_m_s": 0.09469,
+   "P_over_VI": 0.841,
+   "(ke*w+R*I)/V": 0.98
+  }
+ },
+ {
+  "name": "Lynch (LMC) LEM-170 D127",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 60,
+  "rated_power_W": 7100,
+  "rated_speed_rpm": 3720,
+  "rated_current_A": 140,
+  "rated_torque_Nm": 18.2,
+  "armature_resistance_ohm": 0.021,
+  "armature_inductance_H": 1.4999999999999999e-05,
+  "torque_constant_Nm_per_A": 0.134,
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.0236,
+  "source": "https://www.hellopro.fr//documentation/pdf_prod/9/6/5/5147_489eba982967dc7f7629c7f18f306f3e.pdf",
+  "source_location": "p. 9, performance summary",
+  "raw_as_printed": "7.1 kW; 21 mOhm; 15 uH",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Inductance at 15 kHz (lower than the DC value). 'Rated speed' equals speed constant x voltage, i.e. an ideal no-load speed, so real loaded speed and power are lower. Kt is lower than 1/speed constant. An older sheet (thierry-lequeu.fr/data/Moteur-LMC.pdf) prints 440 mOhm for this model, a clear misprint. ",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.049,
+   "tau_e_s": 0.0007143,
+   "tau_m_s": 0.0276,
+   "P_over_VI": 0.845,
+   "(ke*w+R*I)/V": 0.919
+  }
+ },
+ {
+  "name": "Lynch (LMC) LEM-200 127",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 48,
+  "rated_power_W": 8550,
+  "rated_speed_rpm": 2592,
+  "rated_current_A": 215,
+  "rated_torque_Nm": 31.5,
+  "armature_resistance_ohm": 0.0225,
+  "armature_inductance_H": 2.3e-05,
+  "torque_constant_Nm_per_A": 0.15,
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.0236,
+  "source": "https://www.hellopro.fr//documentation/pdf_prod/9/6/5/5147_489eba982967dc7f7629c7f18f306f3e.pdf",
+  "source_location": "p. 9, performance summary",
+  "raw_as_printed": "8.55 kW; 22.5 mOhm; 23 uH",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Inductance at 15 kHz (lower than the DC value). 'Rated speed' equals speed constant x voltage, i.e. an ideal no-load speed, so real loaded speed and power are lower. Kt is lower than 1/speed constant. ",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.1008,
+   "tau_e_s": 0.001022,
+   "tau_m_s": 0.0236,
+   "P_over_VI": 0.828,
+   "(ke*w+R*I)/V": 0.949
+  }
+ },
+ {
+  "name": "Lynch (LMC) LEM-200 D127",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 72,
+  "rated_power_W": 12560,
+  "rated_speed_rpm": 3600,
+  "rated_current_A": 200,
+  "rated_torque_Nm": 33.3,
+  "armature_resistance_ohm": 0.0175,
+  "armature_inductance_H": 1.3e-05,
+  "torque_constant_Nm_per_A": 0.17,
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.0236,
+  "source": "https://www.hellopro.fr//documentation/pdf_prod/9/6/5/5147_489eba982967dc7f7629c7f18f306f3e.pdf",
+  "source_location": "p. 9, performance summary",
+  "raw_as_printed": "12.56 kW; 17.5 mOhm; 13 uH",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Inductance at 15 kHz (lower than the DC value). 'Rated speed' equals speed constant x voltage, i.e. an ideal no-load speed, so real loaded speed and power are lower. Kt is lower than 1/speed constant. ",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0486,
+   "tau_e_s": 0.0007429,
+   "tau_m_s": 0.01429,
+   "P_over_VI": 0.872,
+   "(ke*w+R*I)/V": 0.939
+  }
+ },
+ {
+  "name": "Lynch (LMC) LEM-200 D135",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 84,
+  "rated_power_W": 14390,
+  "rated_speed_rpm": 3780,
+  "rated_current_A": 200,
+  "rated_torque_Nm": 36.4,
+  "armature_resistance_ohm": 0.01675,
+  "armature_inductance_H": 1.6e-05,
+  "torque_constant_Nm_per_A": 0.185,
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.0236,
+  "source": "https://www.hellopro.fr//documentation/pdf_prod/9/6/5/5147_489eba982967dc7f7629c7f18f306f3e.pdf",
+  "source_location": "p. 9, performance summary",
+  "raw_as_printed": "14.39 kW; 16.75 mOhm; 16 uH",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Inductance at 15 kHz (lower than the DC value). 'Rated speed' equals speed constant x voltage, i.e. an ideal no-load speed, so real loaded speed and power are lower. Kt is lower than 1/speed constant. ",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0399,
+   "tau_e_s": 0.0009552,
+   "tau_m_s": 0.01155,
+   "P_over_VI": 0.857,
+   "(ke*w+R*I)/V": 0.912
+  }
+ },
+ {
+  "name": "Lynch (LMC) LEM-200 D135RAGS",
+  "machine_type": "permanent magnet, axial-flux disc",
+  "rated_voltage_V": 110,
+  "rated_power_W": 18000,
+  "rated_speed_rpm": 4400,
+  "rated_current_A": 200,
+  "rated_torque_Nm": 42.0,
+  "armature_resistance_ohm": 0.01695,
+  "armature_inductance_H": 1.6e-05,
+  "torque_constant_Nm_per_A": 0.21,
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.0238,
+  "source": "https://www.hellopro.fr//documentation/pdf_prod/9/6/5/5147_489eba982967dc7f7629c7f18f306f3e.pdf",
+  "source_location": "p. 9, performance summary",
+  "raw_as_printed": "18.0 kW; 16.95 mOhm; 16 uH",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "Inductance at 15 kHz (lower than the DC value). 'Rated speed' equals speed constant x voltage, i.e. an ideal no-load speed, so real loaded speed and power are lower. Kt is lower than 1/speed constant. ",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.0308,
+   "tau_e_s": 0.000944,
+   "tau_m_s": 0.009148,
+   "P_over_VI": 0.818,
+   "(ke*w+R*I)/V": 0.91
+  }
+ },
+ {
+  "name": "ABB DMI 180B, Ra 705 mOhm winding, 400 V",
+  "machine_type": "WOUND FIELD (separately excited)",
+  "rated_voltage_V": 400,
+  "rated_power_W": 29000,
+  "rated_speed_rpm": 819,
+  "rated_current_A": 89,
+  "rated_torque_Nm": 339,
+  "armature_resistance_ohm": 0.705,
+  "armature_inductance_H": 0.00905,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.5,
+  "source": "https://library.e.abb.com/public/2fab834b53a447caa026c37bf000106c/DC_motors_DMI_catalog_low%20res.pdf",
+  "source_location": "p. 73",
+  "raw_as_printed": "29 kW; 705 mOhm; 9.05 mH",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "WOUND FIELD, not PM (field 1200 W). Ra is at 130 C, La 'theoretically at 0 Hz' (p. 68). Industrial frame-size-180 machine. Published efficiency 77.8 %.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.1569,
+   "tau_e_s": 0.01284,
+   "P_over_VI": 0.815
+  }
+ },
+ {
+  "name": "ABB DMI 180B, Ra 427 mOhm winding, 400 V",
+  "machine_type": "WOUND FIELD (separately excited)",
+  "rated_voltage_V": 400,
+  "rated_power_W": 41000,
+  "rated_speed_rpm": 1071,
+  "rated_current_A": 121,
+  "rated_torque_Nm": 364,
+  "armature_resistance_ohm": 0.427,
+  "armature_inductance_H": 0.00472,
+  "torque_constant_Nm_per_A": "not found",
+  "back_emf_constant_V_s_per_rad": "not found",
+  "rotor_inertia_kg_m2": 0.5,
+  "source": "https://library.e.abb.com/public/2fab834b53a447caa026c37bf000106c/DC_motors_DMI_catalog_low%20res.pdf",
+  "source_location": "p. 73",
+  "raw_as_printed": "41 kW; 427 mOhm; 4,72 mH",
+  "converted_cells": [
+   "power",
+   "R",
+   "L"
+  ],
+  "convention_notes": "WOUND FIELD, not PM (field 1200 W). Ra is at 130 C, La 'theoretically at 0 Hz' (p. 68). Industrial frame-size-180 machine. Published efficiency 81.4 %.",
+  "derived_by_agent_not_published": {
+   "RI_over_V": 0.1292,
+   "tau_e_s": 0.01105,
+   "P_over_VI": 0.847
+  }
+ }
+]
