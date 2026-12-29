@@ -14,7 +14,8 @@ PYTHONPATH=src "$PY" scripts/smoke_test.py
 if ls data/fmu/*.fmu >/dev/null 2>&1; then
   PYTHONPATH=src "$PY" -c "from driveflow.envs.registry import make; e = make('SPADE/OmBuck-v0'); e.reset(seed=0); [e.step(e.action_space.sample()) for _ in range(50)]; print('OmBuck-v0 ok')"
 else echo "no FMU for this computer"; fi
-SPADE_NO_BROWSER=1 "$SPADE" ${RUN[@]+"${RUN[@]}"} > "${TMPDIR:-/tmp}/spade_app.log" 2>&1 & APP=$!
+# in a terminal (pty), as a person opens it: without one, Streamlit's first-run question is never asked (AI-N95)
+BROWSER=true "$PY" -c "import pty, sys; pty.spawn(sys.argv[1:])" "$SPADE" ${RUN[@]+"${RUN[@]}"} < /dev/null > "${TMPDIR:-/tmp}/spade_app.log" 2>&1 & APP=$!
 ok=0; for _ in $(seq 90); do sleep 2; if "$PY" -c "import urllib.request as u; assert u.urlopen('http://localhost:8501/_stcore/health', timeout=2).read() == b'ok'" 2>/dev/null; then ok=1; break; fi; done
 [ $ok = 1 ] || { cat "${TMPDIR:-/tmp}/spade_app.log"; echo "the app did not answer on :8501"; exit 1; }
 echo "app answered on :8501"

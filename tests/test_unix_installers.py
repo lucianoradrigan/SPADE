@@ -86,3 +86,29 @@ def test_the_windows_update_removes_the_old_program_folders():
     iss = (ROOT / "packaging" / "windows" / "spade.iss").read_text(encoding="utf-8")
     block = iss.split("[InstallDelete]")[1].split("[Files]")[0]
     assert "{app}\\python" in block and "{app}\\SPADE\\src" in block and "workspace" not in block
+
+
+def test_the_installed_app_starts_without_asking_for_an_email(monkeypatch, tmp_path):
+    """AI-N95: Streamlit's first-run question kept the interface from starting in a terminal window."""
+    app = _load(ROOT / "packaging" / "launch_app.py")
+    started = []
+
+    class Child:
+        def __init__(self, cmd, **kw):
+            started.append(cmd)
+
+        def wait(self):
+            return 0
+
+        def terminate(self):
+            pass
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("SPADE_NO_BROWSER", raising=False)
+    monkeypatch.setattr(app.subprocess, "Popen", Child)
+    monkeypatch.setattr(app, "port_in_use", lambda port: False)
+    monkeypatch.setattr(app.signal, "signal", lambda *a: None)
+    assert app.main(tmp_path, tmp_path / "BUILD_INFO.json") == 0
+    worker, gui = started
+    assert "driveflow.jobs.worker" in worker
+    assert gui[gui.index("--server.showEmailPrompt") + 1] == "false" and gui[gui.index("--server.headless") + 1] == "false"

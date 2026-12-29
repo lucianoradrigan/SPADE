@@ -47,7 +47,7 @@ def main(repo: Path, build_info: Path, extra_env: dict | None = None, port: int 
     try:
         children.append(subprocess.Popen(
             [sys.executable, "-m", "streamlit", "run", str(repo / "src" / "driveflow" / "viz" / "app.py"), "--server.port", str(port),
-             "--server.address", "localhost", "--server.headless", headless, "--browser.gatherUsageStats", "false"], cwd=repo, env=env))
+             "--server.address", "localhost", "--server.headless", headless, "--server.showEmailPrompt", "false", "--browser.gatherUsageStats", "false"], cwd=repo, env=env))
         return children[-1].wait()
     except KeyboardInterrupt:
         return 0

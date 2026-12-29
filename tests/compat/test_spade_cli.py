@@ -51,6 +51,7 @@ def test_gui_command_is_an_argument_list_with_the_packaged_app():
     cmd = spade_cli.gui_command(8599, "127.0.0.1", False)
     assert cmd[:4] == [sys.executable, "-m", "streamlit", "run"] and Path(cmd[4]).is_file() and Path(cmd[4]).name == "app.py"
     assert cmd[cmd.index("--server.headless") + 1] == "true" and cmd[cmd.index("--server.address") + 1] == "127.0.0.1"
+    assert cmd[cmd.index("--server.showEmailPrompt") + 1] == "false"          # AI-N95: a first-time user is not asked for an e-mail
 
 
 def test_version_and_help():
