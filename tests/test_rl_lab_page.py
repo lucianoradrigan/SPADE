@@ -1,6 +1,7 @@
 """Design & Control / RL Lab (expansion task E8): reward preview only after a real episode, a real
 training job through the worker, playback of recorded episodes, the benchmark and the blocked default."""
 
+import json
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -82,11 +83,13 @@ def test_the_converter_benchmark_has_the_mpc_and_the_chosen_training_settings():
     assert f"rl_err_{run.run_id}" in chart_keys(at) and "voltage_limit_v = 134.0" in _text(at)
     assert f"rl_signals_{run.run_id}" in chart_keys(at)
     s = ra.signal_traces(b, 0)
-    assert set(s) == set(b["summary"]) and at.multiselect(key=f"rl_sig_{run.run_id}").value == ["RL (DDPG)", "MPC (5-step)"]
+    assert set(s) == set(b["summary"]) and at.multiselect(key=f"rl_sig_{run.run_id}").value == ["MPC (5-step)", "RL (DDPG)"]
     mpc = s["MPC (5-step)"]
     assert len(mpc["t_ms"]) == len(mpc["output_v"]) == 500 and mpc["reference_v"] == s["DPC v4"]["reference_v"]
     assert max(abs(x) for x in mpc["action"]) <= 134.0                          # the action that the plant received, after the limit
     assert max(abs(v - r) for v, r in zip(mpc["output_v"][250:], mpc["reference_v"][250:])) < 1.0
+    layout = json.loads(next(c.proto.spec for c in at.get("plotly_chart") if f"rl_signals_{run.run_id}" in c.proto.id))["layout"]
+    assert layout["yaxis"]["range"][0] < -49 and layout["yaxis"]["range"][1] > 49 and layout["yaxis2"]["range"] == layout["yaxis"]["range"]   # the whole curve, one scale
     at.multiselect(key=f"rl_sig_{run.run_id}").set_value([]).run()
     assert not at.exception and "Choose at least one controller" in _text(at)
 

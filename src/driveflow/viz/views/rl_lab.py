@@ -149,28 +149,41 @@ def _role(name: str) -> str:
 
 
 def _signals_chart(run, b: dict, index: int) -> None:
-    traces = ra.signal_traces(b, index)
+    """One column per controller with the same scales: curves that follow the same reference hide each other when they share a plot."""
+    traces, errors = ra.signal_traces(b, index), ra.error_traces(b, index)
     if not traces:
         return
-    first = [k for k in traces if k.startswith(("RL", "MPC", "PI"))]
+    first = sorted((k for k in traces if k.startswith(("RL", "MPC", "PI"))), key=lambda k: k.startswith("RL"))
     shown = st.multiselect("Signals of", list(traces), default=first, key=f"rl_sig_{run.run_id}")
     if not shown:
         st.info("Choose at least one controller to see its signals.", icon=":material/info:")
         return
     vsc = ra.is_converter(b["env_id"])
-    fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.06)
-    for name in shown:
-        s = traces[name]
-        for row, key in enumerate(("output_v", "action", "current_a"), 1):
-            fig.add_trace(go.Scatter(x=s["t_ms"], y=s[key], mode="lines", name=name, legendgroup=name, showlegend=row == 1, line=dict(width=2, color=series_color(_role(name)))), row=row, col=1)
-    ref = traces[shown[0]]
-    fig.add_trace(go.Scatter(x=ref["t_ms"], y=ref["reference_v"], mode="lines", name="reference", line=dict(width=1.6, dash="dash", color=series_color("reference"))), row=1, col=1)
-    style_figure(fig, height=560)
-    for row, title in enumerate(("Output voltage (V)", "Applied voltage (V)" if vsc else "Duty cycle", "Filter current (A)" if vsc else "Inductor current (A)"), 1):
-        fig.update_yaxes(title_text=title, row=row, col=1)
-    fig.update_xaxes(title_text="Time (ms)", row=3, col=1)
+    tau_ms = b["tau_s"] * 1e3
+    start = max(1, round(1.0 / tau_ms)) if vsc else len(errors[shown[0]]) // 10      # the start-up is left out of the scale of the error
+    top = 1.15 * max([e for k in shown for e in errors[k][start:] if e is not None] or [1.0])
+    rows = (("output_v", "Output (V)"), (None, "Error (V)"), ("action", "Applied (V)" if vsc else "Duty cycle"), ("current_a", "Current (A)"))
+    fig = make_subplots(rows=4, cols=len(shown), shared_xaxes=True, shared_yaxes=True, vertical_spacing=0.045, horizontal_spacing=0.03, subplot_titles=shown)
+    for col, name in enumerate(shown, 1):
+        s, line = traces[name], dict(width=2, color=series_color(_role(name)))
+        for row, (key, title) in enumerate(rows, 1):
+            x, y = (s["t_ms"], s[key]) if key else ([(k + 1) * tau_ms for k in range(len(errors[name]))], errors[name])
+            fig.add_trace(go.Scatter(x=x, y=y, mode="lines", name=f"{name}: {title}", showlegend=False, line=line), row=row, col=col)
+            if col == 1:
+                fig.update_yaxes(title_text=title, row=row, col=1)
+        fig.add_trace(go.Scatter(x=s["t_ms"], y=s["reference_v"], mode="lines", name="reference", showlegend=col == 1, line=dict(width=1.6, dash="dash", color=series_color("reference"))), row=1, col=col)
+        fig.update_xaxes(title_text="Time (ms)", row=4, col=col)
+    style_figure(fig, height=700)
+    for row, (key, _) in enumerate(rows, 1):                    # one range per row, for every column (plotly does not find it by itself with linked axes)
+        values = [x for k in shown for x in traces[k][key] + (traces[k]["reference_v"] if key == "output_v" else []) if x is not None] if key else []
+        low, high = (min(values), max(values)) if values else (0.0, max(top, 0.01))
+        pad = 0.07 * ((high - low) or 1.0) if key else 0.0
+        fig.update_yaxes(range=[low - pad, high + pad], row=row)
+    if vsc:
+        fig.update_xaxes(range=[0, 40])
     st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, key=f"rl_signals_{run.run_id}")
-    st.caption("The same condition, plant, limits and timestep for every controller." + (" Real component of the rotating signals." if vsc else ""))
+    st.caption("The same condition, plant, limits, timestep and scales for every controller. The error of the start-up can leave its axis."
+               + (" Real component of the rotating signals; the error is that of the whole vector. The first 40 ms: double-click a plot to see the whole episode." if vsc else ""))
 
 
 def _error_chart(run, b: dict) -> None:
