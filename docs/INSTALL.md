@@ -4,6 +4,8 @@ One guide for the three systems: install, check your computer, open the interfac
 
 > **Tested (2026-12-01).** The Linux section was followed word for word in a clean Ubuntu 24.04 container, as a new user (`docs/audit/install/install_guide_2026-12-01.md`). **The Windows and macOS sections have not been run on a real computer yet** (beta criteria β5 and β6): the same commands run every day on GitHub's Windows and macOS machines (CI), which is not the same as a real computer.
 
+> **Prefer not to use a terminal?** There is an installer for Windows (`.exe`), Ubuntu and Debian (`.deb`) and macOS (`.pkg`), in the newest `app-v*` release of the [Releases page](https://github.com/lucianoradrigan/SPADE/releases). Which file to take and what the system asks the first time: [README, Installation](../README.md#installation-step-by-step). Your work is saved in `%LOCALAPPDATA%\SPADE\SPADE` (Windows), `~/.local/share/SPADE/SPADE` (Linux) or `~/Library/Application Support/SPADE/SPADE` (macOS). For the assistant, install Ollama as this guide says.
+
 ## What SPADE is, and what it is not
 
 - **Everything is simulated.** SPADE simulates electric drives (DC motor, PMSM, VSC, DC-DC converters), tunes their controllers and diagnoses simulated faults with small neural networks. No result is a measurement of a real machine, and SPADE reads no data from hardware.

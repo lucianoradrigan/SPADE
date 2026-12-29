@@ -320,15 +320,25 @@ which route to pick, each prerequisite (what it is for and how to get it), the s
 should see after each one, reference screenshots, daily use, updating, uninstalling and a
 troubleshooting table.
 
-**Windows without git or Python: double-click installer.** Download `SPADE-Setup-<version>-<commit>.exe` (the commit it was built from is in its name)
-from the latest `app-v*` release on the [Releases page](https://github.com/lucianoradrigan/SPADE/releases),
-double-click it and follow the wizard (no administrator rights; it installs for your user in
-`%LOCALAPPDATA%\SPADE`, about 2 GB). It carries its own Python, every dependency, SPADE and the
-Windows OpenModelica FMUs. The installer is not code-signed, so Windows may say "Windows protected your
-PC": **More info → Run anyway**. Then open **SPADE** from the Start menu: a console window starts it
-and the browser opens at http://localhost:8501; closing that window stops SPADE. Built and checked on
-a GitHub Windows runner by `.github/workflows/windows-installer.yml` (`packaging/windows/`); not yet
-tried on a clean Windows machine.
+**Without git, Python or a terminal: the installers.** Download the file for your computer from the newest `app-v*` release on the
+[Releases page](https://github.com/lucianoradrigan/SPADE/releases) (its name carries the version and the commit it was built from):
+
+| Your computer | File | How to install | How to open it |
+|---|---|---|---|
+| Windows 10/11, 64-bit | `SPADE-Setup-….exe` | Double-click and follow the wizard | **SPADE** in the Start menu |
+| Ubuntu 22.04 or newer, Debian 12 or newer (x86_64) | `SPADE-…-linux-x86_64.deb` | `sudo apt install ./SPADE-…-linux-x86_64.deb` in the download folder, or open it with the software center | **SPADE** in the applications menu, or `spade` in a terminal |
+| Mac with an M1 or newer | `SPADE-…-macos-apple-silicon.pkg` | Double-click and follow the wizard | **SPADE** in the Applications folder of your user |
+| Mac with an Intel processor | `SPADE-…-macos-intel.pkg` | The same | The same |
+
+Each one carries its own Python, every dependency, SPADE and the OpenModelica FMUs of that system (there is none for Intel Macs), and
+needs about 3 GB of disk. A terminal window starts SPADE and the browser opens at http://localhost:8501; closing that window stops it.
+Your work is kept when you update or uninstall.
+
+- **The installers are not signed**, so the system warns the first time. Windows: **More info → Run anyway**. macOS: close the
+  warning, then **System Settings → Privacy & Security → Open Anyway**.
+- **The assistant needs Ollama**, which is installed separately ([docs/INSTALL.md](docs/INSTALL.md)). The rest of SPADE works without it.
+- Built, installed and started on GitHub's machines (`.github/workflows/windows-installer.yml` and `installers.yml`); not yet tried
+  on a person's Windows or Mac.
 
 <details open><summary><b>Linux (Ubuntu 22.04 / 24.04 / 26.04)</b></summary>
 

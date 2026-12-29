@@ -70,7 +70,7 @@ an `audit_findings.json` shown in the Model Registry.
   runner ([`x1_fmu_portability.md`](audit/plecs_om/x1_fmu_portability.md)). Release `fmu-v2`.
 - **PLECS:** RPC sweeps and PLECS-exported FMUs are supported by the code; never run with PLECS here.
 - **Windows installer:** double-click installer (release `app-v4`), checked only on a GitHub
-  Windows runner, not on a real PC (`packaging/windows/RELEASE_NOTES.md`).
+  Windows runner, not on a real PC (`packaging/RELEASE_NOTES.md`).
 
 ## 6. Assistant
 

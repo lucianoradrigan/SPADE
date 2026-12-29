@@ -59,10 +59,11 @@ jobs:
           if ($LASTEXITCODE) { throw "smoke test failed" }
           & $py -c "from driveflow.envs.registry import make; e = make('SPADE/OmBuck-v0'); o, _ = e.reset(seed=0); [e.step(e.action_space.sample()) for _ in range(50)]; print('OmBuck-v0 ok', e.unwrapped.adapter.interface)"
           if ($LASTEXITCODE) { throw "OmBuck-v0 failed" }
-          $p = Start-Process -PassThru -FilePath $py -ArgumentList "-m","streamlit","run","src\driveflow\viz\app.py","--server.headless","true","--server.port","8501"
+          $env:SPADE_NO_BROWSER = "1"          # the command of the SPADE shortcut, without the browser
+          $p = Start-Process -PassThru -FilePath $py -ArgumentList "`"$app\SPADE\packaging\windows\launch.py`""
           $ok = $false
           foreach ($i in 1..60) { Start-Sleep 2; try { if ((Invoke-WebRequest -UseBasicParsing http://localhost:8501/_stcore/health).Content -eq "ok") { $ok = $true; break } } catch {} }
-          Stop-Process -Id $p.Id -Force
+          taskkill /PID $p.Id /T /F
           if (-not $ok) { throw "the app did not answer on :8501" }
           Write-Output "app answered on :8501"
       - uses: actions/upload-artifact@v4
@@ -78,6 +79,6 @@ jobs:
           TAG: ${{ github.event.inputs.release_tag }}
         run: |
           SHORT=$(git rev-parse --short=7 HEAD)
-          { echo "Built from commit [\`$SHORT\`](https://github.com/${{ github.repository }}/commit/${{ github.sha }}) (\`${{ github.sha }}\`)."; echo; cat packaging/windows/RELEASE_NOTES.md; } > notes.md
+          { echo "Built from commit [\`$SHORT\`](https://github.com/${{ github.repository }}/commit/${{ github.sha }}) (\`${{ github.sha }}\`)."; echo; cat packaging/RELEASE_NOTES.md; } > notes.md
           gh release create "$TAG" --repo "${{ github.repository }}" --draft --target "${{ github.sha }}" \
             --title "SPADE for Windows $TAG (commit $SHORT)" --notes-file notes.md dist/SPADE-Setup-*.exe

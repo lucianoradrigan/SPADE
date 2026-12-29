@@ -51,3 +51,20 @@ gh release create vX.Y.Z --verify-tag --title "SPADE vX.Y.Z" --notes-file docs/R
 
 5. If `FF_OK` is not printed, or a step fails half way, undo nothing: record the exact output in `docs/audit/release/vX.Y.Z_published.md`.
 6. A finding discovered after a release goes into that release's text as a "Known issue" line; the tag is never moved.
+
+## The installers (`app-v*`)
+
+Three systems, two workflows, started by hand on the same commit:
+
+```bash
+gh workflow run windows-installer.yml --ref <branch>     # SPADE-Setup-<version>-<commit>.exe
+gh workflow run installers.yml --ref <branch>            # .deb, .pkg for Apple Silicon, .pkg for Intel
+gh run download <run> --dir dist                         # both runs
+gh release create app-vN --draft --latest=false --target <commit> --notes-file packaging/RELEASE_NOTES.md <the four files>
+```
+
+- Each workflow installs what it built on a clean system and checks it: smoke test, the FMU environment, the app on port 8501. The `.deb` is tried on Ubuntu 22.04, 24.04 and 26.04 and on Debian 12.
+- What they do not check, and is **manual**: the first opening on a person's computer, with the warning for an unsigned program.
+- `--latest=false`: the latest release stays the `v*` one.
+- Publishing the draft needs Luciano's OK for that release.
+- Linux and macOS: the program is read-only, and SPADE runs from a copy in the user's folder (`packaging/unix/launch.py`). An update replaces `src/`, overwrites the shipped files and keeps the rest; a shipped file that the user changed is first copied to `changed_before_update/`.

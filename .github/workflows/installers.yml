@@ -23,16 +23,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {os: ubuntu-latest, name: linux-x86_64}
-          - {os: macos-15, name: macos-apple-silicon}
-          - {os: macos-15-intel, name: macos-intel}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 90
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,11 +35,40 @@ jobs:
           python-version: "3.12"
       - name: Build
         run: python packaging/unix/build_installer.py --stage "$RUNNER_TEMP/stage" --out dist --fmu-release "${{ github.event.inputs.fmu_release || 'fmu-v2' }}"
-      - name: Install for this user and check (macOS)
-        if: runner.os == 'macOS'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spade-linux-x86_64
+          path: dist/*
+          compression-level: 0
+          retention-days: 30
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, name: macos-apple-silicon}
+          - {os: macos-15-intel, name: macos-intel}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: python packaging/unix/build_installer.py --stage "$RUNNER_TEMP/stage" --out dist --fmu-release "${{ github.event.inputs.fmu_release || 'fmu-v2' }}"
+      - name: Install for this user and check
         run: |
           installer -pkg dist/*.pkg -target CurrentUserHomeDirectory
           packaging/unix/check_installed.sh "$HOME/Applications/SPADE.app/Contents/MacOS/SPADE"
+      - name: Open it as a double click does (Terminal window)
+        run: |
+          open "$HOME/Applications/SPADE.app"
+          for _ in $(seq 60); do sleep 3; curl -sf http://localhost:8501/_stcore/health && { echo " the app answered after a double click"; exit 0; }; done
+          echo "the app did not answer"; ps ax | grep -i spade | head; exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: spade-${{ matrix.name }}
@@ -55,12 +77,11 @@ jobs:
           retention-days: 30
 
   linux-install:
-    needs: build
-    if: ${{ !cancelled() }}
+    needs: linux
     strategy:
       fail-fast: false
       matrix:
-        image: ["ubuntu:22.04", "ubuntu:24.04", "debian:12"]
+        image: ["ubuntu:22.04", "ubuntu:24.04", "ubuntu:26.04", "debian:12"]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
