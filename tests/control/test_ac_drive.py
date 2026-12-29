@@ -155,6 +155,13 @@ def test_the_effort_weight_lowers_the_switching_frequency():
     assert khz(0.002) < 0.7 * khz(0.0)
 
 
+def test_a_long_cost_is_written_in_two_lines():
+    """Five terms in one line passed the right edge of their box."""
+    long, short = StageCost.preset("torque_loss").latex("finite"), StageCost.preset("current_effort").latex("finite")
+    assert long.count(r"\\") == 1 and long.startswith(r"\begin{aligned}") and long.endswith(r"\end{aligned}")
+    assert r"\begin" not in short and all(f"{w:g}" in long for w in (0.01, 0.002, 10))
+
+
 @pytest.mark.parametrize("preset", ["current_effort", "torque_loss"])
 def test_the_costs_for_training_keep_an_industrial_switching_frequency(preset):
     """At most 4 kHz on average at every speed: what an industrial IGBT drive of this power uses."""

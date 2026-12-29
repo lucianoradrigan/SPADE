@@ -73,4 +73,7 @@ class StageCost:
         parts = ((self.current, r"\frac{\lVert i_{dq}^{*}-i_{dq}\rVert^2}{I_{max}^2}"), (self.torque, r"\frac{(T^{*}-T)^2}{T_N^2}"),
                  (self.copper, r"\frac{\lVert i_{dq}\rVert^2}{I_{max}^2}"), (self.effort, effort), (self.field, r"\max\!\left(0,\tfrac{i_d}{I_{max}}\right)^{2}"),
                  (self.limit, r"\max\!\left(0,\tfrac{\lVert i_{dq}\rVert}{I_{max}}-1\right)^{2}"))
-        return r"\ell = " + " + ".join((rf"{w:g}\," if w != 1 else "") + x for w, x in parts if w > 0)
+        shown = [(rf"{w:g}\," if w != 1 else "") + x for w, x in parts if w > 0]
+        if len(shown) <= 4:
+            return r"\ell = " + " + ".join(shown)
+        return r"\begin{aligned}\ell ={}& " + " + ".join(shown[:3]) + r" \\ &+ " + " + ".join(shown[3:]) + r"\end{aligned}"   # one line does not fit in its box
