@@ -37,7 +37,7 @@ Reported for each controller and motor (median of the three speeds): mean stage 
 
 ## Second version: industrial switching frequency (2026-12-29)
 
-Written before the final trainings of this version. **It replaces the first one.** A reviewer of the video (Anibal Morales) pointed out that 10 kHz is too high for an IGBT drive of about 50 kW. He is right for an industrial drive: 10 kHz is the limit of the laboratory bench of arXiv:2003.06268. Siemens' PM240-2 (400 V, hardware manual 08/2017, A5E33294624B AG) leaves the factory at 4 kHz below 75 kW; its 55 kW unit gives 110 A at 2 and 4 kHz, 93.5 A at 6 kHz, 77 A at 8 kHz, and has no 10 kHz setting.
+Written before the final trainings of this version. **It replaces the first one.** A review of the video pointed out that 10 kHz is too high for an IGBT drive of about 50 kW. That is right for an industrial drive: 10 kHz is the limit of the laboratory bench of arXiv:2003.06268. Siemens' PM240-2 (400 V, hardware manual 08/2017, A5E33294624B AG) leaves the factory at 4 kHz below 75 kW; its 55 kW unit gives 110 A at 2 and 4 kHz, 93.5 A at 6 kHz, 77 A at 8 kHz, and has no 10 kHz setting.
 
 **What changes**
 

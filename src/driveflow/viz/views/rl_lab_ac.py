@@ -30,7 +30,7 @@ def environment() -> None:
     c2.dataframe(aa.parameters("inverter"), hide_index=True, width="stretch")
     c2.dataframe(aa.parameters("operation"), hide_index=True, width="stretch")
     st.caption("Commercial parts with published values. [H20]: Hanke, Wallscheid and Böcker, [arXiv:2003.06268](https://arxiv.org/abs/2003.06268), tables III and IV. "
-               "[B20]: Brosch, Hanke, Wallscheid and Böcker, [arXiv:1911.12065](https://arxiv.org/abs/1911.12065), table I. The motor here is a simulation with those values.")
+               "[B20]: Brosch, Hanke, Wallscheid and Böcker, [arXiv:1911.12065](https://arxiv.org/abs/1911.12065), table I. [S17]: Siemens, SINAMICS G120 PM240-2, Hardware Installation Manual, 08/2017: its 400 V units below 75 kW leave the factory at 4 kHz, and the 55 kW one gives less current above it. The motor here is a simulation with those values.")
     with st.expander("What the simulation leaves out", icon=":material/info:"):
         st.markdown("\n".join(f"- {n}" for n in aa.notes()))
 
@@ -84,7 +84,7 @@ def cost_and_mpc() -> tuple[dict | None, int, int]:
             st.caption(f"The settings changed since the last run: the curves are those of {s['controller']} at {s['speed_rpm']:g} rpm. Run it again to update them.")
         signals_chart({s["controller"]: res}, key="ac_model_chart")
         offset = f"{res['torque_error_steady_nm']:.2f} N·m of steady torque error (rms)" if res["torque_error_steady_nm"] is not None else "no steady state"
-        st.caption(f"{s['controller']} at {s['speed_rpm']:g} rpm: {res['outcome']}, mean cost {res['mean_cost']:.4f}, {offset}, {res['switching_khz']:.1f} kHz of switching, "
+        st.caption(f"{s['controller']} at {s['speed_rpm']:g} rpm: {res['outcome']}, mean cost {res['mean_cost']:.4f}, {offset}, {res['switching_khz']:.1f} kHz of switching (mean), "
                    f"{res['copper_loss_w']:.0f} W of copper loss. Evaluation run {kept['run']['run_id']}.")
     st.markdown("##### 3 · What the FCS-MPC compares in one period")
     v = aa.vector_costs(cost.to_dict(), 0.0, 80.0, speed)
@@ -148,7 +148,7 @@ def training(p, cost: dict | None, fcs: int, ccs: int) -> None:
     c1, c2, c3 = st.columns([1.2, 1, 1], vertical_alignment="bottom")
     algo = p.algorithm if p else "dqn"
     thousands = c1.number_input("Training length (thousands of control periods)", 20, 10_000, {"dqn": 1000, "ppo": 2000}[algo], 100, key=f"ac_steps_{algo}",
-                                help="Over all the drives simulated together. 1,000 thousand periods of 50 µs are 50 s of drive time.")
+                                help="Over all the drives simulated together. A million periods are 50 s of drive time for DQN (50 µs each) and 125 s for PPO (125 µs each).")
     seed = c2.number_input("Seed", 0, 2**31 - 1, 0, key="ac_seed")
     if not ja.live_workers():
         st.caption(":material/warning: No worker is running: the job will wait in the queue (Experiment Runs → Start local worker).")

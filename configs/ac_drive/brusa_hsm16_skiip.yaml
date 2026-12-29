@@ -20,9 +20,9 @@ motor:
   i_max: {value: 240, unit: A, label: "Largest dq current (peak; 170 A rms)", source: "[H20] table III, [B20] table I"}
 inverter:
   v_dc: {value: 300, unit: V, label: DC-link voltage, source: "[H20] table IV, [B20] table I"}
-  f_sw: {value: 4000, unit: Hz, label: "Switching frequency of the modulator (CCS-MPC, PPO, FOC)", source: "[S17] p. 90 and 100"}
-  t_s_modulated: {value: 0.000125, unit: s, label: "Control period with modulator, 1/(2 f_sw)", source: derived}
-  t_s_finite: {value: 0.00005, unit: s, label: "Control period without modulator (FCS-MPC, DQN)", source: "[H20] table IV, [B20] table I"}
+  f_sw: {value: 4000, unit: Hz, label: Switching frequency (modulator), source: "[S17] p. 90 and 100"}
+  t_s_modulated: {value: 0.000125, unit: s, label: Control period (modulator), source: "1/(2 f_sw)"}
+  t_s_finite: {value: 0.00005, unit: s, label: Control period (switching state), source: "[H20] table IV, [B20] table I"}
   t_interlock: {value: 0.0000033, unit: s, label: Interlocking (dead) time, source: "[B20] table I"}
   delay_steps: {value: 1, unit: "1", label: Computing delay (control periods), source: "[B20] section I"}
 operation:

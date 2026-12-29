@@ -1,5 +1,6 @@
 """The AC drive of RL Lab: published values, exact step, the MPCs against brute force, agents that learn, the job and the page."""
 
+import dataclasses
 import json
 import math
 from pathlib import Path
@@ -23,27 +24,30 @@ from driveflow.twin.plant import pmsm
 
 pytestmark = pytest.mark.control
 APP_PATH = str(Path(__file__).resolve().parents[2] / "src" / "driveflow" / "viz" / "app.py")
-D = pl.load_drive()
+D, M = pl.load_drive("finite"), pl.load_drive("continuous")
 
 
 # --------------------------------------------------------------------------- drive
 def test_the_drive_has_the_published_values_and_says_where_each_one_comes_from():
     assert (D.pole_pairs, D.r_s, D.l_d, D.l_q, D.psi_p, D.i_max, D.rated_torque) == (3, 18e-3, 370e-6, 1200e-6, 66e-3, 240, 130)      # arXiv:2003.06268, table III
-    assert (D.v_dc, D.t_s, D.f_sw_max, D.t_interlock) == (300, 50e-6, 10e3, 3.3e-6)                                                    # table IV; arXiv:1911.12065, table I
+    assert (D.v_dc, D.t_s, D.t_interlock) == (300, 50e-6, 3.3e-6)                                                                       # table IV; arXiv:1911.12065, table I
+    assert D.f_sw == 4e3 and M.t_s == 1 / (2 * M.f_sw)                                                                                     # Siemens PM240-2, below 75 kW; two decisions per carrier period
+    assert dataclasses.replace(M, t_s=D.t_s) == D
     c = pl.config()
     for part in ("motor", "inverter", "operation"):
         for k, v in c[part].items():
-            assert v["source"].startswith(("[H20]", "[B20]", "assumed")) and v["unit"] and v["label"], k
+            assert v["source"].startswith(("[H20]", "[B20]", "[S17]", "1/(2 f_sw)", "assumed")) and v["unit"] and v["label"], k
     assert float(np.hypot(*pl.mtpa(D, D.rated_torque))) < D.i_max                                 # the rated torque fits in the largest current
 
 
+@pytest.mark.parametrize("D", [D, M], ids=["50us", "125us"])
 @pytest.mark.parametrize("rpm", [200.0, 1000.0, 2000.0])
-def test_the_step_is_the_solution_of_the_twins_equations(rpm):
+def test_the_step_is_the_solution_of_the_twins_equations(rpm, D):
     w = float(D.omega_e(rpm))
     phi, g, e = (x[0] for x in pl.step_matrices(D, w))
     i, u, theta = np.array([-80.0, 120.0]), np.array([-90.0, 60.0]), 0.7
     p = dict(r_s=D.r_s, l_d=D.l_d, l_q=D.l_q, psi_p=D.psi_p, pole_pairs=D.pole_pairs, j=1e15, b=0.0, t_load_nm=0.0, ripple_nm=0.0, ripple_phase_rad=0.0)
-    ref = pmsm.rk4_step((i[0], i[1], w / D.pole_pairs, theta), pl.rotate(u, theta), p, D.t_s, substeps=40)
+    ref = pmsm.rk4_step((i[0], i[1], w / D.pole_pairs, theta), pl.rotate(u, theta), p, D.t_s, substeps=100)
     assert phi @ i + g @ u + e == pytest.approx(np.array(ref[:2]), abs=1e-6)
 
 
@@ -64,7 +68,7 @@ def test_a_command_acts_one_period_later_and_the_interlocking_time_costs_voltage
     b.i[:] = [-60.0, 90.0]
     b.step([[0.0, 0.0]])
     lost = b.applied[0] - b.u_dq[0]
-    assert 5.0 < np.hypot(*lost) < 14.0 and lost @ np.array([-60.0, 90.0]) > 0                   # 300 V · 3.3 µs · 10 kHz = 9.9 V per leg, against the current
+    assert 2.0 < np.hypot(*lost) < 5.6 and lost @ np.array([-60.0, 90.0]) > 0                   # 300 V · 3.3 µs · 4 kHz = 4 V per leg, against the current
     b.step([[500.0, 0.0]])
     assert np.hypot(*b.pending[0]) == pytest.approx(D.v_dc / math.sqrt(3))                        # the inverter's circle
     legs = pl.interlock_average(np.array([1.0, 0.0, 1.0]), np.array([0.0, 1.0, 1.0]), np.array([10.0, 10.0, -5.0]), 0.066)
@@ -114,7 +118,7 @@ def test_the_fcs_mpc_finds_the_state_that_the_plant_confirms(preset):
 @pytest.mark.parametrize("preset", list(PRESETS))
 def test_the_ccs_mpc_is_not_worse_than_a_search_and_respects_the_circle(preset):
     cost = StageCost.preset(preset)
-    mpc = CcsMpc(D, cost, 1, passes=6)
+    mpc = CcsMpc(M, cost, 1, passes=6)
     angle, size = np.meshgrid(np.linspace(0, 2 * np.pi, 121), np.linspace(0, 1, 31))
     grid = np.stack([size * np.cos(angle), size * np.sin(angle)], axis=-1).reshape(-1, 2) * D.v_max
     for m in _situations("continuous"):
@@ -137,9 +141,9 @@ def test_the_controllers_without_training_follow_the_torque_and_the_loss_cost_fi
     for name, limit in (("FCS-MPC", 5.0), ("CCS-MPC", 0.5), ("FOC", 1.0)):
         n = s[name]["nominal"]
         assert n["trips"] == 0 and n["steps_settled"] == 9 and n["torque_error_steady_nm"] < limit and n["settling_ms"] < 2.5, name
-    assert s["FCS-MPC"]["nominal"]["switching_khz"] <= D.f_sw_max / 1e3
+    assert s["CCS-MPC"]["nominal"]["switching_khz"] == s["FOC"]["nominal"]["switching_khz"] == pytest.approx(4.0)
     loss = StageCost.preset("torque_loss")
-    r = bm.episode("continuous", bm.controller(CcsMpc(D, loss, 5)), {"motor": "nominal", "speed_rpm": 1000.0}, loss)
+    r = bm.episode("continuous", bm.controller(CcsMpc(M, loss, 5)), {"motor": "nominal", "speed_rpm": 1000.0}, loss)
     assert r["torque_error_steady_nm"] < 1.0 and r["current_error_steady_a"] < 2.0               # nobody gave it the current reference
 
 
@@ -149,6 +153,22 @@ def test_the_effort_weight_lowers_the_switching_frequency():
         return bm.episode("finite", bm.controller(FcsMpc(D, c, 1)), {"motor": "nominal", "speed_rpm": 1000.0}, c)["switching_khz"]
 
     assert khz(0.002) < 0.7 * khz(0.0)
+
+
+@pytest.mark.parametrize("preset", ["current_effort", "torque_loss"])
+def test_the_costs_for_training_keep_an_industrial_switching_frequency(preset):
+    """At most 4 kHz on average at every speed: what an industrial IGBT drive of this power uses."""
+    c = StageCost.preset(preset)
+    rows = bm.run({"FCS-MPC": runner.model_controllers(c, 1, 5)["FCS-MPC"]}, c, bm.GRID[:3])["FCS-MPC"]
+    assert all(r["outcome"] == "completed" and 0.5 < r["switching_khz"] <= 4.0 for r in rows), [r["switching_khz"] for r in rows]
+    assert next(iter(PRESETS)) == "current_effort"                                               # the first of the menu
+
+
+def test_each_kind_has_its_own_time_step_in_the_results():
+    c = StageCost()
+    a, b = (bm.episode(k, mk(), {"motor": "nominal", "speed_rpm": 1000.0}, c) for k, mk in (runner.model_controllers(c, 1, 5)[n] for n in ("FCS-MPC", "CCS-MPC")))
+    assert (a["t_s"], b["t_s"]) == (50e-6, 125e-6)
+    assert a["t_s"] * len(a["signals"]["torque"]) == pytest.approx(0.04) == b["t_s"] * len(b["signals"]["torque"])
 
 
 def test_a_trip_ends_the_episode_and_is_reported():
@@ -164,7 +184,7 @@ def test_horizons_are_bounded(bad):
     with pytest.raises(ValueError):
         FcsMpc(D, StageCost(), bad)
     with pytest.raises(ValueError):
-        CcsMpc(D, StageCost(), 11 if bad else 0)
+        CcsMpc(M, StageCost(), 11 if bad else 0)
 
 
 # --------------------------------------------------------------------------- environment

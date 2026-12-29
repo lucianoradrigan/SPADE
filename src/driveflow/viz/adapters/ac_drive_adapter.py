@@ -23,7 +23,7 @@ PAIR = {"DQN": "FCS-MPC", "PPO": "CCS-MPC"}
 
 
 #: SI unit of the file -> (factor, unit) in which an engineer reads it
-READABLE = {"r_s": (1e3, "mΩ"), "l_d": (1e6, "µH"), "l_q": (1e6, "µH"), "psi_p": (1e3, "mWb"), "rated_power": (1e-3, "kW"), "t_s": (1e6, "µs"), "t_interlock": (1e6, "µs"), "f_sw_max": (1e-3, "kHz")}
+READABLE = {"r_s": (1e3, "mΩ"), "l_d": (1e6, "µH"), "l_q": (1e6, "µH"), "psi_p": (1e3, "mWb"), "rated_power": (1e-3, "kW"), "t_s_modulated": (1e6, "µs"), "t_s_finite": (1e6, "µs"), "t_interlock": (1e6, "µs"), "f_sw": (1e-3, "kHz")}
 
 
 def parameters(part: str) -> pd.DataFrame:

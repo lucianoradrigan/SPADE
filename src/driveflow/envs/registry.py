@@ -78,7 +78,7 @@ ENVIRONMENTS = {
                 ("|i| > 300 A (1.25 × the largest current)", "horizon reached → truncated"),
                 "control.ac_drive.mpc.CcsMpc", {"action_set": "continuous", "duration_s": 0.02},
                 note=("Brusa HSM16.17.12-C01 on a 3×SKiiP 1242GB120-4D inverter, with the values published in arXiv:2003.06268 and arXiv:1911.12065 "
-                      "(configs/ac_drive/brusa_hsm16_skiip.yaml). The load machine holds the speed. The control period is 50 µs.")),
+                      "(configs/ac_drive/brusa_hsm16_skiip.yaml). The load machine holds the speed. The control period is 50 µs for a switching state and 125 µs for a voltage vector (4 kHz modulator).")),
         # Round PLECS/OM, B4 (decisions G1/G2): only BuckAveraged, B3 verdict GO.
         EnvSpec("SPADE/OmBuck-v0", "driveflow.envs.fmu_env:OmBuckEnv", "openmodelica:BuckAveraged",
                 "Buck converter (averaged, OpenModelica FMU) — voltage regulation", 0, "SIMULATED · OPENMODELICA",
