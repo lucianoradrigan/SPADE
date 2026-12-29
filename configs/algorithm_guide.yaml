@@ -94,14 +94,15 @@ tasks:
     why: "The policy is learned from reward alone, so it can trade objectives that are hard to put in a cost function."
     assumptions: "A safe, fast simulated environment and a reward that encodes the goal."
     limitations: "Sample-hungry; no stability guarantee; a policy trained in simulation must not reach hardware without verification."
-    page: null
+    page: "app_pages/rl_lab.py"
+    accepts: [simulated]
   - id: rl_environment
     phase: control
     label: "Expose a plant as a training environment"
     family: "Gymnasium environments of SPADE's plants"
     why: "Any RL library that speaks Gymnasium can train against the same physics SPADE's pages simulate."
     assumptions: "The environment's observation, action and reward contract fits the task."
-    limitations: "Environments only: training algorithms are not part of this version."
+    limitations: "RL Lab trains DQN and DDPG on the buck and converter environments only; the DC motor and PMSM environments are for your own code."
     page: "app_pages/rl_lab.py"
     accepts: [simulated]
 
