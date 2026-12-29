@@ -72,6 +72,13 @@ ENVIRONMENTS = {
                 ("Continuous-action RL (DDPG, SAC, PPO)", "FOC DqCurrentController (reference policy)"),
                 ("|i_s| > 1.25 × I_LIM (500 A)", "non-finite state", "horizon reached → truncated"),
                 "control.classical.pmsm_foc.DqCurrentController", {"current_ref_a": 200.0, "strategy": "mtpa", "duration_s": 0.03}),
+        # Request of 2026-12-29: MPC and DRL on an AC motor with the values of a commercial motor and inverter.
+        EnvSpec("SPADE/PmsmDrive-v0", "driveflow.envs.ac_drive:PmsmDriveEnv", "native:pmsm_drive_v1", "AC motor drive (57 kW PMSM, IGBT inverter) — torque control", 0, "SIMULATED",
+                ("PPO (dq voltage)", "DQN (switching states, action_set='finite')", "FCS-MPC, CCS-MPC and FOC (reference controllers)"),
+                ("|i| > 300 A (1.25 × the largest current)", "horizon reached → truncated"),
+                "control.ac_drive.mpc.CcsMpc", {"action_set": "continuous", "duration_s": 0.02},
+                note=("Brusa HSM16.17.12-C01 on a 3×SKiiP 1242GB120-4D inverter, with the values published in arXiv:2003.06268 and arXiv:1911.12065 "
+                      "(configs/ac_drive/brusa_hsm16_skiip.yaml). The load machine holds the speed. The control period is 50 µs.")),
         # Round PLECS/OM, B4 (decisions G1/G2): only BuckAveraged, B3 verdict GO.
         EnvSpec("SPADE/OmBuck-v0", "driveflow.envs.fmu_env:OmBuckEnv", "openmodelica:BuckAveraged",
                 "Buck converter (averaged, OpenModelica FMU) — voltage regulation", 0, "SIMULATED · OPENMODELICA",
@@ -184,11 +191,12 @@ def register_all() -> list[str]:
 
 #: reference controller (EnvSpec.baseline_controller) -> what RL Lab and Tuning Studio can do with an
 #: environment that exposes that controller's plant interface (B6: listed by capability, not by name)
-_CAPABILITY_BY_BASELINE = {"control.classical.buck_pi.BuckVoltageController": "buck", "control.dpc.controller.ScheduledDpcController": "vsc"}
+_CAPABILITY_BY_BASELINE = {"control.classical.buck_pi.BuckVoltageController": "buck", "control.dpc.controller.ScheduledDpcController": "vsc",
+                           "control.ac_drive.mpc.CcsMpc": "ac_drive"}
 
 
 def rl_kind(env_id: str) -> str | None:
-    """"buck" or "vsc" when the RL job can train on and benchmark this environment (its reference
+    """"buck", "vsc" or "ac_drive" when the RL job can train on and benchmark this environment (its reference
     controller is supported by control.rl.benchmark), else None."""
     spec = ENVIRONMENTS.get(env_id)
     return None if spec is None else _CAPABILITY_BY_BASELINE.get(spec.baseline_controller)
@@ -197,7 +205,7 @@ def rl_kind(env_id: str) -> str | None:
 def rl_env_ids() -> list[str]:
     """Registered, available environments with an RL capability."""
     register_all()
-    order = {"buck": 0, "vsc": 1}  # buck plants first, as RL Lab has always listed them
+    order = {"buck": 0, "vsc": 1, "ac_drive": 2}  # buck plants first, as RL Lab has always listed them
     return sorted((e for e in ENVIRONMENTS if rl_kind(e) and is_registered(e)), key=lambda e: order[rl_kind(e)])
 
 
@@ -229,7 +237,7 @@ def describe(env_id: str) -> dict:
                        "low": env.action_space.low.tolist(), "high": env.action_space.high.tolist(),
                        "names": md["action_names"], "units": md["action_units"]},
             "tau_s": md["tau_s"], "horizon_steps": u.n_steps, "limits": md["limits"],
-            "reward_terms": [{**t.to_dict(), "formula": rw.TERM_KINDS[t.kind][1]} for t in u.reward_terms],
+            "reward_terms": u.describe_reward() if hasattr(u, "describe_reward") else [{**t.to_dict(), "formula": rw.TERM_KINDS[t.kind][1]} for t in u.reward_terms],
             "terminations": spec.terminations, "compatible_algorithms": spec.compatible_algorithms,
             "baseline_controller": spec.baseline_controller, "defaults": dict(spec.defaults), "note": spec.note,
             **({"surrogate": {"family": md["surrogate_family"], "run": md["surrogate_run"], "validity_domain": md["validity_domain"], "fit_error": md["fit_error"]}}

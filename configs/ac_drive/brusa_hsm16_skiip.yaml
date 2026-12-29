@@ -1,0 +1,31 @@
+# The AC drive of RL Lab: a commercial motor and a commercial inverter with published values.
+# Every value says where it comes from. "assumed" marks what no source gives.
+#   [H20] S. Hanke, O. Wallscheid, J. Boecker, "Data Set Description: Identifying the Physics Behind an Electric Motor
+#         -- Data-Driven Learning of the Electrical Behavior (Part II)", arXiv:2003.06268, tables III and IV.
+#   [B20] A. Brosch, S. Hanke, O. Wallscheid, J. Boecker, "Data-Driven Recursive Least Squares Estimation for Model
+#         Predictive Current Control of PMSMs", IEEE Trans. Power Electronics, DOI 10.1109/TPEL.2020.3006779, arXiv:1911.12065.
+id: brusa_hsm16_skiip
+name: Brusa HSM16.17.12-C01 (57 kW IPMSM) on a 3×SKiiP 1242GB120-4D inverter
+motor:
+  pole_pairs: {value: 3, unit: "1", label: Pole pairs, source: "[H20] table III"}
+  rated_power: {value: 57000, unit: W, label: Rated power, source: "[H20] table III"}
+  rated_torque: {value: 130, unit: N·m, label: Rated torque, source: "[H20] table III"}
+  r_s: {value: 0.018, unit: Ω, label: Stator resistance, source: "[H20] table III"}
+  l_d: {value: 0.00037, unit: H, label: d-axis inductance, source: "[H20] table III"}
+  l_q: {value: 0.0012, unit: H, label: q-axis inductance, source: "[H20] table III"}
+  psi_p: {value: 0.066, unit: Wb, label: Magnet flux linkage, source: "[H20] table III"}
+  i_max: {value: 240, unit: A, label: "Largest dq current (peak; 170 A rms)", source: "[H20] table III, [B20] table I"}
+inverter:
+  v_dc: {value: 300, unit: V, label: DC-link voltage, source: "[H20] table IV, [B20] table I"}
+  t_s: {value: 0.00005, unit: s, label: Control period, source: "[H20] table IV, [B20] table I"}
+  f_sw_max: {value: 10000, unit: Hz, label: Largest switching frequency, source: "[H20] table IV"}
+  t_interlock: {value: 0.0000033, unit: s, label: Interlocking (dead) time, source: "[B20] table I"}
+  delay_steps: {value: 1, unit: "1", label: Computing delay (control periods), source: "[B20] section I"}
+operation:
+  speed_min: {value: 200, unit: rpm, label: Lowest speed of the study, source: assumed}
+  speed_max: {value: 2000, unit: rpm, label: Highest speed of the study, source: "[B20] sections IV and VII (2000 rpm)"}
+  trip_factor: {value: 1.25, unit: "1", label: "Overcurrent trip / largest current", source: assumed}
+notes:
+  - The load machine of the test bench holds the speed; the drive controls the torque. That is how the sources test it.
+  - Inductances are constant here. The real motor saturates; "Saturated q axis" in the benchmark is a rough test of that error.
+  - Averaged voltage in each control period, with the interlocking time. No conduction voltage drop of the IGBTs (no source found).

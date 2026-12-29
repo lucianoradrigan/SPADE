@@ -56,6 +56,8 @@ NATIVE_PROFILES = {
                      signals=("vc_real", "vc_imag", "i_f_real", "i_f_imag"), capabilities=_stepping("SPADE/Vsc-v0"), status="published"),
         PlantProfile(profile_id="native:pmsm_v1", kind="native", engine="driveflow.sim", display_name="PMSM (FOC demo)",
                      signals=("i_d", "i_q", "u_d", "u_q", "omega_rad_s"), capabilities=_stepping("SPADE/Pmsm-v0"), status="published"),
+        PlantProfile(profile_id="native:pmsm_drive_v1", kind="native", engine="driveflow.control.ac_drive", display_name="AC motor drive (57 kW PMSM, IGBT inverter)",
+                     signals=("i_d_a", "i_q_a", "torque_nm", "u_d_v", "u_q_v"), capabilities=_stepping("SPADE/PmsmDrive-v0"), status="published"),
         PlantProfile(profile_id="native:buck_v1", kind="native", engine="driveflow.sim", display_name="Buck converter (averaged, synchronous)",
                      signals=("buck_v_out", "buck_i_l", "buck_duty"), capabilities=_stepping("SPADE/Buck-v0"), status="published"),
     )
