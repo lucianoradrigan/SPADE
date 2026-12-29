@@ -25,6 +25,14 @@ def env_ids() -> list[str]:
     return registry.rl_env_ids()
 
 
+def display_name(env_id: str) -> str:
+    return registry.ENVIRONMENTS[env_id].display_name
+
+
+def is_ac_drive(env_id: str) -> bool:
+    return registry.rl_kind(env_id) == "ac_drive"
+
+
 def is_converter(env_id: str) -> bool:
     return registry.rl_kind(env_id) == "vsc"
 
@@ -71,8 +79,13 @@ def active_jobs() -> list[dict]:
             for j in s.list([JobState.QUEUED, JobState.PREPARING, JobState.RUNNING, JobState.CANCELLING]) if j.kind == "rl_training"]
 
 
-def runs(limit: int = 50) -> list[Run]:
-    return [r for r in RunStore().list_runs(500) if r.kind == "rl_training"][:limit]
+def runs(limit: int = 50, env_id: str | None = None) -> list[Run]:
+    """Training runs on ``env_id``; without it, those that the converter tabs can show (the AC drive has its own)."""
+    def shown(r) -> bool:
+        env = r.params.get("env_id") or r.metrics.get("env_id")
+        return env == env_id if env_id else registry.rl_kind(env) != "ac_drive"
+
+    return [r for r in RunStore().list_runs(500) if r.kind == "rl_training" and shown(r)][:limit]
 
 
 def _json(run: Run, suffix: str):

@@ -113,7 +113,7 @@ entries:
     kind: page
     page: app_pages/rl_lab.py
     title: RL Lab
-    what: "DQN and DDPG on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid."
+    what: "DQN, DDPG and PPO on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. With the AC motor drive (57 kW PMSM), the cost function of the MPC and the policy of DQN or PPO are chosen on the page."
     when: "To try a learned controller and compare it with PI / DPC."
     limitations: ["Policies are candidates."]
     algorithm_guide: [model_free_control, rl_environment]
@@ -351,7 +351,7 @@ entries:
   job_rl_training:
     kind: job
     job_kind: rl_training
-    what: "Trains a DQN or DDPG agent on a SPADE environment and benchmarks the final policy against the classical controllers."
+    what: "Trains a DQN, DDPG or PPO agent on a SPADE environment and benchmarks the final policy against the classical controllers."
     implemented_by: [driveflow.jobs.handlers]
     assistant_can_drive: false
     docs: [README.md]
@@ -507,7 +507,7 @@ entries:
     kind: feature
     title: "Gymnasium environments"
     host_page: rl_lab
-    what: "SPADE's plants registered as Gymnasium environments (ids such as SPADE/DcMotor-v0, SPADE/Vsc-v0, SPADE/Buck-v0, after importing driveflow.envs), usable from your own reinforcement-learning code; RL Lab trains DQN or DDPG agents on them."
+    what: "SPADE's plants registered as Gymnasium environments (ids such as SPADE/DcMotor-v0, SPADE/Vsc-v0, SPADE/Buck-v0, after importing driveflow.envs), usable from your own reinforcement-learning code; RL Lab trains DQN or DDPG agents on the buck and the converter, and DQN or PPO agents on the AC motor drive (SPADE/PmsmDrive-v0)."
     implemented_by: [driveflow.envs]
     assistant_can_drive: false
     docs: [README.md]

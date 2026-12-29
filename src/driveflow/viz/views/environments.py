@@ -94,9 +94,10 @@ def _details(c: dict) -> None:
                            "Outside that range every step reports info['out_of_domain'] (Surrogate outside validated operating range).", icon=":material/model_training:")
         with tabs[1]:
             st.dataframe(pd.DataFrame([{"Term": t["kind"], "Weight": t["weight"], "Penalty": t["formula"],
-                                        "Threshold": t["threshold"] if t["kind"] == "overcurrent" else None} for t in c["reward_terms"]]),
+                                        "Threshold": t.get("threshold") if t["kind"] == "overcurrent" else None} for t in c["reward_terms"]]),
                          hide_index=True, width="stretch")
-            st.caption("reward = −Σ weight · penalty. Pass reward_terms=[...] to gym.make to change it; the per-step breakdown is in info['reward_terms'].")
+            argument = "cost={...}" if env_id == "SPADE/PmsmDrive-v0" else "reward_terms=[...]"
+            st.caption(f"reward = −Σ weight · penalty. Pass {argument} to gym.make to change it; the per-step breakdown is in info['reward_terms'].")
         with tabs[2]:
             declared = ea.declared_capability(env_id)
             if declared is not None:

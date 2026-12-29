@@ -22,7 +22,7 @@ from driveflow.envs.reward import RewardTerm, evaluate, parse_terms
 
 pytestmark = pytest.mark.simulation
 
-ENV_IDS = ["SPADE/DcMotor-v0", "SPADE/Vsc-v0", "SPADE/Buck-v0", "SPADE/Pmsm-v0"]
+ENV_IDS = ["SPADE/DcMotor-v0", "SPADE/Vsc-v0", "SPADE/Buck-v0", "SPADE/Pmsm-v0", "SPADE/PmsmDrive-v0"]
 
 
 @pytest.mark.parametrize("env_id", ENV_IDS)

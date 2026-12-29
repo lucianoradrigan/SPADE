@@ -489,6 +489,14 @@ def _validate_rl(spec: ExperimentSpec) -> None:
     p = spec.params
     if _rl_kind(p.get("env_id")) is None:
         raise SpadeError(ErrorCode.INVALID_SPEC, f"rl_training supports {registry.rl_env_ids()}, got {p.get('env_id')!r}")
+    if _rl_kind(p["env_id"]) == "ac_drive":
+        from driveflow.control.ac_drive import runner
+
+        try:
+            runner.validate(spec.algorithm, spec.seed, p)
+        except (TypeError, ValueError) as exc:
+            raise SpadeError(ErrorCode.INVALID_SPEC, str(exc)) from None
+        return
     if spec.algorithm not in ("dqn", "ddpg"):
         raise SpadeError(ErrorCode.INVALID_SPEC, f"rl_training needs algorithm 'dqn' or 'ddpg', got {spec.algorithm!r}")
     if spec.algorithm == "dqn":
@@ -521,6 +529,10 @@ def rl_training(ctx: JobContext) -> HandlerResult:
     from driveflow.control.rl.policy_controller import PolicyController
 
     spec, p = ctx.spec, ctx.spec.params
+    if _rl_kind(p["env_id"]) == "ac_drive":
+        from driveflow.control.ac_drive import runner
+
+        return runner.training_job(ctx)
     env_kwargs = {**(p.get("env_kwargs") or {}), "reward_terms": p.get("reward_terms")}
     env = gym.make(p["env_id"], **env_kwargs)
     u = env.unwrapped
@@ -911,7 +923,7 @@ HANDLERS = {
     "scenario_sweep": HandlerInfo(scenario_sweep, _validate_scenario_sweep, "Scenario sweep (datagen.runner)"),
     "plecs_sweep": HandlerInfo(plecs_sweep, _validate_plecs_sweep, "PLECS RPC sweep (dataset)", engine="plecs_rpc"),
     "controller_tuning": HandlerInfo(controller_tuning, _validate_tuning, "Controller tuning (PSO / BO / NSGA-II)"),
-    "rl_training": HandlerInfo(rl_training, _validate_rl, "RL training + benchmark (DQN / DDPG)"),
+    "rl_training": HandlerInfo(rl_training, _validate_rl, "RL training + benchmark (DQN / DDPG / PPO)"),
     "surrogate_fit": HandlerInfo(surrogate_fit, _validate_surrogate_fit, "Surrogate fit from a PLECS sweep (route a)"),
     "classifier_training": HandlerInfo(classifier_training, _validate_classifier_training, "Classifier training (custom simulated grid)"),
     "fmu_fetch": HandlerInfo(fmu_fetch, _validate_fmu_fetch, "Download prebuilt OpenModelica FMUs (GitHub Release)", engine="fmu"),

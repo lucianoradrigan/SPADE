@@ -137,7 +137,7 @@ _DIAGRAM_COMPONENT_DETAILS = {
         "grid. The result is a candidate: \"Use as default\" is blocked by the approval gate (decision D1)."
     ),
     "RL Lab": (
-        "DQN or DDPG trained on SPADE's Gymnasium environments as a job, then benchmarked against the plant's "
+        "DQN, DDPG or PPO trained on SPADE's Gymnasium environments as a job, then benchmarked against the plant's "
         "classical controllers on the same grid -- the benchmark is shown even when RL loses. Policies are "
         "candidates: \"Use as default\" is blocked (decision D4)."
     ),
@@ -219,7 +219,7 @@ _DIAGRAM_LAYOUT = [
     ("Classifier (CNN)", 5.0, 4.15, 3.6, 0.95, DARK["healthy"], "Classifier (CNN)<br>dc_motor · 5 classes · PC"),
     ("Regressor (LSTM/TCN)", 8.8, 4.15, 3.6, 0.95, DARK["healthy"], "Regressor (LSTM/TCN)<br>vsc_dpc · PC"),
     ("Tuning Studio", 12.6, 4.15, 3.6, 0.95, DARK["healthy"], "Tuning Studio<br>PSO · Bayesian · NSGA-II"),
-    ("RL Lab", 16.4, 4.15, 3.6, 0.95, DARK["healthy"], "RL Lab<br>DQN · DDPG vs classical"),
+    ("RL Lab", 16.4, 4.15, 3.6, 0.95, DARK["healthy"], "RL Lab<br>DQN · DDPG · PPO vs classical"),
     ("Model registry", 6.9, 5.65, 7.4, 0.95, DARK["warning"], "Model registry — ai/registry.py<br>(domain, tier, block) → promoted artifact"),
     ("Experiment runs & jobs", 14.5, 5.65, 7.4, 0.95, DARK["warning"], "Experiment runs & jobs — worker + run store<br>results stay candidates (approval gate)"),
     ("Raspberry Pi 5", 5.0, 7.1, 3.6, 0.95, _EDGE, "Raspberry Pi 5<br>distilled + TFLite float16"),

@@ -15,7 +15,7 @@ def test_rl_environments_come_from_capabilities():
     ids = registry.rl_env_ids()
     assert {"SPADE/Buck-v0", "SPADE/BuckSurrogate-v0", "SPADE/Vsc-v0"} <= set(ids)
     assert "SPADE/DcMotor-v0" not in ids and "SPADE/Pmsm-v0" not in ids  # no supported reference controller
-    assert all(registry.rl_kind(e) in ("buck", "vsc") for e in ids)
+    assert all(registry.rl_kind(e) in ("buck", "vsc", "ac_drive") for e in ids) and ids[-1] == "SPADE/PmsmDrive-v0"
     assert ("SPADE/OmBuck-v0" in ids) == fmu_env.availability()[0]
 
 

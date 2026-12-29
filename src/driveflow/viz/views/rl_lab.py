@@ -6,6 +6,7 @@ Tabs Environment → Reward → Training → Benchmark:
   playback from the evaluation episodes the job recorded;
 - the benchmark compares the policy with the plant's classical controllers on the same grid, and
   is shown even when RL loses;
+- the AC motor drive has its own tabs, with MPC, FOC, DQN and PPO under one cost (``rl_lab_ac``);
 - "Save policy candidate" deploys nothing, and "Use as default" is blocked (decision D4).
 """
 
@@ -23,11 +24,15 @@ from driveflow.viz.components.approval_gate import approval_gate
 from driveflow.viz.components.page_header import badge_html, page_header, provenance_table, source_badge_html
 from driveflow.viz.components.reward_editor import reward_editor, reward_preview
 from driveflow.viz.theme.plotly import PLOTLY_CONFIG, series_color, style_figure
+from driveflow.viz.views import rl_lab_ac as ac
 
 
-def _environment() -> tuple[str, str, int | None, dict]:
-    envs = ra.env_ids()
-    env_id = st.selectbox("Environment (registered Gymnasium ID)", envs, key="rl_env")
+def _select_environment() -> str:
+    names = {e: ra.display_name(e) for e in ra.env_ids()}
+    return st.selectbox("Environment (registered Gymnasium ID)", list(names), format_func=lambda e: f"{e} · {names[e]}", key="rl_env")
+
+
+def _environment(env_id: str) -> tuple[str, str, int | None, dict]:
     c = ea.contract(env_id)
     st.html('<div class="spade-root spade-badges">' + source_badge_html(c["source"]) + "</div>")
     facts = st.empty()                                          # written after the options: they can lower the bounds of the action
@@ -37,8 +42,7 @@ def _environment() -> tuple[str, str, int | None, dict]:
     facts.caption(f"Observation {c['observation']['shape']} ({', '.join(c['observation']['names'])}); action {c['action']['type']}{c['action']['shape']} "
                f"{', '.join(c['action']['names'])} in [{', '.join(f'{x:g}' for x in low)}] … [{', '.join(f'{x:g}' for x in high)}]; "
                f"step {c['tau_s'] * 1e6:g} µs × {c['horizon_steps']}.")
-    with st.expander("Preview environment contract / Copy Python snippet", icon=":material/code:"):
-        st.code(ea.snippet(env_id), language="python")
+    _snippet(env_id)
     c1, c2 = st.columns(2)
     algo = c1.radio("Algorithm", ["ddpg", "dqn"], format_func={"ddpg": "DDPG (continuous actions)", "dqn": "DQN (discrete actions)"}.get, key="rl_algo", horizontal=True)
     levels = None
@@ -47,6 +51,11 @@ def _environment() -> tuple[str, str, int | None, dict]:
                            help="DQN needs discrete actions: the continuous action is replaced by a grid of levels, saved with the policy.")
         c2.caption(f"{levels ** len(c['action']['low'])} discrete actions, evenly spaced over the action bounds.")
     return env_id, algo, levels, env_kwargs
+
+
+def _snippet(env_id: str) -> None:
+    with st.expander("Preview environment contract / Copy Python snippet", icon=":material/code:"):
+        st.code(ea.snippet(env_id), language="python")
 
 
 def _converter_options(c: dict) -> dict:
@@ -240,12 +249,27 @@ def _benchmark() -> None:
 
 def render() -> None:
     page_header("Design & Control / RL Lab", "RL Lab",
-                "Train DQN or DDPG agents on SPADE's Gymnasium environments and compare them with the classical controllers on the same condition grid. "
+                "Train DQN, DDPG or PPO agents on SPADE's Gymnasium environments and compare them with the classical controllers on the same condition grid. "
                 "Policies are candidates: nothing is deployed or used as a default.",
                 [source_badge_html("simulated"), badge_html("CANDIDATES ONLY", "warning", "▲", ra.NOT_AUTHORIZED)])
+    env_id = _select_environment()
+    if ra.is_ac_drive(env_id):
+        t_env, t_cost, t_policy, t_train, t_bench = st.tabs(["Environment", "Cost and MPC", "Policy", "Training", "Benchmark"])
+        with t_env:
+            ac.environment()
+            _snippet(env_id)
+        with t_cost:
+            cost, fcs, ccs = ac.cost_and_mpc()
+        with t_policy:
+            policy = ac.policy_definition(cost)
+        with t_train:
+            ac.training(policy, cost, fcs, ccs)
+        with t_bench:
+            ac.benchmark()
+        return
     t_env, t_rew, t_train, t_bench = st.tabs(["Environment", "Reward", "Training", "Benchmark"])
     with t_env:
-        env_id, algo, levels, env_kwargs = _environment()
+        env_id, algo, levels, env_kwargs = _environment(env_id)
     with t_rew:
         terms = _reward(env_id, env_kwargs)
     with t_train:

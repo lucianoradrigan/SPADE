@@ -16,6 +16,7 @@ two disagree, the validation summary and the audit reports win.
 |---|---|---|---|
 | DC motor | **`dc_perm_ex_v2`, `dc_pmg132_v2` (default in the GUI, the assistant and the DC dataset scripts)**; `dc_perm_ex_v1`, `dc_pmg132_v1` (**GEM-faithful mode**, frozen bit for bit) | PI cascade, linear MPC | v2 uses a discontinuous-conduction converter (`dc_converter_model="dcm_exact"`) that corrects S-21; v1 keeps GEM's one-quadrant converter and its braking artifact (S-21 open there, with a non-blocking warning). The `Scenario` dataclass default is still v1, so library callers that pass no plant get v1 |
 | PMSM | `pmsm_v1` | FOC with MTPA or naive current split | Produces datasets; no fault model and no diagnosis |
+| AC motor drive | `SPADE/PmsmDrive-v0` | FCS-MPC, CCS-MPC, FOC; DQN and PPO trained in RL Lab | Published values of a 57 kW motor and its inverter; torque control at a speed held by the load; no datasets, faults or diagnosis |
 | VSC + L-C filter | `vsc_dpc` | Trained DPC network | Robustness probes and a dataset-upload evaluator |
 | Synchronous buck | native averaged buck, surrogate, OpenModelica FMU (`SPADE/OmBuck-v0`) | PI cascade | Gymnasium environments; FMU plants pass through a 13-check verification before publication |
 
