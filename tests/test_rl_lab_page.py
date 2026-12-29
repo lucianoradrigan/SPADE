@@ -59,3 +59,33 @@ def test_training_job_end_to_end_and_blocked_default():
     assert at.button(key=f"rl_gate_{run_id}_approve").disabled
     at.button(key=f"rl_save_{run_id}").click().run()
     assert any("Nothing was deployed" in s.value for s in at.success)
+
+
+def test_the_converter_benchmark_has_the_mpc_and_the_chosen_training_settings():
+    at = _open()
+    at.selectbox(key="rl_env").set_value("SPADE/Vsc-v0").run()
+    at.number_input(key="rl_vsc_limit").set_value(134.0).run()
+    at.radio(key="rl_vsc_load").set_value("Random, 4 to 20 Ω").run()
+    at.number_input(key="rl_episodes").set_value(1).run()
+    at.number_input(key="rl_eval_every").set_value(1).run()
+    at.button(key="rl_start").click().run()
+    assert not at.exception
+    Worker(workspace_root()).serve(once=True, poll_s=0.05)
+    at.button(key="rl_refresh").click().run()
+    assert not at.exception
+    run = ra.runs()[0]
+    b = ra.benchmark(run)
+    assert set(b["summary"]) == {"RL (DDPG)", "DPC v3", "DPC v4", "MPC (5-step)"}
+    assert b["env_kwargs"] == {"voltage_limit_v": 134.0, "load_resistance_ohm": None, "load_range_ohm": [4.0, 20.0]}
+    assert b["summary"]["MPC (5-step)"]["median_tracking_rmse"] < 0.5
+    assert f"rl_err_{run.run_id}" in chart_keys(at) and "voltage_limit_v = 134.0" in _text(at)
+
+
+def test_the_default_converter_training_sends_no_setting():
+    at = _open()
+    at.selectbox(key="rl_env").set_value("SPADE/Vsc-v0").run()
+    at.button(key="rl_start").click().run()
+    from driveflow.jobs.service import JobService
+
+    job = max(JobService().list(), key=lambda j: j.created_utc)
+    assert "env_kwargs" not in job.spec.params

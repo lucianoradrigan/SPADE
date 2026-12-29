@@ -75,6 +75,17 @@ def test_benchmark_runs_every_controller_on_the_same_grid():
     assert s["PI"]["median_tracking_rmse"] < 1.0 and s["zero"]["median_tracking_rmse"] > 5.0  # zero duty never reaches v_ref
 
 
+def test_the_mpc_runs_in_the_converter_benchmark_with_the_environments_limit():
+    import gymnasium as gym
+
+    env = gym.make("SPADE/Vsc-v0", voltage_limit_v=134.0)
+    res = bm.run_grid(env, {"MPC": bm.vsc_mpc, "zero": lambda e: (lambda o: np.zeros(2))}, bm.VSC_GRID[:3])
+    assert max(r["tracking_rmse_second_half"] for r in res["MPC"]) < 0.5          # 0.27 V at 4 ohm, docs/audit/stability/dpc_vs_mpc.md
+    assert min(r["tracking_rmse_second_half"] for r in res["zero"]) > 45.0        # nothing applied: the error is the reference
+    e = res["MPC"][0]["abs_error_v"]
+    assert len(e) == res["MPC"][0]["steps"] and np.sqrt(np.mean(np.square(e[len(e) // 2:]))) == pytest.approx(res["MPC"][0]["tracking_rmse_second_half"], abs=1e-4)
+
+
 def test_dqn_needs_a_discretizer_in_the_job_spec():
     from driveflow.jobs.service import JobService
     from driveflow.runs.schemas import ExperimentSpec, SpadeError

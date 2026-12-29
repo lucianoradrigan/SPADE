@@ -569,9 +569,10 @@ def rl_training(ctx: JobContext) -> HandlerResult:
     else:
         controllers["DPC v3"] = lambda e: bm.vsc_dpc(e, "v3")
         controllers["DPC v4"] = lambda e: bm.vsc_dpc(e, "v4")
+        controllers["MPC (5-step)"] = bm.vsc_mpc
         grid = bm.VSC_GRID
     results = bm.run_grid(env, controllers, grid)
-    bench = {"env_id": p["env_id"], "grid": [dict(g) for g in grid], "results": results, "summary": bm.summarize(results), "reward_terms": p.get("reward_terms"),
+    bench = {"env_id": p["env_id"], "grid": [dict(g) for g in grid], "results": results, "summary": bm.summarize(results), "reward_terms": p.get("reward_terms"), "env_kwargs": p.get("env_kwargs") or {}, "tau_s": float(u.tau),
              "status": "policy candidate -- not a default"}
     ctx.write_artifact("benchmark.json", json.dumps(bench, default=float).encode())
     s = bench["summary"]

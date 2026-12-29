@@ -7,7 +7,7 @@ limits, timestep, reward terms and metrics. The classical controllers read ``env
 - Buck (SPADE/Buck-v0): BuckVoltageController (the PI cascade of E6). Grid ``BUCK_GRID``:
   references and loads with a load step at half the episode.
 - VSC (SPADE/Vsc-v0): DPC v3 (``dpc_trained_v3_closed_loop``) and v4 (``dpc_trained_v4_r_range``)
-  alone, at 50 V, on the stable loads of experiments/measure_dpc_rmse_by_r_range.R_GRID (R >= 4 ohm;
+  alone, and the ported 5-step MPC (control/mpc/vsc_ccs_mpc.py), at 50 V, on the stable loads of experiments/measure_dpc_rmse_by_r_range.R_GRID (R >= 4 ohm;
   below R* every controller diverges, S-08).
 
 Metrics per condition:
@@ -58,6 +58,15 @@ def vsc_dpc(env, which: str):
     return lambda obs: np.array(ctrl.control(env.plant_state, env.reference, env._k))
 
 
+def vsc_mpc(env):
+    """The 5-step MPC ported from the upstream converter model. It has no training: it reads the plant
+    state, the load current and a model, which here is the plant's own (its best case)."""
+    from driveflow.control.mpc.vsc_ccs_mpc import VscCcsMpc
+
+    ctrl = VscCcsMpc(env.load_resistance_ohm, voltage_limit_v=env.voltage_limit_v)
+    return lambda obs: np.array(ctrl.control(env.plant_state, env.reference, env._k))
+
+
 def episode(env, make_policy, options: dict, seed: int = 0) -> dict:
     """make_policy(env) is called after reset (so classical controllers see the episode's plant)."""
     obs, info = env.reset(seed=seed, options=options)
@@ -79,7 +88,8 @@ def episode(env, make_policy, options: dict, seed: int = 0) -> dict:
     e = np.asarray(errs[len(errs) // 2:], dtype=float)
     return {"options": options, "reward": float(np.sum(rewards)), "steps": len(rewards), "complete": len(rewards) == n,
             "tracking_rmse_second_half": float(np.sqrt(np.mean(e ** 2))) if len(e) and np.all(np.isfinite(e)) else None,
-            "peak_current": float(np.nanmax(currents)) if currents else None, "termination": reason}
+            "peak_current": float(np.nanmax(currents)) if currents else None, "termination": reason,
+            "abs_error_v": [round(abs(float(x)), 5) if math.isfinite(x) else None for x in errs]}
 
 
 def run_grid(env, controllers: dict, grid, seed: int = 0) -> dict:

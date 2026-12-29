@@ -25,14 +25,18 @@ def env_ids() -> list[str]:
     return registry.rl_env_ids()
 
 
+def is_converter(env_id: str) -> bool:
+    return registry.rl_kind(env_id) == "vsc"
+
+
 def baseline_name(env_id: str) -> str:
     return "PI (BuckVoltageController)" if registry.rl_kind(env_id) == "buck" else "DPC v4"
 
 
-def preview_baseline(env_id: str, terms: list[dict]) -> dict:
+def preview_baseline(env_id: str, terms: list[dict], env_kwargs: dict | None = None) -> dict:
     """One executed episode of the plant's classical controller under these reward terms (the
     'Preview on baseline episode'): total reward and the per-term sums."""
-    env = gym.make(env_id, reward_terms=terms)
+    env = gym.make(env_id, **(env_kwargs or {}), reward_terms=terms)
     make = bm.buck_pi if registry.rl_kind(env_id) == "buck" else (lambda e: bm.vsc_dpc(e, "v4"))
     obs, _ = env.reset(seed=0)
     act = make(env.unwrapped)
@@ -50,8 +54,10 @@ def preview_baseline(env_id: str, terms: list[dict]) -> dict:
     return {"total": total, "breakdown": sums, "steps": n, "termination": reason, "controller": baseline_name(env_id)}
 
 
-def submit(env_id: str, algorithm: str, episodes: int, seed: int, terms: list[dict], discrete_levels: int | None, eval_every: int):
+def submit(env_id: str, algorithm: str, episodes: int, seed: int, terms: list[dict], discrete_levels: int | None, eval_every: int, env_kwargs: dict | None = None):
     params = {"env_id": env_id, "episodes": int(episodes), "eval_every": int(eval_every), "reward_terms": terms}
+    if env_kwargs:
+        params["env_kwargs"] = dict(env_kwargs)
     if algorithm == "dqn":
         params["discrete_levels"] = int(discrete_levels)
     spec = ExperimentSpec.create("rl_training", algorithm=algorithm, seed=int(seed), params=params, budget={"episodes": int(episodes)},
@@ -102,11 +108,21 @@ def benchmark(run: Run) -> dict | None:
     return _json(run, "benchmark.json")
 
 
+def condition_label(opt: dict) -> str:
+    return ", ".join(f"{k}={v:g}" for k, v in opt.items() if k != "phase0_rad")
+
+
+def error_traces(b: dict, index: int) -> dict:
+    """{controller: |tracking error| in V at every step} on one condition; empty for runs made before the
+    benchmark recorded it."""
+    return {k: rows[index]["abs_error_v"] for k, rows in b["results"].items() if rows[index].get("abs_error_v")}
+
+
 def benchmark_table(b: dict) -> pd.DataFrame:
     rows = []
     for ctrl, res in b["results"].items():
         for opt, r in zip(b["grid"], res):
-            rows.append({"Controller": ctrl, "Condition": ", ".join(f"{k}={v:g}" for k, v in opt.items() if k != "phase0_rad"), "Episode reward": r["reward"],
+            rows.append({"Controller": ctrl, "Condition": condition_label(opt), "Episode reward": r["reward"],
                          "Tracking RMSE, 2nd half (V)": r["tracking_rmse_second_half"], "Peak current (A)": r["peak_current"], "Outcome": r["termination"] or "completed"})
     return pd.DataFrame(rows)
 
