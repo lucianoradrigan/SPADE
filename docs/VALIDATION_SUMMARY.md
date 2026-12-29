@@ -897,3 +897,11 @@ Request of Luciano for the tutorial video: an AC motor, the cost function and th
 - **Agents:** 18 trainings (DQN, PPO, PPO with a linear policy; two costs; seeds 3, 4, 5), 63 to 134 s each with nine in parallel. Nominal motor, cost `current_effort`, median of three speeds: steady torque error 3.31 N·m (FCS-MPC), 0.07 (CCS-MPC, whose model is the motor itself), 0.63 (FOC), 5.24–5.57 (DQN), 2.32–6.97 (PPO), 3.24–3.99 (linear PPO). No trip in any condition.
 - **Mean switching frequency at 1000 rpm:** FCS-MPC 5.8 kHz without the penalty and 2.2 kHz with it (3.02 and 3.31 N·m of steady error). It is an average that changes with the speed, not a limit.
 - **Negative results:** the penalty does not keep every DQN agent below 4 kHz: up to 4.5 kHz on average in some conditions. With the cost torque + copper loss, DQN leaves 7.07–8.79 N·m and uses 621–638 W of copper loss against 504 W of the CCS-MPC, and at 500 rpm the FCS-MPC with one period leaves 5.8 N·m. With the q-axis inductance at 0.6 no controller reaches the torque (22 to 29 N·m of error), because the current reference comes from the nominal motor.
+
+## Unusual values: the assistant warns and suggests (2026-12-29)
+
+Request of Luciano. When the values of a page are not like those of a real machine, alone or together, the assistant's floating panel appears with what is unusual, its usual range, the sources and a coherent set of suggested values. It never blocks a run. Criteria, committed before the evaluation: [`criteria.md`](audit/realistic_values/criteria.md); results: [`report.md`](audit/realistic_values/report.md).
+
+- **Where:** DC Motor, PMSM, DC-DC Converters (buck), VSC, RL Lab (switching frequency of the AC motor) and the proposal card of the chat. Rules in `driveflow/realism.py`, ranges and sources in `configs/realistic_values.yaml`; no language model takes part.
+- **Evaluated on 50 real machines that did not set the ranges** (24 DC motors and 26 PMSM): no warning. A motor value wrong by 1,000 is always noticed on the stock motors (24 of 24).
+- **Limit:** an error of 3 times is noticed in 40 % (DC) and 24 % (PMSM) of the cases, and one of 10 times in about two thirds. No warning does not mean that the values are right. Some limits are SPADE's own and are marked so.

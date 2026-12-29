@@ -1,0 +1,356 @@
+{
+ "R1": {
+  "cases": 22,
+  "with_warning": [],
+  "pass": true
+ },
+ "R2": {
+  "dc_motor": {
+   "machines": 24,
+   "makers": 11,
+   "with_warning": [],
+   "unrealistic": 0,
+   "pass": true,
+   "rows": [
+    {
+     "name": "3863 H 024 CR",
+     "maker": "Faulhaber",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "3257 G 048 CR",
+     "maker": "Faulhaber",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "A-max 32, 15 W, 236647 (24 V)",
+     "maker": "maxon",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "35NT2R82-426SP",
+     "maker": "Portescap",
+     "rules_computed": 4,
+     "warnings": []
+    },
+    {
+     "name": "8541 24.0 V",
+     "maker": "Pittman (Ametek)",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "14207 24.0 V",
+     "maker": "Pittman (Ametek)",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "ID33003",
+     "maker": "Pittman (Ametek)",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "GR 63x55, 24 V",
+     "maker": "Dunkermotoren",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "GR 80x80, 24 V",
+     "maker": "Dunkermotoren",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "DCmind 89 890 011 (24 V)",
+     "maker": "Crouzet",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "DCmind 89 850 003 (48 V)",
+     "maker": "Crouzet",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "BRx52-30, 787109 (24 V)",
+     "maker": "Parvalux",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "24A4BEPM (model 0043)",
+     "maker": "Bodine Electric",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "33A5BEPM (model 6021)",
+     "maker": "Bodine Electric",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "42A7BEPM (model 4037)",
+     "maker": "Bodine Electric",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "IronHorse MTPM-P25-1JK44 (at 24 V)",
+     "maker": "IronHorse (AutomationDirect)",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "IronHorse MTPM-P14-1M18",
+     "maker": "IronHorse (AutomationDirect)",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "IronHorse MTPM-002-1M18 (2 hp)",
+     "maker": "IronHorse (AutomationDirect)",
+     "rules_computed": 2,
+     "warnings": []
+    },
+    {
+     "name": "SANMOTION K KB402",
+     "maker": "Sanyo Denki",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "SANMOTION K KB511",
+     "maker": "Sanyo Denki",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "SANMOTION K KA720",
+     "maker": "Sanyo Denki",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "SANMOTION K KA850",
+     "maker": "Sanyo Denki",
+     "rules_computed": 5,
+     "warnings": []
+    },
+    {
+     "name": "MT30R4-46",
+     "maker": "SEM",
+     "rules_computed": 4,
+     "warnings": []
+    },
+    {
+     "name": "MT30U4-36",
+     "maker": "SEM",
+     "rules_computed": 4,
+     "warnings": []
+    }
+   ]
+  },
+  "pmsm": {
+   "machines": 26,
+   "makers": 11,
+   "with_warning": [],
+   "unrealistic": 0,
+   "pass": true,
+   "rows": [
+    {
+     "name": "1FK7032-2AK71",
+     "maker": "Siemens",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "1FK7044-4CH7",
+     "maker": "Siemens",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "1FK7060-2AH71",
+     "maker": "Siemens",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "1FK7084-2AC71",
+     "maker": "Siemens",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "MSK030C-0900-NN",
+     "maker": "Bosch Rexroth",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "MSK070E-0300-NN",
+     "maker": "Bosch Rexroth",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "MSK101E-0450-NN",
+     "maker": "Bosch Rexroth",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "8LSA53.ee030ffgg-3",
+     "maker": "B&R",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "8LSC66.ee030ffgg-3",
+     "maker": "B&R",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "8LSP96.ee022ffgg-3",
+     "maker": "B&R",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "MCS 06I41",
+     "maker": "Lenze",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "MCS 14P32",
+     "maker": "Lenze",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "MCS 19P30",
+     "maker": "Lenze",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "BSM80N-350",
+     "maker": "ABB (Baldor)",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "BSM100N-2150",
+     "maker": "ABB (Baldor)",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "BSM132C-8200AA",
+     "maker": "ABB (Baldor)",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "SER 364 3S",
+     "maker": "Berger Lahr",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "SER 3910 3S",
+     "maker": "Berger Lahr",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "CMP40S nC 6000",
+     "maker": "SEW-Eurodrive",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "CMP100L nC 3000",
+     "maker": "SEW-Eurodrive",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "CDSR-040C, 48 V",
+     "maker": "Wittenstein cyber motor",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "HMP04-004-048-30",
+     "maker": "Heidrive (Allied Motion)",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "HMP13-185-560-36",
+     "maker": "Heidrive (Allied Motion)",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "HMD19-105-560-20",
+     "maker": "Heidrive (Allied Motion)",
+     "rules_computed": 7,
+     "warnings": []
+    },
+    {
+     "name": "BMW i3 traction machine (125 kW)",
+     "maker": "BMW",
+     "rules_computed": 3,
+     "warnings": []
+    },
+    {
+     "name": "ME1507",
+     "maker": "Motenergy",
+     "rules_computed": 7,
+     "warnings": []
+    }
+   ]
+  }
+ },
+ "R3": {
+  "cases": 24,
+  "noticed_pct": 100.0,
+  "missed": [],
+  "pass": true
+ },
+ "R4": {
+  "dc_motor": {
+   "combinations": 5000,
+   "with_warning": 4632,
+   "warning_left_after_accepting": 0
+  },
+  "pmsm": {
+   "combinations": 5000,
+   "with_warning": 4636,
+   "warning_left_after_accepting": 0
+  },
+  "buck": {
+   "combinations": 5000,
+   "with_warning": 4300,
+   "warning_left_after_accepting": 0
+  },
+  "vsc": {
+   "combinations": 5000,
+   "with_warning": 4270,
+   "warning_left_after_accepting": 0
+  },
+  "pass": true
+ }
+}

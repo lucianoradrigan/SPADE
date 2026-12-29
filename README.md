@@ -569,6 +569,10 @@ here) · [simulation stability](docs/SIMULATION_STABILITY_REPORT.md) ·
 [AI technical audit](docs/AI_TECHNICAL_AUDIT.md) ·
 [demo validation scenarios](docs/DEMO_VALIDATION_SCENARIOS.md).
 
+**Unusual values.** On the DC motor, PMSM, buck, VSC and RL Lab pages, the assistant's panel appears when the values are not
+like those of a real machine, says what is usual with its sources and suggests values that fit together. It never blocks a run, and
+it works without the language model ([ranges and evaluation](docs/audit/realistic_values/report.md)).
+
 **Assistant (experimental / internal demo).** The **Assistant** page drafts simulations and tuning
 runs from a description, on a local LLM served by [Ollama](https://ollama.com) (`qwen3.5:9b`,
 pinned by tag and digest in `configs/assistant.yaml`); nothing is sent off the machine. Its phase 1

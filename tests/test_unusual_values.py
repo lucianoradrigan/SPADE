@@ -203,3 +203,19 @@ def test_the_proposal_card_says_it_and_a_usual_proposal_is_unchanged():
     assert any("UNUSUAL" in x for x in lines("buck_v1", {"buck_vin_v": 48.0, "buck_vout_ref_v": 24.0, "buck_parameter_overrides": {"l_h": 1e-6}}))
     assert any("UNUSUAL" in x for x in lines("pmsm_v1", {"pmsm_motor_parameters": {"r_s": 50.0}}))
     assert any("UNUSUAL" in x for x in lines("vsc_dpc_v1", {"reference_magnitude_v": 150.0}))
+
+
+def test_an_unusual_run_is_the_same_run_as_without_the_rules(monkeypatch):
+    """Criterion R5: not blocked, and the configuration and its result do not depend on the warnings."""
+    def run():
+        at = _app("dcdc_converters").run()
+        at.number_input(key="buck_l_uh").set_value(1.0).run()
+        next(b for b in at.button if b.key == "buck_run_button").click().run()
+        assert not at.exception
+        return at.session_state["buck_result"]
+
+    with_rules = run()
+    monkeypatch.setattr(U, "watch", lambda *a, **k: None)
+    without = run()
+    assert with_rules["run"]["config_hash"] == without["run"]["config_hash"] and with_rules["params"] == without["params"]
+    assert with_rules["df"].equals(without["df"])
