@@ -821,7 +821,7 @@ measurement: `docs/audit/assistant/plan_2026-12-19/f0_5_results.md`.
 
 - **S-34** (Low, fixed 2026-12-28): with an NVIDIA card, the simulated points of the PMSM page were usually missing from its plot. Only the drawing was affected.
 
-**Next free IDs: S-35 (S-29 is proposed for the vibration finding) and AI-N95.**
+**Next free IDs: S-35 (S-29 is proposed for the vibration finding) and AI-N97.**
 
 ## 18. Motor twin (round 2026-12-26, and its closing round of 2026-12-27, merged into `dev`)
 

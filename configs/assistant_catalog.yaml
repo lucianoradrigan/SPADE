@@ -113,7 +113,7 @@ entries:
     kind: page
     page: app_pages/rl_lab.py
     title: RL Lab
-    what: "DQN, DDPG and PPO on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. For the AC motor drive (57 kW PMSM), you choose the MPC's cost function and the DQN or PPO policy."
+    what: "DQN, DDPG and PPO on SPADE's Gymnasium environments, benchmarked against the classical controllers on the same grid. The AC motor drive (57 kW PMSM) has a selectable cost function for the MPC and a selectable policy for DQN or PPO."
     when: "To try a learned controller and compare it with PI / DPC."
     limitations: ["Policies are candidates."]
     algorithm_guide: [model_free_control, rl_environment]
