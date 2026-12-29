@@ -80,6 +80,15 @@ def test_the_converter_benchmark_has_the_mpc_and_the_chosen_training_settings():
     assert b["env_kwargs"] == {"voltage_limit_v": 134.0, "load_resistance_ohm": None, "load_range_ohm": [4.0, 20.0]}
     assert b["summary"]["MPC (5-step)"]["median_tracking_rmse"] < 0.5
     assert f"rl_err_{run.run_id}" in chart_keys(at) and "voltage_limit_v = 134.0" in _text(at)
+    assert f"rl_signals_{run.run_id}" in chart_keys(at)
+    s = ra.signal_traces(b, 0)
+    assert set(s) == set(b["summary"]) and at.multiselect(key=f"rl_sig_{run.run_id}").value == ["RL (DDPG)", "MPC (5-step)"]
+    mpc = s["MPC (5-step)"]
+    assert len(mpc["t_ms"]) == len(mpc["output_v"]) == 500 and mpc["reference_v"] == s["DPC v4"]["reference_v"]
+    assert max(abs(x) for x in mpc["action"]) <= 134.0                          # the action that the plant received, after the limit
+    assert max(abs(v - r) for v, r in zip(mpc["output_v"][250:], mpc["reference_v"][250:])) < 1.0
+    at.multiselect(key=f"rl_sig_{run.run_id}").set_value([]).run()
+    assert not at.exception and "Choose at least one controller" in _text(at)
 
 
 def test_the_default_converter_training_sends_no_setting():

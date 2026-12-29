@@ -72,6 +72,7 @@ def episode(env, make_policy, options: dict, seed: int = 0) -> dict:
     obs, info = env.reset(seed=seed, options=options)
     act = make_policy(env.unwrapped)
     rewards, errs, currents, reason = [], [], [], None
+    signals = {"output_v": [], "reference_v": [], "action": [], "current_a": []}      # of the converter: the real component
     n = env.unwrapped.n_steps
     while True:
         obs, r, term, trunc, info = env.step(act(obs))
@@ -79,17 +80,23 @@ def episode(env, make_policy, options: dict, seed: int = 0) -> dict:
         if "v_out_v" in info:
             errs.append(info["v_out_v"] - info["v_ref_v"])
             currents.append(abs(info["i_l_a"]))
+            row = (info["v_out_v"], info["v_ref_v"], info["i_l_a"])
         else:
             errs.append(math.hypot(info["vc_real"] - info["v_ref_real"], info["vc_imag"] - info["v_ref_imag"]))
             currents.append(math.hypot(info["i_f_real"], info["i_f_imag"]))
+            row = (info["vc_real"], info["v_ref_real"], info["i_f_real"])
+        for key, x in zip(("output_v", "reference_v", "current_a", "action"), (*row, info["action_applied"][0])):
+            signals[key].append(round(float(x), 4) if math.isfinite(x) else None)
         if term or trunc:
             reason = info.get("termination") if term else None
             break
     e = np.asarray(errs[len(errs) // 2:], dtype=float)
+    stride = max(1, n // 500)
     return {"options": options, "reward": float(np.sum(rewards)), "steps": len(rewards), "complete": len(rewards) == n,
             "tracking_rmse_second_half": float(np.sqrt(np.mean(e ** 2))) if len(e) and np.all(np.isfinite(e)) else None,
             "peak_current": float(np.nanmax(currents)) if currents else None, "termination": reason,
-            "abs_error_v": [round(abs(float(x)), 5) if math.isfinite(x) else None for x in errs]}
+            "abs_error_v": [round(abs(float(x)), 5) if math.isfinite(x) else None for x in errs],
+            "signals": {k: v[::stride] for k, v in signals.items()}, "signals_stride": stride}
 
 
 def run_grid(env, controllers: dict, grid, seed: int = 0) -> dict:

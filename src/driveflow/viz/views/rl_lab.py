@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import plotly.graph_objects as go
 import streamlit as st
+from plotly.subplots import make_subplots
 
 from driveflow.viz.adapters import environments_adapter as ea
 from driveflow.viz.adapters import jobs_adapter as ja
@@ -140,16 +141,47 @@ def _training(env_id: str, algo: str, levels, terms, env_kwargs: dict) -> None:
                    f"{', terminated: ' + pb['termination'] if pb['termination'] else ''}; every {pb['stride']}th step shown.")
 
 
+CONTROLLER_COLORS = {"RL": "candidate", "MPC": "vibration", "DPC v3": "mechanical", "DPC v4": "secondary", "PI": "base"}
+
+
+def _role(name: str) -> str:
+    return next((r for prefix, r in CONTROLLER_COLORS.items() if name.startswith(prefix)), "electrical")
+
+
+def _signals_chart(run, b: dict, index: int) -> None:
+    traces = ra.signal_traces(b, index)
+    if not traces:
+        return
+    first = [k for k in traces if k.startswith(("RL", "MPC", "PI"))]
+    shown = st.multiselect("Signals of", list(traces), default=first, key=f"rl_sig_{run.run_id}")
+    if not shown:
+        st.info("Choose at least one controller to see its signals.", icon=":material/info:")
+        return
+    vsc = ra.is_converter(b["env_id"])
+    fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.06)
+    for name in shown:
+        s = traces[name]
+        for row, key in enumerate(("output_v", "action", "current_a"), 1):
+            fig.add_trace(go.Scatter(x=s["t_ms"], y=s[key], mode="lines", name=name, legendgroup=name, showlegend=row == 1, line=dict(width=2, color=series_color(_role(name)))), row=row, col=1)
+    ref = traces[shown[0]]
+    fig.add_trace(go.Scatter(x=ref["t_ms"], y=ref["reference_v"], mode="lines", name="reference", line=dict(width=1.6, dash="dash", color=series_color("reference"))), row=1, col=1)
+    style_figure(fig, height=560)
+    for row, title in enumerate(("Output voltage (V)", "Applied voltage (V)" if vsc else "Duty cycle", "Filter current (A)" if vsc else "Inductor current (A)"), 1):
+        fig.update_yaxes(title_text=title, row=row, col=1)
+    fig.update_xaxes(title_text="Time (ms)", row=3, col=1)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, key=f"rl_signals_{run.run_id}")
+    st.caption("The same condition, plant, limits and timestep for every controller." + (" Real component of the rotating signals." if vsc else ""))
+
+
 def _error_chart(run, b: dict) -> None:
     if not ra.error_traces(b, 0):
         return
     i = st.selectbox("Condition", range(len(b["grid"])), format_func=lambda k: ra.condition_label(b["grid"][k]), key=f"rl_err_cond_{run.run_id}")
-    colors = {"RL": "candidate", "MPC": "vibration", "DPC v3": "mechanical", "DPC v4": "secondary", "PI": "base"}
+    _signals_chart(run, b, i)
     fig = go.Figure()
     for name, err in ra.error_traces(b, i).items():
-        role = next((r for prefix, r in colors.items() if name.startswith(prefix)), "electrical")
         fig.add_trace(go.Scatter(x=[(k + 1) * b["tau_s"] * 1e3 for k in range(len(err))], y=[None if e is None else max(e, 1e-3) for e in err], mode="lines", name=name,
-                                 line=dict(width=2, color=series_color(role))))
+                                 line=dict(width=2, color=series_color(_role(name)))))
     style_figure(fig, height=340, x_title="Time (ms)", y_title="Tracking error (V, logarithmic)")
     fig.update_yaxes(type="log")
     st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, key=f"rl_err_{run.run_id}")

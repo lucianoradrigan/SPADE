@@ -118,6 +118,17 @@ def error_traces(b: dict, index: int) -> dict:
     return {k: rows[index]["abs_error_v"] for k, rows in b["results"].items() if rows[index].get("abs_error_v")}
 
 
+def signal_traces(b: dict, index: int) -> dict:
+    """{controller: {t_ms, output_v, reference_v, action, current_a}} on one condition; empty for runs made
+    before the benchmark recorded the signals."""
+    out = {}
+    for name, rows in b["results"].items():
+        s, stride = rows[index].get("signals"), rows[index].get("signals_stride", 1)
+        if s:
+            out[name] = {"t_ms": [(k * stride + 1) * b["tau_s"] * 1e3 for k in range(len(s["output_v"]))], **s}
+    return out
+
+
 def benchmark_table(b: dict) -> pd.DataFrame:
     rows = []
     for ctrl, res in b["results"].items():
