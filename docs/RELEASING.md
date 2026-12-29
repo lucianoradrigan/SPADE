@@ -52,6 +52,10 @@ gh release create vX.Y.Z --verify-tag --title "SPADE vX.Y.Z" --notes-file docs/R
 5. If `FF_OK` is not printed, or a step fails half way, undo nothing: record the exact output in `docs/audit/release/vX.Y.Z_published.md`.
 6. A finding discovered after a release goes into that release's text as a "Known issue" line; the tag is never moved.
 
+## Tags and releases kept on GitHub
+
+Decision of Luciano (2026-12-29): GitHub keeps only the last one of each kind, today `v0.5.2`, `app-v6` and `fmu-v2` (the installer workflows and the FMU download need `fmu-v2`). The older ones were removed; their notes are in `docs/RELEASE_NOTES_*.md`, and the commits of the `v*`, `app-v*` and `fmu-v*` tags are in `main`. Deleting a tag or a release always needs Luciano's OK.
+
 ## The installers (`app-v*`)
 
 Three systems, two workflows, started by hand on the same commit:

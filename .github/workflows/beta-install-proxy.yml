@@ -18,7 +18,7 @@ on:
     inputs:
       ref:
         description: "tag or branch to install, as `git checkout <ref>` in INSTALL.md"
-        default: v0.3.0b1
+        default: v0.5.2
         required: true
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
         run: |
           git clone https://github.com/lucianoradrigan/SPADE.git
           cd SPADE
-          git checkout ${{ inputs.ref || 'v0.3.0b1' }}
+          git checkout ${{ inputs.ref || 'v0.5.2' }}
 
       - name: "guide 4: Install"
         working-directory: ${{ github.workspace }}/SPADE
@@ -146,7 +146,7 @@ jobs:
         run: |
           git clone https://github.com/lucianoradrigan/SPADE.git
           cd SPADE
-          git checkout ${{ inputs.ref || 'v0.3.0b1' }}
+          git checkout ${{ inputs.ref || 'v0.5.2' }}
 
       - name: "guide 3: Install"
         working-directory: SPADE

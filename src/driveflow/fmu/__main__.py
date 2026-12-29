@@ -12,7 +12,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m driveflow.fmu", description="Prebuilt OpenModelica FMUs of SPADE.")
     sub = ap.add_subparsers(dest="command", required=True)
     f = sub.add_parser("fetch", help="download prebuilt FMUs from a GitHub Release, verifying SHA-256")
-    f.add_argument("--release", help="Release tag, e.g. fmu-v1 (default: the latest published release)")
+    f.add_argument("--release", help="Release tag, e.g. fmu-v2 (default: the latest published release)")
     f.add_argument("--model", help="model name, e.g. BuckAveraged (default: every FMU of the release for this platform)")
     f.add_argument("--allow-mismatch", action="store_true", help="install even if the release was built from another package.mo (recorded)")
     f.add_argument("--dest", help="target folder (default: data/fmu or $SPADE_FMU_DIR)")

@@ -1,5 +1,7 @@
 # B8 — Licence review of the OpenModelica FMUs (stop point)
 
+> **Note (2026-12-29):** GitHub keeps only the last release and tag of each kind (`v0.5.2`, `app-v6`, `fmu-v2`), so the links to older releases on this page no longer open. Their notes are in `docs/RELEASE_NOTES_*.md` and their commits are in `main`. The text below is the record of its day.
+
 **Date:** 2026-10-25.
 **Decision G4, step 1:** confirm the licence of the OpenModelica runtime inside the FMUs before any workflow or Release.
 
